@@ -62,13 +62,13 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 <p><a class="btn blue" href="#juego">🎮 Y ahora, a jugar</a></p>
 </section>
 <section class="screen" id="juego">
-<h2>🎮 Atrapa las estrellas</h2>
-<p>Toca las estrellas que caen. Con <strong>🌿 Modo calma</strong>: sin prisa, sin cuenta atrás y con sonidos suaves, pensado para personas neurodivergentes.</p>
+<h2>🎮 Juego familiar relajante</h2>
+<p>Un juego tranquilo para <strong>adultos y niños juntos</strong>: tocad las estrellas que caen, a vuestro ritmo. Con <strong>🌿 Modo calma</strong> no hay prisa ni cuenta atrás y los sonidos son suaves. Es un momento de juego y relajación en familia; <em>no es terapia y no promete efectos médicos</em>.</p>
 <div id="hud"><span>⭐ Puntos: <b id="score">0</b></span><span>⏱️ Tiempo: <b id="time">60</b></span><span>🌈 Nivel: <b id="level">1</b></span><span>🏆 Récord: <b id="best">0</b></span></div>
 <div id="rainbow"><div id="rainbowFill"></div></div>
 <div id="game"><div id="okapizo">🦓🌈</div></div>
 <p id="msg">¿Listo? Pulsa Jugar ⭐</p>
-<p><button class="big" id="playBtn" onclick="startGame()">▶️ Jugar</button> <button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button></p>
+<p><button class="big" id="playBtn" onclick="startGame()">▶️ Jugar</button> <button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button> <button onclick="breathe()">🫧 Respira conmigo</button></p>
 </section>
 <section class="screen" id="juguetes">
 <h2>🧸 Juguetes sensoriales OKAPIZO</h2>
@@ -108,10 +108,10 @@ const cheers=['¡Muy bien! 🎉','¡Esa es mía! ⭐','¡Genial, detective! 🔎
 function beep(f){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.value=calm?.035:.12;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);o.stop(audioCtx.currentTime+.25)}catch(e){}}
 function update(){document.getElementById('score').textContent=score;document.getElementById('time').textContent=calm?'∞':time;document.getElementById('level').textContent=level;document.getElementById('rainbowFill').style.width=Math.min(100,(score%50)*2)+'%';if(score>best){best=score;localStorage.setItem('okapizoBest',best);document.getElementById('best').textContent=best}}
 function spawnStar(){if(!playing)return;const golden=Math.random()<.15;const s=document.createElement('button');s.className='star';s.textContent=golden?'🌟':'⭐';s.setAttribute('aria-label','Atrapar estrella');const left=Math.random()*(game.clientWidth-70);s.style.left=left+'px';s.style.top='-60px';game.appendChild(s);let y=-60;const speed=calm?.55+Math.random()*.35:1.6+level*.45+Math.random()*1.4;const fall=setInterval(()=>{y+=speed;s.style.top=y+'px';if(y>game.clientHeight-70){clearInterval(fall);s.remove();if(playing&&!calm)msg.textContent='¡Casi! La próxima es tuya 💪'}},20);s.onclick=()=>{if(!playing)return;clearInterval(fall);const pts=golden?5:1;score+=pts;if(golden&&!calm)time+=3;ok.style.left=Math.max(0,Math.min(game.clientWidth-90,left))+'px';beep(golden?990:620+Math.random()*220);const nl=1+Math.floor(score/10);if(nl>level){level=nl;msg.textContent='🌈 ¡Nivel '+level+'!'}else{msg.textContent=cheers[Math.floor(Math.random()*cheers.length)]}s.remove();update()}}
-function startGame(){score=0;time=60;level=1;playing=true;update();game.querySelectorAll('.star').forEach(e=>e.remove());document.getElementById('playBtn').textContent='🔄 Otra vez';msg.textContent=calm?'🌿 Sin prisa: respira y toca las estrellas a tu ritmo.':'⭐ ¡A atrapar estrellas!';beep(523);clearInterval(spawnTimer);clearInterval(clockTimer);spawnStar();spawnStar();spawnTimer=setInterval(spawnStar,calm?1900:Math.max(450,1100-level*90));clockTimer=setInterval(()=>{if(calm){document.getElementById('time').textContent='∞';return}time--;update();if(time<=5&&time>0)beep(440);if(time<=0)endGame()},1000)}
+function startGame(){score=0;time=60;level=1;playing=true;function breathe(){let n=0;msg.textContent='🫧 Respira conmigo: inhala despacio…';beep(392);const iv=setInterval(()=>{n++;msg.textContent=n%2?'🫧 Exhala despacio, como soplando una vela…':'🫧 Inhala despacio, como oliendo una flor…';beep(n%2?330:392);if(n>=5){clearInterval(iv);msg.textContent='💙 Muy bien. Cuando quieras, seguimos jugando en calma.'}},3500)} update();game.querySelectorAll('.star').forEach(e=>e.remove());document.getElementById('playBtn').textContent='🔄 Otra vez';msg.textContent=calm?'🌿 Sin prisa: respira y toca las estrellas a tu ritmo.':'⭐ ¡A atrapar estrellas!';beep(523);clearInterval(spawnTimer);clearInterval(clockTimer);spawnStar();spawnStar();spawnTimer=setInterval(spawnStar,calm?1900:Math.max(450,1100-level*90));clockTimer=setInterval(()=>{if(calm){document.getElementById('time').textContent='∞';return}time--;update();if(time<=5&&time>0)beep(440);if(time<=0)endGame()},1000)}
 function endGame(){playing=false;clearInterval(spawnTimer);clearInterval(clockTimer);game.querySelectorAll('.star').forEach(e=>e.remove());msg.textContent='🎉 ¡Fin! '+score+' puntos. '+(score>=30?'¡Súper detective del arcoíris! 🌈🏆':score>=15?'¡Qué bien! ⭐':'¡Buen intento! 💪');beep(784);update()}
 function toggleCalm(){calm=!calm;document.getElementById('calmBtn').textContent=calm?'🌿 Modo calma: sí':'🌿 Modo calma: no';msg.textContent=calm?'🌿 Modo calma: sin prisa ni cuenta atrás.':'⭐ Modo normal: 60 segundos.';update();if(playing)startGame()}
 update();
-</script>
-</body>
+function breathe(){let n=0;msg.textContent='🫧 Respira conmigo: inhala despacio…';beep(392);const iv=setInterval(()=>{n++;msg.textContent=n%2?'🫧 Exhala despacio, como soplando una vela…':'🫧 Inhala despacio, como oliendo una flor…';beep(n%2?330:392);if(n>=5){clearInterval(iv);msg.textContent='💙 Muy bien. Cuando quieras, seguimos jugando en calma.'}},3500)} </script>
+</script></body>
 </html>
