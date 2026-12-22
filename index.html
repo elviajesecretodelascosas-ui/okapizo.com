@@ -3,148 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKAPIZO — Página oficial</title>
-<meta name="description" content="Soy OKAPIZO, el okapi detective de las rayas de colores: un cuento nacido del corazón de unos padres de niños autistas, para que todos los niños amen leer, escuchar y jugar. Neurodiversidad ♾️">
+<title>OKAPIZO — Libro, audiolibro y juego</title>
+<meta name="description" content="OKAPIZO, el okapi detective creado por una familia real con TEA: libro, audiolibro, juego en modo calma y pictogramas gratis.">
 <link rel="icon" type="image/svg+xml" href="logo-okapizo.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Verdana,Geneva,sans-serif;font-size:18px;background:#eef6fb;color:#16324a;line-height:1.65}
-header{background:linear-gradient(#2f5d7c,#5b8db8);color:#fff;text-align:center;padding:40px 20px 44px}
-.logo{width:min(240px,70vw);background:#fff;border-radius:28px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
-h1{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;font-size:clamp(2.6rem,8vw,4.5rem);letter-spacing:.14em;margin:.15em 0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.18)}h2{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:.02em;color:#2f5d7c;border-bottom:3px solid #c9a86a;padding-bottom:8px;margin-top:0}h3{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;color:#3d6e96}
-header p{font-style:italic;color:#dceefb;max-width:640px;margin:8px auto}
-.softrainbow{height:12px;background:linear-gradient(90deg,#f6b8b8,#f9d2a8,#f7e7a0,#b5dfb8,#a8d3f0,#c3b2e8)}
-main{max-width:860px;margin:auto;padding:28px 20px 50px}
-section{margin:56px 0;background:#ffffff;border-radius:22px;padding:30px 28px;box-shadow:0 4px 20px rgba(18,58,109,.07)}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:860px;margin:22px auto 0;padding:0 16px}nav a{background:#fff;border:2px solid #a8d3f0;color:#1d5fa8;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700}nav a:hover{background:#dceefb}h2{color:#1d5fa8;border-bottom:3px solid #c9a86a;padding-bottom:6px}
-.btn{display:inline-block;background:#c9a86a;color:#16324a;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;margin:6px 6px 6px 0}
-.btn.blue{background:#5b8db8;color:#fff}audio{width:100%;margin-top:8px}
-.card{background:#f7fbff;border:2px solid #a8d3f0;border-radius:18px;padding:20px}
-.heart{background:#fffaf0;border:2px solid #c9a86a;border-radius:18px;padding:22px}
-.heart li{margin:6px 0}
-#hud{display:flex;gap:10px;flex-wrap:wrap;font-size:1.15rem;font-weight:700;margin:10px 0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Segoe UI',Verdana,Geneva,sans-serif;font-size:19px;line-height:1.65;background:#f4f8f7;color:#16324a}
+h1,h2{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;color:#2f5d7c;margin:.2em 0}
+h1{font-size:clamp(2.8rem,9vw,4.6rem);letter-spacing:.14em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+h2{font-size:clamp(1.9rem,6vw,2.7rem)}
+.screen{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 22px;max-width:900px;margin:auto}
+.hero{background:linear-gradient(#2f5d7c,#5b8db8);color:#fff;max-width:none}
+.hero p{color:#e6f0f2;font-size:1.25rem;max-width:640px}
+.logo{width:min(220px,65vw);background:#fff;border-radius:28px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.rainbow{height:12px;background:linear-gradient(90deg,#f6b8b8,#f9d2a8,#f7e7a0,#b5dfb8,#a8d3f0,#c3b2e8)}
+.btn{display:inline-block;background:#c9a86a;color:#16324a;padding:16px 30px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1.15rem;margin:8px;box-shadow:0 4px 16px rgba(47,93,124,.18)}
+.btn.blue{background:#5b8db8;color:#fff}.btn.green{background:#7fb069;color:#fff}
+.btn.soon{background:#e6f0f2;color:#5a6b7a;box-shadow:none;cursor:default}
+.photo{width:min(720px,100%);border-radius:22px;box-shadow:0 8px 28px rgba(47,93,124,.18)}
+figcaption{font-size:.9rem;color:#5a6b7a;margin-top:8px}
+audio{width:min(640px,100%);margin:18px 0}
+#hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-weight:700;margin:10px 0}
 #hud span{background:#fff;border:2px solid #a8d3f0;border-radius:999px;padding:4px 14px}
-#rainbow{height:16px;background:#e3eef7;border-radius:999px;overflow:hidden;margin:8px 0}
+#rainbow{height:16px;width:min(640px,100%);background:#e3eef7;border-radius:999px;overflow:hidden;margin:8px 0}
 #rainbowFill{height:100%;width:0%;background:linear-gradient(90deg,#f6b8b8,#f9d2a8,#f7e7a0,#b5dfb8,#a8d3f0,#c3b2e8);transition:width .3s}
-#game{position:relative;height:420px;background:linear-gradient(#dceefb,#fffaf0);border-radius:18px;overflow:hidden;border:3px solid #5b8db8;touch-action:manipulation}
+#game{position:relative;width:min(760px,100%);height:420px;background:linear-gradient(#e6f0f2,#fffaf0);border-radius:22px;overflow:hidden;border:3px solid #5b8db8;touch-action:manipulation}
 #okapizo{position:absolute;left:40%;bottom:14px;font-size:64px;transition:left .12s;z-index:2}
-.star{position:absolute;font-size:46px;cursor:pointer;background:none;border:0;padding:6px;z-index:3;animation:wiggle .5s infinite alternate}
-@keyframes wiggle{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.12)}}
-.pop{position:absolute;font-size:26px;font-weight:700;color:#1d5fa8;z-index:4;pointer-events:none;animation:rise .8s forwards}
-@keyframes rise{to{transform:translateY(-60px);opacity:0}}
-#msg{font-size:1.3rem;font-weight:700;color:#1d5fa8;min-height:1.6em;text-align:center}
-button{font-size:19px;padding:12px 20px;border-radius:999px;border:0;background:#c9a86a;color:#16324a;cursor:pointer;margin:4px;font-weight:700}
+.star{position:absolute;font-size:46px;cursor:pointer;background:none;border:0;padding:6px;z-index:3}
+.pop{position:absolute;font-size:26px;font-weight:700;color:#3d6e96;z-index:4;pointer-events:none}
+#msg{font-size:1.25rem;font-weight:700;color:#3d6e96;min-height:1.6em}
+button{font-size:19px;padding:12px 22px;border-radius:999px;border:0;background:#c9a86a;color:#16324a;cursor:pointer;margin:4px;font-weight:700}
 button.big{font-size:24px;padding:16px 34px;background:#5b8db8;color:#fff}
-footer{background:#2f5d7c;color:#dceefb;text-align:center;padding:26px 16px}
-footer a{color:#c9a86a}.infinity{color:#c9a86a;font-size:30px}
+footer{background:#2f5d7c;color:#e6f0f2;text-align:center;padding:30px 18px;font-size:.95rem}
+footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 </style>
 </head>
 <body>
-<header>
-<img class="logo" src="logo-okapizo.svg" alt="Logo de OKAPIZO: okapi sonriente con rayas de arcoíris suave sobre azul tranquilo e infinito dorado">
+<header class="screen hero">
+<img class="logo" src="logo-okapizo.svg" alt="Logo de OKAPIZO, okapi sonriente con rayas de arcoíris suave e infinito dorado">
 <h1>OKAPIZO</h1>
-<p>¡Hola! Soy OKAPIZO, el okapi detective de las rayas de colores que ve pistas que otros no ven.</p>
-<p>Nací del corazón de una familia real: padre médico, madre terapeuta ocupacional e hijo con TEA, para que todos los niños amen mi cuento y cada familia se sienta abrazada al leerlo. 💙♾️</p>
-<p><a class="btn" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Comprar mi libro en Hotmart</a>
-<a class="btn blue" href="#audiolibro">🎧 Escuchar mi audiolibro</a>
-<a class="btn blue" href="#app">🎮 Abrir mi app final</a></p>
+<p>El okapi detective que ve pistas que otros no ven.<br>Creado por una familia real: padre médico, madre terapeuta ocupacional e hijo con TEA. 💙♾️</p>
+<p>
+<a class="btn" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Libro</a>
+<a class="btn blue" href="#audiolibro">🎧 Audiolibro</a>
+<a class="btn blue" href="#juego">🎮 Juego</a>
+<span class="btn soon" aria-disabled="true">💚 GoFundMe · próximamente</span>
+</p>
 </header>
-<div class="softrainbow"></div>
-<nav aria-label="Secciones de la página"><a href="#historia">🌈 Historia</a><a href="#fotos">📷 Fotos</a><a href="#libro">📚 Libro</a><a href="#audiolibro">🎧 Audiolibro</a><a href="#familia">💙 Familia TEA</a><a href="#objetivos">🧭 Objetivos</a><a href="#app">🎮 Juego</a><a href="#juguetes">🧸 Juguetes</a><a href="#pictogramas">🖼️ Pictogramas</a></nav> <main>
-<main><section id="historia">
-<h2>🌈 Mi historia real, contada por mí</h2>
-<p>Me llamo OKAPIZO y, antes de ser detective de cuento, soy un okapi de verdad. Mi familia vive en la selva de Ituri, en el Congo, entre árboles altísimos y una luz verde que se filtra despacio. Somos parientes de la jirafa, aunque no lo parezca: tengo el lomo de terciopelo oscuro, las patas rayadas como las de una cebra —así me confundo con la luz y la sombra del bosque— y una lengua tan larga y ágil que puedo limpiarme las orejas y los ojos con ella. Durante mucho tiempo los humanos casi no nos vieron: éramos tímidos, silenciosos, casi un rumor entre las hojas. Quizá por eso me eligió una familia real, un padre médico y una madre terapeuta ocupacional con un hijo con TEA: porque ellos saben que quien se esconde o habla bajito también tiene mucho que decir, y merece ser escuchado con calma y con respeto.</p>
-<p>Los okapis somos animales solitarios y sensibles: nos guiamos por el olfato y el oído, marcamos los senderos y preferimos la sombra fresca a los claros ruidosos. Yo, además, te confieso algo: a veces el mundo me llega demasiado fuerte. Los sonidos se mezclan, las luces pesan y las palabras vienen todas a la vez, como lluvia sobre las hojas. Entonces respiro despacio, busco un rincón tranquilo y ordeno lo que siento paso a paso. No es un defecto: es mi manera de estar en el mundo. Y he aprendido que toda persona merece lo mismo que yo busco en la selva: tiempo, calma, respeto y un lugar seguro donde ser quien es.</p>
-<p>De esa manera tranquila de mirar nació mi oficio de detective. Donde otros solo ven un bosque, yo distingo la huella que falta, el color que se ha apagado y la pista pequeña que nadie más notó. Cuando los colores del arcoíris empezaron a desvanecerse, todos corrían sin encontrar nada; yo me senté, escuché el bosque, observé sin prisa y seguí el rastro paso a paso, a mi ritmo. Así resolví el caso de <em>The Vanishing Rainbow</em>, que puedes leer en mi libro. Mi historia quiere decir algo muy humano: no hace falta ser el más rápido ni el más ruidoso para ser valioso; a veces, quien mira despacio es quien mejor comprende.</p>
-<p>Si tú también sientes a veces que el mundo va demasiado rápido, escúchame bien: no hay nada malo en ti. Tu dignidad no depende de parecerte a los demás, ni de hablar, jugar o aprender al mismo ritmo. Cada persona —con TEA o sin él, neurodivergente o neurotípica— merece respeto, paciencia, oportunidades y amor sin condiciones. Eso es, para mí, el humanismo: poner a la persona en el centro, mirarla a los ojos sin juzgarla y construir juntos un bosque donde quepamos todos. Yo te acompaño en mi libro, en mi audiolibro, en mis pictogramas y en mi juego, también en modo calma. ¿Vienes conmigo, a tu ritmo, a buscar las estrellas del arcoíris? 💙♾️</p>
+<div class="rainbow"></div>
+<main>
+<section class="screen" id="libro">
+<h2>📚 Un cuento que enamora</h2>
+<p><strong>OKAPIZO: Cazador de trampas</strong> — el arcoíris desaparece y solo un detective que mira despacio puede resolver el caso. Para que cada niño se quiera tal y como es.</p>
+<figure><img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Okapi_and_son.jpg?width=1000" alt="Una okapi madre junto a su cría" loading="lazy"><figcaption>Foto: Alan Eng, Wikimedia Commons, CC BY 2.0.</figcaption></figure>
+<p><a class="btn" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Comprar el libro en Hotmart</a></p>
 </section>
-<section id="fotos"> <h2>📷 Okapis de verdad, para enamorarse</h2> <p>Así somos en la vida real: terciopelo oscuro, patas rayadas y una mirada dulce que lo dice todo sin hablar. Estas fotos tienen licencia libre y las compartimos con su atribución, gracias a quienes las hicieron. 💙</p> <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Okapi_and_son.jpg?width=1000" alt="Una okapi madre junto a su cría, mirando a la cámara" loading="lazy" style="width:100%;border-radius:18px"><figcaption>Madre e hijo, como en casa. Foto: Alan Eng, <a href="https://commons.wikimedia.org/wiki/File:Okapi_and_son.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 2.0.</figcaption></figure> <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Okapia_johnstoni_-Marwell_Wildlife,_Hampshire,_England-8a.jpg?width=800" alt="Retrato de un okapi con sus grandes orejas y rayas en las patas" loading="lazy" style="width:100%;border-radius:18px"><figcaption>Mis orejas grandes escuchan el bosque. Foto: Charles Miller, <a href="https://commons.wikimedia.org/wiki/File:Okapia_johnstoni_-Marwell_Wildlife,_Hampshire,_England-8a.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 2.0.</figcaption></figure> <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Okapi_licking_her_face.jpg?width=1000" alt="Una okapi limpiándose la cara con su larga lengua" loading="lazy" style="width:100%;border-radius:18px"><figcaption>Mi lengua larga llega hasta mi oreja. Foto: DoctorCondor, <a href="https://commons.wikimedia.org/wiki/File:Okapi_licking_her_face.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0.</figcaption></figure> </section> <section id="libro" class="heart">
-</section><section id="libro" class="heart"><h2>📚💙 Mi libro: un cuento con corazón de padres</h2>
-<p>Este no es un cuento cualquiera. <strong>OKAPIZO: Cazador de trampas (English Edition)</strong> — <em>The Vanishing Rainbow</em> — nació en casa, entre abrazos, noches sin dormir y el amor infinito de un padre médico y una madre terapeuta ocupacional por su hijo con TEA. Cada página lleva un pedacito de ese corazón: la paciencia de quien espera, la alegría de celebrar cada pequeño avance y la certeza de que ser diferente es una forma maravillosa de brillar.</p>
-<p>Los niños lo aman porque es una aventura de verdad: un detective de rayas de colores, un arcoíris que desaparece, pistas escondidas y un final que les hace decir «¡otra vez!». Y las familias lo guardan como un tesoro, porque entre misterio y misterio, el cuento les susurra lo que todo padre y toda madre necesitan escuchar: <em>tu hijo es perfecto tal y como es</em>.</p>
-<ul>
-<li>🔎 Un misterio emocionante que engancha desde la primera página.</li>
-<li>🌈 Ilustraciones llenas de color suave que los niños querrán mirar una y otra vez.</li>
-<li>💙 Un mensaje de amor, respeto y neurodiversidad que abraza a todas las familias.</li>
-<li>🎮 Incluye mi app/juego como bonus, para seguir la aventura jugando.</li>
-<li>🎧 Y puedes escucharlo en mi audiolibro, aquí mismo, en familia.</li>
-</ul>
-<p>Regálale a tu niño un cuento que le enseñe a quererse tal y como es… y regálate a ti el momento más bonito del día: leerlo juntos. 💙</p>
-<p><a class="btn blue" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">💙 Quiero mi libro en Hotmart</a></p>
-</section>
-<section id="audiolibro">
-<h2>🎧 Mi audiolibro</h2>
-<p>Escucha aquí mi audiolibro, narrado para disfrutar en familia:</p>
+<section class="screen" id="audiolibro">
+<h2>🎧 Escúchalo en familia</h2>
+<p>El audiolibro de OKAPIZO, para la cama, el coche o un momento de calma.</p>
 <audio controls preload="metadata" src="okapizo-audio-comercial-final-emocionante.mp3"></audio>
+<p><a class="btn blue" href="#juego">🎮 Y ahora, a jugar</a></p>
 </section>
-<section id="biografia">
-<h2>💙 La biografía de quienes me crearon</h2>
-<p>Nací del amor inmenso de un padre médico y una madre terapeuta ocupacional por su hijo con TEA: de aprender a mirar el mundo a su ritmo, de celebrar cada pequeño avance como una gran victoria y de convertir la ternura, la paciencia y la imaginación en un refugio donde cada niño puede ser exactamente quien es. Detrás de cada una de mis rayas hay noches de cuentos, abrazos que lo curan todo y la certeza de que las diferencias no son un obstáculo, sino una forma maravillosa de ver el mundo.</p>
-</section>
-<section id="mision">
-<h2>♾️ Mi misión como mascota</h2>
-<p>Mi misión es acompañar a las familias y dar visibilidad al TEA (trastorno del espectro autista) y a la neurodiversidad: invitar a comprender, respetar y querer la diversidad, y dar voz a quienes a veces encuentran el mundo demasiado ruidoso. Mi logo lo cuenta sin palabras: el azul me recuerda la calma, el dorado del símbolo infinito ♾️ celebra que cada mente es única y valiosa, y mis rayas de arcoíris suave abrazan a todos sin hacer ruido. Soy la mascota de un proyecto familiar y divulgativo creado con amor; no soy una mascota oficial ni un símbolo reconocido por ninguna institución.</p>
-</section>
-<section id="familia" class="card"> <h2>💙 Qué ofrecemos como familia TEA real</h2> <p>Somos una familia real: padre médico, madre terapeuta ocupacional e hijo con TEA. No somos una empresa; vivimos el autismo cada día, en casa, en el colegio, en las esperas, en las crisis y en las alegrías pequeñas que para nosotros son enormes. Todo lo que hacemos nace de esa experiencia vivida, con amor y con la honestidad de decir que estamos en formación y buscando revisión profesional.</p> <ul> <li>👨‍👧 <strong>Experiencia de padre, de verdad:</strong> compartimos lo que aprendemos conviviendo con nuestros niños: mirar a su ritmo, anticipar, calmar, celebrar cada avance y no rendirnos nunca. Sin teorías frías: vida real de familia TEA.</li> <li>📚 <strong>Un libro con corazón:</strong> <em>OKAPIZO: Cazador de trampas</em>, un cuento de misterio para que los niños amen leer y se vean reflejados en un héroe que siente el mundo de otra manera. <a href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">Verlo en Hotmart</a>.</li> <li>🎧 <strong>Un audiolibro para escuchar en familia:</strong> para el coche, la cama o los momentos de calma, <a href="#audiolibro">aquí mismo en la página</a>.</li> <li>🎮 <strong>Un juego fácil y divertido:</strong> atrapar estrellas con OKAPIZO, pensado para jugar sin frustrarse y con mucha alegría. <a href="#app">Jugar ahora</a>.</li> <li>🖼️ <strong>Pictogramas descargables gratis:</strong> tarjetas para comunicar el día a día en casa o en clase. <a href="#pictogramas">Descargarlos</a>.</li> <li>🤝 <strong>Comunidad:</strong> un rincón para familias TEA que se sienten solas: aquí nadie juzga, todos aprendemos de todos y cada niño es bienvenido tal y como es. Ven a vernos también en <a href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">Google Sites</a> y cuéntanos tu historia.</li> </ul> <p>Esto es lo que ofrecemos: no promesas milagro, sino compañía, cuentos, juego y el abrazo de una familia que entiende lo que vives porque también lo vive. 💙♾️</p> </section> <section id="objetivos" class="heart"> <h2>🧭 Misión, visión y objetivos claros</h2> <p><strong>Nuestra misión:</strong> acompañar a las familias TEA con cuentos, juego, pictogramas y comunidad, desde la experiencia real de un padre, para que ningún niño ni ninguna familia se sienta sola ni incomprendida.</p> <p><strong>Nuestra visión:</strong> un mundo tranquilo y amable donde cada mente neurodivergente sea respetada y celebrada tal y como es, y donde pedir ayuda sea fácil y sin vergüenza. ♾️</p> <p><strong>Nuestros objetivos, claros y paso a paso:</strong></p> <ul> <li>📚 Que más niños amen leer y se vean como héroes de su propio cuento.</li> <li>🖼️ Crear materiales visuales sencillos y gratuitos, como nuestros pictogramas, y mejorarlos con revisión profesional.</li> <li>🎮 Ofrecer juego fácil y sin frustración que invite a compartir en familia.</li> <li>🤝 Hacer comunidad entre familias TEA: escuchar, compartir ideas y celebrar avances.</li> <li>💙 Dar visibilidad al autismo con respeto, sin lástima y sin promesas milagro.</li> </ul> <h3>💡 Orientación real: ideas y soluciones que nos ayudan en casa</h3> <ul> <li>🗓️ <strong>Anticipar:</strong> contar antes qué va a pasar, con pictogramas o dibujos, baja mucho la ansiedad.</li> <li>🔇 <strong>Calma sensorial:</strong> un rincón tranquilo, bajar luces y ruidos, y avisar antes de los sonidos fuertes.</li> <li>⏳ <strong>Esperas con apoyo visual:</strong> temporizadores, cuentas atrás y una actividad breve mientras se espera.</li> <li>🗣️ <strong>Comunicar a su manera:</strong> pictogramas, gestos, palabras o tecnología: toda comunicación vale.</li> <li>🎉 <strong>Celebrar lo pequeño:</strong> cada avance, por mínimo que parezca, es una victoria de toda la familia.</li> <li>🆘 <strong>Pedir ayuda pronto:</strong> hablar con el colegio, asociaciones de familias y profesionales ante cualquier duda.</li> </ul> <p><em>Importante: compartimos experiencia e ideas de familia, pero no sustituimos la terapia ni el consejo profesional. Somos un equipo en formación, buscamos revisión profesional de nuestros materiales y recomendamos siempre acudir a profesionales sanitarios, educativos y terapéuticos cualificados para cada niño.</em></p> </section> <section id="app">
-</section><section id="objetivos" class="heart"> <h2>🧭 Misión, visión y objetivos claros</h2> <p><strong>Nuestra misión:</strong> acompañar a las familias TEA con cuentos, juego, pictogramas y comunidad, desde la experiencia real de un padre, para que ningún niño ni ninguna familia se sienta sola ni incomprendida.</p> <p><strong>Nuestra visión:</strong> un mundo tranquilo y amable donde cada mente neurodivergente sea respetada y celebrada tal y como es, y donde pedir ayuda sea fácil y sin vergüenza. ♾️</p> <p><strong>Nuestros objetivos, claros y paso a paso:</strong></p> <ul> <li>📚 Que más niños amen leer y se vean como héroes de su propio cuento.</li> <li>🖼️ Crear materiales visuales sencillos y gratuitos, como nuestros pictogramas, y mejorarlos con revisión profesional.</li> <li>🎮 Ofrecer juego fácil y sin frustración que invite a compartir en familia.</li> <li>🤝 Hacer comunidad entre familias TEA: escuchar, compartir ideas y celebrar avances.</li> <li>💙 Dar visibilidad al autismo con respeto, sin lástima y sin promesas milagro.</li> </ul> <h3>💡 Orientación real: ideas y soluciones que nos ayudan en casa</h3> <ul> <li>🗓️ <strong>Anticipar:</strong> contar antes qué va a pasar, con pictogramas o dibujos, baja mucho la ansiedad.</li> <li>🔇 <strong>Calma sensorial:</strong> un rincón tranquilo, bajar luces y ruidos, y avisar antes de los sonidos fuertes.</li> <li>⏳ <strong>Esperas con apoyo visual:</strong> temporizadores, cuentas atrás y una actividad breve mientras se espera.</li> <li>🗣️ <strong>Comunicar a su manera:</strong> pictogramas, gestos, palabras o tecnología: toda comunicación vale.</li> <li>🎉 <strong>Celebrar lo pequeño:</strong> cada avance, por mínimo que parezca, es una victoria de toda la familia.</li> <li>🆘 <strong>Pedir ayuda pronto:</strong> hablar con el colegio, asociaciones de familias y profesionales ante cualquier duda.</li> </ul> <p><em>Importante: compartimos experiencia e ideas de familia, pero no sustituimos la terapia ni el consejo profesional. Somos un equipo en formación, buscamos revisión profesional de nuestros materiales y recomendamos siempre acudir a profesionales sanitarios, educativos y terapéuticos cualificados para cada niño.</em></p> </section> <section id="app"><h2>🎮 Mi app final: ¡atrapa las estrellas!</h2>
-</section><section id="app"><h2>🎮 Mi app final: ¡atrapa las estrellas!</h2><p>¡Es muy fácil! Pulsa <strong>Jugar</strong> y toca las estrellas que caen antes de que lleguen al suelo. La estrella dorada 🌟 vale 5 puntos y te da 3 segundos extra. Cada 10 estrellas subes de nivel y mi arcoíris suave se llena de colores. ¡A ver cuántas atrapas en 60 segundos!</p>
+<section class="screen" id="juego">
+<h2>🎮 Atrapa las estrellas</h2>
+<p>Toca las estrellas que caen. Con <strong>🌿 Modo calma</strong>: sin prisa, sin cuenta atrás y con sonidos suaves, pensado para personas neurodivergentes.</p>
 <div id="hud"><span>⭐ Puntos: <b id="score">0</b></span><span>⏱️ Tiempo: <b id="time">60</b></span><span>🌈 Nivel: <b id="level">1</b></span><span>🏆 Récord: <b id="best">0</b></span></div>
 <div id="rainbow"><div id="rainbowFill"></div></div>
 <div id="game"><div id="okapizo">🦓🌈</div></div>
-<p id="msg">¿Listo? ¡Pulsa Jugar y atrapa las estrellas! ⭐</p>
-<p style="text-align:center"><button class="big" id="playBtn" onclick="startGame()">▶️ Jugar</button> <button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button></p>
-<p style="text-align:center"><button onclick="move(-60)">⬅️</button><button onclick="move(60)">➡️</button></p>
+<p id="msg">¿Listo? Pulsa Jugar ⭐</p>
+<p><button class="big" id="playBtn" onclick="startGame()">▶️ Jugar</button> <button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button></p>
 </section>
-<section id="juguetes" class="heart"> <h2>🧸 Juguetes OKAPIZO: preventa en anticipación, sin cobrar</h2> <p>Estamos preparando, con mucha ilusión, los primeros juguetes de OKAPIZO para jugar en calma, estimular sin agobiar y acompañar el día a día de los niños neurodivergentes y de todos los niños.</p> <ul> <li>💪 <strong>Duraderos como objetivo:</strong> queremos juguetes resistentes, seguros y pensados para durar, no de usar y tirar.</li> <li>🏭 <strong>Buscamos fabricante especialista:</strong> estamos buscando un fabricante especialista en juguetes infantiles seguros; todavía no afirmamos tenerlo ni anunciamos ningún fabricante concreto.</li> <li>🌿 <strong>Sin orgánico falso:</strong> no diremos que algo es orgánico, ecológico o natural si no está certificado y comprobado. Transparencia siempre.</li> <li>💙 <strong>Sin cobrar por anticipado:</strong> esta es solo una anticipación para conocer vuestro interés. No pedimos dinero, ni reserva pagada, ni datos de pago. Cuando existan, contaremos precios, materiales y seguridad con total claridad antes de vender nada.</li> </ul> <p>Si te gustaría que te avisemos cuando estén listos, ven a nuestra comunidad en <a href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">Google Sites</a> y cuéntanos qué juguete sueña tu niño. Tu idea nos ayuda a hacerlo bien. 🦓🌈</p> </section> <section id="pictogramas"> </section><section id="pictogramas"></section><section id="pictogramas"><h2>🖼️ Mis pictogramas descargables</h2> <p>He preparado una lámina de pictogramas con mi carita para ayudar a comunicar el día a día: <strong>leer, escuchar, jugar, respirar, ayuda, esperar, sí y gracias</strong>. Descárgala gratis, imprímela, recorta cada tarjeta y úsala en casa o en clase, a tu ritmo y sin prisa. 💙</p> <p><img src="pictogramas-okapizo.svg" alt="Lámina de pictogramas de OKAPIZO: leer, escuchar, jugar, respirar, ayuda, esperar, sí y gracias" style="width:100%;border-radius:18px;border:2px solid #a8d3f0"></p> <p><a class="btn" href="pictogramas-okapizo.svg" download="pictogramas-okapizo.svg">⬇️ Descargar pictogramas (SVG)</a> <a class="btn blue" href="logo-okapizo.svg" download="logo-okapizo.svg">⬇️ Descargar mi logo (SVG)</a></p> <p><em>Transparencia: somos una familia real (padre médico, madre terapeuta ocupacional e hijo con TEA), un equipo en formación que busca revisión profesional de estos materiales, sin afirmar años de experiencia ni un equipo más amplio, y los pictogramas no son material oficial ni validado por ninguna institución. Si eres profesional y quieres ayudarnos a mejorarlos, ¡te recibimos con los brazos abiertos!</em></p> </section> <section class="card">
-</section><section class="card"><section id="pictogramas"><h2>🖼️ Mis pictogramas descargables</h2><p>He preparado una lámina de pictogramas con mi carita para ayudar a comunicar el día a día: <strong>leer, escuchar, jugar, respirar, ayuda, esperar, sí y gracias</strong>. Descárgala gratis, imprímela, recorta cada tarjeta y úsala en casa o en clase, a tu ritmo y sin prisa. 💙</p><p><img src="pictogramas-okapizo.svg" alt="Lámina de pictogramas de OKAPIZO: leer, escuchar, jugar, respirar, ayuda, esperar, sí y gracias" style="width:100%;border-radius:18px;border:2px solid #a8d3f0"></p><p><a class="btn" href="pictogramas-okapizo.svg" download="pictogramas-okapizo.svg">⬇️ Descargar pictogramas (SVG)</a> <a class="btn blue" href="logo-okapizo.svg" download="logo-okapizo.svg">⬇️ Descargar mi logo (SVG)</a></p><p><em>Transparencia: somos una familia real (padre médico, madre terapeuta ocupacional e hijo con TEA), un equipo en formación que busca revisión profesional de estos materiales, sin afirmar años de experiencia ni un equipo más amplio, y los pictogramas no son material oficial ni validado por ninguna institución.</em></p></section><section class="card"><h2>🔗 Más de mí</h2>
-<p>Visita también mi página en <a href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">Google Sites: sites.google.com/view/okapizo</a>.</p>
+<section class="screen" id="familia">
+<h2>💙 Una familia TEA real</h2>
+<p>Soy un okapi de verdad, de la selva de Ituri. Esta familia me soñó para acompañar a niños y familias neurodivergentes con cuentos, juego, pictogramas y comunidad. Sin promesas milagro y sin sustituir la terapia profesional: solo amor, respeto y calma. ♾️</p>
+<p><a class="btn" href="pictogramas-okapizo.svg" download="pictogramas-okapizo.svg">🖼️ Pictogramas gratis</a>
+<a class="btn blue" href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">🤝 Comunidad</a></p>
+<p><span class="btn soon" aria-disabled="true">💚 GoFundMe · próximamente</span></p>
+<p>Juguetes duraderos en preparación, buscando fabricante especialista, sin cobrar por anticipado y sin orgánico falso. 🧸</p>
 </section>
 </main>
-<div class="softrainbow"></div>
+<div class="rainbow"></div>
 <footer>
 <div class="infinity">♾️</div>
-<p>OKAPIZO · <a href="https://okapizo.com">okapizo.com</a></p>
-<p>Proyecto familiar creado con amor por un padre médico y una madre terapeuta ocupacional, padres de un hijo con TEA. 💙</p>
+<p>OKAPIZO · <a href="https://okapizo.com">okapizo.com</a> · Proyecto familiar en formación, buscando revisión profesional. No es mascota oficial ni símbolo reconocido.</p>
 </footer>
 <script>
 const game=document.getElementById('game'),ok=document.getElementById('okapizo'),msg=document.getElementById('msg');
 let score=0,time=60,level=1,playing=false,calm=false,x=40,spawnTimer=null,clockTimer=null,audioCtx=null;
 let best=+(localStorage.getItem('okapizoBest')||0);document.getElementById('best').textContent=best;
-const cheers=['¡Muy bien! 🎉','¡Esa es mía! ⭐','¡Qué rápido! 💨','¡Genial, detective! 🔎','¡Sigue así! 🌈','¡Increíble! ✨'];
+const cheers=['¡Muy bien! 🎉','¡Esa es mía! ⭐','¡Genial, detective! 🔎','¡Sigue así! 🌈','¡Increíble! ✨'];
 function beep(f){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.value=calm?.035:.12;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);o.stop(audioCtx.currentTime+.25)}catch(e){}}
-function move(d){x=Math.max(0,Math.min(game.clientWidth-90,x+d));ok.style.left=x+'px'}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-60);if(e.key==='ArrowRight')move(60)});
-function update(){document.getElementById('score').textContent=score;document.getElementById('time').textContent=time;document.getElementById('level').textContent=level;document.getElementById('rainbowFill').style.width=Math.min(100,(score%50)*2)+'%';if(score>best){best=score;localStorage.setItem('okapizoBest',best);document.getElementById('best').textContent=best}}
-function spawnStar(){
- if(!playing)return;
- const golden=Math.random()<.15;
- const s=document.createElement('button');s.className='star';s.textContent=golden?'🌟':'⭐';s.setAttribute('aria-label','Atrapar estrella');
- const left=Math.random()*(game.clientWidth-70);s.style.left=left+'px';s.style.top='-60px';game.appendChild(s);
- let y=-60;const speed=calm?.55+Math.random()*.35:1.6+level*.45+Math.random()*1.4;
- const fall=setInterval(()=>{y+=speed;s.style.top=y+'px';if(y>game.clientHeight-70){clearInterval(fall);s.remove();if(playing)msg.textContent='¡Casi! La próxima es tuya 💪'}},20);
- s.onclick=()=>{if(!playing)return;clearInterval(fall);const pts=golden?5:1;score+=pts;if(golden)time+=3;
-  const p=document.createElement('div');p.className='pop';p.textContent='+'+pts+(golden?' ⏱️+3':'');p.style.left=left+'px';p.style.top=y+'px';game.appendChild(p);setTimeout(()=>p.remove(),800);
-  ok.style.left=Math.max(0,Math.min(game.clientWidth-90,left))+'px';x=parseInt(ok.style.left);
-  beep(golden?990:620+Math.random()*220);
-  const newLevel=1+Math.floor(score/10);
-  if(newLevel>level){level=newLevel;msg.textContent='🌈 ¡Nivel '+level+'! ¡Mi arcoíris brilla más!';beep(880)}else{msg.textContent=cheers[Math.floor(Math.random()*cheers.length)]}
-  s.remove();update()};
-}
-function startGame(){
- score=0;time=60;level=1;playing=true;update();
- game.querySelectorAll('.star,.pop').forEach(e=>e.remove());
- document.getElementById('playBtn').textContent='🔄 Otra vez';
- msg.textContent='¡A atrapar estrellas! ⭐⭐⭐';beep(523);
- clearInterval(spawnTimer);clearInterval(clockTimer);
- spawnStar();spawnStar();
- spawnTimer=setInterval(spawnStar,calm?1900:Math.max(450,1100-level*90));
- clockTimer=setInterval(()=>{if(calm){document.getElementById('time').textContent='∞';return}time--;update();if(time<=5&&time>0)beep(440);if(time<=0)endGame()},1000);
-}
-function endGame(){
- playing=false;clearInterval(spawnTimer);clearInterval(clockTimer);
- game.querySelectorAll('.star').forEach(e=>e.remove());
- msg.textContent='🎉 ¡Fin! Has atrapado '+score+' puntos. '+(score>=30?'¡Eres un súper detective del arcoíris! 🌈🏆':score>=15?'¡Qué bien lo has hecho! ⭐':'¡Buen intento! Pulsa Otra vez y a por más 💪');
- beep(784);setTimeout(()=>beep(988),180);update();
-}
+function update(){document.getElementById('score').textContent=score;document.getElementById('time').textContent=calm?'∞':time;document.getElementById('level').textContent=level;document.getElementById('rainbowFill').style.width=Math.min(100,(score%50)*2)+'%';if(score>best){best=score;localStorage.setItem('okapizoBest',best);document.getElementById('best').textContent=best}}
+function spawnStar(){if(!playing)return;const golden=Math.random()<.15;const s=document.createElement('button');s.className='star';s.textContent=golden?'🌟':'⭐';s.setAttribute('aria-label','Atrapar estrella');const left=Math.random()*(game.clientWidth-70);s.style.left=left+'px';s.style.top='-60px';game.appendChild(s);let y=-60;const speed=calm?.55+Math.random()*.35:1.6+level*.45+Math.random()*1.4;const fall=setInterval(()=>{y+=speed;s.style.top=y+'px';if(y>game.clientHeight-70){clearInterval(fall);s.remove();if(playing&&!calm)msg.textContent='¡Casi! La próxima es tuya 💪'}},20);s.onclick=()=>{if(!playing)return;clearInterval(fall);const pts=golden?5:1;score+=pts;if(golden&&!calm)time+=3;ok.style.left=Math.max(0,Math.min(game.clientWidth-90,left))+'px';beep(golden?990:620+Math.random()*220);const nl=1+Math.floor(score/10);if(nl>level){level=nl;msg.textContent='🌈 ¡Nivel '+level+'!'}else{msg.textContent=cheers[Math.floor(Math.random()*cheers.length)]}s.remove();update()}}
+function startGame(){score=0;time=60;level=1;playing=true;update();game.querySelectorAll('.star').forEach(e=>e.remove());document.getElementById('playBtn').textContent='🔄 Otra vez';msg.textContent=calm?'🌿 Sin prisa: respira y toca las estrellas a tu ritmo.':'⭐ ¡A atrapar estrellas!';beep(523);clearInterval(spawnTimer);clearInterval(clockTimer);spawnStar();spawnStar();spawnTimer=setInterval(spawnStar,calm?1900:Math.max(450,1100-level*90));clockTimer=setInterval(()=>{if(calm){document.getElementById('time').textContent='∞';return}time--;update();if(time<=5&&time>0)beep(440);if(time<=0)endGame()},1000)}
+function endGame(){playing=false;clearInterval(spawnTimer);clearInterval(clockTimer);game.querySelectorAll('.star').forEach(e=>e.remove());msg.textContent='🎉 ¡Fin! '+score+' puntos. '+(score>=30?'¡Súper detective del arcoíris! 🌈🏆':score>=15?'¡Qué bien! ⭐':'¡Buen intento! 💪');beep(784);update()}
+function toggleCalm(){calm=!calm;document.getElementById('calmBtn').textContent=calm?'🌿 Modo calma: sí':'🌿 Modo calma: no';msg.textContent=calm?'🌿 Modo calma: sin prisa ni cuenta atrás.':'⭐ Modo normal: 60 segundos.';update();if(playing)startGame()}
 update();
-function toggleCalm(){calm=!calm;document.getElementById('calmBtn').textContent=calm?'🌿 Modo calma: sí':'🌿 Modo calma: no';msg.textContent=calm?'🌿 Modo calma: sin prisa, sin cuenta atrás. Respira y toca las estrellas a tu ritmo.':'⭐ Modo normal: ¡a atrapar estrellas en 60 segundos!';if(calm)document.getElementById('time').textContent='∞';else update()} </script>
-</script></body>
+</script>
+</body>
 </html>
