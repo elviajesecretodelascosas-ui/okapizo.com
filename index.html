@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OKAPIZO — Libro, audiolibro y juegos</title>
-<meta name="description" content="OKAPIZO, el okapi detective creado por una familia real con TEA: libro, audiolibro, tres juegos tranquilos, juguetes sensoriales, tienda y pictogramas gratis.">
+<meta name="description" content="OKAPIZO, el okapi detective creado por una familia real con TEA: libro, audiolibro, Dos juegos en familia, juguetes sensoriales, tienda y pictogramas gratis.">
 <link rel="icon" type="image/svg+xml" href="logo-okapizo.svg">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Segoe UI',Verdana,Geneva,sans-serif;font-size:20px;line-height:1.85;letter-spacing:.01em;background:#f4f8f7;color:#16324a}
@@ -21,14 +21,13 @@ h2{font-size:clamp(1.9rem,6vw,2.7rem)}
 .photo{width:min(720px,100%);border-radius:22px;box-shadow:0 8px 28px rgba(47,93,124,.18)}
 figcaption{font-size:.9rem;color:#5a6b7a;margin-top:8px}
 audio{width:min(640px,100%);margin:18px 0}
-canvas{background:linear-gradient(#e6f0f2,#fffaf0);border:3px solid #5b8db8;border-radius:22px;max-width:100%;height:auto;touch-action:manipulation}
 #msg{font-size:1.25rem;font-weight:700;color:#3d6e96;min-height:1.6em}
 button{font-size:19px;padding:12px 22px;border-radius:999px;border:0;background:#c9a86a;color:#16324a;cursor:pointer;margin:4px;font-weight:700;min-height:54px;min-width:54px}
 button.big{font-size:23px;padding:15px 32px;background:#5b8db8;color:#fff}
 .gamebox{display:none;width:100%}.gamebox.on{display:block}
 #puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(450px,92vw);margin:14px auto}
 .tile{aspect-ratio:1;border-radius:14px;border:3px solid #fff;background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Okapi_and_son.jpg?width=900');background-size:300% 300%;cursor:pointer;padding:0;min-height:0;min-width:0}
-.tile.sel{outline:5px solid #c9a86a}
+.tile.sel{outline:5px solid #c9a86a} #memory{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(480px,94vw);margin:14px auto} .card{aspect-ratio:.85;border-radius:18px;border:3px solid #a8d3f0;background:#5b8db8;color:#fff;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;margin:0} .card img{width:62%;border-radius:999px;background:#fff} .card .emo{font-size:34px;line-height:1.1} .card.done{background:#b5dfb8;border-color:#7fb069;color:#16324a}
 .okapi{background:#fff;border:3px solid #a8d3f0;border-radius:999px;width:84px;height:84px;cursor:pointer;animation:floaty 3s ease-in-out infinite;box-shadow:0 6px 20px rgba(47,93,124,.18);padding:4px}
 .okapi img{width:100%;height:100%;border-radius:999px}
 .okapi:hover{transform:scale(1.12) rotate(-4deg)}
@@ -70,38 +69,22 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 <p><a class="btn blue" href="#juegos">🎮 Y ahora, a jugar</a></p>
 </section>
 <section class="screen" id="juegos">
-<h2>🎮 Tres juegos en familia</h2>
+<h2>🎮 Dos juegos en familia</h2>
 <p>Juegos tranquilos para adultos y niños juntos, a vuestro ritmo, también en móvil. <em>No son terapia y no prometen efectos médicos.</em></p>
-<p><button class="big" onclick="showGame('snake')">🐍 Culebrita</button>
-<button class="big" onclick="showGame('puzzle')">🧩 Rompecabezas</button>
-<button class="big" onclick="showGame('jump')">🌈 Saltar</button></p>
+<p><button class="big" onclick="showGame('puzzle')">🧩 Rompecabezas</button>
+<button class="big" onclick="showGame('memory')">🧠 Memoria emociones</button></p>
 <p><button onclick="setLevel(1)">🌱 Amateur</button><button onclick="setLevel(2)">⭐ Medio</button><button onclick="setLevel(3)">🚀 Avanzado</button>
 <button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button>
 <button onclick="breathe()">🫧 Respira conmigo</button></p>
 <p id="msg">Elige un juego y a divertirse en calma 💙</p>
-<div class="gamebox on" id="box-snake">
-<h3>🐍 La culebrita okapi crece</h3>
-<p>Come estrellas ⭐ y crece. Sin morir: si chocas, sigues jugando. En móvil, desliza el dedo o usa las flechas.</p>
-<canvas id="snake" width="360" height="360" aria-label="Juego de la culebrita okapi"></canvas>
-<p>Puntos: <b id="snakeScore">0</b></p>
-<p><button onclick="startSnake()">▶️ Jugar</button></p>
-<p><button onclick="setDir(0,-1)">⬆️</button><br><button onclick="setDir(-1,0)">⬅️</button><button onclick="setDir(1,0)">➡️</button><br><button onclick="setDir(0,1)">⬇️</button></p>
-</div>
-<div class="gamebox" id="box-puzzle">
+<div class="gamebox on" id="box-puzzle">
 <h3>🧩 Rompecabezas: familia okapi</h3>
 <p>Toca dos piezas para intercambiarlas y completar la foto de la madre okapi con su cría.</p>
 <div id="puzzle" aria-label="Rompecabezas de la familia okapi"></div>
 <p>Movimientos: <b id="moves">0</b></p>
 <p><button onclick="shufflePuzzle()">🔀 Mezclar</button></p>
 </div>
-<div class="gamebox" id="box-jump">
-<h3>🌈 Salta los obstáculos</h3>
-<p>Toca la pantalla, el botón o pulsa espacio para que OKAPIZO salte los troncos.</p>
-<canvas id="jump" width="640" height="260" aria-label="Juego de saltar obstáculos con OKAPIZO"></canvas>
-<p>Puntos: <b id="jumpScore">0</b></p>
-<p><button onclick="startJump()">▶️ Jugar</button> <button class="big" onclick="doJump()">⬆️ Saltar</button></p>
-</div>
-</section>
+<div class="gamebox" id="box-memory"> <h3>🧠 Memoria: caras de OKAPIZO y emociones</h3> <p>Toca dos cartas y encuentra las parejas: alegría, calma, sorpresa, amor, sueño y orgullo. Sin prisa y sin perder: todas las emociones son bienvenidas. 💙</p> <div id="memory" aria-label="Juego de memoria de emociones de OKAPIZO"></div> <p>Parejas: <b id="pairs">0</b> de 6 · Intentos: <b id="tries">0</b></p> <p><button onclick="startMemory()">🔀 Barajar de nuevo</button></p> </div> </section>
 <section class="screen" id="tienda">
 <h2>🛍️ Tienda OKAPIZO</h2>
 <p>Mi cara en tus cosas favoritas, en preventa y <strong>sin cobrar por anticipado</strong>:</p>
@@ -160,27 +143,13 @@ function setLevel(n){level=n;msg.textContent=n===1?'🌱 Nivel amateur: despacio
 function breathe(){let n=0;msg.textContent='🫧 Respira conmigo: inhala despacio…';beep(392);const iv=setInterval(()=>{n++;msg.textContent=n%2?'🫧 Exhala despacio, como soplando una vela…':'🫧 Inhala despacio, como oliendo una flor…';beep(n%2?330:392);if(n>=5){clearInterval(iv);msg.textContent='💙 Muy bien. Cuando quieras, seguimos jugando en calma.'}},3500)}
 function showGame(id){document.querySelectorAll('.gamebox').forEach(b=>b.classList.remove('on'));document.getElementById('box-'+id).classList.add('on')}
 const okImg=new Image();okImg.src='logo-okapizo.svg';
-const sc=document.getElementById('snake'),sx=sc.getContext('2d');let snake,dir,food,snakeTimer=null,snakePts=0;
-function placeFood(){food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*18)}}
-function drawSnake(){sx.fillStyle='#e6f0f2';sx.fillRect(0,0,360,360);sx.font='18px serif';sx.fillText('⭐',food.x*20+1,food.y*20+17);snake.forEach((p,i)=>{sx.fillStyle=i?'#7fb069':'#5b3a29';sx.beginPath();sx.arc(p.x*20+10,p.y*20+10,i?8:10,0,7);sx.fill()});if(okImg.complete)sx.drawImage(okImg,snake[0].x*20-6,snake[0].y*20-6,32,32)}
-function stepSnake(){const h={x:(snake[0].x+dir.x+18)%18,y:(snake[0].y+dir.y+18)%18};snake.unshift(h);if(h.x===food.x&&h.y===food.y){snakePts++;document.getElementById('snakeScore').textContent=snakePts;beep(760);msg.textContent='⭐ ¡Yum! La culebrita okapi crece. Puntos: '+snakePts;placeFood()}else{snake.pop()}drawSnake()}
-function startSnake(){snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}];dir={x:1,y:0};snakePts=0;document.getElementById('snakeScore').textContent=0;placeFood();drawSnake();clearInterval(snakeTimer);snakeTimer=setInterval(stepSnake,calm?380:level===1?300:level===2?210:140);msg.textContent='🐍 ¡A comer estrellas y crecer!'}
-function setDir(x,y){if(dir&&dir.x===-x&&dir.y===-y)return;dir={x,y}}
-let tx=0,ty=0;sc.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});sc.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1)},{passive:true});
 let order=[0,1,2,3,4,5,6,7,8],sel=null,moves=0;
 function drawPuzzle(){const box=document.getElementById('puzzle');box.innerHTML='';order.forEach((v,i)=>{const t=document.createElement('button');t.className='tile'+(sel===i?' sel':'');t.setAttribute('aria-label','Pieza '+(i+1));t.style.backgroundPosition=(v%3*50)+'% '+(Math.floor(v/3)*50)+'%';t.onclick=()=>tapTile(i);box.appendChild(t)})}
 function tapTile(i){if(sel===null){sel=i;drawPuzzle();return}const a=order[sel];order[sel]=order[i];order[i]=a;sel=null;moves++;document.getElementById('moves').textContent=moves;beep(560);drawPuzzle();if(order.every((v,j)=>v===j)){msg.textContent='🎉 ¡Rompecabezas completo! La familia okapi está junta. 💙';beep(880)}}
 function shufflePuzzle(){do{order.sort(()=>Math.random()-.5)}while(order.every((v,j)=>v===j));sel=null;moves=0;document.getElementById('moves').textContent=0;drawPuzzle();msg.textContent='🧩 Toca dos piezas para intercambiarlas.'}
-const jc=document.getElementById('jump'),jx=jc.getContext('2d');let jy=0,vy=0,obs=[],jumpTimer=null,jumpPts=0,jumping=false;
-function drawJump(){jx.fillStyle='#e6f0f2';jx.fillRect(0,0,640,260);jx.fillStyle='#b5dfb8';jx.fillRect(0,215,640,45);if(okImg.complete)jx.drawImage(okImg,55,150-jy,72,72);jx.font='38px serif';obs.forEach(o=>jx.fillText('🪵',o,222))}
-function stepJump(){if(jumping){jy+=vy;vy-=1.1;if(jy<=0){jy=0;jumping=false}}obs=obs.map(o=>o-(calm?2.2:level===1?3.2:level===2?4.6:6.2)).filter(o=>o>-50);if(!obs.length||obs[obs.length-1]<380&&Math.random()<.02)obs.push(640);obs.forEach(o=>{if(o>62&&o<118&&jy<38){jumpPts=0;document.getElementById('jumpScore').textContent=0;msg.textContent='💙 ¡Casi! Respira y vuelve a saltar, sin prisa.';obs=[]}});jumpPts++;if(jumpPts%25===0)document.getElementById('jumpScore').textContent=Math.floor(jumpPts/25);drawJump()}
-function startJump(){jy=0;vy=0;obs=[520];jumpPts=0;document.getElementById('jumpScore').textContent=0;clearInterval(jumpTimer);jumpTimer=setInterval(stepJump,30);msg.textContent='🌈 ¡A saltar troncos!'}
-function doJump(){if(!jumping){jumping=true;vy=calm?11:13;beep(620)}}
-jc.addEventListener('click',doJump);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowUp')setDir(0,-1);if(e.key==='ArrowDown')setDir(0,1);if(e.key==='ArrowLeft')setDir(-1,0);if(e.key==='ArrowRight')setDir(1,0);if(e.key===' '){e.preventDefault();doJump()}});
-const phrases=['💙 ¡Hola! Soy OKAPIZO.','🌈 Tu ritmo es perfecto.','⭐ Cada avance cuenta.','🫧 Respira despacio, yo te acompaño.','🌿 Ser distinto es maravilloso.'];let pi=0;
+const emotions=[['😊','Alegría'],['🌿','Calma'],['😮','Sorpresa'],['💙','Amor'],['😴','Sueño'],['⭐','Orgullo']];let cards=[],openCard=null,lock=false,pairs=0,tries=0; function startMemory(){cards=[...emotions,...emotions].sort(()=>Math.random()-.5);openCard=null;lock=false;pairs=0;tries=0;document.getElementById('pairs').textContent=0;document.getElementById('tries').textContent=0;const box=document.getElementById('memory');box.innerHTML='';cards.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Carta '+(i+1)+' de memoria');b.innerHTML='<img src="logo-okapizo.svg" alt=""><span>?</span>';b.onclick=()=>flipCard(b,i);box.appendChild(b)});msg.textContent='🧠 Toca dos cartas y encuentra las emociones de OKAPIZO.'} function flipCard(b,i){if(lock||b.classList.contains('done')||openCard===b)return;const c=cards[i];b.innerHTML='<img src="logo-okapizo.svg" alt=""><span class="emo">'+c[0]+'</span><span>'+c[1]+'</span>';beep(600);if(!openCard){openCard=b;openCard.dataset.i=i;return}tries++;document.getElementById('tries').textContent=tries;const first=openCard;openCard=null;if(cards[first.dataset.i][1]===c[1]){first.classList.add('done');b.classList.add('done');pairs++;document.getElementById('pairs').textContent=pairs;beep(880);msg.textContent=pairs===6?'🎉 ¡Todas las emociones encontradas! OKAPIZO está orgulloso de ti. 💙':'💙 ¡Pareja de '+c[1].toLowerCase()+'! Muy bien.'}else{lock=true;msg.textContent='🌿 Sin prisa: respira y prueba otra vez.';setTimeout(()=>{first.innerHTML='<img src="logo-okapizo.svg" alt=""><span>?</span>';b.innerHTML='<img src="logo-okapizo.svg" alt=""><span>?</span>';lock=false},calm?1600:1100)}}const phrases=['💙 ¡Hola! Soy OKAPIZO.','🌈 Tu ritmo es perfecto.','⭐ Cada avance cuenta.','🫧 Respira despacio, yo te acompaño.','🌿 Ser distinto es maravilloso.'];let pi=0;
 document.querySelectorAll('section.screen').forEach(s=>{const b=document.createElement('button');b.className='okapi';b.innerHTML='<img src="logo-okapizo.svg" alt="OKAPIZO">';b.setAttribute('aria-label','Toca a OKAPIZO');b.onclick=()=>{msg.textContent=phrases[pi++%phrases.length];beep(660);b.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(8deg)'},{transform:'scale(1)'}],{duration:450})};s.prepend(b)});
-drawPuzzle();drawJump();
+drawPuzzle();startMemory();
 </script>
 </body>
 </html>
