@@ -15,10 +15,19 @@ section{margin:34px 0}h2{color:#0a4d27;border-bottom:3px solid #f4c542;padding-b
 .btn{display:inline-block;background:#f4c542;color:#12351f;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;margin:6px 6px 6px 0}
 .btn.green{background:#0a7a3d;color:#fff}audio{width:100%;margin-top:8px}
 .card{background:#fffdf4;border:2px solid #f4c542;border-radius:18px;padding:20px}
-#game{position:relative;height:400px;background:linear-gradient(#dff6ff,#fff);border-radius:18px;overflow:hidden;border:3px solid #0a7a3d}
-#okapizo{position:absolute;left:30px;bottom:26px;font-size:60px;transition:left .15s}
-.star{position:absolute;font-size:32px;cursor:pointer;background:none;border:0}
-button{font-size:17px;padding:9px 15px;border-radius:999px;border:0;background:#f4c542;cursor:pointer;margin:4px}
+#hud{display:flex;gap:10px;flex-wrap:wrap;font-size:1.15rem;font-weight:700;margin:10px 0}
+#hud span{background:#fff;border:2px solid #f4c542;border-radius:999px;padding:4px 14px}
+#rainbow{height:16px;background:#eee;border-radius:999px;overflow:hidden;margin:8px 0}
+#rainbowFill{height:100%;width:0%;background:linear-gradient(90deg,#ff595e,#ff924c,#ffca3a,#8ac926,#1982c4,#6a4c93);transition:width .3s}
+#game{position:relative;height:420px;background:linear-gradient(#bde7ff,#fff8ec);border-radius:18px;overflow:hidden;border:3px solid #0a7a3d;touch-action:manipulation}
+#okapizo{position:absolute;left:40%;bottom:14px;font-size:64px;transition:left .12s;z-index:2}
+.star{position:absolute;font-size:46px;cursor:pointer;background:none;border:0;padding:6px;z-index:3;animation:wiggle .5s infinite alternate}
+@keyframes wiggle{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.12)}}
+.pop{position:absolute;font-size:26px;font-weight:700;color:#0a7a3d;z-index:4;pointer-events:none;animation:rise .8s forwards}
+@keyframes rise{to{transform:translateY(-60px);opacity:0}}
+#msg{font-size:1.3rem;font-weight:700;color:#0a4d27;min-height:1.6em;text-align:center}
+button{font-size:19px;padding:12px 20px;border-radius:999px;border:0;background:#f4c542;cursor:pointer;margin:4px;font-weight:700}
+button.big{font-size:24px;padding:16px 34px;background:#0a7a3d;color:#fff}
 footer{background:#07331a;color:#d8f3dc;text-align:center;padding:26px 16px}
 footer a{color:#f4c542}
 </style>
@@ -60,13 +69,14 @@ footer a{color:#f4c542}
 <p>Mi misión es acompañar a las familias y dar visibilidad al autismo: invitar a comprender, respetar y querer la diversidad, y dar voz a quienes a veces encuentran el mundo demasiado ruidoso. Soy un personaje de un proyecto familiar y divulgativo creado con amor; no soy una mascota oficial ni un símbolo reconocido por ninguna institución.</p>
 </section>
 <section id="app">
-<h2>🎮 Mi app final: atrapa las estrellas</h2>
-<p>Mi app, ya en esta página: ayúdame a recoger las estrellas del arcoíris. Toca las estrellas y muéveme con los botones.</p>
+<h2>🎮 Mi app final: ¡atrapa las estrellas!</h2>
+<p>¡Es muy fácil! Pulsa <strong>Jugar</strong> y toca las estrellas que caen antes de que lleguen al suelo. La estrella dorada 🌟 vale 5 puntos y te da 3 segundos extra. Cada 10 estrellas subes de nivel y mi arcoíris se llena de colores. ¡A ver cuántas atrapas en 60 segundos!</p>
+<div id="hud"><span>⭐ Puntos: <b id="score">0</b></span><span>⏱️ Tiempo: <b id="time">60</b></span><span>🌈 Nivel: <b id="level">1</b></span><span>🏆 Récord: <b id="best">0</b></span></div>
+<div id="rainbow"><div id="rainbowFill"></div></div>
 <div id="game"><div id="okapizo">🦓🌈</div></div>
-<p>Puntos: <strong id="score">0</strong></p>
-<button onclick="move(-40)">⬅️ Izquierda</button>
-<button onclick="move(40)">Derecha ➡️</button>
-<button onclick="spawn()">⭐ Nueva estrella</button>
+<p id="msg">¿Listo? ¡Pulsa Jugar y atrapa las estrellas! ⭐</p>
+<p style="text-align:center"><button class="big" id="playBtn" onclick="startGame()">▶️ Jugar</button></p>
+<p style="text-align:center"><button onclick="move(-60)">⬅️</button><button onclick="move(60)">➡️</button></p>
 </section>
 <section class="card">
 <h2>🔗 Más de mí</h2>
@@ -78,11 +88,46 @@ footer a{color:#f4c542}
 <p>Proyecto familiar creado con amor por unos padres de niños autistas.</p>
 </footer>
 <script>
-let score=0,x=30;
-const game=document.getElementById('game'),ok=document.getElementById('okapizo');
+const game=document.getElementById('game'),ok=document.getElementById('okapizo'),msg=document.getElementById('msg');
+let score=0,time=60,level=1,playing=false,x=40,spawnTimer=null,clockTimer=null,audioCtx=null;
+let best=+(localStorage.getItem('okapizoBest')||0);document.getElementById('best').textContent=best;
+const cheers=['¡Muy bien! 🎉','¡Esa es mía! ⭐','¡Qué rápido! 💨','¡Genial, detective! 🔎','¡Sigue así! 🌈','¡Increíble! ✨'];
+function beep(f){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);o.stop(audioCtx.currentTime+.25)}catch(e){}}
 function move(d){x=Math.max(0,Math.min(game.clientWidth-90,x+d));ok.style.left=x+'px'}
-function spawn(){const s=document.createElement('button');s.className='star';s.textContent='⭐';s.style.left=Math.random()*(game.clientWidth-50)+'px';s.style.top=Math.random()*300+'px';s.onclick=()=>{score++;document.getElementById('score').textContent=score;s.remove();spawn()};game.appendChild(s)}
-for(let i=0;i<5;i++)spawn();
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-60);if(e.key==='ArrowRight')move(60)});
+function update(){document.getElementById('score').textContent=score;document.getElementById('time').textContent=time;document.getElementById('level').textContent=level;document.getElementById('rainbowFill').style.width=Math.min(100,(score%50)*2)+'%';if(score>best){best=score;localStorage.setItem('okapizoBest',best);document.getElementById('best').textContent=best}}
+function spawnStar(){
+ if(!playing)return;
+ const golden=Math.random()<.15;
+ const s=document.createElement('button');s.className='star';s.textContent=golden?'🌟':'⭐';s.setAttribute('aria-label','Atrapar estrella');
+ const left=Math.random()*(game.clientWidth-70);s.style.left=left+'px';s.style.top='-60px';game.appendChild(s);
+ let y=-60;const speed=1.6+level*.45+Math.random()*1.4;
+ const fall=setInterval(()=>{y+=speed;s.style.top=y+'px';if(y>game.clientHeight-70){clearInterval(fall);s.remove();if(playing)msg.textContent='¡Casi! La próxima es tuya 💪'}},20);
+ s.onclick=()=>{if(!playing)return;clearInterval(fall);const pts=golden?5:1;score+=pts;if(golden)time+=3;
+  const p=document.createElement('div');p.className='pop';p.textContent='+'+pts+(golden?' ⏱️+3':'');p.style.left=left+'px';p.style.top=y+'px';game.appendChild(p);setTimeout(()=>p.remove(),800);
+  ok.style.left=Math.max(0,Math.min(game.clientWidth-90,left))+'px';x=parseInt(ok.style.left);
+  beep(golden?990:620+Math.random()*220);
+  const newLevel=1+Math.floor(score/10);
+  if(newLevel>level){level=newLevel;msg.textContent='🌈 ¡Nivel '+level+'! ¡Mi arcoíris brilla más!';beep(880)}else{msg.textContent=cheers[Math.floor(Math.random()*cheers.length)]}
+  s.remove();update()};
+}
+function startGame(){
+ score=0;time=60;level=1;playing=true;update();
+ game.querySelectorAll('.star,.pop').forEach(e=>e.remove());
+ document.getElementById('playBtn').textContent='🔄 Otra vez';
+ msg.textContent='¡A atrapar estrellas! ⭐⭐⭐';beep(523);
+ clearInterval(spawnTimer);clearInterval(clockTimer);
+ spawnStar();spawnStar();
+ spawnTimer=setInterval(spawnStar,Math.max(450,1100-level*90));
+ clockTimer=setInterval(()=>{time--;update();if(time<=5&&time>0)beep(440);if(time<=0)endGame()},1000);
+}
+function endGame(){
+ playing=false;clearInterval(spawnTimer);clearInterval(clockTimer);
+ game.querySelectorAll('.star').forEach(e=>e.remove());
+ msg.textContent='🎉 ¡Fin! Has atrapado '+score+' puntos. '+(score>=30?'¡Eres un súper detective del arcoíris! 🌈🏆':score>=15?'¡Qué bien lo has hecho! ⭐':'¡Buen intento! Pulsa Otra vez y a por más 💪');
+ beep(784);setTimeout(()=>beep(988),180);update();
+}
+update();
 </script>
 </body>
 </html>
