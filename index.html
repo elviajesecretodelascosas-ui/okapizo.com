@@ -37,7 +37,7 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 </style>
 </head>
 <body>
-<header class="screen hero">
+<header class="screen hero"> <p aria-label="Idiomas">🌐 <button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button><button onclick="setLang('pt')">PT</button><button onclick="setLang('fr')">FR</button><button onclick="setLang('it')">IT</button></p>
 <img class="logo" src="logo-okapizo.svg?v=3" alt="Logo de OKAPIZO, okapi sonriente con infinito dorado sobre azul">
 <h1>OKAPIZO</h1>
 <p>¡Bienvenidos a casa! ♾️ Soy OKAPIZO, el okapi detective que ve pistas que otros no ven.<br>Creado con amor por una familia real con un hijo con TEA. Aquí leemos, escuchamos, jugamos y nos queremos tal y como somos. 💙♾️</p>
@@ -47,7 +47,7 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 <a class="btn blue" href="#juguetes">🧸 Juguetes</a>
 <a class="btn blue" href="#tienda">🛍️ Tienda</a>
 <span class="btn soon" aria-disabled="true">💚 GoFundMe · próximamente</span></p>
-<p><button class="big" onclick="welcome()">🔊 Escuchar bienvenida</button></p> <p aria-label="Idiomas">🌐 <button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button><button onclick="setLang('pt')">PT</button><button onclick="setLang('fr')">FR</button><button onclick="setLang('it')">IT</button></p>
+<p><button class="big" onclick="welcome()">🔊 Escuchar bienvenida</button> <button class="big" id="musicBtn" onclick="toggleMusic()">🎵 Música calma para padres</button></p> <p aria-label="Idiomas">🌐 <button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button><button onclick="setLang('pt')">PT</button><button onclick="setLang('fr')">FR</button><button onclick="setLang('it')">IT</button></p>
 </header>
 <div class="rainbow"></div>
 <main>
@@ -136,7 +136,7 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 const msg=document.getElementById('msg');let calm=false,level=1,audioCtx=null;
 function beep(f){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.value=calm?.035:.1;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);o.stop(audioCtx.currentTime+.25)}catch(e){}}
 function welcome(){try{const W={es:['¡Hola! Soy OKAPIZO, el okapi detective. Bienvenidos a mi casa: aquí leemos, escuchamos, jugamos en calma y nos queremos tal y como somos.','es-ES'],en:['Hello! I am OKAPIZO, the okapi detective. Welcome to my home: here we read, listen, play calmly and love ourselves just as we are.','en-GB'],pt:['Olá! Eu sou o OKAPIZO, o okapi detetive. Bem-vindos à minha casa: aqui lemos, ouvimos, brincamos com calma e amamo-nos tal como somos.','pt-PT'],fr:['Bonjour ! Je suis OKAPIZO, l’okapi détective. Bienvenue chez moi : ici nous lisons, écoutons, jouons calmement et nous nous aimons tels que nous sommes.','fr-FR'],it:['Ciao! Sono OKAPIZO, l’okapi detective. Benvenuti a casa mia: qui leggiamo, ascoltiamo, giochiamo con calma e ci amiamo così come siamo.','it-IT']};const w=W[typeof lang!=='undefined'?lang:'es']||W.es;const u=new SpeechSynthesisUtterance(w[0]);u.lang=w[1];u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function toggleCalm(){calm=!calm;document.getElementById('calmBtn').textContent=calm?'🌿 Modo calma: sí':'🌿 Modo calma: no';msg.textContent=calm?'🌿 Modo calma: todo más despacio, sin prisa.':'⭐ Modo normal.'}
+let musicTimer=null,musicOn=false;function toggleMusic(){const btn=document.getElementById('musicBtn');if(musicOn){clearInterval(musicTimer);musicOn=false;btn.textContent='🎵 Música calma para padres';return}musicOn=true;btn.textContent='⏸️ Parar música calma';const notes=[262,330,392,494,392,330];let i=0;const play=()=>{try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.06,audioCtx.currentTime+.4);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.4);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+2.5)}catch(e){}};play();musicTimer=setInterval(play,2400)} function toggleCalm(){calm=!calm;document.getElementById('calmBtn').textContent=calm?'🌿 Modo calma: sí':'🌿 Modo calma: no';msg.textContent=calm?'🌿 Modo calma: todo más despacio, sin prisa.':'⭐ Modo normal.'}
 function setLevel(n){level=n;msg.textContent=n===1?'🌱 Nivel amateur: despacio y sin prisa.':n===2?'⭐ Nivel medio: un poquito más rápido.':'🚀 Nivel avanzado: ¡a por todas, en calma!'}
 function breathe(){let n=0;msg.textContent='🫧 Respira conmigo: inhala despacio…';beep(392);const iv=setInterval(()=>{n++;msg.textContent=n%2?'🫧 Exhala despacio, como soplando una vela…':'🫧 Inhala despacio, como oliendo una flor…';beep(n%2?330:392);if(n>=5){clearInterval(iv);msg.textContent='💙 Muy bien. Cuando quieras, seguimos jugando en calma.'}},3500)}
 function showGame(id){document.querySelectorAll('.gamebox').forEach(b=>b.classList.remove('on'));document.getElementById('box-'+id).classList.add('on')}
