@@ -21,7 +21,7 @@ h2{font-size:clamp(1.9rem,6vw,2.7rem)}
 .photo{width:min(720px,100%);border-radius:22px;box-shadow:0 8px 28px rgba(47,93,124,.18)}
 figcaption{font-size:.9rem;color:#5a6b7a;margin-top:8px}
 audio{width:min(640px,100%);margin:18px 0}
-canvas{background:linear-gradient(#e6f0f2,#fffaf0);border:3px solid #5b8db8;border-radius:22px;max-width:100%;touch-action:manipulation}
+canvas{background:linear-gradient(#e6f0f2,#fffaf0);border:3px solid #5b8db8;border-radius:22px;max-width:100%;height:auto;touch-action:manipulation}button{min-height:54px;min-width:54px}
 #msg{font-size:1.25rem;font-weight:700;color:#3d6e96;min-height:1.6em}
 button{font-size:19px;padding:12px 22px;border-radius:999px;border:0;background:#c9a86a;color:#16324a;cursor:pointer;margin:4px;font-weight:700}
 button.big{font-size:23px;padding:15px 32px;background:#5b8db8;color:#fff}
@@ -46,7 +46,7 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 </header>
 <div class="rainbow"></div>
 <main>
-<section class="screen" id="intro"> <h2>🦓 ¡Hola! Soy OKAPIZO</h2> <p>Soy un okapi de verdad, tímido y sensible, de la selva de Ituri. Una familia real con un hijo con TEA me soñó con rayas de arcoíris suave para acompañar a niños y familias neurodivergentes.</p> <p><strong>Mi misión:</strong> que cada niño se quiera tal y como es, y que ninguna familia se sienta sola. Lo hacemos con cuentos, audiolibro, juegos en calma, pictogramas y comunidad, sin promesas milagro y sin sustituir la terapia profesional. 💙♾️</p> <p><button class="big" onclick="welcome()">🔊 Escuchar bienvenida</button></p> </section> <section class="screen" id="libro">
+<section class="screen" id="intro"> <h2>🌈 ¡Hola! Soy OKAPIZO</h2> <p>Soy un okapi de verdad, tímido y sensible, de la selva de Ituri. Una familia real con un hijo con TEA me soñó con rayas de arcoíris suave para acompañar a niños y familias neurodivergentes.</p> <p><strong>Mi misión:</strong> que cada niño se quiera tal y como es, y que ninguna familia se sienta sola. Lo hacemos con cuentos, audiolibro, juegos en calma, pictogramas y comunidad, sin promesas milagro y sin sustituir la terapia profesional. 💙♾️</p> <p><button class="big" onclick="welcome()">🔊 Escuchar bienvenida</button></p> </section> <section class="screen" id="libro">
 </section><section class="screen" id="libro"><h2>📚 Un cuento que enamora</h2>
 <p><strong>OKAPIZO: Cazador de trampas</strong> — el arcoíris desaparece y solo un detective que mira despacio puede resolver el caso. Para que cada niño se quiera tal y como es.</p>
 <figure><img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Okapi_and_son.jpg?width=1000" alt="Una okapi madre junto a su cría" loading="lazy"><figcaption>Foto: Alan Eng, Wikimedia Commons, CC BY 2.0.</figcaption></figure>
@@ -63,7 +63,7 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 <p>Juegos tranquilos para adultos y niños juntos, a vuestro ritmo. <em>No son terapia y no prometen efectos médicos.</em></p>
 <p><button class="big" onclick="showGame('snake')">🐍 Culebrita</button>
 <button class="big" onclick="showGame('puzzle')">🧩 Rompecabezas</button>
-<button class="big" onclick="showGame('jump')">🦓 Saltar</button>
+<button class="big" onclick="showGame('jump')">🌈 Saltar</button>
 <button onclick="setLevel(1)">🌱 Amateur</button><button onclick="setLevel(2)">⭐ Medio</button><button onclick="setLevel(3)">🚀 Avanzado</button><button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button>
 <button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button><button onclick="breathe()">🫧 Respira conmigo</button></p>
 <p id="msg">Elige un juego y a divertirse en calma 💙</p>
@@ -83,7 +83,7 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 <p><button onclick="shufflePuzzle()">🔀 Mezclar</button></p>
 </div>
 <div class="gamebox" id="box-jump">
-<h3>🦓 Salta los obstáculos</h3>
+<h3>🌈 Salta los obstáculos</h3>
 <p>Toca el botón o pulsa espacio para saltar los troncos. Sin prisa: en modo calma todo va más despacio.</p>
 <canvas id="jump" width="640" height="260" aria-label="Juego de saltar obstáculos con OKAPIZO"></canvas>
 <p>Puntos: <b id="jumpScore">0</b></p>
@@ -135,7 +135,7 @@ function showGame(id){document.querySelectorAll('.gamebox').forEach(b=>b.classLi
 /* Culebrita */
 const sc=document.getElementById('snake'),sx=sc.getContext('2d');let snake,dir,food,snakeTimer=null,snakePts=0;
 function placeFood(){food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*18)}}
-function drawSnake(){sx.fillStyle='#e6f0f2';sx.fillRect(0,0,360,360);sx.font='18px serif';sx.fillText('⭐',food.x*20+1,food.y*20+17);snake.forEach((p,i)=>{sx.fillStyle=i?'#7fb069':'#5b3a29';sx.beginPath();sx.arc(p.x*20+10,p.y*20+10,i?8:10,0,7);sx.fill();if(!i){sx.font='16px serif';sx.fillText('🦓',p.x*20+1,p.y*20+16)}})}
+function drawSnake(){sx.fillStyle='#e6f0f2';sx.fillRect(0,0,360,360);sx.font='18px serif';sx.fillText('⭐',food.x*20+1,food.y*20+17);snake.forEach((p,i)=>{sx.fillStyle=i?'#7fb069':'#5b3a29';sx.beginPath();sx.arc(p.x*20+10,p.y*20+10,i?8:10,0,7);sx.fill();if(!i){sx.font='16px serif';sx.fillText('🌈',p.x*20+1,p.y*20+16)}})}
 function stepSnake(){const h={x:(snake[0].x+dir.x+18)%18,y:(snake[0].y+dir.y+18)%18};snake.unshift(h);if(h.x===food.x&&h.y===food.y){snakePts++;document.getElementById('snakeScore').textContent=snakePts;beep(760);msg.textContent='⭐ ¡Yum! La culebrita okapi crece. Puntos: '+snakePts;placeFood()}else{snake.pop()}drawSnake()}
 function startSnake(){snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}];dir={x:1,y:0};snakePts=0;document.getElementById('snakeScore').textContent=0;placeFood();drawSnake();clearInterval(snakeTimer);snakeTimer=setInterval(stepSnake,calm?380:level===1?300:level===2?210:140);msg.textContent='🐍 ¡A comer estrellas y crecer!'}
 function setDir(x,y){if(dir&&dir.x===-x&&dir.y===-y)return;dir={x,y}}
@@ -147,12 +147,12 @@ function tapTile(i){if(sel===null){sel=i;drawPuzzle();return}const a=order[sel];
 function shufflePuzzle(){do{order.sort(()=>Math.random()-.5)}while(order.every((v,j)=>v===j));sel=null;moves=0;document.getElementById('moves').textContent=0;drawPuzzle();msg.textContent='🧩 Toca dos piezas para intercambiarlas.'}
 /* Saltar obstáculos */
 const jc=document.getElementById('jump'),jx=jc.getContext('2d');let jy=0,vy=0,obs=[],jumpTimer=null,jumpPts=0,jumping=false;
-function drawJump(){jx.fillStyle='#e6f0f2';jx.fillRect(0,0,640,260);jx.fillStyle='#b5dfb8';jx.fillRect(0,215,640,45);jx.font='54px serif';jx.fillText('🦓',70,215-jy);jx.font='38px serif';obs.forEach(o=>jx.fillText('🪵',o,222))}
+function drawJump(){jx.fillStyle='#e6f0f2';jx.fillRect(0,0,640,260);jx.fillStyle='#b5dfb8';jx.fillRect(0,215,640,45);if(okImg.complete)jx.drawImage(okImg,55,150-jy,72,72);else{jx.font='54px serif';jx.fillText('🌈',70,215-jy)}jx.font='38px serif';obs.forEach(o=>jx.fillText('🪵',o,222))}
 function stepJump(){if(jumping){jy+=vy;vy-=1.1;if(jy<=0){jy=0;jumping=false}}obs=obs.map(o=>o-(calm?2.2:level===1?3.2:level===2?4.6:6.2)).filter(o=>o>-50);if(!obs.length||obs[obs.length-1]<380&&Math.random()<.02)obs.push(640);obs.forEach(o=>{if(o>62&&o<118&&jy<38){jumpPts=0;document.getElementById('jumpScore').textContent=0;msg.textContent='💙 ¡Casi! Respira y vuelve a saltar, sin prisa.';obs=[]}});jumpPts++;if(jumpPts%25===0)document.getElementById('jumpScore').textContent=Math.floor(jumpPts/25);drawJump()}
-function startJump(){jy=0;vy=0;obs=[520];jumpPts=0;document.getElementById('jumpScore').textContent=0;clearInterval(jumpTimer);jumpTimer=setInterval(stepJump,30);msg.textContent='🦓 ¡A saltar troncos!'}
+function startJump(){jy=0;vy=0;obs=[520];jumpPts=0;document.getElementById('jumpScore').textContent=0;clearInterval(jumpTimer);jumpTimer=setInterval(stepJump,30);msg.textContent='🌈 ¡A saltar troncos!'}
 function doJump(){if(!jumping){jumping=true;vy=calm?11:13;beep(620)}}
 jc.addEventListener('click',doJump);
 drawPuzzle();
-function setLevel(n){level=n;msg.textContent=n===1?'🌱 Nivel amateur: despacio y sin prisa.':n===2?'⭐ Nivel medio: un poquito más rápido.':'🚀 Nivel avanzado: ¡a por todas, en calma!'} function welcome(){try{const u=new SpeechSynthesisUtterance('¡Hola! Soy OKAPIZO, el okapi detective. Bienvenidos a mi casa: aquí leemos, escuchamos, jugamos en calma y nos queremos tal y como somos.');u.lang='es-ES';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}} </script>
-function welcome(){try{const u=new SpeechSynthesisUtterance('¡Hola! Soy OKAPIZO, el okapi detective. Bienvenidos a mi casa: aquí leemos, escuchamos, jugamos en calma y nos queremos tal y como somos.');u.lang='es-ES';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}} const phrases=['💙 ¡Hola! Soy OKAPIZO.','🌈 Tu ritmo es perfecto.','⭐ Cada avance cuenta.','🫧 Respira despacio, yo te acompaño.','🦓 Ser distinto es maravilloso.'];let pi=0; document.querySelectorAll('section.screen').forEach(s=>{const b=document.createElement('button');b.className='okapi';b.textContent='🦓';b.setAttribute('aria-label','Toca a OKAPIZO');b.onclick=()=>{msg.textContent=phrases[pi++%phrases.length];beep(660);b.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(8deg)'},{transform:'scale(1)'}],{duration:450});s.scrollIntoView({behavior:'smooth',block:'center'})};s.prepend(b)}); </script></body>
-const phrases=['💙 ¡Hola! Soy OKAPIZO.','🌈 Tu ritmo es perfecto.','⭐ Cada avance cuenta.','🫧 Respira despacio, yo te acompaño.','🦓 Ser distinto es maravilloso.'];let pi=0; document.querySelectorAll('section.screen').forEach(s=>{const b=document.createElement('button');b.className='okapi';b.textContent='🦓';b.setAttribute('aria-label','Toca a OKAPIZO');b.onclick=()=>{msg.textContent=phrases[pi++%phrases.length];beep(660);b.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(8deg)'},{transform:'scale(1)'}],{duration:450})};s.prepend(b)}); </script></body></html>
+function setLevel(n){level=n;msg.textContent=n===1?'🌱 Nivel amateur: despacio y sin prisa.':n===2?'⭐ Nivel medio: un poquito más rápido.':'🚀 Nivel avanzado: ¡a por todas, en calma!'} function welcome(){try{const u=new SpeechSynthesisUtterance('¡Hola! Soy OKAPIZO, el okapi detective. Bienvenidos a mi casa: aquí leemos, escuchamos, jugamos en calma y nos queremos tal y como somos.');u.lang='es-ES';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}} const okImg=new Image();okImg.src='logo-okapizo.svg'; let tx=0,ty=0;sc.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});sc.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1)},{passive:true}); </script>
+function welcome(){try{const u=new SpeechSynthesisUtterance('¡Hola! Soy OKAPIZO, el okapi detective. Bienvenidos a mi casa: aquí leemos, escuchamos, jugamos en calma y nos queremos tal y como somos.');u.lang='es-ES';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}} const phrases=['💙 ¡Hola! Soy OKAPIZO.','🌈 Tu ritmo es perfecto.','⭐ Cada avance cuenta.','🫧 Respira despacio, yo te acompaño.','🌈 Ser distinto es maravilloso.'];let pi=0; document.querySelectorAll('section.screen').forEach(s=>{const b=document.createElement('button');b.className='okapi';b.innerHTML='<img src="logo-okapizo.svg" alt="OKAPIZO" style="width:64px;height:64px;border-radius:999px">';b.setAttribute('aria-label','Toca a OKAPIZO');b.onclick=()=>{msg.textContent=phrases[pi++%phrases.length];beep(660);b.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(8deg)'},{transform:'scale(1)'}],{duration:450});s.scrollIntoView({behavior:'smooth',block:'center'})};s.prepend(b)}); </script></body>
+const phrases=['💙 ¡Hola! Soy OKAPIZO.','🌈 Tu ritmo es perfecto.','⭐ Cada avance cuenta.','🫧 Respira despacio, yo te acompaño.','🌈 Ser distinto es maravilloso.'];let pi=0; document.querySelectorAll('section.screen').forEach(s=>{const b=document.createElement('button');b.className='okapi';b.textContent='🌈';b.setAttribute('aria-label','Toca a OKAPIZO');b.onclick=()=>{msg.textContent=phrases[pi++%phrases.length];beep(660);b.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(8deg)'},{transform:'scale(1)'}],{duration:450})};s.prepend(b)}); </script></body></html>
