@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OKAPIZO — Libro, audiolibro y juego</title>
-<meta name="description" content="OKAPIZO, el okapi detective creado por una familia real con TEA: libro, audiolibro, juego en modo calma y pictogramas gratis.">
+<meta name="description" content="OKAPIZO, el okapi detective creado por una familia real con TEA: libro, audiolibro, juego en modo calma, juguetes sensoriales y pictogramas gratis.">
 <link rel="icon" type="image/svg+xml" href="logo-okapizo.svg">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Segoe UI',Verdana,Geneva,sans-serif;font-size:19px;line-height:1.65;background:#f4f8f7;color:#16324a}
@@ -17,7 +17,7 @@ h2{font-size:clamp(1.9rem,6vw,2.7rem)}
 .logo{width:min(220px,65vw);background:#fff;border-radius:28px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 .rainbow{height:12px;background:linear-gradient(90deg,#f6b8b8,#f9d2a8,#f7e7a0,#b5dfb8,#a8d3f0,#c3b2e8)}
 .btn{display:inline-block;background:#c9a86a;color:#16324a;padding:16px 30px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1.15rem;margin:8px;box-shadow:0 4px 16px rgba(47,93,124,.18)}
-.btn.blue{background:#5b8db8;color:#fff}.btn.green{background:#7fb069;color:#fff}
+.btn.blue{background:#5b8db8;color:#fff}
 .btn.soon{background:#e6f0f2;color:#5a6b7a;box-shadow:none;cursor:default}
 .photo{width:min(720px,100%);border-radius:22px;box-shadow:0 8px 28px rgba(47,93,124,.18)}
 figcaption{font-size:.9rem;color:#5a6b7a;margin-top:8px}
@@ -29,7 +29,6 @@ audio{width:min(640px,100%);margin:18px 0}
 #game{position:relative;width:min(760px,100%);height:420px;background:linear-gradient(#e6f0f2,#fffaf0);border-radius:22px;overflow:hidden;border:3px solid #5b8db8;touch-action:manipulation}
 #okapizo{position:absolute;left:40%;bottom:14px;font-size:64px;transition:left .12s;z-index:2}
 .star{position:absolute;font-size:46px;cursor:pointer;background:none;border:0;padding:6px;z-index:3}
-.pop{position:absolute;font-size:26px;font-weight:700;color:#3d6e96;z-index:4;pointer-events:none}
 #msg{font-size:1.25rem;font-weight:700;color:#3d6e96;min-height:1.6em}
 button{font-size:19px;padding:12px 22px;border-radius:999px;border:0;background:#c9a86a;color:#16324a;cursor:pointer;margin:4px;font-weight:700}
 button.big{font-size:24px;padding:16px 34px;background:#5b8db8;color:#fff}
@@ -42,12 +41,11 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 <img class="logo" src="logo-okapizo.svg" alt="Logo de OKAPIZO, okapi sonriente con rayas de arcoíris suave e infinito dorado">
 <h1>OKAPIZO</h1>
 <p>El okapi detective que ve pistas que otros no ven.<br>Creado por una familia real: padre médico, madre terapeuta ocupacional e hijo con TEA. 💙♾️</p>
-<p>
-<a class="btn" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Libro</a>
+<p><a class="btn" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Libro</a>
 <a class="btn blue" href="#audiolibro">🎧 Audiolibro</a>
-<a class="btn blue" href="#juego">🎮 Juego</a> <a class="btn blue" href="#juguetes">🧸 Juguetes</a>
-<span class="btn soon" aria-disabled="true">💚 GoFundMe · próximamente</span>
-</p>
+<a class="btn blue" href="#juego">🎮 Juego</a>
+<a class="btn blue" href="#juguetes">🧸 Juguetes</a>
+<span class="btn soon" aria-disabled="true">💚 GoFundMe · próximamente</span></p>
 </header>
 <div class="rainbow"></div>
 <main>
@@ -72,13 +70,29 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}
 <p id="msg">¿Listo? Pulsa Jugar ⭐</p>
 <p><button class="big" id="playBtn" onclick="startGame()">▶️ Jugar</button> <button id="calmBtn" onclick="toggleCalm()">🌿 Modo calma: no</button></p>
 </section>
-<section class="screen" id="juguetes"> <h2>🧸 Juguetes sensoriales OKAPIZO</h2> <img class="logo" src="logo-okapizo.svg" alt="Logo OKAPIZO para los juguetes sensoriales" style="width:min(150px,45vw)"> <p><strong>Preventa en anticipación, sin cobrar.</strong> Estamos preparando juguetes sensoriales con el logo de OKAPIZO, pensados para jugar, balancearse y calmarse a su ritmo:</p> <p>🕸️ <strong>Mallas elásticas</strong> para estirar, apretar y sentir el cuerpo.<br>🛏️ <strong>Hamacas sensoriales</strong> para mecerse y refugiarse con calma.<br>🛹 <strong>Tabla curva de equilibrio</strong> para balancearse jugando, siempre con supervisión adulta.</p> <p>Duraderos como objetivo, buscando fabricante especialista en juguetes seguros. Sin orgánico falso, sin promesas terapéuticas y sin pedir dinero por anticipado: cuando existan, contaremos materiales, seguridad y precio con claridad.</p> <p><span class="btn soon" aria-disabled="true">🧸 Preventa · próximamente, sin cobro</span> <a class="btn blue" href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">🤝 Quiero que me aviséis</a></p> </section> <section class="screen" id="equipo"> <h2>🤝 Equipo profesional y familia</h2> <p>OKAPIZO nace en una familia real y crece con una idea clara: los niños neurodivergentes merecen una mirada <strong>multidisciplinaria</strong>, donde familia y profesionales se escuchan y trabajan en la misma dirección.</p> <p>🩺 Medicina y pediatría · 🧠 Psicología · 🗣️ Logopedia<br>💬 Psiquiatría infantil · ✋ Terapia ocupacional · 🏫 Educación</p> <p>Estamos formando ese equipo y buscando colaboración y revisión profesional en estas áreas. Con transparencia: no inventamos credenciales, títulos, años de experiencia ni profesionales que aún no forman parte del proyecto, y protegemos la intimidad de nuestra familia.</p> <p><em>Nuestro contenido acompaña y orienta, pero no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño.</em></p> <p><a class="btn blue" href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">🤝 Quiero colaborar</a></p> </section> <section class="screen" id="familia">
-</section><section class="screen" id="equipo"> <h2>🤝 Equipo profesional y familia</h2> <p>OKAPIZO nace en una familia real y crece con una idea clara: los niños neurodivergentes merecen una mirada <strong>multidisciplinaria</strong>, donde familia y profesionales se escuchan y trabajan en la misma dirección.</p> <p>🩺 Medicina y pediatría · 🧠 Psicología · 🗣️ Logopedia<br>💬 Psiquiatría infantil · ✋ Terapia ocupacional · 🏫 Educación</p> <p>Estamos formando ese equipo y buscando colaboración y revisión profesional en estas áreas. Con transparencia: no inventamos credenciales, títulos, años de experiencia ni profesionales que aún no forman parte del proyecto, y protegemos la intimidad de nuestra familia.</p> <p><em>Nuestro contenido acompaña y orienta, pero no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño.</em></p> <p><a class="btn blue" href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">🤝 Quiero colaborar</a></p> </section> <section class="screen" id="familia"><h2>💙 Una familia TEA real</h2>
-</section><section class="screen" id="familia"><h2>💙 Una familia TEA real</h2><p>Soy un okapi de verdad, de la selva de Ituri. Esta familia me soñó para acompañar a niños y familias neurodivergentes con cuentos, juego, pictogramas y comunidad. Sin promesas milagro y sin sustituir la terapia profesional: solo amor, respeto y calma. ♾️</p>
+<section class="screen" id="juguetes">
+<h2>🧸 Juguetes sensoriales OKAPIZO</h2>
+<img class="logo" src="logo-okapizo.svg" alt="Logo OKAPIZO para los juguetes sensoriales" style="width:min(150px,45vw)">
+<p><strong>Preventa en anticipación, sin cobrar.</strong> Jugamos, nos balanceamos y nos calmamos a nuestro ritmo:</p>
+<p>🕸️ <strong>Mallas elásticas</strong> para estirar, apretar y sentir el cuerpo.<br>🛏️ <strong>Hamacas sensoriales</strong> para mecerse y refugiarse con calma.<br>🛹 <strong>Tabla curva de equilibrio</strong> para balancearse jugando, siempre con supervisión adulta.</p>
+<p>Duraderos como objetivo, buscando fabricante especialista en juguetes seguros. Sin orgánico falso, sin promesas terapéuticas y sin pedir dinero por anticipado.</p>
+<p><span class="btn soon" aria-disabled="true">🧸 Preventa · próximamente, sin cobro</span>
+<a class="btn blue" href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">🤝 Quiero que me aviséis</a></p>
+</section>
+<section class="screen" id="equipo">
+<h2>🤝 Equipo profesional y familia</h2>
+<p>OKAPIZO nace en una familia real y crece con una idea clara: los niños neurodivergentes merecen una mirada <strong>multidisciplinaria</strong>, donde familia y profesionales se escuchan y trabajan en la misma dirección.</p>
+<p>🩺 Medicina y pediatría · 🧠 Psicología · 🗣️ Logopedia<br>💬 Psiquiatría infantil · ✋ Terapia ocupacional · 🏫 Educación</p>
+<p>Estamos formando ese equipo y buscando colaboración y revisión profesional en estas áreas. Con transparencia: no inventamos credenciales, títulos, años de experiencia ni profesionales que aún no forman parte del proyecto, y protegemos la intimidad de nuestra familia.</p>
+<p><em>Nuestro contenido acompaña y orienta, pero no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño.</em></p>
+<p><a class="btn blue" href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">🤝 Quiero colaborar</a></p>
+</section>
+<section class="screen" id="familia">
+<h2>💙 Una familia TEA real</h2>
+<p>Soy un okapi de verdad, de la selva de Ituri. Esta familia me soñó para acompañar a niños y familias neurodivergentes con cuentos, juego, pictogramas y comunidad. Sin promesas milagro: solo amor, respeto y calma. ♾️</p>
 <p><a class="btn" href="pictogramas-okapizo.svg" download="pictogramas-okapizo.svg">🖼️ Pictogramas gratis</a>
 <a class="btn blue" href="https://sites.google.com/view/okapizo" target="_blank" rel="noopener">🤝 Comunidad</a></p>
 <p><span class="btn soon" aria-disabled="true">💚 GoFundMe · próximamente</span></p>
-<p>Juguetes duraderos en preparación, buscando fabricante especialista, sin cobrar por anticipado y sin orgánico falso. 🧸</p>
 </section>
 </main>
 <div class="rainbow"></div>
