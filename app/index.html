@@ -160,6 +160,12 @@ section.page.on{display:block}
   font-size:1.08rem;font-weight:800;color:var(--ink);
 }
 .seg button.on{background:var(--gold-pale);border-color:var(--gold);color:#6b4a00}
+.stagegrid button{flex:1 1 30%;font-size:1rem;padding:14px 4px}
+.stagerow{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-top:1px solid var(--line);text-align:left}
+.stagerow .emo{font-size:1.7rem;line-height:1.2}
+.stagerow b{color:var(--blue-deep)}
+.stagerow p{margin:2px 0 0;color:var(--muted);font-weight:600}
+.stagerow.sel{background:var(--gold-pale);border-radius:14px;padding-left:10px;padding-right:10px}
 /* Pictogramas */
 .picgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 .pic{
@@ -646,7 +652,7 @@ const store = {
 function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
-    profile:{name:'', childName:'', age:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
+    profile:{name:'', childName:'', age:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}
   };
@@ -952,6 +958,7 @@ function pageInicio(){
   return '<section class="page on">' + avatarHTML()
     + '<p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
     + '<p class="homesub">'+esc(t('homeSub'))+'</p>'
+    + stageHomeHTML()
     + homeTalkHTML()
     + '<div class="phrase"><p class="phlabel">💛 '+esc(t('phraseOfDay').toUpperCase())+'</p>'
     + '<p class="txt">«'+esc(phraseOfDay())+'»</p>'
@@ -1751,6 +1758,67 @@ function sensHTML(){
 }
 
 
+/* ===== Para todas las edades: etapa de quien usa la app ===== */
+const STAGE_KEYS=['little','kid','teen','adult','caregiver'];
+const STAGE_T={
+ es:{title:'Para todas las edades',intro:'OKAPIZO acompaña a toda la familia, a cualquier edad: pequeños, niños, adolescentes, adultos y quienes cuidan. Elige la etapa y la app te recomienda lo que más ayuda en cada momento.',label:'Etapa de quien usa la app',saved:'Etapa guardada 💛',choose:'Elige una etapa para ver recomendaciones a su medida.',forYou:'Para esta etapa recomendamos',change:'Cambiar etapa',opts:{
+  little:['🧸','Pequeño/a','Con un adulto cerca: «Mi voz» y pictogramas grandes para pedir sin hablar, Calma y rutinas visuales paso a paso.','«Mi voz», pictogramas grandes y Calma, siempre con un adulto cerca.'],
+  kid:['🧒','Niño/a','Hablar rápido como comunicador, buscador por primeras letras, rutinas editables y juegos con niveles hasta Genio.','Hablar rápido, rutinas y juegos con niveles, también Genio.'],
+  teen:['🎧','Adolescente','Comunicador rápido, Calma y plan de crisis, rutinas propias, diario y perfil sensorial completo para conocerse mejor.','Comunicador, Calma, rutinas propias y perfil sensorial completo.'],
+  adult:['🌻','Adulto','Comunicador, Calma y crisis sin saturar, rutinas, diario y perfil sensorial: apoyo tranquilo para el día a día, a cualquier edad.','Comunicador, Calma, rutinas, diario y perfil sensorial.'],
+  caregiver:['💛','Padre, madre o cuidador','Evaluación orientativa, terapias en casa, plan de crisis familiar, perfil sensorial y resúmenes para profesionales.','Evaluación orientativa, terapias en casa y plan de crisis familiar.']}},
+ en:{title:'For all ages',intro:'OKAPIZO walks with the whole family, at any age: little ones, children, teenagers, adults and caregivers. Choose the stage and the app recommends what helps most at each moment.',label:'Stage of the person using the app',saved:'Stage saved 💛',choose:'Choose a stage to see recommendations made to measure.',forYou:'For this stage we recommend',change:'Change stage',opts:{
+  little:['🧸','Little one','With an adult close by: “My voice” and big pictograms to ask without speaking, Calm and step-by-step visual routines.','“My voice”, big pictograms and Calm, always with an adult close by.'],
+  kid:['🧒','Child','Quick Talk as a communicator, search by first letters, editable routines and games with levels up to Genius.','Quick Talk, routines and leveled games, Genius included.'],
+  teen:['🎧','Teenager','Fast communicator, Calm and crisis plan, own routines, diary and a complete sensory profile to know yourself better.','Communicator, Calm, own routines and complete sensory profile.'],
+  adult:['🌻','Adult','Communicator, Calm and crisis support without overwhelm, routines, diary and sensory profile: quiet everyday support, at any age.','Communicator, Calm, routines, diary and sensory profile.'],
+  caregiver:['💛','Parent or caregiver','Guidance assessment, home therapies, family crisis plan, sensory profile and summaries for professionals.','Guidance assessment, home therapies and family crisis plan.']}},
+ pt:{title:'Para todas as idades',intro:'O OKAPIZO acompanha toda a família, em qualquer idade: pequeninos, crianças, adolescentes, adultos e quem cuida. Escolhe a etapa e a app recomenda o que mais ajuda em cada momento.',label:'Etapa de quem usa a app',saved:'Etapa guardada 💛',choose:'Escolhe uma etapa para ver recomendações à medida.',forYou:'Para esta etapa recomendamos',change:'Mudar etapa',opts:{
+  little:['🧸','Pequenino/a','Com um adulto por perto: «A minha voz» e pictogramas grandes para pedir sem falar, Calma e rotinas visuais passo a passo.','«A minha voz», pictogramas grandes e Calma, sempre com um adulto por perto.'],
+  kid:['🧒','Criança','Falar rápido como comunicador, pesquisa pelas primeiras letras, rotinas editáveis e jogos com níveis até Génio.','Falar rápido, rotinas e jogos com níveis, também Génio.'],
+  teen:['🎧','Adolescente','Comunicador rápido, Calma e plano de crise, rotinas próprias, diário e perfil sensorial completo para se conhecer melhor.','Comunicador, Calma, rotinas próprias e perfil sensorial completo.'],
+  adult:['🌻','Adulto','Comunicador, Calma e crise sem saturar, rotinas, diário e perfil sensorial: apoio tranquilo para o dia a dia, em qualquer idade.','Comunicador, Calma, rotinas, diário e perfil sensorial.'],
+  caregiver:['💛','Pai, mãe ou cuidador','Avaliação orientativa, terapias em casa, plano de crise familiar, perfil sensorial e resumos para profissionais.','Avaliação orientativa, terapias em casa e plano de crise familiar.']}},
+ fr:{title:'Pour tous les âges',intro:'OKAPIZO accompagne toute la famille, à tout âge : tout-petits, enfants, adolescents, adultes et aidants. Choisis l’étape et l’app recommande ce qui aide le plus à chaque moment.',label:'Étape de la personne qui utilise l’app',saved:'Étape enregistrée 💛',choose:'Choisis une étape pour voir des recommandations sur mesure.',forYou:'Pour cette étape, nous recommandons',change:'Changer d’étape',opts:{
+  little:['🧸','Tout-petit','Avec un adulte tout près : « Ma voix » et de grands pictogrammes pour demander sans parler, Calme et routines visuelles pas à pas.','« Ma voix », grands pictogrammes et Calme, toujours avec un adulte tout près.'],
+  kid:['🧒','Enfant','Parler vite comme communicateur, recherche par premières lettres, routines modifiables et jeux avec niveaux jusqu’à Génie.','Parler vite, routines et jeux avec niveaux, Génie inclus.'],
+  teen:['🎧','Adolescent','Communicateur rapide, Calme et plan de crise, routines à soi, journal et profil sensoriel complet pour mieux se connaître.','Communicateur, Calme, routines à soi et profil sensoriel complet.'],
+  adult:['🌻','Adulte','Communicateur, Calme et crise sans saturer, routines, journal et profil sensoriel : un soutien tranquille au quotidien, à tout âge.','Communicateur, Calme, routines, journal et profil sensoriel.'],
+  caregiver:['💛','Parent ou aidant','Évaluation d’orientation, thérapies à la maison, plan de crise familial, profil sensoriel et résumés pour les professionnels.','Évaluation d’orientation, thérapies à la maison et plan de crise familial.']}},
+ it:{title:'Per tutte le età',intro:'OKAPIZO accompagna tutta la famiglia, a ogni età: piccolini, bambini, adolescenti, adulti e chi si prende cura. Scegli la fase e l’app consiglia ciò che aiuta di più in ogni momento.',label:'Fase di chi usa l’app',saved:'Fase salvata 💛',choose:'Scegli una fase per vedere consigli su misura.',forYou:'Per questa fase consigliamo',change:'Cambia fase',opts:{
+  little:['🧸','Piccolino/a','Con un adulto vicino: «La mia voce» e pittogrammi grandi per chiedere senza parlare, Calma e routine visive passo passo.','«La mia voce», pittogrammi grandi e Calma, sempre con un adulto vicino.'],
+  kid:['🧒','Bambino/a','Parlare rapido come comunicatore, ricerca per prime lettere, routine modificabili e giochi con livelli fino a Genio.','Parlare rapido, routine e giochi con livelli, anche Genio.'],
+  teen:['🎧','Adolescente','Comunicatore rapido, Calma e piano di crisi, routine proprie, diario e profilo sensoriale completo per conoscersi meglio.','Comunicatore, Calma, routine proprie e profilo sensoriale completo.'],
+  adult:['🌻','Adulto','Comunicatore, Calma e crisi senza saturare, routine, diario e profilo sensoriale: supporto tranquillo per ogni giorno, a ogni età.','Comunicatore, Calma, routine, diario e profilo sensoriale.'],
+  caregiver:['💛','Genitore o caregiver','Valutazione orientativa, terapie a casa, piano di crisi familiare, profilo sensoriale e riassunti per i professionisti.','Valutazione orientativa, terapie a casa e piano di crisi familiare.']}}
+};
+function stg(){ return STAGE_T[L()]||STAGE_T.es; }
+function stageOpt(){ const k=S.profile.stage; return STAGE_KEYS.includes(k) ? stg().opts[k] : null; }
+function stageCardHTML(){
+  const g=stg(); const cur=S.profile.stage;
+  const btns=STAGE_KEYS.map(k=>'<button data-stage="'+k+'" aria-pressed="'+(cur===k)+'" class="'+(cur===k?'on':'')+'">'+g.opts[k][0]+' '+esc(g.opts[k][1])+'</button>').join('');
+  const rows=STAGE_KEYS.map(k=>'<div class="stagerow'+(cur===k?' sel':'')+'"><span class="emo">'+g.opts[k][0]+'</span><div><b>'+esc(g.opts[k][1])+'</b><p>'+esc(g.opts[k][2])+'</p></div></div>').join('');
+  const sel=stageOpt();
+  return '<div class="card" id="stageCard"><h3>🌈 '+esc(g.title)+'</h3>'
+    + '<p class="muted">'+esc(g.intro)+'</p>'
+    + '<label>'+esc(g.label)+'</label>'
+    + '<div class="seg stagegrid">'+btns+'</div>'
+    + '<p class="center" style="font-weight:900;color:var(--blue-deep);margin:14px 0 4px">'
+    + (sel ? esc(g.forYou)+': '+esc(sel[3]) : esc(g.choose))+'</p>'
+    + rows + '</div>';
+}
+function stageHomeHTML(){
+  const g=stg(); const sel=stageOpt();
+  const btn = S.settings.mode!=='kid'
+    ? '<button class="bigbtn soft" data-go="padres">'+esc(sel?g.change:g.choose)+'</button>' : '';
+  if(sel){
+    return '<div class="card center"><h3 style="margin-top:0">🌈 '+esc(g.title)+' · '+sel[0]+' '+esc(sel[1])+'</h3>'
+      + '<p class="muted" style="margin-top:0">'+esc(g.forYou)+': '+esc(sel[3])+'</p>'+btn+'</div>';
+  }
+  return '<div class="card center"><h3 style="margin-top:0">🌈 '+esc(g.title)+'</h3>'
+    + '<p class="muted" style="margin-top:0">'+esc(g.intro)+'</p>'+btn+'</div>';
+}
+
 /* ===== Accesibilidad y respaldo familiar ===== */
 const ACC_T={
  es:{title:'Accesibilidad',big:'🔠 Letra grande',contrast:'◐ Alto contraste',backup:'Respaldo de la familia',backupHint:'Guarda una copia de perfiles, diario, plan de crisis y evaluación. Si cambias de móvil, restaura aquí.',exp:'⬇️ Exportar respaldo',imp:'⬆️ Importar respaldo',exported:'Respaldo descargado 💛',imported:'Respaldo restaurado 💛',bad:'Ese archivo no es un respaldo OKAPIZO',talkLine:'Hablar: arma tu frase · Mi voz: toca y di qué necesitas'},
@@ -1819,7 +1887,7 @@ function pagePadres(){
     + '<label>'+esc(t('likes'))+'</label><textarea id="pfLikes" rows="2">'+esc(p.likes)+'</textarea>'
     + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
     + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
-    + planFormHTML() + accCardHTML()
+    + stageCardHTML() + planFormHTML() + accCardHTML()
     + '<div class="card"><h3>📝 '+esc(t('diary'))+'</h3>'
     + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
     + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
@@ -2263,6 +2331,10 @@ function bindPage(main){
 
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
     S.settings.mode = b.dataset.mode; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; render();
+  }));
+  main.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click', ()=>{
+    if(!STAGE_KEYS.includes(b.dataset.stage)) return;
+    S.profile.stage = b.dataset.stage; save(); toast(stg().saved); render();
   }));
   on('switchUserBtn','click', ()=>{
     const inp = document.getElementById('newUser');
