@@ -859,6 +859,8 @@ section.page>h2{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
 .kidseg button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:24px;border:2.5px solid var(--line);background:#fffefa;font-weight:900;font-size:1.15rem;color:var(--blue-deep)}
 .kidseg button.on{border-color:#c9972f;background:linear-gradient(180deg,#fdf3dc,#f7e3ae);box-shadow:0 10px 24px rgba(18,58,92,.16)}
 .kidimg{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3.5px solid #f7c948;box-shadow:0 8px 20px rgba(18,58,92,.2)}
+/* Calma una sola vez: navegación inferior (Inicio: botón principal) */
+#calmQuick{display:none!important}
 </style>
 </head>
 <body>
@@ -3328,7 +3330,7 @@ function render(){
   document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
   const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer;
   const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'var(--gold-pale)':'#fff';db.style.borderColor=S.settings.bigText?'var(--gold)':'var(--line)';}
-  document.getElementById('drawerNav').innerHTML = NAV.filter(n=>!(S.settings.mode==='kid'&&n[0]==='padres')).map(n=>
+  document.getElementById('drawerNav').innerHTML = NAV.filter(n=>n[0]!=='calma'&&!(S.settings.mode==='kid'&&n[0]==='padres')).map(n=>
     '<button data-go="'+n[0]+'">'+NAVICONS[n[0]]+'<span>'+esc(t('nav')[n[0]])+'</span></button>').join('');
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
     '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
