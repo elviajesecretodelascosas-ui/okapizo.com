@@ -663,7 +663,10 @@ function stopAudio(){
   const av=document.querySelector('.avatar'); if(av) av.classList.remove('talking');
 }
 function playClipQueue(){
-  if(!clipQueue.length){ const av=document.querySelector('.avatar'); if(av) av.classList.remove('talking'); return; }
+  if(!clipQueue.length){ const av=document.querySelector('.avatar'); if(av) av.classList.remove('talking');
+    if(calmMusicDucked && calmMusic){ calmMusicDucked=false; const pr=calmMusic.play(); if(pr&&pr.catch) pr.catch(()=>{}); }
+    return; }
+  if(calmMusic && !calmMusic.paused){ calmMusic.pause(); calmMusicDucked=true; }
   const item = clipQueue.shift();
   const av = document.querySelector('.avatar');
   const a = new Audio(item.src); clipAudio = a;
@@ -682,6 +685,28 @@ function speakClips(list){
   stopAudio();
   clipQueue = list.map(x=>({src:clipPath(x[0],x[1]), text:x[2]||''}));
   playClipQueue();
+}
+
+
+/* Música de calma en bucle (piano/mar/guitarra), se pausa sola cuando habla la voz */
+const MUSIC_T={"es": {"title": "Música de calma", "piano": "🎹 Piano", "mar": "🌊 Mar", "guitarra": "🎸 Guitarra", "stop": "⏸ Parar la música", "hint": "Suena en bucle, suave, todo el tiempo que necesitéis."}, "en": {"title": "Calm music", "piano": "🎹 Piano", "mar": "🌊 Sea", "guitarra": "🎸 Guitar", "stop": "⏸ Stop the music", "hint": "Plays on loop, softly, as long as you need."}, "pt": {"title": "Música de calma", "piano": "🎹 Piano", "mar": "🌊 Mar", "guitarra": "🎸 Guitarra", "stop": "⏸ Parar a música", "hint": "Toca em repetição, suave, o tempo que precisarem."}, "fr": {"title": "Musique de calme", "piano": "🎹 Piano", "mar": "🌊 Mer", "guitarra": "🎸 Guitare", "stop": "⏸ Arrêter la musique", "hint": "En boucle, doucement, aussi longtemps que nécessaire."}, "it": {"title": "Musica di calma", "piano": "🎹 Pianoforte", "mar": "🌊 Mare", "guitarra": "🎸 Chitarra", "stop": "⏸ Ferma la musica", "hint": "Suona in loop, dolce, tutto il tempo che vi serve."}};
+function mst(){ return MUSIC_T[L()]||MUSIC_T.es; }
+let calmMusic=null, calmMusicSrc='', calmMusicDucked=false;
+function toggleCalmMusic(src){
+  if(calmMusic && calmMusicSrc===src && !calmMusic.paused){ calmMusic.pause(); return; }
+  if(!calmMusic){ calmMusic=new Audio(); calmMusic.loop=true; calmMusic.volume=0.35; }
+  if(calmMusicSrc!==src){ calmMusic.src=src; calmMusicSrc=src; }
+  calmMusicDucked=false;
+  const pr=calmMusic.play(); if(pr&&pr.catch) pr.catch(()=>{});
+}
+function stopCalmMusic(){ if(calmMusic){ calmMusic.pause(); } calmMusicDucked=false; }
+function musicCardHTML(){
+  const m=mst();
+  return '<div class="card center"><h3>🎵 '+esc(m.title)+'</h3><p class="muted">'+esc(m.hint)+'</p>'
+    + '<div class="seg"><button data-music="musica-piano.mp3">'+esc(m.piano)+'</button>'
+    + '<button data-music="musica-mar.mp3">'+esc(m.mar)+'</button>'
+    + '<button data-music="musica-guitarra.mp3">'+esc(m.guitarra)+'</button></div>'
+    + '<button class="bigbtn soft" id="musicStop" style="margin-top:10px">'+esc(m.stop)+'</button></div>';
 }
 
 /* ================= Avatar del borrador, animado ================= */
@@ -884,7 +909,7 @@ function pageCalma(){
     + avatarHTML() + '<div class="bubble" id="bubble">'+esc(t('hello'))+'</div>'
     + voiceSegHTML()
     + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('crisisBtn'))+'</button>'
-    + lastHelp + crisis
+    + lastHelp + crisis + musicCardHTML()
     + '<div class="card center"><h3>🫧 '+esc(t('breathe'))+'</h3><div class="breath" id="breathCircle">💙</div>'
     + '<button class="bigbtn gold" id="breathBtn">'+esc(t('start'))+'</button></div>'
     + '<div class="card center"><h3>⏳ '+esc(t('timer'))+'</h3><div class="timerbar"><i id="timerFill"></i></div>'
@@ -1089,6 +1114,8 @@ function bindPage(main){
   const on = (id, ev, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
 
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
+  main.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click', ()=>toggleCalmMusic(b.dataset.music)));
+  on('musicStop','click', stopCalmMusic);
 
   /* Hablar */
   main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
