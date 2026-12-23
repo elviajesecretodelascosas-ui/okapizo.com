@@ -872,6 +872,14 @@ section.page>h2{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
 .guard-gold{background:linear-gradient(150deg,#96690d,#5c3a00 82%)}
 .guard-rose{background:linear-gradient(150deg,#9c4666,#5e243c 82%)}
 section.page{animation:none}
+.iconpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.iconpick button{background:#fff;border:2.5px solid #e7ddc8;border-radius:18px;min-height:58px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.iconpick button.on{border-color:#c9972f;background:#fdf3dc;box-shadow:0 6px 16px rgba(201,151,47,.3)}
+.iconpick .picicon{width:40px;height:40px}
+.mivozfaces{display:inline-flex;margin-bottom:6px}
+.mivozfaces img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f7c948;background:#fff;box-shadow:0 8px 18px rgba(18,58,92,.25)}
+.mivozfaces img+img{margin-left:-18px}
+.mivozfaces.small img{width:40px;height:40px}
 </style>
 </head>
 <body>
@@ -1452,8 +1460,7 @@ function pageMivoz(){
     +'<button class="bigbtn soft mvback" id="mivozBack">⬅️ '+esc(T2.back)+'</button>';
   }
   h+=mivozQuickHTML()
-    +'<div class="grid2"><button class="bigbtn" data-go="calma">🌿 '+esc(t('calm'))+'</button>'
-    +'<button class="bigbtn soft" id="mivozExit">👨‍👩‍👧 '+esc(T2.exit)+'</button></div>'
+    +'<button class="bigbtn soft" id="mivozExit">👨‍👩‍👧 '+esc(T2.exit)+'</button>'
     +creditsHTML()+'</section>';
   return h;
 }
@@ -1580,6 +1587,20 @@ const PIC_ICONS={
 '🧸':ic('<circle cx="18" cy="16" r="9" fill="#c98d5e"/><circle cx="46" cy="16" r="9" fill="#c98d5e"/><circle cx="32" cy="30" r="18" fill="#e0aa72"/><ellipse cx="32" cy="50" rx="15" ry="11" fill="#e0aa72"/><ellipse cx="32" cy="36" rx="8" ry="6" fill="#ffe9c9"/><circle cx="25" cy="27" r="2.5" fill="#4a2c1a"/><circle cx="39" cy="27" r="2.5" fill="#4a2c1a"/>'),
 '🌈':ic('<path d="M10 50a22 22 0 0 1 44 0" stroke="#e5635c" stroke-width="7"/><path d="M17 50a15 15 0 0 1 30 0" stroke="#f7c948" stroke-width="7"/><path d="M24 50a8 8 0 0 1 16 0" stroke="#58b07e" stroke-width="7"/>'),
 '🌻':ic('<circle cx="32" cy="28" r="11" fill="#8a5a2b"/>'+Array.from({length:8},(_,i)=>'<ellipse cx="32" cy="10" rx="6" ry="10" fill="#f7c948" transform="rotate('+(i*45)+' 32 28)"/>').join('')+'<path d="M32 40v18" stroke="#58b07e" stroke-width="5" stroke-linecap="round"/>'),
+'🤍':ic('<circle cx="32" cy="32" r="22" fill="#fff" stroke="#d9c9a8" stroke-width="4"/><path d="M20 28c4-3 8-3 12 0s8 3 12 0M20 38c4-3 8-3 12 0s8 3 12 0" stroke="#bcd9ef" stroke-width="4" stroke-linecap="round"/>'),
+'🌸':ic('<circle cx="32" cy="32" r="22" fill="#fde3ee"/><path d="M20 28c4-3 8-3 12 0s8 3 12 0M20 38c4-3 8-3 12 0s8 3 12 0" stroke="#e58aa5" stroke-width="4" stroke-linecap="round"/>'),
+'🤎':ic('<circle cx="32" cy="32" r="22" fill="#e8d3b8"/><path d="M20 28c4-3 8-3 12 0s8 3 12 0M20 38c4-3 8-3 12 0s8 3 12 0" stroke="#a9744f" stroke-width="4" stroke-linecap="round"/>'),
+'⏸':ic('<circle cx="32" cy="32" r="24" fill="#34597e"/><path d="M25 20v24M39 20v24" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'),
+'✏':ic('<path d="M44 8l12 12L24 52H12V40z" fill="#f7c948"/><path d="M38 14l12 12" stroke="#c96f4a" stroke-width="5"/>'),
+'🙈':ic(face(SMILE,EYES)+'<circle cx="24" cy="29" r="9" fill="#ffd9a8"/><circle cx="40" cy="29" r="9" fill="#ffd9a8"/>'),
+'🗑':ic('<path d="M16 20h32l-3 36H19z" fill="#8a97a5"/><path d="M12 20h40M26 20v-6h12v6" stroke="#34597e" stroke-width="5" stroke-linecap="round"/>'),
+'↩':ic('<circle cx="32" cy="32" r="24" fill="#eaf4fc"/><path d="M26 18 14 30l12 12M14 30h22a12 12 0 0 1 0 24h-6" stroke="#34597e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
+'💪':ic('<path d="M14 44c-4-10 2-20 12-22l4-10c6-2 12 2 12 8l-2 8c8 0 12 6 10 12-2 8-10 12-20 12z" fill="#ffd9a8"/>'),
+'✍':ic('<path d="M44 8l12 12L24 52H12V40z" fill="#f7c948"/><path d="M10 58h44" stroke="#34597e" stroke-width="4" stroke-linecap="round"/>'),
+'📝':ic('<rect x="14" y="8" width="36" height="48" rx="6" fill="#fff" stroke="#bcd9ef" stroke-width="4"/><path d="M22 22h20M22 32h20M22 42h12" stroke="#9fc6e4" stroke-width="4" stroke-linecap="round"/>'),
+'☀':ic('<circle cx="32" cy="32" r="14" fill="#f7c948"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6" stroke="#f2b63c" stroke-width="5" stroke-linecap="round"/>'),
+'💬':ic('<path d="M12 14h40v28H28l-12 10v-10h-4z" fill="#4aa3df"/><circle cx="23" cy="28" r="3" fill="#fff"/><circle cx="32" cy="28" r="3" fill="#fff"/><circle cx="41" cy="28" r="3" fill="#fff"/>'),
+'📚':ic('<path d="M18 12h28v40H18z" fill="#58b07e"/><path d="M24 12v40" stroke="#2e7d54" stroke-width="4"/><path d="M30 22h10M30 30h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'),
 '🎧2':ic('')
 };
 function emoHTML(emo){
@@ -1983,7 +2004,7 @@ function vt(){ return VIS_T[L()]||VIS_T.es; }
 function onboardHTML(){
   if(S.settings.onboarded) return '';
   const q=vt();
-  const icons={voice:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 7v-7H8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#dceefb"/><path d="M14 22h.01M22 22h.01M30 22h.01" stroke-width="5"/></svg>',calm:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40S7 30 7 18.5A8.5 8.5 0 0 1 24 13a8.5 8.5 0 0 1 17 5.5C41 30 24 40 24 40z" fill="#dcefe0"/><path d="M14 24h6l3-5 4 9 3-4h4" stroke="#c9972f"/></svg>',pace:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="13" r="6" fill="#fdf3dc" stroke="#c9972f"/><path d="M5 40c8-1 9-9 17-10s9-7 17-8" stroke-dasharray="1 7" stroke-width="4"/><path d="M7 33c5-4 10 2 15-2 4-3 8-1 12-4"/></svg>'};
+  const icons={voice:'<span class="mivozfaces small"><img src="nina-okapizo.webp" alt=""><img src="nino-okapizo.webp" alt=""></span>',calm:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40S7 30 7 18.5A8.5 8.5 0 0 1 24 13a8.5 8.5 0 0 1 17 5.5C41 30 24 40 24 40z" fill="#dcefe0"/><path d="M14 24h6l3-5 4 9 3-4h4" stroke="#c9972f"/></svg>',pace:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="13" r="6" fill="#fdf3dc" stroke="#c9972f"/><path d="M5 40c8-1 9-9 17-10s9-7 17-8" stroke-dasharray="1 7" stroke-width="4"/><path d="M7 33c5-4 10 2 15-2 4-3 8-1 12-4"/></svg>'};
   const step=(x,k)=>'<div class="step '+k+'"><span class="stepicon" aria-hidden="true">'+icons[k]+'</span><div><b>'+esc(x[0])+'</b><span class="muted">'+esc(x[1])+'</span></div></div>';
   return '<div class="card onboard"><div class="onboard-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h3>'+esc(q.guideTitle)+'</h3><p class="muted">'+esc(q.guideSub)+'</p></div></div>'
     +'<div class="steps">'+step(q.s1,'voice')+step(q.s2,'calm')+step(q.s3,'pace')+'</div>'
@@ -2036,7 +2057,7 @@ function ht(){ return HERO_T[L()]||HERO_T.es; }
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
   const h=ht();
-  const voiceIcon='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 10h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 7v-7H8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z"/><path d="M14 22h.01M22 22h.01M30 22h.01" stroke-width="5"/></svg>';
+  const voiceIcon='<span class="mivozfaces" aria-hidden="true"><img src="nina-okapizo.webp" alt=""><img src="nino-okapizo.webp" alt=""></span>';
   const calmIcon='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 20c8-7 16 5 24-2 4-3.5 8-3 12 0M6 32c8-7 16 5 24-2 4-3.5 8-3 12 0"/></svg>';
   return '<section class="page on page-inicio">'
     + '<div class="hero">' + avatarHTML()
@@ -2204,7 +2225,7 @@ function rt(k){ return (ROUT_T[L()] && ROUT_T[L()][k]) || ROUT_T.es[k]; }
 let routineEdit=false;
 function routineAllSteps(){
   const base = ROUTINE_DEFAULT[L()].map((st,i)=>({key:'base'+i, emo:st[0], label:st[1], baseIdx:i}));
-  const custom = S.customSteps.map((label,i)=>({key:'custom'+i, emo:'⭐', label:label, baseIdx:-1}));
+  const custom = S.customSteps.map((st,i)=>({key:'custom'+i, emo:(st&&st.icon)||'⭐', label:(st&&st.label)||st, baseIdx:-1}));
   return base.concat(custom);
 }
 function routineOrderedSteps(){
@@ -2243,6 +2264,7 @@ function pageRutinas(){
     if(editing){
       editHTML += '<div class="card"><h3>'+esc(t('addStep'))+'</h3>'
         + '<input id="newStep" placeholder="'+esc(t('stepPlaceholder'))+'">'
+        + '<div class="iconpick" role="group" aria-label="Icono del paso">'+['⭐','🍎','💧','🚿','👕','🎒','📚','🎵','🌿','💛','🏠','🚗'].map((e,i)=>'<button data-stepicon="'+e+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+emoHTML(e)+'</button>').join('')+'</div>'
         + '<button class="bigbtn gold" id="addStepBtn">'+esc(t('add'))+'</button>'
         + '<button class="bigbtn soft" id="resetOriginal">'+esc(rt('resetOriginal'))+'</button></div>';
       if(hiddenSteps.length){
@@ -3572,11 +3594,16 @@ function bindPage(main){
     save(); render();
   }));
   on('restoreAllSteps','click', ()=>{ S.routineHidden=[]; save(); render(); });
+  let stepIcon='⭐';
+  main.querySelectorAll('[data-stepicon]').forEach(b=>b.addEventListener('click', ()=>{
+    stepIcon=b.dataset.stepicon;
+    main.querySelectorAll('[data-stepicon]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+  }));
   on('addStepBtn','click', ()=>{
     const inp = document.getElementById('newStep');
     const v = inp ? inp.value.trim() : '';
     if(!v) return;
-    S.customSteps.push(v);
+    S.customSteps.push({label:v, icon:stepIcon});
     if(S.routineOrder && S.routineOrder.length) S.routineOrder.push('custom'+(S.customSteps.length-1));
     save(); toast(t('saved')); render();
   });
