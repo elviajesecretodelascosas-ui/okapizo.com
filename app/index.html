@@ -86,6 +86,7 @@ section.page.on{display:block}
   font-size:1.18rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#1d6fb8,var(--blue));
   box-shadow:var(--shadow);
 }
+.backbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;color:var(--blue-deep);border-radius:999px;padding:12px 20px;font-size:1.05rem;font-weight:900;box-shadow:var(--shadow);margin:2px 0 10px}
 .bigbtn.gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#4a3200}
 .bigbtn.soft{background:#fff;color:var(--blue-deep);border:2px solid var(--line)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -1738,7 +1739,35 @@ rutinas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 aprender:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
 padres:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.7 5.4 4.8"/></svg>'};
 const NAV = [['inicio','🏠'],['hablar','💬'],['calma','🌿'],['rutinas','☀️'],['aprender','📚'],['padres','👨‍👩‍👧']];
-function go(p){ if(S.settings.mode==='kid'&&p==='padres') p='inicio'; page = p; if(p==='mivoz'){ mivozCat=null; } closeDrawer(); render(); window.scrollTo(0,0); if(p==='mivoz') speakMivozClip(37); }
+const BACK_LABEL={es:'Volver',en:'Back',pt:'Voltar',fr:'Retour',it:'Indietro'};
+const PAGES=['inicio','hablar','calma','rutinas','aprender','padres','legal','mivoz'];
+let navStack=['inicio'];
+function go(p,opts){
+  opts=opts||{};
+  if(!PAGES.includes(p)) p='inicio';
+  if(S.settings.mode==='kid'&&p==='padres') p='inicio';
+  const prev=page;
+  page=p;
+  if(p==='mivoz'&&!opts.keepMivoz) mivozCat=null;
+  closeDrawer(); render(); window.scrollTo(0,0);
+  if(!opts.fromPop && p!==prev){
+    navStack.push(p);
+    try{ history.pushState({okapizoPage:p,stack:navStack.slice()},'', '#'+p); }catch(e){}
+  }
+  if(p==='mivoz'&&!opts.fromPop) speakMivozClip(37);
+}
+function goBack(){
+  if(document.getElementById('drawer').classList.contains('open')){ closeDrawer(); return; }
+  if(navStack.length>1){ try{ history.back(); return; }catch(e){} }
+  if(page!=='inicio') go('inicio');
+}
+window.addEventListener('popstate', e=>{
+  const st=e.state||{};
+  if(document.getElementById('drawer').classList.contains('open') && !st.okapizoPage){ closeDrawer(); return; }
+  let target=st.okapizoPage || (location.hash||'').replace('#','') || 'inicio';
+  if(Array.isArray(st.stack)&&st.stack.length) navStack=st.stack.slice(); else navStack=['inicio',target].filter((v,i,a)=>a.indexOf(v)===i);
+  go(target,{fromPop:true});
+});
 function closeDrawer(){
   document.getElementById('drawer').classList.remove('open');
   document.getElementById('scrim').classList.remove('open');
@@ -1751,7 +1780,7 @@ function render(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   const name = S.profile.childName || S.profile.name;
   document.getElementById('brandTitle').textContent = 'OKAPIZO';
-  document.getElementById('brandSection').textContent = t('nav')[page] || t('nav').inicio;
+  document.getElementById('brandSection').textContent = t('nav')[page] || (page==='mivoz'?'Mi voz':page==='legal'?t('legal'):t('nav').inicio);
   document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
   document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
   document.getElementById('drawerNav').innerHTML = NAV.filter(n=>!(S.settings.mode==='kid'&&n[0]==='padres')).map(n=>
@@ -1772,6 +1801,14 @@ function render(){
   else if(page==='mivoz') main.innerHTML = pageMivoz();
   else main.innerHTML = pageInicio();
 
+  if(page!=='inicio'){
+    const bb=document.createElement('button');
+    bb.className='backbtn'; bb.id='backBtn'; bb.type='button';
+    bb.setAttribute('aria-label', BACK_LABEL[L()]||BACK_LABEL.es);
+    bb.textContent='\u2190 '+(BACK_LABEL[L()]||BACK_LABEL.es);
+    bb.addEventListener('click', goBack);
+    main.prepend(bb);
+  }
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.go)));
   document.querySelectorAll('#bottomNav [data-page]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.page)));
   document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', ()=>{
@@ -2320,7 +2357,14 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 rememberUser(currentUser);
-render();
+(function(){
+  const h=(location.hash||'').replace('#','');
+  const start=PAGES.includes(h)?h:'inicio';
+  if(S.settings.mode==='kid'&&start==='padres') page='inicio'; else page=start;
+  navStack = page==='inicio'?['inicio']:['inicio',page];
+  try{ history.replaceState({okapizoPage:page,stack:navStack.slice()},'', '#'+page); }catch(e){}
+  render();
+})();
 </script>
 </body>
 </html>
