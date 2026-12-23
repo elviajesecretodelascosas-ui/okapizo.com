@@ -609,6 +609,43 @@ body.bigtext .picword{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;fo
 /* SOS grande, dorado cálido y con corazón: ayuda sin alarma */
 .sosbtn{background:linear-gradient(135deg,#f7c948,#e0aa35);color:#4a3200;min-height:104px;font-size:1.65rem;box-shadow:0 12px 28px rgba(201,151,47,.34);border:2.5px solid #c9972f}
 .sosbtn span{color:#6b4a00;font-size:1.05rem}
+
+/* Búsqueda aprobada: frecuentes y favoritos primero, categorías con color, resultados grandes */
+.catchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.catchip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--c);background:#fffefa;color:#123a5c;border-radius:999px;padding:10px 16px;font-weight:800;font-size:1rem;min-height:50px}
+.catchip .catdot{width:16px;height:16px;border-radius:50%;background:var(--c);flex:0 0 16px}
+.catchip.on{background:var(--c);color:#fff}
+.catchip.on .catdot{background:#fff}
+.picgrid.searching{grid-template-columns:repeat(2,1fr)}
+.picgrid.searching .pic{min-height:176px}
+.picgrid.searching .pic .emo{width:92px;height:92px;font-size:3.1rem}
+.picgrid.searching .picword{font-size:1.4rem}
+#homePicGrid.searching{grid-template-columns:repeat(2,1fr)!important}
+#homePicGrid.searching .pic{min-height:150px}
+#homePicGrid.searching .pic .emo{width:76px;height:76px;font-size:2.6rem}
+#homePicGrid.searching .picword{font-size:1.25rem}
+.mvsearchgrid{grid-template-columns:repeat(2,1fr)}
+.mvresult{color:#123a5c;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mvresult .emo{background:#fff;border-radius:50%;width:80px;height:80px;display:grid;place-items:center;font-size:2.6rem;box-shadow:0 6px 16px rgba(18,58,92,.14)}
+
+/* Comer con calma: tarjeta destacada principal, suave y explicativa */
+.food-hero{border-top:8px solid #e58a3c;background:radial-gradient(460px 200px at 50% -50px,rgba(247,201,72,.45),rgba(247,201,72,0) 70%),linear-gradient(180deg,#fff3e6,#fffefa 58%)}
+.food-hero-head{display:flex;align-items:center;gap:16px;text-align:left}
+.food-hero-head h3{text-align:left;font-size:1.42rem;margin:0 0 4px}
+.food-tag{margin:0;font-weight:800;color:#7a4d00;font-size:1.08rem}
+.food-avatar{position:relative;flex:0 0 92px;width:92px;height:92px}
+.food-avatar img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3.5px solid #f0b35c;box-shadow:0 8px 20px rgba(201,120,47,.28)}
+.food-apple{position:absolute;right:-8px;bottom:-6px;font-size:2rem;background:#fffefa;border:2.5px solid #f0b35c;border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+.food-points{display:grid;gap:10px;margin:16px 0 6px}
+.food-points p{margin:0;background:rgba(255,255,255,.78);border:1.5px solid #f3d9b8;border-radius:18px;padding:14px 16px;text-align:left}
+.food-points b{color:#7a4d00}
+.food-open{font-weight:900;cursor:pointer;padding:16px 10px;font-size:1.18rem;color:#7a4d00;text-align:center;background:linear-gradient(180deg,#fdf3dc,#f7e3ae);border:2px solid #e6cf96;border-radius:18px;margin-top:14px;list-style:none}
+.food-open::-webkit-details-marker{display:none}
+.food-access{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2.5px solid #f0b35c;background:linear-gradient(180deg,#fff3e6,#fffefa);color:#5c3a00;border-radius:24px;padding:16px 18px;margin:12px 0;font-size:1.18rem;font-weight:900;box-shadow:0 10px 26px rgba(201,120,47,.20);min-height:92px}
+.food-avatar.small{flex-basis:64px;width:64px;height:64px}
+.food-avatar.small img{width:64px;height:64px}
+.food-avatar.small .food-apple{width:36px;height:36px;font-size:1.45rem;right:-6px;bottom:-4px}
+@media (max-width:420px){.food-hero-head{gap:12px}.food-avatar{flex-basis:76px;width:76px;height:76px}.food-avatar img{width:76px;height:76px}}
 </style>
 </head>
 <body>
@@ -835,6 +872,18 @@ const PICTOGRAMS = [
 const PIC_CATS=['resp','resp','need','need','need','help','help','play','play','play','feel','need','place','place','act','resp','feel','feel','sense','sense','resp','act','act','act','act','need','need','feel','feel','feel','family','family','resp','help'];
 const PIC_CAT_T={es:{resp:'Respuestas',need:'Necesidades',help:'Ayuda y calma',play:'Actividades',feel:'Emociones',place:'Lugares',act:'Acciones',sense:'Sensaciones',family:'Familia'},en:{resp:'Answers',need:'Needs',help:'Help and calm',play:'Activities',feel:'Feelings',place:'Places',act:'Actions',sense:'Sensations',family:'Family'},pt:{resp:'Respostas',need:'Necessidades',help:'Ajuda e calma',play:'Atividades',feel:'Emoções',place:'Lugares',act:'Ações',sense:'Sensações',family:'Família'},fr:{resp:'Réponses',need:'Besoins',help:'Aide et calme',play:'Activités',feel:'Émotions',place:'Lieux',act:'Actions',sense:'Sensations',family:'Famille'},it:{resp:'Risposte',need:'Bisogni',help:'Aiuto e calma',play:'Attività',feel:'Emozioni',place:'Luoghi',act:'Azioni',sense:'Sensazioni',family:'Famiglia'}};
 function picCat(i){ const c=PIC_CATS[i]||'act'; return (PIC_CAT_T[L()]||PIC_CAT_T.es)[c]; }
+const PIC_FREQ_BASE=[0,1,2,5,6,4,3,10];
+function picRank(i){ const use=(S.picUse&&S.picUse[i])||0; const base=PIC_FREQ_BASE.indexOf(i); return -use*1000 + (base>=0?base:100+i); }
+let picCatFilter='all';
+const CAT_COLORS={all:'#d9a441',resp:'#5aa7dd',need:'#e08a2e',help:'#d9a441',play:'#58b07e',feel:'#e58aa5',place:'#3aa6a0',act:'#9a7bc8',sense:'#7a6fd0',family:'#e06ba8'};
+function catChipsHTML(){
+  const cats=['all','resp','need','help','play','feel','place','act','sense','family'];
+  const allLabel={es:'⭐ Frecuentes',en:'⭐ Frequent',pt:'⭐ Frequentes',fr:'⭐ Fréquents',it:'⭐ Frequenti'}[L()];
+  return '<div class="catchips" role="group" aria-label="Categorías">'+cats.map(c=>{
+    const label=c==='all'?allLabel:(PIC_CAT_T[L()]||PIC_CAT_T.es)[c];
+    return '<button class="catchip'+(picCatFilter===c?' on':'')+'" data-catfilter="'+c+'" aria-pressed="'+(picCatFilter===c)+'" style="--c:'+CAT_COLORS[c]+'"><span class="catdot"></span>'+esc(label)+'</button>';
+  }).join('')+'</div>';
+}
 function picSoft(color){ return 'background:linear-gradient(180deg,'+color+'30,'+color+'18);border:2.5px solid '+color+'88;color:#123a5c'; }
 
 const CRISIS_STEPS = {
@@ -961,7 +1010,7 @@ function defaultState(){
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
-    crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}
+    crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{}
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -993,6 +1042,8 @@ function loadState(user){
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
       if(p.crisisPlan && typeof p.crisisPlan==='object') d.crisisPlan = Object.assign(d.crisisPlan, p.crisisPlan);
       if(p.terapiaLog && typeof p.terapiaLog==='object') d.terapiaLog = p.terapiaLog;
+      if(p.picUse && typeof p.picUse==='object') d.picUse = p.picUse;
+      if(p.mvUse && typeof p.mvUse==='object') d.mvUse = p.mvUse;
       return d;
     }
   }catch(e){}
@@ -1149,8 +1200,8 @@ function pageMivoz(){
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
     +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>'
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
-    + '<div id="mvResults" style="display:none"><div class="mvgrid">'
-    + [...new Map(MIVOZ_ITEMS.map(it=>[it.clip[1]+'|'+it.label.es,it])).values()].map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" data-words="'+esc(normTxt((it.label[L()]||'')+' '+(it.say[L()]||'')))+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,#2f7fc4,#2f7fc4cc)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>').join('')
+    + '<div id="mvResults" style="display:none"><div class="mvgrid mvsearchgrid">'
+    + [...new Map(MIVOZ_ITEMS.map(it=>[it.clip[1]+'|'+it.label.es,it])).values()].map(it=>'<button class="mvbtn mvresult" data-mvitem="'+it.id+'" data-words="'+esc(normTxt((it.label[L()]||'')+' '+(it.say[L()]||'')))+'" aria-label="'+esc(it.say[L()])+'" style="order:'+(((S.mivozFavs||[]).includes(it.id)?-100000:0)-(((S.mvUse||{})[it.id]||0)*1000)+it.id)+';'+picSoft('#2f7fc4')+'"><span class="emo">'+it.emo+'</span><span class="picword">'+esc(it.label[L()])+'</span>'+(typeof it.cat==='number'?'<span class="piccat">'+esc(T2.cats[it.cat])+'</span>':'')+'</button>').join('')
     + '</div><p class="noresults" id="mvNoResults" role="status" style="display:none">'+esc(srt().none)+'</p></div>';
   if(mivozCat===null){ h+='<div id="mvHome">';
     const favs=(S.mivozFavs||[]).map(mivozItem).filter(Boolean);
@@ -1190,6 +1241,7 @@ function bindMivoz(main){
   main.querySelectorAll('[data-mvcat]').forEach(b=>b.addEventListener('click',()=>{ mivozCat=+b.dataset.mvcat; render(); }));
   main.querySelectorAll('[data-mvitem]').forEach(b=>b.addEventListener('click',()=>{
     const it=mivozItem(+b.dataset.mvitem); if(!it) return;
+    S.mvUse=S.mvUse||{}; S.mvUse[it.id]=(S.mvUse[it.id]||0)+1; save();
     if(it.id===2 && mivozCat===0){ mivozCat='dolor'; render(); }
     mivozSay(it);
   }));
@@ -1243,10 +1295,10 @@ const QUICK_T={
 };
 function homeTalkHTML(){
   const q=QUICK_T[L()]||QUICK_T.es;
-  const freq=[0,1,2,5,6,4,3,10];
+  const freq=PICTOGRAMS.map((_,i)=>i).sort((a,b)=>picRank(a)-picRank(b)).slice(0,8);
   const pics=PICTOGRAMS.map((pic,i)=>{
     const isFreq=freq.includes(i);
-    const order=isFreq?freq.indexOf(i):100+i;
+    const order=picRank(i);
     return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+picSoft(pic.color)+'"><span class="emo" style="font-size:1.9rem">'+pic.emo+'</span><span class="picword">'+esc(pic.w[L()])+'</span></button>';
   }).join('');
   return '<div class="card" id="homeTalk" style="border:1px solid var(--line)">'
@@ -1264,7 +1316,7 @@ function homeTalkHTML(){
 /* ===== SOS sensorial: auxilio inmediato por conducta ===== */
 const SOS_T={
 es:{home:'💛 SOS · Ayuda ahora',homeSub:'¿Qué está pasando? Toca una conducta y te guiamos paso a paso.',title:'💛 SOS sensorial',sub:'Elige qué está pasando o escríbelo. Auxilio tranquilo, paso a paso, sin saturar.',write:'✍️ Escribe qué está pasando',writePh:'Ej.: tiene ansiedad, está alterado por el ruido…',helpNow:'Ayúdame ahora 💛',choose:'Toca una conducta:',why:'Qué puede estar pasando',now:'Qué hacer ahora, paso a paso',dont:'Qué no hacer',say:'Di con calma, pocas palabras:',noises:'Sonidos de calma, solo si le gustan',goCalm:'🌿 Ir a Calma y crisis',goMivoz:'🗣️ Abrir Mi voz',goPlan:'💛 Mi plan de crisis familiar',goSensory:'🌈 Perfil sensorial completo',safety:'Si hay peligro, lesión o no puedes mantenerle a salvo, busca ayuda profesional o emergencias de tu país. Esto orienta y acompaña: no diagnostica ni promete detener una crisis.',regTitle:'📝 ¿Qué ayudó esta vez?',workedPh:'Ej.: auriculares y rincón tranquilo',saveLog:'Guardar qué ayudó 💛',saved:'Guardado 💛 La próxima vez lo verás aquí.',last:'Últimas veces y qué ayudó',other:'← Elegir otra conducta',none:'No encontramos esa conducta 💛 Toca “Ayúdame ahora” y te damos auxilio general, o elige una de la lista.',generic:'Auxilio general',yourText:'Lo que escribiste'},
-en:{home:'💛 SOS · Help now',homeSub:'What is happening? Touch a behavior and we guide you step by step.',title:'🆘 Sensory SOS',sub:'Choose what is happening or write it. Calm help, step by step, without overwhelm.',write:'✍️ Write what is happening',writePh:'E.g.: anxious, upset by noise…',helpNow:'Help me now 💛',choose:'Touch a behavior:',why:'What may be happening',now:'What to do now, step by step',dont:'What not to do',say:'Say calmly, few words:',noises:'Calm sounds, only if they like them',goCalm:'🌿 Go to Calm and crisis',goMivoz:'🗣️ Open My voice',goPlan:'💛 My family crisis plan',goSensory:'🌈 Complete sensory profile',safety:'If there is danger, injury, or you cannot keep them safe, seek professional help or your country’s emergency services. This guides and supports: it does not diagnose or promise to stop a crisis.',regTitle:'📝 What helped this time?',workedPh:'E.g.: headphones and a quiet corner',saveLog:'Save what helped 💛',saved:'Saved 💛 Next time you will see it here.',last:'Recent times and what helped',other:'← Choose another behavior',none:'We cannot find that behavior 💛 Touch “Help me now” for general help, or choose one from the list.',generic:'General help',yourText:'What you wrote'},
+en:{home:'💛 SOS · Help now',homeSub:'What is happening? Touch a behavior and we guide you step by step.',title:'💛 Sensory SOS',sub:'Choose what is happening or write it. Calm help, step by step, without overwhelm.',write:'✍️ Write what is happening',writePh:'E.g.: anxious, upset by noise…',helpNow:'Help me now 💛',choose:'Touch a behavior:',why:'What may be happening',now:'What to do now, step by step',dont:'What not to do',say:'Say calmly, few words:',noises:'Calm sounds, only if they like them',goCalm:'🌿 Go to Calm and crisis',goMivoz:'🗣️ Open My voice',goPlan:'💛 My family crisis plan',goSensory:'🌈 Complete sensory profile',safety:'If there is danger, injury, or you cannot keep them safe, seek professional help or your country’s emergency services. This guides and supports: it does not diagnose or promise to stop a crisis.',regTitle:'📝 What helped this time?',workedPh:'E.g.: headphones and a quiet corner',saveLog:'Save what helped 💛',saved:'Saved 💛 Next time you will see it here.',last:'Recent times and what helped',other:'← Choose another behavior',none:'We cannot find that behavior 💛 Touch “Help me now” for general help, or choose one from the list.',generic:'General help',yourText:'What you wrote'},
 pt:{home:'💛 SOS · Ajuda agora',homeSub:'O que está a acontecer? Toca num comportamento e guiamos-te passo a passo.',title:'💛 SOS sensorial',sub:'Escolhe o que está a acontecer ou escreve. Ajuda tranquila, passo a passo, sem saturar.',write:'✍️ Escreve o que está a acontecer',writePh:'Ex.: tem ansiedade, está alterado com o ruído…',helpNow:'Ajuda-me agora 💛',choose:'Toca num comportamento:',why:'O que pode estar a acontecer',now:'O que fazer agora, passo a passo',dont:'O que não fazer',say:'Diz com calma, poucas palavras:',noises:'Sons de calma, só se ele gostar',goCalm:'🌿 Ir para Calma e crise',goMivoz:'🗣️ Abrir A minha voz',goPlan:'💛 O meu plano de crise familiar',goSensory:'🌈 Perfil sensorial completo',safety:'Se houver perigo, lesão ou não conseguires mantê-lo seguro, procura ajuda profissional ou as emergências do teu país. Isto orienta e acompanha: não diagnostica nem promete parar uma crise.',regTitle:'📝 O que ajudou desta vez?',workedPh:'Ex.: auscultadores e cantinho tranquilo',saveLog:'Guardar o que ajudou 💛',saved:'Guardado 💛 Da próxima vez vês aqui.',last:'Últimas vezes e o que ajudou',other:'← Escolher outro comportamento',none:'Não encontrámos esse comportamento 💛 Toca “Ajuda-me agora” para ajuda geral, ou escolhe um da lista.',generic:'Ajuda geral',yourText:'O que escreveste'},
 fr:{home:'💛 SOS · Aide maintenant',homeSub:'Que se passe-t-il ? Touche un comportement et on te guide pas à pas.',title:'💛 SOS sensoriel',sub:'Choisis ce qui se passe ou écris-le. Une aide tranquille, pas à pas, sans saturer.',write:'✍️ Écris ce qui se passe',writePh:'Ex. : il est anxieux, gêné par le bruit…',helpNow:'Aide-moi maintenant 💛',choose:'Touche un comportement :',why:'Ce qui peut se passer',now:'Que faire maintenant, pas à pas',dont:'Ce qu’il ne faut pas faire',say:'Dis calmement, peu de mots :',noises:'Sons de calme, seulement s’il les aime',goCalm:'🌿 Aller à Calme et crise',goMivoz:'🗣️ Ouvrir Ma voix',goPlan:'💛 Mon plan de crise familial',goSensory:'🌈 Profil sensoriel complet',safety:'S’il y a danger, blessure ou si tu ne peux pas le garder en sécurité, cherche une aide professionnelle ou les urgences de ton pays. Ceci oriente et accompagne : cela ne diagnostique pas et ne promet pas d’arrêter une crise.',regTitle:'📝 Qu’est-ce qui a aidé cette fois ?',workedPh:'Ex. : casque et coin tranquille',saveLog:'Enregistrer ce qui a aidé 💛',saved:'Enregistré 💛 La prochaine fois, tu le verras ici.',last:'Dernières fois et ce qui a aidé',other:'← Choisir un autre comportement',none:'On ne trouve pas ce comportement 💛 Touche « Aide-moi maintenant » pour une aide générale, ou choisis dans la liste.',generic:'Aide générale',yourText:'Ce que tu as écrit'},
 it:{home:'💛 SOS · Aiuto ora',homeSub:'Cosa sta succedendo? Tocca un comportamento e ti guidiamo passo passo.',title:'💛 SOS sensoriale',sub:'Scegli cosa sta succedendo o scrivilo. Aiuto tranquillo, passo passo, senza saturare.',write:'✍️ Scrivi cosa sta succedendo',writePh:'Es.: ha ansia, è agitato per il rumore…',helpNow:'Aiutami ora 💛',choose:'Tocca un comportamento:',why:'Cosa può stare succedendo',now:'Cosa fare ora, passo passo',dont:'Cosa non fare',say:'Di’ con calma, poche parole:',noises:'Suoni di calma, solo se gli piacciono',goCalm:'🌿 Vai a Calma e crisi',goMivoz:'🗣️ Apri La mia voce',goPlan:'💛 Il mio piano di crisi familiare',goSensory:'🌈 Profilo sensoriale completo',safety:'Se c’è pericolo, una lesione o non riesci a tenerlo al sicuro, cerca aiuto professionale o le emergenze del tuo Paese. Questo orienta e accompagna: non diagnostica e non promette di fermare una crisi.',regTitle:'📝 Cosa ha aiutato questa volta?',workedPh:'Es.: cuffie e angolo tranquillo',saveLog:'Salva cosa ha aiutato 💛',saved:'Salvato 💛 La prossima volta lo vedrai qui.',last:'Ultime volte e cosa ha aiutato',other:'← Scegli un altro comportamento',none:'Non troviamo questo comportamento 💛 Tocca “Aiutami ora” per un aiuto generale, o scegli dalla lista.',generic:'Aiuto generale',yourText:'Quello che hai scritto'}};
@@ -1643,19 +1695,19 @@ function bindSearch(inputId, apply){
   if(clr) clr.addEventListener('click',()=>{ inp.value=''; run(); inp.focus(); });
 }
 function pageHablar(){
-  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-words="'+esc(normTxt(p.w[L()]))+'" aria-label="'+esc(p.w[L()])+'" style="'+picSoft(p.color)+'"><span class="emo">'+p.emo+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
+  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-cat="'+PIC_CATS[i]+'" data-words="'+esc(normTxt(p.w[L()]+' '+picCat(i)))+'" aria-label="'+esc(p.w[L()])+'" style="order:'+picRank(i)+';'+picSoft(p.color)+'"><span class="emo">'+p.emo+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : '<p class="muted center">—</p>';
   return '<section class="page on page-hablar"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
-    + searchBoxHTML('picSearch')
+    + searchBoxHTML('picSearch') + catChipsHTML()
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
     + '<button class="bigbtn soft" id="clearBuilt">'+esc(t('clear'))+'</button></div>'
     + '<button class="bigbtn gold" id="favBuilt">⭐ '+esc(t('addFav'))+'</button>'
+    + '<div class="card" id="favCard"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
     + '<div class="picgrid" id="picGrid" style="margin-top:14px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
     + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
-    + '<div class="card" id="favCard"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
     + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
     + '<div class="card center"><h3>🖼️ '+esc(PICTO_SHEET[L()][0])+'</h3>'
     + '<img src="pictogramas-okapizo.webp" alt="'+esc(PICTO_SHEET[L()][0])+'" style="max-width:100%;width:100%;border-radius:16px">'
@@ -1804,7 +1856,7 @@ function pageRutinas(){
   return '<section class="page on page-rutinas"><h2>☀️ '+esc(t('routinesTitle'))+'</h2>'
     + voiceSegHTML() + editHTML + rows + editBottom
     + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button>'
-    + '<button class="bigbtn soft" data-openfood="1">'+esc(foodt().title)+'</button>'
+    + '<button class="food-access" data-openfood="1"><span class="food-avatar small"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><span class="food-apple" aria-hidden="true">🍎</span></span><span>'+esc(foodHeroT().routines)+'</span></button>'
     + creditsHTML() + '</section>';
 }
 
@@ -2115,10 +2167,25 @@ function foodLogHTML(){
     +'<button class="bigbtn gold" id="foodAdd">'+esc(F.add)+'</button>'
     +(items||'<p class="muted">'+esc(F.empty)+'</p>')+'</div>';
 }
+
+const FOOD_HERO_T={
+ es:{tag:'Selectividad alimentaria, paso a paso y sin forzar',what:'🍎 Qué es',whatTx:'Una guía tranquila para ampliar la comida cuando la textura, el color, el olor o la mezcla se sienten muy fuerte.',who:'💛 Para quién',whoTx:'Para familias, colegios y fundaciones que acompañan a niños, adolescentes y adultos autistas a la hora de comer.',how:'🌱 Cómo ayuda',howTx:'Plato seguro siempre presente, exposición gradual mirar → oler → tocar → probar, recetas puente y registro amable. Sin forzar, sin engañar y sin promesas médicas: acompaña, no sustituye a los profesionales.',open:'Ver la guía completa de Comer con calma',routines:'🍎 Comer con calma · selectividad alimentaria sin forzar'},
+ en:{tag:'Food selectivity, step by step and without forcing',what:'🍎 What it is',whatTx:'A calm guide to widen eating when texture, color, smell or mixing feels very strong.',who:'💛 Who it is for',whoTx:'For families, schools and foundations supporting autistic children, teenagers and adults at mealtimes.',how:'🌱 How it helps',howTx:'Safe plate always present, gradual exposure look → smell → touch → taste, bridge recipes and a kind log. No forcing, no tricking and no medical promises: it supports, it does not replace professionals.',open:'See the full Calm Eating guide',routines:'🍎 Calm Eating · food selectivity without forcing'},
+ pt:{tag:'Seletividade alimentar, passo a passo e sem forçar',what:'🍎 O que é',whatTx:'Um guia tranquilo para ampliar a comida quando a textura, a cor, o cheiro ou a mistura se sentem muito forte.',who:'💛 Para quem',whoTx:'Para famílias, escolas e fundações que acompanham crianças, adolescentes e adultos autistas à hora de comer.',how:'🌱 Como ajuda',howTx:'Prato seguro sempre presente, exposição gradual olhar → cheirar → tocar → provar, receitas ponte e registo amável. Sem forçar, sem enganar e sem promessas médicas: acompanha, não substitui os profissionais.',open:'Ver o guia completo de Comer com calma',routines:'🍎 Comer com calma · seletividade alimentar sem forçar'},
+ fr:{tag:'Sélectivité alimentaire, pas à pas et sans forcer',what:'🍎 Ce que c’est',whatTx:'Un guide tranquille pour élargir l’alimentation quand la texture, la couleur, l’odeur ou le mélange se ressentent très fort.',who:'💛 Pour qui',whoTx:'Pour les familles, écoles et fondations qui accompagnent enfants, adolescents et adultes autistes au moment des repas.',how:'🌱 Comment ça aide',howTx:'Assiette sûre toujours présente, exposition graduelle regarder → sentir → toucher → goûter, recettes ponts et suivi bienveillant. Sans forcer, sans tromper et sans promesses médicales : cela accompagne, sans remplacer les professionnels.',open:'Voir le guide complet Manger calmement',routines:'🍎 Manger calmement · sélectivité alimentaire sans forcer'},
+ it:{tag:'Selettività alimentare, passo passo e senza forzare',what:'🍎 Cos’è',whatTx:'Una guida tranquilla per ampliare il cibo quando consistenza, colore, odore o miscela si sentono molto forte.',who:'💛 Per chi',whoTx:'Per famiglie, scuole e fondazioni che accompagnano bambini, adolescenti e adulti autistici a tavola.',how:'🌱 Come aiuta',howTx:'Piatto sicuro sempre presente, esposizione graduale guardare → annusare → toccare → assaggiare, ricette ponte e registro gentile. Senza forzare, senza ingannare e senza promesse mediche: accompagna, non sostituisce i professionisti.',open:'Vedi la guida completa Mangiare con calma',routines:'🍎 Mangiare con calma · selettività alimentare senza forzare'}};
+function foodHeroT(){ return FOOD_HERO_T[L()]||FOOD_HERO_T.es; }
 function foodCardHTML(){
-  const F=foodt();
-  return '<div class="card food-card" id="foodCard"><details id="foodDetails"'+(foodOpen?' open':'')+'>'
-    +'<summary style="font-weight:900;cursor:pointer;padding:10px 0;font-size:1.15rem">'+esc(F.title)+'</summary>'
+  const F=foodt(), H=foodHeroT();
+  return '<div class="card food-card food-hero" id="foodCard">'
+    +'<div class="food-hero-head"><span class="food-avatar"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><span class="food-apple" aria-hidden="true">🍎</span></span>'
+    +'<div><h3>'+esc(F.title)+'</h3><p class="food-tag">'+esc(H.tag)+'</p></div></div>'
+    +'<div class="food-points">'
+    +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'</p>'
+    +'<p><b>'+esc(H.who)+'</b><br>'+esc(H.whoTx)+'</p>'
+    +'<p><b>'+esc(H.how)+'</b><br>'+esc(H.howTx)+'</p></div>'
+    +'<details id="foodDetails"'+(foodOpen?' open':'')+'>'
+    +'<summary class="food-open">'+esc(H.open)+'</summary>'
     +'<p>'+esc(F.intro)+'</p><div class="warn">⚠️ '+esc(F.warn)+'</div>'
     +foodSensHTML()
     +foodSectionHTML(F.why,F.whyItems)
@@ -2168,9 +2235,10 @@ function bindFood(main){
 
 function pageAprender(){
   return '<section class="page on page-aprender"><h2>📚 '+esc(t('learnTitle'))+'</h2>'
+    + foodCardHTML()
     + '<div class="card center story-card"><h3>🎧 '+esc(t('storybook'))+'</h3><p class="muted">'+esc(t('audiobookBy'))+'</p>'
     + '<audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>'
-    + '<h3 class="learn-head head-green">🌿 '+esc(t('therapies'))+'</h3>' + terapiasHTML() + foodCardHTML()
+    + '<h3 class="learn-head head-green">🌿 '+esc(t('therapies'))+'</h3>' + terapiasHTML()
     + '<h3 class="learn-head head-blue">💙 '+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
     + '<h3 class="learn-head head-gold">💛 '+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
     + '<div class="card center game-card accent-blue"><h3>🎮 '+esc(t('games'))+'</h3><p class="muted">'+esc(gt('memory'))+'</p>'
@@ -2886,13 +2954,29 @@ function bindPage(main){
   /* Hablar */
   main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
     const i = +b.dataset.pic; const word = PICTOGRAMS[i].w[L()];
+    S.picUse=S.picUse||{}; S.picUse[i]=(S.picUse[i]||0)+1; save();
     builtPhrase.push(word); builtIdx.push(i);
     ['built','builtHome'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=builtPhrase.join(' '); });
     speakClip('picto', i, word);
   }));
-  bindSearch('picSearch', q=>{
+  const applyPicFilter=q=>{
     let shown=0;
-    main.querySelectorAll('[data-pic]').forEach(b=>{ const ok=matchSearch(b.dataset.words,q); b.style.display=ok?'':'none'; if(ok) shown++; });
+    main.querySelectorAll('#picGrid [data-pic]').forEach(b=>{
+      const ok=matchSearch(b.dataset.words,q) && (picCatFilter==='all'||b.dataset.cat===picCatFilter);
+      b.style.display=ok?'':'none'; if(ok) shown++;
+    });
+    const grid=document.getElementById('picGrid'); if(grid) grid.classList.toggle('searching',!!q);
+    return shown;
+  };
+  main.querySelectorAll('[data-catfilter]').forEach(b=>b.addEventListener('click',()=>{
+    picCatFilter=b.dataset.catfilter;
+    main.querySelectorAll('[data-catfilter]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); });
+    const inp=document.getElementById('picSearch'); const q=inp?normTxt(inp.value):'';
+    const shown=applyPicFilter(q);
+    const nr=document.getElementById('picNoResults'); if(nr) nr.style.display=shown?'none':'block';
+  }));
+  bindSearch('picSearch', q=>{
+    const shown=applyPicFilter(q);
     let favShown=0;
     main.querySelectorAll('[data-fav]').forEach(b=>{ const ok=matchSearch(b.dataset.words,q); b.style.display=ok?'':'none'; if(ok) favShown++; });
     const nr=document.getElementById('picNoResults'); if(nr) nr.style.display=(q&&!shown&&!favShown)?'block':'none';
@@ -2906,6 +2990,7 @@ function bindPage(main){
       b.style.display=ok?'':'none'; if(ok) shown++;
     });
     const nr=document.getElementById('homePicNoResults'); if(nr) nr.style.display=(q&&!shown)?'block':'none';
+    const hg=document.getElementById('homePicGrid'); if(hg) hg.classList.toggle('searching',!!q);
   });
   const builtGuide=()=>{ toast(BUILT_GUIDE[L()]||BUILT_GUIDE.es);
     ['built','builtHome'].forEach(id=>{ const el=document.getElementById(id); if(el && !builtPhrase.length) el.textContent=BUILT_GUIDE[L()]||BUILT_GUIDE.es; }); };
