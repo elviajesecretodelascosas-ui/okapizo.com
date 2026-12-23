@@ -1067,7 +1067,62 @@ function sosLogsHTML(){
   const logs=(S.sosLog||[]).slice().reverse().slice(0,5);
   if(!logs.length) return '';
   return '<div class="card"><h3>💛 '+esc(q.last)+'</h3>'
-    + logs.map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(e.behavior||'')+(e.worked?'<br>'+esc(e.worked):'')+'</div>').join('')+'</div>';
+    + logs.map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(e.behavior||'')+(e.cause?'<br>🔎 '+esc(e.cause):'')+(e.worked?'<br>💛 '+esc(e.worked):'')+'</div>').join('')+'</div>';
+}
+/* ===== SOS personalizado: aprende de cada familia ===== */
+const SOS_P_T={
+es:{personal:'💛 Para tu hijo, según vuestra historia',personalSub:'Esto sale de vuestro plan, registros, diario y perfil sensorial. Pruébalo primero.',helpedBefore:'Antes, en algo parecido, ayudó',diaryHelped:'En vuestro diario sensorial ayudó',crisisHelped:'En crisis anteriores ayudó',planHelps:'En vuestro plan de crisis ayuda',planAvoid:'En vuestro plan: evitar',planSigns:'Señales que ya conocéis',profileSays:'Su perfil sensorial dice',noPersonal:'Aún no tenemos historia de tu hijo aquí. Completa su perfil sensorial y plan de crisis en Padres, y al cerrar cada SOS registra causa y cómo se calmó: la próxima vez SOS empezará por lo que a él le ayudó.',cause:'¿Qué lo causó?',causePh:'Ej.: aspiradora, cambio de plan, hambre…',calmed:'¿Cómo se calmó?',closeSave:'Guardar y cerrar SOS 💛',learned:'Guardado 💛 SOS lo recordará la próxima vez.'},
+en:{personal:'💛 For your child, from your history',personalSub:'This comes from your plan, logs, diary and sensory profile. Try this first.',helpedBefore:'Before, in something similar, this helped',diaryHelped:'In your sensory diary this helped',crisisHelped:'In earlier crises this helped',planHelps:'In your crisis plan this helps',planAvoid:'In your plan: avoid',planSigns:'Signs you already know',profileSays:'Their sensory profile says',noPersonal:'We do not have your child’s history here yet. Complete their sensory profile and crisis plan in Parents, and when closing each SOS note the cause and how they calmed: next time SOS will start with what helped them.',cause:'What caused it?',causePh:'E.g.: vacuum, plan change, hunger…',calmed:'How did they calm down?',closeSave:'Save and close SOS 💛',learned:'Saved 💛 SOS will remember next time.'},
+pt:{personal:'💛 Para o teu filho, segundo a vossa história',personalSub:'Isto vem do vosso plano, registos, diário e perfil sensorial. Testa isto primeiro.',helpedBefore:'Antes, em algo parecido, ajudou',diaryHelped:'No vosso diário sensorial ajudou',crisisHelped:'Em crises anteriores ajudou',planHelps:'No vosso plano de crise ajuda',planAvoid:'No vosso plano: evitar',planSigns:'Sinais que já conhecem',profileSays:'O perfil sensorial dele diz',noPersonal:'Ainda não temos a história do teu filho aqui. Completa o perfil sensorial e o plano de crise em Pais, e ao fechar cada SOS regista a causa e como acalmou: da próxima vez o SOS começa pelo que o ajudou.',cause:'O que causou?',causePh:'Ex.: aspirador, mudança de plano, fome…',calmed:'Como acalmou?',closeSave:'Guardar e fechar SOS 💛',learned:'Guardado 💛 O SOS vai lembrar-se da próxima vez.'},
+fr:{personal:'💛 Pour ton enfant, selon votre histoire',personalSub:'Ceci vient de votre plan, registres, journal et profil sensoriel. Essaie ceci d’abord.',helpedBefore:'Avant, dans quelque chose de semblable, ceci a aidé',diaryHelped:'Dans votre journal sensoriel, ceci a aidé',crisisHelped:'Lors de crises précédentes, ceci a aidé',planHelps:'Dans votre plan de crise, ceci aide',planAvoid:'Dans votre plan : éviter',planSigns:'Signes que vous connaissez déjà',profileSays:'Son profil sensoriel dit',noPersonal:'Nous n’avons pas encore l’histoire de ton enfant ici. Complète son profil sensoriel et le plan de crise dans Parents, et à la fermeture de chaque SOS note la cause et comment il s’est calmé : la prochaine fois, SOS commencera par ce qui l’a aidé.',cause:'Qu’est-ce qui l’a causé ?',causePh:'Ex. : aspirateur, changement de plan, faim…',calmed:'Comment s’est-il calmé ?',closeSave:'Enregistrer et fermer SOS 💛',learned:'Enregistré 💛 SOS s’en souviendra la prochaine fois.'},
+it:{personal:'💛 Per tuo figlio, secondo la vostra storia',personalSub:'Questo viene dal vostro piano, registri, diario e profilo sensoriale. Prova prima questo.',helpedBefore:'Prima, in qualcosa di simile, ha aiutato',diaryHelped:'Nel vostro diario sensoriale ha aiutato',crisisHelped:'Nelle crisi precedenti ha aiutato',planHelps:'Nel vostro piano di crisi aiuta',planAvoid:'Nel vostro piano: evitare',planSigns:'Segnali che già conoscete',profileSays:'Il suo profilo sensoriale dice',noPersonal:'Non abbiamo ancora la storia di tuo figlio qui. Completa profilo sensoriale e piano di crisi in Genitori, e chiudendo ogni SOS registra causa e come si è calmato: la prossima volta SOS inizierà da ciò che lo ha aiutato.',cause:'Cosa lo ha causato?',causePh:'Es.: aspirapolvere, cambio di piano, fame…',calmed:'Come si è calmato?',closeSave:'Salva e chiudi SOS 💛',learned:'Salvato 💛 SOS lo ricorderà la prossima volta.'}};
+function sospt(){ return SOS_P_T[L()]||SOS_P_T.es; }
+const SOS_SENSES={ansiedad:[6,7],ruido:[0],oidos:[0],llanto:[7],gritos:[0,7],pega:[6,7],suelo:[6,5],comida:[3,7],ropa:[2],luz:[1],busca:[5,6],noresponde:[7,0],escapar:[0,7],generic:[7]};
+function sosSimilar(text){
+  const it=sosItem(sosSel);
+  const ref=normTxt((it?it.keys+' '+['es','en','pt','fr','it'].map(l=>it[l][0]).join(' '):'')+' '+sosText).split(' ').filter(w=>w.length>2);
+  const toks=normTxt(text).split(' ').filter(w=>w.length>2);
+  return toks.some(tok=>ref.some(w=>w.startsWith(tok)||tok.startsWith(w)));
+}
+function sosPersonalHTML(){
+  const q=sospt(), senses=SOS_SENSES[sosSel]||[7];
+  let rows='';
+  const sosMatches=(S.sosLog||[]).map((e,idx)=>({e:e,idx:idx})).filter(x=>x.e.worked).map(x=>{ const e=x.e;
+    let score=0;
+    if(e.behaviorId && e.behaviorId===sosSel) score=3;
+    else if(sosSimilar((e.behavior||'')+' '+(e.cause||''))) score=2;
+    else if(sosSel==='generic') score=1;
+    return {e:e,idx:x.idx,score:score};
+  }).filter(x=>x.score>0).sort((a,b)=>(b.score-a.score)||(b.idx-a.idx)).slice(0,3);
+  if(sosMatches.length) rows+='<p><b>⭐ '+esc(q.helpedBefore)+':</b></p>'
+    + sosMatches.map(x=>'<div class="logitem"><b>'+esc(x.e.date)+'</b> · '+esc(x.e.behavior||'')
+      +(x.e.cause?'<br>🔎 '+esc(x.e.cause):'')+'<br>💛 '+esc(x.e.worked)+'</div>').join('');
+  const diaryMatches=(S.sensoryDiary||[]).filter(e=>e.helped && (senses.includes(+e.sense) || sosSimilar((e.moment||'')+' '+(e.what||'')))).slice(-2).reverse();
+  if(diaryMatches.length) rows+='<p><b>📓 '+esc(q.diaryHelped)+':</b></p>'
+    + diaryMatches.map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(e.moment||'')+'<br>'+esc(e.what||'')+'<br>💛 '+esc(e.helped)+'</div>').join('');
+  const crisisMatches=(S.crisisLog||[]).filter(e=>e.worked).slice(-2).reverse();
+  if(crisisMatches.length && !sosMatches.length) rows+='<p><b>🌿 '+esc(q.crisisHelped)+':</b></p>'
+    + crisisMatches.map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b><br>💛 '+esc(e.worked)+'</div>').join('');
+  if(planHasContent()){
+    const cp=S.crisisPlan||{}, pq=plt();
+    const helps=(cp.helps||[]).map(i=>pq.helpsOpts[i]).filter(Boolean);
+    if(cp.helpsText) helps.push(cp.helpsText);
+    if(helps.length) rows+='<p><b>💛 '+esc(q.planHelps)+':</b> '+esc(helps.join(' · '))+'</p>';
+    if(cp.signs) rows+='<p><b>👀 '+esc(q.planSigns)+':</b> '+esc(cp.signs)+'</p>';
+    if(cp.avoid) rows+='<p><b>🚫 '+esc(q.planAvoid)+':</b> '+esc(cp.avoid)+'</p>';
+  }
+  const prof=(S.sensoryProfiles||[]).length ? S.sensoryProfiles[S.sensoryProfiles.length-1] : null;
+  if(prof && Array.isArray(prof.bySense)){
+    const lines=senses.filter(si=>prof.bySense[si]).map(si=>{
+      const label=sensLabel(prof.bySense[si]), adv=sensAdv(si);
+      return '<div class="logitem">'+SENS_ICONS[si]+' <b>'+esc(senst().senses[si])+':</b> '+esc(senst()[label]||label)
+        +'<br>💛 '+esc(adv[0])+'<br>🏠 '+esc(adv[2])+'<br>'+esc(sensx().kitItems[si]||'')+'</div>';
+    }).join('');
+    if(lines) rows+='<p><b>🌈 '+esc(q.profileSays)+':</b></p>'+lines;
+  }
+  if(!rows) rows='<p class="muted">'+esc(q.noPersonal)+'</p>';
+  return '<div class="card" id="sosPersonal" style="border:3px solid #f7c948"><h3 style="margin-top:0">'+esc(q.personal)+'</h3>'
+    + '<p class="muted">'+esc(q.personalSub)+'</p>'+rows+'</div>';
 }
 function pageSos(){
   const q=sost();
@@ -1086,6 +1141,7 @@ function pageSos(){
   } else {
     const d=sosData(); const it=sosItem(sosSel);
     h+='<button class="bigbtn soft" id="sosOther">'+esc(q.other)+'</button>'
+      + sosPersonalHTML()
       + '<div class="card" style="border:3px solid #e06a6a"><h3 style="margin-top:0;font-size:1.5rem">'+(it?it.emo+' ':'🆘 ')+esc(d[0])+'</h3>'
       + (sosText?'<p class="muted"><b>'+esc(q.yourText)+':</b> '+esc(sosText)+'</p>':'')
       + '<p><b>💛 '+esc(q.why)+':</b> '+esc(d[1])+'</p>'
@@ -1098,14 +1154,14 @@ function pageSos(){
       + '<div class="card center"><h3>🎵 '+esc(q.noises)+'</h3>'
       + '<div class="seg">'+[['ruido-white.mp3',mst().white],['ruido-pink.mp3',mst().pink],['ruido-brown.mp3',mst().brown]].map(o=>'<button data-music="'+o[0]+'" aria-label="'+esc(o[1])+'">'+esc(o[1])+'</button>').join('')+'</div>'
       + '<button class="bigbtn soft" id="musicStop" style="margin-top:10px">'+esc(mst().stop)+'</button></div>'
-      + planSummaryHTML()
       + '<div class="grid2"><button class="bigbtn" data-go="calma">'+esc(q.goCalm)+'</button>'
       + '<button class="bigbtn gold" data-go="mivoz">'+esc(q.goMivoz)+'</button></div>'
       + '<div class="grid2"><button class="bigbtn soft" data-go="padres">'+esc(q.goPlan)+'</button>'
       + '<button class="bigbtn soft" data-go="padres">'+esc(q.goSensory)+'</button></div>'
       + '<div class="card"><h3>'+esc(q.regTitle)+'</h3>'
-      + '<input id="sosWorked" placeholder="'+esc(q.workedPh)+'">'
-      + '<button class="bigbtn gold" id="sosSaveLog">'+esc(q.saveLog)+'</button></div>'
+      + '<label>'+esc(sospt().cause)+'</label><input id="sosCause" placeholder="'+esc(sospt().causePh)+'">'
+      + '<label style="display:block;margin-top:10px">'+esc(sospt().calmed)+'</label><input id="sosWorked" placeholder="'+esc(q.workedPh)+'">'
+      + '<button class="bigbtn gold" id="sosSaveLog">'+esc(sospt().closeSave)+'</button></div>'
       + sosLogsHTML();
   }
   return h+creditsHTML()+'</section>';
@@ -1135,10 +1191,16 @@ function bindSos(main){
   on('sosSaveLog','click',()=>{
     const inp2=document.getElementById('sosWorked');
     const worked=inp2?inp2.value.trim():'';
+    const cin=document.getElementById('sosCause');
+    const cause=cin?cin.value.trim():'';
     const d=sosData();
+    const behavior=sosText||(d?d[0]:'');
+    const date=new Date().toLocaleString();
     S.sosLog=S.sosLog||[];
-    S.sosLog.push({date:new Date().toLocaleString(), behavior:(sosText||(d?d[0]:'')), worked:worked});
-    save(); toast(sost().saved); render();
+    S.sosLog.push({date:date, behaviorId:sosSel, behavior:behavior, cause:cause, worked:worked});
+    S.crisisLog.push({date:date, worked:(cause?cause+' → ':'')+(worked||behavior)});
+    S.sensoryDiary.push({date:date, moment:behavior, sense:(SOS_SENSES[sosSel]||[7])[0], what:cause, helped:worked});
+    save(); toast(sospt().learned); sosSel=null; sosText=''; render(); window.scrollTo(0,0);
   });
 }
 
