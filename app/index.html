@@ -767,6 +767,87 @@ section.page>h2{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
 .path[open]>summary .chev{transform:rotate(90deg)}
 .path .pathbody{padding:0 16px 18px}
 .learn-head{display:none}
+
+/* ===== Padres clasificado + cabeceras guardián en todas las secciones ===== */
+.guard-head{display:flex;align-items:center;gap:16px;border:2px solid #c9972f;border-radius:30px;padding:18px 20px;color:#fff;box-shadow:0 16px 36px rgba(18,58,92,.28);margin-bottom:16px;text-align:left;overflow:hidden;position:relative}
+.guard-head::after{content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(247,201,72,.5),transparent 68%)}
+.guard-head img{flex:0 0 92px;width:92px;height:92px;border-radius:50%;object-fit:cover;border:3.5px solid #f7c948;position:relative;z-index:1}
+.guard-head>div{position:relative;z-index:1;min-width:0}
+.guard-head h2{color:#fff;text-align:left;margin:0;font-size:1.85rem;line-height:1.15}
+.guard-head p{color:#e8f2fa;margin:5px 0 0;font-size:1.04rem;font-weight:700;line-height:1.4}
+.guard-blue{background:radial-gradient(circle at 92% 0,rgba(247,201,72,.5),transparent 48%),linear-gradient(150deg,#1d6fb8,#123a5c 75%)}
+.guard-green{background:radial-gradient(circle at 92% 0,rgba(247,201,72,.45),transparent 48%),linear-gradient(150deg,#5b9a6c,#2f5c40 78%)}
+.guard-lav{background:radial-gradient(circle at 92% 0,rgba(247,201,72,.45),transparent 48%),linear-gradient(150deg,#7a68b8,#4c3d7d 78%)}
+.guard-gold{background:radial-gradient(circle at 92% 0,rgba(255,255,255,.4),transparent 48%),linear-gradient(150deg,#b57f14,#7a4d00 80%)}
+.guard-rose{background:radial-gradient(circle at 92% 0,rgba(247,201,72,.5),transparent 48%),linear-gradient(150deg,#c05a7d,#7d3350 80%)}
+.guard-deep{background:radial-gradient(circle at 92% 0,rgba(247,201,72,.55),transparent 48%),linear-gradient(150deg,#24507a,#0d2f4f 78%)}
+@media (max-width:420px){.guard-head{gap:12px;padding:16px}.guard-head img{flex-basis:76px;width:76px;height:76px}.guard-head h2{font-size:1.55rem}}
+/* Mi voz con presencia */
+.page-mivoz .mvhead{background:radial-gradient(circle at 92% 0,rgba(247,201,72,.5),transparent 48%),linear-gradient(150deg,#1d6fb8,#123a5c 75%);border:2px solid #c9972f;border-radius:30px;padding:18px 20px;color:#fff;box-shadow:0 16px 36px rgba(18,58,92,.28);justify-content:flex-start;text-align:left;margin:0 0 14px}
+.page-mivoz .mvhead img{width:92px;height:92px;border:3.5px solid #f7c948;flex:0 0 92px}
+.page-mivoz .mvhead h2{color:#fff;text-align:left;font-size:1.9rem}
+.page-mivoz .mvhead .mvq2{color:#ffe9b0;margin:4px 0 0}
+.page-mivoz .mvcat{border-radius:28px;box-shadow:0 12px 28px rgba(18,58,92,.20)}
+.page-mivoz .mvcat .emo{width:84px;height:84px;background:rgba(255,255,255,.88);border-radius:50%;display:grid;place-items:center;font-size:2.7rem;box-shadow:0 6px 16px rgba(18,58,92,.16)}
+/* Padres: caminos, una cosa por bloque */
+.page-padres .path>summary{padding:18px}
+.page-padres .path .pathbody{padding:2px 14px 16px;display:grid;gap:14px}
+.page-padres .path .card{margin:0;border:1px solid rgba(18,58,92,.09)!important;border-radius:24px;box-shadow:none;background:linear-gradient(180deg,#fdfaf0,#fffefa 55%);padding:18px}
+.page-padres .path .card h3{text-align:left;font-size:1.28rem;margin:0 0 10px}
+.page-padres .voicecard{background:transparent!important;border:none!important;padding:2px!important}
+.page-padres label{font-weight:800;color:#123a5c}
+.page-padres input,.page-padres select,.page-padres textarea{width:100%;margin:6px 0 14px}
+.page-padres .seg button{min-height:60px;border-radius:18px;font-weight:900}
+.page-padres .langrow{display:flex;gap:8px;flex-wrap:wrap}
+.page-padres .langrow button{flex:1 1 56px;min-height:58px;border-radius:18px;border:2px solid #d7e6f2;background:#fff;font-weight:900;font-size:1.05rem;color:#123a5c}
+.page-padres .langrow button.on{background:linear-gradient(150deg,#1d6fb8,#123a5c);color:#fff;border-color:#123a5c;box-shadow:0 10px 22px rgba(18,58,92,.25)}
+.notice{display:flex;gap:13px;align-items:flex-start;background:linear-gradient(180deg,#fff6e0,#fffaf0);border:2px solid #e9bc55;border-radius:22px;padding:16px 18px;color:#5c4300;font-weight:700;line-height:1.5}
+.notice svg{flex:0 0 34px;width:34px;height:34px;color:#c9972f}
+.notice p{margin:0}
+/* Etapa: ilustraciones propias, sin emojis */
+.stagegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.stagegrid button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border-radius:22px;border:2px solid #e3d9c2;background:#fffefa;font-weight:900;color:#123a5c;min-height:118px}
+.stagegrid button.on{border-color:#c9972f;background:linear-gradient(180deg,#fdf3dc,#f7e3ae);box-shadow:0 10px 24px rgba(201,151,47,.25)}
+.stagepic{width:62px;height:62px;display:grid;place-items:center}
+.stagepic svg{width:62px;height:62px}
+.stagerow{display:flex;gap:14px;align-items:center;background:#eef6fd;border:1.5px solid #cfe3f2;border-radius:22px;padding:16px;text-align:left}
+.stagerow p{margin:3px 0 0}
+/* Plan de crisis: opciones como fichas cálidas */
+.planhelps{display:grid;gap:10px;margin:8px 0 14px}
+.planhelp{display:flex;gap:13px;align-items:center;font-size:1.12rem;font-weight:800;color:#123a5c;background:#fff;border:2px solid #e3d9c2;border-radius:20px;padding:14px 16px;min-height:62px;cursor:pointer}
+.planhelp:has(input:checked){border-color:#8fbc94;background:#eef6ee}
+.planhelp input{width:30px;height:30px;flex:0 0 30px;margin:0;accent-color:#3f7a52}
+.planhelp .phelpicon{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fdf3dc;color:#b57f14}
+.planhelp .phelpicon svg{width:27px;height:27px}
+
+/* Wordmark comercial élite */
+.topbar{background:linear-gradient(180deg,#fffdf4,#fdf3dc);border-bottom:3px solid #e9bc55;box-shadow:0 8px 24px rgba(201,151,47,.16)}
+.topbar .brand{gap:12px}
+.topbar .brand img{width:60px;height:60px;border:3.5px solid #e9bc55;box-shadow:0 8px 20px rgba(201,151,47,.35)}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.topbar .brand b{font-family:'Nunito',system-ui,sans-serif;font-weight:900;font-size:1.62rem;line-height:1;letter-spacing:.055em;white-space:nowrap;text-shadow:0 2px 0 rgba(233,188,85,.25)}
+.wm-blue{color:#123a5c}
+.wm-gold{background:linear-gradient(180deg,#f0b35c,#c9972f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-inf{color:#c9972f;font-size:.62em;font-weight:900;vertical-align:super;margin-left:2px;letter-spacing:0}
+.topbar .brand small{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#fdf3dc,#fde8bd);border:1.5px solid #ecd9a8;color:#8a6420;font-weight:900;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;padding:2px 10px;border-radius:999px;line-height:1.35}
+.topbar .brand small::before{content:'';width:7px;height:7px;border-radius:50%;background:#c9972f;flex:none}
+@media (max-width:420px){.topbar .brand img{width:50px;height:50px}.topbar .brand b{font-size:1.34rem}.topbar .brand small{font-size:.72rem}}
+
+
+/* Madre y padre ilustrados: grandes, cálidos, reconocibles */
+.parentimg{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.parentpic{width:1.9em;height:1.9em;border-radius:50%;overflow:hidden;border:2.5px solid #f0b35c;box-shadow:0 6px 16px rgba(18,58,92,.18)}
+.pic .emo .parentpic{width:100%;height:100%;border:none;box-shadow:none}
+.voicegrid{background:transparent;border:none;padding:0;gap:14px}
+.voicebtn{flex-direction:column;min-height:172px;border-radius:28px;border:3px solid #d7e6f2;background:linear-gradient(180deg,#eef6fd,#fffefa);padding:16px 10px 14px;font-size:1.22rem;gap:10px;box-shadow:0 12px 28px rgba(18,58,92,.12)}
+.voicebtn.mother{border-color:#f3cbd6;background:linear-gradient(180deg,#fdeef2,#fffefa)}
+.voicebtn .voiceemo{width:104px;height:104px;border-radius:50%;overflow:hidden;border:4px solid #f7c948;box-shadow:0 10px 24px rgba(201,151,47,.30);background:#fdf3dc}
+.voicebtn .voiceemo img{width:100%;height:100%;object-fit:cover}
+.voicebtn.on{background:linear-gradient(160deg,#1d6fb8,#123a5c);color:#fff;border-color:#c9972f;box-shadow:0 16px 36px rgba(18,58,92,.32)}
+.voicebtn.on .voiceemo{border-color:#f7c948}
+.voicecheck{position:absolute;top:12px;right:12px;width:34px;height:34px;font-size:1.05rem;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+@media (max-width:380px){.voicebtn{min-height:156px}.voicebtn .voiceemo{width:88px;height:88px}}
+
 </style>
 </head>
 <body>
@@ -774,7 +855,7 @@ section.page>h2{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
   <button class="iconbtn" id="menuBtn" aria-label="Menú">☰</button>
   <div class="brand">
     <img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">
-    <div><b id="brandTitle">OKAPIZO</b><small id="brandSection">Inicio</small></div>
+    <div class="wordmark"><b id="brandTitle" aria-label="OKAPIZO"><span class="wm-blue">OKAPI</span><span class="wm-gold">ZO</span><span class="wm-inf" aria-hidden="true">∞</span></b><small id="brandSection">Inicio</small></div>
   </div>
   <button class="btn-calm" id="calmQuick" aria-label="Calma">≋ <span data-i18n="calm">Calma</span></button>
 </header>
@@ -1318,8 +1399,8 @@ function pageMivoz(){
   const T2=mvt();
   let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
-    +'<div class="seg" style="margin:10px 0"><button data-mvvoice="nina" class="'+(S.mivozVoice!=='nino'?'on':'')+'">👧 '+esc(T2.girl)+'</button>'
-    +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'">👦 '+esc(T2.boy)+'</button></div>'
+    +'<div class="seg" style="margin:10px 0"><button data-mvvoice="nina" aria-pressed="'+(S.mivozVoice!=='nino')+'" class="'+(S.mivozVoice!=='nino'?'on':'')+'">'+esc(T2.girl)+'</button>'
+    +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'">'+esc(T2.boy)+'</button></div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
     +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>'
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
@@ -1392,8 +1473,7 @@ function bindMivoz(main){
 /* ================= Páginas ================= */
 
 function parentIcon(kind){
- if(kind==='mother') return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fdeef2"/><path d="M18 52c-3-16 0-34 14-34s17 18 14 34c-4-3-8-4-14-4s-10 1-14 4z" fill="#7a4a2b"/><circle cx="32" cy="30" r="11" fill="#f6c79b"/><path d="M21 28c1-8 6-12 11-12s10 4 11 12c-3-5-7-7-11-7s-8 2-11 7z" fill="#7a4a2b"/><circle cx="27.5" cy="30" r="1.7" fill="#333"/><circle cx="36.5" cy="30" r="1.7" fill="#333"/><path d="M27 36c3 2.6 7 2.6 10 0" stroke="#b3543f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="23" cy="34.5" r="2.6" fill="#f4a7b9" opacity=".8"/><circle cx="41" cy="34.5" r="2.6" fill="#f4a7b9" opacity=".8"/><path d="M20 62c2-8 6-12 12-12s10 4 12 12z" fill="#e58aa5"/><path d="M32 58s-5-3.2-5-6.4A2.9 2.9 0 0 1 32 50a2.9 2.9 0 0 1 5 1.6C37 54.8 32 58 32 58z" fill="#fff"/></svg>';
- return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8f2fb"/><circle cx="32" cy="29" r="12" fill="#eeb98c"/><path d="M20 27c0-8 5-13 12-13s12 5 12 13c-4-4-8-6-12-6s-8 2-12 6z" fill="#3d2c22"/><path d="M23 36c2 6 5 9 9 9s7-3 9-9c-3 2-6 3-9 3s-6-1-9-3z" fill="#3d2c22"/><circle cx="27.5" cy="29" r="1.7" fill="#333"/><circle cx="36.5" cy="29" r="1.7" fill="#333"/><path d="M28 35c2.4 1.8 5.6 1.8 8 0" stroke="#a85b3f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 62c2-9 7-13 14-13s12 4 14 13z" fill="#2f7fc4"/><path d="M32 58s-5-3.2-5-6.4A2.9 2.9 0 0 1 32 50a2.9 2.9 0 0 1 5 1.6C37 54.8 32 58 32 58z" fill="#f7c948"/></svg>';
+  return '<img class="parentimg" src="'+(kind==='mother'?'madre-okapizo.webp':'padre-okapizo.webp')+'" alt="" aria-hidden="true" loading="lazy">';
 }
 function emoHTML(emo){ if(emo==='👩') return '<span class="parentpic">'+parentIcon('mother')+'</span>'; if(emo==='👨') return '<span class="parentpic">'+parentIcon('father')+'</span>'; return emo; }
 function voiceSegHTML(){
@@ -1615,7 +1695,7 @@ function sosPersonalHTML(){
 }
 function pageSos(){
   const q=sost();
-  let h='<section class="page on page-sos"><h2>'+esc(q.title)+'</h2><p class="center muted">'+esc(q.sub)+'</p>'
+  let h='<section class="page on page-sos">'+guardHeadHTML('guard-gold',q.title,q.sub)
     + '<div class="card" style="border:3px solid #e6cf96"><p style="margin:0;font-weight:700">⚠️ '+esc(q.safety)+'</p></div>';
   if(!sosSel){
     h+='<div class="card"><label for="sosWrite" style="font-weight:900;color:var(--blue-deep)">'+esc(q.write)+'</label>'
@@ -1917,6 +1997,12 @@ const PLAN_T={
  it:{title:'Piano di crisi della mia famiglia',hint:'Salvalo in calma. In crisi lo vedrai a colpo d’occhio.',signs:'Segnali che sta arrivando',signsPh:'Es.: si tappa le orecchie, dondola di più, tace',helps:'Cosa aiuta mio figlio',helpsOpts:['🎧 Cuffie','💧 Acqua','🌿 Angolo tranquillo','🤗 Abbraccio','🕊️ Spazio senza toccare'],helpsText:'Altra cosa che aiuta',avoid:'Cosa NON fare',avoidPh:'Es.: domande, tanta gente, toccarlo senza permesso',phrase:'Frase breve della famiglia',phrasePh:'Sei al sicuro, sono qui',save:'Salva piano 💛',saved:'Piano salvato 💛',silence:'🔇 Silenzio totale',silenced:'Silenzio totale 💛',safe:'💛 Sei al sicuro, sono qui',yourPlan:'Il tuo piano di crisi',empty:'Nessun piano ancora. Crealo in Genitori, in calma 💛',goParents:'Crea il mio piano in Genitori'}
 };
 function plt(){ return PLAN_T[L()]||PLAN_T.es; }
+const PLAN_ICONS=[
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 32v-8a14 14 0 0 1 28 0v8"/><rect x="6" y="30" width="9" height="13" rx="4"/><rect x="33" y="30" width="9" height="13" rx="4"/></svg>',
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 6c6 9 12 15.5 12 23a12 12 0 1 1-24 0c0-7.5 6-14 12-23z"/></svg>',
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 42V24M24 24c-8 1-14-4-14-13 8-1 14 4 14 13zM24 20c8 1 14-4 14-13-8-1-14 4-14 13z"/></svg>',
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 41S9 31.5 9 20a8.5 8.5 0 0 1 15-5 8.5 8.5 0 0 1 15 5c0 11.5-15 21-15 21z"/></svg>',
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/></svg>'];
 function planHasContent(){ const cp=S.crisisPlan||{}; return !!(cp.signs||cp.helpsText||cp.avoid||cp.phrase||(cp.helps&&cp.helps.length)); }
 function planSummaryHTML(){
   const cp=S.crisisPlan||{}; const q=plt();
@@ -1933,14 +2019,14 @@ function planSummaryHTML(){
 }
 function planFormHTML(){
   const cp=S.crisisPlan||{}; const q=plt();
-  return '<div class="card"><h3>💛 '+esc(q.title)+'</h3><p class="muted">'+esc(q.hint)+'</p>'
+  return '<div class="card"><h3>'+esc(q.title)+'</h3><p class="muted">'+esc(q.hint)+'</p>'
     + '<label>'+esc(q.signs)+'</label><textarea id="planSigns" rows="2" placeholder="'+esc(q.signsPh)+'">'+esc(cp.signs||'')+'</textarea>'
     + '<label style="display:block;margin-top:10px">'+esc(q.helps)+'</label>'
-    + q.helpsOpts.map((o,i)=>'<label style="display:flex;gap:12px;align-items:center;font-size:1.12rem;padding:10px 0;min-height:54px"><input type="checkbox" data-planhelp="'+i+'" aria-label="'+esc(o)+'" style="width:30px;height:30px;flex:0 0 30px"'+((cp.helps||[]).includes(i)?' checked':'')+'> '+esc(o)+'</label>').join('')
+    + '<div class="planhelps">'+q.helpsOpts.map((o,i)=>'<label class="planhelp"><input type="checkbox" data-planhelp="'+i+'" aria-label="'+esc(o.replace(/^\S+\s/,''))+'"'+((cp.helps||[]).includes(i)?' checked':'')+'><span class="phelpicon" aria-hidden="true">'+PLAN_ICONS[i]+'</span>'+esc(o.replace(/^\S+\s/,''))+'</label>').join('')+'</div>'
     + '<label>'+esc(q.helpsText)+'</label><input id="planHelpsText" value="'+esc(cp.helpsText||'')+'">'
     + '<label>'+esc(q.avoid)+'</label><textarea id="planAvoid" rows="2" placeholder="'+esc(q.avoidPh)+'">'+esc(cp.avoid||'')+'</textarea>'
     + '<label>'+esc(q.phrase)+'</label><input id="planPhrase" value="'+esc(cp.phrase||'')+'" placeholder="'+esc(q.phrasePh)+'">'
-    + '<button class="bigbtn gold" id="savePlan" style="margin-top:12px">'+esc(q.save)+'</button></div>';
+    + '<button class="bigbtn gold" id="savePlan" style="margin-top:12px">'+esc(q.save.replace(/\s*💛$/,''))+'</button></div>';
 }
 function totalSilence(){
   stopAudio(); stopCalmMusic();
@@ -1968,8 +2054,8 @@ function pageCalma(){
   const lastWorked = S.crisisLog.length ? S.crisisLog[S.crisisLog.length-1] : null;
   const lastHelp = (lastWorked && lastWorked.worked)
     ? '<div class="card center"><h3>💛 '+esc(t('lastHelped'))+'</h3><p style="font-size:1.15rem;font-weight:700">'+esc(lastWorked.worked)+'</p></div>' : '';
-  return '<section class="page on page-calma"><h2>🌿 '+esc(t('calmTitle'))+'</h2>'
-    + avatarHTML()
+  return '<section class="page on page-calma">'+guardHeadHTML('guard-green',t('calmTitle'),({es:'Respirar y bajar el ruido, paso a paso.',en:'Breathe and lower the noise, step by step.',pt:'Respirar e baixar o ruído, passo a passo.',fr:'Respirer et baisser le bruit, pas à pas.',it:'Respirare e abbassare il rumore, passo passo.'})[L()]||'')
+    + ''
     + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;min-height:76px;font-size:1.35rem">'+esc(t('crisisBtn'))+'</button>'
     + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
     + (crisisIdx>=0 ? planSummaryHTML() : '')
@@ -2044,7 +2130,7 @@ function pageRutinas(){
         + '<button class="bigbtn soft" id="resetOriginal">'+esc(rt('resetOriginal'))+'</button></div>';
     }
   }
-  return '<section class="page on page-rutinas"><div class="routine-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><h2>'+esc(t('routinesTitle'))+'</h2></div>'
+  return '<section class="page on page-rutinas">'+guardHeadHTML('guard-lav',t('routinesTitle'),({es:'Un paso cada vez, con calma.',en:'One step at a time, calmly.',pt:'Um passo de cada vez, com calma.',fr:'Une étape à la fois, au calme.',it:'Un passo alla volta, con calma.'})[L()]||'')
     + editHTML + rows + editBottom
     + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button>'
     + creditsHTML() + '</section>';
@@ -2454,7 +2540,7 @@ function pageAprender(){
     + '<div class="lvlrow">'+['discover','classify','build'].map(m=>'<button class="lvlbtn'+(talMode===m?' on':'')+'" data-tmode="'+m+'">'+esc(gt(m))+'</button>').join('')+'</div>'
     + '<div id="talBox"></div>'
     + '<button class="bigbtn gold" id="talNext">'+esc(gt('next'))+'</button></div>';
-  return '<section class="page on page-aprender"><div class="talk-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h2>'+esc(t('learnTitle'))+'</h2><p>'+esc(q.games)+'</p></div></div>'
+  return '<section class="page on page-aprender">'+guardHeadHTML('guard-gold',t('learnTitle'),q.games)
     + pathHTML(PATH_ICONS.food,'#d97b2f',foodHeroT().routines.replace(/^\S+\s/,'').split(' · ')[0],q.food,foodCardHTML(),false)
     + pathHTML(PATH_ICONS.ther,'#4c8a5f',t('therapies'),q.ther,terapiasHTML(),false)
     + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnCards('historia', LEARN.stories[L()]),false)
@@ -2516,8 +2602,7 @@ function evalLevel(score,max){ const r=max?score/max:0; return r<=0.34?0:(r<=0.6
 
 function evalHTML(){
   const X=EVAL_X[L()]||EVAL_X.es;
-  let h = '<div class="card"><h3>📋 '+esc(t('evaluation'))+'</h3>'
-    + '<div class="warn">⚠️ '+esc(t('evalWarn'))+'</div>';
+  let h = '<div class="card"><h3>'+esc(t('evaluation'))+'</h3>';
   if(!evalAnswers){
     h += '<button class="bigbtn gold" id="evalStart">'+esc(t('evalStart'))+'</button>';
   } else if(!evalResult){
@@ -2568,7 +2653,7 @@ function evalHTML(){
         + esc(diff<0?X.better:(diff>0?X.higher:X.same))+'</p>'
         + '<p class="muted">'+evalResult.byArea.map((s,a)=>esc(areas[a])+' '+(prev.byArea[a]??'—')+'→'+s).join(' · ')+'</p>';
     }
-    h += '<h3>'+esc(t('whereHelp'))+'</h3><div class="warn">⚠️ '+esc(t('evalWarn'))+'</div>'
+    h += '<h3>'+esc(t('whereHelp'))+'</h3>'
       + '<button class="bigbtn gold" id="saveEval">'+esc(t('saveEval'))+'</button>'
       + '<button class="bigbtn soft" id="copyEval">'+esc(t('copySummary'))+'</button>'
       + '<button class="bigbtn soft" id="redoEval">'+esc(t('evalStart'))+'</button>';
@@ -2777,8 +2862,7 @@ function sensDiaryHTML(){
 function sensLabel(c){ const m=Math.max(c[0],c[1],c[2],c[3]||0); if(m<2) return 'balanced'; return c[1]===m?'avoider':(c[2]===m?'sensitive':(c[0]===m?'seeker':'lowreg')); }
 function sensHTML(){
   const X=senst();
-  let h='<div class="card"><h3>🌈 '+esc(X.title)+'</h3><p><b>'+esc(sensx().complete)+'</b></p><p>'+esc(X.intro)+'</p>'
-    +'<div class="warn">⚠️ '+esc(X.warn)+'</div>'+sensGuideHTML();
+  let h='<div class="card"><h3>'+esc(X.title)+'</h3><p><b>'+esc(sensx().complete)+'</b></p><p>'+esc(X.intro)+'</p>'+sensGuideHTML();
   if(!sensAnswers){
     h+='<button class="bigbtn gold" id="sensStart">'+esc(X.start)+'</button>';
   } else if(!sensResult){
@@ -2843,8 +2927,7 @@ function sensHTML(){
       h+='<p><b>'+esc(X.vsPrev)+' ('+esc(prev.date)+'):</b></p><p class="muted">'
         +sensResult.bySense.map((c,si)=>prev.bySense[si]?SENS_ICONS[si]+' '+esc(X.senses[si])+' '+esc(X[sensLabel(prev.bySense[si])])+' → '+esc(X[sensLabel(c)]):'').filter(Boolean).join('<br>')+'</p>';
     }
-    h+='<div class="warn">⚠️ '+esc(X.warn)+'</div>'
-      +'<button class="bigbtn gold" id="saveSens">'+esc(X.save)+'</button>'
+    h+='<button class="bigbtn gold" id="saveSens">'+esc(X.save)+'</button>'
       +'<button class="bigbtn soft" id="copySens">'+esc(X.copy)+'</button>'
       +'<button class="bigbtn soft" id="redoSens">'+esc(X.start)+'</button>';
   }
@@ -2892,10 +2975,10 @@ function stg(){ return STAGE_T[L()]||STAGE_T.es; }
 function stageOpt(){ const k=S.profile.stage; return STAGE_KEYS.includes(k) ? stg().opts[k] : null; }
 function stageCardHTML(){
   const g=stg(); const cur=S.profile.stage;
-  const btns=STAGE_KEYS.map(k=>'<button data-stage="'+k+'" aria-pressed="'+(cur===k)+'" class="'+(cur===k?'on':'')+'">'+g.opts[k][0]+' '+esc(g.opts[k][1])+'</button>').join('');
-  const rows=STAGE_KEYS.map(k=>'<div class="stagerow'+(cur===k?' sel':'')+'"><span class="emo">'+g.opts[k][0]+'</span><div><b>'+esc(g.opts[k][1])+'</b><p>'+esc(g.opts[k][2])+'</p></div></div>').join('');
+  const btns=STAGE_KEYS.map(k=>'<button data-stage="'+k+'" aria-pressed="'+(cur===k)+'" class="'+(cur===k?'on':'')+'">'+stageIcon(k)+esc(g.opts[k][1])+'</button>').join('');
+  const rows=cur&&g.opts[cur]?'<div class="stagerow sel">'+stageIcon(cur)+'<div><b>'+esc(g.opts[cur][1])+'</b><p>'+esc(g.opts[cur][2])+'</p></div></div>':'';
   const sel=stageOpt();
-  return '<div class="card" id="stageCard"><h3>🌈 '+esc(g.title)+'</h3>'
+  return '<div class="card" id="stageCard"><h3>'+esc(g.title)+'</h3>'
     + '<p class="muted">'+esc(g.intro)+'</p>'
     + '<label>'+esc(g.label)+'</label>'
     + '<div class="seg stagegrid">'+btns+'</div>'
@@ -2908,10 +2991,10 @@ function stageHomeHTML(){
   const btn = S.settings.mode!=='kid'
     ? '<button class="bigbtn soft" data-go="padres">'+esc(sel?g.change:g.choose)+'</button>' : '';
   if(sel){
-    return '<div class="card center"><h3 style="margin-top:0">🌈 '+esc(g.title)+' · '+sel[0]+' '+esc(sel[1])+'</h3>'
+    return '<div class="card center"><h3 style="margin-top:0">'+esc(g.title)+' · '+esc(sel[1])+'</h3>'
       + '<p class="muted" style="margin-top:0">'+esc(g.forYou)+': '+esc(sel[3])+'</p>'+btn+'</div>';
   }
-  return '<div class="card center"><h3 style="margin-top:0">🌈 '+esc(g.title)+'</h3>'
+  return '<div class="card center"><h3 style="margin-top:0">'+esc(g.title)+'</h3>'
     + '<p class="muted" style="margin-top:0">'+esc(g.intro)+'</p>'+btn+'</div>';
 }
 
@@ -2926,15 +3009,15 @@ const ACC_T={
 function acct(){ return ACC_T[L()]||ACC_T.es; }
 function letterCardHTML(){
   const a=acct();
-  return '<div class="card"><h3>♿ '+esc(a.title)+'</h3>'
-    + '<div class="seg"><button data-acc="bigText" class="'+(S.settings.bigText?'on':'')+'" aria-pressed="'+!!S.settings.bigText+'">'+esc(a.big)+'</button>'
-    + '<button data-acc="contrast" class="'+(S.settings.contrast?'on':'')+'" aria-pressed="'+!!S.settings.contrast+'">'+esc(a.contrast)+'</button></div></div>';
+  return '<div class="card"><h3>'+esc(a.title)+'</h3>'
+    + '<div class="seg"><button data-acc="bigText" class="'+(S.settings.bigText?'on':'')+'" aria-pressed="'+!!S.settings.bigText+'">'+esc(a.big.replace(/^\S+\s/,''))+'</button>'
+    + '<button data-acc="contrast" class="'+(S.settings.contrast?'on':'')+'" aria-pressed="'+!!S.settings.contrast+'">'+esc(a.contrast.replace(/^\S+\s/,''))+'</button></div></div>';
 }
 function backupCardHTML(){
   const a=acct();
-  return '<div class="card"><h3>💾 '+esc(a.backup)+'</h3><p class="muted">'+esc(a.backupHint)+'</p>'
-    + '<button class="bigbtn gold" id="exportBtn">'+esc(a.exp)+'</button>'
-    + '<label class="bigbtn soft" style="text-align:center;cursor:pointer">'+esc(a.imp)
+  return '<div class="card"><h3>'+esc(a.backup)+'</h3><p class="muted">'+esc(a.backupHint)+'</p>'
+    + '<button class="bigbtn gold" id="exportBtn">'+esc(a.exp.replace(/^\S+\s/,''))+'</button>'
+    + '<label class="bigbtn soft" style="text-align:center;cursor:pointer">'+esc(a.imp.replace(/^\S+\s/,''))
     + '<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label></div>';
 }
 function accCardHTML(){ return letterCardHTML()+backupCardHTML(); }
@@ -2968,21 +3051,46 @@ function importBackup(file){
 }
 
 
+
+function guardHeadHTML(cls,title,sub){
+  return '<div class="guard-head '+cls+'"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h2>'+esc(title)+'</h2>'
+    + (sub?'<p>'+esc(sub)+'</p>':'') + '</div></div>';
+}
+function stageIcon(k){
+  const face=(skin,hair,extra)=>'<circle cx="32" cy="30" r="13" fill="'+skin+'"/><path d="M19 28c1-9 6-14 13-14s12 5 13 14c-4-5-8-7-13-7s-9 2-13 7z" fill="'+hair+'"/><circle cx="27" cy="30" r="1.8" fill="#333"/><circle cx="37" cy="30" r="1.8" fill="#333"/><path d="M27 36c3 2.6 7 2.6 10 0" stroke="#b3543f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="34.5" r="2.7" fill="#f4a7b9" opacity=".85"/><circle cx="41.5" cy="34.5" r="2.7" fill="#f4a7b9" opacity=".85"/>'+(extra||'');
+  const wrap=(bg,inner)=>'<span class="stagepic" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="'+bg+'"/>'+inner+'</svg></span>';
+  if(k==='little') return wrap('#fdf3dc','<path d="M32 52V34" stroke="#3f7a52" stroke-width="4" stroke-linecap="round"/><path d="M32 38c-8 1-13-4-13-12 8-1 13 4 13 12z" fill="#8fbc94"/><path d="M32 34c8 1 13-4 13-12-8-1-13 4-13 12z" fill="#5b9a6c"/><path d="M18 54h28" stroke="#c9972f" stroke-width="4" stroke-linecap="round"/>');
+  if(k==='kid') return wrap('#e8f2fb',face('#f6c79b','#5b3a22')+'<path d="M19 62c2-9 7-13 13-13s11 4 13 13z" fill="#2f7fc4"/>');
+  if(k==='teen') return wrap('#f0ebfa',face('#eeb98c','#2e2438')+'<path d="M18 62c2-9 7-13 14-13s12 4 14 13z" fill="#7a68b8"/><path d="M17 32a15 15 0 0 1 30 0" fill="none" stroke="#4c3d7d" stroke-width="4.5" stroke-linecap="round"/><rect x="13" y="30" width="8" height="13" rx="4" fill="#4c3d7d"/><rect x="43" y="30" width="8" height="13" rx="4" fill="#4c3d7d"/>');
+  if(k==='adult') return wrap('#eef6ee',face('#d99a68','#3d2c22')+'<path d="M18 62c2-9 7-13 14-13s12 4 14 13z" fill="#3f7a52"/><circle cx="50" cy="14" r="6" fill="#f7c948"/>');
+  return wrap('#fdeef2','<path d="M32 54s-17-10.5-17-22a9.5 9.5 0 0 1 17-5.6A9.5 9.5 0 0 1 49 32c0 11.5-17 22-17 22z" fill="#e58aa5"/><path d="M32 47s-10-6.2-10-13a5.6 5.6 0 0 1 10-3.3A5.6 5.6 0 0 1 42 34c0 6.8-10 13-10 13z" fill="#fff"/>');
+}
+
 const PARENT_GROUPS={
- es:[['Mi familia','Voz, perfil y etapa de tu hijo.'],['Idioma y letra','Idioma, letra grande y contraste, a vuestro ritmo.'],['Modo','Modo padres o modo niño, sin complicaciones.'],['Datos','Usuarios, respaldo, compartir y privacidad. Todo en este dispositivo.'],['Acompañamiento y registro','Plan de crisis, diario, evaluación y perfil sensorial.']],
- en:[['My family','Voice, profile and your child’s stage.'],['Language and text','Language, large text and contrast, at your pace.'],['Mode','Parent mode or child mode, simple and clear.'],['Data','Users, backup, sharing and privacy. All on this device.'],['Support and records','Crisis plan, diary, evaluation and sensory profile.']],
- pt:[['A minha família','Voz, perfil e etapa do teu filho.'],['Idioma e letra','Idioma, letra grande e contraste, ao vosso ritmo.'],['Modo','Modo pais ou modo criança, sem complicações.'],['Dados','Utilizadores, cópia, partilha e privacidade. Tudo neste dispositivo.'],['Acompanhamento e registo','Plano de crise, diário, avaliação e perfil sensorial.']],
- fr:[['Ma famille','Voix, profil et étape de ton enfant.'],['Langue et lettres','Langue, grandes lettres et contraste, à votre rythme.'],['Mode','Mode parents ou mode enfant, simple et clair.'],['Données','Utilisateurs, sauvegarde, partage et confidentialité. Tout sur cet appareil.'],['Accompagnement et suivi','Plan de crise, journal, évaluation et profil sensoriel.']],
- it:[['La mia famiglia','Voce, profilo e tappa di tuo figlio.'],['Lingua e lettere','Lingua, lettere grandi e contrasto, al vostro ritmo.'],['Modalità','Modalità genitori o bambino, semplice e chiara.'],['Dati','Utenti, backup, condivisione e privacy. Tutto su questo dispositivo.'],['Accompagnamento e registro','Piano di crisi, diario, valutazione e profilo sensoriale.']]
+ es:[['Mi familia','Voz, perfil y etapa de tu hijo.'],['Acompañamiento y registro','Plan de crisis, diario, evaluación y perfil sensorial.'],['Idioma y letra','Idioma, letra grande y contraste, a vuestro ritmo.'],['Modo','Modo padres o modo niño, sin complicaciones.'],['Datos','Usuarios, respaldo, compartir y privacidad. Todo en este dispositivo.']],
+ en:[['My family','Voice, profile and your child’s stage.'],['Support and records','Crisis plan, diary, evaluation and sensory profile.'],['Language and text','Language, large text and contrast, at your pace.'],['Mode','Parent mode or child mode, simple and clear.'],['Data','Users, backup, sharing and privacy. All on this device.']],
+ pt:[['A minha família','Voz, perfil e etapa do teu filho.'],['Acompanhamento e registo','Plano de crise, diário, avaliação e perfil sensorial.'],['Idioma e letra','Idioma, letra grande e contraste, ao vosso ritmo.'],['Modo','Modo pais ou modo criança, sem complicações.'],['Dados','Utilizadores, cópia, partilha e privacidade. Tudo neste dispositivo.']],
+ fr:[['Ma famille','Voix, profil et étape de ton enfant.'],['Accompagnement et suivi','Plan de crise, journal, évaluation et profil sensoriel.'],['Langue et lettres','Langue, grandes lettres et contraste, à votre rythme.'],['Mode','Mode parents ou mode enfant, simple et clair.'],['Données','Utilisateurs, sauvegarde, partage et confidentialité. Tout sur cet appareil.']],
+ it:[['La mia famiglia','Voce, profilo e tappa di tuo figlio.'],['Accompagnamento e registro','Piano di crisi, diario, valutazione e profilo sensoriale.'],['Lingua e lettere','Lingua, lettere grandi e contrasto, al vostro ritmo.'],['Modalità','Modalità genitori o bambino, semplice e chiara.'],['Dati','Utenti, backup, condivisione e privacy. Tutto su questo dispositivo.']]
 };
 function parentGroup(i){const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];return '<div class="grouphead"><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}
+const PARENTS_SUB={es:'Todo lo de tu familia, ordenado y a un toque.',en:'Everything for your family, tidy and one touch away.',pt:'Tudo da tua família, ordenado e a um toque.',fr:'Tout pour ta famille, rangé et à un toucher.',it:'Tutto per la tua famiglia, in ordine e a un tocco.'};
+const PARENT_ICONS={
+ family:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="17" cy="15" r="6"/><path d="M6 40c1.5-7 6-10 11-10s9.5 3 11 10"/><circle cx="34" cy="18" r="5"/><path d="M29 31c5.5-.5 10 2.5 11.5 9"/></svg>',
+ support:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 42S9 32.5 9 21a8.5 8.5 0 0 1 15-5 8.5 8.5 0 0 1 15 5c0 11.5-15 21-15 21z"/></svg>',
+ lang:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7.5 10.5 7.5 17S29 36 24 41c-5-5-7.5-10.5-7.5-17S19 12 24 7z"/></svg>',
+ mode:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="6" y="15" width="36" height="18" rx="9"/><circle cx="17" cy="24" r="5" fill="currentColor" stroke="none"/></svg>',
+ data:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10" stroke-linecap="round"/></svg>'};
+function parentPath(i,icon,color,body,open){
+  const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];
+  return pathHTML(icon,color,g[0],g[1],body,open);
+}
 function pagePadres(){
   const p = S.profile;
   const diary = S.diary.slice().reverse().slice(0,8)
     .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b><br>'+esc(e.text)+'</div>').join('');
   const users = userList().map(u=>'<option value="'+esc(u)+'"'+(u===currentUser?' selected':'')+'>'+esc(u)+'</option>').join('');
-  return '<section class="page on page-padres"><h2>👨‍👩‍👧 '+esc(t('parentsTitle'))+'</h2>'
-    + parentGroup(0) + voiceSegHTML()
+  const familia = voiceSegHTML()
     + '<div class="card"><h3>'+esc(t('profile'))+'</h3>'
     + '<label>'+esc(t('yourName'))+'</label><input id="pfName" value="'+esc(p.name)+'">'
     + '<label>'+esc(t('childName'))+'</label><input id="pfChild" value="'+esc(p.childName)+'">'
@@ -2996,18 +3104,20 @@ function pagePadres(){
     + '<label>'+esc(t('likes'))+'</label><textarea id="pfLikes" rows="2">'+esc(p.likes)+'</textarea>'
     + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
     + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
-    + stageCardHTML()
-    + proSummaryHTML()
-    + parentGroup(1)
-    + '<div class="card"><h3>🌐 '+esc(t('language'))+'</h3><div class="langrow" id="langRow2">'
-    + LANGS.map(l=>'<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('')+'</div></div>'
-    + letterCardHTML()
-    + parentGroup(2)
-    + '<div class="card"><div class="seg">'
-    + '<button data-mode="parents" class="'+(S.settings.mode==='parents'?'on':'')+'">'+esc(t('parentMode'))+'</button>'
-    + '<button data-mode="kid" class="'+(S.settings.mode==='kid'?'on':'')+'">'+esc(t('kidMode'))+'</button></div></div>'
-    + parentGroup(3)
-    + '<div class="card"><h3>'+esc(t('settings'))+'</h3>'
+    + stageCardHTML();
+  const notice = '<div class="notice" role="note"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 22v12"/><circle cx="24" cy="15" r="1.6" fill="currentColor"/></svg><p>'+esc(t('evalWarn'))+'</p></div>';
+  const acomp = notice + planFormHTML()
+    + '<div class="card"><h3>'+esc(t('diary'))+'</h3>'
+    + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
+    + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
+    + evalHTML() + sensHTML() + proSummaryHTML();
+  const idioma = '<div class="card"><h3>'+esc(t('language'))+'</h3><div class="langrow" id="langRow2">'
+    + LANGS.map(l=>'<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('')+'</div></div>'
+    + letterCardHTML();
+  const modo = '<div class="card"><div class="seg">'
+    + '<button data-mode="parents" aria-pressed="'+(S.settings.mode==='parents')+'" class="'+(S.settings.mode==='parents'?'on':'')+'">'+esc(t('parentMode'))+'</button>'
+    + '<button data-mode="kid" aria-pressed="'+(S.settings.mode==='kid')+'" class="'+(S.settings.mode==='kid'?'on':'')+'">'+esc(t('kidMode'))+'</button></div></div>';
+  const datos = '<div class="card"><h3>'+esc(t('settings'))+'</h3>'
     + '<label style="display:block">'+esc(t('localUser'))+'</label>'
     + '<select id="userSelect">'+users+'</select>'
     + '<input id="newUser" placeholder="'+esc(t('switchUser'))+'">'
@@ -3016,14 +3126,22 @@ function pagePadres(){
     + '<button class="bigbtn soft" id="installBtn">'+esc(t('install'))+'</button>'
     + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
     + backupCardHTML()
-    + '<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+legalHTML()
-    + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
-    + parentGroup(4) + planFormHTML()
-    + '<div class="card"><h3>'+esc(t('diary'))+'</h3>'
-    + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
-    + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
-    + evalHTML() + sensHTML()
+    + '<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+privacyHTML()
+    + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>';
+  return '<section class="page on page-padres">'
+    + guardHeadHTML('guard-deep',t('parentsTitle'),PARENTS_SUB[L()]||PARENTS_SUB.es)
+    + parentPath(0,PARENT_ICONS.family,'#c05a7d',familia,true)
+    + parentPath(1,PARENT_ICONS.support,'#4c8a5f',acomp,false)
+    + parentPath(2,PARENT_ICONS.lang,'#2f7fc4',idioma,false)
+    + parentPath(3,PARENT_ICONS.mode,'#7a68b8',modo,false)
+    + parentPath(4,PARENT_ICONS.data,'#b57f14',datos,false)
     + creditsHTML() + '</section>';
+}
+function privacyHTML(){
+  return '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
+    + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
+    + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
+    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>';
 }
 
 function legalHTML(){
@@ -3038,8 +3156,7 @@ function legalHTML(){
     + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>';
 }
 function pageLegal(){
-  return '<section class="page on page-padres"><h2>⚖️ '+esc(t('legalTitle'))+'</h2>'
-    + '<div class="card center"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO" style="width:150px;height:150px;border-radius:50%;object-fit:cover"></div>'
+  return '<section class="page on page-padres">'+guardHeadHTML('guard-deep',t('legalTitle'),'')
     + '<div class="card">'+legalHTML()+'</div>' + creditsHTML() + '</section>';
 }
 
@@ -3095,7 +3212,7 @@ function render(){
   document.body.classList.toggle('contrast', !!S.settings.contrast);
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   const name = S.profile.childName || S.profile.name;
-  document.getElementById('brandTitle').textContent = 'OKAPIZO';
+  /* wordmark fijo OKAPIZO */
   document.getElementById('brandSection').textContent = t('nav')[page] || (page==='mivoz'?'Mi voz':page==='sos'?sost().title:page==='legal'?t('legal'):t('nav').inicio);
   document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
   document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
