@@ -31,7 +31,7 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255
 nav .in{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr)}nav button{background:none;border:0;padding:10px 2px 8px;font:inherit;font-size:11.5px;font-weight:700;color:#9a8256;cursor:pointer}nav button .e{display:block;font-size:21px}nav button.on{color:#b8860b}
 @media(max-width:420px){h1{font-size:29px}.grid{gap:10px}.card{padding:16px}}
 </style></head><body>
-<header><div class="wrap top"><div class="brand">OKAPIZO<span> ∞</span></div><div class="sp"></div>
+<header><div class="wrap top"><div class="brand"><img src="logo-okapizo.svg" alt="" style="width:34px;height:34px;vertical-align:-9px;border-radius:50%"> OKAPIZO<span> ∞</span></div><div class="sp"></div>
 <select id="lang" aria-label="Idioma / Language"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option></select>
 <button class="icon" onclick="go('audio')" aria-label="Audiolibro">🎧</button>
 <button class="icon" onclick="go('config')" aria-label="Configuración">⚙️</button></div></header>
@@ -86,7 +86,7 @@ nav .in{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(6,
 <label><input type="checkbox" id="cfgStill"> <span data-i="stillL">Reducir movimiento</span></label>
 <button class="btn" onclick="saveCfg()" data-i="saveCfg">Guardar configuración</button>
 <button class="btn soft" onclick="if(confirm(T().resetQ)){localStorage.clear();location.reload()}" data-i="reset">Borrar mis datos</button></section>
-</main><footer>OKAPIZO ∞ · okapizo.com<br><span data-i="founder">Fundador</span>: <b>Maikel Duran</b><br><span data-i="made">Hecha con cariño para familias TEA.</span></footer></div>
+</main><footer>OKAPIZO ∞ · okapizo.com<br><span data-i="founder">Fundador</span>: <b>Maikel Duran</b><br><span data-i="made">Hecha con cariño para familias TEA.</span><br><br><a href="https://www.instagram.com/okapizo.oficial" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.threads.net/@okapizo.oficial" target="_blank" rel="noopener">Threads</a> · <a href="https://www.tiktok.com/@okapizo.oficial" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@okapizo" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.pinterest.com/okapizo" target="_blank" rel="noopener">Pinterest</a> · <a href="https://www.facebook.com/okapizo" target="_blank" rel="noopener">Facebook</a><br><a href="index.html">← okapizo.com</a></footer></div>
 <nav><div class="in" id="nav"></div></nav>
 <script>
 const $=id=>document.getElementById(id);
