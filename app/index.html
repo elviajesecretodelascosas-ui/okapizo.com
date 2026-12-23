@@ -718,6 +718,27 @@ body[data-page="hablar"] #calmQuick,body[data-page="hablar"] #bottomNav [data-pa
 .page-hablar .pic{min-height:158px;border-radius:28px;gap:8px}
 .page-hablar .pic .emo{font-size:3.1rem;line-height:1.1}
 .page-hablar .picword{font-size:1.22rem;font-weight:900}
+
+/* Hablar rápido + voz élite */
+#homeTalk{background:transparent;border:none!important;box-shadow:none;padding:6px 2px}
+#homeTalk h3{text-align:left;font-size:1.55rem;margin:0}
+#homeTalk .muted{text-align:left}
+#homeTalk .searchbox input{border:2.5px solid #bcd9ef;border-radius:999px;padding:16px 50px 16px 22px;font-size:1.1rem;box-shadow:0 10px 24px rgba(18,58,92,.10)}
+#homePicGrid{gap:10px!important}
+#homePicGrid .pic{min-height:126px;border-radius:24px;padding:14px 4px 10px;gap:7px}
+#homePicGrid .pic .emo{width:64px;height:64px;font-size:2.35rem;background:rgba(255,255,255,.85);border-radius:50%;display:grid;place-items:center}
+#homePicGrid .picword{font-size:1.02rem;font-weight:900}
+#homeTalk .built{background:linear-gradient(180deg,#fff8e7,#fffefa);border:3px solid #e9bc55;border-radius:22px;font-size:1.35rem;font-weight:900;color:#123a5c;padding:16px}
+.voicecard{background:transparent;border:none;box-shadow:none;padding:6px 2px}
+.voicecard h3{text-align:left;font-size:1.35rem}
+.voicegrid{background:#eef4fa;border:2px solid #d7e6f2;border-radius:999px;padding:6px;gap:6px}
+.voicebtn{flex-direction:row;min-height:64px;border:none;border-radius:999px;background:transparent;font-size:1.12rem;padding:10px}
+.voicebtn.mother{background:transparent}
+.voicebtn .voiceemo{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#1d6fb8}
+.voicebtn .voiceemo svg{width:24px;height:24px}
+.voicebtn.on{background:linear-gradient(150deg,#1d6fb8,#123a5c);color:#fff;box-shadow:0 10px 22px rgba(18,58,92,.28)}
+.voicebtn.on .voiceemo{background:#f7c948;color:#123a5c}
+.voicecheck{position:static;background:#f7c948;color:#123a5c;width:26px;height:26px;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -1344,8 +1365,8 @@ function bindMivoz(main){
 function voiceSegHTML(){
   const v=S.settings.voice==='father'?'father':'mother';
   return '<div class="card voicecard"><h3>'+esc(t('whoTalks'))+'</h3><div class="voicegrid">'
-    + '<button data-voice="mother" aria-pressed="'+(v==='mother')+'" class="voicebtn mother'+(v==='mother'?' on':'')+'"><span class="voiceemo" aria-hidden="true">👩</span>'+esc(t('motherVoice').replace(/^\S+\s/,''))+(v==='mother'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
-    + '<button data-voice="father" aria-pressed="'+(v==='father')+'" class="voicebtn father'+(v==='father'?' on':'')+'"><span class="voiceemo" aria-hidden="true">👨</span>'+esc(t('fatherVoice').replace(/^\S+\s/,''))+(v==='father'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
+    + '<button data-voice="mother" aria-pressed="'+(v==='mother')+'" class="voicebtn mother'+(v==='mother'?' on':'')+'"><span class="voiceemo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>'+esc(t('motherVoice').replace(/^\S+\s/,''))+(v==='mother'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
+    + '<button data-voice="father" aria-pressed="'+(v==='father')+'" class="voicebtn father'+(v==='father'?' on':'')+'"><span class="voiceemo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>'+esc(t('fatherVoice').replace(/^\S+\s/,''))+(v==='father'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
     + '</div></div>';
 }
 function bindVoiceSeg(root){
