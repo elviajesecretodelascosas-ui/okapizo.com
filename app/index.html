@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#d9a441; --gold-soft:#f7c948; --gold-pale:#fff3d6; --cream:#fff8e7;
@@ -586,6 +586,16 @@ nav.bottom button:nth-child(4).on{background:linear-gradient(180deg,#f4f0fb,#e9e
 .drawer nav button:nth-child(3) svg{color:var(--salvia-deep)}
 .drawer nav button:nth-child(4) svg{color:var(--lavanda-deep)}
 .drawer nav button:nth-child(5) svg{color:#b57f14}
+
+/* Tipografía aprobada: Nunito principal, Atkinson Hyperlegible en Letra grande */
+body{font-family:"Nunito",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif}
+body.bigtext{font-family:"Atkinson Hyperlegible","Nunito","Segoe UI",system-ui,sans-serif;letter-spacing:.02em}
+body.bigtext button,body.bigtext input,body.bigtext select,body.bigtext textarea{font-family:inherit}
+body.bigtext h1,body.bigtext h2,body.bigtext h3{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;font-weight:700}
+
+/* Títulos aprobados: Nunito ExtraBold */
+h1,h2,h3,.tapme,.phrase .txt,.mvq2,.grouphead h3,.learn-head{font-family:"Nunito",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;font-weight:800}
+body.bigtext h1,body.bigtext h2,body.bigtext h3,body.bigtext .tapme,body.bigtext .learn-head{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;font-weight:700}
 </style>
 </head>
 <body>
