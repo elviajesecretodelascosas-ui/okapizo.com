@@ -336,6 +336,7 @@ section.page>h3{margin:26px 0 6px}
   <nav>
     <button id="drawerLegal">⚖️ <span data-i18n="legal">Aviso legal y créditos</span></button>
     <button id="drawerSite">🌐 okapizo.com</button>
+    <button id="drawerShare">💛 Compartir OKAPIZO</button>
     <button id="drawerKid">🧒 <span data-i18n="kidMode">Modo niño</span></button>
   </nav>
   <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran<br>Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</p>
@@ -1205,6 +1206,75 @@ function bindSos(main){
 }
 
 
+
+/* ================= Compartir enlaces con amor ================= */
+const SHARE_LINKS={
+  app:'https://okapizo.com/app/',
+  site:'https://okapizo.com',
+  book:'https://go.hotmart.com/A109128796Q?dp=1',
+  gofundme:'https://www.gofundme.com/f/okapizo-que-ningun-nino-autista-se-quede-sin-terapia'
+};
+const SHARE_T={
+ es:{title:'💛 Compartir OKAPIZO',sub:'Comparte con otra familia que lo necesite. Sin datos privados, solo amor.',share:'Compartir',copy:'Copiar enlace',copied:'Enlace copiado 💛 Pégalo donde quieras.',drawer:'💛 Compartir OKAPIZO',
+   app:['📱 App gratuita OKAPIZO Familia TEA','💛 Te comparto la app gratuita OKAPIZO Familia TEA: Mi voz, pictogramas, SOS sensorial, calma, rutinas y perfil sensorial. Diferente no es menos, es único.'],
+   site:['🌐 Página OKAPIZO','💛 Conoce OKAPIZO, el okapi guardián de las familias TEA: libro, audiolibro, juegos y app gratuita.'],
+   book:['📖 Libro OKAPIZO','💛 «OKAPIZO: Cazador de trampas», un cuento con amor para niños y familias TEA, de Maikel Duran.'],
+   gofundme:['💛 Ayuda a una familia TEA','💛 Que ningún niño autista se quede sin terapia. Si puedes, comparte o apoya esta campaña de la Familia OKAPIZO.']},
+ en:{title:'💛 Share OKAPIZO',sub:'Share it with another family who may need it. No private data, only love.',share:'Share',copy:'Copy link',copied:'Link copied 💛 Paste it wherever you like.',drawer:'💛 Share OKAPIZO',
+   app:['📱 Free OKAPIZO ASD Family app','💛 I am sharing the free OKAPIZO ASD Family app: My voice, pictograms, sensory SOS, calm, routines and sensory profile. Different is not less, it is unique.'],
+   site:['🌐 OKAPIZO website','💛 Meet OKAPIZO, the okapi guardian of ASD families: book, audiobook, games and free app.'],
+   book:['📖 OKAPIZO book','💛 “OKAPIZO: Cazador de trampas”, a loving story for children and ASD families, by Maikel Duran.'],
+   gofundme:['💛 Help an ASD family','💛 So no autistic child is left without therapy. If you can, please share or support this OKAPIZO Family campaign.']},
+ pt:{title:'💛 Partilhar OKAPIZO',sub:'Partilha com outra família que precise. Sem dados privados, só amor.',share:'Partilhar',copy:'Copiar ligação',copied:'Ligação copiada 💛 Cola onde quiseres.',drawer:'💛 Partilhar OKAPIZO',
+   app:['📱 App gratuita OKAPIZO Família TEA','💛 Partilho a app gratuita OKAPIZO Família TEA: A minha voz, pictogramas, SOS sensorial, calma, rotinas e perfil sensorial. Diferente não é menos, é único.'],
+   site:['🌐 Página OKAPIZO','💛 Conhece OKAPIZO, o okapi guardião das famílias TEA: livro, audiolivro, jogos e app gratuita.'],
+   book:['📖 Livro OKAPIZO','💛 «OKAPIZO: Cazador de trampas», uma história com amor para crianças e famílias TEA, de Maikel Duran.'],
+   gofundme:['💛 Ajuda uma família TEA','💛 Que nenhuma criança autista fique sem terapia. Se puderes, partilha ou apoia esta campanha da Família OKAPIZO.']},
+ fr:{title:'💛 Partager OKAPIZO',sub:'Partage-le avec une autre famille qui en a besoin. Aucune donnée privée, seulement de l’amour.',share:'Partager',copy:'Copier le lien',copied:'Lien copié 💛 Colle-le où tu veux.',drawer:'💛 Partager OKAPIZO',
+   app:['📱 App gratuite OKAPIZO Famille TSA','💛 Je te partage l’app gratuite OKAPIZO Famille TSA : Ma voix, pictogrammes, SOS sensoriel, calme, routines et profil sensoriel. Différent n’est pas moins, c’est unique.'],
+   site:['🌐 Site OKAPIZO','💛 Découvre OKAPIZO, l’okapi gardien des familles TSA : livre, livre audio, jeux et app gratuite.'],
+   book:['📖 Livre OKAPIZO','💛 « OKAPIZO : Cazador de trampas », une histoire pleine d’amour pour les enfants et les familles TSA, de Maikel Duran.'],
+   gofundme:['💛 Aider une famille TSA','💛 Pour qu’aucun enfant autiste ne reste sans thérapie. Si tu peux, partage ou soutiens cette campagne de la Famille OKAPIZO.']},
+ it:{title:'💛 Condividi OKAPIZO',sub:'Condividilo con un’altra famiglia che ne ha bisogno. Nessun dato privato, solo amore.',share:'Condividi',copy:'Copia link',copied:'Link copiato 💛 Incollalo dove vuoi.',drawer:'💛 Condividi OKAPIZO',
+   app:['📱 App gratuita OKAPIZO Famiglia TEA','💛 Ti condivido l’app gratuita OKAPIZO Famiglia TEA: La mia voce, pittogrammi, SOS sensoriale, calma, routine e profilo sensoriale. Diverso non è meno, è unico.'],
+   site:['🌐 Sito OKAPIZO','💛 Conosci OKAPIZO, l’okapi guardiano delle famiglie TEA: libro, audiolibro, giochi e app gratuita.'],
+   book:['📖 Libro OKAPIZO','💛 «OKAPIZO: Cazador de trampas», una storia con amore per bambini e famiglie TEA, di Maikel Duran.'],
+   gofundme:['💛 Aiuta una famiglia TEA','💛 Perché nessun bambino autistico resti senza terapia. Se puoi, condividi o sostieni questa campagna della Famiglia OKAPIZO.']}
+};
+function sht(){ return SHARE_T[L()]||SHARE_T.es; }
+function shareCardHTML(){
+  const q=sht();
+  const row=k=>'<div style="margin:12px 0"><p style="margin:0 0 6px"><b>'+esc(q[k][0])+'</b><br><span class="muted" style="word-break:break-all">'+esc(SHARE_LINKS[k])+'</span></p>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+    +'<button class="bigbtn gold" data-share="'+k+'" style="flex:1 1 140px;margin:0;padding:13px">💛 '+esc(q.share)+'</button>'
+    +'<button class="bigbtn soft" data-copy="'+k+'" style="flex:1 1 140px;margin:0;padding:13px">🔗 '+esc(q.copy)+'</button>'
+    +'</div></div>';
+  return '<div class="card" id="shareCard"><h3>'+esc(q.title)+'</h3><p class="muted">'+esc(q.sub)+'</p>'
+    + row('app') + row('site') + row('book') + row('gofundme') + '</div>';
+}
+async function copyShareText(txt){
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); return true; } }catch(e){}
+  try{
+    const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); const ok=document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  }catch(e){ return false; }
+}
+async function copyShareLink(key){
+  const q=sht(); const item=q[key]; if(!item) return;
+  const ok=await copyShareText(item[1]+'\n'+SHARE_LINKS[key]);
+  toast(ok?q.copied:SHARE_LINKS[key]);
+}
+async function shareLink(key){
+  const q=sht(); const item=q[key]; if(!item) return;
+  const data={title:item[0], text:item[1], url:SHARE_LINKS[key]};
+  if(navigator.share){
+    try{ await navigator.share(data); return; }
+    catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  await copyShareLink(key);
+}
+
 function pageInicio(){
   return '<section class="page on">' + avatarHTML()
     + '<p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
@@ -1225,6 +1295,7 @@ function pageInicio(){
     + '<button class="tile" data-go="aprender"><span class="emo">📚</span>'+esc(t('nav').aprender)+'</button>'
     + '<button class="tile" data-go="padres"><span class="emo">👨‍👩‍👧</span>'+esc(t('nav').padres)+'</button>'
     + '</div>'
+    + shareCardHTML()
     + '<div class="card center"><img src="okapizo-logo-fondo-alegre.png" alt="OKAPIZO" style="max-width:230px;width:70%;border-radius:18px">'
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener"><b>okapizo.com</b></a></p></div>'
     + creditsHTML() + '</section>';
@@ -2352,6 +2423,7 @@ function pagePadres(){
     + '<p class="muted">'+esc(t('currentUser'))+': <b>'+esc(currentUser)+'</b></p>'
     + '<button class="bigbtn soft" id="installBtn">📲 '+esc(t('install'))+'</button>'
     + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
+    + shareCardHTML()
     + '<div class="card"><h3>🔒 '+esc(t('privacy'))+'</h3>'+legalHTML()
     + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
     + creditsHTML() + '</section>';
@@ -2428,6 +2500,7 @@ function render(){
   document.getElementById('brandSection').textContent = t('nav')[page] || (page==='mivoz'?'Mi voz':page==='sos'?sost().title:page==='legal'?t('legal'):t('nav').inicio);
   document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
   document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
+  const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer;
   document.getElementById('drawerNav').innerHTML = NAV.filter(n=>!(S.settings.mode==='kid'&&n[0]==='padres')).map(n=>
     '<button data-go="'+n[0]+'">'+n[1]+' '+esc(t('nav')[n[0]])+'</button>').join('');
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
@@ -2469,6 +2542,8 @@ function render(){
 
 function bindPage(main){
   bindFood(main);
+  main.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click', ()=>shareLink(b.dataset.share)));
+  main.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', ()=>copyShareLink(b.dataset.copy)));
   const on = (id, ev, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
 
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
@@ -3049,6 +3124,7 @@ document.getElementById('scrim').addEventListener('click', closeDrawer);
 document.getElementById('calmQuick').addEventListener('click', ()=>go('calma'));
 document.getElementById('drawerLegal').addEventListener('click', ()=>go('legal'));
 document.getElementById('drawerSite').addEventListener('click', ()=>window.open('https://okapizo.com','_blank'));
+document.getElementById('drawerShare').addEventListener('click', ()=>shareLink('app'));
 document.getElementById('drawerKid').addEventListener('click', ()=>{
   S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; closeDrawer(); render();
 });
