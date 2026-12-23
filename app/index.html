@@ -739,6 +739,19 @@ body[data-page="hablar"] #calmQuick,body[data-page="hablar"] #bottomNav [data-pa
 .voicebtn.on{background:linear-gradient(150deg,#1d6fb8,#123a5c);color:#fff;box-shadow:0 10px 22px rgba(18,58,92,.28)}
 .voicebtn.on .voiceemo{background:#f7c948;color:#123a5c}
 .voicecheck{position:static;background:#f7c948;color:#123a5c;width:26px;height:26px;font-size:.9rem}
+
+.parentpic{display:inline-grid;place-items:center;width:1.9em;height:1.9em}
+.parentpic svg{width:100%;height:100%}
+.voicebtn .voiceemo{width:54px;height:54px;background:transparent}
+.voicebtn .voiceemo svg{width:54px;height:54px}
+.voicebtn.on .voiceemo{background:transparent}
+.page-rutinas .step{min-height:86px;border-radius:24px;padding:16px 18px;font-size:1.18rem;font-weight:800;box-shadow:0 8px 20px rgba(90,70,140,.10)}
+.page-rutinas .step .emo,.page-rutinas .step>span:first-child{font-size:2.2rem}
+.routine-head{display:flex;align-items:center;gap:16px;background:radial-gradient(circle at 92% 0,rgba(247,201,72,.45),transparent 48%),linear-gradient(150deg,#7a68b8,#4c3d7d 78%);border:2px solid #c9972f;border-radius:30px;padding:18px 20px;color:#fff;box-shadow:0 16px 36px rgba(76,61,125,.30);margin-bottom:16px;text-align:left}
+.routine-head img{flex:0 0 92px;width:92px;height:92px;border-radius:50%;object-fit:cover;border:3.5px solid #f7c948}
+.routine-head h2{color:#fff;text-align:left;margin:0;font-size:1.85rem}
+.page-rutinas .routine-emo{flex:0 0 58px;width:58px;height:58px;border-radius:19px;background:#fff;box-shadow:0 6px 16px rgba(90,70,140,.14);display:grid;place-items:center;font-size:2.1rem}
+.page-rutinas .step .box{width:34px;height:34px;flex:0 0 34px;border-radius:11px;font-size:1.25rem}
 </style>
 </head>
 <body>
@@ -1296,13 +1309,13 @@ function pageMivoz(){
     +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>'
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
     + '<div id="mvResults" style="display:none"><div class="mvgrid mvsearchgrid">'
-    + [...new Map(MIVOZ_ITEMS.map(it=>[it.clip[1]+'|'+it.label.es,it])).values()].map(it=>'<button class="mvbtn mvresult" data-mvitem="'+it.id+'" data-words="'+esc(normTxt((it.label[L()]||'')+' '+(it.say[L()]||'')))+'" aria-label="'+esc(it.say[L()])+'" style="order:'+(((S.mivozFavs||[]).includes(it.id)?-100000:0)-(((S.mvUse||{})[it.id]||0)*1000)+it.id)+';'+picSoft('#2f7fc4')+'"><span class="emo">'+it.emo+'</span><span class="picword">'+esc(it.label[L()])+'</span>'+(typeof it.cat==='number'?'<span class="piccat">'+esc(T2.cats[it.cat])+'</span>':'')+'</button>').join('')
+    + [...new Map(MIVOZ_ITEMS.map(it=>[it.clip[1]+'|'+it.label.es,it])).values()].map(it=>'<button class="mvbtn mvresult" data-mvitem="'+it.id+'" data-words="'+esc(normTxt((it.label[L()]||'')+' '+(it.say[L()]||'')))+'" aria-label="'+esc(it.say[L()])+'" style="order:'+(((S.mivozFavs||[]).includes(it.id)?-100000:0)-(((S.mvUse||{})[it.id]||0)*1000)+it.id)+';'+picSoft('#2f7fc4')+'"><span class="emo">'+emoHTML(it.emo)+'</span><span class="picword">'+esc(it.label[L()])+'</span>'+(typeof it.cat==='number'?'<span class="piccat">'+esc(T2.cats[it.cat])+'</span>':'')+'</button>').join('')
     + '</div><p class="noresults" id="mvNoResults" role="status" style="display:none">'+esc(srt().none)+'</p></div>';
   if(mivozCat===null){ h+='<div id="mvHome">';
     const favs=(S.mivozFavs||[]).map(mivozItem).filter(Boolean);
     if(favs.length){
       h+='<h3>⭐ '+esc(T2.favs)+'</h3><div class="mvgrid">'
-        +favs.map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,#f7c948,#d9a441)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>').join('')
+        +favs.map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,#f7c948,#d9a441)"><span class="emo">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()])+'</button>').join('')
         +'</div>';
     }
     h+='<div class="mvgrid mvgrid2">'+T2.cats.map((c,i)=>
@@ -1313,7 +1326,7 @@ function pageMivoz(){
     const color=mivozCat==='dolor'?MIVOZ_COLORS[0]:MIVOZ_COLORS[mivozCat];
     h+='<div class="mvgrid">'+list.map(it=>{
       const fav=(S.mivozFavs||[]).includes(it.id);
-      return '<div class="mvwrap"><button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,'+color+','+color+'cc)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>'
+      return '<div class="mvwrap"><button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,'+color+','+color+'cc)"><span class="emo">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()])+'</button>'
         +'<button class="mvstar" data-mvfav="'+it.id+'" aria-label="⭐">'+(fav?'⭐':'☆')+'</button></div>';
     }).join('')+'</div>'
     +'<button class="bigbtn soft mvback" id="mivozBack">⬅️ '+esc(T2.back)+'</button>';
@@ -1362,11 +1375,17 @@ function bindMivoz(main){
 }
 
 /* ================= Páginas ================= */
+
+function parentIcon(kind){
+ if(kind==='mother') return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fdeef2"/><path d="M18 52c-3-16 0-34 14-34s17 18 14 34c-4-3-8-4-14-4s-10 1-14 4z" fill="#7a4a2b"/><circle cx="32" cy="30" r="11" fill="#f6c79b"/><path d="M21 28c1-8 6-12 11-12s10 4 11 12c-3-5-7-7-11-7s-8 2-11 7z" fill="#7a4a2b"/><circle cx="27.5" cy="30" r="1.7" fill="#333"/><circle cx="36.5" cy="30" r="1.7" fill="#333"/><path d="M27 36c3 2.6 7 2.6 10 0" stroke="#b3543f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="23" cy="34.5" r="2.6" fill="#f4a7b9" opacity=".8"/><circle cx="41" cy="34.5" r="2.6" fill="#f4a7b9" opacity=".8"/><path d="M20 62c2-8 6-12 12-12s10 4 12 12z" fill="#e58aa5"/><path d="M32 58s-5-3.2-5-6.4A2.9 2.9 0 0 1 32 50a2.9 2.9 0 0 1 5 1.6C37 54.8 32 58 32 58z" fill="#fff"/></svg>';
+ return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8f2fb"/><circle cx="32" cy="29" r="12" fill="#eeb98c"/><path d="M20 27c0-8 5-13 12-13s12 5 12 13c-4-4-8-6-12-6s-8 2-12 6z" fill="#3d2c22"/><path d="M23 36c2 6 5 9 9 9s7-3 9-9c-3 2-6 3-9 3s-6-1-9-3z" fill="#3d2c22"/><circle cx="27.5" cy="29" r="1.7" fill="#333"/><circle cx="36.5" cy="29" r="1.7" fill="#333"/><path d="M28 35c2.4 1.8 5.6 1.8 8 0" stroke="#a85b3f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 62c2-9 7-13 14-13s12 4 14 13z" fill="#2f7fc4"/><path d="M32 58s-5-3.2-5-6.4A2.9 2.9 0 0 1 32 50a2.9 2.9 0 0 1 5 1.6C37 54.8 32 58 32 58z" fill="#f7c948"/></svg>';
+}
+function emoHTML(emo){ if(emo==='👩') return '<span class="parentpic">'+parentIcon('mother')+'</span>'; if(emo==='👨') return '<span class="parentpic">'+parentIcon('father')+'</span>'; return emo; }
 function voiceSegHTML(){
   const v=S.settings.voice==='father'?'father':'mother';
   return '<div class="card voicecard"><h3>'+esc(t('whoTalks'))+'</h3><div class="voicegrid">'
-    + '<button data-voice="mother" aria-pressed="'+(v==='mother')+'" class="voicebtn mother'+(v==='mother'?' on':'')+'"><span class="voiceemo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>'+esc(t('motherVoice').replace(/^\S+\s/,''))+(v==='mother'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
-    + '<button data-voice="father" aria-pressed="'+(v==='father')+'" class="voicebtn father'+(v==='father'?' on':'')+'"><span class="voiceemo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>'+esc(t('fatherVoice').replace(/^\S+\s/,''))+(v==='father'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
+    + '<button data-voice="mother" aria-pressed="'+(v==='mother')+'" class="voicebtn mother'+(v==='mother'?' on':'')+'"><span class="voiceemo" aria-hidden="true">'+parentIcon('mother')+'</span>'+esc(t('motherVoice').replace(/^\S+\s/,''))+(v==='mother'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
+    + '<button data-voice="father" aria-pressed="'+(v==='father')+'" class="voicebtn father'+(v==='father'?' on':'')+'"><span class="voiceemo" aria-hidden="true">'+parentIcon('father')+'</span>'+esc(t('fatherVoice').replace(/^\S+\s/,''))+(v==='father'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
     + '</div></div>';
 }
 function bindVoiceSeg(root){
@@ -1395,7 +1414,7 @@ function homeTalkHTML(){
   const pics=PICTOGRAMS.map((pic,i)=>{
     const isFreq=freq.includes(i);
     const order=picRank(i);
-    return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+picSoft(pic.color)+'"><span class="emo" style="font-size:1.9rem">'+pic.emo+'</span><span class="picword">'+esc(pic.w[L()])+'</span></button>';
+    return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+picSoft(pic.color)+'"><span class="emo" style="font-size:1.9rem">'+emoHTML(pic.emo)+'</span><span class="picword">'+esc(pic.w[L()])+'</span></button>';
   }).join('');
   return '<div class="card" id="homeTalk" style="border:1px solid var(--line)">'
     + '<h3 style="margin-top:0">'+esc(q.title)+'</h3>'
@@ -1590,7 +1609,7 @@ function pageSos(){
       + '<button class="bigbtn" id="sosHelpNow" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;min-height:72px;font-size:1.35rem;margin-top:12px">'+esc(q.helpNow)+'</button></div>'
       + '<h3 class="center">'+esc(q.choose)+'</h3>'
       + '<div class="picgrid" id="sosGrid" aria-label="'+esc(q.choose)+'">'
-      + SOS_ITEMS.map(it=>'<button class="pic" data-sos="'+it.id+'" data-words="'+esc(normTxt(it.keys+' '+it[L()][0]))+'" aria-label="'+esc(it[L()][0])+'" style="'+picSoft(it.color)+'"><span class="emo">'+it.emo+'</span><span class="picword">'+esc(it[L()][0])+'</span></button>').join('')
+      + SOS_ITEMS.map(it=>'<button class="pic" data-sos="'+it.id+'" data-words="'+esc(normTxt(it.keys+' '+it[L()][0]))+'" aria-label="'+esc(it[L()][0])+'" style="'+picSoft(it.color)+'"><span class="emo">'+emoHTML(it.emo)+'</span><span class="picword">'+esc(it[L()][0])+'</span></button>').join('')
       + '</div><p class="noresults" id="sosNoResults" role="status" style="display:none">'+esc(q.none)+'</p>'
       + sosLogsHTML();
   } else {
@@ -1852,7 +1871,7 @@ function bindSearch(inputId, apply){
   if(clr) clr.addEventListener('click',()=>{ inp.value=''; run(); inp.focus(); });
 }
 function pageHablar(){
-  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-cat="'+PIC_CATS[i]+'" data-words="'+esc(normTxt(p.w[L()]+' '+picCat(i)))+'" aria-label="'+esc(p.w[L()])+'" style="order:'+picRank(i)+';'+picSoft(p.color)+'"><span class="emo">'+p.emo+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
+  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-cat="'+PIC_CATS[i]+'" data-words="'+esc(normTxt(p.w[L()]+' '+picCat(i)))+'" aria-label="'+esc(p.w[L()])+'" style="order:'+picRank(i)+';'+picSoft(p.color)+'"><span class="emo">'+emoHTML(p.emo)+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : okEmptyHTML(vt().emptyFav);
@@ -1984,7 +2003,7 @@ function pageRutinas(){
   const rows = visible.map((st,idx)=>{
     const done = !!S.routineDone[st.key];
     const btn = '<button class="step'+(done?' done':'')+'" data-step="'+st.key+'" data-base="'+st.baseIdx+'" aria-pressed="'+done+'">'
-      + '<span class="box">'+(done?'✓':'')+'</span><span style="font-size:1.5rem">'+st.emo+'</span>'
+      + '<span class="box">'+(done?'✓':'')+'</span><span class="routine-emo" aria-hidden="true">'+emoHTML(st.emo)+'</span>'
       + '<span class="lbl">'+esc(st.label)+'</span></button>';
     if(!editing) return btn;
     return '<div class="stepwrap">'+btn+'<div class="stepctl">'
@@ -2010,7 +2029,7 @@ function pageRutinas(){
         + '<button class="bigbtn soft" id="resetOriginal">'+esc(rt('resetOriginal'))+'</button></div>';
     }
   }
-  return '<section class="page on page-rutinas"><h2>☀️ '+esc(t('routinesTitle'))+'</h2>'
+  return '<section class="page on page-rutinas"><div class="routine-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><h2>'+esc(t('routinesTitle'))+'</h2></div>'
     + editHTML + rows + editBottom
     + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button>'
     + creditsHTML() + '</section>';
