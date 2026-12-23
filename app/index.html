@@ -204,8 +204,8 @@ label{font-weight:700;color:var(--blue-deep)}
 /* Evaluación */
 .qcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:15px;margin:11px 0}
 .qcard p{font-weight:700;margin-top:0}
-.qopts{display:flex;gap:8px}
-.qopts button{flex:1;border:2px solid var(--line);background:#fffdf8;border-radius:14px;padding:11px 4px;font-weight:700}
+.qopts{display:flex;gap:8px;flex-wrap:wrap}
+.qopts button{flex:1 1 40%;border:2px solid var(--line);background:#fffdf8;border-radius:14px;padding:11px 4px;font-weight:700}
 .qopts button.on{background:var(--gold-pale);border-color:var(--gold)}
 .bar{height:20px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin:5px 0 12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#5aa7dd,var(--blue))}
@@ -634,7 +634,7 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}
   };
 }
@@ -648,6 +648,9 @@ const BUILT_GUIDE={es:'Toca un pictograma primero 💛',en:'Touch a pictogram fi
 let crisisIdx = -1;
 let evalAnswers = null;
 let evalResult = null;
+let sensAnswers = null;
+let sensResult = null;
+let sensMsg = '';
 let timerInt = null, breathInt = null;
 let deferredInstall = null;
 
@@ -657,7 +660,7 @@ function loadState(user){
     if(raw){ const d = defaultState(); const p = JSON.parse(raw);
       d.settings = Object.assign(d.settings, p.settings||{});
       d.profile = Object.assign(d.profile, p.profile||{});
-      ['favorites','diary','crisisLog','customSteps','evaluations','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      ['favorites','diary','crisisLog','customSteps','evaluations','sensoryProfiles','sensoryDiary','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
@@ -1343,6 +1346,143 @@ function evalHTML(){
 
 
 
+/* ===== Perfil sensorial: conocer cómo siente el mundo, sin diagnosticar ===== */
+const SENS_ICONS=['👂','👀','✋','👅','👃','🎠','🤗'];
+const SENS_T={
+es:{title:'Perfil sensorial de mi hijo',intro:'Conoce cómo siente el mundo tu hijo: qué busca, qué evita y qué le calma. Responde pensando en su día a día, sin prisa.',warn:'Esto NO es un diagnóstico. Es una orientación para casa. Comparte el resumen con su terapeuta ocupacional, médico o pediatra.',start:'Conocer su perfil sensorial',result:'Su perfil sensorial',seek:'Lo busca',avoid:'Lo evita',neutral:'Neutral',bothers:'Le molesta',notnotice:'Ni lo nota',sensitive:'Sensible: le molesta pero aguanta',lowreg:'Registro bajo: se le escapa, hay que hacérselo notar',seeker:'Buscador: lo busca y disfruta',avoider:'Sensible: le satura, lo evita',balanced:'Equilibrado o mixto',calms:'Qué le calma',saturates:'Qué le satura',home:'En casa',school:'En el colegio',save:'Guardar perfil sensorial',saved:'Perfil sensorial guardado 💛',copy:'Copiar resumen para terapeuta/médico',copied:'Resumen copiado 💛',follow:'Repetid en 1–3 meses y comparad: el perfil cambia al crecer.',vsPrev:'Comparado con el anterior',missing:n=>'Faltan '+n+' preguntas por responder. Completa todas para ver su perfil 💛',answered:(a,b)=>'Respondidas '+a+' de '+b,
+senses:['Oído','Vista y luz','Tacto y ropa','Gusto y comida','Olfato','Movimiento y equilibrio','Presión y cuerpo'],
+q:['Sonidos fuertes e inesperados (aspiradora, secador, gritos)','Música o sonidos que se repiten','Lugares con mucho ruido y mucha gente','Luces fuertes o que parpadean','Colores, brillos u objetos que giran','Pantallas y movimiento visual rápido','Etiquetas, costuras o ropa ajustada','Abrazos y contacto físico','Texturas en las manos (arena, masa, pintura)','Probar comidas nuevas','Sabores fuertes o crujientes','Texturas de la comida en la boca','Olores fuertes (perfume, productos de limpieza)','Oler objetos o la comida antes de usarlos/comer','Olores de cocina, baño o calle','Columpios, girar y balancearse','Saltar, correr y escalar','Cambios de altura (escaleras, ascensor, bordillos)','Abrazos fuertes o mantas con peso','Empujar, cargar y apretar cojines','Presionar el cuerpo contra muebles o personas'],
+adv:[['Avisar antes del ruido, auriculares a mano, ruido rosa o marrón bajito en Calma.','Gritos, aspiradora, fiestas y lugares con eco.','Rincón tranquilo y bajar volumen en casa.','Asiento lejos de puertas y timbres; avisar antes de simulacros.'],
+['Luz suave y cálida, gafas de sol fuera, pantallas con brillo bajo.','Fluorescentes, parpadeos y ambientes muy cargados de colores.','Orden visual: pocos objetos a la vista.','Sitio con luz natural suave y material ordenado.'],
+['Ropa suave sin etiquetas, elegir él su ropa, contacto avisado y a su ritmo.','Etiquetas, costuras, ropa mojada y toques sorpresa.','Dejar 2 opciones de ropa cómoda cada mañana.','Avisar antes de tocarle; permitir prenda cómoda de repuesto.'],
+['Comidas conocidas, probar de a un bocado sin obligar, rutinas iguales.','Mezclas, texturas nuevas y presión para comer.','Mismo plato y sitio; lo nuevo, al lado y sin obligación.','Menú anticipado con pictogramas y opción segura.'],
+['Olores suaves y conocidos, ventilar antes de entrar.','Perfumes, limpieza fuerte y olores nuevos intensos.','Productos sin perfume en su ropa y cuarto.','Evitar perfumes fuertes cerca; avisar olores de comedor.'],
+['Columpio, saltos y juego activo diario con pausas.','Giros largos, alturas y cambios bruscos de postura.','Pausas de movimiento entre tareas en casa.','Recreo activo y avisos antes de educación física.'],
+['Abrazo fuerte si lo pide, cojines, empujar pared o cargar algo seguro.','Contacto ligero inesperado y cosquillas sin aviso.','Caja de calma con cojín grande para apretar.','Trabajos de fuerza en clase: llevar libros, empujar silla.']]},
+en:{title:'My child’s sensory profile',intro:'Learn how your child feels the world: what they seek, avoid and what calms them. Answer thinking of their everyday life, no rush.',warn:'This is NOT a diagnosis. It is guidance for home. Share the summary with their occupational therapist, doctor or pediatrician.',start:'Discover their sensory profile',result:'Their sensory profile',seek:'Seeks it',avoid:'Avoids it',neutral:'Neutral',bothers:'It bothers them',notnotice:'Doesn’t notice it',sensitive:'Sensitive: it bothers them but they endure',lowreg:'Low registration: they miss it, make it clearer',seeker:'Seeker: looks for it and enjoys it',avoider:'Sensitive: it overwhelms them, they avoid it',balanced:'Balanced or mixed',calms:'What calms them',saturates:'What overwhelms them',home:'At home',school:'At school',save:'Save sensory profile',saved:'Sensory profile saved 💛',copy:'Copy summary for therapist/doctor',copied:'Summary copied 💛',follow:'Repeat in 1–3 months and compare: the profile changes as they grow.',vsPrev:'Compared with the previous one',missing:n=>n+' questions left. Complete them all to see their profile 💛',answered:(a,b)=>'Answered '+a+' of '+b,
+senses:['Hearing','Sight and light','Touch and clothes','Taste and food','Smell','Movement and balance','Pressure and body'],
+q:['Loud, unexpected sounds (vacuum, hair dryer, shouting)','Music or repeating sounds','Places with lots of noise and people','Bright or flickering lights','Colors, sparkles or spinning objects','Screens and fast visual movement','Labels, seams or tight clothes','Hugs and physical contact','Textures on hands (sand, dough, paint)','Trying new foods','Strong or crunchy flavors','Food textures in the mouth','Strong smells (perfume, cleaning products)','Smelling objects or food before using/eating','Kitchen, bathroom or street smells','Swings, spinning and rocking','Jumping, running and climbing','Height changes (stairs, lift, curbs)','Tight hugs or weighted blankets','Pushing, carrying and squeezing cushions','Pressing their body against furniture or people'],
+adv:[['Warn before noise, headphones handy, soft pink or brown noise in Calm.','Shouting, vacuum, parties and echoing places.','Quiet corner and lower volume at home.','Seat away from doors and bells; warn before drills.'],
+['Soft warm light, sunglasses outside, screens on low brightness.','Fluorescents, flicker and visually busy rooms.','Visual order: few objects in sight.','Soft natural light seat and tidy materials.'],
+['Soft clothes without labels, let them choose, warned contact at their pace.','Labels, seams, wet clothes and surprise touch.','Offer 2 comfy clothing choices each morning.','Warn before touching; allow a comfy spare garment.'],
+['Familiar foods, one bite to try without forcing, same routines.','Mixed textures, new foods and pressure to eat.','Same plate and seat; new food beside, no obligation.','Menu preview with pictograms and a safe option.'],
+['Soft familiar smells, air the room before entering.','Perfumes, strong cleaning smells and intense new smells.','Fragrance-free products on clothes and room.','Avoid strong perfumes nearby; warn about dining smells.'],
+['Swing, jumps and daily active play with breaks.','Long spinning, heights and sudden posture changes.','Movement breaks between tasks at home.','Active recess and warnings before PE.'],
+['Tight hug if they ask, cushions, pushing a wall or carrying something safe.','Unexpected light touch and unannounced tickling.','Calm box with a big cushion to squeeze.','Heavy jobs in class: carrying books, pushing a chair.']]},
+pt:{title:'Perfil sensorial do meu filho',intro:'Conhece como o teu filho sente o mundo: o que procura, evita e o que o acalma. Responde pensando no dia a dia, sem pressa.',warn:'Isto NÃO é um diagnóstico. É uma orientação para casa. Partilha o resumo com o terapeuta ocupacional, médico ou pediatra.',start:'Conhecer o perfil sensorial dele',result:'O perfil sensorial dele',seek:'Procura',avoid:'Evita',neutral:'Neutro',bothers:'Incomoda-o',notnotice:'Nem nota',sensitive:'Sensível: incomoda mas aguenta',lowreg:'Registo baixo: escapa-lhe, tornar mais claro',seeker:'Procurador: procura e desfruta',avoider:'Sensível: satura-o, evita',balanced:'Equilibrado ou misto',calms:'O que o acalma',saturates:'O que o satura',home:'Em casa',school:'Na escola',save:'Guardar perfil sensorial',saved:'Perfil sensorial guardado 💛',copy:'Copiar resumo para terapeuta/médico',copied:'Resumo copiado 💛',follow:'Repitam em 1–3 meses e comparem: o perfil muda ao crescer.',vsPrev:'Comparado com o anterior',missing:n=>'Faltam '+n+' perguntas. Completa todas para ver o perfil 💛',answered:(a,b)=>'Respondidas '+a+' de '+b,
+senses:['Ouvido','Vista e luz','Tato e roupa','Paladar e comida','Olfato','Movimento e equilíbrio','Pressão e corpo'],
+q:['Sons fortes e inesperados (aspirador, secador, gritos)','Música ou sons que se repetem','Lugares com muito ruído e muita gente','Luzes fortes ou a piscar','Cores, brilhos ou objetos que giram','Ecrãs e movimento visual rápido','Etiquetas, costuras ou roupa apertada','Abraços e contacto físico','Texturas nas mãos (areia, massa, tinta)','Provar comidas novas','Sabores fortes ou crocantes','Texturas da comida na boca','Cheiros fortes (perfume, produtos de limpeza)','Cheirar objetos ou comida antes de usar/comer','Cheiros de cozinha, casa de banho ou rua','Baloiços, girar e balançar','Saltar, correr e trepar','Mudanças de altura (escadas, elevador, passeios)','Abraços fortes ou mantas com peso','Empurrar, carregar e apertar almofadas','Pressionar o corpo contra móveis ou pessoas'],
+adv:[['Avisar antes do ruído, auscultadores à mão, ruído rosa ou castanho baixinho em Calma.','Gritos, aspirador, festas e lugares com eco.','Cantinho tranquilo e baixar o volume em casa.','Lugar longe de portas e campainhas; avisar antes de simulacros.'],
+['Luz suave e quente, óculos de sol fora, ecrãs com brilho baixo.','Fluorescentes, luz a piscar e ambientes muito carregados.','Ordem visual: poucos objetos à vista.','Lugar com luz natural suave e material arrumado.'],
+['Roupa suave sem etiquetas, ele escolhe a roupa, contacto avisado ao ritmo dele.','Etiquetas, costuras, roupa molhada e toques surpresa.','Deixar 2 opções de roupa confortável cada manhã.','Avisar antes de tocar; permitir peça confortável de reserva.'],
+['Comidas conhecidas, provar um bocadinho sem obrigar, rotinas iguais.','Misturas, texturas novas e pressão para comer.','Mesmo prato e lugar; o novo ao lado, sem obrigação.','Menu antecipado com pictogramas e opção segura.'],
+['Cheiros suaves e conhecidos, ventilar antes de entrar.','Perfumes, limpeza forte e cheiros novos intensos.','Produtos sem perfume na roupa e no quarto.','Evitar perfumes fortes perto; avisar cheiros do refeitório.'],
+['Baloiço, saltos e brincadeira ativa diária com pausas.','Giros longos, alturas e mudanças bruscas de postura.','Pausas de movimento entre tarefas em casa.','Recreio ativo e avisos antes de educação física.'],
+['Abraço forte se pedir, almofadas, empurrar parede ou carregar algo seguro.','Contacto leve inesperado e cócegas sem aviso.','Caixa de calma com almofada grande para apertar.','Trabalhos de força na sala: levar livros, empurrar cadeira.']]},
+fr:{title:'Profil sensoriel de mon enfant',intro:'Découvre comment ton enfant ressent le monde : ce qu’il cherche, évite et ce qui le calme. Réponds en pensant à son quotidien, sans presse.',warn:'Ceci n’est PAS un diagnostic. C’est une orientation pour la maison. Partage le résumé avec son ergothérapeute, médecin ou pédiatre.',start:'Découvrir son profil sensoriel',result:'Son profil sensoriel',seek:'Il le cherche',avoid:'Il l’évite',neutral:'Neutre',bothers:'Ça le gêne',notnotice:'Il ne le remarque pas',sensitive:'Sensible : ça le gêne mais il endure',lowreg:'Enregistrement bas : ça lui échappe, le rendre plus clair',seeker:'Chercheur : il le cherche et l’aime',avoider:'Sensible : ça le sature, il l’évite',balanced:'Équilibré ou mixte',calms:'Ce qui le calme',saturates:'Ce qui le sature',home:'À la maison',school:'À l’école',save:'Garder le profil sensoriel',saved:'Profil sensoriel gardé 💛',copy:'Copier le résumé pour thérapeute/médecin',copied:'Résumé copié 💛',follow:'Refaites dans 1–3 mois et comparez : le profil change en grandissant.',vsPrev:'Comparé au précédent',missing:n=>'Il reste '+n+' questions. Réponds à toutes pour voir son profil 💛',answered:(a,b)=>'Répondues '+a+' sur '+b,
+senses:['Ouïe','Vue et lumière','Toucher et vêtements','Goût et nourriture','Odorat','Mouvement et équilibre','Pression et corps'],
+q:['Sons forts et inattendus (aspirateur, sèche-cheveux, cris)','Musique ou sons qui se répètent','Lieux avec beaucoup de bruit et de monde','Lumières fortes ou qui clignotent','Couleurs, brillants ou objets qui tournent','Écrans et mouvement visuel rapide','Étiquettes, coutures ou vêtements serrés','Câlins et contact physique','Textures sur les mains (sable, pâte, peinture)','Goûter de nouveaux aliments','Saveurs fortes ou croquantes','Textures des aliments en bouche','Odeurs fortes (parfum, produits ménagers)','Sentir objets ou nourriture avant usage/repas','Odeurs de cuisine, salle de bain ou rue','Balançoires, tourner et se balancer','Sauter, courir et grimper','Changements de hauteur (escaliers, ascenseur, trottoirs)','Câlins serrés ou couvertures lestées','Pousser, porter et serrer des coussins','Presser son corps contre meubles ou personnes'],
+adv:[['Prévenir avant le bruit, casque à portée, bruit rose ou brun doux dans Calme.','Cris, aspirateur, fêtes et lieux avec écho.','Coin tranquille et volume baissé à la maison.','Place loin des portes et sonnettes ; prévenir avant les exercices.'],
+['Lumière douce et chaude, lunettes de soleil dehors, écrans peu lumineux.','Néons, clignotements et pièces visuellement chargées.','Ordre visuel : peu d’objets en vue.','Place en lumière naturelle douce, matériel rangé.'],
+['Vêtements doux sans étiquettes, il choisit, contact prévenu à son rythme.','Étiquettes, coutures, vêtements mouillés, toucher surprise.','Proposer 2 tenues confortables chaque matin.','Prévenir avant de toucher ; vêtement de rechange confortable.'],
+['Aliments connus, goûter une bouchée sans forcer, mêmes routines.','Mélanges, nouvelles textures et pression pour manger.','Même assiette et place ; nouveauté à côté, sans obligation.','Menu anticipé en pictogrammes et option sûre.'],
+['Odeurs douces et connues, aérer avant d’entrer.','Parfums, ménage fort et nouvelles odeurs intenses.','Produits sans parfum sur vêtements et chambre.','Éviter parfums forts à proximité ; prévenir odeurs de cantine.'],
+['Balançoire, sauts et jeu actif quotidien avec pauses.','Longs tournoiements, hauteurs, changements brusques de posture.','Pauses mouvement entre les tâches à la maison.','Récréation active et avertissements avant le sport.'],
+['Câlin serré s’il le demande, coussins, pousser un mur ou porter en sécurité.','Toucher léger inattendu et chatouilles sans prévenir.','Boîte de calme avec grand coussin à serrer.','Travaux de force en classe : porter livres, pousser chaise.']]},
+it:{title:'Profilo sensoriale di mio figlio',intro:'Scopri come tuo figlio sente il mondo: cosa cerca, evita e cosa lo calma. Rispondi pensando alla sua giornata, senza fretta.',warn:'Questo NON è una diagnosi. È un orientamento per casa. Condividi il riassunto con terapista occupazionale, medico o pediatra.',start:'Conoscere il suo profilo sensoriale',result:'Il suo profilo sensoriale',seek:'Lo cerca',avoid:'Lo evita',neutral:'Neutro',bothers:'Lo infastidisce',notnotice:'Non lo nota',sensitive:'Sensibile: lo infastidisce ma sopporta',lowreg:'Registrazione bassa: gli sfugge, renderlo più chiaro',seeker:'Cercatore: lo cerca e lo gode',avoider:'Sensibile: lo satura, lo evita',balanced:'Equilibrato o misto',calms:'Cosa lo calma',saturates:'Cosa lo satura',home:'A casa',school:'A scuola',save:'Salva profilo sensoriale',saved:'Profilo sensoriale salvato 💛',copy:'Copia riassunto per terapista/medico',copied:'Riassunto copiato 💛',follow:'Ripetete tra 1–3 mesi e confrontate: il profilo cambia crescendo.',vsPrev:'Rispetto al precedente',missing:n=>'Mancano '+n+' domande. Completa tutte per vedere il profilo 💛',answered:(a,b)=>'Risposte '+a+' di '+b,
+senses:['Udito','Vista e luce','Tatto e vestiti','Gusto e cibo','Olfatto','Movimento ed equilibrio','Pressione e corpo'],
+q:['Suoni forti e inattesi (aspirapolvere, phon, urla)','Musica o suoni che si ripetono','Luoghi con molto rumore e gente','Luci forti o lampeggianti','Colori, brillantini o oggetti che girano','Schermi e movimento visivo rapido','Etichette, cuciture o vestiti stretti','Abbracci e contatto fisico','Texture sulle mani (sabbia, pasta, pittura)','Provare cibi nuovi','Sapori forti o croccanti','Texture del cibo in bocca','Odori forti (profumo, detergenti)','Annusare oggetti o cibo prima di usarli/mangiare','Odori di cucina, bagno o strada','Altalene, girare e dondolarsi','Saltare, correre e arrampicarsi','Cambi di altezza (scale, ascensore, marciapiedi)','Abbracci forti o coperte pesanti','Spingere, trasportare e stringere cuscini','Premere il corpo contro mobili o persone'],
+adv:[['Avvisare prima del rumore, cuffie a portata, rumore rosa o marrone piano in Calma.','Urla, aspirapolvere, feste e luoghi con eco.','Angolo tranquillo e volume basso a casa.','Posto lontano da porte e campanelle; avvisare prima delle prove.'],
+['Luce morbida e calda, occhiali da sole fuori, schermi poco luminosi.','Neon, lampeggi e stanze visivamente cariche.','Ordine visivo: pochi oggetti in vista.','Posto con luce naturale morbida e materiale ordinato.'],
+['Vestiti morbidi senza etichette, sceglie lui, contatto avvisato al suo ritmo.','Etichette, cuciture, vestiti bagnati e tocchi a sorpresa.','Offrire 2 scelte comode ogni mattina.','Avvisare prima di toccare; capo comodo di riserva.'],
+['Cibi conosciuti, assaggiare un boccone senza forzare, stesse routine.','Miscele, nuove texture e pressione a mangiare.','Stesso piatto e posto; novità accanto, senza obbligo.','Menu anticipato con pittogrammi e opzione sicura.'],
+['Odori morbidi e conosciuti, arieggiare prima di entrare.','Profumi, detergenti forti e nuovi odori intensi.','Prodotti senza profumo su vestiti e stanza.','Evitare profumi forti vicino; avvisare odori della mensa.'],
+['Altalena, salti e gioco attivo quotidiano con pause.','Giri lunghi, altezze e cambi bruschi di postura.','Pause di movimento tra i compiti a casa.','Ricreazione attiva e avvisi prima di educazione fisica.'],
+['Abbraccio forte se lo chiede, cuscini, spingere muro o trasportare in sicurezza.','Tocco leggero inatteso e solletico senza avviso.','Scatola della calma con grande cuscino da stringere.','Lavori di forza in classe: portare libri, spingere sedia.']]}};
+function senst(){ return SENS_T[L()]||SENS_T.es; }
+const SENS_G={
+es:{guide:'📖 Guía para padres: cómo conocer su perfil',steps:['1. Observa 3 momentos que se repiten: vestirse, comer, salir, baño o dormir.','2. Responde el cuestionario pensando en su día a día, no en un día raro.','3. Prueba UN ajuste cada vez durante una semana: auriculares, ropa sin etiquetas, pausa de movimiento…','4. Registra 7 días abajo: momento, qué pasó y qué ayudó. En una semana se ven los patrones.','5. Comparte el resumen con colegio, terapeuta ocupacional o pediatra.'],examples:'Ejemplos: buscador pide columpio y abrazos fuertes · evitador se tapa los oídos y sale · sensible se bloquea con la etiqueta pero aguanta · registro bajo no nota que le llaman.',diary:'📓 Registro de observación (7 días)',moment:'Momento (ej. desayuno, colegio, baño)',what:'Qué pasó',helped:'Qué ayudó',add:'Guardar observación',added:'Observación guardada 💛',empty:'Aún no hay observaciones. Una al día basta.'},
+en:{guide:'📖 Parent guide: how to know their profile',steps:['1. Watch 3 repeating moments: dressing, eating, going out, bath or bedtime.','2. Answer the questionnaire thinking of everyday life, not an unusual day.','3. Try ONE adjustment at a time for a week: headphones, label-free clothes, movement break…','4. Log 7 days below: moment, what happened and what helped. Patterns appear within a week.','5. Share the summary with school, occupational therapist or pediatrician.'],examples:'Examples: seeker asks for swing and tight hugs · avoider covers ears and leaves · sensitive is bothered by the label but endures · low registration misses being called.',diary:'📓 Observation log (7 days)',moment:'Moment (e.g. breakfast, school, bath)',what:'What happened',helped:'What helped',add:'Save observation',added:'Observation saved 💛',empty:'No observations yet. One a day is enough.'},
+pt:{guide:'📖 Guia para pais: como conhecer o perfil dele',steps:['1. Observa 3 momentos que se repetem: vestir, comer, sair, banho ou dormir.','2. Responde ao questionário pensando no dia a dia, não num dia raro.','3. Testa UM ajuste de cada vez durante uma semana: auscultadores, roupa sem etiquetas, pausa de movimento…','4. Regista 7 dias abaixo: momento, o que aconteceu e o que ajudou. Numa semana veem-se os padrões.','5. Partilha o resumo com escola, terapeuta ocupacional ou pediatra.'],examples:'Exemplos: procurador pede baloiço e abraços fortes · evitador tapa os ouvidos e sai · sensível incomoda-se com a etiqueta mas aguenta · registo baixo não nota que o chamam.',diary:'📓 Registo de observação (7 dias)',moment:'Momento (ex. pequeno-almoço, escola, banho)',what:'O que aconteceu',helped:'O que ajudou',add:'Guardar observação',added:'Observação guardada 💛',empty:'Ainda sem observações. Uma por dia chega.'},
+fr:{guide:'📖 Guide pour parents : connaître son profil',steps:['1. Observe 3 moments qui se répètent : s’habiller, manger, sortir, bain ou coucher.','2. Réponds au questionnaire en pensant au quotidien, pas à un jour rare.','3. Essaie UN ajustement à la fois pendant une semaine : casque, vêtements sans étiquettes, pause mouvement…','4. Note 7 jours ci-dessous : moment, ce qui s’est passé et ce qui a aidé. Les schémas apparaissent en une semaine.','5. Partage le résumé avec école, ergothérapeute ou pédiatre.'],examples:'Exemples : chercheur demande balançoire et câlins serrés · évitant se bouche les oreilles et part · sensible gêné par l’étiquette mais endure · enregistrement bas ne remarque pas qu’on l’appelle.',diary:'📓 Journal d’observation (7 jours)',moment:'Moment (ex. petit-déjeuner, école, bain)',what:'Ce qui s’est passé',helped:'Ce qui a aidé',add:'Garder l’observation',added:'Observation gardée 💛',empty:'Pas encore d’observations. Une par jour suffit.'},
+it:{guide:'📖 Guida per genitori: conoscere il suo profilo',steps:['1. Osserva 3 momenti che si ripetono: vestirsi, mangiare, uscire, bagno o dormire.','2. Rispondi al questionario pensando alla giornata, non a un giorno raro.','3. Prova UN aggiustamento alla volta per una settimana: cuffie, vestiti senza etichette, pausa di movimento…','4. Registra 7 giorni sotto: momento, cosa è successo e cosa ha aiutato. In una settimana si vedono i pattern.','5. Condividi il riassunto con scuola, terapista occupazionale o pediatra.'],examples:'Esempi: cercatore chiede altalena e abbracci forti · evitante si tappa le orecchie ed esce · sensibile infastidito dall’etichetta ma sopporta · registrazione bassa non nota che lo chiamano.',diary:'📓 Registro di osservazione (7 giorni)',moment:'Momento (es. colazione, scuola, bagno)',what:'Cosa è successo',helped:'Cosa ha aiutato',add:'Salva osservazione',added:'Osservazione salvata 💛',empty:'Ancora nessuna osservazione. Una al giorno basta.'}};
+function sensg(){ return SENS_G[L()]||SENS_G.es; }
+function sensGuideHTML(){
+  const g=sensg();
+  return '<details style="margin:12px 0"><summary style="font-weight:900;cursor:pointer;padding:10px 0">'+esc(g.guide)+'</summary>'
+    + g.steps.map(st=>'<p style="margin:8px 0">'+esc(st)+'</p>').join('')
+    + '<p class="muted">'+esc(g.examples)+'</p></details>';
+}
+function sensDiaryHTML(){
+  const g=sensg(), X=senst();
+  const items=S.sensoryDiary.slice().reverse().slice(0,7)
+    .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(e.moment||'')+' · '+esc(X.senses[e.sense]||'')+'<br>'+esc(e.what||'')+(e.helped?'<br>💛 '+esc(e.helped):'')+'</div>').join('');
+  return '<details style="margin:12px 0"><summary style="font-weight:900;cursor:pointer;padding:10px 0">'+esc(g.diary)+' ('+S.sensoryDiary.length+')</summary>'
+    + '<label>'+esc(g.moment)+'</label><input id="sdMoment" placeholder="'+esc(g.moment)+'">'
+    + '<label>'+esc(X.title)+'</label><select id="sdSense">'+X.senses.map((sn,si)=>'<option value="'+si+'">'+SENS_ICONS[si]+' '+esc(sn)+'</option>').join('')+'</select>'
+    + '<label>'+esc(g.what)+'</label><textarea id="sdWhat" rows="2"></textarea>'
+    + '<label>'+esc(g.helped)+'</label><textarea id="sdHelped" rows="2"></textarea>'
+    + '<button class="bigbtn gold" id="sdAdd">'+esc(g.add)+'</button>'
+    + (items||'<p class="muted">'+esc(g.empty)+'</p>')+'</details>';
+}
+
+function sensLabel(c){ const m=Math.max(c[0],c[1],c[2],c[3]||0); if(m<2) return 'balanced'; return c[1]===m?'avoider':(c[2]===m?'sensitive':(c[0]===m?'seeker':'lowreg')); }
+function sensHTML(){
+  const X=senst();
+  let h='<div class="card"><h3>🌈 '+esc(X.title)+'</h3><p>'+esc(X.intro)+'</p>'
+    +'<div class="warn">⚠️ '+esc(X.warn)+'</div>'+sensGuideHTML();
+  if(!sensAnswers){
+    h+='<button class="bigbtn gold" id="sensStart">'+esc(X.start)+'</button>';
+  } else if(!sensResult){
+    const done=sensAnswers.filter(a=>a!==null).length;
+    h+='<p class="center" style="font-weight:800">'+esc(X.answered(done,X.q.length))+'</p>'
+      +(sensMsg?'<div class="warn" role="alert">💛 '+esc(sensMsg)+'</div>':'');
+    X.senses.forEach((sn,si)=>{
+      h+='<h3 style="text-align:left;margin:20px 0 4px">'+SENS_ICONS[si]+' '+esc(sn)+'</h3>';
+      for(let k=0;k<3;k++){
+        const i=si*3+k;
+        const opts=[[X.seek,0],[X.avoid,1],[X.bothers,2],[X.notnotice,3]].map(o=>
+          '<button data-sensq="'+i+'" data-sensv="'+o[1]+'" class="'+(sensAnswers[i]===o[1]?'on':'')+'" aria-pressed="'+(sensAnswers[i]===o[1])+'">'+esc(o[0])+'</button>').join('');
+        h+='<div class="qcard"><p>'+(i+1)+'. '+esc(X.q[i])+'</p><div class="qopts">'+opts+'</div></div>';
+      }
+    });
+    h+='<button class="bigbtn" id="sensFinish">'+esc(X.result)+'</button>';
+  } else {
+    const cnt=k=>sensResult.bySense.filter(c=>sensLabel(c)===k).length;
+    h+='<p class="center" style="font-size:1.25rem;font-weight:900">'+esc(X.result)+'</p>'
+      +'<p class="center" style="font-weight:800">🔎 '+esc(X.seek)+': '+cnt('seeker')+' · 🛡️ '+esc(X.avoid)+': '+cnt('avoider')+' · 🌡️ '+esc(X.bothers)+': '+cnt('sensitive')+' · 🌙 '+esc(X.notnotice)+': '+cnt('lowreg')+' · ⚖️ '+esc(X.neutral)+': '+cnt('balanced')+'</p>';
+    sensResult.bySense.forEach((c,si)=>{
+      const adv=X.adv[si];
+      h+='<div style="margin-top:18px;border-top:1.5px solid var(--line);padding-top:12px">'
+        +'<h3 style="text-align:left;margin:0 0 6px">'+SENS_ICONS[si]+' '+esc(X.senses[si])+'</h3>'
+        +'<p><b>'+esc(X[sensLabel(c)])+'</b> · '+esc(X.seek)+' '+c[0]+'/3 · '+esc(X.avoid)+' '+c[1]+'/3 · '+esc(X.bothers)+' '+c[2]+'/3 · '+esc(X.notnotice)+' '+(c[3]||0)+'/3</p>'
+        +'<div class="bar" aria-hidden="true"><i style="width:'+Math.round(Math.max(c[0],c[1],c[2],c[3]||0)/3*100)+'%"></i></div>'
+        +'<p><b>💛 '+esc(X.calms)+':</b> '+esc(adv[0])+'</p>'
+        +'<p><b>⚠️ '+esc(X.saturates)+':</b> '+esc(adv[1])+'</p>'
+        +'<p><b>'+esc(X.home)+':</b> '+esc(adv[2])+'</p>'
+        +'<p><b>'+esc(X.school)+':</b> '+esc(adv[3])+'</p></div>';
+    });
+    h+='<div class="seg" style="margin-top:16px">'
+      +'<button data-go="calma">🌿 '+esc(t('calm'))+'</button>'
+      +'<button data-go="aprender">🧩 '+esc(t('therapies'))+'</button>'
+      +'<button data-go="mivoz">🗣️ '+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'</button></div>';
+    const prev=S.sensoryProfiles.length?S.sensoryProfiles[S.sensoryProfiles.length-1]:null;
+    h+='<p style="margin-top:16px">📈 '+esc(X.follow)+'</p>';
+    if(prev && Array.isArray(prev.bySense)){
+      h+='<p><b>'+esc(X.vsPrev)+' ('+esc(prev.date)+'):</b></p><p class="muted">'
+        +sensResult.bySense.map((c,si)=>SENS_ICONS[si]+' '+esc(X.senses[si])+' '+esc(X[sensLabel(prev.bySense[si])])+' → '+esc(X[sensLabel(c)])).join('<br>')+'</p>';
+    }
+    h+='<div class="warn">⚠️ '+esc(X.warn)+'</div>'
+      +'<button class="bigbtn gold" id="saveSens">'+esc(X.save)+'</button>'
+      +'<button class="bigbtn soft" id="copySens">'+esc(X.copy)+'</button>'
+      +'<button class="bigbtn soft" id="redoSens">'+esc(X.start)+'</button>';
+  }
+  const saved=S.sensoryProfiles.slice().reverse().slice(0,3)
+    .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(X.title)+'</div>').join('');
+  return h+saved+sensDiaryHTML()+'</div>';
+}
+
+
 /* ===== Accesibilidad y respaldo familiar ===== */
 const ACC_T={
  es:{title:'Accesibilidad',big:'🔠 Letra grande',contrast:'◐ Alto contraste',backup:'Respaldo de la familia',backupHint:'Guarda una copia de perfiles, diario, plan de crisis y evaluación. Si cambias de móvil, restaura aquí.',exp:'⬇️ Exportar respaldo',imp:'⬆️ Importar respaldo',exported:'Respaldo descargado 💛',imported:'Respaldo restaurado 💛',bad:'Ese archivo no es un respaldo OKAPIZO',talkLine:'Hablar: arma tu frase · Mi voz: toca y di qué necesitas'},
@@ -1415,7 +1555,7 @@ function pagePadres(){
     + '<div class="card"><h3>📝 '+esc(t('diary'))+'</h3>'
     + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
     + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
-    + evalHTML()
+    + evalHTML() + sensHTML()
     + '<div class="card"><h3>⚙️ '+esc(t('settings'))+'</h3>'
     + '<label>'+esc(t('language'))+'</label><div class="langrow" id="langRow2">'
     + LANGS.map(l=>'<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('')+'</div>'
@@ -1711,7 +1851,50 @@ function bindPage(main){
     if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(t('copied')));
     else toast(txt);
   });
-  on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; render(); });
+  on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMsg=''; render(); });
+  on('sensStart','click', ()=>{ sensAnswers=Array(senst().q.length).fill(null); sensResult=null; sensMsg=''; render(); });
+  main.querySelectorAll('[data-sensq]').forEach(b=>b.addEventListener('click', ()=>{
+    sensAnswers[+b.dataset.sensq]=+b.dataset.sensv; sensMsg=''; render();
+  }));
+  on('sensFinish','click', ()=>{
+    const missing=sensAnswers.filter(a=>a===null).length;
+    if(missing){ sensMsg=senst().missing(missing); render(); return; }
+    sensMsg='';
+    const bySense=Array.from({length:7},()=>[0,0,0,0]);
+    sensAnswers.forEach((v,i)=>{ bySense[Math.floor(i/3)][v]++; });
+    sensResult={bySense:bySense, answers:sensAnswers.slice()};
+    render();
+  });
+  on('saveSens','click', ()=>{
+    if(!sensResult) return;
+    S.sensoryProfiles.push({date:new Date().toLocaleString(), bySense:sensResult.bySense, answers:sensResult.answers});
+    save(); toast(senst().saved); render();
+  });
+  on('copySens','click', ()=>{
+    if(!sensResult) return;
+    const X=senst();
+    let txt='OKAPIZO · '+X.title+'\n'+(S.profile.childName||'')+'\n';
+    sensResult.bySense.forEach((c,si)=>{
+      const adv=X.adv[si];
+      txt+='\n'+X.senses[si]+': '+X[sensLabel(c)]+' ('+X.seek+' '+c[0]+'/3, '+X.avoid+' '+c[1]+'/3, '+X.bothers+' '+c[2]+'/3, '+X.notnotice+' '+(c[3]||0)+'/3)\n'
+        +X.calms+': '+adv[0]+'\n'+X.saturates+': '+adv[1]+'\n'+X.home+': '+adv[2]+'\n'+X.school+': '+adv[3]+'\n';
+    });
+    if(S.sensoryDiary.length){ txt+='\n'+sensg().diary+'\n'+S.sensoryDiary.slice(-7).map(e=>e.date+' · '+(e.moment||'')+' · '+(X.senses[e.sense]||'')+': '+(e.what||'')+' / '+(e.helped||'')).join('\n')+'\n'; }
+    txt+='\n'+X.follow+'\n'+X.warn;
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(X.copied));
+    else toast(txt);
+  });
+  on('sdAdd','click', ()=>{
+    const moment=(document.getElementById('sdMoment')||{}).value||'';
+    const what=(document.getElementById('sdWhat')||{}).value||'';
+    const helped=(document.getElementById('sdHelped')||{}).value||'';
+    const sense=+((document.getElementById('sdSense')||{}).value||0);
+    if(!moment.trim() && !what.trim()) return;
+    S.sensoryDiary.push({date:new Date().toLocaleString(), moment:moment.trim(), sense:sense, what:what.trim(), helped:helped.trim()});
+    save(); toast(sensg().added); render();
+  });
+  on('redoSens','click', ()=>{ sensAnswers=null; sensResult=null; sensMsg=''; render(); });
+
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
     S.settings.mode = b.dataset.mode; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; render();
   }));
@@ -1721,7 +1904,7 @@ function bindPage(main){
     const u = (inp && inp.value.trim()) || (sel && sel.value) || 'familia';
     save();
     currentUser = u; rememberUser(u); S = loadState(u);
-    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMsg='';
     render(); toast(t('currentUser')+': '+u);
   });
   on('installBtn','click', async ()=>{
@@ -1731,7 +1914,7 @@ function bindPage(main){
   on('deleteData','click', ()=>{
     store.del('okapizo:user:'+currentUser);
     S = defaultState(); save();
-    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMsg='';
     toast(t('deleted')); render();
   });
 }
