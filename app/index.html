@@ -1775,18 +1775,9 @@ function pageInicio(){
     + '<p class="txt">«'+esc(phraseOfDay())+'»</p>'
     + '<p class="phsub">'+esc(t('phraseSub'))+'</p>'
     + '<button class="listenbtn" id="listenPhrase">'+esc(t('listenPhrase').replace(/^\S+\s/,''))+'</button></div>'
-    + '<p class="sectionlabel">'+esc(t('sections'))+'</p>'
-    + '<div class="grid2">'
-    + '<button class="tile" data-go="hablar"><span class="emo" aria-hidden="true">'+NAVICONS.hablar+'</span>'+esc(t('nav').hablar)+'</button>'
-    + '<button class="tile" data-go="rutinas"><span class="emo" aria-hidden="true">'+NAVICONS.rutinas+'</span>'+esc(t('nav').rutinas)+'</button>'
-    + '<button class="tile" data-go="aprender"><span class="emo" aria-hidden="true">'+NAVICONS.aprender+'</span>'+esc(t('nav').aprender)+'</button>'
-    + '<button class="tile" data-go="padres"><span class="emo" aria-hidden="true">'+NAVICONS.padres+'</span>'+esc(t('nav').padres)+'</button>'
-    + '</div>'
     + stageHomeHTML()
     + logroHTML()
     + shareCardHTML()
-    + '<div class="card logocard"><img src="okapizo-logo-fondo-alegre.png" alt="OKAPIZO">'
-    + '<p><a href="https://okapizo.com" target="_blank" rel="noopener"><b>okapizo.com</b></a></p></div>'
     + creditsHTML() + '</section>';
 }
 const PICTO_SHEET={"es": ["Pictogramas OKAPIZO", "Descargar la lámina", [["📖", "Leer", "Quiero leer"], ["🎧", "Escuchar", "Quiero escuchar"], ["🎮", "Jugar", "Quiero jugar"], ["🌿", "Respirar", "Necesito calma"], ["🆘", "Ayuda", "Necesito ayuda"], ["✋", "Esperar", "Espero mi turno"], ["✅", "Sí", "Sí, quiero"], ["💛", "Gracias", "Gracias"]]], "en": ["OKAPIZO pictograms", "Download the sheet", [["📖", "Read", "I want to read"], ["🎧", "Listen", "I want to listen"], ["🎮", "Play", "I want to play"], ["🌿", "Breathe", "I need calm"], ["🆘", "Help", "I need help"], ["✋", "Wait", "I wait my turn"], ["✅", "Yes", "Yes, I want"], ["💛", "Thank you", "Thank you"]]], "pt": ["Pictogramas OKAPIZO", "Descarregar a folha", [["📖", "Ler", "Quero ler"], ["🎧", "Ouvir", "Quero ouvir"], ["🎮", "Brincar", "Quero brincar"], ["🌿", "Respirar", "Preciso de calma"], ["🆘", "Ajuda", "Preciso de ajuda"], ["✋", "Esperar", "Espero a minha vez"], ["✅", "Sim", "Sim, quero"], ["💛", "Obrigado", "Obrigado"]]], "fr": ["Pictogrammes OKAPIZO", "Télécharger la planche", [["📖", "Lire", "Je veux lire"], ["🎧", "Écouter", "Je veux écouter"], ["🎮", "Jouer", "Je veux jouer"], ["🌿", "Respirer", "J’ai besoin de calme"], ["🆘", "Aide", "J’ai besoin d’aide"], ["✋", "Attendre", "J’attends mon tour"], ["✅", "Oui", "Oui, je veux"], ["💛", "Merci", "Merci"]]], "it": ["Pittogrammi OKAPIZO", "Scarica la scheda", [["📖", "Leggere", "Voglio leggere"], ["🎧", "Ascoltare", "Voglio ascoltare"], ["🎮", "Giocare", "Voglio giocare"], ["🌿", "Respirare", "Ho bisogno di calma"], ["🆘", "Aiuto", "Ho bisogno di aiuto"], ["✋", "Aspettare", "Aspetto il mio turno"], ["✅", "Sì", "Sì, voglio"], ["💛", "Grazie", "Grazie"]]]};
@@ -1980,7 +1971,7 @@ function pageRutinas(){
     }
   }
   return '<section class="page on page-rutinas"><h2>☀️ '+esc(t('routinesTitle'))+'</h2>'
-    + voiceSegHTML() + editHTML + rows + editBottom
+    + editHTML + rows + editBottom
     + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button>'
     + creditsHTML() + '</section>';
 }
@@ -2937,7 +2928,7 @@ function pagePadres(){
     + '<p class="muted">'+esc(t('currentUser'))+': <b>'+esc(currentUser)+'</b></p>'
     + '<button class="bigbtn soft" id="installBtn">'+esc(t('install'))+'</button>'
     + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
-    + backupCardHTML() + shareCardHTML()
+    + backupCardHTML()
     + '<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+legalHTML()
     + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
     + parentGroup(4) + planFormHTML()
