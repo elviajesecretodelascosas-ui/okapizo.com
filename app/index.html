@@ -525,6 +525,67 @@ body.contrast .card,body.contrast .tile,body.contrast .bigbtn.soft{border:3px so
 body.contrast .card{border-top-width:8px}
 body.contrast .muted{color:#24384c}
 body.contrast h2,body.contrast h3{color:#0d2f4f}
+
+/* ===== Paleta aprobada OKAPIZO: beige cálido y color por sección ===== */
+:root{--beige:#f7ecd4;--beige-soft:#fdf8ea;--azul-suave:#dceefb;--azul-medio:#5aa7dd;--salvia:#8fbc94;--salvia-deep:#3f7a52;--salvia-pale:#e9f2e7;--lavanda:#b7a6d9;--lavanda-deep:#6d5a9e;--lavanda-pale:#f0ebfa;--titulo:#123a5c}
+body{background:radial-gradient(820px 400px at 12% -80px,rgba(220,238,251,.65) 0%,rgba(220,238,251,0) 62%),radial-gradient(760px 380px at 92% 0,rgba(247,201,72,.34) 0%,rgba(247,201,72,0) 58%),linear-gradient(180deg,#fdf8ea,#f7ecd4 58%,#fdf8ea)}
+h1,h2,h3,.tapme,.card h3,.grouphead h3{color:var(--titulo)}
+section.page>h2::after{background:linear-gradient(90deg,var(--gold),var(--gold-soft))}
+section.page.page-hablar>h2::after{background:linear-gradient(90deg,var(--azul-medio),#9fc6e4);width:84px}
+section.page.page-calma>h2::after{background:linear-gradient(90deg,var(--salvia-deep),var(--salvia));width:84px}
+section.page.page-rutinas>h2::after{background:linear-gradient(90deg,var(--lavanda-deep),var(--lavanda));width:84px}
+section.page.page-aprender>h2::after{background:linear-gradient(90deg,#c9972f,#f7c948);width:96px}
+section.page.page-padres>h2::after{background:linear-gradient(90deg,var(--titulo),var(--azul-medio));width:84px}
+/* Hablar y Mi voz: azul suave */
+.page-hablar .card{border-top-color:var(--azul-medio);background:linear-gradient(180deg,#eef6fd,#fffefa 52%)}
+.page-hablar .searchbox input{border-color:#9fc6e4}
+.page-hablar .built{border-color:var(--azul-medio);background:#f4f9fd}
+.page-hablar .step{border-left-color:var(--azul-medio)}
+/* Calma: verde salvia */
+.page-calma .card{border-top-color:var(--salvia);background:linear-gradient(180deg,var(--salvia-pale),#fffefa 55%)}
+.page-calma .bigbtn:not(.soft):not(.gold){background:linear-gradient(180deg,#5b9a6c,var(--salvia-deep))}
+.page-calma .breath{background:radial-gradient(circle at 40% 35%,#d8ecd9,#8fbc94)}
+.page-calma .timerbar{background:#dceadd}
+.page-calma .timerbar i{background:linear-gradient(90deg,var(--salvia),var(--salvia-deep))}
+.page-calma .dots{color:var(--salvia-deep)}
+/* Rutinas: lavanda */
+.page-rutinas .card{border-top-color:var(--lavanda);background:linear-gradient(180deg,var(--lavanda-pale),#fffefa 55%)}
+.page-rutinas .step{border-left-color:var(--lavanda);background:linear-gradient(90deg,var(--lavanda-pale),#fffefa 48%)}
+.page-rutinas .step:nth-child(even){border-left-color:var(--lavanda-deep);background:linear-gradient(90deg,#e9e2f7,#fffefa 48%)}
+.page-rutinas .step .box{border-color:var(--lavanda-deep)}
+.page-rutinas .step.done .box{background:var(--salvia-deep);border-color:var(--salvia-deep)}
+.page-rutinas .bigbtn:not(.soft):not(.gold){background:linear-gradient(180deg,#8a76bd,var(--lavanda-deep))}
+.page-rutinas .seg button.on{background:var(--lavanda-pale);border-color:var(--lavanda-deep)}
+/* Aprender: dorado protagonista, con calma */
+.page-aprender .card,.page-aprender .story-card,.page-aprender .therapy-intro,.page-aprender .food-card{border-top-color:#d9a441;background:linear-gradient(180deg,#fdf3dc,#fffefa 55%)}
+.page-aprender .accent-0,.page-aprender .accent-3{background:linear-gradient(180deg,#fdf6e0,#fffefa 55%)}
+.page-aprender .accent-1,.page-aprender .accent-4{background:linear-gradient(180deg,#fbf0d2,#fffefa 55%)}
+.page-aprender .accent-2,.page-aprender .accent-5{background:linear-gradient(180deg,#f7e8bd,#fffefa 55%)}
+.page-aprender .learn-head{background:linear-gradient(90deg,#fdf3dc,#fffaf0);border-color:#e6cf96;color:#6b4a00}
+.page-aprender .food-card summary{color:#7a4d00}
+.page-aprender .bigbtn.soft{background:linear-gradient(180deg,#fdf3dc,#ffffff);border-color:#d9b45c;color:#5c4300}
+/* Inicio y Padres: beige, dorado y azul profundo */
+.page-inicio .hero{background:linear-gradient(135deg,#fdf3dc,#fdf8ea 58%,#eef6fd);border-color:#e6cf96}
+.page-inicio .card{border-top-color:#d9a441}
+.tile:nth-child(4n){border-top-color:var(--lavanda)}.tile:nth-child(4n) .emo{background:var(--lavanda-pale);border-color:#d8cdf0;color:var(--lavanda-deep)}
+.tile:nth-child(4n+3){border-top-color:var(--salvia)}.tile:nth-child(4n+3) .emo{background:var(--salvia-pale);border-color:#c4ddc7;color:var(--salvia-deep)}
+.page-padres .card{border-top-color:var(--titulo);background:linear-gradient(180deg,#eef3f8,#fffefa 52%)}
+.page-padres .grouphead h3{color:var(--titulo)}
+/* Navegación: un color tranquilo por sección */
+nav.bottom button:nth-child(1) .emo{color:#c9972f}
+nav.bottom button:nth-child(2) .emo{color:#1d6fb8}
+nav.bottom button:nth-child(3) .emo{color:var(--salvia-deep)}
+nav.bottom button:nth-child(4) .emo{color:var(--lavanda-deep)}
+nav.bottom button:nth-child(5) .emo{color:#b57f14}
+nav.bottom button:nth-child(6) .emo{color:var(--titulo)}
+nav.bottom button.on{background:linear-gradient(180deg,#fdf3dc,#f7e3ae)}
+nav.bottom button:nth-child(2).on{background:linear-gradient(180deg,#eef6fd,#dceefb);box-shadow:inset 0 0 0 1.5px #9fc6e4}
+nav.bottom button:nth-child(3).on{background:linear-gradient(180deg,#eef6ee,#dceadd);box-shadow:inset 0 0 0 1.5px #a9cdb0}
+nav.bottom button:nth-child(4).on{background:linear-gradient(180deg,#f4f0fb,#e9e2f7);box-shadow:inset 0 0 0 1.5px #c9bce6}
+.drawer nav button:nth-child(2) svg{color:#1d6fb8}
+.drawer nav button:nth-child(3) svg{color:var(--salvia-deep)}
+.drawer nav button:nth-child(4) svg{color:var(--lavanda-deep)}
+.drawer nav button:nth-child(5) svg{color:#b57f14}
 </style>
 </head>
 <body>
@@ -1053,7 +1114,7 @@ function mivozQuickHTML(){
 }
 function pageMivoz(){
   const T2=mvt();
-  let h='<section class="page on"><div class="mvhead"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
+  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="seg" style="margin:10px 0"><button data-mvvoice="nina" class="'+(S.mivozVoice!=='nino'?'on':'')+'">👧 '+esc(T2.girl)+'</button>'
     +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'">👦 '+esc(T2.boy)+'</button></div>'
@@ -1344,7 +1405,7 @@ function sosPersonalHTML(){
 }
 function pageSos(){
   const q=sost();
-  let h='<section class="page on"><h2>'+esc(q.title)+'</h2><p class="center muted">'+esc(q.sub)+'</p>'
+  let h='<section class="page on page-sos"><h2>'+esc(q.title)+'</h2><p class="center muted">'+esc(q.sub)+'</p>'
     + '<div class="card" style="border:3px solid #e06a6a"><p style="margin:0;font-weight:700">⚠️ '+esc(q.safety)+'</p></div>';
   if(!sosSel){
     h+='<div class="card"><label for="sosWrite" style="font-weight:900;color:var(--blue-deep)">'+esc(q.write)+'</label>'
@@ -1493,7 +1554,7 @@ async function shareLink(key){
 }
 
 function pageInicio(){
-  return '<section class="page on">'
+  return '<section class="page on page-inicio">'
     + '<div class="hero">' + avatarHTML()
     + '<div><p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
     + '<p class="homesub">'+esc(t('homeSub'))+'</p></div></div>'
@@ -1557,7 +1618,7 @@ function pageHablar(){
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : '<p class="muted center">—</p>';
-  return '<section class="page on"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
+  return '<section class="page on page-hablar"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
     + searchBoxHTML('picSearch')
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
@@ -1635,7 +1696,7 @@ function pageCalma(){
   const lastWorked = S.crisisLog.length ? S.crisisLog[S.crisisLog.length-1] : null;
   const lastHelp = (lastWorked && lastWorked.worked)
     ? '<div class="card center"><h3>💛 '+esc(t('lastHelped'))+'</h3><p style="font-size:1.15rem;font-weight:700">'+esc(lastWorked.worked)+'</p></div>' : '';
-  return '<section class="page on"><h2>🌿 '+esc(t('calmTitle'))+'</h2>'
+  return '<section class="page on page-calma"><h2>🌿 '+esc(t('calmTitle'))+'</h2>'
     + avatarHTML()
     + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('crisisBtn'))+'</button>'
     + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
@@ -1711,7 +1772,7 @@ function pageRutinas(){
         + '<button class="bigbtn soft" id="resetOriginal">'+esc(rt('resetOriginal'))+'</button></div>';
     }
   }
-  return '<section class="page on"><h2>☀️ '+esc(t('routinesTitle'))+'</h2>'
+  return '<section class="page on page-rutinas"><h2>☀️ '+esc(t('routinesTitle'))+'</h2>'
     + voiceSegHTML() + editHTML + rows + editBottom
     + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button>'
     + '<button class="bigbtn soft" data-openfood="1">'+esc(foodt().title)+'</button>'
@@ -2616,7 +2677,7 @@ function pagePadres(){
   const diary = S.diary.slice().reverse().slice(0,8)
     .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b><br>'+esc(e.text)+'</div>').join('');
   const users = userList().map(u=>'<option value="'+esc(u)+'"'+(u===currentUser?' selected':'')+'>'+esc(u)+'</option>').join('');
-  return '<section class="page on"><h2>👨‍👩‍👧 '+esc(t('parentsTitle'))+'</h2>'
+  return '<section class="page on page-padres"><h2>👨‍👩‍👧 '+esc(t('parentsTitle'))+'</h2>'
     + parentGroup(0) + voiceSegHTML()
     + '<div class="card"><h3>'+esc(t('profile'))+'</h3>'
     + '<label>'+esc(t('yourName'))+'</label><input id="pfName" value="'+esc(p.name)+'">'
@@ -2667,7 +2728,7 @@ function legalHTML(){
     + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>';
 }
 function pageLegal(){
-  return '<section class="page on"><h2>⚖️ '+esc(t('legalTitle'))+'</h2>'
+  return '<section class="page on page-padres"><h2>⚖️ '+esc(t('legalTitle'))+'</h2>'
     + '<div class="card center"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO" style="width:150px;height:150px;border-radius:50%;object-fit:cover"></div>'
     + '<div class="card">'+legalHTML()+'</div>' + creditsHTML() + '</section>';
 }
