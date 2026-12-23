@@ -236,6 +236,33 @@ body.kidmode nav.bottom button[data-page="padres"]{display:none}
 }
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media (max-width:420px){body{font-size:17px}.topbar{gap:7px;padding:9px 10px}.topbar .brand{gap:7px}.topbar .brand img{width:40px;height:40px}.topbar .brand b{font-size:.98rem}.btn-calm{padding:11px 14px}.iconbtn{width:44px;height:44px}}
+
+.puzgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:330px;margin:10px auto}
+.puz{aspect-ratio:1;border:3px solid #fff;border-radius:12px;background-image:url('okapizo-avatar-superheroe.webp');background-size:300% 300%;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(120,80,0,.25)}
+.puz.sel{outline:4px solid #d9a441;outline-offset:-4px}
+.wsgrid{display:grid;gap:3px;max-width:360px;margin:10px auto}
+.wscell{aspect-ratio:1;border:2px solid #f0d48a;border-radius:8px;background:#fff8e6;font-weight:900;color:#6b4e00;cursor:pointer;padding:0;font-size:.95rem}
+.wscell.sel{background:#f7c948}
+.wscell.found{background:#bfe6c8;border-color:#2e9e6b;color:#14532d}
+.wordchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.wordchip{background:#fff3d6;border:2px solid #d9a441;border-radius:999px;padding:4px 12px;font-weight:900}
+.wordchip.done{background:#bfe6c8;border-color:#2e9e6b;text-decoration:line-through}
+
+.mvhead{display:flex;align-items:center;gap:14px;justify-content:center;margin:6px 0}
+.mvhead img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.mvq2{font-size:1.6rem;font-weight:900;margin:2px 0}
+.mvphrase{font-size:1.7rem;font-weight:900;text-align:center;background:#fff3d6;border:3px solid #d9a441;border-radius:18px;padding:16px;margin:10px 0}
+.mvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.mvgrid2{grid-template-columns:repeat(2,1fr)}
+.mvbtn{width:100%;min-height:110px;border:none;border-radius:20px;color:#fff;font-size:1.15rem;font-weight:900;cursor:pointer;padding:12px 6px;box-shadow:0 5px 12px rgba(90,60,0,.25)}
+.mvbtn .emo{display:block;font-size:2.6rem;margin-bottom:6px}
+.mvcat{min-height:150px;font-size:1.5rem}
+.mvcat .emo{font-size:3.4rem}
+.mvwrap{position:relative}
+.mvstar{position:absolute;top:4px;right:4px;background:rgba(255,255,255,.9);border:none;border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.mvquick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.mvq{min-height:64px;border:3px solid #d9a441;border-radius:16px;background:#fff8e6;font-size:1.05rem;font-weight:900;cursor:pointer}
+.mvback{min-height:70px;font-size:1.3rem}
 </style>
 </head>
 <body>
@@ -265,7 +292,7 @@ body.kidmode nav.bottom button[data-page="padres"]{display:none}
     <button id="drawerSite">🌐 okapizo.com</button>
     <button id="drawerKid">🧒 <span data-i18n="kidMode">Modo niño</span></button>
   </nav>
-  <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran</p>
+  <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran<br>Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</p>
 </aside>
 
 <main id="main"></main>
@@ -281,6 +308,8 @@ body.kidmode nav.bottom button[data-page="padres"]{display:none}
    © OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez. */
 
 const LANGS = ['es','en','pt','fr','it'];
+const FAMILY_LINE = {"es": "Creado con amor por la Familia OKAPIZO, una familia que vive el TEA", "en": "Created with love by the OKAPIZO Family, a family living with autism", "pt": "Criado com amor pela Família OKAPIZO, uma família que vive o TEA", "fr": "Créé avec amour par la Famille OKAPIZO, une famille qui vit avec l’autisme", "it": "Creato con amore dalla Famiglia OKAPIZO, una famiglia che vive l’autismo"};
+function familyLine(){ return FAMILY_LINE[L()]||FAMILY_LINE.es; }
 const LANG_NAMES = {es:'ES',en:'EN',pt:'PT',fr:'FR',it:'IT'};
 const SPEECH_LANG = {es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'};
 const AUDIOBOOK = {
@@ -290,6 +319,11 @@ const AUDIOBOOK = {
   fr:'../okapizo-audiolibro-completo-fr.mp3',
   it:'../okapizo-audiolibro-completo-it.mp3'
 };
+const AUDIOBOOK_FATHER = {
+  es:'audiolibro-padre-es.mp3', en:'audiolibro-padre-en.mp3', pt:'audiolibro-padre-pt.mp3',
+  fr:'audiolibro-padre-fr.mp3', it:'audiolibro-padre-it.mp3'
+};
+function audiobookSrc(){ return S.settings.voice==='father' ? AUDIOBOOK_FATHER[L()] : AUDIOBOOK[L()]; }
 
 const T = {
 es:{brandSub:'Familia TEA',calm:'Calma',sections:'Secciones',language:'Idioma',more:'Más',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
@@ -433,7 +467,21 @@ const PICTOGRAMS = [
  {emo:'😊',color:'#3d9970',w:{es:'Estoy bien',en:'I am fine',pt:'Estou bem',fr:'Je vais bien',it:'Sto bene'}},
  {emo:'😢',color:'#4a7fb5',w:{es:'Estoy triste',en:'I am sad',pt:'Estou triste',fr:'Je suis triste',it:'Sono triste'}},
  {emo:'🔊',color:'#c0392b',w:{es:'Mucho ruido',en:'Too much noise',pt:'Muito ruído',fr:'Trop de bruit',it:'Troppo rumore'}},
- {emo:'🤕',color:'#d64545',w:{es:'Me duele',en:'It hurts',pt:'Dói-me',fr:'J’ai mal',it:'Mi fa male'}}
+ {emo:'🤕',color:'#d64545',w:{es:'Me duele',en:'It hurts',pt:'Dói-me',fr:'J’ai mal',it:'Mi fa male'}},
+ {emo:'🙋',color:'#2e9e6b',w:{'es': 'Quiero', 'en': 'I want', 'pt': 'Quero', 'fr': 'Je veux', 'it': 'Voglio'}},
+ {emo:'➕',color:'#3d9970',w:{'es': 'Más', 'en': 'More', 'pt': 'Mais', 'fr': 'Plus', 'it': 'Di più'}},
+ {emo:'🔁',color:'#4a7fb5',w:{'es': 'Otra vez', 'en': 'Again', 'pt': 'Outra vez', 'fr': 'Encore', 'it': 'Ancora'}},
+ {emo:'🏁',color:'#7a6fd0',w:{'es': 'Terminado', 'en': 'Finished', 'pt': 'Terminado', 'fr': 'Terminé', 'it': 'Finito'}},
+ {emo:'🛑',color:'#c0392b',w:{'es': 'Parar', 'en': 'Stop', 'pt': 'Parar', 'fr': 'Arrêter', 'it': 'Fermati'}},
+ {emo:'🍎',color:'#e08a2e',w:{'es': 'Tengo hambre', 'en': 'I am hungry', 'pt': 'Tenho fome', 'fr': 'J’ai faim', 'it': 'Ho fame'}},
+ {emo:'🥤',color:'#2f7fc4',w:{'es': 'Tengo sed', 'en': 'I am thirsty', 'pt': 'Tenho sede', 'fr': 'J’ai soif', 'it': 'Ho sete'}},
+ {emo:'🥱',color:'#5b6abf',w:{'es': 'Cansado', 'en': 'Tired', 'pt': 'Cansado', 'fr': 'Fatigué', 'it': 'Stanco'}},
+ {emo:'😠',color:'#d64545',w:{'es': 'Enfadado', 'en': 'Angry', 'pt': 'Zangado', 'fr': 'En colère', 'it': 'Arrabbiato'}},
+ {emo:'😨',color:'#7a6fd0',w:{'es': 'Miedo', 'en': 'Scared', 'pt': 'Medo', 'fr': 'Peur', 'it': 'Paura'}},
+ {emo:'👩',color:'#e06ba8',w:{'es': 'Mamá', 'en': 'Mom', 'pt': 'Mãe', 'fr': 'Maman', 'it': 'Mamma'}},
+ {emo:'👨',color:'#2f7fc4',w:{'es': 'Papá', 'en': 'Dad', 'pt': 'Pai', 'fr': 'Papa', 'it': 'Papà'}},
+ {emo:'🙏',color:'#d9a441',w:{'es': 'Por favor', 'en': 'Please', 'pt': 'Por favor', 'fr': 'S’il te plaît', 'it': 'Per favore'}},
+ {emo:'🎧',color:'#4a7fb5',w:{'es': 'Auriculares', 'en': 'Headphones', 'pt': 'Auscultadores', 'fr': 'Casque', 'it': 'Cuffie'}}
 ];
 
 const CRISIS_STEPS = {
@@ -533,6 +581,17 @@ it:[
  {home:'Piccoli passi con foto: vestirsi, bagno, pasti; celebrare ogni passo.',pro:'Terapia occupazionale e autonomia personale.',school:'Supporto in abitudini e autonomia in classe.'}]
 };
 
+
+/* Juegos tranquilos: rompecabezas y sopa de letras */
+const GAME_T = {
+ es:{memory:'Memoria de emociones',puzzle:'Rompecabezas de OKAPIZO',puzzleHint:'Toca dos piezas para intercambiarlas y completar la imagen.',shuffle:'Mezclar piezas',word:'Sopa de letras tranquila',wordHint:'Toca las letras de cada palabra para encontrarla.',words:['AMOR','ESPERANZA','TRANQUILIDAD','FAMILIA','SALUD']},
+ en:{memory:'Emotion memory',puzzle:'OKAPIZO puzzle',puzzleHint:'Touch two pieces to swap them and complete the picture.',shuffle:'Shuffle pieces',word:'Calm word search',wordHint:'Touch the letters of each word to find it.',words:['LOVE','HOPE','CALM','FAMILY','HEALTH']},
+ pt:{memory:'Memória das emoções',puzzle:'Puzzle do OKAPIZO',puzzleHint:'Toca em duas peças para as trocar e completar a imagem.',shuffle:'Baralhar peças',word:'Sopa de letras tranquila',wordHint:'Toca nas letras de cada palavra para a encontrar.',words:['AMOR','ESPERANCA','TRANQUILIDADE','FAMILIA','SAUDE']},
+ fr:{memory:'Mémoire des émotions',puzzle:'Puzzle OKAPIZO',puzzleHint:'Touche deux pièces pour les échanger et compléter l’image.',shuffle:'Mélanger les pièces',word:'Mots mêlés calmes',wordHint:'Touche les lettres de chaque mot pour le trouver.',words:['AMOUR','ESPOIR','CALME','FAMILLE','SANTE']},
+ it:{memory:'Memoria delle emozioni',puzzle:'Puzzle di OKAPIZO',puzzleHint:'Tocca due pezzi per scambiarli e completare l’immagine.',shuffle:'Mescola i pezzi',word:'Crucipuzzle tranquillo',wordHint:'Tocca le lettere di ogni parola per trovarla.',words:['AMORE','SPERANZA','CALMA','FAMIGLIA','SALUTE']}
+};
+function gt(k){ return (GAME_T[L()] && GAME_T[L()][k]) || GAME_T.es[k]; }
+
 /* ================= Estado local por usuario ================= */
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -543,13 +602,16 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', mode:'parents'},
     profile:{name:'', childName:'', age:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[]
+    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[], mivozFavs:[]
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
 let S = loadState(currentUser);
 let page = 'inicio';
 let builtPhrase = [];
+let builtIdx = [];
+const BUILT_GUIDE={es:'Toca un pictograma primero 💛',en:'Touch a pictogram first 💛',pt:'Toca primeiro num pictograma 💛',fr:'Touche d’abord un pictogramme 💛',it:'Tocca prima un pittogramma 💛'};
+
 let crisisIdx = -1;
 let evalAnswers = null;
 let evalResult = null;
@@ -562,7 +624,7 @@ function loadState(user){
     if(raw){ const d = defaultState(); const p = JSON.parse(raw);
       d.settings = Object.assign(d.settings, p.settings||{});
       d.profile = Object.assign(d.profile, p.profile||{});
-      ['favorites','diary','crisisLog','customSteps','evaluations'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      ['favorites','diary','crisisLog','customSteps','evaluations','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       return d;
     }
@@ -654,6 +716,88 @@ function bindAvatar(){
   });
 }
 
+
+/* ===== Mi voz: mando para niños que no saben hablar ===== */
+const MIVOZ_T={
+ es:{name:'Mi voz',q:'¿Qué necesitas?',back:'Atrás',again:'Otra vez',exit:'Salir',favs:'Mis favoritos',cats:['Tengo','Quiero','Necesito','Me siento'],catEmo:['🍎','🙋','🆘','😊']},
+ en:{name:'My voice',q:'What do you need?',back:'Back',again:'Again',exit:'Exit',favs:'My favorites',cats:['I have','I want','I need','I feel'],catEmo:['🍎','🙋','🆘','😊']},
+ pt:{name:'A minha voz',q:'O que precisas?',back:'Voltar',again:'Outra vez',exit:'Sair',favs:'Os meus favoritos',cats:['Tenho','Quero','Preciso','Sinto-me'],catEmo:['🍎','🙋','🆘','😊']},
+ fr:{name:'Ma voix',q:'De quoi as-tu besoin ?',back:'Retour',again:'Encore',exit:'Sortir',favs:'Mes favoris',cats:['J’ai','Je veux','J’ai besoin','Je me sens'],catEmo:['🍎','🙋','🆘','😊']},
+ it:{name:'La mia voce',q:'Di cosa hai bisogno?',back:'Indietro',again:'Ancora',exit:'Esci',favs:'I miei preferiti',cats:['Ho','Voglio','Ho bisogno','Mi sento'],catEmo:['🍎','🙋','🆘','😊']}
+};
+function mvt(){ return MIVOZ_T[L()]||MIVOZ_T.es; }
+const MIVOZ_COLORS=['#e08a2e','#2e9e6b','#2f7fc4','#7a6fd0'];
+const MIVOZ_ITEMS=[{"id": 0, "cat": 0, "emo": "🍎", "label": {"es": "Hambre", "en": "Hungry", "pt": "Fome", "fr": "Faim", "it": "Fame"}, "say": {"es": "Tengo hambre", "en": "I am hungry", "pt": "Tenho fome", "fr": "J’ai faim", "it": "Ho fame"}, "clip": ["mando", 0]}, {"id": 1, "cat": 0, "emo": "🥤", "label": {"es": "Sed", "en": "Thirsty", "pt": "Sede", "fr": "Soif", "it": "Sete"}, "say": {"es": "Tengo sed", "en": "I am thirsty", "pt": "Tenho sede", "fr": "J’ai soif", "it": "Ho sete"}, "clip": ["mando", 1]}, {"id": 2, "cat": 0, "emo": "🤕", "label": {"es": "Dolor", "en": "Pain", "pt": "Dor", "fr": "Mal", "it": "Dolore"}, "say": {"es": "Me duele, necesito ayuda", "en": "It hurts, I need help", "pt": "Dói-me, preciso de ajuda", "fr": "J’ai mal, j’ai besoin d’aide", "it": "Mi fa male, ho bisogno di aiuto"}, "clip": ["mando", 2]}, {"id": 3, "cat": 0, "emo": "😴", "label": {"es": "Sueño", "en": "Sleepy", "pt": "Sono", "fr": "Sommeil", "it": "Sonno"}, "say": {"es": "Tengo sueño, quiero descansar", "en": "I am sleepy, I want to rest", "pt": "Tenho sono, quero descansar", "fr": "J’ai sommeil, je veux me reposer", "it": "Ho sonno, voglio riposare"}, "clip": ["mando", 3]}, {"id": 4, "cat": 0, "emo": "😨", "label": {"es": "Miedo", "en": "Scared", "pt": "Medo", "fr": "Peur", "it": "Paura"}, "say": {"es": "Tengo miedo", "en": "I am scared", "pt": "Tenho medo", "fr": "J’ai peur", "it": "Ho paura"}, "clip": ["mando", 4]}, {"id": 5, "cat": 0, "emo": "🔊", "label": {"es": "Mucho ruido", "en": "Too much noise", "pt": "Muito ruído", "fr": "Trop de bruit", "it": "Troppo rumore"}, "say": {"es": "Hay mucho ruido, necesito calma", "en": "It is too noisy, I need calm", "pt": "Há muito ruído, preciso de calma", "fr": "Il y a trop de bruit, j’ai besoin de calme", "it": "C’è troppo rumore, ho bisogno di calma"}, "clip": ["mando", 5]}, {"id": 6, "cat": 1, "emo": "💧", "label": {"es": "Agua", "en": "Water", "pt": "Água", "fr": "Eau", "it": "Acqua"}, "say": {"es": "Quiero agua, por favor", "en": "I want water, please", "pt": "Quero água, por favor", "fr": "Je veux de l’eau, s’il te plaît", "it": "Voglio acqua, per favore"}, "clip": ["mando", 6]}, {"id": 7, "cat": 1, "emo": "🍽️", "label": {"es": "Comer", "en": "Eat", "pt": "Comer", "fr": "Manger", "it": "Mangiare"}, "say": {"es": "Quiero comer, por favor", "en": "I want to eat, please", "pt": "Quero comer, por favor", "fr": "Je veux manger, s’il te plaît", "it": "Voglio mangiare, per favore"}, "clip": ["mando", 7]}, {"id": 8, "cat": 1, "emo": "🎮", "label": {"es": "Jugar", "en": "Play", "pt": "Brincar", "fr": "Jouer", "it": "Giocare"}, "say": {"es": "Quiero jugar, por favor", "en": "I want to play, please", "pt": "Quero brincar, por favor", "fr": "Je veux jouer, s’il te plaît", "it": "Voglio giocare, per favore"}, "clip": ["mando", 8]}, {"id": 9, "cat": 1, "emo": "🤗", "label": {"es": "Abrazo", "en": "Hug", "pt": "Abraço", "fr": "Câlin", "it": "Abbraccio"}, "say": {"es": "Quiero un abrazo, por favor", "en": "I want a hug, please", "pt": "Quero um abraço, por favor", "fr": "Je veux un câlin, s’il te plaît", "it": "Voglio un abbraccio, per favore"}, "clip": ["mando", 9]}, {"id": 10, "cat": 1, "emo": "👩", "label": {"es": "Mamá", "en": "Mom", "pt": "Mãe", "fr": "Maman", "it": "Mamma"}, "say": {"es": "Quiero a mamá, por favor", "en": "I want Mom, please", "pt": "Quero a mãe, por favor", "fr": "Je veux maman, s’il te plaît", "it": "Voglio la mamma, per favore"}, "clip": ["mando", 10]}, {"id": 11, "cat": 1, "emo": "👨", "label": {"es": "Papá", "en": "Dad", "pt": "Pai", "fr": "Papa", "it": "Papà"}, "say": {"es": "Quiero a papá, por favor", "en": "I want Dad, please", "pt": "Quero o pai, por favor", "fr": "Je veux papa, s’il te plaît", "it": "Voglio papà, per favore"}, "clip": ["mando", 11]}, {"id": 12, "cat": 1, "emo": "🎧", "label": {"es": "Auriculares", "en": "Headphones", "pt": "Auscultadores", "fr": "Casque", "it": "Cuffie"}, "say": {"es": "Quiero los auriculares, por favor", "en": "I want my headphones, please", "pt": "Quero os auscultadores, por favor", "fr": "Je veux mon casque, s’il te plaît", "it": "Voglio le cuffie, per favore"}, "clip": ["mando", 12]}, {"id": 13, "cat": 1, "emo": "🏠", "label": {"es": "Ir a casa", "en": "Go home", "pt": "Ir para casa", "fr": "Rentrer", "it": "Andare a casa"}, "say": {"es": "Quiero ir a casa, por favor", "en": "I want to go home, please", "pt": "Quero ir para casa, por favor", "fr": "Je veux rentrer à la maison, s’il te plaît", "it": "Voglio andare a casa, per favore"}, "clip": ["mando", 13]}, {"id": 28, "cat": 1, "emo": "📱", "label": {"es": "Tablet", "en": "Tablet", "pt": "Tablet", "fr": "Tablette", "it": "Tablet"}, "say": {"es": "Quiero la tablet, por favor", "en": "I want the tablet, please", "pt": "Quero o tablet, por favor", "fr": "Je veux la tablette, s’il te plaît", "it": "Voglio il tablet, per favore"}, "clip": ["mando", 28]}, {"id": 14, "cat": 2, "emo": "🆘", "label": {"es": "Ayuda", "en": "Help", "pt": "Ajuda", "fr": "Aide", "it": "Aiuto"}, "say": {"es": "Necesito ayuda", "en": "I need help", "pt": "Preciso de ajuda", "fr": "J’ai besoin d’aide", "it": "Ho bisogno di aiuto"}, "clip": ["mando", 14]}, {"id": 15, "cat": 2, "emo": "🚽", "label": {"es": "Baño", "en": "Bathroom", "pt": "Casa de banho", "fr": "Toilettes", "it": "Bagno"}, "say": {"es": "Necesito ir al baño", "en": "I need the bathroom", "pt": "Preciso de ir à casa de banho", "fr": "J’ai besoin d’aller aux toilettes", "it": "Ho bisogno del bagno"}, "clip": ["mando", 15]}, {"id": 16, "cat": 2, "emo": "🌿", "label": {"es": "Calma", "en": "Calm", "pt": "Calma", "fr": "Calme", "it": "Calma"}, "say": {"es": "Necesito calma", "en": "I need calm", "pt": "Preciso de calma", "fr": "J’ai besoin de calme", "it": "Ho bisogno di calma"}, "clip": ["mando", 16]}, {"id": 17, "cat": 2, "emo": "🛋️", "label": {"es": "Descanso", "en": "Rest", "pt": "Descanso", "fr": "Repos", "it": "Riposo"}, "say": {"es": "Necesito descansar", "en": "I need to rest", "pt": "Preciso de descansar", "fr": "J’ai besoin de me reposer", "it": "Ho bisogno di riposare"}, "clip": ["mando", 17]}, {"id": 18, "cat": 2, "emo": "🛑", "label": {"es": "Parar", "en": "Stop", "pt": "Parar", "fr": "Arrêter", "it": "Fermati"}, "say": {"es": "Necesito parar, por favor", "en": "I need to stop, please", "pt": "Preciso de parar, por favor", "fr": "J’ai besoin d’arrêter, s’il te plaît", "it": "Ho bisogno di fermarmi, per favore"}, "clip": ["mando", 18]}, {"id": 19, "cat": 2, "emo": "✋", "label": {"es": "Esperar", "en": "Wait", "pt": "Esperar", "fr": "Attendre", "it": "Aspettare"}, "say": {"es": "Necesito esperar un poco", "en": "I need to wait a little", "pt": "Preciso de esperar um pouco", "fr": "J’ai besoin d’attendre un peu", "it": "Ho bisogno di aspettare un po’"}, "clip": ["mando", 19]}, {"id": 122, "cat": 2, "emo": "🔁", "label": {"es": "Otra vez", "en": "Again", "pt": "Outra vez", "fr": "Encore", "it": "Ancora"}, "say": {"es": "Otra vez, por favor", "en": "Again, please", "pt": "Outra vez, por favor", "fr": "Encore une fois, s’il te plaît", "it": "Ancora una volta, per favore"}, "clip": ["picto", 22]}, {"id": 123, "cat": 2, "emo": "🏁", "label": {"es": "Terminado", "en": "Finished", "pt": "Terminado", "fr": "Terminé", "it": "Finito"}, "say": {"es": "Terminado, gracias", "en": "Finished, thank you", "pt": "Terminado, obrigado", "fr": "Terminé, merci", "it": "Finito, grazie"}, "clip": ["picto", 23]}, {"id": 121, "cat": 2, "emo": "➕", "label": {"es": "Más", "en": "More", "pt": "Mais", "fr": "Plus", "it": "Di più"}, "say": {"es": "Más, por favor", "en": "More, please", "pt": "Mais, por favor", "fr": "Encore, s’il te plaît", "it": "Di più, per favore"}, "clip": ["picto", 21]}, {"id": 20, "cat": 3, "emo": "😊", "label": {"es": "Bien", "en": "Fine", "pt": "Bem", "fr": "Bien", "it": "Bene"}, "say": {"es": "Me siento bien", "en": "I feel fine", "pt": "Sinto-me bem", "fr": "Je me sens bien", "it": "Mi sento bene"}, "clip": ["mando", 20]}, {"id": 21, "cat": 3, "emo": "😢", "label": {"es": "Triste", "en": "Sad", "pt": "Triste", "fr": "Triste", "it": "Triste"}, "say": {"es": "Me siento triste", "en": "I feel sad", "pt": "Sinto-me triste", "fr": "Je me sens triste", "it": "Mi sento triste"}, "clip": ["mando", 21]}, {"id": 22, "cat": 3, "emo": "😠", "label": {"es": "Enfadado", "en": "Angry", "pt": "Zangado", "fr": "En colère", "it": "Arrabbiato"}, "say": {"es": "Me siento enfadado", "en": "I feel angry", "pt": "Sinto-me zangado", "fr": "Je me sens en colère", "it": "Mi sento arrabbiato"}, "clip": ["mando", 22]}, {"id": 23, "cat": 3, "emo": "🥱", "label": {"es": "Cansado", "en": "Tired", "pt": "Cansado", "fr": "Fatigué", "it": "Stanco"}, "say": {"es": "Me siento cansado", "en": "I feel tired", "pt": "Sinto-me cansado", "fr": "Je me sens fatigué", "it": "Mi sento stanco"}, "clip": ["mando", 23]}, {"id": 4, "cat": 3, "emo": "😨", "label": {"es": "Miedo", "en": "Scared", "pt": "Medo", "fr": "Peur", "it": "Paura"}, "say": {"es": "Tengo miedo", "en": "I am scared", "pt": "Tenho medo", "fr": "J’ai peur", "it": "Ho paura"}, "clip": ["mando", 4]}, {"id": 29, "cat": 3, "emo": "😄", "label": {"es": "Contento", "en": "Happy", "pt": "Contente", "fr": "Content", "it": "Contento"}, "say": {"es": "Me siento contento", "en": "I feel happy", "pt": "Sinto-me contente", "fr": "Je me sens content", "it": "Mi sento contento"}, "clip": ["mando", 29]}, {"id": 24, "cat": "dolor", "emo": "🤕", "label": {"es": "Cabeza", "en": "Head", "pt": "Cabeça", "fr": "Tête", "it": "Testa"}, "say": {"es": "Me duele la cabeza", "en": "My head hurts", "pt": "Dói-me a cabeça", "fr": "J’ai mal à la tête", "it": "Mi fa male la testa"}, "clip": ["mando", 24]}, {"id": 25, "cat": "dolor", "emo": "🤢", "label": {"es": "Barriga", "en": "Tummy", "pt": "Barriga", "fr": "Ventre", "it": "Pancia"}, "say": {"es": "Me duele la barriga", "en": "My tummy hurts", "pt": "Dói-me a barriga", "fr": "J’ai mal au ventre", "it": "Mi fa male la pancia"}, "clip": ["mando", 25]}, {"id": 26, "cat": "dolor", "emo": "🦷", "label": {"es": "Dientes", "en": "Teeth", "pt": "Dentes", "fr": "Dents", "it": "Denti"}, "say": {"es": "Me duelen los dientes", "en": "My teeth hurt", "pt": "Doem-me os dentes", "fr": "J’ai mal aux dents", "it": "Mi fanno male i denti"}, "clip": ["mando", 26]}, {"id": 27, "cat": "dolor", "emo": "👂", "label": {"es": "Oído", "en": "Ear", "pt": "Ouvido", "fr": "Oreille", "it": "Orecchio"}, "say": {"es": "Me duele el oído", "en": "My ear hurts", "pt": "Dói-me o ouvido", "fr": "J’ai mal à l’oreille", "it": "Mi fa male l’orecchio"}, "clip": ["mando", 27]}];
+let mivozCat=null, mivozPhrase='', mivozLast=null;
+function mivozItem(id){ return MIVOZ_ITEMS.find(x=>x.id===id); }
+function mivozSay(item){
+  mivozPhrase=item.say[L()]||item.say.es; mivozLast=item;
+  const el=document.getElementById('mivozPhrase');
+  if(el){ el.textContent=item.emo+' '+mivozPhrase; el.style.display='block'; }
+  const ag=document.getElementById('mivozAgain'); if(ag) ag.style.display='block';
+  speakClip(item.clip[0], item.clip[1], mivozPhrase);
+}
+function mivozQuickHTML(){
+  const quick=[1,0,32,15]; /* Sí, No, Por favor, Gracias en PICTOGRAMS */
+  return '<div class="mvquick">'+quick.map(i=>'<button class="mvq" data-mvquick="'+i+'">'+PICTOGRAMS[i].emo+' '+esc(PICTOGRAMS[i].w[L()])+'</button>').join('')+'</div>';
+}
+function pageMivoz(){
+  const T2=mvt();
+  let h='<section class="page on"><div class="mvhead"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
+    +'<div><h2 style="margin:0">🗣️ '+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
+    +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
+    +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>';
+  if(mivozCat===null){
+    const favs=(S.mivozFavs||[]).map(mivozItem).filter(Boolean);
+    if(favs.length){
+      h+='<h3>⭐ '+esc(T2.favs)+'</h3><div class="mvgrid">'
+        +favs.map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" style="background:linear-gradient(180deg,#f7c948,#d9a441)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>').join('')
+        +'</div>';
+    }
+    h+='<div class="mvgrid mvgrid2">'+T2.cats.map((c,i)=>
+      '<button class="mvbtn mvcat" data-mvcat="'+i+'" style="background:linear-gradient(180deg,'+MIVOZ_COLORS[i]+','+MIVOZ_COLORS[i]+'cc)"><span class="emo">'+T2.catEmo[i]+'</span>'+esc(c)+'</button>').join('')
+      +'</div>';
+  } else {
+    const list=MIVOZ_ITEMS.filter(x=>x.cat===mivozCat);
+    const color=mivozCat==='dolor'?MIVOZ_COLORS[0]:MIVOZ_COLORS[mivozCat];
+    h+='<div class="mvgrid">'+list.map(it=>{
+      const fav=(S.mivozFavs||[]).includes(it.id);
+      return '<div class="mvwrap"><button class="mvbtn" data-mvitem="'+it.id+'" style="background:linear-gradient(180deg,'+color+','+color+'cc)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>'
+        +'<button class="mvstar" data-mvfav="'+it.id+'" aria-label="⭐">'+(fav?'⭐':'☆')+'</button></div>';
+    }).join('')+'</div>'
+    +'<button class="bigbtn soft mvback" id="mivozBack">⬅️ '+esc(T2.back)+'</button>';
+  }
+  h+=mivozQuickHTML()
+    +'<div class="grid2"><button class="bigbtn" data-go="calma">🌿 '+esc(t('calm'))+'</button>'
+    +'<button class="bigbtn soft" id="mivozExit">👨‍👩‍👧 '+esc(T2.exit)+'</button></div>'
+    +creditsHTML()+'</section>';
+  return h;
+}
+function bindMivoz(main){
+  main.querySelectorAll('[data-mvcat]').forEach(b=>b.addEventListener('click',()=>{ mivozCat=+b.dataset.mvcat; render(); }));
+  main.querySelectorAll('[data-mvitem]').forEach(b=>b.addEventListener('click',()=>{
+    const it=mivozItem(+b.dataset.mvitem); if(!it) return;
+    if(it.id===2 && mivozCat===0){ mivozCat='dolor'; render(); }
+    mivozSay(it);
+  }));
+  main.querySelectorAll('[data-mvfav]').forEach(b=>b.addEventListener('click',()=>{
+    const id=+b.dataset.mvfav; S.mivozFavs=S.mivozFavs||[];
+    const i=S.mivozFavs.indexOf(id);
+    if(i>=0) S.mivozFavs.splice(i,1); else S.mivozFavs.push(id);
+    save(); render();
+  }));
+  main.querySelectorAll('[data-mvquick]').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.mvquick;
+    mivozSay({emo:PICTOGRAMS[i].emo,say:{es:PICTOGRAMS[i].w.es,en:PICTOGRAMS[i].w.en,pt:PICTOGRAMS[i].w.pt,fr:PICTOGRAMS[i].w.fr,it:PICTOGRAMS[i].w.it},clip:['picto',i]});
+  }));
+  const back=document.getElementById('mivozBack');
+  if(back) back.addEventListener('click',()=>{ mivozCat=(mivozCat==='dolor'?0:null); render(); });
+  const again=document.getElementById('mivozAgain');
+  if(again) again.addEventListener('click',()=>{ if(mivozLast) mivozSay(mivozLast); });
+  const exit=document.getElementById('mivozExit');
+  if(exit) exit.addEventListener('click',()=>{ mivozCat=null; mivozPhrase=''; mivozLast=null; go('inicio'); });
+}
+
 /* ================= Páginas ================= */
 function voiceSegHTML(){
   return '<div class="card"><h3>'+esc(t('whoTalks'))+'</h3><div class="seg">'
@@ -669,6 +813,7 @@ function bindVoiceSeg(root){
 }
 function creditsHTML(){
   return '<footer class="credits"><p><b>Fundador y CEO: Maikel Duran</b> · Autor del libro: Maikel Duran</p>'
+    + '<p>'+esc(familyLine())+'</p>'
     + '<p>© OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez</p>'
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener">okapizo.com</a></p></footer>';
 }
@@ -682,6 +827,7 @@ function pageInicio(){
     + '<p class="phsub">'+esc(t('phraseSub'))+'</p>'
     + '<button class="listenbtn" id="listenPhrase">🔊 '+esc(t('listenPhrase').replace(/^\S+\s/,''))+'</button></div>'
     + voiceSegHTML()
+    + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
     + '<button class="bigbtn gold" data-go="calma">'+esc(t('calmNow'))+'</button>'
     + '<div class="grid2">'
     + '<button class="tile" data-go="hablar"><span class="emo">💬</span>'+esc(t('nav').hablar)+'</button>'
@@ -694,6 +840,7 @@ function pageInicio(){
     + creditsHTML() + '</section>';
 }
 
+const PICTO_SHEET={"es": ["Pictogramas OKAPIZO", "Descargar la lámina", [["📖", "Leer", "Quiero leer"], ["🎧", "Escuchar", "Quiero escuchar"], ["🎮", "Jugar", "Quiero jugar"], ["🌿", "Respirar", "Necesito calma"], ["🆘", "Ayuda", "Necesito ayuda"], ["✋", "Esperar", "Espero mi turno"], ["✅", "Sí", "Sí, quiero"], ["💛", "Gracias", "Gracias"]]], "en": ["OKAPIZO pictograms", "Download the sheet", [["📖", "Read", "I want to read"], ["🎧", "Listen", "I want to listen"], ["🎮", "Play", "I want to play"], ["🌿", "Breathe", "I need calm"], ["🆘", "Help", "I need help"], ["✋", "Wait", "I wait my turn"], ["✅", "Yes", "Yes, I want"], ["💛", "Thank you", "Thank you"]]], "pt": ["Pictogramas OKAPIZO", "Descarregar a folha", [["📖", "Ler", "Quero ler"], ["🎧", "Ouvir", "Quero ouvir"], ["🎮", "Brincar", "Quero brincar"], ["🌿", "Respirar", "Preciso de calma"], ["🆘", "Ajuda", "Preciso de ajuda"], ["✋", "Esperar", "Espero a minha vez"], ["✅", "Sim", "Sim, quero"], ["💛", "Obrigado", "Obrigado"]]], "fr": ["Pictogrammes OKAPIZO", "Télécharger la planche", [["📖", "Lire", "Je veux lire"], ["🎧", "Écouter", "Je veux écouter"], ["🎮", "Jouer", "Je veux jouer"], ["🌿", "Respirer", "J’ai besoin de calme"], ["🆘", "Aide", "J’ai besoin d’aide"], ["✋", "Attendre", "J’attends mon tour"], ["✅", "Oui", "Oui, je veux"], ["💛", "Merci", "Merci"]]], "it": ["Pittogrammi OKAPIZO", "Scarica la scheda", [["📖", "Leggere", "Voglio leggere"], ["🎧", "Ascoltare", "Voglio ascoltare"], ["🎮", "Giocare", "Voglio giocare"], ["🌿", "Respirare", "Ho bisogno di calma"], ["🆘", "Aiuto", "Ho bisogno di aiuto"], ["✋", "Aspettare", "Aspetto il mio turno"], ["✅", "Sì", "Sì, voglio"], ["💛", "Grazie", "Grazie"]]]};
 function pageHablar(){
   const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" style="background:linear-gradient(180deg,'+p.color+','+p.color+'cc)"><span class="emo">'+p.emo+'</span>'+esc(p.w[L()])+'</button>').join('');
   const favs = S.favorites.length
@@ -707,7 +854,11 @@ function pageHablar(){
     + '<button class="bigbtn gold" id="favBuilt">⭐ '+esc(t('addFav'))+'</button>'
     + '<div class="picgrid" style="margin-top:14px">'+pics+'</div>'
     + '<div class="card"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
-    + '<div class="card center"><img src="pictogramas-okapizo.webp" alt="Pictogramas OKAPIZO" style="max-width:100%;border-radius:16px"></div>'
+    + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
+    + '<div class="card center"><h3>🖼️ '+esc(PICTO_SHEET[L()][0])+'</h3>'
+    + '<img src="pictogramas-okapizo.webp" alt="'+esc(PICTO_SHEET[L()][0])+'" style="max-width:100%;width:100%;border-radius:16px">'
+    + '<div class="picgrid" style="margin-top:12px">'+PICTO_SHEET[L()][2].map(c=>'<div class="pic" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;cursor:default"><span class="emo">'+c[0]+'</span>'+esc(c[1])+'<br><small>'+esc(c[2])+'</small></div>').join('')+'</div>'
+    + '<p style="margin-top:12px"><a class="bigbtn gold" style="display:block;text-decoration:none" href="pictogramas-okapizo.webp" download="pictogramas-okapizo.webp">⬇️ '+esc(PICTO_SHEET[L()][1])+'</a></p></div>'
     + creditsHTML() + '</section>';
 }
 
@@ -773,13 +924,19 @@ function pageAprender(){
   return '<section class="page on"><h2>📚 '+esc(t('learnTitle'))+'</h2>'
     + voiceSegHTML()
     + '<div class="card center"><h3>🎧 '+esc(t('storybook'))+'</h3><p class="muted">'+esc(t('audiobookBy'))+'</p>'
-    + '<audio controls preload="none" src="'+AUDIOBOOK[L()]+'"></audio></div>'
+    + '<audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>'
     + '<h3>🧩 '+esc(t('therapies'))+'</h3>' + learnCards('terapia', LEARN.therapies[L()])
     + '<h3>🏫 '+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
     + '<h3>💛 '+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
-    + '<div class="card center"><h3>🎮 '+esc(t('games'))+'</h3>'
+    + '<div class="card center"><h3>🎮 '+esc(t('games'))+'</h3><p class="muted">'+esc(gt('memory'))+'</p>'
     + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
     + '<button class="bigbtn gold" id="memStart">'+esc(t('start'))+'</button></div>'
+    + '<div class="card center"><h3>🧩 '+esc(gt('puzzle'))+'</h3><p class="muted">'+esc(gt('puzzleHint'))+'</p>'
+    + '<div class="puzgrid" id="puzGrid"></div>'
+    + '<button class="bigbtn gold" id="puzShuffle">'+esc(gt('shuffle'))+'</button></div>'
+    + '<div class="card center"><h3>🔤 '+esc(gt('word'))+'</h3><p class="muted">'+esc(gt('wordHint'))+'</p>'
+    + '<div class="wordchips" id="wsWords"></div><div class="wsgrid" id="wsGrid"></div>'
+    + '<button class="bigbtn gold" id="wsRestart">'+esc(gt('shuffle'))+'</button></div>'
     + creditsHTML() + '</section>';
 }
 
@@ -862,6 +1019,7 @@ function pagePadres(){
 function legalHTML(){
   return '<p><b>Fundador y CEO: Maikel Duran</b></p>'
     + '<p>Autor del libro: Maikel Duran</p>'
+    + '<p>'+esc(familyLine())+'</p>'
     + '<p>© OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez</p>'
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener">okapizo.com</a></p>'
     + '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
@@ -884,7 +1042,7 @@ rutinas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 aprender:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
 padres:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.7 5.4 4.8"/></svg>'};
 const NAV = [['inicio','🏠'],['hablar','💬'],['calma','🌿'],['rutinas','☀️'],['aprender','📚'],['padres','👨‍👩‍👧']];
-function go(p){ page = p; closeDrawer(); render(); window.scrollTo(0,0); }
+function go(p){ page = p; if(p==='mivoz'){ mivozCat=null; } closeDrawer(); render(); window.scrollTo(0,0); if(p==='mivoz') speakClip('saludo',0,t('hello')); }
 function closeDrawer(){
   document.getElementById('drawer').classList.remove('open');
   document.getElementById('scrim').classList.remove('open');
@@ -913,6 +1071,7 @@ function render(){
   else if(page==='aprender') main.innerHTML = pageAprender();
   else if(page==='padres') main.innerHTML = pagePadres();
   else if(page==='legal') main.innerHTML = pageLegal();
+  else if(page==='mivoz') main.innerHTML = pageMivoz();
   else main.innerHTML = pageInicio();
 
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.go)));
@@ -922,6 +1081,7 @@ function render(){
   }));
   bindAvatar();
   bindVoiceSeg(main);
+  if(page==='mivoz') bindMivoz(main);
   bindPage(main);
 }
 
@@ -933,16 +1093,17 @@ function bindPage(main){
   /* Hablar */
   main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
     const i = +b.dataset.pic; const word = PICTOGRAMS[i].w[L()];
-    builtPhrase.push(word);
+    builtPhrase.push(word); builtIdx.push(i);
     const built = document.getElementById('built'); if(built) built.textContent = builtPhrase.join(' ');
     speakClip('picto', i, word);
   }));
-  on('sayBuilt','click', ()=>{ if(!builtPhrase.length) return;
-    const list=builtPhrase.map(w=>{const i=PICTOGRAMS.findIndex(p=>p.w[L()]===w); return i>=0?['picto',i,w]:null;});
-    if(list.every(Boolean)) speakClips(list); });
-  on('clearBuilt','click', ()=>{ builtPhrase=[]; const b=document.getElementById('built'); if(b) b.textContent=''; });
+  const builtGuide=()=>{ toast(BUILT_GUIDE[L()]||BUILT_GUIDE.es);
+    const b=document.getElementById('built'); if(b && !builtPhrase.length) b.textContent=BUILT_GUIDE[L()]||BUILT_GUIDE.es; };
+  on('sayBuilt','click', ()=>{ if(!builtIdx.length){ builtGuide(); return; }
+    speakClips(builtIdx.map(i=>['picto',i,PICTOGRAMS[i].w[L()]])); });
+  on('clearBuilt','click', ()=>{ builtPhrase=[]; builtIdx=[]; const b=document.getElementById('built'); if(b) b.textContent=''; stopAudio(); });
   on('favBuilt','click', ()=>{
-    if(!builtPhrase.length) return;
+    if(!builtPhrase.length){ builtGuide(); return; }
     const f = builtPhrase.join(' ');
     if(!S.favorites.includes(f)) S.favorites.push(f);
     save(); toast(t('saved')); render();
@@ -1038,6 +1199,9 @@ function bindPage(main){
     const c = b.dataset.clip.split(':'); speakClip(c[0], +c[1], '');
   }));
   on('memStart','click', startMemory);
+  on('puzShuffle','click', startPuzzle);
+  on('wsRestart','click', startWordSearch);
+  startPuzzle(); startWordSearch();
 
   /* Padres */
   on('saveProfile','click', ()=>{
@@ -1096,7 +1260,7 @@ function bindPage(main){
     const u = (inp && inp.value.trim()) || (sel && sel.value) || 'familia';
     save();
     currentUser = u; rememberUser(u); S = loadState(u);
-    builtPhrase=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
     render(); toast(t('currentUser')+': '+u);
   });
   on('installBtn','click', async ()=>{
@@ -1106,9 +1270,67 @@ function bindPage(main){
   on('deleteData','click', ()=>{
     store.del('okapizo:user:'+currentUser);
     S = defaultState(); save();
-    builtPhrase=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
     toast(t('deleted')); render();
   });
+}
+
+
+/* Rompecabezas 3x3 del avatar superhéroe: tocar dos piezas para intercambiar */
+function startPuzzle(){
+  const grid=document.getElementById('puzGrid'); if(!grid) return;
+  let order=[0,1,2,3,4,5,6,7,8], sel=-1;
+  do{ order.sort(()=>Math.random()-0.5); }while(order.every((v,i)=>v===i));
+  function draw(){
+    grid.innerHTML=order.map((piece,pos)=>{
+      const x=(piece%3)*50, y=Math.floor(piece/3)*50;
+      return '<button class="puz'+(pos===sel?' sel':'')+'" data-puz="'+pos+'" aria-label="OKAPIZO" style="background-position:'+x+'% '+y+'%"></button>';
+    }).join('');
+    grid.querySelectorAll('[data-puz]').forEach(b=>b.addEventListener('click',()=>{
+      const pos=+b.dataset.puz;
+      if(sel===-1){ sel=pos; draw(); return; }
+      if(sel===pos){ sel=-1; draw(); return; }
+      const tmp=order[sel]; order[sel]=order[pos]; order[pos]=tmp; sel=-1; draw();
+      if(order.every((v,i)=>v===i)){ toast(t('allDone')); speakClip('extra',2,t('allDone')); }
+    }));
+  }
+  draw();
+}
+/* Sopa de letras tranquila: tocar letras para marcar palabras */
+function startWordSearch(){
+  const grid=document.getElementById('wsGrid'), chips=document.getElementById('wsWords');
+  if(!grid||!chips) return;
+  const words=gt('words'), cols=Math.max.apply(null,words.map(w=>w.length)), rows=8;
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let cells=Array.from({length:rows*cols},()=>letters[Math.floor(Math.random()*letters.length)]);
+  const placed=[], usedRows=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-0.5);
+  words.forEach((w,i)=>{
+    const r=usedRows[i], c0=Math.floor(Math.random()*(cols-w.length+1)), idxs=[];
+    for(let k=0;k<w.length;k++){ const idx=r*cols+c0+k; cells[idx]=w[k]; idxs.push(idx); }
+    placed.push({word:w,idxs:idxs,done:false});
+  });
+  let selected=new Set();
+  grid.style.gridTemplateColumns='repeat('+cols+',1fr)';
+  function draw(){
+    chips.innerHTML=placed.map(p=>'<span class="wordchip'+(p.done?' done':'')+'">'+esc(p.word)+'</span>').join('');
+    grid.innerHTML=cells.map((ch,i)=>{
+      const found=placed.some(p=>p.done&&p.idxs.includes(i));
+      return '<button class="wscell'+(found?' found':selected.has(i)?' sel':'')+'" data-ws="'+i+'">'+ch+'</button>';
+    }).join('');
+    grid.querySelectorAll('[data-ws]').forEach(b=>b.addEventListener('click',()=>{
+      const i=+b.dataset.ws;
+      if(placed.some(p=>p.done&&p.idxs.includes(i))) return;
+      selected.has(i)?selected.delete(i):selected.add(i);
+      placed.forEach(p=>{
+        if(!p.done && p.idxs.length===selected.size && p.idxs.every(x=>selected.has(x))){
+          p.done=true; selected=new Set(); toast(p.word+' ⭐');
+          if(placed.every(x=>x.done)){ toast(t('allDone')); speakClip('extra',2,t('allDone')); }
+        }
+      });
+      draw();
+    }));
+  }
+  draw();
 }
 
 /* Juego memoria de emociones */

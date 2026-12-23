@@ -1,6 +1,6 @@
 /* OKAPIZO Familia TEA — service worker básico.
    Cachea la app para que abra sin conexión; nunca bloquea si algo falla. */
-const CACHE = 'okapizo-app-v6';
+const CACHE = 'okapizo-app-v7';
 const ASSETS = [
   './',
   './index.html',
