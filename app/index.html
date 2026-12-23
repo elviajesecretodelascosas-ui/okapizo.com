@@ -189,6 +189,13 @@ section.page.on{display:block}
 .step.done{opacity:.75}
 .step.done .box{background:var(--ok);border-color:var(--ok)}
 .step.done .lbl{text-decoration:line-through}
+.stepwrap{display:flex;gap:8px;align-items:center;margin:9px 0}
+.stepwrap .step{flex:1;margin:0;min-width:0}
+.stepctl{display:flex;gap:6px;flex:0 0 auto}
+.stepctl button{width:46px;height:46px;border:2px solid var(--gold);background:var(--gold-pale);border-radius:14px;font-size:1.15rem;font-weight:900;color:#6b4a00}
+.stepctl button:disabled{opacity:.35}
+.stepctl button.restorebtn{width:auto;padding:0 14px;font-size:.95rem}
+.hiddenstep{opacity:.75}
 input,select,textarea{
   width:100%;border:2px solid var(--line);border-radius:14px;padding:13px;font-size:1.05rem;
   font-family:inherit;background:#fffdf8;color:var(--ink);margin:5px 0 12px;
@@ -640,7 +647,7 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}
   };
 }
@@ -667,7 +674,7 @@ function loadState(user){
     if(raw){ const d = defaultState(); const p = JSON.parse(raw);
       d.settings = Object.assign(d.settings, p.settings||{});
       d.profile = Object.assign(d.profile, p.profile||{});
-      ['favorites','diary','crisisLog','customSteps','evaluations','sensoryProfiles','sensoryDiary','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      ['favorites','diary','crisisLog','customSteps','routineOrder','routineHidden','evaluations','sensoryProfiles','sensoryDiary','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
@@ -1099,22 +1106,67 @@ function pageCalma(){
     + creditsHTML() + '</section>';
 }
 
-function pageRutinas(){
+const ROUT_T={
+es:{edit:'✏️ Editar rutina',doneEdit:'✅ Terminar de editar',editHint:'Sube o baja cada paso con las flechas, oculta por ahora los que hoy no tocan y añade los tuyos. Todo se guarda solo en este dispositivo.',up:'Subir paso',down:'Bajar paso',hide:'Ocultar por ahora',hiddenTitle:'🙈 Pasos ocultos por ahora',hiddenHint:'No se han borrado: puedes restaurarlos cuando quieras.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Volver a la rutina original',resetConfirm:'¿Volver a la rutina original? Se quitan el orden cambiado, los pasos ocultos y los pasos añadidos por ti.',resetDone:'Rutina original restaurada 💛'},
+en:{edit:'✏️ Edit routine',doneEdit:'✅ Done editing',editHint:'Move each step up or down with the arrows, hide the ones that do not apply today and add your own. Everything saves on this device.',up:'Move step up',down:'Move step down',hide:'Hide for now',hiddenTitle:'🙈 Steps hidden for now',hiddenHint:'They are not deleted: you can restore them anytime.',restore:'Restore',restoreAll:'Restore all',resetOriginal:'↩️ Back to the original routine',resetConfirm:'Go back to the original routine? Your order, hidden steps and added steps will be removed.',resetDone:'Original routine restored 💛'},
+pt:{edit:'✏️ Editar rotina',doneEdit:'✅ Terminar de editar',editHint:'Sobe ou desce cada passo com as setas, esconde por agora os que hoje não tocam e adiciona os teus. Tudo fica guardado neste dispositivo.',up:'Subir passo',down:'Descer passo',hide:'Esconder por agora',hiddenTitle:'🙈 Passos escondidos por agora',hiddenHint:'Não foram apagados: podes restaurá-los quando quiseres.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Voltar à rotina original',resetConfirm:'Voltar à rotina original? Saem a ordem mudada, os passos escondidos e os passos adicionados por ti.',resetDone:'Rotina original restaurada 💛'},
+fr:{edit:'✏️ Modifier la routine',doneEdit:'✅ Terminer',editHint:'Monte ou descends chaque étape avec les flèches, masque pour le moment celles qui ne servent pas aujourd’hui et ajoute les tiennes. Tout est gardé sur cet appareil.',up:'Monter l’étape',down:'Descendre l’étape',hide:'Masquer pour le moment',hiddenTitle:'🙈 Étapes masquées pour le moment',hiddenHint:'Elles ne sont pas effacées : tu peux les restaurer quand tu veux.',restore:'Restaurer',restoreAll:'Tout restaurer',resetOriginal:'↩️ Revenir à la routine d’origine',resetConfirm:'Revenir à la routine d’origine ? L’ordre changé, les étapes masquées et tes étapes ajoutées seront retirés.',resetDone:'Routine d’origine restaurée 💛'},
+it:{edit:'✏️ Modifica routine',doneEdit:'✅ Finisci di modificare',editHint:'Sposta ogni passo su o giù con le frecce, nascondi per ora quelli che oggi non servono e aggiungi i tuoi. Tutto si salva su questo dispositivo.',up:'Sposta su',down:'Sposta giù',hide:'Nascondi per ora',hiddenTitle:'🙈 Passi nascosti per ora',hiddenHint:'Non sono cancellati: puoi ripristinarli quando vuoi.',restore:'Ripristina',restoreAll:'Ripristina tutti',resetOriginal:'↩️ Torna alla routine originale',resetConfirm:'Tornare alla routine originale? Ordine cambiato, passi nascosti e passi aggiunti da te saranno rimossi.',resetDone:'Routine originale ripristinata 💛'}};
+function rt(k){ return (ROUT_T[L()] && ROUT_T[L()][k]) || ROUT_T.es[k]; }
+let routineEdit=false;
+function routineAllSteps(){
   const base = ROUTINE_DEFAULT[L()].map((st,i)=>({key:'base'+i, emo:st[0], label:st[1], baseIdx:i}));
   const custom = S.customSteps.map((label,i)=>({key:'custom'+i, emo:'⭐', label:label, baseIdx:-1}));
-  const steps = base.concat(custom);
-  const rows = steps.map(st=>{
+  return base.concat(custom);
+}
+function routineOrderedSteps(){
+  const all = routineAllSteps();
+  const byKey = {}; all.forEach(st=>byKey[st.key]=st);
+  const order = (S.routineOrder||[]).filter(k=>byKey[k]);
+  all.forEach(st=>{ if(!order.includes(st.key)) order.push(st.key); });
+  return order.map(k=>byKey[k]);
+}
+function routineVisibleSteps(){
+  const hidden = S.routineHidden||[];
+  return routineOrderedSteps().filter(st=>!hidden.includes(st.key));
+}
+function pageRutinas(){
+  const canEdit = S.settings.mode!=='kid';
+  const editing = canEdit && routineEdit;
+  const visible = routineVisibleSteps();
+  const hiddenSteps = routineOrderedSteps().filter(st=>(S.routineHidden||[]).includes(st.key));
+  const rows = visible.map((st,idx)=>{
     const done = !!S.routineDone[st.key];
-    return '<button class="step'+(done?' done':'')+'" data-step="'+st.key+'" data-base="'+st.baseIdx+'">'
+    const btn = '<button class="step'+(done?' done':'')+'" data-step="'+st.key+'" data-base="'+st.baseIdx+'" aria-pressed="'+done+'">'
       + '<span class="box">'+(done?'✓':'')+'</span><span style="font-size:1.5rem">'+st.emo+'</span>'
       + '<span class="lbl">'+esc(st.label)+'</span></button>';
+    if(!editing) return btn;
+    return '<div class="stepwrap">'+btn+'<div class="stepctl">'
+      + '<button data-move="'+st.key+':up" aria-label="'+esc(rt('up'))+': '+esc(st.label)+'" '+(idx===0?'disabled':'')+'>↑</button>'
+      + '<button data-move="'+st.key+':down" aria-label="'+esc(rt('down'))+': '+esc(st.label)+'" '+(idx===visible.length-1?'disabled':'')+'>↓</button>'
+      + '<button data-hide="'+st.key+'" aria-label="'+esc(rt('hide'))+': '+esc(st.label)+'">🙈</button>'
+      + '</div></div>';
   }).join('');
+  let editHTML=''; let editBottom='';
+  if(canEdit){
+    editHTML = '<button class="bigbtn soft" id="editRoutine" aria-pressed="'+editing+'">'+esc(editing?rt('doneEdit'):rt('edit'))+'</button>';
+    if(editing){
+      editHTML += '<p style="text-align:center;font-weight:600;color:var(--muted)">'+esc(rt('editHint'))+'</p>';
+      if(hiddenSteps.length){
+        editBottom += '<div class="card"><h3>'+esc(rt('hiddenTitle'))+'</h3><p>'+esc(rt('hiddenHint'))+'</p>'
+          + hiddenSteps.map(st=>'<div class="stepwrap"><div class="step hiddenstep"><span style="font-size:1.5rem">'+st.emo+'</span><span class="lbl">'+esc(st.label)+'</span></div>'
+            + '<div class="stepctl"><button class="restorebtn" data-restore="'+st.key+'">'+esc(rt('restore'))+'</button></div></div>').join('')
+          + '<button class="bigbtn soft" id="restoreAllSteps">'+esc(rt('restoreAll'))+'</button></div>';
+      }
+      editBottom += '<div class="card"><h3>'+esc(t('addStep'))+'</h3>'
+        + '<input id="newStep" placeholder="'+esc(t('stepPlaceholder'))+'">'
+        + '<button class="bigbtn gold" id="addStepBtn">'+esc(t('add'))+'</button>'
+        + '<button class="bigbtn soft" id="resetOriginal">'+esc(rt('resetOriginal'))+'</button></div>';
+    }
+  }
   return '<section class="page on"><h2>☀️ '+esc(t('routinesTitle'))+'</h2>'
-    + voiceSegHTML() + rows
-    + '<div class="card"><h3>'+esc(t('addStep'))+'</h3>'
-    + '<input id="newStep" placeholder="'+esc(t('stepPlaceholder'))+'">'
-    + '<button class="bigbtn gold" id="addStepBtn">'+esc(t('add'))+'</button>'
-    + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button></div>'
+    + voiceSegHTML() + editHTML + rows + editBottom
+    + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button>'
     + creditsHTML() + '</section>';
 }
 
@@ -2030,14 +2082,42 @@ function bindPage(main){
       if(baseIdx>=0) speakClip('rutina', baseIdx, ROUTINE_DEFAULT[L()][baseIdx][1]);
     }
     render();
-    const steps = ROUTINE_DEFAULT[L()].map((_,i)=>'base'+i).concat(S.customSteps.map((_,i)=>'custom'+i));
+    const steps = routineVisibleSteps().map(st=>st.key);
     if(steps.length && steps.every(k=>S.routineDone[k])){ toast(t('allDone')); speakClip('extra',2,t('allDone')); }
   }));
+  on('editRoutine','click', ()=>{ routineEdit=!routineEdit; render(); });
+  main.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click', ()=>{
+    const parts=b.dataset.move.split(':'); const key=parts[0], dir=parts[1];
+    const visible=routineVisibleSteps().map(st=>st.key);
+    const vi=visible.indexOf(key); const vj=dir==='up'?vi-1:vi+1;
+    if(vi<0||vj<0||vj>=visible.length) return;
+    const order=routineOrderedSteps().map(st=>st.key);
+    const oi=order.indexOf(key), oj=order.indexOf(visible[vj]);
+    order[oi]=visible[vj]; order[oj]=key;
+    S.routineOrder=order; save(); render();
+  }));
+  main.querySelectorAll('[data-hide]').forEach(b=>b.addEventListener('click', ()=>{
+    if(!S.routineHidden) S.routineHidden=[];
+    if(!S.routineHidden.includes(b.dataset.hide)) S.routineHidden.push(b.dataset.hide);
+    save(); render();
+  }));
+  main.querySelectorAll('[data-restore]').forEach(b=>b.addEventListener('click', ()=>{
+    S.routineHidden=(S.routineHidden||[]).filter(k=>k!==b.dataset.restore);
+    save(); render();
+  }));
+  on('restoreAllSteps','click', ()=>{ S.routineHidden=[]; save(); render(); });
   on('addStepBtn','click', ()=>{
     const inp = document.getElementById('newStep');
     const v = inp ? inp.value.trim() : '';
     if(!v) return;
-    S.customSteps.push(v); save(); toast(t('saved')); render();
+    S.customSteps.push(v);
+    if(S.routineOrder && S.routineOrder.length) S.routineOrder.push('custom'+(S.customSteps.length-1));
+    save(); toast(t('saved')); render();
+  });
+  on('resetOriginal','click', ()=>{
+    if(!window.confirm(rt('resetConfirm'))) return;
+    S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDone={};
+    routineEdit=false; save(); toast(rt('resetDone')); render();
   });
   on('resetDay','click', ()=>{ S.routineDone={}; save(); render(); });
 
