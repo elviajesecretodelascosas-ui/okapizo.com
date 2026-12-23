@@ -700,6 +700,24 @@ body.bigtext .picword{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;fo
 @media (max-width:380px){.page-inicio .hero .avatar{width:164px}.page-inicio .hero .tapme{font-size:1.65rem}}
 body[data-page="inicio"] #calmQuick{display:none}
 body[data-page="inicio"] #bottomNav [data-page="calma"]{display:none}
+
+/* Hablar élite */
+body[data-page="hablar"] #calmQuick,body[data-page="hablar"] #bottomNav [data-page="calma"]{display:none}
+.talk-head{display:flex;align-items:center;gap:16px;background:radial-gradient(circle at 92% 0,rgba(247,201,72,.5),transparent 48%),linear-gradient(150deg,#1d6fb8,#123a5c 75%);border:2px solid #c9972f;border-radius:30px;padding:18px 20px;color:#fff;box-shadow:0 16px 36px rgba(18,58,92,.28);margin-bottom:16px;text-align:left}
+.talk-head img{flex:0 0 92px;width:92px;height:92px;border-radius:50%;object-fit:cover;border:3.5px solid #f7c948}
+.talk-head h2{color:#fff;text-align:left;margin:0;font-size:1.9rem}
+.talk-head p{color:#dceefb;margin:5px 0 0;font-size:1.05rem}
+.page-hablar .searchbox input{border:2.5px solid #bcd9ef;border-radius:999px;padding:17px 52px 17px 22px;font-size:1.12rem;box-shadow:0 10px 24px rgba(18,58,92,.12);background:#fff}
+.page-hablar .catchips{gap:10px}
+.page-hablar .catchip{border-radius:18px;padding:9px 14px 9px 9px;min-height:56px;box-shadow:0 6px 16px rgba(18,58,92,.10)}
+.page-hablar .catchip .caticon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff;flex:0 0 38px}
+.page-hablar .catchip .caticon svg{width:24px;height:24px}
+.page-hablar .catchip.on .caticon{background:#fff;color:var(--c)}
+.page-hablar .built{background:linear-gradient(180deg,#fff8e7,#fffefa);border:3px solid #e9bc55;border-radius:24px;font-size:1.5rem;font-weight:900;color:#123a5c;padding:20px;min-height:78px;box-shadow:0 10px 24px rgba(201,151,47,.18)}
+.page-hablar .picgrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.page-hablar .pic{min-height:158px;border-radius:28px;gap:8px}
+.page-hablar .pic .emo{font-size:3.1rem;line-height:1.1}
+.page-hablar .picword{font-size:1.22rem;font-weight:900}
 </style>
 </head>
 <body>
@@ -930,12 +948,13 @@ const PIC_FREQ_BASE=[0,1,2,5,6,4,3,10];
 function picRank(i){ const use=(S.picUse&&S.picUse[i])||0; const base=PIC_FREQ_BASE.indexOf(i); return -use*1000 + (base>=0?base:100+i); }
 let picCatFilter='all';
 const CAT_COLORS={all:'#d9a441',resp:'#5aa7dd',need:'#e08a2e',help:'#d9a441',play:'#58b07e',feel:'#e58aa5',place:'#3aa6a0',act:'#9a7bc8',sense:'#7a6fd0',family:'#e06ba8'};
+const CAT_ICONS={all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="5" r="2.4"/><circle cx="12" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="12" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/></svg>',resp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>',need:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3.5c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg>',help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></svg>',play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>',feel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2M9 9.5h.01M15 9.5h.01" stroke-width="3"/></svg>',place:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>',act:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 5 13.5h5L9.5 21.5 18 10h-5.5z"/></svg>',sense:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9c3-3 6 2 9-1s6 2 9-1M3 16c3-3 6 2 9-1s6 2 9-1"/></svg>',family:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M3.5 20c.6-3.4 2.6-5 5-5s4.4 1.6 5 5M14.5 15.6c2.8-.4 5.4 1.2 6 4.4"/></svg>'};
 function catChipsHTML(){
   const cats=['all','resp','need','help','play','feel','place','act','sense','family'];
   const allLabel={es:'⭐ Frecuentes',en:'⭐ Frequent',pt:'⭐ Frequentes',fr:'⭐ Fréquents',it:'⭐ Frequenti'}[L()];
   return '<div class="catchips" role="group" aria-label="Categorías">'+cats.map(c=>{
     const label=c==='all'?allLabel:(PIC_CAT_T[L()]||PIC_CAT_T.es)[c];
-    return '<button class="catchip'+(picCatFilter===c?' on':'')+'" data-catfilter="'+c+'" aria-pressed="'+(picCatFilter===c)+'" style="--c:'+CAT_COLORS[c]+'"><span class="catdot"></span>'+esc(label)+'</button>';
+    return '<button class="catchip'+(picCatFilter===c?' on':'')+'" data-catfilter="'+c+'" aria-pressed="'+(picCatFilter===c)+'" style="--c:'+CAT_COLORS[c]+'"><span class="caticon" aria-hidden="true">'+(CAT_ICONS[c]||CAT_ICONS.all)+'</span>'+esc(label)+'</button>';
   }).join('')+'</div>';
 }
 function picSoft(color){ return 'background:linear-gradient(180deg,'+color+'30,'+color+'18);border:2.5px solid '+color+'88;color:#123a5c'; }
@@ -1816,7 +1835,7 @@ function pageHablar(){
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : okEmptyHTML(vt().emptyFav);
-  return '<section class="page on page-hablar"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
+  return '<section class="page on page-hablar"><div class="talk-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h2>'+esc(t('talkTitle'))+'</h2><p>'+esc(t('talkSub'))+'</p></div></div>'
     + searchBoxHTML('picSearch') + catChipsHTML()
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
