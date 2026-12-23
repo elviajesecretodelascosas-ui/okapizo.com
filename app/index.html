@@ -309,6 +309,98 @@ details summary{line-height:1.35}
 details p{margin:10px 0}
 section.page>h3{margin:26px 0 6px}
 .card h3{margin-top:2px}
+
+/* ===== Rediseño profesional OKAPIZO: identidad propia, calma y aire ===== */
+:root{--gold:#c9972f;--gold-soft:#e9bc55;--gold-pale:#fdf3dc;--cream:#fbf7ee;--blue:#174a73;--blue-deep:#123a5c;--blue-soft:#e3eef7;--ink:#18334c;--muted:#5d7288;--card:#fffefa;--line:#e8dcc3;--radius:26px;--shadow:0 8px 28px rgba(18,58,92,.09)}
+body{background:radial-gradient(900px 420px at 50% -120px,#f7e8bd 0%,rgba(247,232,189,0) 62%),linear-gradient(180deg,#fbf7ee,#f7f0df 60%,#fbf7ee);font-size:17.5px;line-height:1.55}
+header.topbar{padding:10px 16px;background:rgba(251,247,238,.92);border-bottom:1px solid #eadfca}
+.topbar .brand img{width:46px;height:46px;border:2px solid #ecd9a8}
+.topbar .brand b{letter-spacing:.14em;font-size:1.12rem}
+.topbar .brand small{font-size:.88rem;letter-spacing:.04em}
+.iconbtn{width:48px;height:48px;border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.btn-calm{padding:13px 20px;box-shadow:0 6px 18px rgba(201,151,47,.28);min-height:52px}
+main{max-width:720px;padding:20px 18px 128px}
+h2{font-size:1.65rem;letter-spacing:-.01em;margin:.2em 0 .35em}
+section.page>h2::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));margin:10px auto 4px}
+section.page>h3{font-size:1.18rem;text-align:left;margin:34px 4px 10px;padding-left:14px;border-left:4px solid var(--gold-soft)}
+.card{border:1px solid var(--line);padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+.card h3{font-size:1.16rem}
+.bigbtn{border-radius:18px;padding:17px 18px;margin:9px 0;font-size:1.12rem;min-height:60px;box-shadow:0 7px 20px rgba(18,58,92,.14)}
+.bigbtn:active,.tile:active,.pic:active,.mvbtn:active{transform:scale(.985)}
+.bigbtn.soft{border:1.5px solid var(--line);box-shadow:none}
+.tile{min-height:118px;border:1px solid var(--line);border-radius:24px;padding:20px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tile .emo{font-size:1.9rem;margin:0;color:var(--blue)}
+.tile .emo svg{width:34px;height:34px}
+.grid2{gap:14px}
+.backbtn{min-height:52px;border:1px solid var(--line);box-shadow:none;padding:12px 22px}
+.drawer{background:#fffdf7;padding:22px}
+.drawer nav button{border:1px solid var(--line);border-radius:18px;padding:15px 16px;min-height:56px;display:flex;align-items:center;gap:12px}
+.drawer nav button svg{width:24px;height:24px;flex:0 0 24px;color:var(--blue)}
+.langrow button{min-height:52px;border:1px solid var(--line);letter-spacing:.06em}
+.langrow button.on{border-color:var(--gold)}
+/* Inicio: héroe compacto y acciones principales */
+.hero{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:8px;background:linear-gradient(135deg,#fffefa,#fdf3dc);border:1px solid var(--line);border-radius:30px;padding:18px 20px 18px 10px;box-shadow:var(--shadow);margin:4px 0 18px}
+.hero .avatarwrap{margin:0}
+.hero .avatar{width:150px;margin:0}
+.hero .tapme{text-align:left;font-size:1.45rem;margin:0 0 6px;line-height:1.25}
+.hero .homesub{text-align:left;margin:0;font-size:1.02rem}
+.primary-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.primary-actions .bigbtn{margin:0;min-height:96px;font-size:1.28rem;border-radius:24px}
+.sosbtn{width:100%;border:none;border-radius:26px;padding:20px;margin:0;min-height:92px;background:linear-gradient(135deg,#c84b3f,#a93428);color:#fff;font-size:1.5rem;font-weight:900;box-shadow:0 12px 28px rgba(169,52,40,.28)}
+.sosbtn span{display:block;font-size:1rem;font-weight:700;opacity:.94;margin-top:3px}
+.mivozbtn{background:linear-gradient(135deg,#1d6fb8,var(--blue-deep))!important}
+.calmbtn{background:linear-gradient(135deg,#f2c14e,#d9a441)!important;color:#4a3200!important}
+.sectionlabel{margin:30px 4px 12px;font-size:.92rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.phrase{border:1px solid #e6cf96;border-radius:28px;padding:28px 24px;box-shadow:var(--shadow)}
+.phrase .txt{font-size:1.5rem}
+.listenbtn{min-height:60px;padding:15px 34px;font-size:1.12rem}
+.seg{gap:12px}.seg button{min-height:60px;border:1.5px solid var(--line);border-radius:18px}
+details.sharecard{padding:0;overflow:hidden}
+details.sharecard>summary{list-style:none;cursor:pointer;padding:22px;font-size:1.16rem;font-weight:900;color:var(--blue-deep);min-height:64px;display:flex;align-items:center;justify-content:space-between}
+details.sharecard>summary::-webkit-details-marker{display:none}
+details.sharecard>summary::after{content:"+";font-size:1.5rem;color:var(--gold)}
+details.sharecard[open]>summary::after{content:"−"}
+.sharebody{padding:0 22px 10px}
+.logocard{text-align:center;padding:24px}
+.logocard img{max-width:210px;width:62%;border-radius:20px}
+/* Hablar / pictogramas */
+.picgrid{gap:14px}
+.pic{border-radius:22px;min-height:118px;padding:18px 8px 14px;box-shadow:0 7px 20px rgba(18,58,92,.13)}
+.pic .emo{font-size:2.15rem}
+.searchbox input{min-height:62px;border:2px solid #e6cf96;border-radius:20px}
+.built{border:2px dashed #e0c078;border-radius:20px;padding:16px;min-height:64px}
+/* Rutinas, listas y formularios */
+.step{border:1px solid var(--line);border-radius:20px;padding:16px;min-height:64px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:16px;padding:15px;min-height:54px;background:#fffefa}
+.qcard{border:1px solid var(--line);border-radius:20px;padding:18px}
+.qopts button{min-height:54px;border:1.5px solid var(--line);border-radius:16px}
+details.card summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:var(--blue-deep)}
+/* Padres por bloques */
+.grouphead{margin:38px 4px 4px}
+.grouphead h3{margin:0;text-align:left;font-size:1.28rem}
+.grouphead p{margin:3px 0 0;color:var(--muted);font-weight:600}
+/* Mi voz */
+.mvbtn{border-radius:24px;min-height:118px;box-shadow:0 8px 22px rgba(18,58,92,.16)}
+.mvcat{min-height:160px}
+.mvq{min-height:70px;border:2px solid #e6cf96;background:#fffefa}
+.mvphrase{border:2px solid #e6cf96;background:#fdf3dc;border-radius:22px;padding:20px}
+/* Navegación inferior clara */
+nav.bottom{background:rgba(255,254,250,.97);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(18,58,92,.08)}
+nav.bottom button{min-height:62px;font-size:.84rem;border-radius:18px;color:var(--muted)}
+nav.bottom button .emo{height:32px;display:grid;place-items:center}
+nav.bottom button.on{background:var(--gold-pale);color:var(--blue-deep)}
+nav.bottom button.on .emo{background:transparent;width:auto;padding:0}
+footer.credits{margin:36px 0 8px;line-height:1.6}
+@media (max-width:520px){
+ main{padding:16px 14px 124px}
+ .hero{grid-template-columns:118px 1fr;padding:14px 16px 14px 6px;gap:4px}
+ .hero .avatar{width:118px}
+ .hero .tapme{font-size:1.24rem}
+ .hero .homesub{font-size:.96rem}
+ .card{padding:19px}
+ .picgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+}
+@media (max-width:380px){.primary-actions{gap:10px}.primary-actions .bigbtn{font-size:1.12rem;min-height:88px}.hero{grid-template-columns:104px 1fr}.hero .avatar{width:104px}}
 </style>
 </head>
 <body>
@@ -334,10 +426,10 @@ section.page>h3{margin:26px 0 6px}
   <div class="langrow" id="langRow"></div>
   <h4 data-i18n="more">Más</h4>
   <nav>
-    <button id="drawerLegal">⚖️ <span data-i18n="legal">Aviso legal y créditos</span></button>
-    <button id="drawerSite">🌐 okapizo.com</button>
-    <button id="drawerShare">💛 Compartir OKAPIZO</button>
-    <button id="drawerKid">🧒 <span data-i18n="kidMode">Modo niño</span></button>
+    <button id="drawerLegal"><span data-i18n="legal">Aviso legal y créditos</span></button>
+    <button id="drawerSite">okapizo.com</button>
+    <button id="drawerShare">Compartir OKAPIZO</button>
+    <button id="drawerKid"><span data-i18n="kidMode">Modo niño</span></button>
   </nav>
   <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran<br>Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</p>
 </aside>
@@ -837,7 +929,7 @@ function mivozQuickHTML(){
 function pageMivoz(){
   const T2=mvt();
   let h='<section class="page on"><div class="mvhead"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
-    +'<div><h2 style="margin:0">🗣️ '+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
+    +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="seg" style="margin:10px 0"><button data-mvvoice="nina" class="'+(S.mivozVoice!=='nino'?'on':'')+'">👧 '+esc(T2.girl)+'</button>'
     +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'">👦 '+esc(T2.boy)+'</button></div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
@@ -929,11 +1021,11 @@ function creditsHTML(){
 }
 
 const QUICK_T={
- es:{title:'💬 Hablar rápido',hint:'Toca y OKAPIZO lo dice por ti, sin salir de Inicio.',open:'Abrir Hablar completo ➜'},
- en:{title:'💬 Quick talk',hint:'Touch and OKAPIZO says it for you, without leaving Home.',open:'Open full Talk ➜'},
- pt:{title:'💬 Falar rápido',hint:'Toca e o OKAPIZO diz por ti, sem sair do Início.',open:'Abrir Falar completo ➜'},
- fr:{title:'💬 Parler vite',hint:'Touche et OKAPIZO le dit pour toi, sans quitter l’Accueil.',open:'Ouvrir Parler en entier ➜'},
- it:{title:'💬 Parlare veloce',hint:'Tocca e OKAPIZO lo dice per te, senza lasciare la Home.',open:'Apri Parlare completo ➜'}
+ es:{title:'Hablar rápido',hint:'Toca y OKAPIZO lo dice por ti, sin salir de Inicio.',open:'Abrir Hablar completo ➜'},
+ en:{title:'Quick talk',hint:'Touch and OKAPIZO says it for you, without leaving Home.',open:'Open full Talk ➜'},
+ pt:{title:'Falar rápido',hint:'Toca e o OKAPIZO diz por ti, sem sair do Início.',open:'Abrir Falar completo ➜'},
+ fr:{title:'Parler vite',hint:'Touche et OKAPIZO le dit pour toi, sans quitter l’Accueil.',open:'Ouvrir Parler en entier ➜'},
+ it:{title:'Parlare veloce',hint:'Tocca e OKAPIZO lo dice per te, senza lasciare la Home.',open:'Apri Parlare completo ➜'}
 };
 function homeTalkHTML(){
   const q=QUICK_T[L()]||QUICK_T.es;
@@ -1249,8 +1341,8 @@ function shareCardHTML(){
     +'<button class="bigbtn gold" data-share="'+k+'" style="flex:1 1 140px;margin:0;padding:13px">💛 '+esc(q.share)+'</button>'
     +'<button class="bigbtn soft" data-copy="'+k+'" style="flex:1 1 140px;margin:0;padding:13px">🔗 '+esc(q.copy)+'</button>'
     +'</div></div>';
-  return '<div class="card" id="shareCard"><h3>'+esc(q.title)+'</h3><p class="muted">'+esc(q.sub)+'</p>'
-    + row('app') + row('site') + row('book') + row('gofundme') + '</div>';
+  return '<details class="card sharecard" id="shareCard"><summary>'+esc(q.title)+'</summary><div class="sharebody"><p class="muted">'+esc(q.sub)+'</p>'
+    + row('app') + row('site') + row('book') + row('gofundme') + '</div></details>';
 }
 async function copyShareText(txt){
   try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); return true; } }catch(e){}
@@ -1276,31 +1368,34 @@ async function shareLink(key){
 }
 
 function pageInicio(){
-  return '<section class="page on">' + avatarHTML()
-    + '<p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
-    + '<p class="homesub">'+esc(t('homeSub'))+'</p>'
-    + '<button class="bigbtn" data-go="sos" style="background:linear-gradient(180deg,#e06a6a,#c0392b);min-height:88px;font-size:1.55rem">'+esc(sost().home)+'<br><span style="font-size:1rem;font-weight:700">'+esc(sost().homeSub)+'</span></button>'
-    + stageHomeHTML()
+  return '<section class="page on">'
+    + '<div class="hero">' + avatarHTML()
+    + '<div><p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
+    + '<p class="homesub">'+esc(t('homeSub'))+'</p></div></div>'
+    + '<button class="sosbtn" data-go="sos">'+esc(sost().home)+'<span>'+esc(sost().homeSub)+'</span></button>'
+    + '<div class="primary-actions">'
+    + '<button class="bigbtn mivozbtn" data-go="mivoz">'+esc(mvt().name)+'</button>'
+    + '<button class="bigbtn calmbtn" data-go="calma">'+esc(t('calmNow'))+'</button>'
+    + '</div>'
     + homeTalkHTML()
-    + '<div class="phrase"><p class="phlabel">💛 '+esc(t('phraseOfDay').toUpperCase())+'</p>'
+    + '<div class="phrase"><p class="phlabel">'+esc(t('phraseOfDay').toUpperCase())+'</p>'
     + '<p class="txt">«'+esc(phraseOfDay())+'»</p>'
     + '<p class="phsub">'+esc(t('phraseSub'))+'</p>'
-    + '<button class="listenbtn" id="listenPhrase">🔊 '+esc(t('listenPhrase').replace(/^\S+\s/,''))+'</button></div>'
+    + '<button class="listenbtn" id="listenPhrase">'+esc(t('listenPhrase').replace(/^\S+\s/,''))+'</button></div>'
     + voiceSegHTML()
-    + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
-    + '<button class="bigbtn gold" data-go="calma">'+esc(t('calmNow'))+'</button>'
+    + '<p class="sectionlabel">'+esc(t('sections'))+'</p>'
     + '<div class="grid2">'
-    + '<button class="tile" data-go="hablar"><span class="emo">💬</span>'+esc(t('nav').hablar)+'</button>'
-    + '<button class="tile" data-go="rutinas"><span class="emo">☀️</span>'+esc(t('nav').rutinas)+'</button>'
-    + '<button class="tile" data-go="aprender"><span class="emo">📚</span>'+esc(t('nav').aprender)+'</button>'
-    + '<button class="tile" data-go="padres"><span class="emo">👨‍👩‍👧</span>'+esc(t('nav').padres)+'</button>'
+    + '<button class="tile" data-go="hablar"><span class="emo" aria-hidden="true">'+NAVICONS.hablar+'</span>'+esc(t('nav').hablar)+'</button>'
+    + '<button class="tile" data-go="rutinas"><span class="emo" aria-hidden="true">'+NAVICONS.rutinas+'</span>'+esc(t('nav').rutinas)+'</button>'
+    + '<button class="tile" data-go="aprender"><span class="emo" aria-hidden="true">'+NAVICONS.aprender+'</span>'+esc(t('nav').aprender)+'</button>'
+    + '<button class="tile" data-go="padres"><span class="emo" aria-hidden="true">'+NAVICONS.padres+'</span>'+esc(t('nav').padres)+'</button>'
     + '</div>'
+    + stageHomeHTML()
     + shareCardHTML()
-    + '<div class="card center"><img src="okapizo-logo-fondo-alegre.png" alt="OKAPIZO" style="max-width:230px;width:70%;border-radius:18px">'
+    + '<div class="card logocard"><img src="okapizo-logo-fondo-alegre.png" alt="OKAPIZO">'
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener"><b>okapizo.com</b></a></p></div>'
     + creditsHTML() + '</section>';
 }
-
 const PICTO_SHEET={"es": ["Pictogramas OKAPIZO", "Descargar la lámina", [["📖", "Leer", "Quiero leer"], ["🎧", "Escuchar", "Quiero escuchar"], ["🎮", "Jugar", "Quiero jugar"], ["🌿", "Respirar", "Necesito calma"], ["🆘", "Ayuda", "Necesito ayuda"], ["✋", "Esperar", "Espero mi turno"], ["✅", "Sí", "Sí, quiero"], ["💛", "Gracias", "Gracias"]]], "en": ["OKAPIZO pictograms", "Download the sheet", [["📖", "Read", "I want to read"], ["🎧", "Listen", "I want to listen"], ["🎮", "Play", "I want to play"], ["🌿", "Breathe", "I need calm"], ["🆘", "Help", "I need help"], ["✋", "Wait", "I wait my turn"], ["✅", "Yes", "Yes, I want"], ["💛", "Thank you", "Thank you"]]], "pt": ["Pictogramas OKAPIZO", "Descarregar a folha", [["📖", "Ler", "Quero ler"], ["🎧", "Ouvir", "Quero ouvir"], ["🎮", "Brincar", "Quero brincar"], ["🌿", "Respirar", "Preciso de calma"], ["🆘", "Ajuda", "Preciso de ajuda"], ["✋", "Esperar", "Espero a minha vez"], ["✅", "Sim", "Sim, quero"], ["💛", "Obrigado", "Obrigado"]]], "fr": ["Pictogrammes OKAPIZO", "Télécharger la planche", [["📖", "Lire", "Je veux lire"], ["🎧", "Écouter", "Je veux écouter"], ["🎮", "Jouer", "Je veux jouer"], ["🌿", "Respirer", "J’ai besoin de calme"], ["🆘", "Aide", "J’ai besoin d’aide"], ["✋", "Attendre", "J’attends mon tour"], ["✅", "Oui", "Oui, je veux"], ["💛", "Merci", "Merci"]]], "it": ["Pittogrammi OKAPIZO", "Scarica la scheda", [["📖", "Leggere", "Voglio leggere"], ["🎧", "Ascoltare", "Voglio ascoltare"], ["🎮", "Giocare", "Voglio giocare"], ["🌿", "Respirare", "Ho bisogno di calma"], ["🆘", "Aiuto", "Ho bisogno di aiuto"], ["✋", "Aspettare", "Aspetto il mio turno"], ["✅", "Sì", "Sì, voglio"], ["💛", "Grazie", "Grazie"]]]};
 const SEARCH_T={
  es:{label:'🔍 Buscar una palabra o frase',ph:'Escribe las primeras letras: ag, qui, ayud…',clear:'Limpiar búsqueda',none:'No encontramos eso 💛 Prueba con las primeras letras, por ejemplo: ag, qui, ayud.',results:'Resultados de la búsqueda'},
@@ -1863,9 +1958,9 @@ function pageAprender(){
     + voiceSegHTML()
     + '<div class="card center"><h3>🎧 '+esc(t('storybook'))+'</h3><p class="muted">'+esc(t('audiobookBy'))+'</p>'
     + '<audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>'
-    + '<h3>🧩 '+esc(t('therapies'))+'</h3>' + terapiasHTML() + foodCardHTML()
-    + '<h3>🏫 '+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
-    + '<h3>💛 '+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
+    + '<h3>'+esc(t('therapies'))+'</h3>' + terapiasHTML() + foodCardHTML()
+    + '<h3>'+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
+    + '<h3>'+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
     + '<div class="card center"><h3>🎮 '+esc(t('games'))+'</h3><p class="muted">'+esc(gt('memory'))+'</p>'
     + levelRowHTML('mem') + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
     + '<button class="bigbtn gold" id="memStart">'+esc(t('start'))+'</button></div>'
@@ -2385,13 +2480,22 @@ function importBackup(file){
   r.readAsText(file);
 }
 
+
+const PARENT_GROUPS={
+ es:[['Tu familia','Voz, perfil y etapa de tu hijo.'],['Acompañamiento','Plan de crisis y accesibilidad.'],['Registro y orientación','Diario, evaluación y perfil sensorial.'],['Ajustes','Idioma, usuarios, compartir y privacidad.']],
+ en:[['Your family','Voice, profile and your child’s stage.'],['Support','Crisis plan and accessibility.'],['Records and guidance','Diary, evaluation and sensory profile.'],['Settings','Language, users, sharing and privacy.']],
+ pt:[['A tua família','Voz, perfil e etapa do teu filho.'],['Acompanhamento','Plano de crise e acessibilidade.'],['Registo e orientação','Diário, avaliação e perfil sensorial.'],['Definições','Idioma, utilizadores, partilha e privacidade.']],
+ fr:[['Ta famille','Voix, profil et étape de ton enfant.'],['Accompagnement','Plan de crise et accessibilité.'],['Suivi et orientation','Journal, évaluation et profil sensoriel.'],['Réglages','Langue, utilisateurs, partage et confidentialité.']],
+ it:[['La tua famiglia','Voce, profilo e tappa di tuo figlio.'],['Accompagnamento','Piano di crisi e accessibilità.'],['Registro e orientamento','Diario, valutazione e profilo sensoriale.'],['Impostazioni','Lingua, utenti, condivisione e privacy.']]
+};
+function parentGroup(i){const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];return '<div class="grouphead"><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}
 function pagePadres(){
   const p = S.profile;
   const diary = S.diary.slice().reverse().slice(0,8)
     .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b><br>'+esc(e.text)+'</div>').join('');
   const users = userList().map(u=>'<option value="'+esc(u)+'"'+(u===currentUser?' selected':'')+'>'+esc(u)+'</option>').join('');
   return '<section class="page on"><h2>👨‍👩‍👧 '+esc(t('parentsTitle'))+'</h2>'
-    + voiceSegHTML()
+    + parentGroup(0) + voiceSegHTML()
     + '<div class="card"><h3>'+esc(t('profile'))+'</h3>'
     + '<label>'+esc(t('yourName'))+'</label><input id="pfName" value="'+esc(p.name)+'">'
     + '<label>'+esc(t('childName'))+'</label><input id="pfChild" value="'+esc(p.childName)+'">'
@@ -2405,12 +2509,12 @@ function pagePadres(){
     + '<label>'+esc(t('likes'))+'</label><textarea id="pfLikes" rows="2">'+esc(p.likes)+'</textarea>'
     + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
     + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
-    + stageCardHTML() + planFormHTML() + accCardHTML()
-    + '<div class="card"><h3>📝 '+esc(t('diary'))+'</h3>'
+    + stageCardHTML() + parentGroup(1) + planFormHTML() + accCardHTML() + parentGroup(2)
+    + '<div class="card"><h3>'+esc(t('diary'))+'</h3>'
     + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
     + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
-    + evalHTML() + sensHTML()
-    + '<div class="card"><h3>⚙️ '+esc(t('settings'))+'</h3>'
+    + evalHTML() + sensHTML() + parentGroup(3)
+    + '<div class="card"><h3>'+esc(t('settings'))+'</h3>'
     + '<label>'+esc(t('language'))+'</label><div class="langrow" id="langRow2">'
     + LANGS.map(l=>'<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('')+'</div>'
     + '<div class="seg" style="margin-top:12px">'
@@ -2421,10 +2525,10 @@ function pagePadres(){
     + '<input id="newUser" placeholder="'+esc(t('switchUser'))+'">'
     + '<button class="bigbtn soft" id="switchUserBtn">'+esc(t('switchUser'))+'</button>'
     + '<p class="muted">'+esc(t('currentUser'))+': <b>'+esc(currentUser)+'</b></p>'
-    + '<button class="bigbtn soft" id="installBtn">📲 '+esc(t('install'))+'</button>'
+    + '<button class="bigbtn soft" id="installBtn">'+esc(t('install'))+'</button>'
     + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
     + shareCardHTML()
-    + '<div class="card"><h3>🔒 '+esc(t('privacy'))+'</h3>'+legalHTML()
+    + '<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+legalHTML()
     + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
     + creditsHTML() + '</section>';
 }
@@ -2502,7 +2606,7 @@ function render(){
   document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
   const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer;
   document.getElementById('drawerNav').innerHTML = NAV.filter(n=>!(S.settings.mode==='kid'&&n[0]==='padres')).map(n=>
-    '<button data-go="'+n[0]+'">'+n[1]+' '+esc(t('nav')[n[0]])+'</button>').join('');
+    '<button data-go="'+n[0]+'">'+NAVICONS[n[0]]+'<span>'+esc(t('nav')[n[0]])+'</span></button>').join('');
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
     '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
   document.getElementById('bottomNav').innerHTML = NAV.map(n=>
