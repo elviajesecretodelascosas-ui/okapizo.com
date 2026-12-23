@@ -446,6 +446,20 @@ section.page>h3{text-align:center;border-left:none;padding-left:6px;padding-righ
 #homePicGrid .pic .emo{width:58px;height:58px;font-size:2rem}
 .mvbtn .emo{filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
 .tile .emo{background:var(--gold-pale);border:1px solid #ecd9a8;border-radius:50%;width:64px;height:64px;display:grid;place-items:center}
+
+/* Juegos: todo cabe en móvil, sin desbordamiento horizontal */
+html,body{overflow-x:hidden}
+.card{overflow:hidden}
+#memGrid{width:100%;max-width:100%;gap:8px}
+#memGrid .memcard{min-width:0;min-height:0;aspect-ratio:.84;padding:8px 2px;font-size:.78rem;gap:6px;border-radius:18px;overflow:hidden}
+#memGrid .memcard .emo{width:46px;height:46px;font-size:1.7rem;flex:0 0 auto}
+.puzgrid,.wsgrid{width:100%;max-width:min(360px,100%)}
+.wscell{min-width:0;font-size:clamp(.78rem,3.6vw,.95rem)}
+.patseq{max-width:100%}
+.patcell{min-width:44px;max-width:100%}
+.patopt{min-width:56px;max-width:100%}
+.lvlrow{max-width:100%}
+.lvlbtn{flex:1 1 auto}
 </style>
 </head>
 <body>
@@ -1782,7 +1796,7 @@ function terapiasHTML(){
   areas.forEach((ar,ai)=>{
     h+='<div class="card"><h3 style="text-align:left">'+esc(ar[0])+'</h3>'
       +'<p><b>'+esc(T2.para)+':</b> '+esc(ar[1])+'</p>'
-      +'<button class="bigbtn soft" data-clip="terapia:'+Math.min(ai,3)+'">'+esc(t('listen'))+'</button>';
+      +'<button class="bigbtn soft" data-clip="terapia:'+ai+'">'+esc(t('listen'))+'</button>';
     ar[3].forEach((ac,ci)=>{
       const key=ai+'-'+ci, log=S.terapiaLog[key]||'';
       h+='<details style="margin-top:14px;border-top:1.5px solid var(--line);padding-top:10px">'
@@ -1791,6 +1805,7 @@ function terapiasHTML(){
         +'<p><b>'+esc(T2.steps)+' (5–10 min):</b> '+esc(ac[2])+'</p>'
         +'<p><b>'+esc(T2.levels)+':</b> '+esc(ac[3])+'</p>'
         +'<p><b>'+esc(T2.watch)+':</b> '+esc(ac[4])+'</p>'
+        +'<button class="bigbtn soft" data-clip="actividad:'+(ai*3+ci)+'">'+esc(t('listen'))+'</button>'
         +'<p style="margin-bottom:6px"><b>'+esc(T2.log)+':</b></p>'
         +'<div class="seg">'
         +[['did',T2.did],['hard',T2.hard],['liked',T2.liked]].map(o=>'<button data-terlog="'+key+':'+o[0]+'" aria-pressed="'+(log===o[0])+'"'+(log===o[0]?' class="on"':'')+'>'+esc(o[1])+'</button>').join('')
@@ -3130,7 +3145,7 @@ function startMemory(){
   const deck = faces.concat(faces).sort(()=>Math.random()-0.5);
   let open = [], matched = 0, lock = false;
   const back='<span class="emo">💛</span>OKAPIZO';
-  grid.innerHTML = deck.map((f,i)=>'<button class="pic" data-mem="'+i+'" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200">'+back+'</button>').join('');
+  grid.innerHTML = deck.map((f,i)=>'<button class="pic memcard" data-mem="'+i+'" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200">'+back+'</button>').join('');
   grid.querySelectorAll('[data-mem]').forEach(btn=>btn.addEventListener('click', ()=>{
     if(lock || btn.dataset.done || btn.dataset.open) return;
     const i = +btn.dataset.mem;
