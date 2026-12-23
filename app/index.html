@@ -1407,11 +1407,77 @@ pt:{guide:'📖 Guia para pais: como conhecer o perfil dele',steps:['1. Observa 
 fr:{guide:'📖 Guide pour parents : connaître son profil',steps:['1. Observe 3 moments qui se répètent : s’habiller, manger, sortir, bain ou coucher.','2. Réponds au questionnaire en pensant au quotidien, pas à un jour rare.','3. Essaie UN ajustement à la fois pendant une semaine : casque, vêtements sans étiquettes, pause mouvement…','4. Note 7 jours ci-dessous : moment, ce qui s’est passé et ce qui a aidé. Les schémas apparaissent en une semaine.','5. Partage le résumé avec école, ergothérapeute ou pédiatre.'],examples:'Exemples : chercheur demande balançoire et câlins serrés · évitant se bouche les oreilles et part · sensible gêné par l’étiquette mais endure · enregistrement bas ne remarque pas qu’on l’appelle.',diary:'📓 Journal d’observation (7 jours)',moment:'Moment (ex. petit-déjeuner, école, bain)',what:'Ce qui s’est passé',helped:'Ce qui a aidé',add:'Garder l’observation',added:'Observation gardée 💛',empty:'Pas encore d’observations. Une par jour suffit.'},
 it:{guide:'📖 Guida per genitori: conoscere il suo profilo',steps:['1. Osserva 3 momenti che si ripetono: vestirsi, mangiare, uscire, bagno o dormire.','2. Rispondi al questionario pensando alla giornata, non a un giorno raro.','3. Prova UN aggiustamento alla volta per una settimana: cuffie, vestiti senza etichette, pausa di movimento…','4. Registra 7 giorni sotto: momento, cosa è successo e cosa ha aiutato. In una settimana si vedono i pattern.','5. Condividi il riassunto con scuola, terapista occupazionale o pediatra.'],examples:'Esempi: cercatore chiede altalena e abbracci forti · evitante si tappa le orecchie ed esce · sensibile infastidito dall’etichetta ma sopporta · registrazione bassa non nota che lo chiamano.',diary:'📓 Registro di osservazione (7 giorni)',moment:'Momento (es. colazione, scuola, bagno)',what:'Cosa è successo',helped:'Cosa ha aiutato',add:'Salva osservazione',added:'Osservazione salvata 💛',empty:'Ancora nessuna osservazione. Una al giorno basta.'}};
 function sensg(){ return SENS_G[L()]||SENS_G.es; }
+const SENS_P={
+es:{do:'✅ Qué hacer',dont:'🚫 Qué no hacer',situ:'🧭 En cada situación',before:'Antes',during:'Durante',after:'Después',
+pat:{seeker:['Dale estímulo seguro antes de pedir calma: saltar, empujar, apretar un cojín.','No le quites todo de golpe ni le castigues por buscar: canaliza, no prohíbas.'],
+avoider:['Baja el estímulo, avisa antes y deja una salida tranquila.','No le obligues a aguantar ni le expongas «para que se acostumbre».'],
+sensitive:['Ajusta tú el entorno: él aguanta en silencio y se satura igual.','No esperes a que explote: si se bloquea, ya es tarde.'],
+lowreg:['Señales claras y grandes: pictograma, tocar el hombro, contar en voz alta.','No repitas bajito desde lejos: acércate y hazlo notar.'],
+balanced:['Mantén rutinas y observa: el perfil cambia según el día.','No fuerces estímulos nuevos sin avisar.']},
+sit:[['🌅 Mañana','Ropa elegida la noche anterior, sin etiquetas si le molestan; desayuno siempre parecido.'],
+['🏫 Colegio','Comparte su perfil con la maestra: asiento tranquilo, avisos antes de ruidos, pausa de movimiento.'],
+['🍽️ Comida','Mismo plato y sitio; lo nuevo al lado, un bocado sin obligar; sin pantallas ni prisas.'],
+['🛁 Baño','Avisa el agua antes de tocarle, temperatura siempre parecida, toalla suave.'],
+['🚶 Calle','Auriculares en la mochila, ruta conocida, avisar cambios: «hoy giramos aquí».'],
+['💛 Crisis','Antes: señales y plan familiar. Durante: poco ruido, pocas palabras, espacio seguro. Después: agua, descanso y anotar qué ayudó.']]},
+en:{do:'✅ What to do',dont:'🚫 What not to do',situ:'🧭 In each situation',before:'Before',during:'During',after:'After',
+pat:{seeker:['Give safe input before asking for calm: jumping, pushing, squeezing a cushion.','Do not take everything away at once or punish seeking: channel it, do not ban it.'],
+avoider:['Lower the input, warn beforehand and leave a quiet exit.','Do not force them to endure or expose them “to get used to it”.'],
+sensitive:['Adjust the environment yourself: they endure in silence and still get overwhelmed.','Do not wait for the explosion: if they freeze, it is already late.'],
+lowreg:['Clear, big cues: pictogram, touch their shoulder, count out loud.','Do not repeat quietly from far away: come closer and make it noticeable.'],
+balanced:['Keep routines and observe: the profile changes by the day.','Do not force new input without warning.']},
+sit:[['🌅 Morning','Clothes chosen the night before, no labels if they bother; similar breakfast.'],
+['🏫 School','Share their profile with the teacher: quiet seat, warnings before noise, movement break.'],
+['🍽️ Food','Same plate and seat; new food beside, one bite without forcing; no screens or rush.'],
+['🛁 Bath','Warn about water before touching, similar temperature, soft towel.'],
+['🚶 Street','Headphones in the backpack, familiar route, warn about changes: “today we turn here”.'],
+['💛 Meltdown','Before: signs and family plan. During: little noise, few words, safe space. After: water, rest and note what helped.']]},
+pt:{do:'✅ O que fazer',dont:'🚫 O que não fazer',situ:'🧭 Em cada situação',before:'Antes',during:'Durante',after:'Depois',
+pat:{seeker:['Dá estímulo seguro antes de pedir calma: saltar, empurrar, apertar almofada.','Não tires tudo de repente nem castigues por procurar: canaliza, não proíbas.'],
+avoider:['Baixa o estímulo, avisa antes e deixa uma saída tranquila.','Não o obrigues a aguentar nem exponhas «para se habituar».'],
+sensitive:['Ajusta tu o ambiente: ele aguenta em silêncio e satura igual.','Não esperes que expluda: se bloqueia, já é tarde.'],
+lowreg:['Sinais claros e grandes: pictograma, tocar o ombro, contar em voz alta.','Não repitas baixinho de longe: aproxima-te e faz notar.'],
+balanced:['Mantém rotinas e observa: o perfil muda conforme o dia.','Não forces estímulos novos sem avisar.']},
+sit:[['🌅 Manhã','Roupa escolhida na noite anterior, sem etiquetas se incomodam; pequeno-almoço parecido.'],
+['🏫 Escola','Partilha o perfil com a professora: lugar tranquilo, avisos antes de ruídos, pausa de movimento.'],
+['🍽️ Comida','Mesmo prato e lugar; o novo ao lado, um bocadinho sem obrigar; sem ecrãs nem pressas.'],
+['🛁 Banho','Avisa a água antes de tocar, temperatura parecida, toalha suave.'],
+['🚶 Rua','Auscultadores na mochila, rota conhecida, avisar mudanças: «hoje viramos aqui».'],
+['💛 Crise','Antes: sinais e plano familiar. Durante: pouco ruído, poucas palavras, espaço seguro. Depois: água, descanso e anotar o que ajudou.']]},
+fr:{do:'✅ À faire',dont:'🚫 À ne pas faire',situ:'🧭 Dans chaque situation',before:'Avant',during:'Pendant',after:'Après',
+pat:{seeker:['Donne un stimulus sûr avant de demander le calme : sauter, pousser, serrer un coussin.','Ne retire pas tout d’un coup ni punis la recherche : canalise, n’interdis pas.'],
+avoider:['Baisse le stimulus, préviens avant et laisse une sortie tranquille.','Ne le force pas à endurer ni l’expose « pour s’habituer ».'],
+sensitive:['Ajuste toi-même l’environnement : il endure en silence et sature quand même.','N’attends pas l’explosion : s’il se bloque, c’est déjà tard.'],
+lowreg:['Signaux clairs et grands : pictogramme, toucher l’épaule, compter à voix haute.','Ne répète pas doucement de loin : approche-toi et rends-le visible.'],
+balanced:['Garde les routines et observe : le profil change selon le jour.','Ne force pas de nouveaux stimuli sans prévenir.']},
+sit:[['🌅 Matin','Vêtements choisis la veille, sans étiquettes si elles gênent ; petit-déjeuner semblable.'],
+['🏫 École','Partage son profil avec l’enseignante : place tranquille, avertissements avant bruits, pause mouvement.'],
+['🍽️ Repas','Même assiette et place ; nouveauté à côté, une bouchée sans forcer ; sans écrans ni presse.'],
+['🛁 Bain','Prévenir l’eau avant de toucher, température semblable, serviette douce.'],
+['🚶 Rue','Casque dans le sac, trajet connu, prévenir les changements : « aujourd’hui on tourne ici ».'],
+['💛 Crise','Avant : signes et plan familial. Pendant : peu de bruit, peu de mots, espace sûr. Après : eau, repos et noter ce qui a aidé.']]},
+it:{do:'✅ Cosa fare',dont:'🚫 Cosa non fare',situ:'🧭 In ogni situazione',before:'Prima',during:'Durante',after:'Dopo',
+pat:{seeker:['Dai stimolo sicuro prima di chiedere calma: saltare, spingere, stringere un cuscino.','Non togliere tutto di colpo né punire la ricerca: canalizza, non vietare.'],
+avoider:['Abbassa lo stimolo, avvisa prima e lascia un’uscita tranquilla.','Non obbligarlo a sopportare né esporlo «per abituarsi».'],
+sensitive:['Aggiusta tu l’ambiente: sopporta in silenzio e si satura uguale.','Non aspettare l’esplosione: se si blocca, è già tardi.'],
+lowreg:['Segnali chiari e grandi: pittogramma, toccare la spalla, contare ad alta voce.','Non ripetere piano da lontano: avvicinati e fallo notare.'],
+balanced:['Mantieni routine e osserva: il profilo cambia secondo il giorno.','Non forzare nuovi stimoli senza avvisare.']},
+sit:[['🌅 Mattina','Vestiti scelti la sera prima, senza etichette se infastidiscono; colazione simile.'],
+['🏫 Scuola','Condividi il profilo con l’insegnante: posto tranquillo, avvisi prima dei rumori, pausa di movimento.'],
+['🍽️ Cibo','Stesso piatto e posto; novità accanto, un boccone senza forzare; senza schermi né fretta.'],
+['🛁 Bagno','Avvisa l’acqua prima di toccare, temperatura simile, asciugamano morbido.'],
+['🚶 Strada','Cuffie nello zaino, percorso conosciuto, avvisare i cambiamenti: «oggi giriamo qui».'],
+['💛 Crisi','Prima: segnali e piano familiare. Durante: poco rumore, poche parole, spazio sicuro. Dopo: acqua, riposo e annotare cosa ha aiutado.']]}};
+function sensp(){ return SENS_P[L()]||SENS_P.es; }
+
 function sensGuideHTML(){
   const g=sensg();
   return '<details style="margin:12px 0"><summary style="font-weight:900;cursor:pointer;padding:10px 0">'+esc(g.guide)+'</summary>'
     + g.steps.map(st=>'<p style="margin:8px 0">'+esc(st)+'</p>').join('')
-    + '<p class="muted">'+esc(g.examples)+'</p></details>';
+    + '<p class="muted">'+esc(g.examples)+'</p>'
+    + '<p style="font-weight:900;margin:14px 0 4px">'+esc(sensp().situ)+'</p>'
+    + sensp().sit.map(x=>'<p style="margin:8px 0"><b>'+esc(x[0])+'</b> — '+esc(x[1])+'</p>').join('')
+    + '</details>';
 }
 function sensDiaryHTML(){
   const g=sensg(), X=senst();
@@ -1460,7 +1526,9 @@ function sensHTML(){
         +'<p><b>💛 '+esc(X.calms)+':</b> '+esc(adv[0])+'</p>'
         +'<p><b>⚠️ '+esc(X.saturates)+':</b> '+esc(adv[1])+'</p>'
         +'<p><b>'+esc(X.home)+':</b> '+esc(adv[2])+'</p>'
-        +'<p><b>'+esc(X.school)+':</b> '+esc(adv[3])+'</p></div>';
+        +'<p><b>'+esc(X.school)+':</b> '+esc(adv[3])+'</p>'
+        +'<p><b>'+esc(sensp().do)+':</b> '+esc(sensp().pat[sensLabel(c)][0])+'</p>'
+        +'<p><b>'+esc(sensp().dont)+':</b> '+esc(sensp().pat[sensLabel(c)][1])+'</p></div>';
     });
     h+='<div class="seg" style="margin-top:16px">'
       +'<button data-go="calma">🌿 '+esc(t('calm'))+'</button>'
@@ -1877,7 +1945,7 @@ function bindPage(main){
     sensResult.bySense.forEach((c,si)=>{
       const adv=X.adv[si];
       txt+='\n'+X.senses[si]+': '+X[sensLabel(c)]+' ('+X.seek+' '+c[0]+'/3, '+X.avoid+' '+c[1]+'/3, '+X.bothers+' '+c[2]+'/3, '+X.notnotice+' '+(c[3]||0)+'/3)\n'
-        +X.calms+': '+adv[0]+'\n'+X.saturates+': '+adv[1]+'\n'+X.home+': '+adv[2]+'\n'+X.school+': '+adv[3]+'\n';
+        +X.calms+': '+adv[0]+'\n'+X.saturates+': '+adv[1]+'\n'+X.home+': '+adv[2]+'\n'+X.school+': '+adv[3]+'\n'+sensp().do+': '+sensp().pat[sensLabel(c)][0]+'\n'+sensp().dont+': '+sensp().pat[sensLabel(c)][1]+'\n';
     });
     if(S.sensoryDiary.length){ txt+='\n'+sensg().diary+'\n'+S.sensoryDiary.slice(-7).map(e=>e.date+' · '+(e.moment||'')+' · '+(X.senses[e.sense]||'')+': '+(e.what||'')+' / '+(e.helped||'')).join('\n')+'\n'; }
     txt+='\n'+X.follow+'\n'+X.warn;
