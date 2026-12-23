@@ -165,14 +165,14 @@ var P=[
 ['Peluche OKAPIZO','Suave, abrazable y siempre cerca.','200% 180%','0% 100%'],
 ['Camiseta OKAPIZO','Con OKAPIZO en el pecho.','200% 180%','100% 100%']];
 function fix(){
-var shop=document.querySelector('#tienda .shop');if(!shop)return;
+var shop=document.querySelector('.shop');if(!shop)return;
 shop.style.cssText='display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:18px!important;width:100%!important';
 shop.innerHTML=P.map(function(p){return '<article style="background:#fff!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;padding:0 0 18px!important;text-align:center!important;aspect-ratio:auto!important;height:auto!important;transform:none!important">'
 +'<div role="img" aria-label="'+p[0]+'" style="height:300px!important;background-image:url('+CAT+')!important;background-size:'+p[2]+'!important;background-position:'+p[3]+'!important;background-repeat:no-repeat!important"></div>'
 +'<h3 style="margin:14px 12px 6px!important">'+p[0]+'</h3><p style="margin:0 14px 10px!important">'+p[1]+'</p>'
 +'<p style="margin:0 0 12px!important"><strong>Preventa, sin cobrar todavia</strong></p>'
 +'<a class="btn" href="#contacto" style="display:inline-block!important;padding:10px 18px!important;border-radius:8px!important;background:#c95a6a!important;color:#fff!important;font-size:16px!important;line-height:1.2!important;text-decoration:none!important;width:auto!important;height:auto!important">Quiero reservarlo</a></article>'}).join('');
-document.querySelectorAll('#juguetes article').forEach(function(e){e.remove()});
+document.querySelectorAll('#juguetes .shop').forEach(function(e){e.remove()});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 setTimeout(fix,800);
