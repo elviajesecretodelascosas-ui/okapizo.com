@@ -60,7 +60,19 @@ footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}body,p,button,a,h1
 <h2>📚 Un cuento que enamora</h2><p>Autor del libro: Maikel Duran, fundador y CEO de OKAPIZO.</p>
 <p><strong>OKAPIZO: Cazador de trampas</strong> — el infinito dorado desaparece y solo un detective que mira despacio puede resolver el caso. Para que cada niño se quiera tal y como es.</p>
 <figure><img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Okapi_and_son.jpg?width=1000" alt="Una okapi madre junto a su cría" loading="lazy"><figcaption>Foto: Alan Eng, Wikimedia Commons, CC BY 2.0.</figcaption></figure>
-<p><a class="btn blue" href="https://okapizo.com/app/">📱 App</a> <a class="btn" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Comprar el libro en Hotmart</a></p>
+<p><strong>🌐 Elige el idioma de tu libro / Choose your book language:</strong></p>
+<p aria-label="Idioma del libro">
+<button class="btn libro-lang" data-lang="es" onclick="setLibroLang('es')">🇪🇸 Español</button>
+<button class="btn libro-lang" data-lang="en" onclick="setLibroLang('en')">🇬🇧 English</button>
+<button class="btn libro-lang" data-lang="pt" onclick="setLibroLang('pt')">🇵🇹 Português</button>
+<button class="btn libro-lang" data-lang="fr" onclick="setLibroLang('fr')">🇫🇷 Français</button>
+<button class="btn libro-lang" data-lang="it" onclick="setLibroLang('it')">🇮🇹 Italiano</button>
+</p>
+<p><a class="btn blue" href="https://okapizo.com/app/">📱 App</a> <a class="btn" id="comprarLibro" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Comprar el libro en español en Hotmart</a></p>
+<script>
+const LIBRO_TXT={es:'📚 Comprar el libro en español en Hotmart',en:'📚 Buy the book in English on Hotmart',pt:'📚 Comprar o livro em português no Hotmart',fr:'📚 Acheter le livre en français sur Hotmart',it:'📚 Acquista il libro in italiano su Hotmart'};
+function setLibroLang(l){var a=document.getElementById('comprarLibro');if(a){a.textContent=LIBRO_TXT[l]||LIBRO_TXT.es;a.href='https://go.hotmart.com/A109128796Q?dp=1';}document.querySelectorAll('.libro-lang').forEach(function(b){b.classList.toggle('activo',b.dataset.lang===l);b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});}
+</script>
 </section>
 <section class="screen" id="audiolibro">
 <h2>🎧 Escúchalo en familia</h2><p><button class="big" id="audiolibroBtn" onclick="playAudiolibro()">▶ Escuchar el audiolibro completo</button><audio id="audiolibroAudio" preload="metadata" src="okapizo-audio-comercial-final-emocionante.mp3"></audio></p>
