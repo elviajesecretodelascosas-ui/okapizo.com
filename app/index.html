@@ -655,6 +655,21 @@ body.bigtext .picword{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;fo
 .voicebtn .voiceemo{font-size:2.4rem;line-height:1}
 .voicebtn.on{border-color:#c9972f;background:linear-gradient(180deg,#fdf3dc,#f7e3ae);box-shadow:0 8px 22px rgba(201,151,47,.28)}
 .voicecheck{position:absolute;top:8px;right:10px;background:#c9972f;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:1.05rem}
+
+/* Mejoras visuales: guía, vacíos/logros y resumen profesional */
+.onboard{border-top:6px solid var(--gold);background:linear-gradient(180deg,#fff8e7,#fffefa 60%)}
+.onboard .steps{display:grid;gap:10px;margin:12px 0}
+.onboard .step{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.onboard .num{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold-pale);border:2px solid var(--gold);font-weight:900;color:var(--blue-deep)}
+.onboard .step b{display:block;color:var(--blue-deep)}
+.okempty{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;padding:8px 4px}
+.okempty img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--gold-soft)}
+.okempty p{margin:0;font-weight:700;color:var(--blue-deep)}
+.logro{display:flex;gap:12px;align-items:center;border-top:6px solid #8fbf9f;background:linear-gradient(180deg,#eef7f0,#fffefa 60%)}
+.logro img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #8fbf9f}
+.logro p{margin:0;font-weight:800;color:var(--blue-deep)}
+.procard{border-top:6px solid #5aa7dd;background:linear-gradient(180deg,#eef6fd,#fffefa 60%)}
+.procard textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:12px;font:inherit;font-size:.98rem;background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1644,12 +1659,66 @@ async function shareLink(key){
   await copyShareLink(key);
 }
 
+
+/* ===== Mejoras visuales aprobadas: guía 3 pasos, vacíos/logros, resumen profesional ===== */
+const VIS_T={
+ es:{guideTitle:'Bienvenidos a OKAPIZO',guideSub:'Tres pasos y listo, sin prisa.',s1:['1 · Mi voz','Tocad Mi voz y el niño dice lo que necesita.'],s2:['2 · Calma y SOS','En un momento difícil, Calma y SOS están primero.'],s3:['3 · A vuestro ritmo','Rutinas, juegos y Comer con calma, cuando queráis.'],start:'Empezar con Mi voz',know:'Ya lo conozco',emptyFav:'Aún no hay favoritos. Tocad un pictograma y guardad la frase aquí.',logro:'¡Bravo! Cada paso cuenta. OKAPIZO está orgulloso de vosotros.',proTitle:'Resumen para profesionales',proSub:'Un toque y listo para compartir con colegio, terapia o fundación.',proBtn:'Crear y compartir resumen',proCopied:'Resumen copiado. Pégalo donde quieras.',proHead:'Resumen OKAPIZO Familia TEA',name:'Nombre',age:'Edad',comm:'Comunicación',sensory:'Sensorial',likes:'Le gusta',calms:'Le calma',plan:'Plan de crisis familiar',helps:'Qué ayuda',avoid:'Qué evitar',phrase:'Frase corta',diary:'Notas del diario',crisis:'Momentos difíciles registrados',food:'Alimentos registrados',note:'Acompaña y orienta; no sustituye a los profesionales que conocen a cada niño.'},
+ en:{guideTitle:'Welcome to OKAPIZO',guideSub:'Three steps and ready, no rush.',s1:['1 · My voice','Tap My voice and your child says what they need.'],s2:['2 · Calm and SOS','In a hard moment, Calm and SOS come first.'],s3:['3 · At your pace','Routines, games and Eating calmly, whenever you like.'],start:'Start with My voice',know:'I already know it',emptyFav:'No favorites yet. Tap a pictogram and save the phrase here.',logro:'Well done! Every step counts. OKAPIZO is proud of you.',proTitle:'Summary for professionals',proSub:'One tap, ready to share with school, therapy or foundation.',proBtn:'Create and share summary',proCopied:'Summary copied. Paste it wherever you like.',proHead:'OKAPIZO Family summary',name:'Name',age:'Age',comm:'Communication',sensory:'Sensory',likes:'Likes',calms:'Calms them',plan:'Family crisis plan',helps:'What helps',avoid:'What to avoid',phrase:'Short phrase',diary:'Diary notes',crisis:'Hard moments recorded',food:'Foods recorded',note:'It supports and guides; it does not replace the professionals who know each child.'},
+ pt:{guideTitle:'Bem-vindos ao OKAPIZO',guideSub:'Três passos e pronto, sem pressa.',s1:['1 · A minha voz','Toquem em A minha voz e a criança diz o que precisa.'],s2:['2 · Calma e SOS','Num momento difícil, Calma e SOS estão primeiro.'],s3:['3 · Ao vosso ritmo','Rotinas, jogos e Comer com calma, quando quiserem.'],start:'Começar com A minha voz',know:'Já conheço',emptyFav:'Ainda não há favoritos. Toquem num pictograma e guardem a frase aqui.',logro:'Bravo! Cada passo conta. O OKAPIZO tem orgulho de vocês.',proTitle:'Resumo para profissionais',proSub:'Um toque, pronto para partilhar com escola, terapia ou fundação.',proBtn:'Criar e partilhar resumo',proCopied:'Resumo copiado. Cola onde quiseres.',proHead:'Resumo OKAPIZO Família',name:'Nome',age:'Idade',comm:'Comunicação',sensory:'Sensorial',likes:'Gosta de',calms:'Acalma-o',plan:'Plano de crise familiar',helps:'O que ajuda',avoid:'O que evitar',phrase:'Frase curta',diary:'Notas do diário',crisis:'Momentos difíceis registados',food:'Alimentos registados',note:'Acompanha e orienta; não substitui os profissionais que conhecem cada criança.'},
+ fr:{guideTitle:'Bienvenue chez OKAPIZO',guideSub:'Trois étapes et c’est prêt, sans te presser.',s1:['1 · Ma voix','Touchez Ma voix et l’enfant dit ce dont il a besoin.'],s2:['2 · Calme et SOS','Dans un moment difficile, Calme et SOS d’abord.'],s3:['3 · À votre rythme','Routines, jeux et Manger calmement, quand vous voulez.'],start:'Commencer avec Ma voix',know:'Je connais déjà',emptyFav:'Pas encore de favoris. Touchez un pictogramme et gardez la phrase ici.',logro:'Bravo ! Chaque pas compte. OKAPIZO est fier de vous.',proTitle:'Résumé pour professionnels',proSub:'Un toucher, prêt à partager avec école, thérapie ou fondation.',proBtn:'Créer et partager le résumé',proCopied:'Résumé copié. Colle-le où tu veux.',proHead:'Résumé OKAPIZO Famille',name:'Nom',age:'Âge',comm:'Communication',sensory:'Sensoriel',likes:'Il aime',calms:'Le calme',plan:'Plan de crise familial',helps:'Ce qui aide',avoid:'À éviter',phrase:'Phrase courte',diary:'Notes du journal',crisis:'Moments difficiles notés',food:'Aliments notés',note:'Il accompagne et guide ; il ne remplace pas les professionnels qui connaissent chaque enfant.'},
+ it:{guideTitle:'Benvenuti in OKAPIZO',guideSub:'Tre passi ed è pronto, senza fretta.',s1:['1 · La mia voce','Toccate La mia voce e il bambino dice cosa gli serve.'],s2:['2 · Calma e SOS','In un momento difficile, Calma e SOS prima di tutto.'],s3:['3 · Al vostro ritmo','Routine, giochi e Mangiare con calma, quando volete.'],start:'Inizia con La mia voce',know:'Lo conosco già',emptyFav:'Ancora nessun preferito. Toccate un pittogramma e salvate qui la frase.',logro:'Bravo! Ogni passo conta. OKAPIZO è orgoglioso di voi.',proTitle:'Riassunto per professionisti',proSub:'Un tocco, pronto da condividere con scuola, terapia o fondazione.',proBtn:'Crea e condividi riassunto',proCopied:'Riassunto copiato. Incollalo dove vuoi.',proHead:'Riassunto OKAPIZO Famiglia',name:'Nome',age:'Età',comm:'Comunicazione',sensory:'Sensoriale',likes:'Gli piace',calms:'Lo calma',plan:'Piano di crisi familiare',helps:'Cosa aiuta',avoid:'Cosa evitare',phrase:'Frase breve',diary:'Note del diario',crisis:'Momenti difficili registrati',food:'Alimenti registrati',note:'Accompagna e orienta; non sostituisce i professionisti che conoscono ogni bambino.'}
+};
+function vt(){ return VIS_T[L()]||VIS_T.es; }
+function onboardHTML(){
+  if(S.settings.onboarded) return '';
+  const q=vt();
+  const step=x=>'<div class="step"><span class="num" aria-hidden="true">'+esc(x[0].split(' ')[0])+'</span><div><b>'+esc(x[0])+'</b><span class="muted">'+esc(x[1])+'</span></div></div>';
+  return '<div class="card onboard"><h3>'+esc(q.guideTitle)+'</h3><p class="center muted">'+esc(q.guideSub)+'</p>'
+    +'<div class="steps">'+step(q.s1)+step(q.s2)+step(q.s3)+'</div>'
+    +'<button class="bigbtn gold" id="onboardStart">'+esc(q.start)+'</button>'
+    +'<button class="bigbtn soft" id="onboardDone">'+esc(q.know)+'</button></div>';
+}
+function okEmptyHTML(msg){
+  return '<div class="okempty"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><p>'+esc(msg)+'</p></div>';
+}
+function logroHTML(){
+  const done=Object.keys(S.routineDone||{}).length;
+  if(!done && !S.favorites.length && !S.diary.length) return '';
+  return '<div class="card logro"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><p>'+esc(vt().logro)+'</p></div>';
+}
+function proSummaryText(){
+  const q=vt(), p=S.profile, plan=S.crisisPlan||{};
+  const lines=[q.proHead,''];
+  const add=(k,v)=>{ if(v) lines.push(k+': '+v); };
+  add(q.name,p.childName||p.name); add(q.age,p.age); add(q.comm,p.communication);
+  add(q.sensory,p.sensory); add(q.likes,p.likes); add(q.calms,p.calms);
+  lines.push('',q.plan);
+  add(q.helps,(plan.helpsText||(plan.helps||[]).join(', '))); add(q.avoid,plan.avoid); add(q.phrase,plan.phrase);
+  lines.push('',q.diary+': '+S.diary.length+' · '+q.crisis+': '+(S.crisisLog.length+S.sosLog.length)+' · '+q.food+': '+S.foodLog.length);
+  lines.push('',q.note,'okapizo.com/app');
+  return lines.join('\n');
+}
+function proSummaryHTML(){
+  const q=vt();
+  return '<div class="card procard"><h3>'+esc(q.proTitle)+'</h3><p class="muted center">'+esc(q.proSub)+'</p>'
+    +'<button class="bigbtn" id="proSummaryBtn">'+esc(q.proBtn)+'</button>'
+    +'<textarea id="proSummaryText" rows="8" readonly style="display:none" aria-label="'+esc(q.proTitle)+'"></textarea></div>';
+}
+async function shareProSummary(){
+  const txt=proSummaryText();
+  const box=document.getElementById('proSummaryText');
+  if(box){ box.value=txt; box.style.display='block'; }
+  if(navigator.share){ try{ await navigator.share({title:vt().proTitle,text:txt}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(txt); toast(vt().proCopied); }catch(e){ if(box){ box.focus(); box.select(); } }
+}
+
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
   return '<section class="page on page-inicio">'
     + '<div class="hero">' + avatarHTML()
     + '<div><p class="tapme" id="bubble">'+esc(greetName ? t('helloName')(greetName) : t('hello'))+'</p>'
     + '<p class="homesub">'+esc(t('homeSub'))+'</p></div></div>'
+    + onboardHTML()
     + '<button class="sosbtn" data-go="sos">'+esc(sost().home)+'<span>'+esc(sost().homeSub)+'</span></button>'
     + '<div class="primary-actions">'
     + '<button class="bigbtn mivozbtn" data-go="mivoz">'+esc(mvt().name)+'</button>'
@@ -1669,6 +1738,7 @@ function pageInicio(){
     + '<button class="tile" data-go="padres"><span class="emo" aria-hidden="true">'+NAVICONS.padres+'</span>'+esc(t('nav').padres)+'</button>'
     + '</div>'
     + stageHomeHTML()
+    + logroHTML()
     + shareCardHTML()
     + '<div class="card logocard"><img src="okapizo-logo-fondo-alegre.png" alt="OKAPIZO">'
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener"><b>okapizo.com</b></a></p></div>'
@@ -1709,7 +1779,7 @@ function pageHablar(){
   const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-cat="'+PIC_CATS[i]+'" data-words="'+esc(normTxt(p.w[L()]+' '+picCat(i)))+'" aria-label="'+esc(p.w[L()])+'" style="order:'+picRank(i)+';'+picSoft(p.color)+'"><span class="emo">'+p.emo+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
-    : '<p class="muted center">—</p>';
+    : okEmptyHTML(vt().emptyFav);
   return '<section class="page on page-hablar"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
     + searchBoxHTML('picSearch') + catChipsHTML()
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
@@ -2805,6 +2875,7 @@ function pagePadres(){
     + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
     + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
     + stageCardHTML()
+    + proSummaryHTML()
     + parentGroup(1)
     + '<div class="card"><h3>🌐 '+esc(t('language'))+'</h3><div class="langrow" id="langRow2">'
     + LANGS.map(l=>'<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('')+'</div></div>'
@@ -2953,6 +3024,9 @@ function bindPage(main){
   main.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', ()=>copyShareLink(b.dataset.copy)));
   const on = (id, ev, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
 
+  on('onboardDone','click', ()=>{ S.settings.onboarded=true; save(); render(); });
+  on('onboardStart','click', ()=>{ S.settings.onboarded=true; save(); go('mivoz'); });
+  on('proSummaryBtn','click', shareProSummary);
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
   main.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click', ()=>toggleCalmMusic(b.dataset.music)));
   on('musicStop','click', stopCalmMusic);
