@@ -284,6 +284,12 @@ body.contrast .muted{color:#1a1a1a;font-weight:700}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+.seg{flex-wrap:wrap}
+.seg button{min-width:0;overflow-wrap:break-word}
+details summary{line-height:1.35}
+details p{margin:10px 0}
+section.page>h3{margin:26px 0 6px}
+.card h3{margin-top:2px}
 </style>
 </head>
 <body>
@@ -629,7 +635,7 @@ function defaultState(){
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
-    crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}
+    crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -656,6 +662,7 @@ function loadState(user){
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
       if(p.crisisPlan && typeof p.crisisPlan==='object') d.crisisPlan = Object.assign(d.crisisPlan, p.crisisPlan);
+      if(p.terapiaLog && typeof p.terapiaLog==='object') d.terapiaLog = p.terapiaLog;
       return d;
     }
   }catch(e){}
@@ -733,11 +740,8 @@ function stopCalmMusic(){ if(calmMusic){ calmMusic.pause(); } calmMusicDucked=fa
 function musicCardHTML(){
   const m=mst();
   const opts=[['ruido-white.mp3',m.white],['ruido-pink.mp3',m.pink],['ruido-brown.mp3',m.brown]];
-  opts.sort((a,b)=>(b[0]===S.calmMusicFav)-(a[0]===S.calmMusicFav));
   return '<div class="card center"><h3>🎵 '+esc(m.title)+'</h3><p class="muted">'+esc(m.hint)+'</p>'
-    + '<p class="muted">⭐ '+esc(m.fav)+'</p>'
-    + '<div class="seg">'+opts.map(o=>'<button data-music="'+o[0]+'" aria-label="'+esc(o[1])+'"'+(o[0]===S.calmMusicFav?' class="on"':'')+'>'+esc(o[1])+'</button>'
-      + '<button data-musicfav="'+o[0]+'" aria-label="'+esc(m.fav)+'" style="flex:0 0 52px;font-size:1.3rem">'+(o[0]===S.calmMusicFav?'⭐':'☆')+'</button>').join('')+'</div>'
+    + '<div class="seg">'+opts.map(o=>'<button data-music="'+o[0]+'" aria-label="'+esc(o[1])+'">'+esc(o[1])+'</button>').join('')+'</div>'
     + '<p class="muted" style="margin-top:10px">💛 '+esc(m.advice)+'</p>'
     + '<p class="muted">'+esc(m.noiseNote)+'</p>'
     + '<button class="bigbtn soft" id="musicStop" style="margin-top:10px">'+esc(m.stop)+'</button></div>';
@@ -1032,6 +1036,165 @@ function pageRutinas(){
     + creditsHTML() + '</section>';
 }
 
+/* ===== Terapias en casa ampliadas: 6 áreas x 3 actividades ===== */
+const TER_T={
+es:{intro:'Actividades cortas de casa, 5–10 minutos, sin comprar nada. Acompañan, no sustituyen a los profesionales. Si algo le agobia, para y prueba otro día.',para:'Para qué sirve',mat:'Materiales de casa',steps:'Pasos guiados',levels:'Tres niveles',watch:'Qué observar',log:'Registro rápido',did:'✅ Lo hizo',hard:'💪 Le costó',liked:'💛 Le gustó',pro:'Cuándo consultar a un profesional'},
+en:{intro:'Short home activities, 5–10 minutes, nothing to buy. They support you, they do not replace professionals. If something overwhelms your child, stop and try another day.',para:'What it helps with',mat:'Things from home',steps:'Guided steps',levels:'Three levels',watch:'What to watch',log:'Quick log',did:'✅ Did it',hard:'💪 Found it hard',liked:'💛 Liked it',pro:'When to ask a professional'},
+pt:{intro:'Atividades curtas em casa, 5–10 minutos, sem comprar nada. Acompanham, não substituem os profissionais. Se algo o agobiar, para e tenta outro dia.',para:'Para que serve',mat:'Materiais de casa',steps:'Passos guiados',levels:'Três níveis',watch:'O que observar',log:'Registo rápido',did:'✅ Fez',hard:'💪 Custou-lhe',liked:'💛 Gostou',pro:'Quando consultar um profissional'},
+fr:{intro:'Activités courtes à la maison, 5–10 minutes, sans rien acheter. Elles accompagnent, elles ne remplacent pas les professionnels. Si quelque chose le submerge, arrête et réessaie un autre jour.',para:'À quoi ça sert',mat:'Matériel de la maison',steps:'Étapes guidées',levels:'Trois niveaux',watch:'Quoi observer',log:'Suivi rapide',did:'✅ Il l’a fait',hard:'💪 C’était dur',liked:'💛 Il a aimé',pro:'Quand consulter un professionnel'},
+it:{intro:'Attività brevi a casa, 5–10 minuti, senza comprare nulla. Accompagnano, non sostituiscono i professionisti. Se qualcosa lo agita, fermati e riprova un altro giorno.',para:'A cosa serve',mat:'Materiali di casa',steps:'Passi guidati',levels:'Tre livelli',watch:'Cosa osservare',log:'Registro rapido',did:'✅ Fatto',hard:'💪 È stato difficile',liked:'💛 Gli è piaciuto',pro:'Quando consultare un professionista'}};
+const TERAPIAS={
+es:[
+['🗣️ Logopedia y fonoaudiología','Pedir, imitar sonidos y comunicarse con más confianza, con palabras, gestos o pictogramas.','Si no pide nada, pierde palabras que tenía o la frustración al no poder decir es diaria.',[
+['Sonidos de animales','Fotos o juguetes de animales que ya tengáis.','1) Muestra un animal y haz su sonido despacio. 2) Espera unos segundos mirándole. 3) Celebra cualquier intento: sonido, gesto o mirada. 4) Cambia de animal.','Empezar: solo escuchar y señalar. Avanzar: imitar juntos. Reto: él elige el animal y tú imitas.','Si mira, señala, vocaliza o se ríe. Anota qué sonidos salen.'],
+['Pedir eligiendo','Dos cosas que le gusten: agua y zumo, manzana y galleta.','1) Pon las dos a la vista, fuera de su alcance. 2) Pregunta «¿cuál quieres?» y espera. 3) Dale lo que señale, mire o nombre. 4) Repite la palabra con cariño.','Empezar: elegir entre 2. Avanzar: elegir con pictograma de Hablar. Reto: pedir con frase «quiero…».','Cómo pide: mirada, mano, pictograma o palabra.'],
+['Soplar y hacer burbujas','Un vaso con agua y una pajita, o pompero.','1) Sopla tú primero, despacio. 2) Invítale a soplar contigo. 3) Cuenta las burbujas juntos. 4) Para si se cansa.','Empezar: mirar las burbujas. Avanzar: soplar juntos. Reto: soplar fuerte y flojo a turnos.','Control del soplo, imitación y ganas de repetir.']]],
+['😊 Emociones y psicología','Reconocer lo que siente y tener un plan de calma antes de la crisis.','Si las crisis son muy frecuentes, se hace daño o la familia no duerme por la tensión.',[
+['Caras en el espejo','Un espejo y las caras de Memoria de emociones.','1) Pon cara alegre y nómbrala. 2) Invítale a copiarla. 3) Prueba triste, enfadado y tranquilo. 4) Termina con la cara tranquila.','Empezar: solo mirar. Avanzar: copiar 2 caras. Reto: él pone la cara y tú la nombras.','Qué emociones reconoce y cuáles le cuestan.'],
+['Termómetro de calma','Papel y colores: verde, amarillo y rojo.','1) Dibuja tres zonas: tranquilo, nervioso, crisis. 2) Pregunta «¿dónde estás?» señalando. 3) Si está en amarillo, ofrece auriculares, agua o rincón. 4) Revisadlo en calma, no en crisis.','Empezar: señalar en calma. Avanzar: avisar en amarillo. Reto: elegir él qué le ayuda.','Si avisa antes de explotar y qué le baja a verde.'],
+['Mi caja de calma','Una caja con 3–4 cosas que le calman: peluche, auriculares, pelota suave.','1) Elegid juntos qué va dentro. 2) Practicad abrirla en calma. 3) Déjala siempre en el mismo sitio. 4) En crisis, ofrécela sin muchas palabras.','Empezar: explorar la caja. Avanzar: ir a buscarla con ayuda. Reto: ir solo cuando lo necesita.','Qué objeto elige primero y cuánto tarda en calmarse.']]],
+['✋ Sensorial y ocupacional','Regular el cuerpo: tocar, apretar, trasvasar y sentir presión segura.','Si rechaza casi todas las texturas o comidas, o busca golpes fuertes a diario.',[
+['Masas y texturas','Harina con agua, arroz en un bol, esponjas.','1) Toca tú primero y describe: suave, áspero. 2) Déjale tocar a su ritmo, sin forzar. 3) Esconde un juguete pequeño y buscadlo. 4) Lavaos las manos al final.','Empezar: tocar con una cuchara. Avanzar: con las manos. Reto: buscar objetos con los ojos cerrados.','Qué texturas acepta y cuáles rechaza.'],
+['Trasvases con cuchara','Dos boles, arroz o lentejas y una cuchara.','1) Pasa cucharadas de un bol a otro, despacio. 2) Cuenta en voz alta. 3) Celebra aunque se caiga algo. 4) Recoged juntos al final.','Empezar: con vaso grande. Avanzar: con cuchara. Reto: con pinzas o cucharilla.','Concentración, pulso y paciencia.'],
+['Presión de cojines','Cojines del sofá y una manta.','1) Haz un «sándwich» suave de cojines, sin tapar la cara. 2) Pregunta «¿más o paro?» y respeta su respuesta. 3) Solo unos segundos cada vez. 4) Termina cuando él diga.','Empezar: abrazo fuerte si lo acepta. Avanzar: cojines en piernas. Reto: él pide «más» o «para».','Si la presión le calma o le agobia. Nunca forzar.']]],
+['🤸 Motricidad','Equilibrio, coordinación y fuerza jugando en casa.','Si se cae mucho, evita moverse o pierde habilidades que tenía.',[
+['Circuito de cojines','Cojines en el suelo y una silla para agarrarse.','1) Pon 4 cojines en fila. 2) Camina tú primero despacio. 3) Dale la mano si la pide. 4) Al final, salto pequeño o aplauso.','Empezar: de la mano. Avanzar: solo, despacio. Reto: llevar un peluche sin que se caiga.','Equilibrio, miedo o seguridad al pisar.'],
+['Pinzas y pompones','Pinzas de la ropa y tapones o pompones en un bol.','1) Coge un pompón con la pinza y suéltalo en otro bol. 2) Hazlo a turnos. 3) Cuenta cuántos lleváis. 4) Guarda todo en la caja al final.','Empezar: con la mano. Avanzar: pinza grande. Reto: pinza pequeña y por colores.','Fuerza de dedos y coordinación ojo-mano.'],
+['Bailar y parar','Música que le guste, bajita.','1) Bailad mientras suena. 2) Pausa la música: todos quietos como estatuas. 3) Ríete con él si se mueve. 4) Repite 4–5 veces.','Empezar: parar con ayuda visual. Avanzar: parar al silencio. Reto: él controla la pausa.','Si escucha la señal y frena su cuerpo.']]],
+['🧦 Autonomía en casa','Vestirse, lavarse y preparar sus cosas paso a paso, con orgullo.','Si a su edad necesita ayuda en todo y no avanza en meses.',[
+['Vestirse paso a paso','Su ropa puesta en orden sobre la cama.','1) Pon la ropa en el orden de vestirse. 2) Di solo el primer paso y espera. 3) Ayuda solo en lo que no pueda. 4) Celebra cada prenda puesta.','Empezar: tú vistes, él empuja brazos. Avanzar: él hace la mitad. Reto: él solo con la ropa preparada.','Qué prendas domina y dónde se atasca.'],
+['Lavarse las manos','Lavabo, jabón y toalla a su altura.','1) Agua. 2) Jabón y frotar contando hasta 10. 3) Aclarar. 4) Secar y colgar la toalla. Siempre el mismo orden.','Empezar: con tu guía paso a paso. Avanzar: solo con pictogramas. Reto: acordarse solo antes de comer.','Si recuerda el orden sin ayuda.'],
+['Preparar la mochila','Su mochila y 3–4 cosas del colegio.','1) Pon las cosas en fila. 2) Nombrad cada una al guardarla. 3) Cierra la cremallera juntos. 4) Dejadla junto a la puerta.','Empezar: guardar 2 cosas. Avanzar: guardar todo con lista visual. Reto: preparar él la lista.','Memoria, orden y responsabilidad.']]],
+['🤝 Habilidades sociales','Turnos, saludos y juego compartido siguiendo su interés.','Si el aislamiento es total o el colegio pide apoyo social urgente.',[
+['Turnos con la pelota','Una pelota suave.','1) Sentaos frente a frente. 2) Rueda la pelota diciendo «tu turno». 3) Espera a que te la devuelva. 4) Celebra cada ida y vuelta.','Empezar: rodar por el suelo. Avanzar: lanzar suave. Reto: decir el nombre al pasarla.','Si espera su turno y mira al otro.'],
+['Saludos con pictogramas','Los pictogramas de Hablar o Mi voz.','1) Practicad «hola» y «gracias» en casa jugando. 2) Saluda tú primero. 3) Espera su respuesta, sea gesto o voz. 4) Úsalo con familia conocida.','Empezar: en casa, jugando. Avanzar: con familia. Reto: en la tienda o el colegio.','Si saluda sin que se lo pidan.'],
+['Juego siguiendo su interés','Su juguete o tema favorito.','1) Siéntate cerca y mira lo que hace. 2) Imita su juego sin cambiarlo. 3) Añade una cosita nueva y espera. 4) Si la acepta, seguid juntos.','Empezar: jugar en paralelo. Avanzar: imitar y ser imitado. Reto: inventar juntos una variante.','Si comparte el juego y cuánto dura.']]]],
+en:[
+['🗣️ Speech and language therapy','Asking, imitating sounds and communicating with more confidence, with words, gestures or pictograms.','If they ask for nothing, lose words they had, or daily frustration from not being able to say things.',[
+['Animal sounds','Photos or toy animals you already have.','1) Show an animal and make its sound slowly. 2) Wait a few seconds looking at them. 3) Celebrate any attempt: sound, gesture or look. 4) Change animal.','Start: just listen and point. Next: imitate together. Challenge: they choose the animal and you imitate.','Whether they look, point, vocalize or laugh. Note which sounds come out.'],
+['Asking by choosing','Two things they like: water and juice, apple and biscuit.','1) Put both in sight, out of reach. 2) Ask “which one do you want?” and wait. 3) Give what they point at, look at or name. 4) Repeat the word warmly.','Start: choose between 2. Next: choose with a Talk pictogram. Challenge: ask with “I want…”.','How they ask: look, hand, pictogram or word.'],
+['Blowing bubbles','A glass of water and a straw, or bubble mix.','1) Blow first, slowly. 2) Invite them to blow with you. 3) Count the bubbles together. 4) Stop if they get tired.','Start: watch the bubbles. Next: blow together. Challenge: blow hard and soft in turns.','Breath control, imitation and wanting to repeat.']]],
+['😊 Emotions and psychology','Recognizing feelings and having a calm plan before a crisis.','If meltdowns are very frequent, they hurt themselves, or family tension stops everyone sleeping.',[
+['Faces in the mirror','A mirror and the Emotion memory faces.','1) Make a happy face and name it. 2) Invite them to copy it. 3) Try sad, angry and calm. 4) End with the calm face.','Start: just watch. Next: copy 2 faces. Challenge: they make the face and you name it.','Which emotions they recognize and which are hard.'],
+['Calm thermometer','Paper and colors: green, yellow and red.','1) Draw three zones: calm, nervous, crisis. 2) Ask “where are you?” pointing. 3) If yellow, offer headphones, water or a corner. 4) Review it when calm, not in crisis.','Start: point when calm. Next: warn at yellow. Challenge: they choose what helps.','Whether they warn before exploding and what brings them to green.'],
+['My calm box','A box with 3–4 calming things: plush, headphones, soft ball.','1) Choose together what goes inside. 2) Practice opening it when calm. 3) Keep it always in the same place. 4) In crisis, offer it with few words.','Start: explore the box. Next: fetch it with help. Challenge: fetch it alone when needed.','Which object they pick first and how long calming takes.']]],
+['✋ Sensory and occupational','Regulating the body: touching, squeezing, pouring and safe deep pressure.','If they reject almost all textures or foods, or seek strong crashes daily.',[
+['Dough and textures','Flour with water, rice in a bowl, sponges.','1) Touch first and describe: soft, rough. 2) Let them touch at their pace, never force. 3) Hide a small toy and find it. 4) Wash hands at the end.','Start: touch with a spoon. Next: with hands. Challenge: find objects with eyes closed.','Which textures they accept and which they reject.'],
+['Spoon pouring','Two bowls, rice or lentils and a spoon.','1) Move spoonfuls from one bowl to the other, slowly. 2) Count out loud. 3) Celebrate even if some spills. 4) Tidy up together.','Start: with a big cup. Next: with a spoon. Challenge: with tongs or a teaspoon.','Concentration, steadiness and patience.'],
+['Cushion pressure','Sofa cushions and a blanket.','1) Make a gentle cushion “sandwich”, never covering the face. 2) Ask “more or stop?” and respect the answer. 3) Only a few seconds each time. 4) End when they say so.','Start: a firm hug if accepted. Next: cushions on legs. Challenge: they ask “more” or “stop”.','Whether pressure calms or overwhelms. Never force.']]],
+['🤸 Motor skills','Balance, coordination and strength playing at home.','If they fall a lot, avoid moving, or lose skills they had.',[
+['Cushion circuit','Cushions on the floor and a chair to hold.','1) Put 4 cushions in a row. 2) Walk first, slowly. 3) Hold their hand if asked. 4) At the end, a small jump or clap.','Start: hand in hand. Next: alone, slowly. Challenge: carry a plush without dropping it.','Balance, fear or confidence stepping.'],
+['Pegs and pompoms','Clothespins and pompoms or caps in a bowl.','1) Pick a pompom with the peg and drop it in another bowl. 2) Take turns. 3) Count how many you have. 4) Put everything away at the end.','Start: with the hand. Next: big peg. Challenge: small peg, sorted by color.','Finger strength and eye-hand coordination.'],
+['Dance and freeze','Music they like, low volume.','1) Dance while it plays. 2) Pause the music: everyone freezes like statues. 3) Laugh together if they move. 4) Repeat 4–5 times.','Start: freeze with a visual cue. Next: freeze at the silence. Challenge: they control the pause.','Whether they hear the cue and stop their body.']]],
+['🧦 Autonomy at home','Dressing, washing and preparing their things step by step, with pride.','If at their age they need help with everything and make no progress in months.',[
+['Dressing step by step','Their clothes laid out in order on the bed.','1) Lay clothes in dressing order. 2) Say only the first step and wait. 3) Help only with what they cannot do. 4) Celebrate each item on.','Start: you dress, they push arms through. Next: they do half. Challenge: alone with clothes ready.','Which items they manage and where they get stuck.'],
+['Washing hands','Sink, soap and towel at their height.','1) Water. 2) Soap and rub counting to 10. 3) Rinse. 4) Dry and hang the towel. Always the same order.','Start: with your step-by-step guide. Next: alone with pictograms. Challenge: remember alone before eating.','Whether they remember the order unaided.'],
+['Packing the backpack','Their backpack and 3–4 school things.','1) Line the things up. 2) Name each one as it goes in. 3) Close the zip together. 4) Leave it by the door.','Start: pack 2 things. Next: pack everything with a visual list. Challenge: they make the list.','Memory, order and responsibility.']]],
+['🤝 Social skills','Turns, greetings and shared play following their interest.','If isolation is total or school asks for urgent social support.',[
+['Ball turns','A soft ball.','1) Sit facing each other. 2) Roll the ball saying “your turn”. 3) Wait for it to come back. 4) Celebrate each round trip.','Start: roll on the floor. Next: throw gently. Challenge: say the name when passing.','Whether they wait their turn and look at the other.'],
+['Greetings with pictograms','The Talk or My voice pictograms.','1) Practice “hello” and “thank you” playing at home. 2) Greet first. 3) Wait for their reply, gesture or voice. 4) Use it with familiar family.','Start: at home, playing. Next: with family. Challenge: at the shop or school.','Whether they greet without being asked.'],
+['Play following their interest','Their favorite toy or topic.','1) Sit nearby and watch what they do. 2) Imitate their play without changing it. 3) Add one small new thing and wait. 4) If accepted, continue together.','Start: play in parallel. Next: imitate and be imitated. Challenge: invent a variation together.','Whether they share the play and how long it lasts.']]]],
+pt:[
+['🗣️ Terapia da fala','Pedir, imitar sons e comunicar com mais confiança, com palavras, gestos ou pictogramas.','Se não pede nada, perde palavras que tinha ou a frustração por não conseguir dizer é diária.',[
+['Sons de animais','Fotos ou brinquedos de animais que já tenham.','1) Mostra um animal e faz o seu som devagar. 2) Espera uns segundos a olhar para ele. 3) Celebra qualquer tentativa: som, gesto ou olhar. 4) Muda de animal.','Começar: só ouvir e apontar. Avançar: imitar juntos. Desafio: ele escolhe o animal e tu imitas.','Se olha, aponta, vocaliza ou ri. Anota que sons saem.'],
+['Pedir escolhendo','Duas coisas de que goste: água e sumo, maçã e bolacha.','1) Põe as duas à vista, fora do alcance. 2) Pergunta «qual queres?» e espera. 3) Dá o que ele apontar, olhar ou nomear. 4) Repete a palavra com carinho.','Começar: escolher entre 2. Avançar: escolher com pictograma de Falar. Desafio: pedir com «quero…».','Como pede: olhar, mão, pictograma ou palavra.'],
+['Soprar bolhas','Um copo com água e uma palhinha, ou bolhas de sabão.','1) Sopra tu primeiro, devagar. 2) Convida-o a soprar contigo. 3) Contem as bolhas juntos. 4) Para se ele se cansar.','Começar: ver as bolhas. Avançar: soprar juntos. Desafio: soprar forte e fraco à vez.','Controlo do sopro, imitação e vontade de repetir.']]],
+['😊 Emoções e psicologia','Reconhecer o que sente e ter um plano de calma antes da crise.','Se as crises são muito frequentes, se magoa ou a família não dorme com a tensão.',[
+['Caras no espelho','Um espelho e as caras da Memória de emoções.','1) Faz cara alegre e nomeia-a. 2) Convida-o a copiá-la. 3) Prova triste, zangado e tranquilo. 4) Termina com a cara tranquila.','Começar: só olhar. Avançar: copiar 2 caras. Desafio: ele faz a cara e tu nomeias.','Que emoções reconhece e quais custam.'],
+['Termómetro de calma','Papel e cores: verde, amarelo e vermelho.','1) Desenha três zonas: tranquilo, nervoso, crise. 2) Pergunta «onde estás?» a apontar. 3) Se estiver no amarelo, oferece auscultadores, água ou cantinho. 4) Revejam em calma, não em crise.','Começar: apontar em calma. Avançar: avisar no amarelo. Desafio: ele escolhe o que ajuda.','Se avisa antes de explodir e o que o traz ao verde.'],
+['A minha caixa de calma','Uma caixa com 3–4 coisas que o acalmam: peluche, auscultadores, bola suave.','1) Escolham juntos o que vai dentro. 2) Pratiquem abri-la em calma. 3) Deixa-a sempre no mesmo sítio. 4) Em crise, oferece-a com poucas palavras.','Começar: explorar a caixa. Avançar: ir buscá-la com ajuda. Desafio: ir sozinho quando precisa.','Que objeto escolhe primeiro e quanto demora a acalmar.']]],
+['✋ Sensorial e ocupacional','Regular o corpo: tocar, apertar, trasvasar e sentir pressão segura.','Se rejeita quase todas as texturas ou comidas, ou procura choques fortes todos os dias.',[
+['Massas e texturas','Farinha com água, arroz numa tigela, esponjas.','1) Toca tu primeiro e descreve: suave, áspero. 2) Deixa-o tocar ao seu ritmo, sem forçar. 3) Esconde um brinquedo pequeno e procurem-no. 4) Lavem as mãos no fim.','Começar: tocar com uma colher. Avançar: com as mãos. Desafio: procurar objetos de olhos fechados.','Que texturas aceita e quais rejeita.'],
+['Trasvases com colher','Duas tigelas, arroz ou lentilhas e uma colher.','1) Passa colheradas de uma tigela para a outra, devagar. 2) Conta em voz alta. 3) Celebra mesmo que caia algo. 4) Arrumem juntos no fim.','Começar: com copo grande. Avançar: com colher. Desafio: com pinças ou colherinha.','Concentração, pulso e paciência.'],
+['Pressão de almofadas','Almofadas do sofá e uma manta.','1) Faz uma «sandes» suave de almofadas, sem tapar a cara. 2) Pergunta «mais ou paro?» e respeita a resposta. 3) Só uns segundos de cada vez. 4) Termina quando ele disser.','Começar: abraço forte se aceitar. Avançar: almofadas nas pernas. Desafio: ele pede «mais» ou «para».','Se a pressão acalma ou agobia. Nunca forçar.']]],
+['🤸 Motricidade','Equilíbrio, coordenação e força a brincar em casa.','Se cai muito, evita mexer-se ou perde habilidades que tinha.',[
+['Circuito de almofadas','Almofadas no chão e uma cadeira para se agarrar.','1) Põe 4 almofadas em fila. 2) Caminha tu primeiro devagar. 3) Dá-lhe a mão se ele pedir. 4) No fim, saltinho ou palmas.','Começar: de mão dada. Avançar: sozinho, devagar. Desafio: levar um peluche sem o deixar cair.','Equilíbrio, medo ou segurança ao pisar.'],
+['Molas e pompons','Molas da roupa e pompons ou tampas numa tigela.','1) Apanha um pompom com a mola e larga-o noutra tigela. 2) Façam à vez. 3) Contem quantos têm. 4) Guardem tudo na caixa no fim.','Começar: com a mão. Avançar: mola grande. Desafio: mola pequena e por cores.','Força dos dedos e coordenação olho-mão.'],
+['Dançar e parar','Música de que ele goste, baixinha.','1) Dancem enquanto toca. 2) Pausa a música: todos quietos como estátuas. 3) Ri-te com ele se se mexer. 4) Repete 4–5 vezes.','Começar: parar com ajuda visual. Avançar: parar no silêncio. Desafio: ele controla a pausa.','Se ouve o sinal e trava o corpo.']]],
+['🧦 Autonomia em casa','Vestir-se, lavar-se e preparar as suas coisas passo a passo, com orgulho.','Se na sua idade precisa de ajuda em tudo e não avança em meses.',[
+['Vestir-se passo a passo','A roupa dele posta em ordem sobre a cama.','1) Põe a roupa na ordem de vestir. 2) Diz só o primeiro passo e espera. 3) Ajuda só no que ele não conseguir. 4) Celebra cada peça vestida.','Começar: tu vestes, ele empurra os braços. Avançar: ele faz metade. Desafio: ele sozinho com a roupa preparada.','Que peças domina e onde fica preso.'],
+['Lavar as mãos','Lavatório, sabão e toalha à altura dele.','1) Água. 2) Sabão e esfregar a contar até 10. 3) Enxaguar. 4) Secar e pendurar a toalha. Sempre a mesma ordem.','Começar: com a tua guia passo a passo. Avançar: sozinho com pictogramas. Desafio: lembrar-se sozinho antes de comer.','Se lembra a ordem sem ajuda.'],
+['Preparar a mochila','A mochila dele e 3–4 coisas da escola.','1) Põe as coisas em fila. 2) Nomeiem cada uma ao guardar. 3) Fechem o fecho juntos. 4) Deixem-na junto à porta.','Começar: guardar 2 coisas. Avançar: guardar tudo com lista visual. Desafio: ele prepara a lista.','Memória, ordem e responsabilidade.']]],
+['🤝 Habilidades sociais','Turnos, saudações e brincadeira partilhada seguindo o interesse dele.','Se o isolamento é total ou a escola pede apoio social urgente.',[
+['Turnos com a bola','Uma bola suave.','1) Sentem-se frente a frente. 2) Rola a bola a dizer «a tua vez». 3) Espera que ela volte. 4) Celebra cada ida e volta.','Começar: rolar pelo chão. Avançar: atirar suave. Desafio: dizer o nome ao passar.','Se espera a sua vez e olha para o outro.'],
+['Saudações com pictogramas','Os pictogramas de Falar ou A minha voz.','1) Pratiquem «olá» e «obrigado» em casa a brincar. 2) Saúda tu primeiro. 3) Espera a resposta dele, gesto ou voz. 4) Usa com família conhecida.','Começar: em casa, a brincar. Avançar: com família. Desafio: na loja ou na escola.','Se saúda sem lhe pedirem.'],
+['Brincar seguindo o interesse dele','O brinquedo ou tema favorito dele.','1) Senta-te perto e vê o que ele faz. 2) Imita a brincadeira dele sem a mudar. 3) Acrescenta uma coisinha nova e espera. 4) Se ele aceitar, continuem juntos.','Começar: brincar em paralelo. Avançar: imitar e ser imitado. Desafio: inventar juntos uma variante.','Se partilha a brincadeira e quanto dura.']]]],
+fr:[
+['🗣️ Orthophonie','Demander, imiter des sons et communiquer avec plus de confiance, avec des mots, des gestes ou des pictogrammes.','S’il ne demande rien, perd des mots qu’il avait, ou si la frustration de ne pas pouvoir dire est quotidienne.',[
+['Sons d’animaux','Photos ou jouets d’animaux que vous avez déjà.','1) Montre un animal et fais son son lentement. 2) Attends quelques secondes en le regardant. 3) Célèbre tout essai : son, geste ou regard. 4) Change d’animal.','Commencer : écouter et montrer. Avancer : imiter ensemble. Défi : il choisit l’animal et tu imites.','S’il regarde, montre, vocalise ou rit. Note quels sons sortent.'],
+['Demander en choisissant','Deux choses qu’il aime : eau et jus, pomme et biscuit.','1) Mets les deux en vue, hors de portée. 2) Demande « lequel veux-tu ? » et attends. 3) Donne ce qu’il montre, regarde ou nomme. 4) Répète le mot avec tendresse.','Commencer : choisir entre 2. Avancer : choisir avec un pictogramme Parler. Défi : demander avec « je veux… ».','Comment il demande : regard, main, pictogramme ou mot.'],
+['Souffler des bulles','Un verre d’eau et une paille, ou des bulles de savon.','1) Souffle d’abord, lentement. 2) Invite-le à souffler avec toi. 3) Comptez les bulles ensemble. 4) Arrête s’il fatigue.','Commencer : regarder les bulles. Avancer : souffler ensemble. Défi : souffler fort et doucement à tour de rôle.','Contrôle du souffle, imitation et envie de recommencer.']]],
+['😊 Émotions et psychologie','Reconnaître ce qu’il ressent et avoir un plan de calme avant la crise.','Si les crises sont très fréquentes, s’il se fait mal, ou si la tension empêche la famille de dormir.',[
+['Visages dans le miroir','Un miroir et les visages de la Mémoire des émotions.','1) Fais un visage joyeux et nomme-le. 2) Invite-le à le copier. 3) Essaie triste, en colère et calme. 4) Termine par le visage calme.','Commencer : regarder seulement. Avancer : copier 2 visages. Défi : il fait le visage et tu le nommes.','Quelles émotions il reconnaît et lesquelles sont difficiles.'],
+['Thermomètre de calme','Papier et couleurs : vert, jaune et rouge.','1) Dessine trois zones : calme, nerveux, crise. 2) Demande « où es-tu ? » en montrant. 3) Si jaune, propose casque, eau ou coin calme. 4) Revoyez-le au calme, pas en crise.','Commencer : montrer au calme. Avancer : prévenir au jaune. Défi : il choisit ce qui l’aide.','S’il prévient avant d’exploser et ce qui le ramène au vert.'],
+['Ma boîte de calme','Une boîte avec 3–4 choses qui le calment : peluche, casque, balle douce.','1) Choisissez ensemble ce qui va dedans. 2) Entraînez-vous à l’ouvrir au calme. 3) Laisse-la toujours au même endroit. 4) En crise, propose-la avec peu de mots.','Commencer : explorer la boîte. Avancer : aller la chercher avec aide. Défi : y aller seul quand il en a besoin.','Quel objet il choisit d’abord et combien de temps pour se calmer.']]],
+['✋ Sensoriel et ergothérapie','Réguler le corps : toucher, serrer, transvaser et pression profonde en sécurité.','S’il refuse presque toutes les textures ou aliments, ou cherche des chocs forts chaque jour.',[
+['Pâtes et textures','Farine avec eau, riz dans un bol, éponges.','1) Touche d’abord et décris : doux, rugueux. 2) Laisse-le toucher à son rythme, sans forcer. 3) Cache un petit jouet et cherchez-le. 4) Lavez-vous les mains à la fin.','Commencer : toucher avec une cuillère. Avancer : avec les mains. Défi : chercher des objets les yeux fermés.','Quelles textures il accepte et lesquelles il refuse.'],
+['Transvaser à la cuillère','Deux bols, riz ou lentilles et une cuillère.','1) Passe des cuillerées d’un bol à l’autre, lentement. 2) Compte à voix haute. 3) Célèbre même si un peu tombe. 4) Rangez ensemble à la fin.','Commencer : avec un grand verre. Avancer : avec une cuillère. Défi : avec des pinces ou une petite cuillère.','Concentration, précision et patience.'],
+['Pression de coussins','Coussins du canapé et une couverture.','1) Fais un « sandwich » doux de coussins, sans couvrir le visage. 2) Demande « encore ou j’arrête ? » et respecte sa réponse. 3) Quelques secondes seulement. 4) Termine quand il le dit.','Commencer : câlin fort s’il l’accepte. Avancer : coussins sur les jambes. Défi : il demande « encore » ou « stop ».','Si la pression le calme ou le submerge. Ne jamais forcer.']]],
+['🤸 Motricité','Équilibre, coordination et force en jouant à la maison.','S’il tombe beaucoup, évite de bouger, ou perd des capacités qu’il avait.',[
+['Circuit de coussins','Coussins au sol et une chaise pour se tenir.','1) Mets 4 coussins en file. 2) Marche d’abord, lentement. 3) Donne-lui la main s’il la demande. 4) À la fin, petit saut ou applaudissement.','Commencer : main dans la main. Avancer : seul, lentement. Défi : porter une peluche sans la faire tomber.','Équilibre, peur ou assurance en marchant.'],
+['Pinces et pompons','Pinces à linge et pompons ou bouchons dans un bol.','1) Prends un pompon avec la pince et lâche-le dans un autre bol. 2) Faites à tour de rôle. 3) Comptez combien vous en avez. 4) Rangez tout dans la boîte à la fin.','Commencer : avec la main. Avancer : grande pince. Défi : petite pince et par couleurs.','Force des doigts et coordination œil-main.'],
+['Danser et s’arrêter','Musique qu’il aime, doucement.','1) Dansez pendant qu’elle joue. 2) Mets pause : tous immobiles comme des statues. 3) Ris avec lui s’il bouge. 4) Répète 4–5 fois.','Commencer : s’arrêter avec aide visuelle. Avancer : s’arrêter au silence. Défi : il contrôle la pause.','S’il entend le signal et freine son corps.']]],
+['🧦 Autonomie à la maison','S’habiller, se laver et préparer ses affaires pas à pas, avec fierté.','Si à son âge il a besoin d’aide pour tout et ne progresse pas en des mois.',[
+['S’habiller pas à pas','Ses vêtements posés en ordre sur le lit.','1) Mets les vêtements dans l’ordre. 2) Dis seulement la première étape et attends. 3) Aide seulement pour ce qu’il ne peut pas. 4) Célèbre chaque vêtement mis.','Commencer : tu habilles, il pousse les bras. Avancer : il fait la moitié. Défi : seul avec les vêtements prêts.','Quels vêtements il maîtrise et où il bloque.'],
+['Se laver les mains','Lavabo, savon et serviette à sa hauteur.','1) Eau. 2) Savon et frotter en comptant jusqu’à 10. 3) Rincer. 4) Sécher et accrocher la serviette. Toujours le même ordre.','Commencer : avec ton guide pas à pas. Avancer : seul avec pictogrammes. Défi : s’en souvenir seul avant de manger.','S’il retient l’ordre sans aide.'],
+['Préparer le sac','Son sac et 3–4 affaires d’école.','1) Mets les affaires en file. 2) Nommez chacune en la rangeant. 3) Fermez la fermeture ensemble. 4) Laissez-le près de la porte.','Commencer : ranger 2 choses. Avancer : tout ranger avec liste visuelle. Défi : il prépare la liste.','Mémoire, ordre et responsabilité.']]],
+['🤝 Habiletés sociales','Tours, salutations et jeu partagé en suivant son intérêt.','Si l’isolement est total ou si l’école demande un soutien social urgent.',[
+['Tours avec la balle','Une balle douce.','1) Asseyez-vous face à face. 2) Fais rouler la balle en disant « à ton tour ». 3) Attends qu’elle revienne. 4) Célèbre chaque aller-retour.','Commencer : rouler au sol. Avancer : lancer doucement. Défi : dire le prénom en passant.','S’il attend son tour et regarde l’autre.'],
+['Salutations avec pictogrammes','Les pictogrammes Parler ou Ma voix.','1) Entraînez « bonjour » et « merci » en jouant à la maison. 2) Salue d’abord. 3) Attends sa réponse, geste ou voix. 4) Utilisez-le avec la famille connue.','Commencer : à la maison, en jouant. Avancer : avec la famille. Défi : au magasin ou à l’école.','S’il salue sans qu’on le lui demande.'],
+['Jouer en suivant son intérêt','Son jouet ou sujet préféré.','1) Assieds-toi près et regarde ce qu’il fait. 2) Imite son jeu sans le changer. 3) Ajoute une petite nouveauté et attends. 4) S’il l’accepte, continuez ensemble.','Commencer : jouer en parallèle. Avancer : imiter et être imité. Défi : inventer ensemble une variante.','S’il partage le jeu et combien de temps ça dure.']]]],
+it:[
+['🗣️ Logopedia','Chiedere, imitare suoni e comunicare con più fiducia, con parole, gesti o pittogrammi.','Se non chiede nulla, perde parole che aveva o la frustrazione di non poter dire è quotidiana.',[
+['Suoni di animali','Foto o giocattoli di animali che avete già.','1) Mostra un animale e fai il suo verso piano. 2) Aspetta qualche secondo guardandolo. 3) Celebra ogni tentativo: suono, gesto o sguardo. 4) Cambia animale.','Iniziare: ascoltare e indicare. Avanzare: imitare insieme. Sfida: lui sceglie l’animale e tu imiti.','Se guarda, indica, vocalizza o ride. Annota quali suoni escono.'],
+['Chiedere scegliendo','Due cose che gli piacciono: acqua e succo, mela e biscotto.','1) Metti entrambe in vista, fuori portata. 2) Chiedi «quale vuoi?» e aspetta. 3) Dagli ciò che indica, guarda o nomina. 4) Ripeti la parola con affetto.','Iniziare: scegliere tra 2. Avanzare: scegliere con un pittogramma Parlare. Sfida: chiedere con «voglio…».','Come chiede: sguardo, mano, pittogramma o parola.'],
+['Soffiare bolle','Un bicchiere d’acqua e una cannuccia, o bolle di sapone.','1) Soffia prima tu, piano. 2) Invitalo a soffiare con te. 3) Contate le bolle insieme. 4) Fermati se si stanca.','Iniziare: guardare le bolle. Avanzare: soffiare insieme. Sfida: soffiare forte e piano a turno.','Controllo del soffio, imitazione e voglia di ripetere.']]],
+['😊 Emozioni e psicologia','Riconoscere ciò che sente e avere un piano di calma prima della crisi.','Se le crisi sono molto frequenti, si fa male o la tensione impedisce alla famiglia di dormire.',[
+['Facce allo specchio','Uno specchio e le facce della Memoria delle emozioni.','1) Fai una faccia allegra e nominala. 2) Invitalo a copiarla. 3) Prova triste, arrabbiato e tranquillo. 4) Finisci con la faccia tranquilla.','Iniziare: guardare soltanto. Avanzare: copiare 2 facce. Sfida: lui fa la faccia e tu la nomini.','Quali emozioni riconosce e quali sono difficili.'],
+['Termometro della calma','Carta e colori: verde, giallo e rosso.','1) Disegna tre zone: tranquillo, nervoso, crisi. 2) Chiedi «dove sei?» indicando. 3) Se è giallo, offri cuffie, acqua o angolo tranquillo. 4) Rivedetelo in calma, non in crisi.','Iniziare: indicare in calma. Avanzare: avvisare al giallo. Sfida: lui sceglie cosa aiuta.','Se avvisa prima di esplodere e cosa lo riporta al verde.'],
+['La mia scatola della calma','Una scatola con 3–4 cose che lo calmano: peluche, cuffie, palla morbida.','1) Scegliete insieme cosa va dentro. 2) Esercitatevi ad aprirla in calma. 3) Lasciala sempre nello stesso posto. 4) In crisi, offrila con poche parole.','Iniziare: esplorare la scatola. Avanzare: andare a prenderla con aiuto. Sfida: andarci da solo quando serve.','Quale oggetto sceglie prima e quanto ci mette a calmarsi.']]],
+['✋ Sensoriale e occupazionale','Regolare il corpo: toccare, stringere, travasare e pressione profonda in sicurezza.','Se rifiuta quasi tutte le texture o i cibi, o cerca urti forti ogni giorno.',[
+['Paste e texture','Farina con acqua, riso in una ciotola, spugne.','1) Tocca prima tu e descrivi: morbido, ruvido. 2) Lascialo toccare al suo ritmo, senza forzare. 3) Nascondi un piccolo giocattolo e cercatelo. 4) Lavatevi le mani alla fine.','Iniziare: toccare con un cucchiaio. Avanzare: con le mani. Sfida: cercare oggetti a occhi chiusi.','Quali texture accetta e quali rifiuta.'],
+['Travasi con il cucchiaio','Due ciotole, riso o lenticchie e un cucchiaio.','1) Passa cucchiaiate da una ciotola all’altra, piano. 2) Conta ad alta voce. 3) Celebra anche se cade qualcosa. 4) Riordinate insieme alla fine.','Iniziare: con un bicchiere grande. Avanzare: con il cucchiaio. Sfida: con pinze o cucchiaino.','Concentrazione, precisione e pazienza.'],
+['Pressione di cuscini','Cuscini del divano e una coperta.','1) Fai un «panino» morbido di cuscini, senza coprire il viso. 2) Chiedi «ancora o mi fermo?» e rispetta la risposta. 3) Solo pochi secondi alla volta. 4) Finisci quando lo dice lui.','Iniziare: abbraccio forte se lo accetta. Avanzare: cuscini sulle gambe. Sfida: lui chiede «ancora» o «stop».','Se la pressione lo calma o lo agita. Mai forzare.']]],
+['🤸 Motricità','Equilibrio, coordinazione e forza giocando a casa.','Se cade molto, evita di muoversi o perde abilità che aveva.',[
+['Circuito di cuscini','Cuscini sul pavimento e una sedia per tenersi.','1) Metti 4 cuscini in fila. 2) Cammina prima tu, piano. 3) Dagli la mano se la chiede. 4) Alla fine, piccolo salto o applauso.','Iniziare: mano nella mano. Avanzare: da solo, piano. Sfida: portare un peluche senza farlo cadere.','Equilibrio, paura o sicurezza nel camminare.'],
+['Mollette e pompon','Mollette da bucato e pompon o tappi in una ciotola.','1) Prendi un pompon con la molletta e lascialo in un’altra ciotola. 2) Fate a turno. 3) Contate quanti ne avete. 4) Riponete tutto nella scatola alla fine.','Iniziare: con la mano. Avanzare: molletta grande. Sfida: molletta piccola e per colori.','Forza delle dita e coordinazione occhio-mano.'],
+['Ballare e fermarsi','Musica che gli piace, a basso volume.','1) Ballate mentre suona. 2) Metti in pausa: tutti fermi come statue. 3) Ridi con lui se si muove. 4) Ripeti 4–5 volte.','Iniziare: fermarsi con aiuto visivo. Avanzare: fermarsi al silenzio. Sfida: lui controlla la pausa.','Se sente il segnale e frena il corpo.']]],
+['🧦 Autonomia a casa','Vestirsi, lavarsi e preparare le sue cose passo dopo passo, con orgoglio.','Se alla sua età ha bisogno di aiuto in tutto e non progredisce da mesi.',[
+['Vestirsi passo dopo passo','I suoi vestiti messi in ordine sul letto.','1) Metti i vestiti in ordine. 2) Di’ solo il primo passo e aspetta. 3) Aiuta solo in ciò che non riesce. 4) Celebra ogni capo indossato.','Iniziare: tu vesti, lui spinge le braccia. Avanzare: lui fa metà. Sfida: da solo con i vestiti pronti.','Quali capi padroneggia e dove si blocca.'],
+['Lavarsi le mani','Lavandino, sapone e asciugamano alla sua altezza.','1) Acqua. 2) Sapone e strofinare contando fino a 10. 3) Risciacquare. 4) Asciugare e appendere l’asciugamano. Sempre lo stesso ordine.','Iniziare: con la tua guida passo passo. Avanzare: da solo con pittogrammi. Sfida: ricordarselo da solo prima di mangiare.','Se ricorda l’ordine senza aiuto.'],
+['Preparare lo zaino','Il suo zaino e 3–4 cose di scuola.','1) Metti le cose in fila. 2) Nominate ognuna mentre la riponete. 3) Chiudete la zip insieme. 4) Lasciatelo vicino alla porta.','Iniziare: riporre 2 cose. Avanzare: riporre tutto con lista visiva. Sfida: lui prepara la lista.','Memoria, ordine e responsabilità.']]],
+['🤝 Abilità sociali','Turni, saluti e gioco condiviso seguendo il suo interesse.','Se l’isolamento è totale o la scuola chiede un supporto sociale urgente.',[
+['Turni con la palla','Una palla morbida.','1) Sedetevi uno di fronte all’altro. 2) Fai rotolare la palla dicendo «tocca a te». 3) Aspetta che torni. 4) Celebra ogni andata e ritorno.','Iniziare: rotolare sul pavimento. Avanzare: lanciare piano. Sfida: dire il nome passandola.','Se aspetta il suo turno e guarda l’altro.'],
+['Saluti con pittogrammi','I pittogrammi Parlare o La mia voce.','1) Esercitate «ciao» e «grazie» giocando a casa. 2) Saluta prima tu. 3) Aspetta la sua risposta, gesto o voce. 4) Usatelo con la famiglia conosciuta.','Iniziare: a casa, giocando. Avanzare: con la famiglia. Sfida: al negozio o a scuola.','Se saluta senza che glielo chiedano.'],
+['Giocare seguendo il suo interesse','Il suo giocattolo o tema preferito.','1) Siediti vicino e guarda cosa fa. 2) Imita il suo gioco senza cambiarlo. 3) Aggiungi una piccola novità e aspetta. 4) Se la accetta, continuate insieme.','Iniziare: giocare in parallelo. Avanzare: imitare ed essere imitato. Sfida: inventare insieme una variante.','Se condivide il gioco e quanto dura.']]]]};
+function terapiasHTML(){
+  const T2=TER_T[L()]||TER_T.es, areas=TERAPIAS[L()]||TERAPIAS.es;
+  if(!S.terapiaLog) S.terapiaLog={};
+  let h='<div class="card"><p>'+esc(T2.intro)+'</p></div>';
+  areas.forEach((ar,ai)=>{
+    h+='<div class="card"><h3 style="text-align:left">'+esc(ar[0])+'</h3>'
+      +'<p><b>'+esc(T2.para)+':</b> '+esc(ar[1])+'</p>'
+      +'<button class="bigbtn soft" data-clip="terapia:'+Math.min(ai,3)+'">'+esc(t('listen'))+'</button>';
+    ar[3].forEach((ac,ci)=>{
+      const key=ai+'-'+ci, log=S.terapiaLog[key]||'';
+      h+='<details style="margin-top:14px;border-top:1.5px solid var(--line);padding-top:10px">'
+        +'<summary style="font-weight:900;cursor:pointer;padding:8px 0">'+esc(ac[0])+'</summary>'
+        +'<p><b>'+esc(T2.mat)+':</b> '+esc(ac[1])+'</p>'
+        +'<p><b>'+esc(T2.steps)+' (5–10 min):</b> '+esc(ac[2])+'</p>'
+        +'<p><b>'+esc(T2.levels)+':</b> '+esc(ac[3])+'</p>'
+        +'<p><b>'+esc(T2.watch)+':</b> '+esc(ac[4])+'</p>'
+        +'<p style="margin-bottom:6px"><b>'+esc(T2.log)+':</b></p>'
+        +'<div class="seg">'
+        +[['did',T2.did],['hard',T2.hard],['liked',T2.liked]].map(o=>'<button data-terlog="'+key+':'+o[0]+'" aria-pressed="'+(log===o[0])+'"'+(log===o[0]?' class="on"':'')+'>'+esc(o[1])+'</button>').join('')
+        +'</div></details>';
+    });
+    h+='<p class="muted" style="margin-top:12px">🩺 <b>'+esc(T2.pro)+':</b> '+esc(ar[2])+'</p></div>';
+  });
+  return h;
+}
+
 function learnCards(cat, items){
   return items.map((it,i)=>'<div class="card"><h3 style="text-align:left">'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p>'
     + '<button class="bigbtn soft" data-clip="'+cat+':'+i+'">'+esc(t('listen'))+'</button></div>').join('');
@@ -1041,7 +1204,7 @@ function pageAprender(){
     + voiceSegHTML()
     + '<div class="card center"><h3>🎧 '+esc(t('storybook'))+'</h3><p class="muted">'+esc(t('audiobookBy'))+'</p>'
     + '<audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>'
-    + '<h3>🧩 '+esc(t('therapies'))+'</h3>' + learnCards('terapia', LEARN.therapies[L()])
+    + '<h3>🧩 '+esc(t('therapies'))+'</h3>' + terapiasHTML()
     + '<h3>🏫 '+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
     + '<h3>💛 '+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
     + '<div class="card center"><h3>🎮 '+esc(t('games'))+'</h3><p class="muted">'+esc(gt('memory'))+'</p>'
@@ -1216,7 +1379,7 @@ rutinas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 aprender:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
 padres:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.7 5.4 4.8"/></svg>'};
 const NAV = [['inicio','🏠'],['hablar','💬'],['calma','🌿'],['rutinas','☀️'],['aprender','📚'],['padres','👨‍👩‍👧']];
-function go(p){ page = p; if(p==='mivoz'){ mivozCat=null; } closeDrawer(); render(); window.scrollTo(0,0); if(p==='mivoz') speakMivozClip(37); }
+function go(p){ if(S.settings.mode==='kid'&&p==='padres') p='inicio'; page = p; if(p==='mivoz'){ mivozCat=null; } closeDrawer(); render(); window.scrollTo(0,0); if(p==='mivoz') speakMivozClip(37); }
 function closeDrawer(){
   document.getElementById('drawer').classList.remove('open');
   document.getElementById('scrim').classList.remove('open');
@@ -1232,7 +1395,7 @@ function render(){
   document.getElementById('brandSection').textContent = t('nav')[page] || t('nav').inicio;
   document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
   document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
-  document.getElementById('drawerNav').innerHTML = NAV.map(n=>
+  document.getElementById('drawerNav').innerHTML = NAV.filter(n=>!(S.settings.mode==='kid'&&n[0]==='padres')).map(n=>
     '<button data-go="'+n[0]+'">'+n[1]+' '+esc(t('nav')[n[0]])+'</button>').join('');
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
     '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
@@ -1266,9 +1429,6 @@ function bindPage(main){
 
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
   main.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click', ()=>toggleCalmMusic(b.dataset.music)));
-  main.querySelectorAll('[data-musicfav]').forEach(b=>b.addEventListener('click', ()=>{
-    S.calmMusicFav = S.calmMusicFav===b.dataset.musicfav ? '' : b.dataset.musicfav; save(); render();
-  }));
   on('musicStop','click', stopCalmMusic);
   main.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click', ()=>{
     const k=b.dataset.acc; S.settings[k]=!S.settings[k]; save(); render();
@@ -1392,6 +1552,10 @@ function bindPage(main){
   main.querySelectorAll('[data-clip]').forEach(b=>b.addEventListener('click', ()=>{
     const c = b.dataset.clip.split(':'); speakClip(c[0], +c[1], '');
   }));
+  main.querySelectorAll('[data-terlog]').forEach(b=>b.addEventListener('click', ()=>{
+    const c=b.dataset.terlog.split(':'); if(!S.terapiaLog) S.terapiaLog={};
+    S.terapiaLog[c[0]] = S.terapiaLog[c[0]]===c[1] ? '' : c[1]; save(); render();
+  }));
   on('memStart','click', startMemory);
   on('puzShuffle','click', startPuzzle);
   on('wsRestart','click', startWordSearch);
@@ -1462,7 +1626,7 @@ function bindPage(main){
   });
   on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; render(); });
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
-    S.settings.mode = b.dataset.mode; save(); render();
+    S.settings.mode = b.dataset.mode; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; render();
   }));
   on('switchUserBtn','click', ()=>{
     const inp = document.getElementById('newUser');
@@ -1727,7 +1891,7 @@ document.getElementById('calmQuick').addEventListener('click', ()=>go('calma'));
 document.getElementById('drawerLegal').addEventListener('click', ()=>go('legal'));
 document.getElementById('drawerSite').addEventListener('click', ()=>window.open('https://okapizo.com','_blank'));
 document.getElementById('drawerKid').addEventListener('click', ()=>{
-  S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); closeDrawer(); render();
+  S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; closeDrawer(); render();
 });
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; });
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
