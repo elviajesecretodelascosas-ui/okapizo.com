@@ -168,6 +168,11 @@ section.page.on{display:block}
 }
 .pic .emo{display:block;font-size:2.3rem;margin-bottom:4px}
 .pic:active{transform:scale(.96)}
+.searchbox{position:relative;margin:10px 0 4px}
+.searchbox input{margin:0;padding:16px 56px 16px 18px;font-size:1.2rem;font-weight:700;border:3px solid var(--gold);border-radius:18px;background:#fff}
+.searchbox input:focus{outline:3px solid var(--blue-deep);outline-offset:2px}
+.searchclear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;border-radius:50%;background:var(--gold-pale);font-size:1.25rem;font-weight:900;color:#6b4a00}
+.noresults{text-align:center;font-weight:800;color:var(--blue-deep);background:#fff;border-radius:18px;padding:18px;margin:12px 0}
 .built{
   min-height:64px;background:#fff;border:2px dashed var(--gold);border-radius:18px;
   padding:12px;font-size:1.3rem;font-weight:700;text-align:center;color:var(--blue-deep);
@@ -822,8 +827,12 @@ function pageMivoz(){
     +'<div class="seg" style="margin:10px 0"><button data-mvvoice="nina" class="'+(S.mivozVoice!=='nino'?'on':'')+'">👧 '+esc(T2.girl)+'</button>'
     +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'">👦 '+esc(T2.boy)+'</button></div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
-    +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>';
-  if(mivozCat===null){
+    +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>'
+    + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
+    + '<div id="mvResults" style="display:none"><div class="mvgrid">'
+    + [...new Map(MIVOZ_ITEMS.map(it=>[it.clip[1]+'|'+it.label.es,it])).values()].map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" data-words="'+esc(normTxt((it.label[L()]||'')+' '+(it.say[L()]||'')))+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,#2f7fc4,#2f7fc4cc)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>').join('')
+    + '</div><p class="noresults" id="mvNoResults" role="status" style="display:none">'+esc(srt().none)+'</p></div>';
+  if(mivozCat===null){ h+='<div id="mvHome">';
     const favs=(S.mivozFavs||[]).map(mivozItem).filter(Boolean);
     if(favs.length){
       h+='<h3>⭐ '+esc(T2.favs)+'</h3><div class="mvgrid">'
@@ -832,7 +841,7 @@ function pageMivoz(){
     }
     h+='<div class="mvgrid mvgrid2">'+T2.cats.map((c,i)=>
       '<button class="mvbtn mvcat" data-mvcat="'+i+'" aria-label="'+esc(c)+'" style="background:linear-gradient(180deg,'+MIVOZ_COLORS[i]+','+MIVOZ_COLORS[i]+'cc)"><span class="emo">'+T2.catEmo[i]+'</span>'+esc(c)+'</button>').join('')
-      +'</div>';
+      +'</div></div>';
   } else {
     const list=MIVOZ_ITEMS.filter(x=>x.cat===mivozCat);
     const color=mivozCat==='dolor'?MIVOZ_COLORS[0]:MIVOZ_COLORS[mivozCat];
@@ -850,6 +859,14 @@ function pageMivoz(){
   return h;
 }
 function bindMivoz(main){
+  bindSearch('mvSearch', q=>{
+    const res=document.getElementById('mvResults'), home=document.getElementById('mvHome');
+    if(res) res.style.display=q?'block':'none';
+    if(home) home.style.display=q?'none':'';
+    let shown=0;
+    document.querySelectorAll('#mvResults [data-mvitem]').forEach(b=>{ const ok=matchSearch(b.dataset.words,q); b.style.display=ok?'':'none'; if(ok) shown++; });
+    const nr=document.getElementById('mvNoResults'); if(nr) nr.style.display=(q&&!shown)?'block':'none';
+  });
   main.querySelectorAll('[data-mvcat]').forEach(b=>b.addEventListener('click',()=>{ mivozCat=+b.dataset.mvcat; render(); }));
   main.querySelectorAll('[data-mvitem]').forEach(b=>b.addEventListener('click',()=>{
     const it=mivozItem(+b.dataset.mvitem); if(!it) return;
@@ -920,20 +937,52 @@ function pageInicio(){
 }
 
 const PICTO_SHEET={"es": ["Pictogramas OKAPIZO", "Descargar la lámina", [["📖", "Leer", "Quiero leer"], ["🎧", "Escuchar", "Quiero escuchar"], ["🎮", "Jugar", "Quiero jugar"], ["🌿", "Respirar", "Necesito calma"], ["🆘", "Ayuda", "Necesito ayuda"], ["✋", "Esperar", "Espero mi turno"], ["✅", "Sí", "Sí, quiero"], ["💛", "Gracias", "Gracias"]]], "en": ["OKAPIZO pictograms", "Download the sheet", [["📖", "Read", "I want to read"], ["🎧", "Listen", "I want to listen"], ["🎮", "Play", "I want to play"], ["🌿", "Breathe", "I need calm"], ["🆘", "Help", "I need help"], ["✋", "Wait", "I wait my turn"], ["✅", "Yes", "Yes, I want"], ["💛", "Thank you", "Thank you"]]], "pt": ["Pictogramas OKAPIZO", "Descarregar a folha", [["📖", "Ler", "Quero ler"], ["🎧", "Ouvir", "Quero ouvir"], ["🎮", "Brincar", "Quero brincar"], ["🌿", "Respirar", "Preciso de calma"], ["🆘", "Ajuda", "Preciso de ajuda"], ["✋", "Esperar", "Espero a minha vez"], ["✅", "Sim", "Sim, quero"], ["💛", "Obrigado", "Obrigado"]]], "fr": ["Pictogrammes OKAPIZO", "Télécharger la planche", [["📖", "Lire", "Je veux lire"], ["🎧", "Écouter", "Je veux écouter"], ["🎮", "Jouer", "Je veux jouer"], ["🌿", "Respirer", "J’ai besoin de calme"], ["🆘", "Aide", "J’ai besoin d’aide"], ["✋", "Attendre", "J’attends mon tour"], ["✅", "Oui", "Oui, je veux"], ["💛", "Merci", "Merci"]]], "it": ["Pittogrammi OKAPIZO", "Scarica la scheda", [["📖", "Leggere", "Voglio leggere"], ["🎧", "Ascoltare", "Voglio ascoltare"], ["🎮", "Giocare", "Voglio giocare"], ["🌿", "Respirare", "Ho bisogno di calma"], ["🆘", "Aiuto", "Ho bisogno di aiuto"], ["✋", "Aspettare", "Aspetto il mio turno"], ["✅", "Sì", "Sì, voglio"], ["💛", "Grazie", "Grazie"]]]};
+const SEARCH_T={
+ es:{label:'🔍 Buscar una palabra o frase',ph:'Escribe las primeras letras: ag, qui, ayud…',clear:'Limpiar búsqueda',none:'No encontramos eso 💛 Prueba con las primeras letras, por ejemplo: ag, qui, ayud.',results:'Resultados de la búsqueda'},
+ en:{label:'🔍 Search a word or phrase',ph:'Type the first letters: wa, wan, hel…',clear:'Clear search',none:'We cannot find that 💛 Try the first letters, for example: wa, wan, hel.',results:'Search results'},
+ pt:{label:'🔍 Procurar uma palavra ou frase',ph:'Escreve as primeiras letras: ag, que, ajud…',clear:'Limpar pesquisa',none:'Não encontrámos isso 💛 Tenta as primeiras letras, por exemplo: ag, que, ajud.',results:'Resultados da pesquisa'},
+ fr:{label:'🔍 Chercher un mot ou une phrase',ph:'Écris les premières lettres : ea, veu, aid…',clear:'Effacer la recherche',none:'On ne trouve pas ça 💛 Essaie les premières lettres, par exemple : ea, veu, aid.',results:'Résultats de la recherche'},
+ it:{label:'🔍 Cerca una parola o frase',ph:'Scrivi le prime lettere: acq, vog, aiu…',clear:'Cancella ricerca',none:'Non lo troviamo 💛 Prova con le prime lettere, per esempio: acq, vog, aiu.',results:'Risultati della ricerca'}
+};
+function srt(){ return SEARCH_T[L()]||SEARCH_T.es; }
+function normTxt(x){ return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function matchSearch(words,q){
+  if(!q) return true;
+  const ws=normTxt(words).split(' ').filter(Boolean);
+  return q.split(' ').filter(Boolean).every(tok=>ws.some(w=>w.startsWith(tok)));
+}
+function searchBoxHTML(id){
+  const q=srt();
+  return '<label for="'+id+'" style="font-weight:900;color:var(--blue-deep)">'+esc(q.label)+'</label>'
+    +'<div class="searchbox"><input id="'+id+'" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="'+esc(q.ph)+'" aria-label="'+esc(q.label)+'">'
+    +'<button type="button" class="searchclear" id="'+id+'Clear" aria-label="'+esc(q.clear)+'" style="display:none">✕</button></div>';
+}
+function bindSearch(inputId, apply){
+  const inp=document.getElementById(inputId); if(!inp) return;
+  const clr=document.getElementById(inputId+'Clear');
+  const run=()=>{ const q=normTxt(inp.value); if(clr) clr.style.display=q?'block':'none'; apply(q); };
+  inp.addEventListener('input',run);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault();
+    const vis=[...document.querySelectorAll('[data-pic]')].filter(b=>b.style.display!=='none');
+    if(normTxt(inp.value) && vis.length===1) vis[0].click(); }});
+  if(clr) clr.addEventListener('click',()=>{ inp.value=''; run(); inp.focus(); });
+}
 function pageHablar(){
-  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" aria-label="'+esc(p.w[L()])+'" style="background:linear-gradient(180deg,'+p.color+','+p.color+'cc)"><span class="emo">'+p.emo+'</span>'+esc(p.w[L()])+'</button>').join('');
+  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-words="'+esc(normTxt(p.w[L()]))+'" aria-label="'+esc(p.w[L()])+'" style="background:linear-gradient(180deg,'+p.color+','+p.color+'cc)"><span class="emo">'+p.emo+'</span>'+esc(p.w[L()])+'</button>').join('');
   const favs = S.favorites.length
-    ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
+    ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : '<p class="muted center">—</p>';
   return '<section class="page on"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
     + '<p class="center" style="font-weight:900;color:var(--blue-deep)">'+esc(acct().talkLine)+'</p>'
+    + searchBoxHTML('picSearch')
     + voiceSegHTML()
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
     + '<button class="bigbtn soft" id="clearBuilt">'+esc(t('clear'))+'</button></div>'
     + '<button class="bigbtn gold" id="favBuilt">⭐ '+esc(t('addFav'))+'</button>'
-    + '<div class="picgrid" style="margin-top:14px">'+pics+'</div>'
-    + '<div class="card"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
+    + '<div class="picgrid" id="picGrid" style="margin-top:14px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
+    + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
+    + '<div class="card" id="favCard"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
     + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
     + '<div class="card center"><h3>🖼️ '+esc(PICTO_SHEET[L()][0])+'</h3>'
     + '<img src="pictogramas-okapizo.webp" alt="'+esc(PICTO_SHEET[L()][0])+'" style="max-width:100%;width:100%;border-radius:16px">'
@@ -1839,6 +1888,14 @@ function bindPage(main){
     const built = document.getElementById('built'); if(built) built.textContent = builtPhrase.join(' ');
     speakClip('picto', i, word);
   }));
+  bindSearch('picSearch', q=>{
+    let shown=0;
+    main.querySelectorAll('[data-pic]').forEach(b=>{ const ok=matchSearch(b.dataset.words,q); b.style.display=ok?'':'none'; if(ok) shown++; });
+    let favShown=0;
+    main.querySelectorAll('[data-fav]').forEach(b=>{ const ok=matchSearch(b.dataset.words,q); b.style.display=ok?'':'none'; if(ok) favShown++; });
+    const nr=document.getElementById('picNoResults'); if(nr) nr.style.display=(q&&!shown&&!favShown)?'block':'none';
+    const fc=document.getElementById('favCard'); if(fc) fc.style.display=(q&&!favShown)?'none':'';
+  });
   const builtGuide=()=>{ toast(BUILT_GUIDE[L()]||BUILT_GUIDE.es);
     const b=document.getElementById('built'); if(b && !builtPhrase.length) b.textContent=BUILT_GUIDE[L()]||BUILT_GUIDE.es; };
   on('sayBuilt','click', ()=>{ if(!builtIdx.length){ builtGuide(); return; }
