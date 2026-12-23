@@ -1095,14 +1095,14 @@ function homeTalkHTML(){
     const order=isFreq?freq.indexOf(i):100+i;
     return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+'background:linear-gradient(180deg,'+pic.color+','+pic.color+'cc)"><span class="emo" style="font-size:1.9rem">'+pic.emo+'</span>'+esc(pic.w[L()])+'</button>';
   }).join('');
-  return '<div class="card" id="homeTalk" style="border:3px solid #f7c948">'
+  return '<div class="card" id="homeTalk" style="border:1px solid var(--line)">'
     + '<h3 style="margin-top:0">'+esc(q.title)+'</h3>'
     + '<p class="center muted" style="margin-top:0">'+esc(q.hint)+'</p>'
     + searchBoxHTML('homePicSearch')
-    + '<div class="built" id="builtHome" style="min-height:52px;margin-top:10px">'+esc(builtPhrase.join(' '))+'</div>'
+    + '<div class="picgrid" id="homePicGrid" style="margin-top:12px;grid-template-columns:repeat(4,1fr);gap:8px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
+    + '<div class="built" id="builtHome" style="min-height:52px;margin-top:14px">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2" style="margin-top:10px"><button class="bigbtn" id="sayBuiltHome">'+esc(t('sayPhrase'))+'</button>'
     + '<button class="bigbtn soft" id="clearBuiltHome">'+esc(t('clear'))+'</button></div>'
-    + '<div class="picgrid" id="homePicGrid" style="margin-top:12px;grid-template-columns:repeat(4,1fr);gap:8px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
     + '<p class="noresults" id="homePicNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
     + '<button class="bigbtn gold" data-go="hablar" style="margin-top:12px">'+esc(q.open)+'</button></div>';
 }
@@ -1274,7 +1274,7 @@ function sosPersonalHTML(){
     if(lines) rows+='<p><b>🌈 '+esc(q.profileSays)+':</b></p>'+lines;
   }
   if(!rows) rows='<p class="muted">'+esc(q.noPersonal)+'</p>';
-  return '<div class="card" id="sosPersonal" style="border:3px solid #f7c948"><h3 style="margin-top:0">'+esc(q.personal)+'</h3>'
+  return '<div class="card" id="sosPersonal" style="border:1px solid var(--line)"><h3 style="margin-top:0">'+esc(q.personal)+'</h3>'
     + '<p class="muted">'+esc(q.personalSub)+'</p>'+rows+'</div>';
 }
 function pageSos(){
@@ -1493,9 +1493,7 @@ function pageHablar(){
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : '<p class="muted center">—</p>';
   return '<section class="page on"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
-    + '<p class="center" style="font-weight:900;color:var(--blue-deep)">'+esc(acct().talkLine)+'</p>'
     + searchBoxHTML('picSearch')
-    + voiceSegHTML()
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
     + '<button class="bigbtn soft" id="clearBuilt">'+esc(t('clear'))+'</button></div>'
@@ -1528,7 +1526,7 @@ function planSummaryHTML(){
     + '<button class="bigbtn gold" data-go="padres">'+esc(q.goParents)+'</button></div>';
   const helps=(cp.helps||[]).map(i=>q.helpsOpts[i]).filter(Boolean);
   if(cp.helpsText) helps.push(cp.helpsText);
-  return '<div class="card" style="border:3px solid #f7c948"><h3>💛 '+esc(q.yourPlan)+'</h3>'
+  return '<div class="card" style="border:1px solid var(--line)"><h3>💛 '+esc(q.yourPlan)+'</h3>'
     + (cp.signs?'<p><b>👀 '+esc(q.signs)+':</b> '+esc(cp.signs)+'</p>':'')
     + (helps.length?'<p><b>🌿 '+esc(q.helps)+':</b> '+esc(helps.join(' · '))+'</p>':'')
     + (cp.avoid?'<p><b>🚫 '+esc(q.avoid)+':</b> '+esc(cp.avoid)+'</p>':'')
@@ -1573,8 +1571,7 @@ function pageCalma(){
   const lastHelp = (lastWorked && lastWorked.worked)
     ? '<div class="card center"><h3>💛 '+esc(t('lastHelped'))+'</h3><p style="font-size:1.15rem;font-weight:700">'+esc(lastWorked.worked)+'</p></div>' : '';
   return '<section class="page on"><h2>🌿 '+esc(t('calmTitle'))+'</h2>'
-    + avatarHTML() + '<div class="bubble" id="bubble">'+esc(t('hello'))+'</div>'
-    + voiceSegHTML()
+    + avatarHTML()
     + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('crisisBtn'))+'</button>'
     + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
     + (crisisIdx>=0 ? planSummaryHTML() : '')
@@ -2016,7 +2013,6 @@ function bindFood(main){
 
 function pageAprender(){
   return '<section class="page on"><h2>📚 '+esc(t('learnTitle'))+'</h2>'
-    + voiceSegHTML()
     + '<div class="card center"><h3>🎧 '+esc(t('storybook'))+'</h3><p class="muted">'+esc(t('audiobookBy'))+'</p>'
     + '<audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>'
     + '<h3>'+esc(t('therapies'))+'</h3>' + terapiasHTML() + foodCardHTML()
