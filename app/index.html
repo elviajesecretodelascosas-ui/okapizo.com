@@ -1227,30 +1227,110 @@ function pageAprender(){
     + creditsHTML() + '</section>';
 }
 
+/* ===== Evaluación ampliada: fortalezas, plan semanal, preguntas y seguimiento ===== */
+const EVAL_X={
+es:{strengths:'💛 Primero, sus fortalezas',strength:'Esta área va bien: seguid disfrutándola y estimulándola jugando.',support:'Necesita apoyo con cariño y constancia.',priority:'Apoyo prioritario: empezad esta semana y comentadlo pronto con su profesional, sin alarmarse.',week:'🏠 Plan en casa esta semana',questions:'🩺 Preguntas listas para el médico',follow:'📈 Seguimiento',followHint:'Repetid la evaluación en 1–3 meses y comparad: lo importante es el camino, no un número.',vsPrev:'Comparado con la anterior',better:'ha bajado, buena señal 💛',same:'igual que antes',higher:'ha subido: más apoyo esta semana',missing:n=>'Faltan '+n+' preguntas por responder. Completa todas para ver el resultado 💛',answered:(a,b)=>'Respondidas '+a+' de '+b,
+plan:[
+['Usad Mi voz o Hablar 5 minutos al día para pedir agua, comida o abrazo.','Jugad a sonidos de animales en Terapias en casa → Logopedia.','Ofreced siempre 2 opciones y esperad su respuesta sin prisa.'],
+['Juego compartido corto siguiendo su interés, 10 minutos sin pantallas.','Turnos con la pelota en Terapias → Habilidades sociales.','Saludad con pictogramas en casa antes de salir.'],
+['Agenda visual del día en Rutinas, revisada cada mañana juntos.','Termómetro de calma y caja de calma en Terapias → Emociones.','Registrad en el diario qué funcionó tras cada crisis.'],
+['Rincón de calma listo: auriculares, cojín y ruido rosa o marrón bajito.','Masas y texturas en Terapias → Sensorial, a su ritmo.','Avisad antes de ruidos o cambios: «en 5 minutos salimos».'],
+['Un paso de autonomía al día: manos, vestirse o mochila, siempre igual.','Preparar la mochila juntos la noche anterior en Rutinas.','Celebrad cada paso logrado, aunque sea pequeño.']],
+qs:['¿Necesita valoración de logopedia y del lenguaje?','¿Cómo apoyamos las habilidades sociales en el colegio?','¿Qué plan de conducta y calma nos recomienda en casa?','¿Necesita terapia ocupacional e integración sensorial?','¿Qué autonomía podemos trabajar según su edad?'],
+qgen:['¿Qué señales debemos vigilar en los próximos meses?','¿Cuándo repetimos la valoración?']},
+en:{strengths:'💛 First, their strengths',strength:'This area is going well: keep enjoying and encouraging it through play.',support:'Needs support with love and consistency.',priority:'Priority support: start this week and mention it soon to their professional, without alarm.',week:'🏠 Home plan this week',questions:'🩺 Questions ready for the doctor',follow:'📈 Follow-up',followHint:'Repeat the assessment in 1–3 months and compare: the journey matters, not a number.',vsPrev:'Compared with the previous one',better:'went down, a good sign 💛',same:'same as before',higher:'went up: more support this week',missing:n=>n+' questions left to answer. Complete them all to see the result 💛',answered:(a,b)=>'Answered '+a+' of '+b,
+plan:[
+['Use My voice or Talk 5 minutes a day to ask for water, food or a hug.','Play animal sounds in Therapies at home → Speech.','Always offer 2 choices and wait for their answer, no rush.'],
+['Short shared play following their interest, 10 minutes without screens.','Ball turns in Therapies → Social skills.','Greet with pictograms at home before going out.'],
+['Visual day schedule in Routines, reviewed together each morning.','Calm thermometer and calm box in Therapies → Emotions.','Log in the diary what worked after each meltdown.'],
+['Calm corner ready: headphones, cushion and soft pink or brown noise.','Dough and textures in Therapies → Sensory, at their pace.','Warn before noises or changes: “we leave in 5 minutes”.'],
+['One autonomy step a day: hands, dressing or backpack, always the same.','Pack the backpack together the night before in Routines.','Celebrate every step achieved, however small.']],
+qs:['Do they need a speech and language assessment?','How do we support social skills at school?','What behavior and calm plan do you recommend at home?','Do they need occupational therapy and sensory integration?','What autonomy can we work on for their age?'],
+qgen:['What signs should we watch in the coming months?','When should we repeat the assessment?']},
+pt:{strengths:'💛 Primeiro, os pontos fortes dele',strength:'Esta área vai bem: continuem a desfrutar e a estimulá-la a brincar.',support:'Precisa de apoio com carinho e constância.',priority:'Apoio prioritário: comecem esta semana e falem em breve com o profissional dele, sem alarmes.',week:'🏠 Plano em casa esta semana',questions:'🩺 Perguntas prontas para o médico',follow:'📈 Seguimento',followHint:'Repitam a avaliação em 1–3 meses e comparem: o importante é o caminho, não um número.',vsPrev:'Comparado com a anterior',better:'desceu, bom sinal 💛',same:'igual a antes',higher:'subiu: mais apoio esta semana',missing:n=>'Faltam '+n+' perguntas por responder. Completa todas para ver o resultado 💛',answered:(a,b)=>'Respondidas '+a+' de '+b,
+plan:[
+['Usem A minha voz ou Falar 5 minutos por dia para pedir água, comida ou abraço.','Brinquem aos sons de animais em Terapias em casa → Terapia da fala.','Ofereçam sempre 2 opções e esperem a resposta sem pressa.'],
+['Brincadeira partilhada curta seguindo o interesse dele, 10 minutos sem ecrãs.','Turnos com a bola em Terapias → Habilidades sociais.','Saúdem com pictogramas em casa antes de sair.'],
+['Agenda visual do dia em Rotinas, revista juntos cada manhã.','Termómetro de calma e caixa de calma em Terapias → Emoções.','Registem no diário o que funcionou após cada crise.'],
+['Cantinho de calma pronto: auscultadores, almofada e ruído rosa ou castanho baixinho.','Massas e texturas em Terapias → Sensorial, ao ritmo dele.','Avisem antes de ruídos ou mudanças: «saímos em 5 minutos».'],
+['Um passo de autonomia por dia: mãos, vestir ou mochila, sempre igual.','Preparem a mochila juntos na noite anterior em Rotinas.','Celebrem cada passo conseguido, por pequeno que seja.']],
+qs:['Precisa de avaliação de terapia da fala e da linguagem?','Como apoiamos as habilidades sociais na escola?','Que plano de comportamento e calma nos recomenda em casa?','Precisa de terapia ocupacional e integração sensorial?','Que autonomia podemos trabalhar para a idade dele?'],
+qgen:['Que sinais devemos vigiar nos próximos meses?','Quando repetimos a avaliação?']},
+fr:{strengths:'💛 D’abord, ses forces',strength:'Ce domaine va bien : continuez à en profiter et à le stimuler en jouant.',support:'Il a besoin de soutien, avec tendresse et régularité.',priority:'Soutien prioritaire : commencez cette semaine et parlez-en bientôt à son professionnel, sans vous alarmer.',week:'🏠 Plan à la maison cette semaine',questions:'🩺 Questions prêtes pour le médecin',follow:'📈 Suivi',followHint:'Refaites l’évaluation dans 1–3 mois et comparez : c’est le chemin qui compte, pas un chiffre.',vsPrev:'Comparé à la précédente',better:'a baissé, bon signe 💛',same:'comme avant',higher:'a augmenté : plus de soutien cette semaine',missing:n=>'Il reste '+n+' questions. Réponds à toutes pour voir le résultat 💛',answered:(a,b)=>'Répondues '+a+' sur '+b,
+plan:[
+['Utilisez Ma voix ou Parler 5 minutes par jour pour demander eau, nourriture ou câlin.','Jouez aux sons d’animaux dans Thérapies à la maison → Orthophonie.','Proposez toujours 2 choix et attendez sa réponse, sans presse.'],
+['Jeu partagé court en suivant son intérêt, 10 minutes sans écrans.','Tours avec la balle dans Thérapies → Habiletés sociales.','Saluez avec des pictogrammes à la maison avant de sortir.'],
+['Planning visuel du jour dans Routines, revu ensemble chaque matin.','Thermomètre de calme et boîte de calme dans Thérapies → Émotions.','Notez dans le journal ce qui a marché après chaque crise.'],
+['Coin calme prêt : casque, coussin et bruit rose ou brun tout doux.','Pâtes et textures dans Thérapies → Sensoriel, à son rythme.','Prévenez avant les bruits ou changements : « on part dans 5 minutes ».'],
+['Une étape d’autonomie par jour : mains, s’habiller ou sac, toujours pareil.','Préparez le sac ensemble la veille dans Routines.','Célébrez chaque étape réussie, même petite.']],
+qs:['A-t-il besoin d’un bilan orthophonique et du langage ?','Comment soutenir les habiletés sociales à l’école ?','Quel plan de comportement et de calme recommandez-vous à la maison ?','A-t-il besoin d’ergothérapie et d’intégration sensorielle ?','Quelle autonomie travailler pour son âge ?'],
+qgen:['Quels signes surveiller dans les prochains mois ?','Quand refaire l’évaluation ?']},
+it:{strengths:'💛 Prima, i suoi punti di forza',strength:'Quest’area va bene: continuate a goderne e a stimolarla giocando.',support:'Ha bisogno di supporto con affetto e costanza.',priority:'Supporto prioritario: iniziate questa settimana e parlatene presto con il suo professionista, senza allarmarvi.',week:'🏠 Piano a casa questa settimana',questions:'🩺 Domande pronte per il medico',follow:'📈 Monitoraggio',followHint:'Ripetete la valutazione tra 1–3 mesi e confrontate: conta il percorso, non un numero.',vsPrev:'Rispetto alla precedente',better:'è sceso, buon segno 💛',same:'uguale a prima',higher:'è salito: più supporto questa settimana',missing:n=>'Mancano '+n+' domande. Completa tutte per vedere il risultato 💛',answered:(a,b)=>'Risposte '+a+' di '+b,
+plan:[
+['Usate La mia voce o Parlare 5 minuti al giorno per chiedere acqua, cibo o abbraccio.','Giocate ai suoni di animali in Terapie a casa → Logopedia.','Offrite sempre 2 scelte e aspettate la risposta, senza fretta.'],
+['Gioco condiviso breve seguendo il suo interesse, 10 minuti senza schermi.','Turni con la palla in Terapie → Abilità sociali.','Salutate con i pittogrammi a casa prima di uscire.'],
+['Agenda visiva del giorno in Routine, rivista insieme ogni mattina.','Termometro della calma e scatola della calma in Terapie → Emozioni.','Annotate nel diario cosa ha funzionato dopo ogni crisi.'],
+['Angolo calma pronto: cuffie, cuscino e rumore rosa o marrone piano.','Paste e texture in Terapie → Sensoriale, al suo ritmo.','Avvisate prima di rumori o cambiamenti: «usciamo tra 5 minuti».'],
+['Un passo di autonomia al giorno: mani, vestirsi o zaino, sempre uguale.','Preparate lo zaino insieme la sera prima in Routine.','Celebrate ogni passo riuscito, anche piccolo.']],
+qs:['Ha bisogno di una valutazione logopedica e del linguaggio?','Come supportiamo le abilità sociali a scuola?','Quale piano di comportamento e calma ci consiglia a casa?','Ha bisogno di terapia occupazionale e integrazione sensoriale?','Quale autonomia possiamo lavorare per la sua età?'],
+qgen:['Quali segnali dobbiamo osservare nei prossimi mesi?','Quando ripetiamo la valutazione?']}};
+let evalMsg='';
+function evalLevel(score,max){ const r=max?score/max:0; return r<=0.34?0:(r<=0.67?1:2); }
+
 function evalHTML(){
+  const X=EVAL_X[L()]||EVAL_X.es;
   let h = '<div class="card"><h3>📋 '+esc(t('evaluation'))+'</h3>'
     + '<div class="warn">⚠️ '+esc(t('evalWarn'))+'</div>';
   if(!evalAnswers){
     h += '<button class="bigbtn gold" id="evalStart">'+esc(t('evalStart'))+'</button>';
   } else if(!evalResult){
-    h += EVAL_Q.map((q,i)=>{
+    const done=evalAnswers.filter(a=>a!==null).length;
+    h += '<p class="center" style="font-weight:800">'+esc(X.answered(done,EVAL_Q.length))+'</p>'
+      + (evalMsg?'<div class="warn" role="alert">💛 '+esc(evalMsg)+'</div>':'')
+      + EVAL_Q.map((q,i)=>{
       const opts = [t('never'),t('sometimes'),t('often')].map((lbl,v)=>
-        '<button data-evalq="'+i+'" data-evalv="'+v+'" class="'+(evalAnswers[i]===v?'on':'')+'">'+esc(lbl)+'</button>').join('');
+        '<button data-evalq="'+i+'" data-evalv="'+v+'" class="'+(evalAnswers[i]===v?'on':'')+'" aria-pressed="'+(evalAnswers[i]===v)+'">'+esc(lbl)+'</button>').join('');
       return '<div class="qcard"><p>'+(i+1)+'. '+esc(q[1][L()])+'</p><div class="qopts">'+opts+'</div></div>';
     }).join('')
     + '<button class="bigbtn" id="evalFinish">'+esc(t('evalResult'))+'</button>';
   } else {
     const areas = EVAL_AREAS[L()];
+    const maxOf=a=>EVAL_Q.filter(q=>q[0]===a).length*2;
     h += '<p class="center" style="font-size:1.3rem;font-weight:900">'+esc(t('evalResult'))+': '+evalResult.total+' / 36</p>';
+    const order=evalResult.byArea.map((s,a)=>a).sort((a,b)=>(evalResult.byArea[a]/maxOf(a))-(evalResult.byArea[b]/maxOf(b)));
+    const strong=order.filter(a=>evalLevel(evalResult.byArea[a],maxOf(a))===0);
+    if(strong.length){
+      h += '<h3 style="text-align:left">'+esc(X.strengths)+'</h3>'
+        + strong.map(a=>'<p>💛 <b>'+esc(areas[a])+'</b> — '+esc(X.strength)+'</p>').join('');
+    }
     evalResult.byArea.forEach((score,a)=>{
-      const max = EVAL_Q.filter(q=>q[0]===a).length*2;
-      const adv = EVAL_ADVICE[L()][a];
-      h += '<h3 style="text-align:left">'+esc(areas[a])+' · '+score+'/'+max+'</h3>'
+      const max=maxOf(a), adv=EVAL_ADVICE[L()][a], lvl=evalLevel(score,max);
+      const lvlTxt=lvl===0?X.strength:(lvl===1?X.support:X.priority);
+      h += '<div style="margin-top:18px;border-top:1.5px solid var(--line);padding-top:12px">'
+        + '<h3 style="text-align:left;margin:0 0 6px">'+esc(areas[a])+' · '+score+'/'+max+'</h3>'
         + '<div class="bar"><i style="width:'+Math.round(score/max*100)+'%"></i></div>'
+        + '<p>'+esc(lvlTxt)+'</p>'
+        + '<p><b>'+esc(X.week)+':</b></p><ul style="margin:6px 0 10px;padding-left:22px">'
+        + X.plan[a].map(p=>'<li style="margin:6px 0">'+esc(p)+'</li>').join('')+'</ul>'
         + '<p><b>'+esc(t('atHome'))+':</b> '+esc(adv.home)+'</p>'
         + '<p><b>'+esc(t('withPro'))+':</b> '+esc(adv.pro)+'</p>'
-        + '<p><b>'+esc(t('atSchool'))+':</b> '+esc(adv.school)+'</p>';
+        + '<p><b>'+esc(t('atSchool'))+':</b> '+esc(adv.school)+'</p></div>';
     });
+    h += '<div class="seg" style="margin-top:16px">'
+      + '<button data-go="aprender">🧩 '+esc(t('therapies'))+'</button>'
+      + '<button data-go="rutinas">☀️ '+esc(t('nav').rutinas)+'</button>'
+      + '<button data-go="mivoz">🗣️ '+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'</button></div>';
+    h += '<h3 style="text-align:left;margin-top:22px">'+esc(X.questions)+'</h3><ul style="margin:6px 0 10px;padding-left:22px">'
+      + evalResult.byArea.map((s,a)=>evalLevel(s,maxOf(a))>0?'<li style="margin:6px 0">'+esc(X.qs[a])+'</li>':'').join('')
+      + X.qgen.map(q=>'<li style="margin:6px 0">'+esc(q)+'</li>').join('')+'</ul>';
+    const prev=S.evaluations.length?S.evaluations[S.evaluations.length-1]:null;
+    h += '<h3 style="text-align:left;margin-top:22px">'+esc(X.follow)+'</h3><p>'+esc(X.followHint)+'</p>';
+    if(prev && Array.isArray(prev.byArea)){
+      const diff=evalResult.total-prev.total;
+      h += '<p><b>'+esc(X.vsPrev)+' ('+esc(prev.date)+'):</b> '+prev.total+'/36 → '+evalResult.total+'/36 · '
+        + esc(diff<0?X.better:(diff>0?X.higher:X.same))+'</p>'
+        + '<p class="muted">'+evalResult.byArea.map((s,a)=>esc(areas[a])+' '+(prev.byArea[a]??'—')+'→'+s).join(' · ')+'</p>';
+    }
     h += '<h3>'+esc(t('whereHelp'))+'</h3><div class="warn">⚠️ '+esc(t('evalWarn'))+'</div>'
       + '<button class="bigbtn gold" id="saveEval">'+esc(t('saveEval'))+'</button>'
       + '<button class="bigbtn soft" id="copyEval">'+esc(t('copySummary'))+'</button>'
@@ -1260,6 +1340,7 @@ function evalHTML(){
     .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+e.total+'/36</div>').join('');
   return h + saved + '</div>';
 }
+
 
 
 /* ===== Accesibilidad y respaldo familiar ===== */
@@ -1598,10 +1679,12 @@ function bindPage(main){
   });
   on('evalStart','click', ()=>{ evalAnswers = Array(EVAL_Q.length).fill(null); evalResult=null; render(); });
   main.querySelectorAll('[data-evalq]').forEach(b=>b.addEventListener('click', ()=>{
-    evalAnswers[+b.dataset.evalq] = +b.dataset.evalv; render();
+    evalAnswers[+b.dataset.evalq] = +b.dataset.evalv; evalMsg=''; render();
   }));
   on('evalFinish','click', ()=>{
-    if(evalAnswers.some(a=>a===null)){ toast('—'); return; }
+    const missing=evalAnswers.filter(a=>a===null).length;
+    if(missing){ evalMsg=(EVAL_X[L()]||EVAL_X.es).missing(missing); render(); return; }
+    evalMsg='';
     const byArea = [0,0,0,0,0];
     EVAL_Q.forEach((q,i)=>{ byArea[q[0]] += evalAnswers[i]; });
     evalResult = {total:byArea.reduce((a,b)=>a+b,0), byArea:byArea};
@@ -1620,7 +1703,11 @@ function bindPage(main){
       const adv = EVAL_ADVICE[L()][a];
       txt += areas[a]+': '+score+'\n'+t('atHome')+': '+adv.home+'\n'+t('withPro')+': '+adv.pro+'\n'+t('atSchool')+': '+adv.school+'\n';
     });
-    txt += '\n'+t('evalWarn');
+    const X=EVAL_X[L()]||EVAL_X.es;
+    txt += '\n'+X.week+'\n';
+    evalResult.byArea.forEach((score,a)=>{ txt += areas[a]+': '+X.plan[a].join(' ')+'\n'; });
+    txt += '\n'+X.questions+'\n'+X.qs.join('\n')+'\n'+X.qgen.join('\n');
+    txt += '\n'+X.followHint+'\n'+t('evalWarn');
     if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(t('copied')));
     else toast(txt);
   });
