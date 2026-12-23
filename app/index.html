@@ -102,21 +102,21 @@ section.page.on{display:block}
   filter:drop-shadow(0 16px 26px rgba(160,110,20,.28));
   animation:breathe 3.8s ease-in-out infinite;
 }
-@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.018)}}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block;animation:look 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.008)}}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes look{0%,100%{transform:scale(1.06) translateX(0)}22%{transform:scale(1.06) translateX(-1.6%) rotate(-.6deg)}55%{transform:scale(1.06) translateX(1.6%) rotate(.6deg)}78%{transform:scale(1.06) translateY(-1%)}}
-.avatar .ear{position:absolute;width:24%;height:24%;top:2%;border-radius:50%;pointer-events:none;
+.avatar .ear{display:none;position:absolute;width:24%;height:24%;top:2%;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(247,201,72,.0) 55%,rgba(247,201,72,.35));animation:earwig 4.6s ease-in-out infinite}
 .avatar .ear.l{left:12%} .avatar .ear.r{right:8%;animation-delay:2.3s}
 @keyframes earwig{0%,100%{transform:rotate(0)}12%{transform:rotate(-7deg)}24%{transform:rotate(5deg)}36%{transform:rotate(0)}}
 .avatar .lid{
-  position:absolute;width:9%;height:0;background:#b06a3c;border-radius:50%;
+  display:none;position:absolute;width:9%;height:0;background:#b06a3c;border-radius:50%;
   top:41%;transition:height .09s ease;opacity:.95;z-index:3;
 }
 .avatar .lid.l{left:36%} .avatar .lid.r{left:57%}
 .avatar.blink .lid{height:5%}
 .avatar .mouth{
-  position:absolute;left:44%;top:62%;width:13%;height:3.5%;border-radius:50%;z-index:3;
+  display:none;position:absolute;left:44%;top:62%;width:13%;height:3.5%;border-radius:50%;z-index:3;
   background:rgba(90,40,30,0);transition:all .1s ease;
 }
 .avatar.talking .mouth{background:rgba(90,40,30,.5);animation:talk .32s ease-in-out infinite alternate}
@@ -130,7 +130,7 @@ section.page.on{display:block}
 .avatar.wave .paw{opacity:1;animation:wave 1.05s ease-in-out 3}
 @keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-26deg)}60%{transform:rotate(18deg)}}
 .avatar.laugh{animation:laugh .55s ease-in-out 3}
-@keyframes laugh{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-13px) rotate(-2.4deg)}70%{transform:translateY(-4px) rotate(2.4deg)}}
+@keyframes laugh{0%,100%{transform:rotate(0)}35%{transform:rotate(-1.2deg)}70%{transform:rotate(1.2deg)}}
 .heart{position:absolute;font-size:1.6rem;animation:rise 1.9s ease-out forwards;pointer-events:none;z-index:5}
 @keyframes rise{from{opacity:1;transform:translateY(0) scale(.7)}to{opacity:0;transform:translateY(-150px) scale(1.3) rotate(14deg)}}
 .bubble{
