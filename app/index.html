@@ -903,6 +903,31 @@ section.page{animation:none}
 .sosbtn{min-height:76px}
 .primary-actions .bigbtn{min-height:96px}
 }
+/* Pictogramas 3D cálidos comerciales, coherentes con avatares */
+.pic,.mvbtn{position:relative;overflow:hidden;border-radius:28px;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -10px 18px rgba(18,58,92,.10),0 14px 28px rgba(18,58,92,.18);
+ transition:transform .15s ease,box-shadow .15s ease}
+.pic::before,.mvbtn::before{content:"";position:absolute;inset:0 0 55% 0;border-radius:28px 28px 50% 50%;
+ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.pic:active,.mvbtn:active{transform:translateY(3px) scale(.985);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 10px rgba(18,58,92,.12),0 6px 14px rgba(18,58,92,.18)}
+.pic .emo,.mvbtn .emo{position:relative;z-index:1;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 32% 26%,#ffffff,#fff6e3 58%,#f3dfae);
+ border:2.5px solid rgba(255,255,255,.9);
+ box-shadow:inset 0 -8px 14px rgba(201,151,47,.22),inset 0 4px 8px rgba(255,255,255,.9),0 10px 20px rgba(18,58,92,.22)}
+.pic .picicon,.mvbtn .picicon{width:62px;height:62px;filter:drop-shadow(0 5px 5px rgba(90,50,0,.28))}
+.picword{position:relative;z-index:1;font-weight:900;font-size:1.14rem;line-height:1.22;color:#123a5c;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.piccat{position:relative;z-index:1;font-weight:800}
+.page-hablar .pic{min-height:168px}
+#homePicGrid .pic .emo{width:64px;height:64px}
+#homePicGrid .pic .picicon{width:48px;height:48px}
+.mvcat .emo{width:96px;height:96px}
+.mvcat .picicon{width:72px;height:72px}
+.routine-emo .picicon{filter:drop-shadow(0 4px 4px rgba(90,50,0,.25))}
+.step{box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 10px 22px rgba(18,58,92,.13)}
+/* Categorías Hablar ordenadas en 2 columnas */
+.page-hablar .catchips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.page-hablar .catchip{justify-content:flex-start;font-size:.98rem;padding:8px 10px 8px 8px;min-height:54px}
 </style>
 </head>
 <body>
