@@ -153,3 +153,28 @@ document.querySelectorAll('.product h3').forEach(h=>{if(/Taza|Pegatinas|Póster|
 <script>function okBtn(){document.querySelectorAll('.product,article').forEach(function(t){if(!t.textContent.includes('Preventa · sin cobro')||t.querySelector('a.btn'))return;var a=document.createElement('a');a.className='btn';a.href='mailto:okapizoss@gmail.com?subject=Quiero%20comprar%20en%20la%20tienda%20OKAPIZO&body=Hola%2C%20quiero%20comprar%2Freservar%20este%20producto%20OKAPIZO.%20Sin%20cobro%20hasta%20confirmar%20la%20via%20legal%20de%20pago.';a.textContent='🛒 Quiero comprar / reservar sin cobro';t.appendChild(a);});}okBtn();setTimeout(okBtn,800);setTimeout(okBtn,2500);</script><script>/* Tienda: fotos únicas, sin repetir. Pictogramas en PDF. */(()=>{const aplicar=()=>{const vistas=new Set();document.querySelectorAll('.product img,article img').forEach(img=>{const t0=img.closest('.product,article');const src=(((t0&&t0.querySelector('h3'))?t0.querySelector('h3').textContent:'')||img.alt||'').trim().toLowerCase();if(!src)return;if(vistas.has(src)){const tarjeta=img.closest('.product,article');if(tarjeta)tarjeta.style.setProperty('display','none','important');img.style.setProperty('display','none','important')}else vistas.add(src)});const enlace=document.querySelector('a[download][href*="pictogram"],a[href$="pictogramas-okapizo.svg"]');if(enlace&&!document.getElementById('pdf-pictogramas')){const boton=document.createElement('button');boton.type='button';boton.id='pdf-pictogramas';boton.className='btn';boton.textContent='Descargar pictogramas en PDF';boton.title='Elige Guardar como PDF al imprimir';boton.onclick=()=>window.print();enlace.after(document.createElement('br'),document.createElement('br'),boton);const seccion=enlace.closest('section')||enlace.parentElement;seccion.classList.add('solo-pdf');const estilo=document.createElement('style');estilo.textContent='@media print{body *{visibility:hidden}.solo-pdf,.solo-pdf *{visibility:visible}.solo-pdf{position:absolute;left:0;top:0;width:100%}.solo-pdf button,.solo-pdf a{display:none!important}}';document.head.appendChild(estilo)}};aplicar();window.addEventListener('load',aplicar);setInterval(aplicar,800)})();</script></body></html>
 
 <section class="screen" id="app-familia-tea"><h2>🧩 App OKAPIZO Familia TEA</h2><p>Comunicación, calma, rutinas, terapias y casa, con evaluación orientativa y audiolibro en 5 idiomas.</p><p><a class="btn" href="app-familia-tea.html">Abrir la app Familia TEA</a></p><p><a href="https://okapizo.com">okapizo.com</a></p></section>
+
+<script>
+/* Tienda: fotos visibles, sin repetir, boton normal */
+(function(){
+var CAT='media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp';
+var P=[
+['Hamaca sensorial OKAPIZO','Para balancearse y descansar con calma.','300% 180%','0% 0%'],
+['Tabla de equilibrio OKAPIZO','Para moverse, jugar y ganar confianza.','300% 180%','50% 0%'],
+['Pelotas sensoriales OKAPIZO','Texturas y colores para explorar con las manos.','300% 180%','100% 0%'],
+['Peluche OKAPIZO','Suave, abrazable y siempre cerca.','200% 180%','0% 100%'],
+['Camiseta OKAPIZO','Con OKAPIZO en el pecho.','200% 180%','100% 100%']];
+function fix(){
+var shop=document.querySelector('#tienda .shop');if(!shop)return;
+shop.style.cssText='display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:18px!important;width:100%!important';
+shop.innerHTML=P.map(function(p){return '<article style="background:#fff!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;padding:0 0 18px!important;text-align:center!important;aspect-ratio:auto!important;height:auto!important;transform:none!important">'
++'<div role="img" aria-label="'+p[0]+'" style="height:300px!important;background-image:url('+CAT+')!important;background-size:'+p[2]+'!important;background-position:'+p[3]+'!important;background-repeat:no-repeat!important"></div>'
++'<h3 style="margin:14px 12px 6px!important">'+p[0]+'</h3><p style="margin:0 14px 10px!important">'+p[1]+'</p>'
++'<p style="margin:0 0 12px!important"><strong>Preventa, sin cobrar todavia</strong></p>'
++'<a class="btn" href="#contacto" style="display:inline-block!important;padding:10px 18px!important;border-radius:8px!important;background:#c95a6a!important;color:#fff!important;font-size:16px!important;line-height:1.2!important;text-decoration:none!important;width:auto!important;height:auto!important">Quiero reservarlo</a></article>'}).join('');
+document.querySelectorAll('#juguetes article').forEach(function(e){e.remove()});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+setTimeout(fix,800);
+})();
+</script>
