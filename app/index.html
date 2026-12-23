@@ -3067,11 +3067,11 @@ function stageIcon(k){
 }
 
 const PARENT_GROUPS={
- es:[['Mi familia','Voz, perfil y etapa de tu hijo.'],['Acompañamiento y registro','Plan de crisis, diario, evaluación y perfil sensorial.'],['Idioma y letra','Idioma, letra grande y contraste, a vuestro ritmo.'],['Modo','Modo padres o modo niño, sin complicaciones.'],['Datos','Usuarios, respaldo, compartir y privacidad. Todo en este dispositivo.']],
- en:[['My family','Voice, profile and your child’s stage.'],['Support and records','Crisis plan, diary, evaluation and sensory profile.'],['Language and text','Language, large text and contrast, at your pace.'],['Mode','Parent mode or child mode, simple and clear.'],['Data','Users, backup, sharing and privacy. All on this device.']],
- pt:[['A minha família','Voz, perfil e etapa do teu filho.'],['Acompanhamento e registo','Plano de crise, diário, avaliação e perfil sensorial.'],['Idioma e letra','Idioma, letra grande e contraste, ao vosso ritmo.'],['Modo','Modo pais ou modo criança, sem complicações.'],['Dados','Utilizadores, cópia, partilha e privacidade. Tudo neste dispositivo.']],
- fr:[['Ma famille','Voix, profil et étape de ton enfant.'],['Accompagnement et suivi','Plan de crise, journal, évaluation et profil sensoriel.'],['Langue et lettres','Langue, grandes lettres et contraste, à votre rythme.'],['Mode','Mode parents ou mode enfant, simple et clair.'],['Données','Utilisateurs, sauvegarde, partage et confidentialité. Tout sur cet appareil.']],
- it:[['La mia famiglia','Voce, profilo e tappa di tuo figlio.'],['Accompagnamento e registro','Piano di crisi, diario, valutazione e profilo sensoriale.'],['Lingua e lettere','Lingua, lettere grandi e contrasto, al vostro ritmo.'],['Modalità','Modalità genitori o bambino, semplice e chiara.'],['Dati','Utenti, backup, condivisione e privacy. Tutto su questo dispositivo.']]
+ es:[['Mi familia','Voz, perfil y etapa de tu hijo.'],['Acompañamiento y registro','Plan de crisis, diario, evaluación y perfil sensorial.'],['Idioma y letra','Idioma, letra grande y contraste, a vuestro ritmo.'],['Modo','Modo padres o modo niño, sin complicaciones.'],['Datos y configuración','Usuarios, respaldo, compartir y privacidad. Todo en este dispositivo.']],
+ en:[['My family','Voice, profile and your child’s stage.'],['Support and records','Crisis plan, diary, evaluation and sensory profile.'],['Language and text','Language, large text and contrast, at your pace.'],['Mode','Parent mode or child mode, simple and clear.'],['Data and settings','Users, backup, sharing and privacy. All on this device.']],
+ pt:[['A minha família','Voz, perfil e etapa do teu filho.'],['Acompanhamento e registo','Plano de crise, diário, avaliação e perfil sensorial.'],['Idioma e letra','Idioma, letra grande e contraste, ao vosso ritmo.'],['Modo','Modo pais ou modo criança, sem complicações.'],['Dados e configuração','Utilizadores, cópia, partilha e privacidade. Tudo neste dispositivo.']],
+ fr:[['Ma famille','Voix, profil et étape de ton enfant.'],['Accompagnement et suivi','Plan de crise, journal, évaluation et profil sensoriel.'],['Langue et lettres','Langue, grandes lettres et contraste, à votre rythme.'],['Mode','Mode parents ou mode enfant, simple et clair.'],['Données et réglages','Utilisateurs, sauvegarde, partage et confidentialité. Tout sur cet appareil.']],
+ it:[['La mia famiglia','Voce, profilo e tappa di tuo figlio.'],['Accompagnamento e registro','Piano di crisi, diario, valutazione e profilo sensoriale.'],['Lingua e lettere','Lingua, lettere grandi e contrasto, al vostro ritmo.'],['Modalità','Modalità genitori o bambino, semplice e chiara.'],['Dati e impostazioni','Utenti, backup, condivisione e privacy. Tutto su questo dispositivo.']]
 };
 function parentGroup(i){const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];return '<div class="grouphead"><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}
 const PARENTS_SUB={es:'Todo lo de tu familia, ordenado y a un toque.',en:'Everything for your family, tidy and one touch away.',pt:'Tudo da tua família, ordenado e a um toque.',fr:'Tout pour ta famille, rangé et à un toucher.',it:'Tutto per la tua famiglia, in ordine e a un tocco.'};
@@ -3127,7 +3127,8 @@ function pagePadres(){
     + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
     + backupCardHTML()
     + '<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+privacyHTML()
-    + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>';
+    + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
+    + creditsHTML();
   return '<section class="page on page-padres">'
     + guardHeadHTML('guard-deep',t('parentsTitle'),PARENTS_SUB[L()]||PARENTS_SUB.es)
     + parentPath(0,PARENT_ICONS.family,'#c05a7d',familia,true)
@@ -3135,7 +3136,7 @@ function pagePadres(){
     + parentPath(2,PARENT_ICONS.lang,'#2f7fc4',idioma,false)
     + parentPath(3,PARENT_ICONS.mode,'#7a68b8',modo,false)
     + parentPath(4,PARENT_ICONS.data,'#b57f14',datos,false)
-    + creditsHTML() + '</section>';
+    + '</section>';
 }
 function privacyHTML(){
   return '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
