@@ -1511,7 +1511,7 @@ function pageMivoz(){
         +'</div>';
     }
     h+='<div class="mvgrid mvgrid2">'+T2.cats.map((c,i)=>
-      '<button class="mvbtn mvcat" data-mvcat="'+i+'" aria-label="'+esc(c)+'" style="background:linear-gradient(180deg,'+MIVOZ_COLORS[i]+','+MIVOZ_COLORS[i]+'cc)"><span class="emo">'+T2.catEmo[i]+'</span>'+esc(c)+'</button>').join('')
+      '<button class="mvbtn mvcat" data-mvcat="'+i+'" aria-label="'+esc(c)+'" style="background:linear-gradient(180deg,'+MIVOZ_COLORS[i]+','+MIVOZ_COLORS[i]+'cc)"><span class="emo">'+emoHTML(T2.catEmo[i])+'</span>'+esc(c)+'</button>').join('')
       +'</div></div>';
   } else {
     const list=MIVOZ_ITEMS.filter(x=>x.cat===mivozCat);
@@ -1572,9 +1572,15 @@ function parentIcon(kind){
 }
 /* ===== Iconos ilustrados OKAPIZO: mismo estilo cálido que los avatares ===== */
 function ic(b){return '<span class="picicon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none">'+b+'</svg></span>';}
-function face(mouth,extra,skin){return '<circle cx="32" cy="32" r="24" fill="'+(skin||'#ffd9a8')+'"/><circle cx="18" cy="38" r="5" fill="#ffb59e" opacity=".8"/><circle cx="46" cy="38" r="5" fill="#ffb59e" opacity=".8"/>'+(extra||'')+mouth;}
-const EYES='<circle cx="24" cy="29" r="3" fill="#4a2c1a"/><circle cx="40" cy="29" r="3" fill="#4a2c1a"/><circle cx="25" cy="28" r="1" fill="#fff"/><circle cx="41" cy="28" r="1" fill="#fff"/>';
-const SMILE='<path d="M23 39c3 4 6 6 9 6s6-2 9-6" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round"/>';
+function face(mouth,extra,skin){return '<circle cx="9" cy="34" r="6" fill="'+(skin||'#ffd9a8')+'"/><circle cx="55" cy="34" r="6" fill="'+(skin||'#ffd9a8')+'"/>'
++'<circle cx="32" cy="33" r="24" fill="'+(skin||'#ffd9a8')+'"/>'
++'<ellipse cx="23" cy="20" rx="9" ry="5" fill="#fff" opacity=".45"/>'
++'<path d="M10 28c1-13 10-21 22-21s21 8 22 21c-5-8-12-12-22-12S15 20 10 28z" fill="#7a4a2b"/>'
++'<path d="M28 8c2-4 8-5 11-1-3 0-5 1-6 3" fill="#7a4a2b"/>'
++'<ellipse cx="17" cy="40" rx="6" ry="4.4" fill="#ff9d8a" opacity=".85"/><ellipse cx="47" cy="40" rx="6" ry="4.4" fill="#ff9d8a" opacity=".85"/>'
++(extra||'')+mouth;}
+const EYES='<ellipse cx="23" cy="32" rx="4.2" ry="5" fill="#fff"/><ellipse cx="41" cy="32" rx="4.2" ry="5" fill="#fff"/><circle cx="23" cy="33" r="3" fill="#4a2c1a"/><circle cx="41" cy="33" r="3" fill="#4a2c1a"/><circle cx="24.2" cy="31.6" r="1.2" fill="#fff"/><circle cx="42.2" cy="31.6" r="1.2" fill="#fff"/><path d="M18 24c2-1.6 5-1.6 7 0M39 24c2-1.6 5-1.6 7 0" stroke="#7a4a2b" stroke-width="2.6" stroke-linecap="round"/>';
+const SMILE='<path d="M22 42c3 5 6 7 10 7s7-2 10-7c-3 1.6-6 2.4-10 2.4S25 43.6 22 42z" fill="#a85a3a"/><path d="M27 47c2 1.6 8 1.6 10 0-1.4 2.4-8.6 2.4-10 0z" fill="#ff9d8a"/>';
 const HEART='<path d="M32 54S12 41 12 27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 27-20 27z" fill="#f2b63c"/><path d="M20 24c2-4 7-5 10-2" stroke="#ffe3a3" stroke-width="4" stroke-linecap="round"/>';
 const PIC_ICONS={
 '🚫':ic('<circle cx="32" cy="32" r="23" fill="#fff" stroke="#d64545" stroke-width="8"/><path d="M17 47 47 17" stroke="#d64545" stroke-width="8" stroke-linecap="round"/>'),
@@ -1592,7 +1598,7 @@ const PIC_ICONS={
 '🏠':ic('<path d="M8 30 32 9l24 21" stroke="#c96f4a" stroke-width="7" stroke-linecap="round"/><path d="M15 27v27h34V27" fill="#ffe9c9"/><rect x="26" y="38" width="12" height="16" rx="5" fill="#8a5a2b"/><circle cx="35" cy="46" r="1.8" fill="#f7c948"/><rect x="18" y="33" width="8" height="8" rx="2" fill="#bfe6ff"/>'),
 '🏫':ic('<path d="M8 27 32 9l24 18" stroke="#b5522f" stroke-width="7" stroke-linecap="round"/><rect x="13" y="27" width="38" height="29" rx="3" fill="#ffe0ae"/><rect x="13" y="27" width="38" height="8" fill="#ffd166"/><rect x="26" y="41" width="12" height="15" rx="5" fill="#8a5a2b"/><circle cx="35" cy="49" r="1.8" fill="#ffd166"/><rect x="17" y="38" width="7" height="8" rx="2" fill="#bfe6ff"/><rect x="40" y="38" width="7" height="8" rx="2" fill="#bfe6ff"/><path d="M32 9V2h10l-3.4 3.4L42 9z" fill="#f2b63c"/><circle cx="32" cy="31" r="3.4" fill="#fff" stroke="#c9972f" stroke-width="2"/>'),
 '✋':ic('<path d="M22 56V28c0-4 6-4 6 0V16c0-4 6-4 6 0v-2c0-4 6-4 6 0v6c0-4 6-3 6 1v15c0 12-7 20-16 20S16 48 14 40l-3-9c-1-4 5-6 7-2l4 6z" fill="#ffd9a8" stroke="#e0aa72" stroke-width="3"/>'),
-'😊':ic(face(SMILE,EYES)),'😄':ic(face('<path d="M22 38c3 6 7 9 10 9s7-3 10-9z" fill="#8a4b2a"/>',EYES)),
+'😊':ic(face(SMILE,EYES)+'<path d="M6 14l1.8 3.6L11 19l-3.2 1.4L6 24l-1.8-3.6L1 19l3.2-1.4z" fill="#f7c948"/><path d="M57 8c-2.4-2-6 .4-4.6 3.4.8 1.8 4.6 4.6 4.6 4.6s3.8-2.8 4.6-4.6C63 8.4 59.4 6 57 8z" fill="#e58aa5"/>'),'😄':ic(face('<path d="M22 38c3 6 7 9 10 9s7-3 10-9z" fill="#8a4b2a"/>',EYES)),
 '😢':ic(face('<path d="M24 46c3-3 13-3 16 0" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round"/>','<path d="M19 24l7 3M45 24l-7 3" stroke="#4a2c1a" stroke-width="3.5" stroke-linecap="round"/>'+EYES)+'<path d="M16 36c3 4 5 7 5 10a5 5 0 1 1-10 0c0-3 2-6 5-10z" fill="#4aa3df"/>'),
 '🔊':ic('<path d="M10 26h10l16-13v38L20 38H10z" fill="#34597e"/><path d="M44 22c5 6 5 14 0 20M50 16c8 10 8 22 0 32" stroke="#e08a2e" stroke-width="5" stroke-linecap="round"/>'),
 '🤕':ic(face('<path d="M24 46c3-2 13-2 16 0" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round"/>',EYES)+'<path d="M10 24c12-9 32-9 44 0l-3 10c-12-7-26-7-38 0z" fill="#fff" stroke="#e8c9a0" stroke-width="3"/><path d="M32 15v12M26 21h12" stroke="#e5637c" stroke-width="4" stroke-linecap="round"/>'),
@@ -1604,7 +1610,7 @@ const PIC_ICONS={
 '🍎':ic('<path d="M32 20c-8-7-24-3-24 12 0 13 11 24 17 24 3 0 4-1 7-1s4 1 7 1c6 0 17-11 17-24 0-15-16-19-24-12z" fill="#e5635c"/><path d="M32 20c0-7 4-11 10-13-1 7-4 11-10 13z" fill="#58b07e"/><path d="M32 20c-1-5 1-9 4-12" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><ellipse cx="22" cy="32" rx="4" ry="8" fill="#ffb59e" opacity=".7"/>'),
 '🥤':ic('<path d="M18 18h28l-4 38H22z" fill="#bfe6ff"/><path d="M20 30h24l-2 26H22z" fill="#4aa3df"/><path d="M36 16 44 4" stroke="#e5637c" stroke-width="6" stroke-linecap="round"/><rect x="15" y="14" width="34" height="7" rx="3" fill="#fff"/>'),
 '🥱':ic(face('<ellipse cx="32" cy="43" rx="6" ry="7" fill="#8a4b2a"/>','<path d="M19 29c2 2 5 2 7 0M38 29c2 2 5 2 7 0" stroke="#4a2c1a" stroke-width="3.5" stroke-linecap="round"/>')+'<circle cx="52" cy="16" r="6" fill="#ffd9a8"/>'),
-'😠':ic(face('<path d="M24 47c3-3 13-3 16 0" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round"/>','<path d="M18 22l9 4M46 22l-9 4" stroke="#4a2c1a" stroke-width="4" stroke-linecap="round"/>'+EYES,'#ffc4a3')),
+'😠':ic('<path d="M14 6c2 4 2 7 0 10M50 6c2 4 2 7 0 10" stroke="#f2a54a" stroke-width="4" stroke-linecap="round"/>'+face('<path d="M24 47c3-3 13-3 16 0" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round"/>','<path d="M18 22l9 4M46 22l-9 4" stroke="#4a2c1a" stroke-width="4" stroke-linecap="round"/>'+EYES,'#ffc4a3')),
 '😨':ic(face('<ellipse cx="32" cy="44" rx="5" ry="6" fill="#8a4b2a"/>','<path d="M18 22l8-3M46 22l-8-3" stroke="#4a2c1a" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="30" r="4" fill="#fff"/><circle cx="40" cy="30" r="4" fill="#fff"/><circle cx="24" cy="30" r="2" fill="#4a2c1a"/><circle cx="40" cy="30" r="2" fill="#4a2c1a"/>','#ffe3c2')),
 '😰':ic(face('<path d="M24 46c3-3 13-3 16 0" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round"/>',EYES)+'<path d="M52 14c3 4 5 7 5 10a5 5 0 1 1-10 0c0-3 2-6 5-10z" fill="#4aa3df"/>'),
 '🙏':ic('<path d="M28 56V24c0-6 8-6 8 0v32z" fill="#ffd9a8"/><path d="M28 30c-7-2-12 2-12 9 0 9 7 15 12 17M36 30c7-2 12 2 12 9 0 9-7 15-12 17" fill="#ffcf9e"/><path d="M32 8v6M18 12l4 5M46 12l-4 5" stroke="#f2b63c" stroke-width="4" stroke-linecap="round"/>'),
