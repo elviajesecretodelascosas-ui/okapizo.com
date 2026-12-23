@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#d9a441; --gold-soft:#f7c948; --gold-pale:#fff3d6; --cream:#fff8e7;
@@ -408,6 +408,29 @@ section.page>.avatarwrap .avatar{width:min(238px,60vw)}
 .hero .avatar img{border-radius:24px}
 .bubble{border:1px solid var(--line);box-shadow:var(--shadow)}
 .crisis-step .bigemo{font-size:4.2rem}
+
+/* Lectura cómoda para todas las edades, también abuelos */
+body{font-size:19px;line-height:1.62}
+--muted:#435c73;
+body{--muted:#435c73}
+p,li,label{font-size:1.02rem}
+.muted{font-weight:600}
+.topbar .brand small{font-size:.95rem}
+nav.bottom button{font-size:.92rem}
+footer.credits{font-size:1rem}
+.phrase .phlabel{font-size:1.02rem}
+.phrase .phsub{font-size:1.08rem}
+.drawer h4{font-size:.95rem}
+.qopts button,.lvlbtn{font-size:1rem;min-height:56px}
+input,select,textarea{font-size:1.12rem}
+body.bigtext{font-size:23px;line-height:1.65}
+body.bigtext nav.bottom button{font-size:1rem}
+
+/* Tipografía redondeada, suave y tranquila */
+body{font-family:"Nunito",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;letter-spacing:.012em}
+h1,h2,h3,.tapme,.phrase .txt{font-weight:800;letter-spacing:.005em}
+button{letter-spacing:.012em}
+.bigbtn,.tile,.pic,.mvbtn{font-weight:800}
 </style>
 </head>
 <body>
@@ -436,6 +459,7 @@ section.page>.avatarwrap .avatar{width:min(238px,60vw)}
     <button id="drawerLegal"><span data-i18n="legal">Aviso legal y créditos</span></button>
     <button id="drawerSite">okapizo.com</button>
     <button id="drawerShare">Compartir OKAPIZO</button>
+    <button id="drawerBigText" aria-pressed="false">Letra grande</button>
     <button id="drawerKid"><span data-i18n="kidMode">Modo niño</span></button>
   </nav>
   <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran<br>Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</p>
@@ -2567,6 +2591,7 @@ aprender:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 padres:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.7 5.4 4.8"/></svg>'};
 const NAV = [['inicio','🏠'],['hablar','💬'],['calma','🌿'],['rutinas','☀️'],['aprender','📚'],['padres','👨‍👩‍👧']];
 const BACK_LABEL={es:'Volver',en:'Back',pt:'Voltar',fr:'Retour',it:'Indietro'};
+const BIGTEXT_LABEL={es:'Letra grande',en:'Large text',pt:'Letra grande',fr:'Grandes lettres',it:'Lettere grandi'};
 const PAGES=['inicio','hablar','calma','rutinas','aprender','padres','legal','mivoz','sos'];
 let navStack=['inicio'];
 function go(p,opts){
@@ -2612,6 +2637,7 @@ function render(){
   document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
   document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
   const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer;
+  const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'var(--gold-pale)':'#fff';db.style.borderColor=S.settings.bigText?'var(--gold)':'var(--line)';}
   document.getElementById('drawerNav').innerHTML = NAV.filter(n=>!(S.settings.mode==='kid'&&n[0]==='padres')).map(n=>
     '<button data-go="'+n[0]+'">'+NAVICONS[n[0]]+'<span>'+esc(t('nav')[n[0]])+'</span></button>').join('');
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
@@ -3237,6 +3263,7 @@ document.getElementById('calmQuick').addEventListener('click', ()=>go('calma'));
 document.getElementById('drawerLegal').addEventListener('click', ()=>go('legal'));
 document.getElementById('drawerSite').addEventListener('click', ()=>window.open('https://okapizo.com','_blank'));
 document.getElementById('drawerShare').addEventListener('click', ()=>shareLink('app'));
+document.getElementById('drawerBigText').addEventListener('click', ()=>{ S.settings.bigText=!S.settings.bigText; save(); render(); });
 document.getElementById('drawerKid').addEventListener('click', ()=>{
   S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; closeDrawer(); render();
 });
