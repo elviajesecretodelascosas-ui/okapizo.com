@@ -752,6 +752,21 @@ body[data-page="hablar"] #calmQuick,body[data-page="hablar"] #bottomNav [data-pa
 .routine-head h2{color:#fff;text-align:left;margin:0;font-size:1.85rem}
 .page-rutinas .routine-emo{flex:0 0 58px;width:58px;height:58px;border-radius:19px;background:#fff;box-shadow:0 6px 16px rgba(90,70,140,.14);display:grid;place-items:center;font-size:2.1rem}
 .page-rutinas .step .box{width:34px;height:34px;flex:0 0 34px;border-radius:11px;font-size:1.25rem}
+
+/* Sistema visual élite global */
+.card{border:1px solid rgba(18,58,92,.08)!important;border-radius:28px;box-shadow:0 12px 32px rgba(18,58,92,.08);padding:22px}
+.bigbtn{border-radius:20px;box-shadow:0 10px 24px rgba(18,58,92,.16);letter-spacing:.01em}
+section.page>h2{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
+.path{background:#fffefa;border:1px solid rgba(18,58,92,.09);border-radius:28px;box-shadow:0 12px 32px rgba(18,58,92,.08);margin:14px 0;overflow:hidden}
+.path>summary{display:flex;align-items:center;gap:15px;cursor:pointer;list-style:none;padding:20px;font-size:1.32rem;font-weight:900;color:#123a5c;text-align:left}
+.path>summary::-webkit-details-marker{display:none}
+.path>summary .picon{flex:0 0 58px;width:58px;height:58px;border-radius:19px;display:grid;place-items:center;color:#fff}
+.path>summary .picon svg{width:34px;height:34px}
+.path>summary small{display:block;font-size:.98rem;font-weight:700;color:#5d7288;margin-top:3px}
+.path>summary .chev{margin-left:auto;font-size:1.5rem;color:#c9972f;transition:transform .25s}
+.path[open]>summary .chev{transform:rotate(90deg)}
+.path .pathbody{padding:0 16px 18px}
+.learn-head{display:none}
 </style>
 </head>
 <body>
@@ -2408,31 +2423,44 @@ function bindFood(main){
   if(det) det.addEventListener('toggle',()=>{ foodOpen=det.open; });
 }
 
+
+const PATH_T={es:{food:'Selectividad alimentaria sin forzar',ther:'Actividades guiadas en casa',stories:'Para preparar momentos del día',games:'Aprender jugando, a su ritmo',story:'El cuento de OKAPIZO para escuchar',tips:'Ideas breves para cada día'},en:{food:'Food selectivity without forcing',ther:'Guided activities at home',stories:'To prepare everyday moments',games:'Learning through play, at their pace',story:'The OKAPIZO story to listen to',tips:'Short ideas for every day'},pt:{food:'Seletividade alimentar sem forçar',ther:'Atividades guiadas em casa',stories:'Para preparar momentos do dia',games:'Aprender a brincar, ao seu ritmo',story:'A história do OKAPIZO para ouvir',tips:'Ideias breves para cada dia'},fr:{food:'Sélectivité alimentaire sans forcer',ther:'Activités guidées à la maison',stories:'Pour préparer les moments du jour',games:'Apprendre en jouant, à son rythme',story:'Le conte OKAPIZO à écouter',tips:'Idées courtes pour chaque jour'},it:{food:'Selettività alimentare senza forzare',ther:'Attività guidate a casa',stories:'Per preparare i momenti della giornata',games:'Imparare giocando, al suo ritmo',story:'La storia di OKAPIZO da ascoltare',tips:'Idee brevi per ogni giorno'}};
+function pathHTML(icon,color,title,sub,body,open){
+ return '<details class="path"'+(open?' open':'')+'><summary><span class="picon" style="background:'+color+'" aria-hidden="true">'+icon+'</span><span>'+esc(title)+'<small>'+esc(sub)+'</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="pathbody">'+body+'</div></details>';
+}
+const PATH_ICONS={
+ food:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 14c-6-5-16-1-16 8 0 10 8 18 11 18 2 0 3-1 5-1s3 1 5 1c3 0 11-8 11-18 0-9-10-13-16-8z"/><path d="M24 14c0-5 3-8 8-9-1 5-4 8-8 9z"/></svg>',
+ ther:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 8l16 14M13 20v20h22V20"/><path d="M24 36s-6-3.8-6-8a3.4 3.4 0 0 1 6-2 3.4 3.4 0 0 1 6 2c0 4.2-6 8-6 8z"/></svg>',
+ stories:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 8h24a6 6 0 0 1 6 6v26H16a6 6 0 0 1-6-6z"/><path d="M10 34a6 6 0 0 1 6-6h24"/></svg>',
+ games:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="6" y="16" width="36" height="20" rx="10"/><path d="M16 22v8M12 26h8"/><circle cx="32" cy="23" r="1.8" fill="currentColor"/><circle cx="37" cy="29" r="1.8" fill="currentColor"/></svg>',
+ story:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 30v-6a14 14 0 0 1 28 0v6"/><rect x="6" y="28" width="9" height="13" rx="4"/><rect x="33" y="28" width="9" height="13" rx="4"/></svg>',
+ tips:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="20" r="11"/><path d="M19 38h10M21 43h6M24 4v3M8 10l2 2M40 10l-2 2"/></svg>'};
 function pageAprender(){
-  return '<section class="page on page-aprender"><h2>📚 '+esc(t('learnTitle'))+'</h2>'
-    + foodCardHTML()
-    + '<div class="card center story-card"><h3>🎧 '+esc(t('storybook'))+'</h3><p class="muted">'+esc(t('audiobookBy'))+'</p>'
-    + '<audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>'
-    + '<h3 class="learn-head head-green">🌿 '+esc(t('therapies'))+'</h3>' + terapiasHTML()
-    + '<h3 class="learn-head head-blue">💙 '+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
-    + '<h3 class="learn-head head-gold">💛 '+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
-    + '<div class="card center game-card accent-blue"><h3>🎮 '+esc(t('games'))+'</h3><p class="muted">'+esc(gt('memory'))+'</p>'
+  const q=PATH_T[L()]||PATH_T.es;
+  const games = '<div class="card center game-card accent-blue"><h3>'+esc(gt('memory'))+'</h3>'
     + levelRowHTML('mem') + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
     + '<button class="bigbtn gold" id="memStart">'+esc(t('start'))+'</button></div>'
-    + '<div class="card center game-card accent-green"><h3>🧩 '+esc(gt('puzzle'))+'</h3><p class="muted">'+esc(gt('puzzleHint'))+'</p>'
+    + '<div class="card center game-card accent-green"><h3>'+esc(gt('puzzle'))+'</h3><p class="muted">'+esc(gt('puzzleHint'))+'</p>'
     + levelRowHTML('puz') + '<div class="puzgrid" id="puzGrid"></div>'
     + '<button class="bigbtn gold" id="puzShuffle">'+esc(gt('shuffle'))+'</button></div>'
-    + '<div class="card center game-card accent-gold"><h3>🔤 '+esc(gt('word'))+'</h3><p class="muted">'+esc(gt('wordHint'))+'</p>'
+    + '<div class="card center game-card accent-gold"><h3>'+esc(gt('word'))+'</h3><p class="muted">'+esc(gt('wordHint'))+'</p>'
     + levelRowHTML('ws') + '<div class="wordchips" id="wsWords"></div><div class="wsgrid" id="wsGrid"></div>'
     + '<button class="bigbtn gold" id="wsRestart">'+esc(gt('shuffle'))+'</button></div>'
-    + '<div class="card center game-card accent-rose"><h3>🔍 '+esc(gt('pattern'))+'</h3><p class="muted">'+esc(gt('patternHint'))+'</p>'
+    + '<div class="card center game-card accent-rose"><h3>'+esc(gt('pattern'))+'</h3><p class="muted">'+esc(gt('patternHint'))+'</p>'
     + levelRowHTML('pat') + '<div id="patBox"></div>'
     + '<button class="bigbtn gold" id="patNext">'+esc(gt('patternNext'))+'</button></div>'
-    + '<div class="card center game-card accent-teal"><h3>🛠️ '+esc(gt('taller'))+'</h3><p class="muted">'+esc(gt('tallerHint'))+'</p>'
+    + '<div class="card center game-card accent-teal"><h3>'+esc(gt('taller'))+'</h3><p class="muted">'+esc(gt('tallerHint'))+'</p>'
     + levelRowHTML('tal')
     + '<div class="lvlrow">'+['discover','classify','build'].map(m=>'<button class="lvlbtn'+(talMode===m?' on':'')+'" data-tmode="'+m+'">'+esc(gt(m))+'</button>').join('')+'</div>'
     + '<div id="talBox"></div>'
-    + '<button class="bigbtn gold" id="talNext">'+esc(gt('next'))+'</button></div>'
+    + '<button class="bigbtn gold" id="talNext">'+esc(gt('next'))+'</button></div>';
+  return '<section class="page on page-aprender"><div class="talk-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h2>'+esc(t('learnTitle'))+'</h2><p>'+esc(q.games)+'</p></div></div>'
+    + pathHTML(PATH_ICONS.food,'#d97b2f',foodHeroT().routines.replace(/^\S+\s/,'').split(' · ')[0],q.food,foodCardHTML(),false)
+    + pathHTML(PATH_ICONS.ther,'#4c8a5f',t('therapies'),q.ther,terapiasHTML(),false)
+    + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnCards('historia', LEARN.stories[L()]),false)
+    + pathHTML(PATH_ICONS.games,'#c9972f',t('games'),q.games,games,false)
+    + pathHTML(PATH_ICONS.story,'#7a68b8',t('storybook'),q.story,'<div class="card center story-card"><p class="muted">'+esc(t('audiobookBy'))+'</p><audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>',false)
+    + pathHTML(PATH_ICONS.tips,'#e58aa5',t('tips'),q.tips,learnCards('consejo', LEARN.tips[L()]),false)
     + creditsHTML() + '</section>';
 }
 
