@@ -914,10 +914,38 @@ function creditsHTML(){
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener">okapizo.com</a></p></footer>';
 }
 
+const QUICK_T={
+ es:{title:'💬 Hablar rápido',hint:'Toca y OKAPIZO lo dice por ti, sin salir de Inicio.',open:'Abrir Hablar completo ➜'},
+ en:{title:'💬 Quick talk',hint:'Touch and OKAPIZO says it for you, without leaving Home.',open:'Open full Talk ➜'},
+ pt:{title:'💬 Falar rápido',hint:'Toca e o OKAPIZO diz por ti, sem sair do Início.',open:'Abrir Falar completo ➜'},
+ fr:{title:'💬 Parler vite',hint:'Touche et OKAPIZO le dit pour toi, sans quitter l’Accueil.',open:'Ouvrir Parler en entier ➜'},
+ it:{title:'💬 Parlare veloce',hint:'Tocca e OKAPIZO lo dice per te, senza lasciare la Home.',open:'Apri Parlare completo ➜'}
+};
+function homeTalkHTML(){
+  const q=QUICK_T[L()]||QUICK_T.es;
+  const freq=[0,1,2,5,6,4,3,10];
+  const pics=PICTOGRAMS.map((pic,i)=>{
+    const isFreq=freq.includes(i);
+    const order=isFreq?freq.indexOf(i):100+i;
+    return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+'background:linear-gradient(180deg,'+pic.color+','+pic.color+'cc)"><span class="emo" style="font-size:1.9rem">'+pic.emo+'</span>'+esc(pic.w[L()])+'</button>';
+  }).join('');
+  return '<div class="card" id="homeTalk" style="border:3px solid #f7c948">'
+    + '<h3 style="margin-top:0">'+esc(q.title)+'</h3>'
+    + '<p class="center muted" style="margin-top:0">'+esc(q.hint)+'</p>'
+    + searchBoxHTML('homePicSearch')
+    + '<div class="built" id="builtHome" style="min-height:52px;margin-top:10px">'+esc(builtPhrase.join(' '))+'</div>'
+    + '<div class="grid2" style="margin-top:10px"><button class="bigbtn" id="sayBuiltHome">'+esc(t('sayPhrase'))+'</button>'
+    + '<button class="bigbtn soft" id="clearBuiltHome">'+esc(t('clear'))+'</button></div>'
+    + '<div class="picgrid" id="homePicGrid" style="margin-top:12px;grid-template-columns:repeat(4,1fr);gap:8px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
+    + '<p class="noresults" id="homePicNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
+    + '<button class="bigbtn gold" data-go="hablar" style="margin-top:12px">'+esc(q.open)+'</button></div>';
+}
+
 function pageInicio(){
   return '<section class="page on">' + avatarHTML()
     + '<p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
     + '<p class="homesub">'+esc(t('homeSub'))+'</p>'
+    + homeTalkHTML()
     + '<div class="phrase"><p class="phlabel">💛 '+esc(t('phraseOfDay').toUpperCase())+'</p>'
     + '<p class="txt">«'+esc(phraseOfDay())+'»</p>'
     + '<p class="phsub">'+esc(t('phraseSub'))+'</p>'
@@ -1885,7 +1913,7 @@ function bindPage(main){
   main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
     const i = +b.dataset.pic; const word = PICTOGRAMS[i].w[L()];
     builtPhrase.push(word); builtIdx.push(i);
-    const built = document.getElementById('built'); if(built) built.textContent = builtPhrase.join(' ');
+    ['built','builtHome'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=builtPhrase.join(' '); });
     speakClip('picto', i, word);
   }));
   bindSearch('picSearch', q=>{
@@ -1896,11 +1924,23 @@ function bindPage(main){
     const nr=document.getElementById('picNoResults'); if(nr) nr.style.display=(q&&!shown&&!favShown)?'block':'none';
     const fc=document.getElementById('favCard'); if(fc) fc.style.display=(q&&!favShown)?'none':'';
   });
+
+  bindSearch('homePicSearch', q=>{
+    let shown=0;
+    main.querySelectorAll('[data-homepic]').forEach(b=>{
+      const ok=q ? matchSearch(b.dataset.words,q) : b.dataset.freq==='1';
+      b.style.display=ok?'':'none'; if(ok) shown++;
+    });
+    const nr=document.getElementById('homePicNoResults'); if(nr) nr.style.display=(q&&!shown)?'block':'none';
+  });
   const builtGuide=()=>{ toast(BUILT_GUIDE[L()]||BUILT_GUIDE.es);
-    const b=document.getElementById('built'); if(b && !builtPhrase.length) b.textContent=BUILT_GUIDE[L()]||BUILT_GUIDE.es; };
+    ['built','builtHome'].forEach(id=>{ const el=document.getElementById(id); if(el && !builtPhrase.length) el.textContent=BUILT_GUIDE[L()]||BUILT_GUIDE.es; }); };
   on('sayBuilt','click', ()=>{ if(!builtIdx.length){ builtGuide(); return; }
     speakClips(builtIdx.map(i=>['picto',i,PICTOGRAMS[i].w[L()]])); });
   on('clearBuilt','click', ()=>{ builtPhrase=[]; builtIdx=[]; const b=document.getElementById('built'); if(b) b.textContent=''; stopAudio(); });
+  on('sayBuiltHome','click', ()=>{ if(!builtIdx.length){ builtGuide(); return; }
+    speakClips(builtIdx.map(i=>['picto',i,PICTOGRAMS[i].w[L()]])); });
+  on('clearBuiltHome','click', ()=>{ builtPhrase=[]; builtIdx=[]; ['built','builtHome'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=''; }); stopAudio(); });
   on('favBuilt','click', ()=>{
     if(!builtPhrase.length){ builtGuide(); return; }
     const f = builtPhrase.join(' ');
