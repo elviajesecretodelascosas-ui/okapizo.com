@@ -401,6 +401,13 @@ footer.credits{margin:36px 0 8px;line-height:1.6}
  .picgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
 @media (max-width:380px){.primary-actions{gap:10px}.primary-actions .bigbtn{font-size:1.12rem;min-height:88px}.hero{grid-template-columns:104px 1fr}.hero .avatar{width:104px}}
+
+/* Calma visual: avatar integrado y pantallas que respiran */
+.avatar img{border-radius:28px}
+section.page>.avatarwrap .avatar{width:min(238px,60vw)}
+.hero .avatar img{border-radius:24px}
+.bubble{border:1px solid var(--line);box-shadow:var(--shadow)}
+.crisis-step .bigemo{font-size:4.2rem}
 </style>
 </head>
 <body>
@@ -2624,6 +2631,7 @@ function render(){
   else if(page==='sos') main.innerHTML = pageSos();
   else main.innerHTML = pageInicio();
 
+  main.querySelectorAll('h2').forEach(h=>{h.textContent=h.textContent.replace(/^[^\p{L}\p{N}]+/u,'');});
   if(page!=='inicio'){
     const bb=document.createElement('button');
     bb.className='backbtn'; bb.id='backBtn'; bb.type='button';
