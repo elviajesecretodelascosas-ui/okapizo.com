@@ -1,26 +1,34 @@
-/* OKAPIZO Familia TEA — service worker básico.
-   Cachea la app para que abra sin conexión; nunca bloquea si algo falla. */
-const CACHE = 'okapizo-app-v13';
+/* OKAPIZO Familia TEA — service worker.
+   Precarga solo lo esencial: app, crisis (calma/extra madre y padre, 5 idiomas)
+   y Mi voz en español (niña y niño). El resto se cachea bajo demanda al usarlo. */
+const CACHE = 'okapizo-app-v15';
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './okapizo-avatar-borrador.png',
-  './okapizo-logo-fondo-alegre.png',
-  './pictogramas-okapizo.webp',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './', './index.html', './manifest.webmanifest',
+  './okapizo-avatar-superheroe.webp', './okapizo-logo-fondo-alegre.png',
+  './pictogramas-okapizo.webp', './icons/icon-192.png', './icons/icon-512.png',
+  './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
+for (const lang of ['es','en','pt','fr','it']) {
+  for (const who of ['madre','padre']) {
+    for (let i=1;i<=6;i++) {
+      const n=String(i).padStart(2,'0');
+      ASSETS.push('./audio/'+lang+'/'+who+'-calma-'+n+'.mp3');
+      ASSETS.push('./audio/'+lang+'/'+who+'-extra-'+n+'.mp3');
+    }
+  }
+}
+for (const who of ['nina','nino']) {
+  for (let i=1;i<=38;i++) ASSETS.push('./audio/es/'+who+'-mando-'+String(i).padStart(2,'0')+'.mp3');
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
       .catch(() => {})
       .then(() => self.skipWaiting())
   );
 });
-
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -29,18 +37,13 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  // Navegación: red primero, caché como respaldo (app sin conexión).
   if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).catch(() => caches.match('./index.html'))
-    );
+    event.respondWith(fetch(req).catch(() => caches.match('./index.html')));
     return;
   }
-  // Resto (imágenes, audio): caché primero, red después.
   event.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       const copy = res.clone();

@@ -273,6 +273,17 @@ body.kidmode nav.bottom button[data-page="padres"]{display:none}
 .mvquick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .mvq{min-height:64px;border:3px solid #d9a441;border-radius:16px;background:#fff8e6;font-size:1.05rem;font-weight:900;cursor:pointer}
 .mvback{min-height:70px;font-size:1.3rem}
+
+/* Accesibilidad */
+:focus-visible{outline:4px solid #1d6fb8;outline-offset:3px;border-radius:12px}
+body.bigtext{font-size:22px}
+body.bigtext .bigbtn{font-size:1.35rem}
+body.contrast{--ink:#000;--blue-deep:#000;--muted:#1a1a1a;--line:#000;--card:#fff;background:#fff}
+body.contrast .card,body.contrast .tile,body.contrast .bigbtn.soft{border:3px solid #000}
+body.contrast .muted{color:#1a1a1a;font-weight:700}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -282,7 +293,7 @@ body.kidmode nav.bottom button[data-page="padres"]{display:none}
     <img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">
     <div><b id="brandTitle">OKAPIZO</b><small id="brandSection">Inicio</small></div>
   </div>
-  <button class="btn-calm" id="calmQuick">≋ <span data-i18n="calm">Calma</span></button>
+  <button class="btn-calm" id="calmQuick" aria-label="Calma">≋ <span data-i18n="calm">Calma</span></button>
 </header>
 
 <div class="scrim" id="scrim"></div>
@@ -305,10 +316,10 @@ body.kidmode nav.bottom button[data-page="padres"]{display:none}
   <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran<br>Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</p>
 </aside>
 
-<main id="main"></main>
+<main id="main" aria-live="off"></main>
 
-<nav class="bottom" id="bottomNav"></nav>
-<div class="toast" id="toast" role="status"></div>
+<nav class="bottom" id="bottomNav" aria-label="OKAPIZO"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
@@ -603,7 +614,7 @@ const GAME_T = {
 const gameLevel={mem:1,puz:1,ws:1,pat:1,tal:1};
 function levelRowHTML(game){
   return '<div class="lvlrow" role="group" aria-label="'+esc(gt('level'))+'">'+gt('levels').map((lb,i)=>
-    '<button class="lvlbtn'+(gameLevel[game]===i?' on':'')+'" data-lvl="'+game+':'+i+'">'+esc(lb)+'</button>').join('')+'</div>';
+    '<button class="lvlbtn'+(gameLevel[game]===i?' on':'')+'" data-lvl="'+game+':'+i+'" aria-pressed="'+(gameLevel[game]===i)+'" aria-label="'+esc(gt('level'))+': '+esc(lb)+'">'+esc(lb)+'</button>').join('')+'</div>';
 }
 function gt(k){ return (GAME_T[L()] && GAME_T[L()][k]) || GAME_T.es[k]; }
 
@@ -615,9 +626,10 @@ const store = {
 };
 function defaultState(){
   return {
-    settings:{lang:'es', voice:'mother', mode:'parents'},
+    settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina'
+    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
+    crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -643,6 +655,7 @@ function loadState(user){
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
+      if(p.crisisPlan && typeof p.crisisPlan==='object') d.crisisPlan = Object.assign(d.crisisPlan, p.crisisPlan);
       return d;
     }
   }catch(e){}
@@ -723,7 +736,7 @@ function musicCardHTML(){
   opts.sort((a,b)=>(b[0]===S.calmMusicFav)-(a[0]===S.calmMusicFav));
   return '<div class="card center"><h3>🎵 '+esc(m.title)+'</h3><p class="muted">'+esc(m.hint)+'</p>'
     + '<p class="muted">⭐ '+esc(m.fav)+'</p>'
-    + '<div class="seg">'+opts.map(o=>'<button data-music="'+o[0]+'"'+(o[0]===S.calmMusicFav?' class="on"':'')+'>'+esc(o[1])+'</button>'
+    + '<div class="seg">'+opts.map(o=>'<button data-music="'+o[0]+'" aria-label="'+esc(o[1])+'"'+(o[0]===S.calmMusicFav?' class="on"':'')+'>'+esc(o[1])+'</button>'
       + '<button data-musicfav="'+o[0]+'" aria-label="'+esc(m.fav)+'" style="flex:0 0 52px;font-size:1.3rem">'+(o[0]===S.calmMusicFav?'⭐':'☆')+'</button>').join('')+'</div>'
     + '<p class="muted" style="margin-top:10px">💛 '+esc(m.advice)+'</p>'
     + '<p class="muted">'+esc(m.noiseNote)+'</p>'
@@ -732,7 +745,7 @@ function musicCardHTML(){
 
 /* ================= Avatar del borrador, animado ================= */
 function avatarHTML(){
-  return '<div class="avatarwrap"><div class="avatar" id="avatar" role="button" aria-label="OKAPIZO">'
+  return '<div class="avatarwrap"><div class="avatar" id="avatar" role="button" tabindex="0" aria-label="OKAPIZO">'
     + '<img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO, el okapi detective">'
     + '<span class="ear l"></span><span class="ear r"></span>'
     + '<span class="lid l"></span><span class="lid r"></span><span class="mouth"></span>'
@@ -791,32 +804,32 @@ function speakMivozClip(idx){
 }
 function mivozQuickHTML(){
   const quick=[1,0,32,15]; const quickClip={1:33,0:34,32:35,15:36}; /* Sí, No, Por favor, Gracias */
-  return '<div class="mvquick">'+quick.map(i=>'<button class="mvq" data-mvquick="'+quickClip[i]+'" data-mvpicto="'+i+'">'+PICTOGRAMS[i].emo+' '+esc(PICTOGRAMS[i].w[L()])+'</button>').join('')+'</div>';
+  return '<div class="mvquick">'+quick.map(i=>'<button class="mvq" data-mvquick="'+quickClip[i]+'" data-mvpicto="'+i+'" aria-label="'+esc(PICTOGRAMS[i].w[L()])+'">'+PICTOGRAMS[i].emo+' '+esc(PICTOGRAMS[i].w[L()])+'</button>').join('')+'</div>';
 }
 function pageMivoz(){
   const T2=mvt();
   let h='<section class="page on"><div class="mvhead"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
     +'<div><h2 style="margin:0">🗣️ '+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="seg" style="margin:10px 0"><button data-mvvoice="nina" class="'+(S.mivozVoice!=='nino'?'on':'')+'">👧 '+esc(T2.girl)+'</button>'
-    +'<button data-mvvoice="nino" class="'+(S.mivozVoice==='nino'?'on':'')+'">👦 '+esc(T2.boy)+'</button></div>'
+    +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'">👦 '+esc(T2.boy)+'</button></div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
     +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>';
   if(mivozCat===null){
     const favs=(S.mivozFavs||[]).map(mivozItem).filter(Boolean);
     if(favs.length){
       h+='<h3>⭐ '+esc(T2.favs)+'</h3><div class="mvgrid">'
-        +favs.map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" style="background:linear-gradient(180deg,#f7c948,#d9a441)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>').join('')
+        +favs.map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,#f7c948,#d9a441)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>').join('')
         +'</div>';
     }
     h+='<div class="mvgrid mvgrid2">'+T2.cats.map((c,i)=>
-      '<button class="mvbtn mvcat" data-mvcat="'+i+'" style="background:linear-gradient(180deg,'+MIVOZ_COLORS[i]+','+MIVOZ_COLORS[i]+'cc)"><span class="emo">'+T2.catEmo[i]+'</span>'+esc(c)+'</button>').join('')
+      '<button class="mvbtn mvcat" data-mvcat="'+i+'" aria-label="'+esc(c)+'" style="background:linear-gradient(180deg,'+MIVOZ_COLORS[i]+','+MIVOZ_COLORS[i]+'cc)"><span class="emo">'+T2.catEmo[i]+'</span>'+esc(c)+'</button>').join('')
       +'</div>';
   } else {
     const list=MIVOZ_ITEMS.filter(x=>x.cat===mivozCat);
     const color=mivozCat==='dolor'?MIVOZ_COLORS[0]:MIVOZ_COLORS[mivozCat];
     h+='<div class="mvgrid">'+list.map(it=>{
       const fav=(S.mivozFavs||[]).includes(it.id);
-      return '<div class="mvwrap"><button class="mvbtn" data-mvitem="'+it.id+'" style="background:linear-gradient(180deg,'+color+','+color+'cc)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>'
+      return '<div class="mvwrap"><button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,'+color+','+color+'cc)"><span class="emo">'+it.emo+'</span>'+esc(it.label[L()])+'</button>'
         +'<button class="mvstar" data-mvfav="'+it.id+'" aria-label="⭐">'+(fav?'⭐':'☆')+'</button></div>';
     }).join('')+'</div>'
     +'<button class="bigbtn soft mvback" id="mivozBack">⬅️ '+esc(T2.back)+'</button>';
@@ -858,8 +871,8 @@ function bindMivoz(main){
 /* ================= Páginas ================= */
 function voiceSegHTML(){
   return '<div class="card"><h3>'+esc(t('whoTalks'))+'</h3><div class="seg">'
-    + '<button data-voice="mother" class="'+(S.settings.voice==='mother'?'on':'')+'">'+esc(t('motherVoice'))+'</button>'
-    + '<button data-voice="father" class="'+(S.settings.voice==='father'?'on':'')+'">'+esc(t('fatherVoice'))+'</button>'
+    + '<button data-voice="mother" aria-pressed="'+(S.settings.voice==='mother')+'" class="'+(S.settings.voice==='mother'?'on':'')+'">'+esc(t('motherVoice'))+'</button>'
+    + '<button data-voice="father" aria-pressed="'+(S.settings.voice==='father')+'" class="'+(S.settings.voice==='father'?'on':'')+'">'+esc(t('fatherVoice'))+'</button>'
     + '</div></div>';
 }
 function bindVoiceSeg(root){
@@ -899,11 +912,12 @@ function pageInicio(){
 
 const PICTO_SHEET={"es": ["Pictogramas OKAPIZO", "Descargar la lámina", [["📖", "Leer", "Quiero leer"], ["🎧", "Escuchar", "Quiero escuchar"], ["🎮", "Jugar", "Quiero jugar"], ["🌿", "Respirar", "Necesito calma"], ["🆘", "Ayuda", "Necesito ayuda"], ["✋", "Esperar", "Espero mi turno"], ["✅", "Sí", "Sí, quiero"], ["💛", "Gracias", "Gracias"]]], "en": ["OKAPIZO pictograms", "Download the sheet", [["📖", "Read", "I want to read"], ["🎧", "Listen", "I want to listen"], ["🎮", "Play", "I want to play"], ["🌿", "Breathe", "I need calm"], ["🆘", "Help", "I need help"], ["✋", "Wait", "I wait my turn"], ["✅", "Yes", "Yes, I want"], ["💛", "Thank you", "Thank you"]]], "pt": ["Pictogramas OKAPIZO", "Descarregar a folha", [["📖", "Ler", "Quero ler"], ["🎧", "Ouvir", "Quero ouvir"], ["🎮", "Brincar", "Quero brincar"], ["🌿", "Respirar", "Preciso de calma"], ["🆘", "Ajuda", "Preciso de ajuda"], ["✋", "Esperar", "Espero a minha vez"], ["✅", "Sim", "Sim, quero"], ["💛", "Obrigado", "Obrigado"]]], "fr": ["Pictogrammes OKAPIZO", "Télécharger la planche", [["📖", "Lire", "Je veux lire"], ["🎧", "Écouter", "Je veux écouter"], ["🎮", "Jouer", "Je veux jouer"], ["🌿", "Respirer", "J’ai besoin de calme"], ["🆘", "Aide", "J’ai besoin d’aide"], ["✋", "Attendre", "J’attends mon tour"], ["✅", "Oui", "Oui, je veux"], ["💛", "Merci", "Merci"]]], "it": ["Pittogrammi OKAPIZO", "Scarica la scheda", [["📖", "Leggere", "Voglio leggere"], ["🎧", "Ascoltare", "Voglio ascoltare"], ["🎮", "Giocare", "Voglio giocare"], ["🌿", "Respirare", "Ho bisogno di calma"], ["🆘", "Aiuto", "Ho bisogno di aiuto"], ["✋", "Aspettare", "Aspetto il mio turno"], ["✅", "Sì", "Sì, voglio"], ["💛", "Grazie", "Grazie"]]]};
 function pageHablar(){
-  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" style="background:linear-gradient(180deg,'+p.color+','+p.color+'cc)"><span class="emo">'+p.emo+'</span>'+esc(p.w[L()])+'</button>').join('');
+  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" aria-label="'+esc(p.w[L()])+'" style="background:linear-gradient(180deg,'+p.color+','+p.color+'cc)"><span class="emo">'+p.emo+'</span>'+esc(p.w[L()])+'</button>').join('');
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : '<p class="muted center">—</p>';
   return '<section class="page on"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
+    + '<p class="center" style="font-weight:900;color:var(--blue-deep)">'+esc(acct().talkLine)+'</p>'
     + voiceSegHTML()
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
@@ -917,6 +931,49 @@ function pageHablar(){
     + '<div class="picgrid" style="margin-top:12px">'+PICTO_SHEET[L()][2].map(c=>'<div class="pic" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;cursor:default"><span class="emo">'+c[0]+'</span>'+esc(c[1])+'<br><small>'+esc(c[2])+'</small></div>').join('')+'</div>'
     + '<p style="margin-top:12px"><a class="bigbtn gold" style="display:block;text-decoration:none" href="pictogramas-okapizo.webp" download="pictogramas-okapizo.webp">⬇️ '+esc(PICTO_SHEET[L()][1])+'</a></p></div>'
     + creditsHTML() + '</section>';
+}
+
+
+/* ===== Plan de crisis familiar ===== */
+const PLAN_T={
+ es:{title:'Plan de crisis de mi familia',hint:'Guárdalo en calma. En crisis lo verás de un vistazo.',signs:'Señales de que viene',signsPh:'Ej.: se tapa los oídos, se balancea más, se calla',helps:'Qué ayuda a mi hijo',helpsOpts:['🎧 Auriculares','💧 Agua','🌿 Rincón tranquilo','🤗 Abrazo','🕊️ Espacio sin tocar'],helpsText:'Otra cosa que ayuda',avoid:'Qué NO hacer',avoidPh:'Ej.: preguntas, mucha gente, tocarlo sin permiso',phrase:'Frase corta de la familia',phrasePh:'Estás a salvo, estoy aquí',save:'Guardar plan 💛',saved:'Plan guardado 💛',silence:'🔇 Silencio total',silenced:'Silencio total 💛',safe:'💛 Estás a salvo, estoy aquí',yourPlan:'Tu plan de crisis',empty:'Aún no hay plan. Créalo en Padres, en calma 💛',goParents:'Crear mi plan en Padres'},
+ en:{title:'My family crisis plan',hint:'Save it in calm times. In a crisis you will see it at a glance.',signs:'Signs it is coming',signsPh:'E.g.: covers ears, rocks more, goes quiet',helps:'What helps my child',helpsOpts:['🎧 Headphones','💧 Water','🌿 Quiet corner','🤗 Hug','🕊️ Space, no touching'],helpsText:'Something else that helps',avoid:'What NOT to do',avoidPh:'E.g.: questions, crowds, touching without permission',phrase:'Short family phrase',phrasePh:'You are safe, I am here',save:'Save plan 💛',saved:'Plan saved 💛',silence:'🔇 Total silence',silenced:'Total silence 💛',safe:'💛 You are safe, I am here',yourPlan:'Your crisis plan',empty:'No plan yet. Create it in Parents, in calm times 💛',goParents:'Create my plan in Parents'},
+ pt:{title:'Plano de crise da minha família',hint:'Guarda-o em calma. Na crise vais vê-lo de relance.',signs:'Sinais de que vem aí',signsPh:'Ex.: tapa os ouvidos, balança mais, cala-se',helps:'O que ajuda o meu filho',helpsOpts:['🎧 Auscultadores','💧 Água','🌿 Cantinho tranquilo','🤗 Abraço','🕊️ Espaço sem tocar'],helpsText:'Outra coisa que ajuda',avoid:'O que NÃO fazer',avoidPh:'Ex.: perguntas, muita gente, tocar sem permissão',phrase:'Frase curta da família',phrasePh:'Estás seguro, estou aqui',save:'Guardar plano 💛',saved:'Plano guardado 💛',silence:'🔇 Silêncio total',silenced:'Silêncio total 💛',safe:'💛 Estás seguro, estou aqui',yourPlan:'O teu plano de crise',empty:'Ainda não há plano. Cria-o em Pais, em calma 💛',goParents:'Criar o meu plano em Pais'},
+ fr:{title:'Plan de crise de ma famille',hint:'Enregistre-le au calme. En crise, tu le verras d’un coup d’œil.',signs:'Signes que ça arrive',signsPh:'Ex. : se bouche les oreilles, se balance plus, se tait',helps:'Ce qui aide mon enfant',helpsOpts:['🎧 Casque','💧 Eau','🌿 Coin tranquille','🤗 Câlin','🕊️ Espace sans toucher'],helpsText:'Autre chose qui aide',avoid:'Ce qu’il ne faut PAS faire',avoidPh:'Ex. : questions, foule, toucher sans permission',phrase:'Phrase courte de la famille',phrasePh:'Tu es en sécurité, je suis là',save:'Enregistrer le plan 💛',saved:'Plan enregistré 💛',silence:'🔇 Silence total',silenced:'Silence total 💛',safe:'💛 Tu es en sécurité, je suis là',yourPlan:'Ton plan de crise',empty:'Pas encore de plan. Crée-le dans Parents, au calme 💛',goParents:'Créer mon plan dans Parents'},
+ it:{title:'Piano di crisi della mia famiglia',hint:'Salvalo in calma. In crisi lo vedrai a colpo d’occhio.',signs:'Segnali che sta arrivando',signsPh:'Es.: si tappa le orecchie, dondola di più, tace',helps:'Cosa aiuta mio figlio',helpsOpts:['🎧 Cuffie','💧 Acqua','🌿 Angolo tranquillo','🤗 Abbraccio','🕊️ Spazio senza toccare'],helpsText:'Altra cosa che aiuta',avoid:'Cosa NON fare',avoidPh:'Es.: domande, tanta gente, toccarlo senza permesso',phrase:'Frase breve della famiglia',phrasePh:'Sei al sicuro, sono qui',save:'Salva piano 💛',saved:'Piano salvato 💛',silence:'🔇 Silenzio totale',silenced:'Silenzio totale 💛',safe:'💛 Sei al sicuro, sono qui',yourPlan:'Il tuo piano di crisi',empty:'Nessun piano ancora. Crealo in Genitori, in calma 💛',goParents:'Crea il mio piano in Genitori'}
+};
+function plt(){ return PLAN_T[L()]||PLAN_T.es; }
+function planHasContent(){ const cp=S.crisisPlan||{}; return !!(cp.signs||cp.helpsText||cp.avoid||cp.phrase||(cp.helps&&cp.helps.length)); }
+function planSummaryHTML(){
+  const cp=S.crisisPlan||{}; const q=plt();
+  if(!planHasContent()) return '<div class="card center"><h3>💛 '+esc(q.yourPlan)+'</h3><p class="muted">'+esc(q.empty)+'</p>'
+    + '<button class="bigbtn gold" data-go="padres">'+esc(q.goParents)+'</button></div>';
+  const helps=(cp.helps||[]).map(i=>q.helpsOpts[i]).filter(Boolean);
+  if(cp.helpsText) helps.push(cp.helpsText);
+  return '<div class="card" style="border:3px solid #f7c948"><h3>💛 '+esc(q.yourPlan)+'</h3>'
+    + (cp.signs?'<p><b>👀 '+esc(q.signs)+':</b> '+esc(cp.signs)+'</p>':'')
+    + (helps.length?'<p><b>🌿 '+esc(q.helps)+':</b> '+esc(helps.join(' · '))+'</p>':'')
+    + (cp.avoid?'<p><b>🚫 '+esc(q.avoid)+':</b> '+esc(cp.avoid)+'</p>':'')
+    + '<p style="font-size:1.25rem;font-weight:900;text-align:center">“'+esc(cp.phrase||q.phrasePh)+'”</p>'
+    + '<button class="bigbtn gold" id="safePhraseBtn">'+esc(q.safe)+'</button></div>';
+}
+function planFormHTML(){
+  const cp=S.crisisPlan||{}; const q=plt();
+  return '<div class="card"><h3>💛 '+esc(q.title)+'</h3><p class="muted">'+esc(q.hint)+'</p>'
+    + '<label>'+esc(q.signs)+'</label><textarea id="planSigns" rows="2" placeholder="'+esc(q.signsPh)+'">'+esc(cp.signs||'')+'</textarea>'
+    + '<label style="display:block;margin-top:10px">'+esc(q.helps)+'</label>'
+    + q.helpsOpts.map((o,i)=>'<label style="display:flex;gap:10px;align-items:center;font-size:1.1rem;padding:8px 0"><input type="checkbox" data-planhelp="'+i+'" style="width:26px;height:26px"'+((cp.helps||[]).includes(i)?' checked':'')+'> '+esc(o)+'</label>').join('')
+    + '<label>'+esc(q.helpsText)+'</label><input id="planHelpsText" value="'+esc(cp.helpsText||'')+'">'
+    + '<label>'+esc(q.avoid)+'</label><textarea id="planAvoid" rows="2" placeholder="'+esc(q.avoidPh)+'">'+esc(cp.avoid||'')+'</textarea>'
+    + '<label>'+esc(q.phrase)+'</label><input id="planPhrase" value="'+esc(cp.phrase||'')+'" placeholder="'+esc(q.phrasePh)+'">'
+    + '<button class="bigbtn gold" id="savePlan" style="margin-top:12px">'+esc(q.save)+'</button></div>';
+}
+function totalSilence(){
+  stopAudio(); stopCalmMusic();
+  if(breathInt){ clearInterval(breathInt); breathInt=null; }
+  if(timerInt){ clearInterval(timerInt); timerInt=null; }
+  document.querySelectorAll('audio').forEach(a=>{ try{a.pause();}catch(e){} });
+  toast(plt().silenced);
 }
 
 function pageCalma(){
@@ -941,6 +998,8 @@ function pageCalma(){
     + avatarHTML() + '<div class="bubble" id="bubble">'+esc(t('hello'))+'</div>'
     + voiceSegHTML()
     + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('crisisBtn'))+'</button>'
+    + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
+    + (crisisIdx>=0 ? planSummaryHTML() : '')
     + lastHelp + crisis + musicCardHTML()
     + '<div class="card center"><h3>🫧 '+esc(t('breathe'))+'</h3><div class="breath" id="breathCircle">💙</div>'
     + '<button class="bigbtn gold" id="breathBtn">'+esc(t('start'))+'</button></div>'
@@ -1039,6 +1098,55 @@ function evalHTML(){
   return h + saved + '</div>';
 }
 
+
+/* ===== Accesibilidad y respaldo familiar ===== */
+const ACC_T={
+ es:{title:'Accesibilidad',big:'🔠 Letra grande',contrast:'◐ Alto contraste',backup:'Respaldo de la familia',backupHint:'Guarda una copia de perfiles, diario, plan de crisis y evaluación. Si cambias de móvil, restaura aquí.',exp:'⬇️ Exportar respaldo',imp:'⬆️ Importar respaldo',exported:'Respaldo descargado 💛',imported:'Respaldo restaurado 💛',bad:'Ese archivo no es un respaldo OKAPIZO',talkLine:'Hablar: arma tu frase · Mi voz: toca y di qué necesitas'},
+ en:{title:'Accessibility',big:'🔠 Large text',contrast:'◐ High contrast',backup:'Family backup',backupHint:'Save a copy of profiles, diary, crisis plan and evaluation. If you change phones, restore it here.',exp:'⬇️ Export backup',imp:'⬆️ Import backup',exported:'Backup downloaded 💛',imported:'Backup restored 💛',bad:'That file is not an OKAPIZO backup',talkLine:'Talk: build your phrase · My voice: touch and say what you need'},
+ pt:{title:'Acessibilidade',big:'🔠 Letra grande',contrast:'◐ Alto contraste',backup:'Cópia da família',backupHint:'Guarda uma cópia de perfis, diário, plano de crise e avaliação. Se mudares de telemóvel, restaura aqui.',exp:'⬇️ Exportar cópia',imp:'⬆️ Importar cópia',exported:'Cópia descarregada 💛',imported:'Cópia restaurada 💛',bad:'Esse ficheiro não é uma cópia OKAPIZO',talkLine:'Falar: monta a tua frase · A minha voz: toca e diz o que precisas'},
+ fr:{title:'Accessibilité',big:'🔠 Grandes lettres',contrast:'◐ Contraste élevé',backup:'Sauvegarde de la famille',backupHint:'Enregistre une copie des profils, journal, plan de crise et évaluation. Si tu changes de téléphone, restaure-la ici.',exp:'⬇️ Exporter la sauvegarde',imp:'⬆️ Importer la sauvegarde',exported:'Sauvegarde téléchargée 💛',imported:'Sauvegarde restaurée 💛',bad:'Ce fichier n’est pas une sauvegarde OKAPIZO',talkLine:'Parler : construis ta phrase · Ma voix : touche et dis ce qu’il te faut'},
+ it:{title:'Accessibilità',big:'🔠 Lettere grandi',contrast:'◐ Alto contrasto',backup:'Backup della famiglia',backupHint:'Salva una copia di profili, diario, piano di crisi e valutazione. Se cambi telefono, ripristinala qui.',exp:'⬇️ Esporta backup',imp:'⬆️ Importa backup',exported:'Backup scaricato 💛',imported:'Backup ripristinato 💛',bad:'Quel file non è un backup OKAPIZO',talkLine:'Parlare: costruisci la tua frase · La mia voce: tocca e dì cosa ti serve'}
+};
+function acct(){ return ACC_T[L()]||ACC_T.es; }
+function accCardHTML(){
+  const a=acct();
+  return '<div class="card"><h3>♿ '+esc(a.title)+'</h3>'
+    + '<div class="seg"><button data-acc="bigText" class="'+(S.settings.bigText?'on':'')+'" aria-pressed="'+!!S.settings.bigText+'">'+esc(a.big)+'</button>'
+    + '<button data-acc="contrast" class="'+(S.settings.contrast?'on':'')+'" aria-pressed="'+!!S.settings.contrast+'">'+esc(a.contrast)+'</button></div>'
+    + '<h3 style="margin-top:18px">💾 '+esc(a.backup)+'</h3><p class="muted">'+esc(a.backupHint)+'</p>'
+    + '<button class="bigbtn gold" id="exportBtn">'+esc(a.exp)+'</button>'
+    + '<label class="bigbtn soft" style="text-align:center;cursor:pointer">'+esc(a.imp)
+    + '<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label></div>';
+}
+function exportBackup(){
+  const users={};
+  userList().forEach(u=>{ try{ users[u]=JSON.parse(store.get('okapizo:user:'+u)||'null'); }catch(e){} });
+  const data={app:'okapizo-familia-tea', version:1, exportedAt:new Date().toISOString(), current:currentUser, users:users};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='okapizo-respaldo-familia.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast(acct().exported);
+}
+function importBackup(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      if(!data || data.app!=='okapizo-familia-tea' || !data.users || typeof data.users!=='object') throw new Error('bad');
+      const names=Object.keys(data.users).filter(u=>data.users[u] && typeof data.users[u]==='object');
+      if(!names.length) throw new Error('bad');
+      names.forEach(u=>store.set('okapizo:user:'+u, JSON.stringify(data.users[u])));
+      store.set('okapizo:users', JSON.stringify(names));
+      currentUser = names.includes(data.current) ? data.current : names[0];
+      store.set('okapizo:current', currentUser);
+      S = loadState(currentUser);
+      toast(acct().imported); render();
+    }catch(e){ toast(acct().bad); }
+  };
+  r.readAsText(file);
+}
+
 function pagePadres(){
   const p = S.profile;
   const diary = S.diary.slice().reverse().slice(0,8)
@@ -1059,6 +1167,7 @@ function pagePadres(){
     + '<label>'+esc(t('likes'))+'</label><textarea id="pfLikes" rows="2">'+esc(p.likes)+'</textarea>'
     + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
     + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
+    + planFormHTML() + accCardHTML()
     + '<div class="card"><h3>📝 '+esc(t('diary'))+'</h3>'
     + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
     + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
@@ -1115,6 +1224,8 @@ function closeDrawer(){
 function render(){
   document.documentElement.lang = L();
   document.body.classList.toggle('kidmode', S.settings.mode==='kid');
+  document.body.classList.toggle('bigtext', !!S.settings.bigText);
+  document.body.classList.toggle('contrast', !!S.settings.contrast);
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
   const name = S.profile.childName || S.profile.name;
   document.getElementById('brandTitle').textContent = 'OKAPIZO';
@@ -1126,7 +1237,7 @@ function render(){
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
     '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
   document.getElementById('bottomNav').innerHTML = NAV.map(n=>
-    '<button data-page="'+n[0]+'" class="'+(page===n[0]?'on':'')+'"><span class="emo">'+NAVICONS[n[0]]+'</span>'+esc(t('nav')[n[0]])+'</button>').join('');
+    '<button data-page="'+n[0]+'" class="'+(page===n[0]?'on':'')+'" aria-label="'+esc(t('nav')[n[0]])+'"'+(page===n[0]?' aria-current="page"':'')+'><span class="emo" aria-hidden="true">'+NAVICONS[n[0]]+'</span>'+esc(t('nav')[n[0]])+'</button>').join('');
 
   const main = document.getElementById('main');
   if(page==='inicio') main.innerHTML = pageInicio();
@@ -1159,6 +1270,11 @@ function bindPage(main){
     S.calmMusicFav = S.calmMusicFav===b.dataset.musicfav ? '' : b.dataset.musicfav; save(); render();
   }));
   on('musicStop','click', stopCalmMusic);
+  main.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click', ()=>{
+    const k=b.dataset.acc; S.settings[k]=!S.settings[k]; save(); render();
+  }));
+  on('exportBtn','click', exportBackup);
+  on('importFile','change', (e)=>{ if(e.target.files && e.target.files[0]) importBackup(e.target.files[0]); });
 
   /* Hablar */
   main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
@@ -1201,6 +1317,14 @@ function bindPage(main){
     speakClip('calma',crisisIdx,CRISIS_STEPS[L()][crisisIdx][1]);
   });
   on('crisisEnd','click', ()=>{ crisisIdx = -1; render(); speakClip('extra',2,t('allDone')); });
+  on('silenceBtn','click', totalSilence);
+  on('safePhraseBtn','click', ()=>speakClip('extra',5,(S.crisisPlan&&S.crisisPlan.phrase)||plt().phrasePh));
+  on('savePlan','click', ()=>{
+    const v=id=>{ const el=document.getElementById(id); return el?el.value.trim():''; };
+    const helps=[]; main.querySelectorAll('[data-planhelp]').forEach(c=>{ if(c.checked) helps.push(+c.dataset.planhelp); });
+    S.crisisPlan={signs:v('planSigns'), helps:helps, helpsText:v('planHelpsText'), avoid:v('planAvoid'), phrase:v('planPhrase')};
+    save(); toast(plt().saved); render();
+  });
   on('saveCrisis','click', ()=>{
     const inp = document.getElementById('workedInput');
     const worked = inp ? inp.value.trim() : '';
