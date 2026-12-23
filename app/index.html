@@ -596,6 +596,19 @@ body.bigtext h1,body.bigtext h2,body.bigtext h3{font-family:"Atkinson Hyperlegib
 /* Títulos aprobados: Nunito ExtraBold */
 h1,h2,h3,.tapme,.phrase .txt,.mvq2,.grouphead h3,.learn-head{font-family:"Nunito",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;font-weight:800}
 body.bigtext h1,body.bigtext h2,body.bigtext h3,body.bigtext .tapme,body.bigtext .learn-head{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;font-weight:700}
+
+/* Pictogramas OKAPIZO: acción grande, fondo suave, categoría y palabra clara */
+.pic{color:#123a5c;min-height:150px}
+.pic .emo{background:#ffffff;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(18,58,92,.14);width:80px;height:80px;font-size:2.7rem}
+.picword{font-family:"Nunito",sans-serif;font-weight:800;font-size:1.22rem;line-height:1.25;color:#123a5c;overflow-wrap:break-word}
+.piccat{max-width:100%;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#435c73;background:rgba(255,255,255,.78);border-radius:999px;padding:4px 8px}
+#homePicGrid .pic{min-height:118px}
+#homePicGrid .pic .emo{width:62px;height:62px;font-size:2.1rem}
+#homePicGrid .picword{font-size:1.02rem}
+body.bigtext .picword{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;font-weight:700}
+/* SOS grande, dorado cálido y con corazón: ayuda sin alarma */
+.sosbtn{background:linear-gradient(135deg,#f7c948,#e0aa35);color:#4a3200;min-height:104px;font-size:1.65rem;box-shadow:0 12px 28px rgba(201,151,47,.34);border:2.5px solid #c9972f}
+.sosbtn span{color:#6b4a00;font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -667,7 +680,7 @@ hello:'¡Hola, familia bonita!',helloName:n=>'¡Hola, '+n+'! Soy OKAPIZO, estoy 
 phraseOfDay:'Frase del día',listenPhrase:'🔊 Escuchar la frase',whoTalks:'¿Quién te habla?',motherVoice:'👩 Voz de madre',fatherVoice:'👨 Voz de padre',
 calmNow:'🌿 Calma ahora',talk:'💬 Hablar',myDay:'☀️ Mi día',learn:'📚 Aprender',parents:'👨‍👩‍👧 Padres',
 talkTitle:'Hablar con OKAPIZO',talkSub:'Toca un pictograma y yo lo digo por ti.',sayPhrase:'🔊 Decir la frase',clear:'Borrar',favorites:'⭐ Mis favoritos',addFav:'Guardar en favoritos',
-calmTitle:'Calma y crisis',crisisBtn:'🆘 Estoy en crisis',lastHelped:'La última vez ayudó',breathe:'Respirar conmigo',timer:'Temporizador visual',minutes:'minutos',start:'Empezar',stop:'Parar',next:'Siguiente',back:'Atrás',finish:'Terminar',
+calmTitle:'Calma y crisis',crisisBtn:'💛 Estoy en crisis',lastHelped:'La última vez ayudó',breathe:'Respirar conmigo',timer:'Temporizador visual',minutes:'minutos',start:'Empezar',stop:'Parar',next:'Siguiente',back:'Atrás',finish:'Terminar',
 whatWorked:'¿Qué funcionó?',saveCrisis:'Guardar registro de crisis',crisisSaved:'Registro guardado 💛',breathIn:'Inhala despacio…',breathOut:'Exhala despacio…',
 routinesTitle:'Mi día, paso a paso',addStep:'Añadir paso siguiente',stepPlaceholder:'Escribe el paso… por ejemplo: Ponerme los zapatos',add:'Añadir',resetDay:'Empezar el día de nuevo',
 learnTitle:'Aprender jugando, sin prisa',therapies:'Terapias en casa',stories:'Historias sociales',games:'Juegos tranquilos',tips:'Consejos con amor',storybook:'Cuento y audiolibro',
@@ -689,7 +702,7 @@ hello:'Hello, beautiful family!',helloName:n=>'Hello, '+n+'! I am OKAPIZO, I am 
 phraseOfDay:'Phrase of the day',listenPhrase:'🔊 Listen to the phrase',whoTalks:'Who talks to you?',motherVoice:'👩 Mother voice',fatherVoice:'👨 Father voice',
 calmNow:'🌿 Calm now',talk:'💬 Talk',myDay:'☀️ My day',learn:'📚 Learn',parents:'👨‍👩‍👧 Parents',
 talkTitle:'Talk with OKAPIZO',talkSub:'Touch a pictogram and I will say it for you.',sayPhrase:'🔊 Say the phrase',clear:'Clear',favorites:'⭐ My favorites',addFav:'Save to favorites',
-calmTitle:'Calm & crisis',crisisBtn:'🆘 I am in crisis',lastHelped:'What helped last time',breathe:'Breathe with me',timer:'Visual timer',minutes:'minutes',start:'Start',stop:'Stop',next:'Next',back:'Back',finish:'Finish',
+calmTitle:'Calm & crisis',crisisBtn:'💛 I am in crisis',lastHelped:'What helped last time',breathe:'Breathe with me',timer:'Visual timer',minutes:'minutes',start:'Start',stop:'Stop',next:'Next',back:'Back',finish:'Finish',
 whatWorked:'What worked?',saveCrisis:'Save crisis record',crisisSaved:'Record saved 💛',breathIn:'Breathe in slowly…',breathOut:'Breathe out slowly…',
 routinesTitle:'My day, step by step',addStep:'Add a next step',stepPlaceholder:'Write the step… e.g. Put on my shoes',add:'Add',resetDay:'Start the day again',
 learnTitle:'Learn by playing, no rush',therapies:'Therapies at home',stories:'Social stories',games:'Calm games',tips:'Tips with love',storybook:'Story & audiobook',
@@ -711,7 +724,7 @@ hello:'Olá, família bonita!',helloName:n=>'Olá, '+n+'! Sou o OKAPIZO, estou a
 phraseOfDay:'Frase do dia',listenPhrase:'🔊 Ouvir a frase',whoTalks:'Quem fala contigo?',motherVoice:'👩 Voz de mãe',fatherVoice:'👨 Voz de pai',
 calmNow:'🌿 Calma agora',talk:'💬 Falar',myDay:'☀️ O meu dia',learn:'📚 Aprender',parents:'👨‍👩‍👧 Pais',
 talkTitle:'Falar com o OKAPIZO',talkSub:'Toca num pictograma e eu digo por ti.',sayPhrase:'🔊 Dizer a frase',clear:'Apagar',favorites:'⭐ Os meus favoritos',addFav:'Guardar nos favoritos',
-calmTitle:'Calma e crise',crisisBtn:'🆘 Estou em crise',lastHelped:'O que ajudou da última vez',breathe:'Respirar comigo',timer:'Temporizador visual',minutes:'minutos',start:'Começar',stop:'Parar',next:'Seguinte',back:'Voltar',finish:'Terminar',
+calmTitle:'Calma e crise',crisisBtn:'💛 Estou em crise',lastHelped:'O que ajudou da última vez',breathe:'Respirar comigo',timer:'Temporizador visual',minutes:'minutos',start:'Começar',stop:'Parar',next:'Seguinte',back:'Voltar',finish:'Terminar',
 whatWorked:'O que funcionou?',saveCrisis:'Guardar registo de crise',crisisSaved:'Registo guardado 💛',breathIn:'Inspira devagar…',breathOut:'Expira devagar…',
 routinesTitle:'O meu dia, passo a passo',addStep:'Adicionar passo seguinte',stepPlaceholder:'Escreve o passo… por exemplo: Calçar os sapatos',add:'Adicionar',resetDay:'Recomeçar o dia',
 learnTitle:'Aprender a brincar, sem pressa',therapies:'Terapias em casa',stories:'Histórias sociais',games:'Jogos tranquilos',tips:'Conselhos com amor',storybook:'História e audiolivro',
@@ -733,7 +746,7 @@ hello:'Bonjour, belle famille !',helloName:n=>'Bonjour, '+n+' ! Je suis OKAPIZO,
 phraseOfDay:'Phrase du jour',listenPhrase:'🔊 Écouter la phrase',whoTalks:'Qui te parle ?',motherVoice:'👩 Voix de maman',fatherVoice:'👨 Voix de papa',
 calmNow:'🌿 Calme maintenant',talk:'💬 Parler',myDay:'☀️ Ma journée',learn:'📚 Apprendre',parents:'👨‍👩‍👧 Parents',
 talkTitle:'Parler avec OKAPIZO',talkSub:'Touche un pictogramme et je le dis pour toi.',sayPhrase:'🔊 Dire la phrase',clear:'Effacer',favorites:'⭐ Mes favoris',addFav:'Garder en favori',
-calmTitle:'Calme et crise',crisisBtn:'🆘 Je suis en crise',lastHelped:'Ce qui a aidé la dernière fois',breathe:'Respirer avec moi',timer:'Minuteur visuel',minutes:'minutes',start:'Commencer',stop:'Arrêter',next:'Suivant',back:'Retour',finish:'Terminer',
+calmTitle:'Calme et crise',crisisBtn:'💛 Je suis en crise',lastHelped:'Ce qui a aidé la dernière fois',breathe:'Respirer avec moi',timer:'Minuteur visuel',minutes:'minutes',start:'Commencer',stop:'Arrêter',next:'Suivant',back:'Retour',finish:'Terminer',
 whatWorked:'Qu’est-ce qui a marché ?',saveCrisis:'Garder le registre de crise',crisisSaved:'Registre gardé 💛',breathIn:'Inspire doucement…',breathOut:'Expire doucement…',
 routinesTitle:'Ma journée, pas à pas',addStep:'Ajouter une étape suivante',stepPlaceholder:'Écris l’étape… par exemple : Mettre mes chaussures',add:'Ajouter',resetDay:'Recommencer la journée',
 learnTitle:'Apprendre en jouant, sans presse',therapies:'Thérapies à la maison',stories:'Histoires sociales',games:'Jeux calmes',tips:'Conseils avec amour',storybook:'Histoire et livre audio',
@@ -755,7 +768,7 @@ hello:'Ciao, bella famiglia!',helloName:n=>'Ciao, '+n+'! Sono OKAPIZO, sono qui 
 phraseOfDay:'Frase del giorno',listenPhrase:'🔊 Ascolta la frase',whoTalks:'Chi ti parla?',motherVoice:'👩 Voce di mamma',fatherVoice:'👨 Voce di papà',
 calmNow:'🌿 Calma ora',talk:'💬 Parlare',myDay:'☀️ La mia giornata',learn:'📚 Imparare',parents:'👨‍👩‍👧 Genitori',
 talkTitle:'Parlare con OKAPIZO',talkSub:'Tocca un pittogramma e lo dico per te.',sayPhrase:'🔊 Di’ la frase',clear:'Cancella',favorites:'⭐ I miei preferiti',addFav:'Salva nei preferiti',
-calmTitle:'Calma e crisi',crisisBtn:'🆘 Sono in crisi',lastHelped:'Cosa ha aiutato l’ultima volta',breathe:'Respira con me',timer:'Timer visivo',minutes:'minuti',start:'Inizia',stop:'Ferma',next:'Avanti',back:'Indietro',finish:'Finisci',
+calmTitle:'Calma e crisi',crisisBtn:'💛 Sono in crisi',lastHelped:'Cosa ha aiutato l’ultima volta',breathe:'Respira con me',timer:'Timer visivo',minutes:'minuti',start:'Inizia',stop:'Ferma',next:'Avanti',back:'Indietro',finish:'Finisci',
 whatWorked:'Cosa ha funzionato?',saveCrisis:'Salva registro crisi',crisisSaved:'Registro salvato 💛',breathIn:'Inspira piano…',breathOut:'Espira piano…',
 routinesTitle:'La mia giornata, passo dopo passo',addStep:'Aggiungi passo successivo',stepPlaceholder:'Scrivi il passo… ad esempio: Mettermi le scarpe',add:'Aggiungi',resetDay:'Ricomincia la giornata',
 learnTitle:'Imparare giocando, senza fretta',therapies:'Terapie a casa',stories:'Storie sociali',games:'Giochi tranquilli',tips:'Consigli con amore',storybook:'Storia e audiolibro',
@@ -788,7 +801,7 @@ const PICTOGRAMS = [
  {emo:'💧',color:'#2f7fc4',w:{es:'Agua',en:'Water',pt:'Água',fr:'Eau',it:'Acqua'}},
  {emo:'🍽️',color:'#e08a2e',w:{es:'Comer',en:'Eat',pt:'Comer',fr:'Manger',it:'Mangiare'}},
  {emo:'🚽',color:'#7a6fd0',w:{es:'Baño',en:'Bathroom',pt:'Casa de banho',fr:'Toilettes',it:'Bagno'}},
- {emo:'🆘',color:'#c0392b',w:{es:'Ayuda',en:'Help',pt:'Ajuda',fr:'Aide',it:'Aiuto'}},
+ {emo:'💛',color:'#d9a441',w:{es:'Ayuda',en:'Help',pt:'Ajuda',fr:'Aide',it:'Aiuto'}},
  {emo:'🌿',color:'#3d9970',w:{es:'Calma',en:'Calm',pt:'Calma',fr:'Calme',it:'Calma'}},
  {emo:'🎮',color:'#e06ba8',w:{es:'Jugar',en:'Play',pt:'Brincar',fr:'Jouer',it:'Giocare'}},
  {emo:'📖',color:'#8a5a2b',w:{es:'Leer',en:'Read',pt:'Ler',fr:'Lire',it:'Leggere'}},
@@ -818,6 +831,11 @@ const PICTOGRAMS = [
  {emo:'🙏',color:'#d9a441',w:{'es': 'Por favor', 'en': 'Please', 'pt': 'Por favor', 'fr': 'S’il te plaît', 'it': 'Per favore'}},
  {emo:'🎧',color:'#4a7fb5',w:{'es': 'Auriculares', 'en': 'Headphones', 'pt': 'Auscultadores', 'fr': 'Casque', 'it': 'Cuffie'}}
 ];
+
+const PIC_CATS=['resp','resp','need','need','need','help','help','play','play','play','feel','need','place','place','act','resp','feel','feel','sense','sense','resp','act','act','act','act','need','need','feel','feel','feel','family','family','resp','help'];
+const PIC_CAT_T={es:{resp:'Respuestas',need:'Necesidades',help:'Ayuda y calma',play:'Actividades',feel:'Emociones',place:'Lugares',act:'Acciones',sense:'Sensaciones',family:'Familia'},en:{resp:'Answers',need:'Needs',help:'Help and calm',play:'Activities',feel:'Feelings',place:'Places',act:'Actions',sense:'Sensations',family:'Family'},pt:{resp:'Respostas',need:'Necessidades',help:'Ajuda e calma',play:'Atividades',feel:'Emoções',place:'Lugares',act:'Ações',sense:'Sensações',family:'Família'},fr:{resp:'Réponses',need:'Besoins',help:'Aide et calme',play:'Activités',feel:'Émotions',place:'Lieux',act:'Actions',sense:'Sensations',family:'Famille'},it:{resp:'Risposte',need:'Bisogni',help:'Aiuto e calma',play:'Attività',feel:'Emozioni',place:'Luoghi',act:'Azioni',sense:'Sensazioni',family:'Famiglia'}};
+function picCat(i){ const c=PIC_CATS[i]||'act'; return (PIC_CAT_T[L()]||PIC_CAT_T.es)[c]; }
+function picSoft(color){ return 'background:linear-gradient(180deg,'+color+'30,'+color+'18);border:2.5px solid '+color+'88;color:#123a5c'; }
 
 const CRISIS_STEPS = {
 es:[['🌿','Estoy aquí contigo. No estás solo.'],['🫧','Respiramos despacio: inhala… exhala…'],['👂','Buscamos un lugar tranquilo y bajamos el ruido.'],['🤗','¿Quieres un abrazo o tu objeto favorito?'],['💧','Un poquito de agua, despacio.'],['⭐','Lo estás haciendo muy bien. Ya pasa.']],
@@ -1229,7 +1247,7 @@ function homeTalkHTML(){
   const pics=PICTOGRAMS.map((pic,i)=>{
     const isFreq=freq.includes(i);
     const order=isFreq?freq.indexOf(i):100+i;
-    return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+'background:linear-gradient(180deg,'+pic.color+','+pic.color+'cc)"><span class="emo" style="font-size:1.9rem">'+pic.emo+'</span>'+esc(pic.w[L()])+'</button>';
+    return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+picSoft(pic.color)+'"><span class="emo" style="font-size:1.9rem">'+pic.emo+'</span><span class="picword">'+esc(pic.w[L()])+'</span></button>';
   }).join('');
   return '<div class="card" id="homeTalk" style="border:1px solid var(--line)">'
     + '<h3 style="margin-top:0">'+esc(q.title)+'</h3>'
@@ -1245,11 +1263,11 @@ function homeTalkHTML(){
 
 /* ===== SOS sensorial: auxilio inmediato por conducta ===== */
 const SOS_T={
-es:{home:'🆘 SOS · Ayuda ahora',homeSub:'¿Qué está pasando? Toca una conducta y te guiamos paso a paso.',title:'🆘 SOS sensorial',sub:'Elige qué está pasando o escríbelo. Auxilio tranquilo, paso a paso, sin saturar.',write:'✍️ Escribe qué está pasando',writePh:'Ej.: tiene ansiedad, está alterado por el ruido…',helpNow:'Ayúdame ahora 💛',choose:'Toca una conducta:',why:'Qué puede estar pasando',now:'Qué hacer ahora, paso a paso',dont:'Qué no hacer',say:'Di con calma, pocas palabras:',noises:'Sonidos de calma, solo si le gustan',goCalm:'🌿 Ir a Calma y crisis',goMivoz:'🗣️ Abrir Mi voz',goPlan:'💛 Mi plan de crisis familiar',goSensory:'🌈 Perfil sensorial completo',safety:'Si hay peligro, lesión o no puedes mantenerle a salvo, busca ayuda profesional o emergencias de tu país. Esto orienta y acompaña: no diagnostica ni promete detener una crisis.',regTitle:'📝 ¿Qué ayudó esta vez?',workedPh:'Ej.: auriculares y rincón tranquilo',saveLog:'Guardar qué ayudó 💛',saved:'Guardado 💛 La próxima vez lo verás aquí.',last:'Últimas veces y qué ayudó',other:'← Elegir otra conducta',none:'No encontramos esa conducta 💛 Toca “Ayúdame ahora” y te damos auxilio general, o elige una de la lista.',generic:'Auxilio general',yourText:'Lo que escribiste'},
-en:{home:'🆘 SOS · Help now',homeSub:'What is happening? Touch a behavior and we guide you step by step.',title:'🆘 Sensory SOS',sub:'Choose what is happening or write it. Calm help, step by step, without overwhelm.',write:'✍️ Write what is happening',writePh:'E.g.: anxious, upset by noise…',helpNow:'Help me now 💛',choose:'Touch a behavior:',why:'What may be happening',now:'What to do now, step by step',dont:'What not to do',say:'Say calmly, few words:',noises:'Calm sounds, only if they like them',goCalm:'🌿 Go to Calm and crisis',goMivoz:'🗣️ Open My voice',goPlan:'💛 My family crisis plan',goSensory:'🌈 Complete sensory profile',safety:'If there is danger, injury, or you cannot keep them safe, seek professional help or your country’s emergency services. This guides and supports: it does not diagnose or promise to stop a crisis.',regTitle:'📝 What helped this time?',workedPh:'E.g.: headphones and a quiet corner',saveLog:'Save what helped 💛',saved:'Saved 💛 Next time you will see it here.',last:'Recent times and what helped',other:'← Choose another behavior',none:'We cannot find that behavior 💛 Touch “Help me now” for general help, or choose one from the list.',generic:'General help',yourText:'What you wrote'},
-pt:{home:'🆘 SOS · Ajuda agora',homeSub:'O que está a acontecer? Toca num comportamento e guiamos-te passo a passo.',title:'🆘 SOS sensorial',sub:'Escolhe o que está a acontecer ou escreve. Ajuda tranquila, passo a passo, sem saturar.',write:'✍️ Escreve o que está a acontecer',writePh:'Ex.: tem ansiedade, está alterado com o ruído…',helpNow:'Ajuda-me agora 💛',choose:'Toca num comportamento:',why:'O que pode estar a acontecer',now:'O que fazer agora, passo a passo',dont:'O que não fazer',say:'Diz com calma, poucas palavras:',noises:'Sons de calma, só se ele gostar',goCalm:'🌿 Ir para Calma e crise',goMivoz:'🗣️ Abrir A minha voz',goPlan:'💛 O meu plano de crise familiar',goSensory:'🌈 Perfil sensorial completo',safety:'Se houver perigo, lesão ou não conseguires mantê-lo seguro, procura ajuda profissional ou as emergências do teu país. Isto orienta e acompanha: não diagnostica nem promete parar uma crise.',regTitle:'📝 O que ajudou desta vez?',workedPh:'Ex.: auscultadores e cantinho tranquilo',saveLog:'Guardar o que ajudou 💛',saved:'Guardado 💛 Da próxima vez vês aqui.',last:'Últimas vezes e o que ajudou',other:'← Escolher outro comportamento',none:'Não encontrámos esse comportamento 💛 Toca “Ajuda-me agora” para ajuda geral, ou escolhe um da lista.',generic:'Ajuda geral',yourText:'O que escreveste'},
-fr:{home:'🆘 SOS · Aide maintenant',homeSub:'Que se passe-t-il ? Touche un comportement et on te guide pas à pas.',title:'🆘 SOS sensoriel',sub:'Choisis ce qui se passe ou écris-le. Une aide tranquille, pas à pas, sans saturer.',write:'✍️ Écris ce qui se passe',writePh:'Ex. : il est anxieux, gêné par le bruit…',helpNow:'Aide-moi maintenant 💛',choose:'Touche un comportement :',why:'Ce qui peut se passer',now:'Que faire maintenant, pas à pas',dont:'Ce qu’il ne faut pas faire',say:'Dis calmement, peu de mots :',noises:'Sons de calme, seulement s’il les aime',goCalm:'🌿 Aller à Calme et crise',goMivoz:'🗣️ Ouvrir Ma voix',goPlan:'💛 Mon plan de crise familial',goSensory:'🌈 Profil sensoriel complet',safety:'S’il y a danger, blessure ou si tu ne peux pas le garder en sécurité, cherche une aide professionnelle ou les urgences de ton pays. Ceci oriente et accompagne : cela ne diagnostique pas et ne promet pas d’arrêter une crise.',regTitle:'📝 Qu’est-ce qui a aidé cette fois ?',workedPh:'Ex. : casque et coin tranquille',saveLog:'Enregistrer ce qui a aidé 💛',saved:'Enregistré 💛 La prochaine fois, tu le verras ici.',last:'Dernières fois et ce qui a aidé',other:'← Choisir un autre comportement',none:'On ne trouve pas ce comportement 💛 Touche « Aide-moi maintenant » pour une aide générale, ou choisis dans la liste.',generic:'Aide générale',yourText:'Ce que tu as écrit'},
-it:{home:'🆘 SOS · Aiuto ora',homeSub:'Cosa sta succedendo? Tocca un comportamento e ti guidiamo passo passo.',title:'🆘 SOS sensoriale',sub:'Scegli cosa sta succedendo o scrivilo. Aiuto tranquillo, passo passo, senza saturare.',write:'✍️ Scrivi cosa sta succedendo',writePh:'Es.: ha ansia, è agitato per il rumore…',helpNow:'Aiutami ora 💛',choose:'Tocca un comportamento:',why:'Cosa può stare succedendo',now:'Cosa fare ora, passo passo',dont:'Cosa non fare',say:'Di’ con calma, poche parole:',noises:'Suoni di calma, solo se gli piacciono',goCalm:'🌿 Vai a Calma e crisi',goMivoz:'🗣️ Apri La mia voce',goPlan:'💛 Il mio piano di crisi familiare',goSensory:'🌈 Profilo sensoriale completo',safety:'Se c’è pericolo, una lesione o non riesci a tenerlo al sicuro, cerca aiuto professionale o le emergenze del tuo Paese. Questo orienta e accompagna: non diagnostica e non promette di fermare una crisi.',regTitle:'📝 Cosa ha aiutato questa volta?',workedPh:'Es.: cuffie e angolo tranquillo',saveLog:'Salva cosa ha aiutato 💛',saved:'Salvato 💛 La prossima volta lo vedrai qui.',last:'Ultime volte e cosa ha aiutato',other:'← Scegli un altro comportamento',none:'Non troviamo questo comportamento 💛 Tocca “Aiutami ora” per un aiuto generale, o scegli dalla lista.',generic:'Aiuto generale',yourText:'Quello che hai scritto'}};
+es:{home:'💛 SOS · Ayuda ahora',homeSub:'¿Qué está pasando? Toca una conducta y te guiamos paso a paso.',title:'💛 SOS sensorial',sub:'Elige qué está pasando o escríbelo. Auxilio tranquilo, paso a paso, sin saturar.',write:'✍️ Escribe qué está pasando',writePh:'Ej.: tiene ansiedad, está alterado por el ruido…',helpNow:'Ayúdame ahora 💛',choose:'Toca una conducta:',why:'Qué puede estar pasando',now:'Qué hacer ahora, paso a paso',dont:'Qué no hacer',say:'Di con calma, pocas palabras:',noises:'Sonidos de calma, solo si le gustan',goCalm:'🌿 Ir a Calma y crisis',goMivoz:'🗣️ Abrir Mi voz',goPlan:'💛 Mi plan de crisis familiar',goSensory:'🌈 Perfil sensorial completo',safety:'Si hay peligro, lesión o no puedes mantenerle a salvo, busca ayuda profesional o emergencias de tu país. Esto orienta y acompaña: no diagnostica ni promete detener una crisis.',regTitle:'📝 ¿Qué ayudó esta vez?',workedPh:'Ej.: auriculares y rincón tranquilo',saveLog:'Guardar qué ayudó 💛',saved:'Guardado 💛 La próxima vez lo verás aquí.',last:'Últimas veces y qué ayudó',other:'← Elegir otra conducta',none:'No encontramos esa conducta 💛 Toca “Ayúdame ahora” y te damos auxilio general, o elige una de la lista.',generic:'Auxilio general',yourText:'Lo que escribiste'},
+en:{home:'💛 SOS · Help now',homeSub:'What is happening? Touch a behavior and we guide you step by step.',title:'🆘 Sensory SOS',sub:'Choose what is happening or write it. Calm help, step by step, without overwhelm.',write:'✍️ Write what is happening',writePh:'E.g.: anxious, upset by noise…',helpNow:'Help me now 💛',choose:'Touch a behavior:',why:'What may be happening',now:'What to do now, step by step',dont:'What not to do',say:'Say calmly, few words:',noises:'Calm sounds, only if they like them',goCalm:'🌿 Go to Calm and crisis',goMivoz:'🗣️ Open My voice',goPlan:'💛 My family crisis plan',goSensory:'🌈 Complete sensory profile',safety:'If there is danger, injury, or you cannot keep them safe, seek professional help or your country’s emergency services. This guides and supports: it does not diagnose or promise to stop a crisis.',regTitle:'📝 What helped this time?',workedPh:'E.g.: headphones and a quiet corner',saveLog:'Save what helped 💛',saved:'Saved 💛 Next time you will see it here.',last:'Recent times and what helped',other:'← Choose another behavior',none:'We cannot find that behavior 💛 Touch “Help me now” for general help, or choose one from the list.',generic:'General help',yourText:'What you wrote'},
+pt:{home:'💛 SOS · Ajuda agora',homeSub:'O que está a acontecer? Toca num comportamento e guiamos-te passo a passo.',title:'💛 SOS sensorial',sub:'Escolhe o que está a acontecer ou escreve. Ajuda tranquila, passo a passo, sem saturar.',write:'✍️ Escreve o que está a acontecer',writePh:'Ex.: tem ansiedade, está alterado com o ruído…',helpNow:'Ajuda-me agora 💛',choose:'Toca num comportamento:',why:'O que pode estar a acontecer',now:'O que fazer agora, passo a passo',dont:'O que não fazer',say:'Diz com calma, poucas palavras:',noises:'Sons de calma, só se ele gostar',goCalm:'🌿 Ir para Calma e crise',goMivoz:'🗣️ Abrir A minha voz',goPlan:'💛 O meu plano de crise familiar',goSensory:'🌈 Perfil sensorial completo',safety:'Se houver perigo, lesão ou não conseguires mantê-lo seguro, procura ajuda profissional ou as emergências do teu país. Isto orienta e acompanha: não diagnostica nem promete parar uma crise.',regTitle:'📝 O que ajudou desta vez?',workedPh:'Ex.: auscultadores e cantinho tranquilo',saveLog:'Guardar o que ajudou 💛',saved:'Guardado 💛 Da próxima vez vês aqui.',last:'Últimas vezes e o que ajudou',other:'← Escolher outro comportamento',none:'Não encontrámos esse comportamento 💛 Toca “Ajuda-me agora” para ajuda geral, ou escolhe um da lista.',generic:'Ajuda geral',yourText:'O que escreveste'},
+fr:{home:'💛 SOS · Aide maintenant',homeSub:'Que se passe-t-il ? Touche un comportement et on te guide pas à pas.',title:'💛 SOS sensoriel',sub:'Choisis ce qui se passe ou écris-le. Une aide tranquille, pas à pas, sans saturer.',write:'✍️ Écris ce qui se passe',writePh:'Ex. : il est anxieux, gêné par le bruit…',helpNow:'Aide-moi maintenant 💛',choose:'Touche un comportement :',why:'Ce qui peut se passer',now:'Que faire maintenant, pas à pas',dont:'Ce qu’il ne faut pas faire',say:'Dis calmement, peu de mots :',noises:'Sons de calme, seulement s’il les aime',goCalm:'🌿 Aller à Calme et crise',goMivoz:'🗣️ Ouvrir Ma voix',goPlan:'💛 Mon plan de crise familial',goSensory:'🌈 Profil sensoriel complet',safety:'S’il y a danger, blessure ou si tu ne peux pas le garder en sécurité, cherche une aide professionnelle ou les urgences de ton pays. Ceci oriente et accompagne : cela ne diagnostique pas et ne promet pas d’arrêter une crise.',regTitle:'📝 Qu’est-ce qui a aidé cette fois ?',workedPh:'Ex. : casque et coin tranquille',saveLog:'Enregistrer ce qui a aidé 💛',saved:'Enregistré 💛 La prochaine fois, tu le verras ici.',last:'Dernières fois et ce qui a aidé',other:'← Choisir un autre comportement',none:'On ne trouve pas ce comportement 💛 Touche « Aide-moi maintenant » pour une aide générale, ou choisis dans la liste.',generic:'Aide générale',yourText:'Ce que tu as écrit'},
+it:{home:'💛 SOS · Aiuto ora',homeSub:'Cosa sta succedendo? Tocca un comportamento e ti guidiamo passo passo.',title:'💛 SOS sensoriale',sub:'Scegli cosa sta succedendo o scrivilo. Aiuto tranquillo, passo passo, senza saturare.',write:'✍️ Scrivi cosa sta succedendo',writePh:'Es.: ha ansia, è agitato per il rumore…',helpNow:'Aiutami ora 💛',choose:'Tocca un comportamento:',why:'Cosa può stare succedendo',now:'Cosa fare ora, passo passo',dont:'Cosa non fare',say:'Di’ con calma, poche parole:',noises:'Suoni di calma, solo se gli piacciono',goCalm:'🌿 Vai a Calma e crisi',goMivoz:'🗣️ Apri La mia voce',goPlan:'💛 Il mio piano di crisi familiare',goSensory:'🌈 Profilo sensoriale completo',safety:'Se c’è pericolo, una lesione o non riesci a tenerlo al sicuro, cerca aiuto professionale o le emergenze del tuo Paese. Questo orienta e accompagna: non diagnostica e non promette di fermare una crisi.',regTitle:'📝 Cosa ha aiutato questa volta?',workedPh:'Es.: cuffie e angolo tranquillo',saveLog:'Salva cosa ha aiutato 💛',saved:'Salvato 💛 La prossima volta lo vedrai qui.',last:'Ultime volte e cosa ha aiutato',other:'← Scegli un altro comportamento',none:'Non troviamo questo comportamento 💛 Tocca “Aiutami ora” per un aiuto generale, o scegli dalla lista.',generic:'Aiuto generale',yourText:'Quello che hai scritto'}};
 function sost(){ return SOS_T[L()]||SOS_T.es; }
 let sosSel=null, sosText='';
 const SOS_ITEMS=[
@@ -1416,22 +1434,22 @@ function sosPersonalHTML(){
 function pageSos(){
   const q=sost();
   let h='<section class="page on page-sos"><h2>'+esc(q.title)+'</h2><p class="center muted">'+esc(q.sub)+'</p>'
-    + '<div class="card" style="border:3px solid #e06a6a"><p style="margin:0;font-weight:700">⚠️ '+esc(q.safety)+'</p></div>';
+    + '<div class="card" style="border:3px solid #e6cf96"><p style="margin:0;font-weight:700">⚠️ '+esc(q.safety)+'</p></div>';
   if(!sosSel){
     h+='<div class="card"><label for="sosWrite" style="font-weight:900;color:var(--blue-deep)">'+esc(q.write)+'</label>'
       + '<div class="searchbox"><input id="sosWrite" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(q.writePh)+'" aria-label="'+esc(q.write)+'">'
       + '<button type="button" class="searchclear" id="sosWriteClear" aria-label="'+esc(srt().clear)+'" style="display:none">✕</button></div>'
-      + '<button class="bigbtn" id="sosHelpNow" style="background:linear-gradient(180deg,#e06a6a,#c0392b);min-height:72px;font-size:1.35rem;margin-top:12px">'+esc(q.helpNow)+'</button></div>'
+      + '<button class="bigbtn" id="sosHelpNow" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;min-height:72px;font-size:1.35rem;margin-top:12px">'+esc(q.helpNow)+'</button></div>'
       + '<h3 class="center">'+esc(q.choose)+'</h3>'
       + '<div class="picgrid" id="sosGrid" aria-label="'+esc(q.choose)+'">'
-      + SOS_ITEMS.map(it=>'<button class="pic" data-sos="'+it.id+'" data-words="'+esc(normTxt(it.keys+' '+it[L()][0]))+'" aria-label="'+esc(it[L()][0])+'" style="background:linear-gradient(180deg,'+it.color+','+it.color+'cc)"><span class="emo">'+it.emo+'</span>'+esc(it[L()][0])+'</button>').join('')
+      + SOS_ITEMS.map(it=>'<button class="pic" data-sos="'+it.id+'" data-words="'+esc(normTxt(it.keys+' '+it[L()][0]))+'" aria-label="'+esc(it[L()][0])+'" style="'+picSoft(it.color)+'"><span class="emo">'+it.emo+'</span><span class="picword">'+esc(it[L()][0])+'</span></button>').join('')
       + '</div><p class="noresults" id="sosNoResults" role="status" style="display:none">'+esc(q.none)+'</p>'
       + sosLogsHTML();
   } else {
     const d=sosData(); const it=sosItem(sosSel);
     h+='<button class="bigbtn soft" id="sosOther">'+esc(q.other)+'</button>'
       + sosPersonalHTML()
-      + '<div class="card" style="border:3px solid #e06a6a"><h3 style="margin-top:0;font-size:1.5rem">'+(it?it.emo+' ':'🆘 ')+esc(d[0])+'</h3>'
+      + '<div class="card" style="border:3px solid #e6cf96"><h3 style="margin-top:0;font-size:1.5rem">'+(it?it.emo+' ':'💛 ')+esc(d[0])+'</h3>'
       + (sosText?'<p class="muted"><b>'+esc(q.yourText)+':</b> '+esc(sosText)+'</p>':'')
       + '<p><b>💛 '+esc(q.why)+':</b> '+esc(d[1])+'</p>'
       + '<h3>🌿 '+esc(q.now)+'</h3><ol style="font-size:1.12rem;line-height:1.55;padding-left:1.4em">'
@@ -1564,9 +1582,10 @@ async function shareLink(key){
 }
 
 function pageInicio(){
+  const greetName = S.profile.childName || S.profile.name;
   return '<section class="page on page-inicio">'
     + '<div class="hero">' + avatarHTML()
-    + '<div><p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
+    + '<div><p class="tapme" id="bubble">'+esc(greetName ? t('helloName')(greetName) : t('hello'))+'</p>'
     + '<p class="homesub">'+esc(t('homeSub'))+'</p></div></div>'
     + '<button class="sosbtn" data-go="sos">'+esc(sost().home)+'<span>'+esc(sost().homeSub)+'</span></button>'
     + '<div class="primary-actions">'
@@ -1624,7 +1643,7 @@ function bindSearch(inputId, apply){
   if(clr) clr.addEventListener('click',()=>{ inp.value=''; run(); inp.focus(); });
 }
 function pageHablar(){
-  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-words="'+esc(normTxt(p.w[L()]))+'" aria-label="'+esc(p.w[L()])+'" style="background:linear-gradient(180deg,'+p.color+','+p.color+'cc)"><span class="emo">'+p.emo+'</span>'+esc(p.w[L()])+'</button>').join('');
+  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-words="'+esc(normTxt(p.w[L()]))+'" aria-label="'+esc(p.w[L()])+'" style="'+picSoft(p.color)+'"><span class="emo">'+p.emo+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : '<p class="muted center">—</p>';
@@ -1640,7 +1659,7 @@ function pageHablar(){
     + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
     + '<div class="card center"><h3>🖼️ '+esc(PICTO_SHEET[L()][0])+'</h3>'
     + '<img src="pictogramas-okapizo.webp" alt="'+esc(PICTO_SHEET[L()][0])+'" style="max-width:100%;width:100%;border-radius:16px">'
-    + '<div class="picgrid" style="margin-top:12px">'+PICTO_SHEET[L()][2].map(c=>'<div class="pic" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;cursor:default"><span class="emo">'+c[0]+'</span>'+esc(c[1])+'<br><small>'+esc(c[2])+'</small></div>').join('')+'</div>'
+    + '<div class="picgrid" style="margin-top:12px">'+PICTO_SHEET[L()][2].map(c=>'<div class="pic" style="'+picSoft('#d9a441')+';cursor:default"><span class="emo">'+c[0]+'</span><span class="picword">'+esc(c[1])+'</span><span class="piccat">'+esc(c[2])+'</span></div>').join('')+'</div>'
     + '<p style="margin-top:12px"><a class="bigbtn gold" style="display:block;text-decoration:none" href="pictogramas-okapizo.webp" download="pictogramas-okapizo.webp">⬇️ '+esc(PICTO_SHEET[L()][1])+'</a></p></div>'
     + creditsHTML() + '</section>';
 }
@@ -1708,7 +1727,7 @@ function pageCalma(){
     ? '<div class="card center"><h3>💛 '+esc(t('lastHelped'))+'</h3><p style="font-size:1.15rem;font-weight:700">'+esc(lastWorked.worked)+'</p></div>' : '';
   return '<section class="page on page-calma"><h2>🌿 '+esc(t('calmTitle'))+'</h2>'
     + avatarHTML()
-    + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('crisisBtn'))+'</button>'
+    + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;min-height:76px;font-size:1.35rem">'+esc(t('crisisBtn'))+'</button>'
     + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
     + (crisisIdx>=0 ? planSummaryHTML() : '')
     + lastHelp + crisis + musicCardHTML()
@@ -2634,16 +2653,20 @@ const ACC_T={
  it:{title:'Accessibilità',big:'🔠 Lettere grandi',contrast:'◐ Alto contrasto',backup:'Backup della famiglia',backupHint:'Salva una copia di profili, diario, piano di crisi e valutazione. Se cambi telefono, ripristinala qui.',exp:'⬇️ Esporta backup',imp:'⬆️ Importa backup',exported:'Backup scaricato 💛',imported:'Backup ripristinato 💛',bad:'Quel file non è un backup OKAPIZO',talkLine:'Parlare: costruisci la tua frase · La mia voce: tocca e dì cosa ti serve'}
 };
 function acct(){ return ACC_T[L()]||ACC_T.es; }
-function accCardHTML(){
+function letterCardHTML(){
   const a=acct();
   return '<div class="card"><h3>♿ '+esc(a.title)+'</h3>'
     + '<div class="seg"><button data-acc="bigText" class="'+(S.settings.bigText?'on':'')+'" aria-pressed="'+!!S.settings.bigText+'">'+esc(a.big)+'</button>'
-    + '<button data-acc="contrast" class="'+(S.settings.contrast?'on':'')+'" aria-pressed="'+!!S.settings.contrast+'">'+esc(a.contrast)+'</button></div>'
-    + '<h3 style="margin-top:18px">💾 '+esc(a.backup)+'</h3><p class="muted">'+esc(a.backupHint)+'</p>'
+    + '<button data-acc="contrast" class="'+(S.settings.contrast?'on':'')+'" aria-pressed="'+!!S.settings.contrast+'">'+esc(a.contrast)+'</button></div></div>';
+}
+function backupCardHTML(){
+  const a=acct();
+  return '<div class="card"><h3>💾 '+esc(a.backup)+'</h3><p class="muted">'+esc(a.backupHint)+'</p>'
     + '<button class="bigbtn gold" id="exportBtn">'+esc(a.exp)+'</button>'
     + '<label class="bigbtn soft" style="text-align:center;cursor:pointer">'+esc(a.imp)
     + '<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label></div>';
 }
+function accCardHTML(){ return letterCardHTML()+backupCardHTML(); }
 function exportBackup(){
   const users={};
   userList().forEach(u=>{ try{ users[u]=JSON.parse(store.get('okapizo:user:'+u)||'null'); }catch(e){} });
@@ -2675,11 +2698,11 @@ function importBackup(file){
 
 
 const PARENT_GROUPS={
- es:[['Tu familia','Voz, perfil y etapa de tu hijo.'],['Acompañamiento','Plan de crisis y accesibilidad.'],['Registro y orientación','Diario, evaluación y perfil sensorial.'],['Ajustes','Idioma, usuarios, compartir y privacidad.']],
- en:[['Your family','Voice, profile and your child’s stage.'],['Support','Crisis plan and accessibility.'],['Records and guidance','Diary, evaluation and sensory profile.'],['Settings','Language, users, sharing and privacy.']],
- pt:[['A tua família','Voz, perfil e etapa do teu filho.'],['Acompanhamento','Plano de crise e acessibilidade.'],['Registo e orientação','Diário, avaliação e perfil sensorial.'],['Definições','Idioma, utilizadores, partilha e privacidade.']],
- fr:[['Ta famille','Voix, profil et étape de ton enfant.'],['Accompagnement','Plan de crise et accessibilité.'],['Suivi et orientation','Journal, évaluation et profil sensoriel.'],['Réglages','Langue, utilisateurs, partage et confidentialité.']],
- it:[['La tua famiglia','Voce, profilo e tappa di tuo figlio.'],['Accompagnamento','Piano di crisi e accessibilità.'],['Registro e orientamento','Diario, valutazione e profilo sensoriale.'],['Impostazioni','Lingua, utenti, condivisione e privacy.']]
+ es:[['Mi familia','Voz, perfil y etapa de tu hijo.'],['Idioma y letra','Idioma, letra grande y contraste, a vuestro ritmo.'],['Modo','Modo padres o modo niño, sin complicaciones.'],['Datos','Usuarios, respaldo, compartir y privacidad. Todo en este dispositivo.'],['Acompañamiento y registro','Plan de crisis, diario, evaluación y perfil sensorial.']],
+ en:[['My family','Voice, profile and your child’s stage.'],['Language and text','Language, large text and contrast, at your pace.'],['Mode','Parent mode or child mode, simple and clear.'],['Data','Users, backup, sharing and privacy. All on this device.'],['Support and records','Crisis plan, diary, evaluation and sensory profile.']],
+ pt:[['A minha família','Voz, perfil e etapa do teu filho.'],['Idioma e letra','Idioma, letra grande e contraste, ao vosso ritmo.'],['Modo','Modo pais ou modo criança, sem complicações.'],['Dados','Utilizadores, cópia, partilha e privacidade. Tudo neste dispositivo.'],['Acompanhamento e registo','Plano de crise, diário, avaliação e perfil sensorial.']],
+ fr:[['Ma famille','Voix, profil et étape de ton enfant.'],['Langue et lettres','Langue, grandes lettres et contraste, à votre rythme.'],['Mode','Mode parents ou mode enfant, simple et clair.'],['Données','Utilisateurs, sauvegarde, partage et confidentialité. Tout sur cet appareil.'],['Accompagnement et suivi','Plan de crise, journal, évaluation et profil sensoriel.']],
+ it:[['La mia famiglia','Voce, profilo e tappa di tuo figlio.'],['Lingua e lettere','Lingua, lettere grandi e contrasto, al vostro ritmo.'],['Modalità','Modalità genitori o bambino, semplice e chiara.'],['Dati','Utenti, backup, condivisione e privacy. Tutto su questo dispositivo.'],['Accompagnamento e registro','Piano di crisi, diario, valutazione e profilo sensoriale.']]
 };
 function parentGroup(i){const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];return '<div class="grouphead"><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}
 function pagePadres(){
@@ -2702,27 +2725,32 @@ function pagePadres(){
     + '<label>'+esc(t('likes'))+'</label><textarea id="pfLikes" rows="2">'+esc(p.likes)+'</textarea>'
     + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
     + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
-    + stageCardHTML() + parentGroup(1) + planFormHTML() + accCardHTML() + parentGroup(2)
-    + '<div class="card"><h3>'+esc(t('diary'))+'</h3>'
-    + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
-    + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
-    + evalHTML() + sensHTML() + parentGroup(3)
-    + '<div class="card"><h3>'+esc(t('settings'))+'</h3>'
-    + '<label>'+esc(t('language'))+'</label><div class="langrow" id="langRow2">'
-    + LANGS.map(l=>'<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('')+'</div>'
-    + '<div class="seg" style="margin-top:12px">'
+    + stageCardHTML()
+    + parentGroup(1)
+    + '<div class="card"><h3>🌐 '+esc(t('language'))+'</h3><div class="langrow" id="langRow2">'
+    + LANGS.map(l=>'<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('')+'</div></div>'
+    + letterCardHTML()
+    + parentGroup(2)
+    + '<div class="card"><div class="seg">'
     + '<button data-mode="parents" class="'+(S.settings.mode==='parents'?'on':'')+'">'+esc(t('parentMode'))+'</button>'
-    + '<button data-mode="kid" class="'+(S.settings.mode==='kid'?'on':'')+'">'+esc(t('kidMode'))+'</button></div>'
-    + '<label style="display:block;margin-top:14px">'+esc(t('localUser'))+'</label>'
+    + '<button data-mode="kid" class="'+(S.settings.mode==='kid'?'on':'')+'">'+esc(t('kidMode'))+'</button></div></div>'
+    + parentGroup(3)
+    + '<div class="card"><h3>'+esc(t('settings'))+'</h3>'
+    + '<label style="display:block">'+esc(t('localUser'))+'</label>'
     + '<select id="userSelect">'+users+'</select>'
     + '<input id="newUser" placeholder="'+esc(t('switchUser'))+'">'
     + '<button class="bigbtn soft" id="switchUserBtn">'+esc(t('switchUser'))+'</button>'
     + '<p class="muted">'+esc(t('currentUser'))+': <b>'+esc(currentUser)+'</b></p>'
     + '<button class="bigbtn soft" id="installBtn">'+esc(t('install'))+'</button>'
     + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
-    + shareCardHTML()
+    + backupCardHTML() + shareCardHTML()
     + '<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+legalHTML()
     + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
+    + parentGroup(4) + planFormHTML()
+    + '<div class="card"><h3>'+esc(t('diary'))+'</h3>'
+    + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
+    + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
+    + evalHTML() + sensHTML()
     + creditsHTML() + '</section>';
 }
 
