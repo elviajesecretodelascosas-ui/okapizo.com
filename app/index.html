@@ -247,6 +247,16 @@ body.kidmode nav.bottom button[data-page="padres"]{display:none}
 .wordchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
 .wordchip{background:#fff3d6;border:2px solid #d9a441;border-radius:999px;padding:4px 12px;font-weight:900}
 .wordchip.done{background:#bfe6c8;border-color:#2e9e6b;text-decoration:line-through}
+.lvlrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.lvlbtn{border:2px solid #d9a441;background:#fff8e6;color:#6b4e00;border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer;font-size:.95rem}
+.lvlbtn.on{background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200}
+.patseq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.patcell{min-width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff8e6;border:2px solid #f0d48a;border-radius:14px;font-size:1.5rem;font-weight:900;color:#6b4e00;padding:0 6px}
+.patcell.q{background:#fff3d6;border:3px dashed #d9a441}
+.patopts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.patopt{min-width:64px;height:64px;border:3px solid #d9a441;background:#fff;border-radius:16px;font-size:1.7rem;font-weight:900;color:#6b4e00;cursor:pointer;padding:0 10px}
+.patopt.good{background:#bfe6c8;border-color:#2e9e6b}
+.patmsg{min-height:1.6em;font-weight:900;color:#14532d}
 
 .mvhead{display:flex;align-items:center;gap:14px;justify-content:center;margin:6px 0}
 .mvhead img{width:84px;height:84px;border-radius:50%;object-fit:cover}
@@ -584,12 +594,17 @@ it:[
 
 /* Juegos tranquilos: rompecabezas y sopa de letras */
 const GAME_T = {
- es:{memory:'Memoria de emociones',puzzle:'Rompecabezas de OKAPIZO',puzzleHint:'Toca dos piezas para intercambiarlas y completar la imagen.',shuffle:'Mezclar piezas',word:'Sopa de letras tranquila',wordHint:'Toca las letras de cada palabra para encontrarla.',words:['AMOR','ESPERANZA','TRANQUILIDAD','FAMILIA','SALUD']},
- en:{memory:'Emotion memory',puzzle:'OKAPIZO puzzle',puzzleHint:'Touch two pieces to swap them and complete the picture.',shuffle:'Shuffle pieces',word:'Calm word search',wordHint:'Touch the letters of each word to find it.',words:['LOVE','HOPE','CALM','FAMILY','HEALTH']},
- pt:{memory:'Memória das emoções',puzzle:'Puzzle do OKAPIZO',puzzleHint:'Toca em duas peças para as trocar e completar a imagem.',shuffle:'Baralhar peças',word:'Sopa de letras tranquila',wordHint:'Toca nas letras de cada palavra para a encontrar.',words:['AMOR','ESPERANCA','TRANQUILIDADE','FAMILIA','SAUDE']},
- fr:{memory:'Mémoire des émotions',puzzle:'Puzzle OKAPIZO',puzzleHint:'Touche deux pièces pour les échanger et compléter l’image.',shuffle:'Mélanger les pièces',word:'Mots mêlés calmes',wordHint:'Touche les lettres de chaque mot pour le trouver.',words:['AMOUR','ESPOIR','CALME','FAMILLE','SANTE']},
- it:{memory:'Memoria delle emozioni',puzzle:'Puzzle di OKAPIZO',puzzleHint:'Tocca due pezzi per scambiarli e completare l’immagine.',shuffle:'Mescola i pezzi',word:'Crucipuzzle tranquillo',wordHint:'Tocca le lettere di ogni parola per trovarla.',words:['AMORE','SPERANZA','CALMA','FAMIGLIA','SALUTE']}
+ es:{memory:'Memoria de emociones',puzzle:'Rompecabezas de OKAPIZO',puzzleHint:'Toca dos piezas para intercambiarlas y completar la imagen.',shuffle:'Mezclar piezas',word:'Sopa de letras tranquila',wordHint:'Toca las letras de cada palabra para encontrarla.',words:['AMOR','ESPERANZA','TRANQUILIDAD','FAMILIA','SALUD','CALMA','ABRAZO','SONRISA','VALIENTE'],level:'Nivel',levels:['Fácil','Medio','Avanzado','Genio'],pattern:'Detective de patrones',patternHint:'Mira la pista y descubre qué sigue. ¡Tú puedes, detective!',patternQ:'¿Qué sigue?',patternGood:'¡Bravo, detective! ⭐',patternTry:'Casi… mira la pista otra vez, sin prisa 💛',patternNext:'Siguiente pista',patternScore:'Pistas resueltas'},
+ en:{memory:'Emotion memory',puzzle:'OKAPIZO puzzle',puzzleHint:'Touch two pieces to swap them and complete the picture.',shuffle:'Shuffle pieces',word:'Calm word search',wordHint:'Touch the letters of each word to find it.',words:['LOVE','HOPE','CALM','FAMILY','HEALTH','HUGS','SMILE','BRAVE','FRIEND'],level:'Level',levels:['Easy','Medium','Advanced','Genius'],pattern:'Pattern detective',patternHint:'Look at the clue and find what comes next. You can do it, detective!',patternQ:'What comes next?',patternGood:'Well done, detective! ⭐',patternTry:'Almost… look at the clue again, no rush 💛',patternNext:'Next clue',patternScore:'Clues solved'},
+ pt:{memory:'Memória das emoções',puzzle:'Puzzle do OKAPIZO',puzzleHint:'Toca em duas peças para as trocar e completar a imagem.',shuffle:'Baralhar peças',word:'Sopa de letras tranquila',wordHint:'Toca nas letras de cada palavra para a encontrar.',words:['AMOR','ESPERANCA','TRANQUILIDADE','FAMILIA','SAUDE','CALMA','ABRACO','SORRISO','VALENTE'],level:'Nível',levels:['Fácil','Médio','Avançado','Génio'],pattern:'Detetive de padrões',patternHint:'Olha para a pista e descobre o que vem a seguir. Tu consegues, detetive!',patternQ:'O que vem a seguir?',patternGood:'Bravo, detetive! ⭐',patternTry:'Quase… olha outra vez para a pista, sem pressa 💛',patternNext:'Próxima pista',patternScore:'Pistas resolvidas'},
+ fr:{memory:'Mémoire des émotions',puzzle:'Puzzle OKAPIZO',puzzleHint:'Touche deux pièces pour les échanger et compléter l’image.',shuffle:'Mélanger les pièces',word:'Mots mêlés calmes',wordHint:'Touche les lettres de chaque mot pour le trouver.',words:['AMOUR','ESPOIR','CALME','FAMILLE','SANTE','BISOUS','SOURIRE','BRAVE','AMI'],level:'Niveau',levels:['Facile','Moyen','Avancé','Génie'],pattern:'Détective des motifs',patternHint:'Regarde l’indice et trouve ce qui suit. Tu peux le faire, détective !',patternQ:'Qu’est-ce qui suit ?',patternGood:'Bravo, détective ! ⭐',patternTry:'Presque… regarde encore l’indice, sans te presser 💛',patternNext:'Indice suivant',patternScore:'Indices résolus'},
+ it:{memory:'Memoria delle emozioni',puzzle:'Puzzle di OKAPIZO',puzzleHint:'Tocca due pezzi per scambiarli e completare l’immagine.',shuffle:'Mescola i pezzi',word:'Crucipuzzle tranquillo',wordHint:'Tocca le lettere di ogni parola per trovarla.',words:['AMORE','SPERANZA','CALMA','FAMIGLIA','SALUTE','ABBRACCIO','SORRISO','CORAGGIOSO','AMICO'],level:'Livello',levels:['Facile','Medio','Avanzato','Genio'],pattern:'Detective dei pattern',patternHint:'Guarda l’indizio e scopri cosa viene dopo. Ce la fai, detective!',patternQ:'Cosa viene dopo?',patternGood:'Bravo, detective! ⭐',patternTry:'Quasi… guarda di nuovo l’indizio, senza fretta 💛',patternNext:'Prossimo indizio',patternScore:'Indizi risolti'}
 };
+const gameLevel={mem:1,puz:1,ws:1,pat:1};
+function levelRowHTML(game){
+  return '<div class="lvlrow" role="group" aria-label="'+esc(gt('level'))+'">'+gt('levels').map((lb,i)=>
+    '<button class="lvlbtn'+(gameLevel[game]===i?' on':'')+'" data-lvl="'+game+':'+i+'">'+esc(lb)+'</button>').join('')+'</div>';
+}
 function gt(k){ return (GAME_T[L()] && GAME_T[L()][k]) || GAME_T.es[k]; }
 
 /* ================= Estado local por usuario ================= */
@@ -954,14 +969,17 @@ function pageAprender(){
     + '<h3>🏫 '+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
     + '<h3>💛 '+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
     + '<div class="card center"><h3>🎮 '+esc(t('games'))+'</h3><p class="muted">'+esc(gt('memory'))+'</p>'
-    + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
+    + levelRowHTML('mem') + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
     + '<button class="bigbtn gold" id="memStart">'+esc(t('start'))+'</button></div>'
     + '<div class="card center"><h3>🧩 '+esc(gt('puzzle'))+'</h3><p class="muted">'+esc(gt('puzzleHint'))+'</p>'
-    + '<div class="puzgrid" id="puzGrid"></div>'
+    + levelRowHTML('puz') + '<div class="puzgrid" id="puzGrid"></div>'
     + '<button class="bigbtn gold" id="puzShuffle">'+esc(gt('shuffle'))+'</button></div>'
     + '<div class="card center"><h3>🔤 '+esc(gt('word'))+'</h3><p class="muted">'+esc(gt('wordHint'))+'</p>'
-    + '<div class="wordchips" id="wsWords"></div><div class="wsgrid" id="wsGrid"></div>'
+    + levelRowHTML('ws') + '<div class="wordchips" id="wsWords"></div><div class="wsgrid" id="wsGrid"></div>'
     + '<button class="bigbtn gold" id="wsRestart">'+esc(gt('shuffle'))+'</button></div>'
+    + '<div class="card center"><h3>🔍 '+esc(gt('pattern'))+'</h3><p class="muted">'+esc(gt('patternHint'))+'</p>'
+    + levelRowHTML('pat') + '<div id="patBox"></div>'
+    + '<button class="bigbtn gold" id="patNext">'+esc(gt('patternNext'))+'</button></div>'
     + creditsHTML() + '</section>';
 }
 
@@ -1228,7 +1246,16 @@ function bindPage(main){
   on('memStart','click', startMemory);
   on('puzShuffle','click', startPuzzle);
   on('wsRestart','click', startWordSearch);
-  startPuzzle(); startWordSearch();
+  on('patNext','click', startPattern);
+  main.querySelectorAll('[data-lvl]').forEach(b=>b.addEventListener('click', ()=>{
+    const parts=b.dataset.lvl.split(':'); gameLevel[parts[0]]=+parts[1];
+    main.querySelectorAll('[data-lvl^="'+parts[0]+':"]').forEach(x=>x.classList.toggle('on', x===b));
+    if(parts[0]==='mem') startMemory();
+    if(parts[0]==='puz') startPuzzle();
+    if(parts[0]==='ws') startWordSearch();
+    if(parts[0]==='pat'){ patScore=0; startPattern(); }
+  }));
+  startPuzzle(); startWordSearch(); startPattern();
 
   /* Padres */
   on('saveProfile','click', ()=>{
@@ -1303,18 +1330,20 @@ function bindPage(main){
 }
 
 
-/* Rompecabezas 3x3 del avatar superhéroe: tocar dos piezas para intercambiar */
+/* Rompecabezas del avatar superhéroe: Fácil 2x2, Medio 3x3, Avanzado 4x4, Genio 5x5 */
 function startPuzzle(){
   const grid=document.getElementById('puzGrid'); if(!grid) return;
-  let order=[0,1,2,3,4,5,6,7,8], sel=-1;
+  const n=[2,3,4,5][gameLevel.puz], total=n*n;
+  grid.style.gridTemplateColumns='repeat('+n+',1fr)';
+  let order=Array.from({length:total},(_,i)=>i), sel=-1;
   do{ order.sort(()=>Math.random()-0.5); }while(order.every((v,i)=>v===i));
   function draw(){
     grid.innerHTML=order.map((piece,pos)=>{
-      const x=(piece%3)*50, y=Math.floor(piece/3)*50;
-      return '<button class="puz'+(pos===sel?' sel':'')+'" data-puz="'+pos+'" aria-label="OKAPIZO" style="background-position:'+x+'% '+y+'%"></button>';
+      const x=(piece%n)/(n-1)*100, y=Math.floor(piece/n)/(n-1)*100;
+      return '<button class="puz'+(pos===sel?' sel':'')+'" data-puz="'+pos+'" aria-label="OKAPIZO" style="background-position:'+x+'% '+y+'%;background-size:'+(n*100)+'% '+(n*100)+'%"></button>';
     }).join('');
-    grid.querySelectorAll('[data-puz]').forEach(b=>b.addEventListener('click',()=>{
-      const pos=+b.dataset.puz;
+    grid.querySelectorAll('[data-puz]').forEach(btn=>btn.addEventListener('click',()=>{
+      const pos=+btn.dataset.puz;
       if(sel===-1){ sel=pos; draw(); return; }
       if(sel===pos){ sel=-1; draw(); return; }
       const tmp=order[sel]; order[sel]=order[pos]; order[pos]=tmp; sel=-1; draw();
@@ -1323,29 +1352,49 @@ function startPuzzle(){
   }
   draw();
 }
-/* Sopa de letras tranquila: tocar letras para marcar palabras */
+/* Sopa de letras por niveles: Fácil 3 palabras, Medio 5, Avanzado 7 con diagonales/reversas, Genio 9 */
 function startWordSearch(){
   const grid=document.getElementById('wsGrid'), chips=document.getElementById('wsWords');
   if(!grid||!chips) return;
-  const words=gt('words'), cols=Math.max.apply(null,words.map(w=>w.length)), rows=8;
+  const lvl=gameLevel.ws, all=gt('words');
+  const count=[3,5,7,9][lvl];
+  const words=(lvl===0 ? all.slice().sort((x,y)=>x.length-y.length).slice(0,3) : all.slice(0,count));
+  const cols=Math.max.apply(null,words.map(w=>w.length)), rows=[5,8,10,12][lvl];
+  const dirs=lvl<2 ? [[0,1]] : lvl===2 ? [[0,1],[1,0],[1,1],[0,-1]] : [[0,1],[1,0],[1,1],[0,-1],[1,-1],[-1,1],[-1,0],[-1,-1]];
   const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  let cells=Array.from({length:rows*cols},()=>letters[Math.floor(Math.random()*letters.length)]);
-  const placed=[], usedRows=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-0.5);
-  words.forEach((w,i)=>{
-    const r=usedRows[i], c0=Math.floor(Math.random()*(cols-w.length+1)), idxs=[];
-    for(let k=0;k<w.length;k++){ const idx=r*cols+c0+k; cells[idx]=w[k]; idxs.push(idx); }
-    placed.push({word:w,idxs:idxs,done:false});
+  let cells=Array.from({length:rows*cols},()=>null);
+  const placed=[];
+  words.forEach(w=>{
+    let done=false;
+    for(let tries=0;tries<400 && !done;tries++){
+      const d=dirs[Math.floor(Math.random()*dirs.length)];
+      const r0=Math.floor(Math.random()*rows), c0=Math.floor(Math.random()*cols), idxs=[]; let ok=true;
+      for(let k=0;k<w.length;k++){
+        const r=r0+d[0]*k, c=c0+d[1]*k;
+        if(r<0||r>=rows||c<0||c>=cols){ ok=false; break; }
+        const idx=r*cols+c;
+        if(cells[idx]!==null && cells[idx]!==w[k]){ ok=false; break; }
+        idxs.push(idx);
+      }
+      if(ok){ idxs.forEach((idx,k)=>cells[idx]=w[k]); placed.push({word:w,idxs:idxs,done:false}); done=true; }
+    }
+    if(!done){ /* respaldo horizontal en fila libre */
+      const r=placed.length%rows, idxs=[];
+      for(let k=0;k<w.length;k++){ const idx=r*cols+k; cells[idx]=w[k]; idxs.push(idx); }
+      placed.push({word:w,idxs:idxs,done:false});
+    }
   });
+  cells=cells.map(ch=>ch||letters[Math.floor(Math.random()*letters.length)]);
   let selected=new Set();
   grid.style.gridTemplateColumns='repeat('+cols+',1fr)';
   function draw(){
     chips.innerHTML=placed.map(p=>'<span class="wordchip'+(p.done?' done':'')+'">'+esc(p.word)+'</span>').join('');
     grid.innerHTML=cells.map((ch,i)=>{
       const found=placed.some(p=>p.done&&p.idxs.includes(i));
-      return '<button class="wscell'+(found?' found':selected.has(i)?' sel':'')+'" data-ws="'+i+'">'+ch+'</button>';
+      return '<button class="wscell'+(found?' found':selected.has(i)?' sel':'')+'" data-ws="'+i+'" style="font-size:'+(cols>10?'.8rem':'.95rem')+'">'+ch+'</button>';
     }).join('');
-    grid.querySelectorAll('[data-ws]').forEach(b=>b.addEventListener('click',()=>{
-      const i=+b.dataset.ws;
+    grid.querySelectorAll('[data-ws]').forEach(btn=>btn.addEventListener('click',()=>{
+      const i=+btn.dataset.ws;
       if(placed.some(p=>p.done&&p.idxs.includes(i))) return;
       selected.has(i)?selected.delete(i):selected.add(i);
       placed.forEach(p=>{
@@ -1360,18 +1409,27 @@ function startWordSearch(){
   draw();
 }
 
-/* Juego memoria de emociones */
+/* Juego memoria de emociones por niveles: 6, 12, 16 y 20 cartas (Genio: parejas parecidas) */
 function startMemory(){
   const grid = document.getElementById('memGrid'); if(!grid) return;
-  const faces = ['😊','😢','😴','🤗','🌿','⭐'];
+  const sets=[
+    ['😊','😢','⭐'],
+    ['😊','😢','😴','🤗','🌿','⭐'],
+    ['😊','😢','😴','🤗','🌿','⭐','😌','🥰'],
+    ['😊','🙂','😄','😁','😢','😭','😴','🥱','🤗','🥰']
+  ];
+  const faces=sets[gameLevel.mem];
+  grid.style.gridTemplateColumns='repeat('+[3,3,4,5][gameLevel.mem]+',1fr)';
   const deck = faces.concat(faces).sort(()=>Math.random()-0.5);
   let open = [], matched = 0, lock = false;
-  grid.innerHTML = deck.map((f,i)=>'<button class="pic" data-mem="'+i+'" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200"><span class="emo">💛</span>OKAPIZO</button>').join('');
-  grid.querySelectorAll('[data-mem]').forEach(b=>b.addEventListener('click', ()=>{
-    if(lock || b.dataset.done) return;
-    const i = +b.dataset.mem;
-    b.innerHTML = '<span class="emo">'+deck[i]+'</span>';
-    open.push({b, i});
+  const back='<span class="emo">💛</span>OKAPIZO';
+  grid.innerHTML = deck.map((f,i)=>'<button class="pic" data-mem="'+i+'" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200">'+back+'</button>').join('');
+  grid.querySelectorAll('[data-mem]').forEach(btn=>btn.addEventListener('click', ()=>{
+    if(lock || btn.dataset.done || btn.dataset.open) return;
+    const i = +btn.dataset.mem;
+    btn.dataset.open='1';
+    btn.innerHTML = '<span class="emo">'+deck[i]+'</span>';
+    open.push({b:btn, i});
     if(open.length===2){
       if(deck[open[0].i]===deck[open[1].i]){
         open.forEach(o=>o.b.dataset.done='1'); matched++; open=[];
@@ -1379,9 +1437,70 @@ function startMemory(){
       } else {
         lock = true;
         const pair = open.slice(); open=[];
-        setTimeout(()=>{ pair.forEach(o=>o.b.innerHTML='<span class="emo">💛</span>OKAPIZO'); lock=false; }, 900);
+        setTimeout(()=>{ pair.forEach(o=>{ o.b.innerHTML=back; delete o.b.dataset.open; }); lock=false; }, 900);
       }
     }
+  }));
+}
+
+/* Detective de patrones: secuencias visuales y numéricas, sin castigo al fallar */
+let patScore=0, patAnswer=null, patSolved=false;
+function patQuestion(lvl){
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const shapes=['⭐','💛','🌿','🔵','🟠','🔺','⬛','🌙'];
+  if(lvl===0){ /* ABAB figuras o contar de 1 en 1 */
+    if(Math.random()<0.5){ const a=rnd(shapes); let b=rnd(shapes); while(b===a) b=rnd(shapes);
+      return {seq:[a,b,a,b,a], answer:b, opts:[a,b,rnd(shapes.filter(x=>x!==a&&x!==b))]}; }
+    const s=1+Math.floor(Math.random()*5);
+    return {seq:[s,s+1,s+2,s+3], answer:s+4, opts:[s+4,s+5,s+3]};
+  }
+  if(lvl===1){ /* AAB, de 2 en 2, de 5 en 5 */
+    const kind=Math.floor(Math.random()*3);
+    if(kind===0){ const a=rnd(shapes); let b=rnd(shapes); while(b===a) b=rnd(shapes);
+      return {seq:[a,a,b,a,a], answer:b, opts:[a,b,rnd(shapes.filter(x=>x!==a&&x!==b))]}; }
+    const step=kind===1?2:5, s=step*Math.floor(Math.random()*4);
+    return {seq:[s,s+step,s+2*step,s+3*step], answer:s+4*step, opts:[s+4*step,s+5*step,s+3*step]};
+  }
+  if(lvl===2){ /* ABC, multiplicar x2, saltos crecientes */
+    const kind=Math.floor(Math.random()*3);
+    if(kind===0){ const sh=shapes.slice().sort(()=>Math.random()-0.5).slice(0,3);
+      return {seq:[sh[0],sh[1],sh[2],sh[0],sh[1]], answer:sh[2], opts:sh.slice()}; }
+    if(kind===1){ const s=1+Math.floor(Math.random()*4);
+      return {seq:[s,s*2,s*4,s*8], answer:s*16, opts:[s*16,s*12,s*10]}; }
+    const s=1+Math.floor(Math.random()*5);
+    return {seq:[s,s+1,s+3,s+6], answer:s+10, opts:[s+10,s+9,s+12]};
+  }
+  /* Genio: cuadrados, Fibonacci, x3-1, patrón doble */
+  const kind=Math.floor(Math.random()*4);
+  if(kind===0){ const s=2+Math.floor(Math.random()*3);
+    return {seq:[s*s,(s+1)*(s+1),(s+2)*(s+2)], answer:(s+3)*(s+3), opts:[(s+3)*(s+3),(s+3)*(s+3)-2,(s+4)*(s+4)], nOpts:4}; }
+  if(kind===1){ const a=1+Math.floor(Math.random()*4), b=a+1+Math.floor(Math.random()*3);
+    return {seq:[a,b,a+b,a+2*b], answer:2*a+3*b, opts:[2*a+3*b,2*a+3*b+1,a+3*b], nOpts:4}; }
+  if(kind===2){ const s=1+Math.floor(Math.random()*4);
+    return {seq:[s,s*3-1,(s*3-1)*3-1], answer:((s*3-1)*3-1)*3-1, opts:[((s*3-1)*3-1)*3-1,((s*3-1)*3-1)*3+1,(s*3-1)*9], nOpts:4}; }
+  const sh=shapes.slice().sort(()=>Math.random()-0.5).slice(0,4);
+  return {seq:[sh[0],sh[1],sh[1],sh[2],sh[2],sh[2]], answer:sh[3], opts:sh.slice(), nOpts:4};
+}
+function startPattern(){
+  const box=document.getElementById('patBox'); if(!box) return;
+  const q=patQuestion(gameLevel.pat);
+  patAnswer=q.answer; patSolved=false;
+  let opts=q.opts.slice();
+  if(q.nOpts===4 && opts.length===3){ const extra=typeof q.answer==='number'?q.answer+3:'🌟'; if(!opts.includes(extra)) opts.push(extra); }
+  opts=opts.sort(()=>Math.random()-0.5);
+  box.innerHTML='<p class="muted">'+esc(gt('patternScore'))+': '+patScore+' ⭐</p>'
+    + '<div class="patseq">'+q.seq.map(x=>'<span class="patcell">'+esc(String(x))+'</span>').join('')
+    + '<span class="patcell q">?</span></div>'
+    + '<p class="patmsg" id="patMsg">'+esc(gt('patternQ'))+'</p>'
+    + '<div class="patopts">'+opts.map(o=>'<button class="patopt" data-pat="'+esc(String(o))+'">'+esc(String(o))+'</button>').join('')+'</div>';
+  box.querySelectorAll('[data-pat]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(patSolved) return;
+    const msg=document.getElementById('patMsg');
+    if(btn.dataset.pat===String(patAnswer)){
+      patSolved=true; patScore++; btn.classList.add('good');
+      if(msg) msg.textContent=gt('patternGood')+' '+gt('patternScore')+': '+patScore+' ⭐';
+      toast(gt('patternGood')); speakClip('extra',2,t('allDone'));
+    } else if(msg){ msg.textContent=gt('patternTry'); }
   }));
 }
 
