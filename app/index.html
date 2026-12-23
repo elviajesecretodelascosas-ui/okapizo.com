@@ -1934,7 +1934,6 @@ function pageInicio(){
     + shareCardHTML()
     + creditsHTML() + '</section>';
 }
-const PICTO_SHEET={"es": ["Pictogramas OKAPIZO", "Descargar la lámina", [["📖", "Leer", "Quiero leer"], ["🎧", "Escuchar", "Quiero escuchar"], ["🎮", "Jugar", "Quiero jugar"], ["🌿", "Respirar", "Necesito calma"], ["🆘", "Ayuda", "Necesito ayuda"], ["✋", "Esperar", "Espero mi turno"], ["✅", "Sí", "Sí, quiero"], ["💛", "Gracias", "Gracias"]]], "en": ["OKAPIZO pictograms", "Download the sheet", [["📖", "Read", "I want to read"], ["🎧", "Listen", "I want to listen"], ["🎮", "Play", "I want to play"], ["🌿", "Breathe", "I need calm"], ["🆘", "Help", "I need help"], ["✋", "Wait", "I wait my turn"], ["✅", "Yes", "Yes, I want"], ["💛", "Thank you", "Thank you"]]], "pt": ["Pictogramas OKAPIZO", "Descarregar a folha", [["📖", "Ler", "Quero ler"], ["🎧", "Ouvir", "Quero ouvir"], ["🎮", "Brincar", "Quero brincar"], ["🌿", "Respirar", "Preciso de calma"], ["🆘", "Ajuda", "Preciso de ajuda"], ["✋", "Esperar", "Espero a minha vez"], ["✅", "Sim", "Sim, quero"], ["💛", "Obrigado", "Obrigado"]]], "fr": ["Pictogrammes OKAPIZO", "Télécharger la planche", [["📖", "Lire", "Je veux lire"], ["🎧", "Écouter", "Je veux écouter"], ["🎮", "Jouer", "Je veux jouer"], ["🌿", "Respirer", "J’ai besoin de calme"], ["🆘", "Aide", "J’ai besoin d’aide"], ["✋", "Attendre", "J’attends mon tour"], ["✅", "Oui", "Oui, je veux"], ["💛", "Merci", "Merci"]]], "it": ["Pittogrammi OKAPIZO", "Scarica la scheda", [["📖", "Leggere", "Voglio leggere"], ["🎧", "Ascoltare", "Voglio ascoltare"], ["🎮", "Giocare", "Voglio giocare"], ["🌿", "Respirare", "Ho bisogno di calma"], ["🆘", "Aiuto", "Ho bisogno di aiuto"], ["✋", "Aspettare", "Aspetto il mio turno"], ["✅", "Sì", "Sì, voglio"], ["💛", "Grazie", "Grazie"]]]};
 const SEARCH_T={
  es:{label:'🔍 Buscar una palabra o frase',ph:'Escribe las primeras letras: ag, qui, ayud…',clear:'Limpiar búsqueda',none:'No encontramos eso 💛 Prueba con las primeras letras, por ejemplo: ag, qui, ayud.',results:'Resultados de la búsqueda'},
  en:{label:'🔍 Search a word or phrase',ph:'Type the first letters: wa, wan, hel…',clear:'Clear search',none:'We cannot find that 💛 Try the first letters, for example: wa, wan, hel.',results:'Search results'},
@@ -1980,10 +1979,6 @@ function pageHablar(){
     + '<div class="picgrid" id="picGrid" style="margin-top:14px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
     + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
     + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
-    + '<div class="card center"><h3>🖼️ '+esc(PICTO_SHEET[L()][0])+'</h3>'
-    + '<img src="pictogramas-okapizo.webp" alt="'+esc(PICTO_SHEET[L()][0])+'" style="max-width:100%;width:100%;border-radius:16px">'
-    + '<div class="picgrid" style="margin-top:12px">'+PICTO_SHEET[L()][2].map(c=>'<div class="pic" style="'+picSoft('#d9a441')+';cursor:default"><span class="emo">'+c[0]+'</span><span class="picword">'+esc(c[1])+'</span><span class="piccat">'+esc(c[2])+'</span></div>').join('')+'</div>'
-    + '<p style="margin-top:12px"><a class="bigbtn gold" style="display:block;text-decoration:none" href="pictogramas-okapizo.webp" download="pictogramas-okapizo.webp">⬇️ '+esc(PICTO_SHEET[L()][1])+'</a></p></div>'
     + creditsHTML() + '</section>';
 }
 

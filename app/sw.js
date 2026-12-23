@@ -1,11 +1,11 @@
 /* OKAPIZO Familia TEA — service worker.
    Precarga solo lo esencial: app, crisis (calma/extra madre y padre, 5 idiomas)
    y Mi voz en español (niña y niño). El resto se cachea bajo demanda al usarlo. */
-const CACHE = 'okapizo-app-v54';
+const CACHE = 'okapizo-app-v55';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './okapizo-avatar-superheroe.webp', './okapizo-logo-fondo-alegre.png',
-  './pictogramas-okapizo.webp', './icons/icon-192.png', './icons/icon-512.png',
+  './icons/icon-192.png', './icons/icon-512.png',
   './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
 for (const lang of ['es','en','pt','fr','it']) {
