@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OKAPIZO Familia TEA</title>
+<meta name="description" content="OKAPIZO Familia TEA: pictogramas que hablan, calma, rutinas, aprendizaje y apoyo para familias. Fundador y CEO: Maikel Duran.">
+<meta name="theme-color" content="#d9a441">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d9a441; --gold-soft:#f7c948; --gold-pale:#fff3d6; --cream:#fff8e7;
+  --blue:#1d4e79; --blue-deep:#173f6e; --blue-soft:#dceefb; --ink:#173f6e;
+  --muted:#4a6a94; --card:#ffffff; --line:#f0dfba; --ok:#2e9e6b; --rose:#f6c9d4;
+  --radius:22px; --shadow:0 10px 30px rgba(160,110,20,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,#fdf6e0 0%,#fdf1d3 55%,#fdf6e0 100%);
+  color:var(--ink); font-size:18px; line-height:1.45; min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{text-align:center;color:var(--blue-deep);margin:.4em 0}
+h2{font-size:1.55rem} h3{font-size:1.2rem}
+p{margin:.5em 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+/* Barra superior limpia */
+header.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:rgba(253,246,224,.96);backdrop-filter:blur(8px);
+  border-bottom:1.5px solid #ecd9a8;
+}
+.iconbtn{
+  width:52px;height:52px;border-radius:50%;border:1.5px solid #f0dfba;
+  background:#fff;font-size:1.35rem;display:grid;place-items:center;color:var(--blue-deep);
+  box-shadow:0 4px 14px rgba(160,110,20,.12);
+}
+.topbar .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.topbar .brand img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.topbar .brand b{font-size:1.28rem;font-weight:900;letter-spacing:.02em;color:var(--blue-deep);white-space:nowrap}
+.topbar .brand small{display:block;color:var(--muted);font-size:.95rem;font-weight:600}
+.btn-calm{
+  border:none;border-radius:999px;padding:14px 24px;font-weight:900;font-size:1.08rem;
+  background:linear-gradient(180deg,#f2c14e,#dfa32e);color:#3d2c00;
+  box-shadow:var(--shadow);
+}
+/* Menú lateral */
+.drawer{
+  position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:60;background:#fffdf6;
+  transform:translateX(-105%);transition:transform .28s ease;box-shadow:var(--shadow);
+  padding:18px;overflow:auto;
+}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(20,40,60,.35);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer .who{text-align:center;margin-bottom:8px}
+.drawer .who img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--gold-soft)}
+.drawer h4{margin:14px 0 6px;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.drawer nav button{
+  display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+  border-radius:16px;padding:13px 15px;margin:7px 0;font-size:1.05rem;font-weight:600;color:var(--ink);
+}
+.langrow{display:flex;gap:8px;flex-wrap:wrap}
+.langrow button{
+  flex:1;min-width:52px;border:2px solid var(--line);background:#fff;border-radius:14px;
+  padding:10px 4px;font-weight:800;color:var(--blue-deep);
+}
+.langrow button.on{background:var(--gold-pale);border-color:var(--gold)}
+/* Contenido */
+main{max-width:760px;margin:0 auto;padding:16px 16px 118px}
+section.page{display:none;animation:fade .25s ease}
+section.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{
+  background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin:14px 0;box-shadow:var(--shadow);
+}
+.bigbtn{
+  display:block;width:100%;border:none;border-radius:20px;padding:18px;margin:10px 0;
+  font-size:1.18rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#1d6fb8,var(--blue));
+  box-shadow:var(--shadow);
+}
+.bigbtn.gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#4a3200}
+.bigbtn.soft{background:#fff;color:var(--blue-deep);border:2px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+  border:2px solid var(--line);border-radius:20px;background:#fff;padding:18px 10px;
+  font-size:1.1rem;font-weight:800;color:var(--blue-deep);box-shadow:var(--shadow);
+}
+.tile .emo{display:block;font-size:2.1rem;margin-bottom:6px}
+/* Avatar peluche vivo */
+.avatarwrap{text-align:center;margin:8px 0 2px;position:relative}
+.avatar{
+  position:relative;width:min(330px,84vw);aspect-ratio:1;margin:6px auto 0;border-radius:50%;
+  overflow:visible;background:transparent;cursor:pointer;
+  filter:drop-shadow(0 16px 26px rgba(160,110,20,.28));
+  animation:breathe 3.8s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.018)}}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;animation:look 9s ease-in-out infinite}
+@keyframes look{0%,100%{transform:scale(1.06) translateX(0)}22%{transform:scale(1.06) translateX(-1.6%) rotate(-.6deg)}55%{transform:scale(1.06) translateX(1.6%) rotate(.6deg)}78%{transform:scale(1.06) translateY(-1%)}}
+.avatar .ear{position:absolute;width:24%;height:24%;top:2%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(247,201,72,.0) 55%,rgba(247,201,72,.35));animation:earwig 4.6s ease-in-out infinite}
+.avatar .ear.l{left:12%} .avatar .ear.r{right:8%;animation-delay:2.3s}
+@keyframes earwig{0%,100%{transform:rotate(0)}12%{transform:rotate(-7deg)}24%{transform:rotate(5deg)}36%{transform:rotate(0)}}
+.avatar .lid{
+  position:absolute;width:9%;height:0;background:#b06a3c;border-radius:50%;
+  top:41%;transition:height .09s ease;opacity:.95;z-index:3;
+}
+.avatar .lid.l{left:36%} .avatar .lid.r{left:57%}
+.avatar.blink .lid{height:5%}
+.avatar .mouth{
+  position:absolute;left:44%;top:62%;width:13%;height:3.5%;border-radius:50%;z-index:3;
+  background:rgba(90,40,30,0);transition:all .1s ease;
+}
+.avatar.talking .mouth{background:rgba(90,40,30,.5);animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{from{height:3%;top:62.5%}to{height:8%;top:60.5%}}
+.avatar .sparkle{position:absolute;color:#f7c948;font-size:1.3rem;z-index:4;pointer-events:none;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+.paw{
+  position:absolute;left:3%;top:16%;font-size:2.4rem;transform-origin:80% 90%;z-index:4;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));opacity:0;display:none;
+}
+.avatar.wave .paw{opacity:1;animation:wave 1.05s ease-in-out 3}
+@keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-26deg)}60%{transform:rotate(18deg)}}
+.avatar.laugh{animation:laugh .55s ease-in-out 3}
+@keyframes laugh{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-13px) rotate(-2.4deg)}70%{transform:translateY(-4px) rotate(2.4deg)}}
+.heart{position:absolute;font-size:1.6rem;animation:rise 1.9s ease-out forwards;pointer-events:none;z-index:5}
+@keyframes rise{from{opacity:1;transform:translateY(0) scale(.7)}to{opacity:0;transform:translateY(-150px) scale(1.3) rotate(14deg)}}
+.bubble{
+  max-width:520px;margin:12px auto 0;background:#fff;border:2px solid var(--line);
+  border-radius:20px;padding:14px 18px;font-size:1.12rem;text-align:center;box-shadow:var(--shadow);
+}
+.tapme{text-align:center;font-size:1.42rem;font-weight:900;color:var(--blue-deep);margin:14px 0 6px}
+.homesub{text-align:center;font-size:1.12rem;font-weight:600;color:var(--muted);max-width:520px;margin:0 auto 18px}
+.phrase{
+  background:linear-gradient(180deg,#fff6da,#fdeec4);border:2px solid #e3b34c;
+  border-radius:34px;padding:26px 22px 30px;margin:14px 0;text-align:center;
+  box-shadow:0 14px 34px rgba(160,110,20,.18);
+}
+.phrase .phlabel{margin:0;color:#c08a1e;font-weight:900;letter-spacing:.22em;font-size:.98rem}
+.phrase .txt{font-size:1.62rem;line-height:1.35;font-weight:900;color:var(--blue-deep);margin:16px 0 12px}
+.phrase .phsub{color:var(--muted);font-weight:600;font-size:1.02rem;margin:0 0 20px}
+.listenbtn{
+  border:none;border-radius:999px;padding:17px 38px;font-size:1.22rem;font-weight:900;
+  background:linear-gradient(180deg,#f2c14e,#dfa32e);color:#3d2c00;
+  box-shadow:0 12px 26px rgba(190,130,20,.35);
+}
+.listenbtn:active{transform:scale(.97)}
+.seg{display:flex;gap:10px}
+.seg button{
+  flex:1;border:2px solid var(--line);background:#fff;border-radius:18px;padding:15px 8px;
+  font-size:1.08rem;font-weight:800;color:var(--ink);
+}
+.seg button.on{background:var(--gold-pale);border-color:var(--gold);color:#6b4a00}
+/* Pictogramas */
+.picgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.pic{
+  border:none;border-radius:20px;padding:16px 6px 12px;color:#fff;font-weight:800;
+  font-size:1.05rem;box-shadow:var(--shadow);min-height:112px;
+}
+.pic .emo{display:block;font-size:2.3rem;margin-bottom:4px}
+.pic:active{transform:scale(.96)}
+.built{
+  min-height:64px;background:#fff;border:2px dashed var(--gold);border-radius:18px;
+  padding:12px;font-size:1.3rem;font-weight:700;text-align:center;color:var(--blue-deep);
+}
+/* Rutinas / listas */
+.step{
+  display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);
+  border-radius:18px;padding:14px;margin:9px 0;font-size:1.1rem;font-weight:600;text-align:left;width:100%;
+}
+.step .box{
+  width:34px;height:34px;flex:0 0 34px;border-radius:10px;border:3px solid var(--gold);
+  display:grid;place-items:center;font-size:1.2rem;color:#fff;background:#fff;
+}
+.step.done{opacity:.75}
+.step.done .box{background:var(--ok);border-color:var(--ok)}
+.step.done .lbl{text-decoration:line-through}
+input,select,textarea{
+  width:100%;border:2px solid var(--line);border-radius:14px;padding:13px;font-size:1.05rem;
+  font-family:inherit;background:#fffdf8;color:var(--ink);margin:5px 0 12px;
+}
+label{font-weight:700;color:var(--blue-deep)}
+/* Crisis */
+.crisis-step{text-align:center}
+.crisis-step .bigemo{font-size:5.2rem;display:block;margin:8px 0}
+.crisis-step .txt{font-size:1.45rem;font-weight:800;color:var(--blue-deep)}
+.breath{
+  width:170px;height:170px;margin:16px auto;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#bfe3ff,#5aa7dd);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;
+  transition:transform 4s ease-in-out;box-shadow:var(--shadow);text-align:center;padding:14px;
+}
+.timerbar{height:26px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin:12px 0}
+.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold));width:100%;transition:width 1s linear}
+.dots{text-align:center;font-size:1.3rem;letter-spacing:.3em;color:var(--gold)}
+/* Evaluación */
+.qcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:15px;margin:11px 0}
+.qcard p{font-weight:700;margin-top:0}
+.qopts{display:flex;gap:8px}
+.qopts button{flex:1;border:2px solid var(--line);background:#fffdf8;border-radius:14px;padding:11px 4px;font-weight:700}
+.qopts button.on{background:var(--gold-pale);border-color:var(--gold)}
+.bar{height:20px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin:5px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5aa7dd,var(--blue))}
+.warn{
+  background:#fff4e5;border:2px solid #f2c078;border-radius:18px;padding:15px;margin:12px 0;
+}
+audio{width:100%;margin:10px 0}
+.logitem{border-left:5px solid var(--gold-soft);padding:8px 12px;margin:9px 0;background:#fffdf8;border-radius:0 14px 14px 0}
+footer.credits{text-align:center;color:var(--muted);font-size:.95rem;margin:26px 0 6px}
+footer.credits a{color:var(--blue);font-weight:700}
+/* Navegación inferior */
+nav.bottom{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:rgba(255,253,246,.97);border-top:2px solid var(--line);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+}
+nav.bottom button{
+  flex:1;background:none;border:none;border-radius:16px;padding:8px 2px;
+  font-size:.86rem;font-weight:800;color:#4a6a94;
+}
+nav.bottom button .emo{display:block;height:30px} nav.bottom button .emo svg{width:28px;height:28px}
+nav.bottom button.on{color:var(--blue-deep)} nav.bottom button.on .emo{background:#f7e3ae;border-radius:999px;width:52px;margin:0 auto;padding:2px 0}
+body.kidmode nav.bottom button[data-page="padres"]{display:none}
+.toast{
+  position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:80;
+  background:var(--blue-deep);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;
+  opacity:0;pointer-events:none;transition:all .25s;max-width:92vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:420px){body{font-size:17px}.topbar{gap:7px;padding:9px 10px}.topbar .brand{gap:7px}.topbar .brand img{width:40px;height:40px}.topbar .brand b{font-size:.98rem}.btn-calm{padding:11px 14px}.iconbtn{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn" id="menuBtn" aria-label="Menú">☰</button>
+  <div class="brand">
+    <img src="okapizo-avatar-borrador.png" alt="OKAPIZO">
+    <div><b id="brandTitle">OKAPIZO</b><small id="brandSection">Inicio</small></div>
+  </div>
+  <button class="btn-calm" id="calmQuick">≋ <span data-i18n="calm">Calma</span></button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú">
+  <div class="who">
+    <img src="okapizo-avatar-borrador.png" alt="OKAPIZO">
+    <h3 id="drawerHello">¡Hola, familia bonita!</h3>
+    <p class="muted" id="drawerUser"></p>
+  </div>
+  <h4 data-i18n="sections">Secciones</h4>
+  <nav id="drawerNav"></nav>
+  <h4 data-i18n="language">Idioma</h4>
+  <div class="langrow" id="langRow"></div>
+  <h4 data-i18n="more">Más</h4>
+  <nav>
+    <button id="drawerLegal">⚖️ <span data-i18n="legal">Aviso legal y créditos</span></button>
+    <button id="drawerSite">🌐 okapizo.com</button>
+    <button id="drawerKid">🧒 <span data-i18n="kidMode">Modo niño</span></button>
+  </nav>
+  <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran</p>
+</aside>
+
+<main id="main"></main>
+
+<nav class="bottom" id="bottomNav"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ============ OKAPIZO Familia TEA — app propia, sin servidor ============
+   Datos de cada familia en su propio dispositivo (localStorage).
+   Fundador y CEO: Maikel Duran. Autor del libro: Maikel Duran.
+   © OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez. */
+
+const LANGS = ['es','en','pt','fr','it'];
+const LANG_NAMES = {es:'ES',en:'EN',pt:'PT',fr:'FR',it:'IT'};
+const SPEECH_LANG = {es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'};
+const AUDIOBOOK = {
+  es:'../okapizo-audio-comercial-final-emocionante.mp3',
+  en:'../okapizo-audiolibro-completo-en.mp3',
+  pt:'../okapizo-audiolibro-completo-pt.mp3',
+  fr:'../okapizo-audiolibro-completo-fr.mp3',
+  it:'../okapizo-audiolibro-completo-it.mp3'
+};
+
+const T = {
+es:{brandSub:'Familia TEA',calm:'Calma',sections:'Secciones',language:'Idioma',more:'Más',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
+nav:{inicio:'Inicio',hablar:'Hablar',calma:'Calma',rutinas:'Rutinas',aprender:'Aprender',padres:'Padres'},
+hello:'¡Hola, familia bonita!',helloName:n=>'¡Hola, '+n+'! Soy OKAPIZO, estoy aquí contigo.',tapMe:'Tócame, cariño… te saludo 💛',homeSub:'Sabemos que hay días difíciles. Estamos contigo, paso a paso, sin juzgar y sin prisa.',phraseSub:'Nueva frase cada 12 horas, con amor para padres y niños.',
+phraseOfDay:'Frase del día',listenPhrase:'🔊 Escuchar la frase',whoTalks:'¿Quién te habla?',motherVoice:'👩 Voz de madre',fatherVoice:'👨 Voz de padre',
+calmNow:'🌿 Calma ahora',talk:'💬 Hablar',myDay:'☀️ Mi día',learn:'📚 Aprender',parents:'👨‍👩‍👧 Padres',
+talkTitle:'Hablar con OKAPIZO',talkSub:'Toca un pictograma y yo lo digo por ti.',sayPhrase:'🔊 Decir la frase',clear:'Borrar',favorites:'⭐ Mis favoritos',addFav:'Guardar en favoritos',
+calmTitle:'Calma y crisis',crisisBtn:'🆘 Estoy en crisis',lastHelped:'La última vez ayudó',breathe:'Respirar conmigo',timer:'Temporizador visual',minutes:'minutos',start:'Empezar',stop:'Parar',next:'Siguiente',back:'Atrás',finish:'Terminar',
+whatWorked:'¿Qué funcionó?',saveCrisis:'Guardar registro de crisis',crisisSaved:'Registro guardado 💛',breathIn:'Inhala despacio…',breathOut:'Exhala despacio…',
+routinesTitle:'Mi día, paso a paso',addStep:'Añadir paso siguiente',stepPlaceholder:'Escribe el paso… por ejemplo: Ponerme los zapatos',add:'Añadir',resetDay:'Empezar el día de nuevo',
+learnTitle:'Aprender jugando, sin prisa',therapies:'Terapias en casa',stories:'Historias sociales',games:'Juegos tranquilos',tips:'Consejos con amor',storybook:'Cuento y audiolibro',
+listen:'🔊 Escuchar',audiobookBy:'Audiolibro completo de «OKAPIZO: Cazador de trampas». Autor del libro: Maikel Duran.',
+parentsTitle:'Zona de padres',profile:'Perfil de la familia',yourName:'Tu nombre',childName:'Nombre del niño o niña',age:'Edad',spectrum:'Nivel de apoyo',communication:'Comunicación',sensory:'Sensorial: qué le calma / qué le molesta',likes:'Lo que le gusta',calms:'Lo que le calma',
+saveProfile:'Guardar perfil',profileSaved:'Perfil guardado 💛',diary:'Diario de la familia',diaryPlaceholder:'Escribe una nota de hoy…',saveNote:'Guardar nota',noteSaved:'Nota guardada en el diario 💛',
+evaluation:'Evaluación orientativa',settings:'Configuración',privacy:'Privacidad',deleteData:'Borrar todos mis datos de este dispositivo',deleted:'Datos borrados de este dispositivo',
+localUser:'Usuario local (perfiles separados en este dispositivo)',switchUser:'Cambiar / crear usuario',currentUser:'Usuario actual',
+support1:'Nivel 1 · necesita apoyo',support2:'Nivel 2 · apoyo notable',support3:'Nivel 3 · apoyo muy notable',supportUnknown:'Aún sin valorar',
+verbal:'Verbal',littleVerbal:'Poco verbal',nonVerbal:'No verbal / usa pictogramas',
+evalWarn:'Esto NO es un diagnóstico. Es una orientación para casa. Lleva el resumen a tu médico de confianza o pediatra para una valoración profesional.',
+evalStart:'Empezar la evaluación',evalResult:'Resultado orientativo',whereHelp:'Dónde abordar según sus necesidades',atHome:'En casa',withPro:'Con qué profesional',atSchool:'En el colegio',saveEval:'Guardar evaluación',evalSaved:'Evaluación guardada 💛',copySummary:'Copiar resumen para el médico',copied:'Resumen copiado 💛',
+never:'Nunca',sometimes:'A veces',often:'A menudo',
+legalTitle:'Aviso legal, privacidad y créditos',install:'Instalar la app en el móvil',installHint:'En el menú del navegador elige «Añadir a pantalla de inicio».',
+saved:'Guardado 💛',routineDone:'¡Muy bien! Paso hecho ⭐',allDone:'¡Día completado! Estoy orgulloso de ti 💛'},
+en:{brandSub:'ASD Family',calm:'Calm',sections:'Sections',language:'Language',more:'More',legal:'Legal notice & credits',kidMode:'Kid mode',parentMode:'Parent mode',
+nav:{inicio:'Home',hablar:'Talk',calma:'Calm',rutinas:'Routines',aprender:'Learn',padres:'Parents'},
+hello:'Hello, beautiful family!',helloName:n=>'Hello, '+n+'! I am OKAPIZO, I am here with you.',tapMe:'Touch me, dear… I will greet you 💛',homeSub:'We know there are hard days. We are with you, step by step, without judging and without rushing.',phraseSub:'A new phrase every 12 hours, with love for parents and children.',
+phraseOfDay:'Phrase of the day',listenPhrase:'🔊 Listen to the phrase',whoTalks:'Who talks to you?',motherVoice:'👩 Mother voice',fatherVoice:'👨 Father voice',
+calmNow:'🌿 Calm now',talk:'💬 Talk',myDay:'☀️ My day',learn:'📚 Learn',parents:'👨‍👩‍👧 Parents',
+talkTitle:'Talk with OKAPIZO',talkSub:'Touch a pictogram and I will say it for you.',sayPhrase:'🔊 Say the phrase',clear:'Clear',favorites:'⭐ My favorites',addFav:'Save to favorites',
+calmTitle:'Calm & crisis',crisisBtn:'🆘 I am in crisis',lastHelped:'What helped last time',breathe:'Breathe with me',timer:'Visual timer',minutes:'minutes',start:'Start',stop:'Stop',next:'Next',back:'Back',finish:'Finish',
+whatWorked:'What worked?',saveCrisis:'Save crisis record',crisisSaved:'Record saved 💛',breathIn:'Breathe in slowly…',breathOut:'Breathe out slowly…',
+routinesTitle:'My day, step by step',addStep:'Add a next step',stepPlaceholder:'Write the step… e.g. Put on my shoes',add:'Add',resetDay:'Start the day again',
+learnTitle:'Learn by playing, no rush',therapies:'Therapies at home',stories:'Social stories',games:'Calm games',tips:'Tips with love',storybook:'Story & audiobook',
+listen:'🔊 Listen',audiobookBy:'Full audiobook of “OKAPIZO: Cazador de trampas”. Book author: Maikel Duran.',
+parentsTitle:'Parents area',profile:'Family profile',yourName:'Your name',childName:'Child name',age:'Age',spectrum:'Support level',communication:'Communication',sensory:'Sensory: what calms / bothers',likes:'What they like',calms:'What calms them',
+saveProfile:'Save profile',profileSaved:'Profile saved 💛',diary:'Family diary',diaryPlaceholder:'Write a note for today…',saveNote:'Save note',noteSaved:'Note saved in the diary 💛',
+evaluation:'Guidance assessment',settings:'Settings',privacy:'Privacy',deleteData:'Delete all my data on this device',deleted:'Data deleted from this device',
+localUser:'Local user (separate profiles on this device)',switchUser:'Switch / create user',currentUser:'Current user',
+support1:'Level 1 · needs support',support2:'Level 2 · notable support',support3:'Level 3 · very notable support',supportUnknown:'Not assessed yet',
+verbal:'Verbal',littleVerbal:'Little verbal',nonVerbal:'Non-verbal / uses pictograms',
+evalWarn:'This is NOT a diagnosis. It is guidance for home. Take the summary to your trusted doctor or pediatrician for a professional assessment.',
+evalStart:'Start the assessment',evalResult:'Guidance result',whereHelp:'Where to focus according to their needs',atHome:'At home',withPro:'With which professional',atSchool:'At school',saveEval:'Save assessment',evalSaved:'Assessment saved 💛',copySummary:'Copy summary for the doctor',copied:'Summary copied 💛',
+never:'Never',sometimes:'Sometimes',often:'Often',
+legalTitle:'Legal notice, privacy & credits',install:'Install the app on your phone',installHint:'In your browser menu choose “Add to home screen”.',
+saved:'Saved 💛',routineDone:'Great! Step done ⭐',allDone:'Day completed! I am proud of you 💛'},
+pt:{brandSub:'Família TEA',calm:'Calma',sections:'Secções',language:'Idioma',more:'Mais',legal:'Aviso legal e créditos',kidMode:'Modo criança',parentMode:'Modo pais',
+nav:{inicio:'Início',hablar:'Falar',calma:'Calma',rutinas:'Rotinas',aprender:'Aprender',padres:'Pais'},
+hello:'Olá, família bonita!',helloName:n=>'Olá, '+n+'! Sou o OKAPIZO, estou aqui contigo.',tapMe:'Toca-me, querido… eu saúdo-te 💛',homeSub:'Sabemos que há dias difíceis. Estamos contigo, passo a passo, sem julgar e sem pressa.',phraseSub:'Nova frase a cada 12 horas, com amor para pais e crianças.',
+phraseOfDay:'Frase do dia',listenPhrase:'🔊 Ouvir a frase',whoTalks:'Quem fala contigo?',motherVoice:'👩 Voz de mãe',fatherVoice:'👨 Voz de pai',
+calmNow:'🌿 Calma agora',talk:'💬 Falar',myDay:'☀️ O meu dia',learn:'📚 Aprender',parents:'👨‍👩‍👧 Pais',
+talkTitle:'Falar com o OKAPIZO',talkSub:'Toca num pictograma e eu digo por ti.',sayPhrase:'🔊 Dizer a frase',clear:'Apagar',favorites:'⭐ Os meus favoritos',addFav:'Guardar nos favoritos',
+calmTitle:'Calma e crise',crisisBtn:'🆘 Estou em crise',lastHelped:'O que ajudou da última vez',breathe:'Respirar comigo',timer:'Temporizador visual',minutes:'minutos',start:'Começar',stop:'Parar',next:'Seguinte',back:'Voltar',finish:'Terminar',
+whatWorked:'O que funcionou?',saveCrisis:'Guardar registo de crise',crisisSaved:'Registo guardado 💛',breathIn:'Inspira devagar…',breathOut:'Expira devagar…',
+routinesTitle:'O meu dia, passo a passo',addStep:'Adicionar passo seguinte',stepPlaceholder:'Escreve o passo… por exemplo: Calçar os sapatos',add:'Adicionar',resetDay:'Recomeçar o dia',
+learnTitle:'Aprender a brincar, sem pressa',therapies:'Terapias em casa',stories:'Histórias sociais',games:'Jogos tranquilos',tips:'Conselhos com amor',storybook:'História e audiolivro',
+listen:'🔊 Ouvir',audiobookBy:'Audiolivro completo de «OKAPIZO: Cazador de trampas». Autor do livro: Maikel Duran.',
+parentsTitle:'Zona dos pais',profile:'Perfil da família',yourName:'O teu nome',childName:'Nome da criança',age:'Idade',spectrum:'Nível de apoio',communication:'Comunicação',sensory:'Sensorial: o que acalma / incomoda',likes:'O que gosta',calms:'O que acalma',
+saveProfile:'Guardar perfil',profileSaved:'Perfil guardado 💛',diary:'Diário da família',diaryPlaceholder:'Escreve uma nota de hoje…',saveNote:'Guardar nota',noteSaved:'Nota guardada no diário 💛',
+evaluation:'Avaliação orientativa',settings:'Configuração',privacy:'Privacidade',deleteData:'Apagar todos os meus dados deste dispositivo',deleted:'Dados apagados deste dispositivo',
+localUser:'Utilizador local (perfis separados neste dispositivo)',switchUser:'Mudar / criar utilizador',currentUser:'Utilizador atual',
+support1:'Nível 1 · precisa de apoio',support2:'Nível 2 · apoio notável',support3:'Nível 3 · apoio muito notável',supportUnknown:'Ainda sem avaliar',
+verbal:'Verbal',littleVerbal:'Pouco verbal',nonVerbal:'Não verbal / usa pictogramas',
+evalWarn:'Isto NÃO é um diagnóstico. É uma orientação para casa. Leva o resumo ao teu médico de confiança ou pediatra para uma avaliação profissional.',
+evalStart:'Começar a avaliação',evalResult:'Resultado orientativo',whereHelp:'Onde abordar segundo as necessidades',atHome:'Em casa',withPro:'Com que profissional',atSchool:'Na escola',saveEval:'Guardar avaliação',evalSaved:'Avaliação guardada 💛',copySummary:'Copiar resumo para o médico',copied:'Resumo copiado 💛',
+never:'Nunca',sometimes:'Às vezes',often:'Muitas vezes',
+legalTitle:'Aviso legal, privacidade e créditos',install:'Instalar a app no telemóvel',installHint:'No menu do navegador escolhe «Adicionar ao ecrã principal».',
+saved:'Guardado 💛',routineDone:'Muito bem! Passo feito ⭐',allDone:'Dia completo! Estou orgulhoso de ti 💛'},
+fr:{brandSub:'Famille TSA',calm:'Calme',sections:'Sections',language:'Langue',more:'Plus',legal:'Mentions légales et crédits',kidMode:'Mode enfant',parentMode:'Mode parents',
+nav:{inicio:'Accueil',hablar:'Parler',calma:'Calme',rutinas:'Routines',aprender:'Apprendre',padres:'Parents'},
+hello:'Bonjour, belle famille !',helloName:n=>'Bonjour, '+n+' ! Je suis OKAPIZO, je suis là avec toi.',tapMe:'Touche-moi, mon cœur… je te salue 💛',homeSub:'Nous savons qu’il y a des jours difficiles. Nous sommes avec toi, pas à pas, sans juger et sans presse.',phraseSub:'Nouvelle phrase toutes les 12 heures, avec amour pour les parents et les enfants.',
+phraseOfDay:'Phrase du jour',listenPhrase:'🔊 Écouter la phrase',whoTalks:'Qui te parle ?',motherVoice:'👩 Voix de maman',fatherVoice:'👨 Voix de papa',
+calmNow:'🌿 Calme maintenant',talk:'💬 Parler',myDay:'☀️ Ma journée',learn:'📚 Apprendre',parents:'👨‍👩‍👧 Parents',
+talkTitle:'Parler avec OKAPIZO',talkSub:'Touche un pictogramme et je le dis pour toi.',sayPhrase:'🔊 Dire la phrase',clear:'Effacer',favorites:'⭐ Mes favoris',addFav:'Garder en favori',
+calmTitle:'Calme et crise',crisisBtn:'🆘 Je suis en crise',lastHelped:'Ce qui a aidé la dernière fois',breathe:'Respirer avec moi',timer:'Minuteur visuel',minutes:'minutes',start:'Commencer',stop:'Arrêter',next:'Suivant',back:'Retour',finish:'Terminer',
+whatWorked:'Qu’est-ce qui a marché ?',saveCrisis:'Garder le registre de crise',crisisSaved:'Registre gardé 💛',breathIn:'Inspire doucement…',breathOut:'Expire doucement…',
+routinesTitle:'Ma journée, pas à pas',addStep:'Ajouter une étape suivante',stepPlaceholder:'Écris l’étape… par exemple : Mettre mes chaussures',add:'Ajouter',resetDay:'Recommencer la journée',
+learnTitle:'Apprendre en jouant, sans presse',therapies:'Thérapies à la maison',stories:'Histoires sociales',games:'Jeux calmes',tips:'Conseils avec amour',storybook:'Histoire et livre audio',
+listen:'🔊 Écouter',audiobookBy:'Livre audio complet de « OKAPIZO : Cazador de trampas ». Auteur du livre : Maikel Duran.',
+parentsTitle:'Espace parents',profile:'Profil de la famille',yourName:'Ton nom',childName:'Nom de l’enfant',age:'Âge',spectrum:'Niveau de soutien',communication:'Communication',sensory:'Sensoriel : ce qui calme / gêne',likes:'Ce qu’il aime',calms:'Ce qui le calme',
+saveProfile:'Garder le profil',profileSaved:'Profil gardé 💛',diary:'Journal de la famille',diaryPlaceholder:'Écris une note d’aujourd’hui…',saveNote:'Garder la note',noteSaved:'Note gardée dans le journal 💛',
+evaluation:'Évaluation d’orientation',settings:'Réglages',privacy:'Confidentialité',deleteData:'Effacer toutes mes données de cet appareil',deleted:'Données effacées de cet appareil',
+localUser:'Utilisateur local (profils séparés sur cet appareil)',switchUser:'Changer / créer un utilisateur',currentUser:'Utilisateur actuel',
+support1:'Niveau 1 · besoin de soutien',support2:'Niveau 2 · soutien notable',support3:'Niveau 3 · soutien très notable',supportUnknown:'Pas encore évalué',
+verbal:'Verbal',littleVerbal:'Peu verbal',nonVerbal:'Non verbal / pictogrammes',
+evalWarn:'Ceci n’est PAS un diagnostic. C’est une orientation pour la maison. Apporte le résumé à ton médecin de confiance ou pédiatre pour une évaluation professionnelle.',
+evalStart:'Commencer l’évaluation',evalResult:'Résultat d’orientation',whereHelp:'Où agir selon ses besoins',atHome:'À la maison',withPro:'Avec quel professionnel',atSchool:'À l’école',saveEval:'Garder l’évaluation',evalSaved:'Évaluation gardée 💛',copySummary:'Copier le résumé pour le médecin',copied:'Résumé copié 💛',
+never:'Jamais',sometimes:'Parfois',often:'Souvent',
+legalTitle:'Mentions légales, confidentialité et crédits',install:'Installer l’app sur le téléphone',installHint:'Dans le menu du navigateur, choisis « Ajouter à l’écran d’accueil ».',
+saved:'Gardé 💛',routineDone:'Bravo ! Étape faite ⭐',allDone:'Journée terminée ! Je suis fier de toi 💛'},
+it:{brandSub:'Famiglia TEA',calm:'Calma',sections:'Sezioni',language:'Lingua',more:'Altro',legal:'Avviso legale e crediti',kidMode:'Modo bambino',parentMode:'Modo genitori',
+nav:{inicio:'Inizio',hablar:'Parlare',calma:'Calma',rutinas:'Routine',aprender:'Imparare',padres:'Genitori'},
+hello:'Ciao, bella famiglia!',helloName:n=>'Ciao, '+n+'! Sono OKAPIZO, sono qui con te.',tapMe:'Toccami, caro… ti saluto 💛',homeSub:'Sappiamo che ci sono giorni difficili. Siamo con te, passo dopo passo, senza giudicare e senza fretta.',phraseSub:'Nuova frase ogni 12 ore, con amore per genitori e bambini.',
+phraseOfDay:'Frase del giorno',listenPhrase:'🔊 Ascolta la frase',whoTalks:'Chi ti parla?',motherVoice:'👩 Voce di mamma',fatherVoice:'👨 Voce di papà',
+calmNow:'🌿 Calma ora',talk:'💬 Parlare',myDay:'☀️ La mia giornata',learn:'📚 Imparare',parents:'👨‍👩‍👧 Genitori',
+talkTitle:'Parlare con OKAPIZO',talkSub:'Tocca un pittogramma e lo dico per te.',sayPhrase:'🔊 Di’ la frase',clear:'Cancella',favorites:'⭐ I miei preferiti',addFav:'Salva nei preferiti',
+calmTitle:'Calma e crisi',crisisBtn:'🆘 Sono in crisi',lastHelped:'Cosa ha aiutato l’ultima volta',breathe:'Respira con me',timer:'Timer visivo',minutes:'minuti',start:'Inizia',stop:'Ferma',next:'Avanti',back:'Indietro',finish:'Finisci',
+whatWorked:'Cosa ha funzionato?',saveCrisis:'Salva registro crisi',crisisSaved:'Registro salvato 💛',breathIn:'Inspira piano…',breathOut:'Espira piano…',
+routinesTitle:'La mia giornata, passo dopo passo',addStep:'Aggiungi passo successivo',stepPlaceholder:'Scrivi il passo… ad esempio: Mettermi le scarpe',add:'Aggiungi',resetDay:'Ricomincia la giornata',
+learnTitle:'Imparare giocando, senza fretta',therapies:'Terapie a casa',stories:'Storie sociali',games:'Giochi tranquilli',tips:'Consigli con amore',storybook:'Storia e audiolibro',
+listen:'🔊 Ascolta',audiobookBy:'Audiolibro completo di «OKAPIZO: Cazador de trampas». Autore del libro: Maikel Duran.',
+parentsTitle:'Zona genitori',profile:'Profilo della famiglia',yourName:'Il tuo nome',childName:'Nome del bambino',age:'Età',spectrum:'Livello di supporto',communication:'Comunicazione',sensory:'Sensoriale: cosa calma / disturba',likes:'Cosa gli piace',calms:'Cosa lo calma',
+saveProfile:'Salva profilo',profileSaved:'Profilo salvato 💛',diary:'Diario della famiglia',diaryPlaceholder:'Scrivi una nota di oggi…',saveNote:'Salva nota',noteSaved:'Nota salvata nel diario 💛',
+evaluation:'Valutazione orientativa',settings:'Impostazioni',privacy:'Privacy',deleteData:'Cancella tutti i miei dati da questo dispositivo',deleted:'Dati cancellati da questo dispositivo',
+localUser:'Utente locale (profili separati su questo dispositivo)',switchUser:'Cambia / crea utente',currentUser:'Utente attuale',
+support1:'Livello 1 · ha bisogno di supporto',support2:'Livello 2 · supporto notevole',support3:'Livello 3 · supporto molto notevole',supportUnknown:'Non ancora valutato',
+verbal:'Verbale',littleVerbal:'Poco verbale',nonVerbal:'Non verbale / pittogrammi',
+evalWarn:'Questo NON è una diagnosi. È un orientamento per casa. Porta il riassunto al tuo medico di fiducia o pediatra per una valutazione professionale.',
+evalStart:'Inizia la valutazione',evalResult:'Risultato orientativo',whereHelp:'Dove intervenire secondo i bisogni',atHome:'A casa',withPro:'Con quale professionista',atSchool:'A scuola',saveEval:'Salva valutazione',evalSaved:'Valutazione salvata 💛',copySummary:'Copia riassunto per il medico',copied:'Riassunto copiato 💛',
+never:'Mai',sometimes:'A volte',often:'Spesso',
+legalTitle:'Avviso legale, privacy e crediti',install:'Installa l’app sul telefono',installHint:'Nel menu del browser scegli «Aggiungi alla schermata Home».',
+saved:'Salvato 💛',routineDone:'Bravo! Passo fatto ⭐',allDone:'Giornata completata! Sono orgoglioso di te 💛'}
+};
+
+/* Frase del día: 14 frases, cambia cada 12 horas */
+const PHRASES = {
+es:['Eres el mejor detective de tu hijo: nadie conoce su corazón como tú.','Diferente no es menos. Diferente es único.','Hoy, un pasito pequeño también es una gran victoria.','Tu calma es el abrazo que tu hijo siente sin palabras.','No estás solo: hay una familia entera caminando contigo.','Celebra lo que hoy sí salió bien, aunque sea pequeñito.','Tu hijo no necesita ser otro: necesita ser querido tal como es.','Respira. Lo estás haciendo mejor de lo que crees.','Cada mirada, cada gesto, también es una forma de decir te quiero.','La paciencia de hoy siembra la confianza de mañana.','Pedir ayuda también es ser fuerte.','Tu amor es la terapia que nunca falta en casa.','Mañana será otro día para intentarlo con calma.','OKAPIZO camina contigo: despacio, con amor, sin prisa.'],
+en:['You are your child’s best detective: nobody knows their heart like you.','Different is not less. Different is unique.','Today, one small step is also a great victory.','Your calm is the hug your child feels without words.','You are not alone: a whole family walks with you.','Celebrate what went well today, even if it is tiny.','Your child does not need to be someone else: they need to be loved as they are.','Breathe. You are doing better than you think.','Every look, every gesture, is also a way of saying I love you.','Today’s patience plants tomorrow’s confidence.','Asking for help is also being strong.','Your love is the therapy that is never missing at home.','Tomorrow is another day to try again calmly.','OKAPIZO walks with you: slowly, with love, no rush.'],
+pt:['És o melhor detetive do teu filho: ninguém conhece o coração dele como tu.','Diferente não é menos. Diferente é único.','Hoje, um passinho pequeno também é uma grande vitória.','A tua calma é o abraço que o teu filho sente sem palavras.','Não estás sozinho: uma família inteira caminha contigo.','Celebra o que hoje correu bem, mesmo que seja pequenino.','O teu filho não precisa de ser outro: precisa de ser amado tal como é.','Respira. Estás a fazer melhor do que pensas.','Cada olhar, cada gesto, também é uma forma de dizer amo-te.','A paciência de hoje semeia a confiança de amanhã.','Pedir ajuda também é ser forte.','O teu amor é a terapia que nunca falta em casa.','Amanhã é outro dia para tentar com calma.','O OKAPIZO caminha contigo: devagar, com amor, sem pressa.'],
+fr:['Tu es le meilleur détective de ton enfant : personne ne connaît son cœur comme toi.','Différent n’est pas moins. Différent est unique.','Aujourd’hui, un petit pas est aussi une grande victoire.','Ton calme est le câlin que ton enfant ressent sans mots.','Tu n’es pas seul : toute une famille marche avec toi.','Célèbre ce qui s’est bien passé aujourd’hui, même tout petit.','Ton enfant n’a pas besoin d’être un autre : il a besoin d’être aimé tel qu’il est.','Respire. Tu fais mieux que tu ne le crois.','Chaque regard, chaque geste, dit aussi je t’aime.','La patience d’aujourd’hui sème la confiance de demain.','Demander de l’aide, c’est aussi être fort.','Ton amour est la thérapie qui ne manque jamais à la maison.','Demain sera un autre jour pour réessayer calmement.','OKAPIZO marche avec toi : doucement, avec amour, sans presse.'],
+it:['Sei il miglior detective di tuo figlio: nessuno conosce il suo cuore come te.','Diverso non è meno. Diverso è unico.','Oggi, un piccolo passo è anche una grande vittoria.','La tua calma è l’abbraccio che tuo figlio sente senza parole.','Non sei solo: un’intera famiglia cammina con te.','Celebra ciò che oggi è andato bene, anche se piccolo.','Tuo figlio non deve essere un altro: deve essere amato così com’è.','Respira. Stai facendo meglio di quanto pensi.','Ogni sguardo, ogni gesto, dice anche ti voglio bene.','La pazienza di oggi semina la fiducia di domani.','Chiedere aiuto è anche essere forti.','Il tuo amore è la terapia che a casa non manca mai.','Domani è un altro giorno per riprovare con calma.','OKAPIZO cammina con te: piano, con amore, senza fretta.']
+};
+
+const PICTOGRAMS = [
+ {emo:'🚫',color:'#d64545',w:{es:'No',en:'No',pt:'Não',fr:'Non',it:'No'}},
+ {emo:'✅',color:'#2e9e6b',w:{es:'Sí, quiero',en:'Yes, I want',pt:'Sim, quero',fr:'Oui, je veux',it:'Sì, voglio'}},
+ {emo:'💧',color:'#2f7fc4',w:{es:'Agua',en:'Water',pt:'Água',fr:'Eau',it:'Acqua'}},
+ {emo:'🍽️',color:'#e08a2e',w:{es:'Comer',en:'Eat',pt:'Comer',fr:'Manger',it:'Mangiare'}},
+ {emo:'🚽',color:'#7a6fd0',w:{es:'Baño',en:'Bathroom',pt:'Casa de banho',fr:'Toilettes',it:'Bagno'}},
+ {emo:'🆘',color:'#c0392b',w:{es:'Ayuda',en:'Help',pt:'Ajuda',fr:'Aide',it:'Aiuto'}},
+ {emo:'🌿',color:'#3d9970',w:{es:'Calma',en:'Calm',pt:'Calma',fr:'Calme',it:'Calma'}},
+ {emo:'🎮',color:'#e06ba8',w:{es:'Jugar',en:'Play',pt:'Brincar',fr:'Jouer',it:'Giocare'}},
+ {emo:'📖',color:'#8a5a2b',w:{es:'Leer',en:'Read',pt:'Ler',fr:'Lire',it:'Leggere'}},
+ {emo:'🎧',color:'#4a7fb5',w:{es:'Escuchar',en:'Listen',pt:'Ouvir',fr:'Écouter',it:'Ascoltare'}},
+ {emo:'🤗',color:'#e08a2e',w:{es:'Abrazo',en:'Hug',pt:'Abraço',fr:'Câlin',it:'Abbraccio'}},
+ {emo:'😴',color:'#5b6abf',w:{es:'Dormir',en:'Sleep',pt:'Dormir',fr:'Dormir',it:'Dormire'}},
+ {emo:'🏠',color:'#2e9e6b',w:{es:'Casa',en:'Home',pt:'Casa',fr:'Maison',it:'Casa'}},
+ {emo:'🏫',color:'#d9a441',w:{es:'Colegio',en:'School',pt:'Escola',fr:'École',it:'Scuola'}},
+ {emo:'✋',color:'#7a6fd0',w:{es:'Esperar',en:'Wait',pt:'Esperar',fr:'Attendre',it:'Aspettare'}},
+ {emo:'💛',color:'#d9a441',w:{es:'Gracias',en:'Thank you',pt:'Obrigado',fr:'Merci',it:'Grazie'}},
+ {emo:'😊',color:'#3d9970',w:{es:'Estoy bien',en:'I am fine',pt:'Estou bem',fr:'Je vais bien',it:'Sto bene'}},
+ {emo:'😢',color:'#4a7fb5',w:{es:'Estoy triste',en:'I am sad',pt:'Estou triste',fr:'Je suis triste',it:'Sono triste'}},
+ {emo:'🔊',color:'#c0392b',w:{es:'Mucho ruido',en:'Too much noise',pt:'Muito ruído',fr:'Trop de bruit',it:'Troppo rumore'}},
+ {emo:'🤕',color:'#d64545',w:{es:'Me duele',en:'It hurts',pt:'Dói-me',fr:'J’ai mal',it:'Mi fa male'}}
+];
+
+const CRISIS_STEPS = {
+es:[['🌿','Estoy aquí contigo. No estás solo.'],['🫧','Respiramos despacio: inhala… exhala…'],['👂','Buscamos un lugar tranquilo y bajamos el ruido.'],['🤗','¿Quieres un abrazo o tu objeto favorito?'],['💧','Un poquito de agua, despacio.'],['⭐','Lo estás haciendo muy bien. Ya pasa.']],
+en:[['🌿','I am here with you. You are not alone.'],['🫧','We breathe slowly: in… out…'],['👂','We find a quiet place and lower the noise.'],['🤗','Do you want a hug or your favorite object?'],['💧','A little water, slowly.'],['⭐','You are doing great. It is passing.']],
+pt:[['🌿','Estou aqui contigo. Não estás sozinho.'],['🫧','Respiramos devagar: inspira… expira…'],['👂','Procuramos um lugar tranquilo e baixamos o ruído.'],['🤗','Queres um abraço ou o teu objeto favorito?'],['💧','Um pouquinho de água, devagar.'],['⭐','Estás a fazer muito bem. Já passa.']],
+fr:[['🌿','Je suis là avec toi. Tu n’es pas seul.'],['🫧','On respire doucement : inspire… expire…'],['👂','On cherche un endroit calme et on baisse le bruit.'],['🤗','Tu veux un câlin ou ton objet préféré ?'],['💧','Un peu d’eau, doucement.'],['⭐','Tu fais très bien. Ça passe.']],
+it:[['🌿','Sono qui con te. Non sei solo.'],['🫧','Respiriamo piano: inspira… espira…'],['👂','Cerchiamo un posto tranquillo e abbassiamo il rumore.'],['🤗','Vuoi un abbraccio o il tuo oggetto preferito?'],['💧','Un po’ d’acqua, piano.'],['⭐','Stai andando benissimo. Sta passando.']]
+};
+
+const ROUTINE_DEFAULT = {
+es:[['🌅','Despertar y saludar'],['🚽','Ir al baño'],['🪥','Lavarse los dientes'],['👕','Vestirse'],['🍽️','Desayunar'],['🎒','Mochila lista'],['🏫','Ir al colegio']],
+en:[['🌅','Wake up and say hello'],['🚽','Go to the bathroom'],['🪥','Brush teeth'],['👕','Get dressed'],['🍽️','Have breakfast'],['🎒','Backpack ready'],['🏫','Go to school']],
+pt:[['🌅','Acordar e saudar'],['🚽','Ir à casa de banho'],['🪥','Lavar os dentes'],['👕','Vestir-se'],['🍽️','Tomar o pequeno-almoço'],['🎒','Mochila pronta'],['🏫','Ir para a escola']],
+fr:[['🌅','Se réveiller et dire bonjour'],['🚽','Aller aux toilettes'],['🪥','Se brosser les dents'],['👕','S’habiller'],['🍽️','Petit-déjeuner'],['🎒','Sac prêt'],['🏫','Aller à l’école']],
+it:[['🌅','Svegliarsi e salutare'],['🚽','Andare in bagno'],['🪥','Lavarsi i denti'],['👕','Vestirsi'],['🍽️','Fare colazione'],['🎒','Zaino pronto'],['🏫','Andare a scuola']]
+};
+
+const LEARN = {
+therapies:{
+es:[['🗣️ Logopedia y fonoaudiología en casa','Juegos de sonidos, imitar animales, pedir con pictogramas y celebrar cada intento. Poco a poco, sin presionar.'],['🧩 Psicología y conducta','Rutinas claras, anticipar cambios con dibujos, reforzar lo positivo y registrar qué funciona.'],['✋ Terapia ocupacional en casa','Masas, pinzas, trasvases, equilibrio y actividades sensoriales seguras con supervisión adulta.'],['🩺 Apoyo y seguimiento','Esta app acompaña, no sustituye a los profesionales. Ante dudas de salud, acude a tu médico de confianza.']],
+en:[['🗣️ Speech therapy at home','Sound games, imitating animals, asking with pictograms and celebrating every try. Little by little, no pressure.'],['🧩 Psychology and behavior','Clear routines, preview changes with pictures, reinforce the positive and note what works.'],['✋ Occupational therapy at home','Dough, tweezers, pouring, balance and safe sensory activities with adult supervision.'],['🩺 Support and follow-up','This app accompanies, it does not replace professionals. For health questions, see your trusted doctor.']],
+pt:[['🗣️ Terapia da fala em casa','Jogos de sons, imitar animais, pedir com pictogramas e celebrar cada tentativa. Pouco a pouco, sem pressionar.'],['🧩 Psicologia e comportamento','Rotinas claras, antecipar mudanças com desenhos, reforçar o positivo e registar o que funciona.'],['✋ Terapia ocupacional em casa','Massas, pinças, transvases, equilíbrio e atividades sensoriais seguras com supervisão adulta.'],['🩺 Apoio e acompanhamento','Esta app acompanha, não substitui os profissionais. Em dúvidas de saúde, procura o teu médico de confiança.']],
+fr:[['🗣️ Orthophonie à la maison','Jeux de sons, imiter les animaux, demander avec des pictogrammes et célébrer chaque essai. Petit à petit, sans pression.'],['🧩 Psychologie et comportement','Routines claires, annoncer les changements en images, renforcer le positif et noter ce qui marche.'],['✋ Ergothérapie à la maison','Pâtes, pinces, transvasements, équilibre et activités sensorielles sûres avec un adulte.'],['🩺 Soutien et suivi','Cette app accompagne, elle ne remplace pas les professionnels. Pour la santé, vois ton médecin de confiance.']],
+it:[['🗣️ Logopedia a casa','Giochi di suoni, imitare animali, chiedere con pittogrammi e celebrare ogni tentativo. Poco a poco, senza pressione.'],['🧩 Psicologia e comportamento','Routine chiare, anticipare i cambiamenti con disegni, rinforzare il positivo e annotare cosa funziona.'],['✋ Terapia occupazionale a casa','Paste, pinzette, travasi, equilibrio e attività sensoriali sicure con supervisione adulta.'],['🩺 Supporto e follow-up','Questa app accompagna, non sostituisce i professionisti. Per la salute, rivolgiti al tuo medico di fiducia.']]},
+stories:{
+es:[['🩺 Ir al médico','Primero entramos, saludamos. El médico escucha mi pecho, no duele. Puedo llevar mi juguete favorito. Al final, digo gracias y volvemos a casa.'],['🏫 Ir al colegio','Me despierto, desayuno y cojo mi mochila. En el colegio saludo a mi maestra, juego y aprendo. Después, mi familia viene a buscarme.'],['✂️ Cortarme el pelo','Me siento en la silla, la capa me protege. La máquina hace un ruido suave. Puedo pedir una pausa con mi pictograma de calma.']],
+en:[['🩺 Going to the doctor','First we go in and say hello. The doctor listens to my chest, it does not hurt. I can bring my favorite toy. At the end I say thank you and we go home.'],['🏫 Going to school','I wake up, have breakfast and take my backpack. At school I greet my teacher, play and learn. Then my family comes to pick me up.'],['✂️ Getting a haircut','I sit in the chair, the cape protects me. The clipper makes a soft noise. I can ask for a break with my calm pictogram.']],
+pt:[['🩺 Ir ao médico','Primeiro entramos e saudamos. O médico ouve o meu peito, não dói. Posso levar o meu brinquedo favorito. No fim digo obrigado e voltamos para casa.'],['🏫 Ir para a escola','Acordo, tomo o pequeno-almoço e pego na mochila. Na escola saúdo a professora, brinco e aprendo. Depois a minha família vem buscar-me.'],['✂️ Cortar o cabelo','Sento-me na cadeira, a capa protege-me. A máquina faz um ruído suave. Posso pedir uma pausa com o meu pictograma de calma.']],
+fr:[['🩺 Aller chez le médecin','D’abord on entre et on dit bonjour. Le médecin écoute ma poitrine, ça ne fait pas mal. Je peux apporter mon jouet préféré. À la fin je dis merci et on rentre à la maison.'],['🏫 Aller à l’école','Je me réveille, je déjeune et je prends mon sac. À l’école je salue ma maîtresse, je joue et j’apprends. Ensuite ma famille vient me chercher.'],['✂️ Me couper les cheveux','Je m’assieds sur la chaise, la cape me protège. La tondeuse fait un bruit doux. Je peux demander une pause avec mon pictogramme de calme.']],
+it:[['🩺 Andare dal medico','Prima entriamo e salutiamo. Il medico ascolta il mio petto, non fa male. Posso portare il mio gioco preferito. Alla fine dico grazie e torniamo a casa.'],['🏫 Andare a scuola','Mi sveglio, faccio colazione e prendo lo zaino. A scuola saluto la maestra, gioco e imparo. Poi la mia famiglia viene a prendermi.'],['✂️ Tagliarmi i capelli','Mi siedo sulla sedia, la mantellina mi protegge. La macchinetta fa un rumore dolce. Posso chiedere una pausa con il mio pittogramma di calma.']]},
+tips:{
+es:[['💛 Para padres','Anticípale el día con dibujos, ofrece dos opciones y celebra cada avance. Tú también mereces descanso: pide ayuda sin culpa.'],['🧒 Para niños','Está bien sentir mucho. Puedes pedir calma, ayuda o un abrazo con tus pictogramas. OKAPIZO te escucha.'],['👨‍👩‍👧 En familia','Un rato diario de juego sin pantallas, siguiendo su interés, vale más que mil ejercicios.']],
+en:[['💛 For parents','Preview the day with pictures, offer two choices and celebrate every step. You also deserve rest: ask for help without guilt.'],['🧒 For children','It is okay to feel a lot. You can ask for calm, help or a hug with your pictograms. OKAPIZO listens to you.'],['👨‍👩‍👧 As a family','A daily while of screen-free play, following their interest, is worth more than a thousand exercises.']],
+pt:[['💛 Para os pais','Antecipa o dia com desenhos, oferece duas opções e celebra cada avanço. Também mereces descanso: pede ajuda sem culpa.'],['🧒 Para as crianças','Está bem sentir muito. Podes pedir calma, ajuda ou um abraço com os teus pictogramas. O OKAPIZO escuta-te.'],['👨‍👩‍👧 Em família','Um momento diário de brincadeira sem ecrãs, seguindo o seu interesse, vale mais que mil exercícios.']],
+fr:[['💛 Pour les parents','Annonce la journée en images, propose deux choix et célèbre chaque progrès. Toi aussi tu mérites du repos : demande de l’aide sans culpabilité.'],['🧒 Pour les enfants','C’est bien de ressentir beaucoup. Tu peux demander du calme, de l’aide ou un câlin avec tes pictogrammes. OKAPIZO t’écoute.'],['👨‍👩‍👧 En famille','Un moment de jeu quotidien sans écrans, en suivant son intérêt, vaut plus que mille exercices.']],
+it:[['💛 Per i genitori','Anticipa la giornata con disegni, offri due scelte e celebra ogni progresso. Anche tu meriti riposo: chiedi aiuto senza sensi di colpa.'],['🧒 Per i bambini','Va bene sentire tanto. Puoi chiedere calma, aiuto o un abbraccio con i tuoi pittogrammi. OKAPIZO ti ascolta.'],['👨‍👩‍👧 In famiglia','Un momento quotidiano di gioco senza schermi, seguendo il suo interesse, vale più di mille esercizi.']]}
+};
+
+/* Evaluación orientativa: 18 preguntas, 5 áreas */
+const EVAL_AREAS = {
+es:['Comunicación','Social','Conducta','Sensorial','Autonomía'],
+en:['Communication','Social','Behavior','Sensory','Autonomy'],
+pt:['Comunicação','Social','Comportamento','Sensorial','Autonomia'],
+fr:['Communication','Social','Comportement','Sensoriel','Autonomie'],
+it:['Comunicazione','Sociale','Comportamento','Sensoriale','Autonomia']};
+const EVAL_Q = [
+[0,{es:'Le cuesta pedir lo que necesita con palabras o gestos',en:'Has trouble asking for what they need with words or gestures',pt:'Tem dificuldade em pedir o que precisa com palavras ou gestos',fr:'A du mal à demander ce qu’il lui faut avec des mots ou gestes',it:'Ha difficoltà a chiedere ciò che gli serve con parole o gesti'}],
+[0,{es:'Repite palabras o frases sin usarlas para comunicarse',en:'Repeats words or phrases without using them to communicate',pt:'Repete palavras ou frases sem as usar para comunicar',fr:'Répète des mots ou phrases sans communiquer',it:'Ripete parole o frasi senza usarle per comunicare'}],
+[0,{es:'Le cuesta entender instrucciones sencillas',en:'Has trouble understanding simple instructions',pt:'Tem dificuldade em entender instruções simples',fr:'A du mal à comprendre des consignes simples',it:'Ha difficoltà a capire istruzioni semplici'}],
+[0,{es:'No suele señalar para mostrar algo que le gusta',en:'Rarely points to show something they like',pt:'Raramente aponta para mostrar algo que gosta',fr:'Pointe rarement pour montrer quelque chose qu’il aime',it:'Raramente indica per mostrare qualcosa che gli piace'}],
+[1,{es:'Evita mirar a los ojos al hablar',en:'Avoids eye contact when talking',pt:'Evita olhar nos olhos ao falar',fr:'Évite le contact visuel en parlant',it:'Evita il contatto visivo parlando'}],
+[1,{es:'Prefiere jugar solo y le cuesta compartir juego',en:'Prefers playing alone and finds sharing play hard',pt:'Prefere brincar sozinho e tem dificuldade em partilhar',fr:'Préfère jouer seul et peine à partager',it:'Preferisce giocare da solo e fatica a condividere'}],
+[1,{es:'Le cuesta entender emociones o bromas de otros',en:'Has trouble understanding others’ emotions or jokes',pt:'Tem dificuldade em entender emoções ou brincadeiras',fr:'A du mal à comprendre les émotions ou blagues',it:'Ha difficoltà a capire emozioni o scherzi'}],
+[1,{es:'No suele responder cuando le llaman por su nombre',en:'Often does not respond to their name',pt:'Muitas vezes não responde ao nome',fr:'Souvent ne répond pas à son prénom',it:'Spesso non risponde al suo nome'}],
+[2,{es:'Se altera mucho con cambios de rutina',en:'Gets very upset with routine changes',pt:'Fica muito alterado com mudanças de rotina',fr:'Est très perturbé par les changements de routine',it:'Si altera molto con i cambiamenti di routine'}],
+[2,{es:'Repite movimientos como aletear, balancearse o girar',en:'Repeats movements like flapping, rocking or spinning',pt:'Repete movimentos como abanar, balançar ou girar',fr:'Répète des mouvements : battements, balancements',it:'Ripete movimenti come sbattere le mani o dondolarsi'}],
+[2,{es:'Tiene intereses muy intensos y difíciles de interrumpir',en:'Has very intense interests, hard to interrupt',pt:'Tem interesses muito intensos, difíceis de interromper',fr:'A des intérêts très intenses, difficiles à interrompre',it:'Ha interessi molto intensi, difficili da interrompere'}],
+[2,{es:'Las crisis son frecuentes o muy intensas',en:'Meltdowns are frequent or very intense',pt:'As crises são frequentes ou muito intensas',fr:'Les crises sont fréquentes ou très intenses',it:'Le crisi sono frequenti o molto intense'}],
+[3,{es:'Le molestan ruidos, luces o multitudes',en:'Is bothered by noise, lights or crowds',pt:'Incomoda-se com ruídos, luzes ou multidões',fr:'Est gêné par le bruit, les lumières ou la foule',it:'È disturbato da rumori, luci o folla'}],
+[3,{es:'Rechaza texturas de ropa o comida',en:'Rejects clothing or food textures',pt:'Rejeita texturas de roupa ou comida',fr:'Refuse certaines textures de vêtements ou aliments',it:'Rifiuta texture di vestiti o cibo'}],
+[3,{es:'Busca estímulos fuertes: girar, apretar, chocar',en:'Seeks strong input: spinning, squeezing, crashing',pt:'Procura estímulos fortes: girar, apertar, bater',fr:'Cherche des stimulations fortes : tourner, serrer',it:'Cerca stimoli forti: girare, stringere, urtare'}],
+[4,{es:'Necesita mucha ayuda para vestirse o comer',en:'Needs lots of help dressing or eating',pt:'Precisa de muita ajuda para vestir ou comer',fr:'A besoin de beaucoup d’aide pour s’habiller ou manger',it:'Ha bisogno di molto aiuto per vestirsi o mangiare'}],
+[4,{es:'Le cuesta ir al baño de forma autónoma',en:'Has trouble using the bathroom independently',pt:'Tem dificuldade em ir à casa de banho sozinho',fr:'A du mal à aller aux toilettes seul',it:'Ha difficoltà ad andare in bagno da solo'}],
+[4,{es:'Necesita supervisión constante por seguridad',en:'Needs constant supervision for safety',pt:'Precisa de supervisão constante por segurança',fr:'A besoin d’une surveillance constante pour sa sécurité',it:'Ha bisogno di supervisione costante per sicurezza'}]
+];
+const EVAL_ADVICE = {
+es:[
+ {home:'Pictogramas en casa para pedir, elegir y anticipar; frases cortas y celebrar cada intento.',pro:'Logopedia / fonoaudiología y valoración del lenguaje.',school:'Comunicador visual en clase y apoyos de lenguaje.'},
+ {home:'Juego compartido corto siguiendo su interés; saludos y turnos con dibujos.',pro:'Psicología infantil y habilidades sociales.',school:'Apoyo en recreo y trabajo en parejas guiado.'},
+ {home:'Anticipar cambios con agenda visual; plan de calma y registro de qué funciona.',pro:'Psicología conductual y pediatría del desarrollo.',school:'Rutinas previsibles y aviso previo de cambios.'},
+ {home:'Rincón de calma, auriculares, ropa cómoda y pausas sensoriales.',pro:'Terapia ocupacional e integración sensorial.',school:'Ajustes sensoriales: luz, ruido y pausas.'},
+ {home:'Pasos pequeños con fotos: vestirse, baño, comida; celebrar cada paso.',pro:'Terapia ocupacional y autonomía personal.',school:'Apoyo en hábitos y autonomía en el aula.'}],
+en:[
+ {home:'Pictograms at home to ask, choose and preview; short phrases, celebrate every try.',pro:'Speech therapy and language assessment.',school:'Visual communicator in class and language support.'},
+ {home:'Short shared play following their interest; greetings and turns with pictures.',pro:'Child psychology and social skills.',school:'Playground support and guided pair work.'},
+ {home:'Preview changes with a visual schedule; calm plan and record what works.',pro:'Behavioral psychology and developmental pediatrics.',school:'Predictable routines and advance warning of changes.'},
+ {home:'Calm corner, headphones, comfy clothes and sensory breaks.',pro:'Occupational therapy and sensory integration.',school:'Sensory adjustments: light, noise and breaks.'},
+ {home:'Small steps with photos: dressing, bathroom, meals; celebrate each step.',pro:'Occupational therapy and personal autonomy.',school:'Support with habits and autonomy in class.'}],
+pt:[
+ {home:'Pictogramas em casa para pedir, escolher e antecipar; frases curtas e celebrar cada tentativa.',pro:'Terapia da fala e avaliação da linguagem.',school:'Comunicador visual na sala e apoios de linguagem.'},
+ {home:'Brincadeira partilhada curta seguindo o seu interesse; saudações e turnos com desenhos.',pro:'Psicologia infantil e habilidades sociais.',school:'Apoio no recreio e trabalho em pares guiado.'},
+ {home:'Antecipar mudanças com agenda visual; plano de calma e registo do que funciona.',pro:'Psicologia comportamental e pediatria do desenvolvimento.',school:'Rotinas previsíveis e aviso prévio de mudanças.'},
+ {home:'Cantinho de calma, auscultadores, roupa confortável e pausas sensoriais.',pro:'Terapia ocupacional e integração sensorial.',school:'Ajustes sensoriais: luz, ruído e pausas.'},
+ {home:'Passos pequenos com fotos: vestir, casa de banho, comida; celebrar cada passo.',pro:'Terapia ocupacional e autonomia pessoal.',school:'Apoio em hábitos e autonomia na sala.'}],
+fr:[
+ {home:'Pictogrammes à la maison pour demander, choisir, annoncer ; phrases courtes, célébrer chaque essai.',pro:'Orthophonie et bilan du langage.',school:'Communicateur visuel en classe et soutien du langage.'},
+ {home:'Jeu partagé court en suivant son intérêt ; salutations et tours en images.',pro:'Psychologie de l’enfant et habiletés sociales.',school:'Soutien en récréation et travail en binôme guidé.'},
+ {home:'Annoncer les changements avec un planning visuel ; plan de calme, noter ce qui marche.',pro:'Psychologie comportementale et pédiatrie du développement.',school:'Routines prévisibles et annonce des changements.'},
+ {home:'Coin calme, casque, vêtements confortables et pauses sensorielles.',pro:'Ergothérapie et intégration sensorielle.',school:'Ajustements sensoriels : lumière, bruit, pauses.'},
+ {home:'Petites étapes en photos : s’habiller, toilettes, repas ; célébrer chaque étape.',pro:'Ergothérapie et autonomie personnelle.',school:'Soutien aux habitudes et à l’autonomie en classe.'}],
+it:[
+ {home:'Pittogrammi a casa per chiedere, scegliere e anticipare; frasi brevi, celebrare ogni tentativo.',pro:'Logopedia e valutazione del linguaggio.',school:'Comunicatore visivo in classe e supporto linguistico.'},
+ {home:'Gioco condiviso breve seguendo il suo interesse; saluti e turni con disegni.',pro:'Psicologia infantile e abilità sociali.',school:'Supporto in ricreazione e lavoro in coppia guidato.'},
+ {home:'Anticipare i cambiamenti con agenda visiva; piano di calma, annotare cosa funziona.',pro:'Psicologia comportamentale e pediatria dello sviluppo.',school:'Routine prevedibili e avviso dei cambiamenti.'},
+ {home:'Angolo calma, cuffie, vestiti comodi e pause sensoriali.',pro:'Terapia occupazionale e integrazione sensoriale.',school:'Adattamenti sensoriali: luce, rumore e pause.'},
+ {home:'Piccoli passi con foto: vestirsi, bagno, pasti; celebrare ogni passo.',pro:'Terapia occupazionale e autonomia personale.',school:'Supporto in abitudini e autonomia in classe.'}]
+};
+
+/* ================= Estado local por usuario ================= */
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function defaultState(){
+  return {
+    settings:{lang:'es', voice:'mother', mode:'parents'},
+    profile:{name:'', childName:'', age:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
+    favorites:[], diary:[], crisisLog:[], routineDone:{}, customSteps:[], evaluations:[]
+  };
+}
+let currentUser = store.get('okapizo:current') || 'familia';
+let S = loadState(currentUser);
+let page = 'inicio';
+let builtPhrase = [];
+let crisisIdx = -1;
+let evalAnswers = null;
+let evalResult = null;
+let timerInt = null, breathInt = null;
+let deferredInstall = null;
+
+function loadState(user){
+  try{
+    const raw = store.get('okapizo:user:'+user);
+    if(raw){ const d = defaultState(); const p = JSON.parse(raw);
+      d.settings = Object.assign(d.settings, p.settings||{});
+      d.profile = Object.assign(d.profile, p.profile||{});
+      ['favorites','diary','crisisLog','customSteps','evaluations'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
+      return d;
+    }
+  }catch(e){}
+  return defaultState();
+}
+function save(){ store.set('okapizo:user:'+currentUser, JSON.stringify(S)); }
+function userList(){
+  try{ const u = JSON.parse(store.get('okapizo:users')||'[]'); if(Array.isArray(u)&&u.length) return u; }catch(e){}
+  return ['familia'];
+}
+function rememberUser(u){
+  const list = userList(); if(!list.includes(u)) list.push(u);
+  store.set('okapizo:users', JSON.stringify(list));
+  store.set('okapizo:current', u);
+}
+function L(){ return S.settings.lang; }
+function t(k){ return (T[L()] && T[L()][k]) || T.es[k] || k; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+function phraseIndex(){ return Math.floor(Date.now()/(12*60*60*1000)) % 14; }
+function phraseOfDay(){ return PHRASES[L()][phraseIndex()]; }
+
+/* ================= Voces grabadas madre / padre, nada mecanizado ================= */
+let clipAudio = null, clipQueue = [];
+function clipPath(cat, idx){
+  const who = S.settings.voice==='father' ? 'padre' : 'madre';
+  return 'audio/'+L()+'/'+who+'-'+cat+'-'+String(idx+1).padStart(2,'0')+'.mp3';
+}
+function stopAudio(){
+  clipQueue = [];
+  if(clipAudio){ try{ clipAudio.pause(); }catch(e){} clipAudio = null; }
+  const av=document.querySelector('.avatar'); if(av) av.classList.remove('talking');
+}
+function playClipQueue(){
+  if(!clipQueue.length){ const av=document.querySelector('.avatar'); if(av) av.classList.remove('talking'); return; }
+  const item = clipQueue.shift();
+  const av = document.querySelector('.avatar');
+  const a = new Audio(item.src); clipAudio = a;
+  a.onplay = ()=>{ if(av) av.classList.add('talking'); };
+  a.onended = ()=>{ if(av) av.classList.remove('talking'); playClipQueue(); };
+  a.onerror = ()=>{ const av2=document.querySelector('.avatar'); if(av2) av2.classList.remove('talking'); playClipQueue(); };
+  const p = a.play();
+  if(p && p.catch) p.catch(()=>{ const av2=document.querySelector('.avatar'); if(av2) av2.classList.remove('talking'); });
+}
+function speakClip(cat, idx, text){
+  stopAudio();
+  clipQueue = [{src:clipPath(cat,idx), text:text||''}];
+  playClipQueue();
+}
+function speakClips(list){
+  stopAudio();
+  clipQueue = list.map(x=>({src:clipPath(x[0],x[1]), text:x[2]||''}));
+  playClipQueue();
+}
+
+/* ================= Avatar del borrador, animado ================= */
+function avatarHTML(){
+  return '<div class="avatarwrap"><div class="avatar" id="avatar" role="button" aria-label="OKAPIZO">'
+    + '<img src="okapizo-avatar-borrador.png" alt="OKAPIZO, el okapi detective">'
+    + '<span class="ear l"></span><span class="ear r"></span>'
+    + '<span class="lid l"></span><span class="lid r"></span><span class="mouth"></span>'
+    + '<span class="sparkle" style="left:12%;top:10%">✦</span><span class="sparkle" style="right:10%;top:22%;animation-delay:1.2s">✦</span>'
+    + '<span class="paw">🐾</span></div></div>';
+}
+function bindAvatar(){
+  const av = document.getElementById('avatar'); if(!av) return;
+  const blink = ()=>{ av.classList.add('blink'); setTimeout(()=>av.classList.remove('blink'),150);
+    setTimeout(blink, 2400 + Math.random()*2600); };
+  setTimeout(blink, 1200);
+  setTimeout(()=>{ av.classList.add('wave'); setTimeout(()=>av.classList.remove('wave'),3200); }, 450);
+  av.addEventListener('click', ()=>{
+    av.classList.remove('wave','laugh'); void av.offsetWidth; av.classList.add('wave','laugh');
+    setTimeout(()=>av.classList.remove('laugh'),1750);
+    for(let i=0;i<7;i++){
+      const h = document.createElement('span'); h.className='heart'; h.textContent='💛';
+      h.style.left = (18+Math.random()*60)+'%'; h.style.bottom='16%';
+      h.style.animationDelay = (i*0.14)+'s'; av.appendChild(h);
+      setTimeout(()=>h.remove(), 2400);
+    }
+    const name = S.profile.childName || S.profile.name;
+    const greet = name ? t('helloName')(name) : t('hello');
+    const bub = document.getElementById('bubble');
+    if(bub && bub.classList.contains('bubble')) bub.textContent = greet;
+    speakClip('saludo',0,greet);
+  });
+}
+
+/* ================= Páginas ================= */
+function voiceSegHTML(){
+  return '<div class="card"><h3>'+esc(t('whoTalks'))+'</h3><div class="seg">'
+    + '<button data-voice="mother" class="'+(S.settings.voice==='mother'?'on':'')+'">'+esc(t('motherVoice'))+'</button>'
+    + '<button data-voice="father" class="'+(S.settings.voice==='father'?'on':'')+'">'+esc(t('fatherVoice'))+'</button>'
+    + '</div></div>';
+}
+function bindVoiceSeg(root){
+  root.querySelectorAll('[data-voice]').forEach(b=>b.addEventListener('click', ()=>{
+    S.settings.voice = b.dataset.voice; save(); render();
+    speakClip('extra', S.settings.voice==='father'?4:3, '');
+  }));
+}
+function creditsHTML(){
+  return '<footer class="credits"><p><b>Fundador y CEO: Maikel Duran</b> · Autor del libro: Maikel Duran</p>'
+    + '<p>© OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez</p>'
+    + '<p><a href="https://okapizo.com" target="_blank" rel="noopener">okapizo.com</a></p></footer>';
+}
+
+function pageInicio(){
+  return '<section class="page on">' + avatarHTML()
+    + '<p class="tapme" id="bubble">'+esc(t('tapMe').replace(' 💛',''))+'</p>'
+    + '<p class="homesub">'+esc(t('homeSub'))+'</p>'
+    + '<div class="phrase"><p class="phlabel">💛 '+esc(t('phraseOfDay').toUpperCase())+'</p>'
+    + '<p class="txt">«'+esc(phraseOfDay())+'»</p>'
+    + '<p class="phsub">'+esc(t('phraseSub'))+'</p>'
+    + '<button class="listenbtn" id="listenPhrase">🔊 '+esc(t('listenPhrase').replace(/^\S+\s/,''))+'</button></div>'
+    + voiceSegHTML()
+    + '<button class="bigbtn gold" data-go="calma">'+esc(t('calmNow'))+'</button>'
+    + '<div class="grid2">'
+    + '<button class="tile" data-go="hablar"><span class="emo">💬</span>'+esc(t('nav').hablar)+'</button>'
+    + '<button class="tile" data-go="rutinas"><span class="emo">☀️</span>'+esc(t('nav').rutinas)+'</button>'
+    + '<button class="tile" data-go="aprender"><span class="emo">📚</span>'+esc(t('nav').aprender)+'</button>'
+    + '<button class="tile" data-go="padres"><span class="emo">👨‍👩‍👧</span>'+esc(t('nav').padres)+'</button>'
+    + '</div>'
+    + '<div class="card center"><img src="okapizo-logo-fondo-alegre.png" alt="OKAPIZO" style="max-width:230px;width:70%;border-radius:18px">'
+    + '<p><a href="https://okapizo.com" target="_blank" rel="noopener"><b>okapizo.com</b></a></p></div>'
+    + creditsHTML() + '</section>';
+}
+
+function pageHablar(){
+  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" style="background:linear-gradient(180deg,'+p.color+','+p.color+'cc)"><span class="emo">'+p.emo+'</span>'+esc(p.w[L()])+'</button>').join('');
+  const favs = S.favorites.length
+    ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
+    : '<p class="muted center">—</p>';
+  return '<section class="page on"><h2>💬 '+esc(t('talkTitle'))+'</h2><p class="center muted">'+esc(t('talkSub'))+'</p>'
+    + voiceSegHTML()
+    + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
+    + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
+    + '<button class="bigbtn soft" id="clearBuilt">'+esc(t('clear'))+'</button></div>'
+    + '<button class="bigbtn gold" id="favBuilt">⭐ '+esc(t('addFav'))+'</button>'
+    + '<div class="picgrid" style="margin-top:14px">'+pics+'</div>'
+    + '<div class="card"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
+    + '<div class="card center"><img src="pictogramas-okapizo.webp" alt="Pictogramas OKAPIZO" style="max-width:100%;border-radius:16px"></div>'
+    + creditsHTML() + '</section>';
+}
+
+function pageCalma(){
+  let crisis = '';
+  if(crisisIdx >= 0){
+    const steps = CRISIS_STEPS[L()];
+    const st = steps[Math.min(crisisIdx, steps.length-1)];
+    crisis = '<div class="card crisis-step"><div class="dots">'+steps.map((_,i)=>i<=crisisIdx?'●':'○').join('')+'</div>'
+      + '<span class="bigemo">'+st[0]+'</span><p class="txt">'+esc(st[1])+'</p>'
+      + '<button class="bigbtn gold" id="crisisListen">'+esc(t('listen'))+'</button>'
+      + '<div class="grid2"><button class="bigbtn soft" id="crisisBack">'+esc(t('back'))+'</button>'
+      + (crisisIdx < steps.length-1
+          ? '<button class="bigbtn" id="crisisNext">'+esc(t('next'))+' ➜</button>'
+          : '<button class="bigbtn" id="crisisEnd">'+esc(t('finish'))+' 💛</button>')
+      + '</div></div>';
+  }
+  const log = S.crisisLog.slice().reverse().slice(0,6).map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b><br>'+esc(e.worked||'')+'</div>').join('');
+  const lastWorked = S.crisisLog.length ? S.crisisLog[S.crisisLog.length-1] : null;
+  const lastHelp = (lastWorked && lastWorked.worked)
+    ? '<div class="card center"><h3>💛 '+esc(t('lastHelped'))+'</h3><p style="font-size:1.15rem;font-weight:700">'+esc(lastWorked.worked)+'</p></div>' : '';
+  return '<section class="page on"><h2>🌿 '+esc(t('calmTitle'))+'</h2>'
+    + avatarHTML() + '<div class="bubble" id="bubble">'+esc(t('hello'))+'</div>'
+    + voiceSegHTML()
+    + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('crisisBtn'))+'</button>'
+    + lastHelp + crisis
+    + '<div class="card center"><h3>🫧 '+esc(t('breathe'))+'</h3><div class="breath" id="breathCircle">💙</div>'
+    + '<button class="bigbtn gold" id="breathBtn">'+esc(t('start'))+'</button></div>'
+    + '<div class="card center"><h3>⏳ '+esc(t('timer'))+'</h3><div class="timerbar"><i id="timerFill"></i></div>'
+    + '<p id="timerTxt" style="font-size:1.4rem;font-weight:800">2:00</p>'
+    + '<div class="seg"><button data-min="1">1 '+esc(t('minutes'))+'</button><button data-min="2" class="on">2 '+esc(t('minutes'))+'</button><button data-min="5">5 '+esc(t('minutes'))+'</button></div>'
+    + '<button class="bigbtn" id="timerBtn" style="margin-top:12px">'+esc(t('start'))+'</button></div>'
+    + '<div class="card"><h3>📝 '+esc(t('whatWorked'))+'</h3>'
+    + '<input id="workedInput" placeholder="'+esc(t('whatWorked'))+'">'
+    + '<button class="bigbtn gold" id="saveCrisis">'+esc(t('saveCrisis'))+'</button>'+log+'</div>'
+    + creditsHTML() + '</section>';
+}
+
+function pageRutinas(){
+  const base = ROUTINE_DEFAULT[L()].map((st,i)=>({key:'base'+i, emo:st[0], label:st[1], baseIdx:i}));
+  const custom = S.customSteps.map((label,i)=>({key:'custom'+i, emo:'⭐', label:label, baseIdx:-1}));
+  const steps = base.concat(custom);
+  const rows = steps.map(st=>{
+    const done = !!S.routineDone[st.key];
+    return '<button class="step'+(done?' done':'')+'" data-step="'+st.key+'" data-base="'+st.baseIdx+'">'
+      + '<span class="box">'+(done?'✓':'')+'</span><span style="font-size:1.5rem">'+st.emo+'</span>'
+      + '<span class="lbl">'+esc(st.label)+'</span></button>';
+  }).join('');
+  return '<section class="page on"><h2>☀️ '+esc(t('routinesTitle'))+'</h2>'
+    + voiceSegHTML() + rows
+    + '<div class="card"><h3>'+esc(t('addStep'))+'</h3>'
+    + '<input id="newStep" placeholder="'+esc(t('stepPlaceholder'))+'">'
+    + '<button class="bigbtn gold" id="addStepBtn">'+esc(t('add'))+'</button>'
+    + '<button class="bigbtn soft" id="resetDay">'+esc(t('resetDay'))+'</button></div>'
+    + creditsHTML() + '</section>';
+}
+
+function learnCards(cat, items){
+  return items.map((it,i)=>'<div class="card"><h3 style="text-align:left">'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p>'
+    + '<button class="bigbtn soft" data-clip="'+cat+':'+i+'">'+esc(t('listen'))+'</button></div>').join('');
+}
+function pageAprender(){
+  return '<section class="page on"><h2>📚 '+esc(t('learnTitle'))+'</h2>'
+    + voiceSegHTML()
+    + '<div class="card center"><h3>🎧 '+esc(t('storybook'))+'</h3><p class="muted">'+esc(t('audiobookBy'))+'</p>'
+    + '<audio controls preload="none" src="'+AUDIOBOOK[L()]+'"></audio></div>'
+    + '<h3>🧩 '+esc(t('therapies'))+'</h3>' + learnCards('terapia', LEARN.therapies[L()])
+    + '<h3>🏫 '+esc(t('stories'))+'</h3>' + learnCards('historia', LEARN.stories[L()])
+    + '<h3>💛 '+esc(t('tips'))+'</h3>' + learnCards('consejo', LEARN.tips[L()])
+    + '<div class="card center"><h3>🎮 '+esc(t('games'))+'</h3>'
+    + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
+    + '<button class="bigbtn gold" id="memStart">'+esc(t('start'))+'</button></div>'
+    + creditsHTML() + '</section>';
+}
+
+function evalHTML(){
+  let h = '<div class="card"><h3>📋 '+esc(t('evaluation'))+'</h3>'
+    + '<div class="warn">⚠️ '+esc(t('evalWarn'))+'</div>';
+  if(!evalAnswers){
+    h += '<button class="bigbtn gold" id="evalStart">'+esc(t('evalStart'))+'</button>';
+  } else if(!evalResult){
+    h += EVAL_Q.map((q,i)=>{
+      const opts = [t('never'),t('sometimes'),t('often')].map((lbl,v)=>
+        '<button data-evalq="'+i+'" data-evalv="'+v+'" class="'+(evalAnswers[i]===v?'on':'')+'">'+esc(lbl)+'</button>').join('');
+      return '<div class="qcard"><p>'+(i+1)+'. '+esc(q[1][L()])+'</p><div class="qopts">'+opts+'</div></div>';
+    }).join('')
+    + '<button class="bigbtn" id="evalFinish">'+esc(t('evalResult'))+'</button>';
+  } else {
+    const areas = EVAL_AREAS[L()];
+    h += '<p class="center" style="font-size:1.3rem;font-weight:900">'+esc(t('evalResult'))+': '+evalResult.total+' / 36</p>';
+    evalResult.byArea.forEach((score,a)=>{
+      const max = EVAL_Q.filter(q=>q[0]===a).length*2;
+      const adv = EVAL_ADVICE[L()][a];
+      h += '<h3 style="text-align:left">'+esc(areas[a])+' · '+score+'/'+max+'</h3>'
+        + '<div class="bar"><i style="width:'+Math.round(score/max*100)+'%"></i></div>'
+        + '<p><b>'+esc(t('atHome'))+':</b> '+esc(adv.home)+'</p>'
+        + '<p><b>'+esc(t('withPro'))+':</b> '+esc(adv.pro)+'</p>'
+        + '<p><b>'+esc(t('atSchool'))+':</b> '+esc(adv.school)+'</p>';
+    });
+    h += '<h3>'+esc(t('whereHelp'))+'</h3><div class="warn">⚠️ '+esc(t('evalWarn'))+'</div>'
+      + '<button class="bigbtn gold" id="saveEval">'+esc(t('saveEval'))+'</button>'
+      + '<button class="bigbtn soft" id="copyEval">'+esc(t('copySummary'))+'</button>'
+      + '<button class="bigbtn soft" id="redoEval">'+esc(t('evalStart'))+'</button>';
+  }
+  const saved = S.evaluations.slice().reverse().slice(0,3)
+    .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+e.total+'/36</div>').join('');
+  return h + saved + '</div>';
+}
+
+function pagePadres(){
+  const p = S.profile;
+  const diary = S.diary.slice().reverse().slice(0,8)
+    .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b><br>'+esc(e.text)+'</div>').join('');
+  const users = userList().map(u=>'<option value="'+esc(u)+'"'+(u===currentUser?' selected':'')+'>'+esc(u)+'</option>').join('');
+  return '<section class="page on"><h2>👨‍👩‍👧 '+esc(t('parentsTitle'))+'</h2>'
+    + voiceSegHTML()
+    + '<div class="card"><h3>'+esc(t('profile'))+'</h3>'
+    + '<label>'+esc(t('yourName'))+'</label><input id="pfName" value="'+esc(p.name)+'">'
+    + '<label>'+esc(t('childName'))+'</label><input id="pfChild" value="'+esc(p.childName)+'">'
+    + '<label>'+esc(t('age'))+'</label><input id="pfAge" inputmode="numeric" value="'+esc(p.age)+'">'
+    + '<label>'+esc(t('spectrum'))+'</label><select id="pfSpectrum">'
+    + ['unknown','1','2','3'].map(v=>'<option value="'+v+'"'+(p.spectrum===v?' selected':'')+'>'+esc(v==='unknown'?t('supportUnknown'):t('support'+v))+'</option>').join('')+'</select>'
+    + '<label>'+esc(t('communication'))+'</label><select id="pfComm">'
+    + [['verbal',t('verbal')],['little',t('littleVerbal')],['nonverbal',t('nonVerbal')]]
+        .map(o=>'<option value="'+o[0]+'"'+(p.communication===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>'
+    + '<label>'+esc(t('sensory'))+'</label><textarea id="pfSensory" rows="2">'+esc(p.sensory)+'</textarea>'
+    + '<label>'+esc(t('likes'))+'</label><textarea id="pfLikes" rows="2">'+esc(p.likes)+'</textarea>'
+    + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
+    + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
+    + '<div class="card"><h3>📝 '+esc(t('diary'))+'</h3>'
+    + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
+    + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
+    + evalHTML()
+    + '<div class="card"><h3>⚙️ '+esc(t('settings'))+'</h3>'
+    + '<label>'+esc(t('language'))+'</label><div class="langrow" id="langRow2">'
+    + LANGS.map(l=>'<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('')+'</div>'
+    + '<div class="seg" style="margin-top:12px">'
+    + '<button data-mode="parents" class="'+(S.settings.mode==='parents'?'on':'')+'">'+esc(t('parentMode'))+'</button>'
+    + '<button data-mode="kid" class="'+(S.settings.mode==='kid'?'on':'')+'">'+esc(t('kidMode'))+'</button></div>'
+    + '<label style="display:block;margin-top:14px">'+esc(t('localUser'))+'</label>'
+    + '<select id="userSelect">'+users+'</select>'
+    + '<input id="newUser" placeholder="'+esc(t('switchUser'))+'">'
+    + '<button class="bigbtn soft" id="switchUserBtn">'+esc(t('switchUser'))+'</button>'
+    + '<p class="muted">'+esc(t('currentUser'))+': <b>'+esc(currentUser)+'</b></p>'
+    + '<button class="bigbtn soft" id="installBtn">📲 '+esc(t('install'))+'</button>'
+    + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
+    + '<div class="card"><h3>🔒 '+esc(t('privacy'))+'</h3>'+legalHTML()
+    + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
+    + creditsHTML() + '</section>';
+}
+
+function legalHTML(){
+  return '<p><b>Fundador y CEO: Maikel Duran</b></p>'
+    + '<p>Autor del libro: Maikel Duran</p>'
+    + '<p>© OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez</p>'
+    + '<p><a href="https://okapizo.com" target="_blank" rel="noopener">okapizo.com</a></p>'
+    + '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
+    + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
+    + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
+    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>';
+}
+function pageLegal(){
+  return '<section class="page on"><h2>⚖️ '+esc(t('legalTitle'))+'</h2>'
+    + '<div class="card center"><img src="okapizo-avatar-borrador.png" alt="OKAPIZO" style="width:150px;height:150px;border-radius:50%;object-fit:cover"></div>'
+    + '<div class="card">'+legalHTML()+'</div>' + creditsHTML() + '</section>';
+}
+
+/* ================= Render y eventos ================= */
+const NAVICONS = {
+inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+hablar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+calma:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.8"/><path d="M2 12c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.8"/><path d="M2 17c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.8"/></svg>',
+rutinas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+aprender:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+padres:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.7 5.4 4.8"/></svg>'};
+const NAV = [['inicio','🏠'],['hablar','💬'],['calma','🌿'],['rutinas','☀️'],['aprender','📚'],['padres','👨‍👩‍👧']];
+function go(p){ page = p; closeDrawer(); render(); window.scrollTo(0,0); }
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('scrim').classList.remove('open');
+}
+function render(){
+  document.documentElement.lang = L();
+  document.body.classList.toggle('kidmode', S.settings.mode==='kid');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  const name = S.profile.childName || S.profile.name;
+  document.getElementById('brandTitle').textContent = 'OKAPIZO';
+  document.getElementById('brandSection').textContent = t('nav')[page] || t('nav').inicio;
+  document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
+  document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
+  document.getElementById('drawerNav').innerHTML = NAV.map(n=>
+    '<button data-go="'+n[0]+'">'+n[1]+' '+esc(t('nav')[n[0]])+'</button>').join('');
+  document.getElementById('langRow').innerHTML = LANGS.map(l=>
+    '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
+  document.getElementById('bottomNav').innerHTML = NAV.map(n=>
+    '<button data-page="'+n[0]+'" class="'+(page===n[0]?'on':'')+'"><span class="emo">'+NAVICONS[n[0]]+'</span>'+esc(t('nav')[n[0]])+'</button>').join('');
+
+  const main = document.getElementById('main');
+  if(page==='inicio') main.innerHTML = pageInicio();
+  else if(page==='hablar') main.innerHTML = pageHablar();
+  else if(page==='calma') main.innerHTML = pageCalma();
+  else if(page==='rutinas') main.innerHTML = pageRutinas();
+  else if(page==='aprender') main.innerHTML = pageAprender();
+  else if(page==='padres') main.innerHTML = pagePadres();
+  else if(page==='legal') main.innerHTML = pageLegal();
+  else main.innerHTML = pageInicio();
+
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.go)));
+  document.querySelectorAll('#bottomNav [data-page]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.page)));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', ()=>{
+    S.settings.lang = b.dataset.lang; save(); render(); speakClip('saludo',0,t('hello'));
+  }));
+  bindAvatar();
+  bindVoiceSeg(main);
+  bindPage(main);
+}
+
+function bindPage(main){
+  const on = (id, ev, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
+
+  on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
+
+  /* Hablar */
+  main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
+    const i = +b.dataset.pic; const word = PICTOGRAMS[i].w[L()];
+    builtPhrase.push(word);
+    const built = document.getElementById('built'); if(built) built.textContent = builtPhrase.join(' ');
+    speakClip('picto', i, word);
+  }));
+  on('sayBuilt','click', ()=>{ if(!builtPhrase.length) return;
+    const list=builtPhrase.map(w=>{const i=PICTOGRAMS.findIndex(p=>p.w[L()]===w); return i>=0?['picto',i,w]:null;});
+    if(list.every(Boolean)) speakClips(list); });
+  on('clearBuilt','click', ()=>{ builtPhrase=[]; const b=document.getElementById('built'); if(b) b.textContent=''; });
+  on('favBuilt','click', ()=>{
+    if(!builtPhrase.length) return;
+    const f = builtPhrase.join(' ');
+    if(!S.favorites.includes(f)) S.favorites.push(f);
+    save(); toast(t('saved')); render();
+  });
+  main.querySelectorAll('[data-fav]').forEach(b=>b.addEventListener('click', ()=>{
+    const f=S.favorites[+b.dataset.fav];
+    const words=PICTOGRAMS.map(p=>p.w[L()]).sort((a,b2)=>b2.length-a.length);
+    let rest=f, list=[];
+    while(rest){ const w=words.find(x=>rest===x||rest.startsWith(x+' ')); if(!w){list=null;break;}
+      list.push(['picto',PICTOGRAMS.findIndex(p=>p.w[L()]===w),w]); rest=rest.slice(w.length).trim(); }
+    if(list && list.length) speakClips(list);
+  }));
+
+  /* Calma / crisis */
+  on('crisisStart','click', ()=>{
+    crisisIdx = 0; render(); speakClip('calma',0,CRISIS_STEPS[L()][0][1]);
+  });
+  on('crisisListen','click', ()=>speakClip('calma',crisisIdx,CRISIS_STEPS[L()][crisisIdx][1]));
+  on('crisisNext','click', ()=>{
+    crisisIdx = Math.min(crisisIdx+1, CRISIS_STEPS[L()].length-1); render();
+    speakClip('calma',crisisIdx,CRISIS_STEPS[L()][crisisIdx][1]);
+  });
+  on('crisisBack','click', ()=>{
+    crisisIdx = Math.max(crisisIdx-1, 0); render();
+    speakClip('calma',crisisIdx,CRISIS_STEPS[L()][crisisIdx][1]);
+  });
+  on('crisisEnd','click', ()=>{ crisisIdx = -1; render(); speakClip('extra',2,t('allDone')); });
+  on('saveCrisis','click', ()=>{
+    const inp = document.getElementById('workedInput');
+    const worked = inp ? inp.value.trim() : '';
+    S.crisisLog.push({date:new Date().toLocaleString(), worked:worked});
+    save(); toast(t('crisisSaved')); render();
+  });
+  on('breathBtn','click', ()=>{
+    const circle = document.getElementById('breathCircle'); const btn = document.getElementById('breathBtn');
+    if(breathInt){ clearInterval(breathInt); breathInt=null; btn.textContent=t('start'); circle.style.transform='scale(1)'; return; }
+    btn.textContent = t('stop');
+    let phase = true;
+    const step = ()=>{
+      circle.style.transform = phase ? 'scale(1.35)' : 'scale(1)';
+      circle.textContent = phase ? '🫧' : '💙';
+      speakClip('extra', phase?0:1, phase ? t('breathIn') : t('breathOut'));
+      phase = !phase;
+    };
+    step(); breathInt = setInterval(step, 4200);
+  });
+  let timerMin = 2;
+  main.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click', ()=>{
+    timerMin = +b.dataset.min;
+    main.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('on', x===b));
+    const txt = document.getElementById('timerTxt'); if(txt) txt.textContent = timerMin+':00';
+  }));
+  on('timerBtn','click', ()=>{
+    const btn = document.getElementById('timerBtn');
+    const fill = document.getElementById('timerFill');
+    const txt = document.getElementById('timerTxt');
+    if(timerInt){ clearInterval(timerInt); timerInt=null; btn.textContent=t('start'); return; }
+    btn.textContent = t('stop');
+    let left = timerMin*60; const total = left;
+    timerInt = setInterval(()=>{
+      left--;
+      if(txt) txt.textContent = Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+      if(fill) fill.style.width = Math.max(0,left/total*100)+'%';
+      if(left<=0){ clearInterval(timerInt); timerInt=null; btn.textContent=t('start');
+        toast(t('allDone')); speakClip('extra',2,t('allDone')); }
+    },1000);
+  });
+
+  /* Rutinas */
+  main.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click', ()=>{
+    const key = b.dataset.step; const baseIdx = +b.dataset.base;
+    S.routineDone[key] = !S.routineDone[key];
+    if(!S.routineDone[key]) delete S.routineDone[key];
+    save();
+    if(S.routineDone[key]){
+      toast(t('routineDone'));
+      if(baseIdx>=0) speakClip('rutina', baseIdx, ROUTINE_DEFAULT[L()][baseIdx][1]);
+    }
+    render();
+    const steps = ROUTINE_DEFAULT[L()].map((_,i)=>'base'+i).concat(S.customSteps.map((_,i)=>'custom'+i));
+    if(steps.length && steps.every(k=>S.routineDone[k])){ toast(t('allDone')); speakClip('extra',2,t('allDone')); }
+  }));
+  on('addStepBtn','click', ()=>{
+    const inp = document.getElementById('newStep');
+    const v = inp ? inp.value.trim() : '';
+    if(!v) return;
+    S.customSteps.push(v); save(); toast(t('saved')); render();
+  });
+  on('resetDay','click', ()=>{ S.routineDone={}; save(); render(); });
+
+  /* Aprender */
+  main.querySelectorAll('[data-clip]').forEach(b=>b.addEventListener('click', ()=>{
+    const c = b.dataset.clip.split(':'); speakClip(c[0], +c[1], '');
+  }));
+  on('memStart','click', startMemory);
+
+  /* Padres */
+  on('saveProfile','click', ()=>{
+    S.profile.name = document.getElementById('pfName').value.trim();
+    S.profile.childName = document.getElementById('pfChild').value.trim();
+    S.profile.age = document.getElementById('pfAge').value.trim();
+    S.profile.spectrum = document.getElementById('pfSpectrum').value;
+    S.profile.communication = document.getElementById('pfComm').value;
+    S.profile.sensory = document.getElementById('pfSensory').value.trim();
+    S.profile.likes = document.getElementById('pfLikes').value.trim();
+    S.profile.calms = document.getElementById('pfCalms').value.trim();
+    save(); toast(t('profileSaved')); render();
+  });
+  on('saveNote','click', ()=>{
+    const ta = document.getElementById('diaryText');
+    const v = ta ? ta.value.trim() : '';
+    if(!v) return;
+    S.diary.push({date:new Date().toLocaleString(), text:v});
+    save(); toast(t('noteSaved')); render();
+  });
+  on('evalStart','click', ()=>{ evalAnswers = Array(EVAL_Q.length).fill(null); evalResult=null; render(); });
+  main.querySelectorAll('[data-evalq]').forEach(b=>b.addEventListener('click', ()=>{
+    evalAnswers[+b.dataset.evalq] = +b.dataset.evalv; render();
+  }));
+  on('evalFinish','click', ()=>{
+    if(evalAnswers.some(a=>a===null)){ toast('—'); return; }
+    const byArea = [0,0,0,0,0];
+    EVAL_Q.forEach((q,i)=>{ byArea[q[0]] += evalAnswers[i]; });
+    evalResult = {total:byArea.reduce((a,b)=>a+b,0), byArea:byArea};
+    render();
+  });
+  on('saveEval','click', ()=>{
+    if(!evalResult) return;
+    S.evaluations.push({date:new Date().toLocaleString(), total:evalResult.total, byArea:evalResult.byArea});
+    save(); toast(t('evalSaved')); render();
+  });
+  on('copyEval','click', ()=>{
+    if(!evalResult) return;
+    const areas = EVAL_AREAS[L()];
+    let txt = 'OKAPIZO · '+t('evaluation')+'\n'+(S.profile.childName||'')+'\n'+t('evalResult')+': '+evalResult.total+'/36\n';
+    evalResult.byArea.forEach((score,a)=>{
+      const adv = EVAL_ADVICE[L()][a];
+      txt += areas[a]+': '+score+'\n'+t('atHome')+': '+adv.home+'\n'+t('withPro')+': '+adv.pro+'\n'+t('atSchool')+': '+adv.school+'\n';
+    });
+    txt += '\n'+t('evalWarn');
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(t('copied')));
+    else toast(txt);
+  });
+  on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; render(); });
+  main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
+    S.settings.mode = b.dataset.mode; save(); render();
+  }));
+  on('switchUserBtn','click', ()=>{
+    const inp = document.getElementById('newUser');
+    const sel = document.getElementById('userSelect');
+    const u = (inp && inp.value.trim()) || (sel && sel.value) || 'familia';
+    save();
+    currentUser = u; rememberUser(u); S = loadState(u);
+    builtPhrase=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
+    render(); toast(t('currentUser')+': '+u);
+  });
+  on('installBtn','click', async ()=>{
+    if(deferredInstall){ deferredInstall.prompt(); deferredInstall = null; }
+    else toast(t('installHint'));
+  });
+  on('deleteData','click', ()=>{
+    store.del('okapizo:user:'+currentUser);
+    S = defaultState(); save();
+    builtPhrase=[]; crisisIdx=-1; evalAnswers=null; evalResult=null;
+    toast(t('deleted')); render();
+  });
+}
+
+/* Juego memoria de emociones */
+function startMemory(){
+  const grid = document.getElementById('memGrid'); if(!grid) return;
+  const faces = ['😊','😢','😴','🤗','🌿','⭐'];
+  const deck = faces.concat(faces).sort(()=>Math.random()-0.5);
+  let open = [], matched = 0, lock = false;
+  grid.innerHTML = deck.map((f,i)=>'<button class="pic" data-mem="'+i+'" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200"><span class="emo">💛</span>OKAPIZO</button>').join('');
+  grid.querySelectorAll('[data-mem]').forEach(b=>b.addEventListener('click', ()=>{
+    if(lock || b.dataset.done) return;
+    const i = +b.dataset.mem;
+    b.innerHTML = '<span class="emo">'+deck[i]+'</span>';
+    open.push({b, i});
+    if(open.length===2){
+      if(deck[open[0].i]===deck[open[1].i]){
+        open.forEach(o=>o.b.dataset.done='1'); matched++; open=[];
+        if(matched===faces.length){ toast(t('allDone')); speakClip('extra',2,t('allDone')); }
+      } else {
+        lock = true;
+        const pair = open.slice(); open=[];
+        setTimeout(()=>{ pair.forEach(o=>o.b.innerHTML='<span class="emo">💛</span>OKAPIZO'); lock=false; }, 900);
+      }
+    }
+  }));
+}
+
+/* ================= Arranque ================= */
+document.getElementById('menuBtn').addEventListener('click', ()=>{
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('scrim').classList.add('open');
+});
+document.getElementById('scrim').addEventListener('click', closeDrawer);
+document.getElementById('calmQuick').addEventListener('click', ()=>go('calma'));
+document.getElementById('drawerLegal').addEventListener('click', ()=>go('legal'));
+document.getElementById('drawerSite').addEventListener('click', ()=>window.open('https://okapizo.com','_blank'));
+document.getElementById('drawerKid').addEventListener('click', ()=>{
+  S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); closeDrawer(); render();
+});
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; });
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+rememberUser(currentUser);
+render();
+</script>
+</body>
+</html>
