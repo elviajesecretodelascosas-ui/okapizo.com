@@ -646,6 +646,15 @@ body.bigtext .picword{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;fo
 .food-avatar.small img{width:64px;height:64px}
 .food-avatar.small .food-apple{width:36px;height:36px;font-size:1.45rem;right:-6px;bottom:-4px}
 @media (max-width:420px){.food-hero-head{gap:12px}.food-avatar{flex-basis:76px;width:76px;height:76px}.food-avatar img{width:76px;height:76px}}
+
+/* Selector de voz Madre/Padre: siempre visible, grande y claro */
+.voicecard{border-top-color:#e58aa5;background:linear-gradient(180deg,#fdeef2,#fffefa 55%)}
+.voicegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.voicebtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;border-radius:22px;border:3px solid #9fc6e4;background:#eef6fd;color:#123a5c;font-size:1.18rem;font-weight:800;padding:14px 8px}
+.voicebtn.mother{border-color:#e8a9bd;background:#fdeef2}
+.voicebtn .voiceemo{font-size:2.4rem;line-height:1}
+.voicebtn.on{border-color:#c9972f;background:linear-gradient(180deg,#fdf3dc,#f7e3ae);box-shadow:0 8px 22px rgba(201,151,47,.28)}
+.voicecheck{position:absolute;top:8px;right:10px;background:#c9972f;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -1035,6 +1044,7 @@ function loadState(user){
     const raw = store.get('okapizo:user:'+user);
     if(raw){ const d = defaultState(); const p = JSON.parse(raw);
       d.settings = Object.assign(d.settings, p.settings||{});
+      if(d.settings.voice!=='father') d.settings.voice='mother';
       d.profile = Object.assign(d.profile, p.profile||{});
       ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','evaluations','sensoryProfiles','sensoryDiary','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
@@ -1268,9 +1278,10 @@ function bindMivoz(main){
 
 /* ================= Páginas ================= */
 function voiceSegHTML(){
-  return '<div class="card"><h3>'+esc(t('whoTalks'))+'</h3><div class="seg">'
-    + '<button data-voice="mother" aria-pressed="'+(S.settings.voice==='mother')+'" class="'+(S.settings.voice==='mother'?'on':'')+'">'+esc(t('motherVoice'))+'</button>'
-    + '<button data-voice="father" aria-pressed="'+(S.settings.voice==='father')+'" class="'+(S.settings.voice==='father'?'on':'')+'">'+esc(t('fatherVoice'))+'</button>'
+  const v=S.settings.voice==='father'?'father':'mother';
+  return '<div class="card voicecard"><h3>'+esc(t('whoTalks'))+'</h3><div class="voicegrid">'
+    + '<button data-voice="mother" aria-pressed="'+(v==='mother')+'" class="voicebtn mother'+(v==='mother'?' on':'')+'"><span class="voiceemo" aria-hidden="true">👩</span>'+esc(t('motherVoice').replace(/^\S+\s/,''))+(v==='mother'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
+    + '<button data-voice="father" aria-pressed="'+(v==='father')+'" class="voicebtn father'+(v==='father'?' on':'')+'"><span class="voiceemo" aria-hidden="true">👨</span>'+esc(t('fatherVoice').replace(/^\S+\s/,''))+(v==='father'?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>'
     + '</div></div>';
 }
 function bindVoiceSeg(root){
@@ -1644,12 +1655,12 @@ function pageInicio(){
     + '<button class="bigbtn mivozbtn" data-go="mivoz">'+esc(mvt().name)+'</button>'
     + '<button class="bigbtn calmbtn" data-go="calma">'+esc(t('calmNow'))+'</button>'
     + '</div>'
+    + voiceSegHTML()
     + homeTalkHTML()
     + '<div class="phrase"><p class="phlabel">'+esc(t('phraseOfDay').toUpperCase())+'</p>'
     + '<p class="txt">«'+esc(phraseOfDay())+'»</p>'
     + '<p class="phsub">'+esc(t('phraseSub'))+'</p>'
     + '<button class="listenbtn" id="listenPhrase">'+esc(t('listenPhrase').replace(/^\S+\s/,''))+'</button></div>'
-    + voiceSegHTML()
     + '<p class="sectionlabel">'+esc(t('sections'))+'</p>'
     + '<div class="grid2">'
     + '<button class="tile" data-go="hablar"><span class="emo" aria-hidden="true">'+NAVICONS.hablar+'</span>'+esc(t('nav').hablar)+'</button>'
