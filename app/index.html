@@ -942,6 +942,8 @@ section.page{animation:none}
  box-shadow:inset 0 -4px 8px rgba(90,70,140,.15),0 6px 12px rgba(90,70,140,.18)}
 .page-rutinas .step.done .box{background:linear-gradient(180deg,#7cc79b,#2e9e6b);color:#fff;border-color:#2e7d54}
 .page-rutinas .step.done{opacity:.92}
+.draghandle{flex:0 0 34px;display:grid;place-items:center;font-size:1.7rem;color:#7a68b8;cursor:grab;touch-action:none}
+.stepwrap.dragging{opacity:.55}
 </style>
 </head>
 <body>
@@ -2278,7 +2280,7 @@ function pageCalma(){
 }
 
 const ROUT_T={
-es:{edit:'✏️ Editar mi rutina según mi niño',doneEdit:'✅ Terminar de editar',editHint:'Sube o baja cada paso con las flechas, oculta por ahora los que hoy no tocan y añade los tuyos. Todo se guarda solo en este dispositivo.',up:'Subir paso',down:'Bajar paso',hide:'Ocultar por ahora',hiddenTitle:'🙈 Pasos ocultos por ahora',hiddenHint:'No se han borrado: puedes restaurarlos cuando quieras.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Volver a la rutina original',resetConfirm:'¿Volver a la rutina original? Se quitan el orden cambiado, los pasos ocultos y los pasos añadidos por ti.',resetDone:'Rutina original restaurada 💛'},
+es:{edit:'✏️ Acomodar tareas a mi niño o adulto',doneEdit:'✅ Terminar de editar',editHint:'Arrastra cada tarea o usa las flechas, oculta las que hoy no tocan, añade las tuyas y borra las que sobren. Se guarda por perfil y edad en este dispositivo.',up:'Subir paso',down:'Bajar paso',hide:'Ocultar por ahora',hiddenTitle:'🙈 Pasos ocultos por ahora',hiddenHint:'No se han borrado: puedes restaurarlos cuando quieras.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Volver a la rutina original',resetConfirm:'¿Volver a la rutina original? Se quitan el orden cambiado, los pasos ocultos y los pasos añadidos por ti.',resetDone:'Rutina original restaurada 💛'},
 en:{edit:'✏️ Edit my routine for my child',doneEdit:'✅ Done editing',editHint:'Move each step up or down with the arrows, hide the ones that do not apply today and add your own. Everything saves on this device.',up:'Move step up',down:'Move step down',hide:'Hide for now',hiddenTitle:'🙈 Steps hidden for now',hiddenHint:'They are not deleted: you can restore them anytime.',restore:'Restore',restoreAll:'Restore all',resetOriginal:'↩️ Back to the original routine',resetConfirm:'Go back to the original routine? Your order, hidden steps and added steps will be removed.',resetDone:'Original routine restored 💛'},
 pt:{edit:'✏️ Editar a minha rotina para o meu filho',doneEdit:'✅ Terminar de editar',editHint:'Sobe ou desce cada passo com as setas, esconde por agora os que hoje não tocam e adiciona os teus. Tudo fica guardado neste dispositivo.',up:'Subir passo',down:'Descer passo',hide:'Esconder por agora',hiddenTitle:'🙈 Passos escondidos por agora',hiddenHint:'Não foram apagados: podes restaurá-los quando quiseres.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Voltar à rotina original',resetConfirm:'Voltar à rotina original? Saem a ordem mudada, os passos escondidos e os passos adicionados por ti.',resetDone:'Rotina original restaurada 💛'},
 fr:{edit:'✏️ Modifier ma routine pour mon enfant',doneEdit:'✅ Terminer',editHint:'Monte ou descends chaque étape avec les flèches, masque pour le moment celles qui ne servent pas aujourd’hui et ajoute les tiennes. Tout est gardé sur cet appareil.',up:'Monter l’étape',down:'Descendre l’étape',hide:'Masquer pour le moment',hiddenTitle:'🙈 Étapes masquées pour le moment',hiddenHint:'Elles ne sont pas effacées : tu peux les restaurer quand tu veux.',restore:'Restaurer',restoreAll:'Tout restaurer',resetOriginal:'↩️ Revenir à la routine d’origine',resetConfirm:'Revenir à la routine d’origine ? L’ordre changé, les étapes masquées et tes étapes ajoutées seront retirés.',resetDone:'Routine d’origine restaurée 💛'},
@@ -2312,7 +2314,7 @@ function pageRutinas(){
       + '<span class="box">'+(done?'✓':'')+'</span><span class="routine-emo" aria-hidden="true">'+emoHTML(st.emo)+'</span>'
       + '<span class="lbl">'+esc(st.label)+'</span></button>';
     if(!editing) return btn;
-    return '<div class="stepwrap">'+btn+'<div class="stepctl">'
+    return '<div class="stepwrap" draggable="true" data-dragkey="'+st.key+'"><span class="draghandle" aria-hidden="true" title="Arrastrar">⠿</span>'+btn+'<div class="stepctl">'
       + '<button data-move="'+st.key+':up" aria-label="'+esc(rt('up'))+': '+esc(st.label)+'" '+(idx===0?'disabled':'')+'>↑ '+esc(rt('up'))+'</button>'
       + '<button data-move="'+st.key+':down" aria-label="'+esc(rt('down'))+': '+esc(st.label)+'" '+(idx===visible.length-1?'disabled':'')+'>↓ '+esc(rt('down'))+'</button>'
       + '<button data-hide="'+st.key+'" aria-label="'+esc(rt('hide'))+': '+esc(st.label)+'">🙈 '+esc(rt('hide'))+'</button>'
@@ -2321,14 +2323,14 @@ function pageRutinas(){
   }).join('');
   let editHTML=''; let editBottom='';
   if(canEdit){
-    editHTML = '<div class="card" style="border:2.5px solid #c9972f;background:linear-gradient(180deg,#fdf3dc,#fff8e8)"><button class="bigbtn gold" id="editRoutine" aria-pressed="'+editing+'" style="font-size:1.3rem;min-height:72px">'+esc(editing?rt('doneEdit'):rt('edit'))+'</button>'
+    editHTML = '<div class="card" style="border:2.5px solid #c9972f;background:linear-gradient(180deg,#fdf3dc,#fff8e8)"><div class="grid2" style="gap:10px"><button class="bigbtn gold" id="editRoutine" aria-pressed="'+editing+'" style="font-size:1.18rem;min-height:76px;margin:0">'+esc(editing?rt('doneEdit'):rt('edit'))+'</button><button class="bigbtn soft" data-reset-routine style="font-size:1.12rem;min-height:76px;margin:0">'+esc(rt('resetOriginal'))+'</button></div>'
       + '<p style="text-align:center;font-weight:700;color:var(--blue-deep);margin:10px 0 0">'+esc(rt('editHint'))+'</p></div>';
     if(editing){
       editHTML += '<div class="card"><h3>'+esc(t('addStep'))+'</h3>'
         + '<input id="newStep" placeholder="'+esc(t('stepPlaceholder'))+'">'
         + '<div class="iconpick" role="group" aria-label="Icono del paso">'+['⭐','🍎','💧','🚿','👕','🎒','📚','🎵','🌿','💛','🏠','🚗'].map((e,i)=>'<button data-stepicon="'+e+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+emoHTML(e)+'</button>').join('')+'</div>'
         + '<button class="bigbtn gold" id="addStepBtn">'+esc(t('add'))+'</button>'
-        + '<button class="bigbtn soft" id="resetOriginal">'+esc(rt('resetOriginal'))+'</button></div>';
+        + '<button class="bigbtn soft" data-reset-routine>'+esc(rt('resetOriginal'))+'</button></div>';
       if(hiddenSteps.length){
         editBottom += '<div class="card"><h3>'+esc(rt('hiddenTitle'))+'</h3><p>'+esc(rt('hiddenHint'))+'</p>'
           + hiddenSteps.map(st=>'<div class="stepwrap"><div class="step hiddenstep"><span style="font-size:1.5rem">'+st.emo+'</span><span class="lbl">'+esc(st.label)+'</span></div>'
@@ -3668,6 +3670,22 @@ function bindPage(main){
     S.customSteps.push({label:v, icon:stepIcon});
     if(S.routineOrder && S.routineOrder.length) S.routineOrder.push('custom'+(S.customSteps.length-1));
     save(); toast(t('saved')); render();
+  });
+  main.querySelectorAll('[data-reset-routine]').forEach(b=>b.addEventListener('click', ()=>{
+    if(!window.confirm(rt('resetConfirm'))) return;
+    S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDone={};
+    routineEdit=false; save(); toast(rt('resetDone')); render();
+  }));
+  let dragKey=null;
+  main.querySelectorAll('[data-dragkey]').forEach(row=>{
+    row.addEventListener('dragstart',e=>{dragKey=row.dataset.dragkey; row.classList.add('dragging'); e.dataTransfer.effectAllowed='move';});
+    row.addEventListener('dragend',()=>row.classList.remove('dragging'));
+    row.addEventListener('dragover',e=>{e.preventDefault();});
+    row.addEventListener('drop',e=>{e.preventDefault(); const target=row.dataset.dragkey;
+      if(!dragKey||dragKey===target) return;
+      const order=routineOrderedSteps().map(st=>st.key);
+      order.splice(order.indexOf(dragKey),1); order.splice(order.indexOf(target),0,dragKey);
+      S.routineOrder=order; dragKey=null; save(); render();});
   });
   on('resetOriginal','click', ()=>{
     if(!window.confirm(rt('resetConfirm'))) return;
