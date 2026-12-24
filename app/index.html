@@ -2331,7 +2331,7 @@ function routineVisibleSteps(){
   return routineOrderedSteps().filter(st=>!hidden.includes(st.key));
 }
 function pageRutinas(){
-  const canEdit = S.settings.mode!=='kid';
+  const canEdit = true; /* Rutinas siempre acomodables por la familia, también en modo niño */
   const editing = canEdit && routineEdit;
   const visible = routineVisibleSteps();
   const hiddenSteps = routineOrderedSteps().filter(st=>(S.routineHidden||[]).includes(st.key));
