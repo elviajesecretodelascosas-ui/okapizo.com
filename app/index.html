@@ -4514,6 +4514,7 @@ function stopCalmMusic(){ calmMusicWanted=false; if(calmMusic){ calmMusic.pause(
 function musicCardHTML(){
   const m=mst();
   return '<div class="card center"><h3>🎵 '+esc(m.title)+'</h3><p class="muted">'+esc(m.hint)+'</p>'
+    + calmListenBtnHTML('music')
     + noiseBtnsHTML()
     + '<p class="muted" style="margin-top:10px">💛 '+esc(m.advice)+'</p>'
     + '<button class="bigbtn soft" id="musicStop"'+(calmMusicWanted?'':' hidden')+' style="margin-top:10px">'+esc(m.stop)+'</button></div>';
@@ -4569,7 +4570,6 @@ function mivozSay(item){
   mivozPhrase=item.say[L()]||item.say.es; mivozLast=item;
   const el=document.getElementById('mivozPhrase');
   if(el){ el.textContent=mivozPhrase; el.style.display='block'; }
-  const ag=document.getElementById('mivozAgain'); if(ag) ag.style.display='block';
   if(item.id!=null) solveFromMivoz(item); else if(item.pic!=null) solveFromPic(item.pic);
   speakMivozClip(item.clip[1]);
 }
@@ -4584,6 +4584,17 @@ function mivozQuickHTML(){
   const quick=[1,0,32,15]; const quickClip={1:33,0:34,32:35,15:36}; /* Sí, No, Por favor, Gracias */
   return '<div class="mvquick">'+quick.map(i=>'<button class="mvq" data-mvquick="'+quickClip[i]+'" data-mvpicto="'+i+'" aria-label="'+esc(PICTOGRAMS[i].w[L()])+'">'+PICTOGRAMS[i].emo+' '+esc(PICTOGRAMS[i].w[L()])+'</button>').join('')+'</div>';
 }
+
+/* v231 Mi voz emergencia: un solo botón Escuchar grande, siempre
+   visible. Sin frase aún, dice cómo usarlo; con frase, la repite
+   con la voz elegida. Sin duplicar el «otra vez» de la solución. */
+const MIVOZ_LISTEN_T={
+ es:{listen:'🔊 Escuchar',intro:'Toca una categoría y después un dibujo. Yo lo digo por ti, con tu voz elegida. Toca Escuchar para oírlo otra vez.'},
+ en:{listen:'🔊 Listen',intro:'Tap a category and then a picture. I say it for you, in your chosen voice. Tap Listen to hear it again.'},
+ pt:{listen:'🔊 Ouvir',intro:'Toca numa categoria e depois num desenho. Eu digo por ti, com a tua voz escolhida. Toca Ouvir para ouvires outra vez.'},
+ fr:{listen:'🔊 Écouter',intro:'Touche une catégorie puis un dessin. Je le dis pour toi, avec ta voix choisie. Touche Écouter pour l’entendre encore.'},
+ it:{listen:'🔊 Ascolta',intro:'Tocca una categoria e poi un disegno. Lo dico io per te, con la tua voce scelta. Tocca Ascolta per sentirlo ancora.'}};
+function mivozlt(){ return MIVOZ_LISTEN_T[L()]||MIVOZ_LISTEN_T.es; }
 function pageMivoz(){
   const T2=mvt();
   let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
@@ -4592,7 +4603,7 @@ function pageMivoz(){
     + OKAPIZO_VOICES.map(v=>'<button data-mvvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'"><span class="voicewave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7.5v9M13 5v14M17.5 8v8M21 10.5v3"/></svg></span>'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('')
     +'</div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
-    +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>'
+    +'<button class="bigbtn gold" id="mivozListenBtn" aria-label="'+esc(mivozlt().listen)+'">'+esc(mivozlt().listen)+'</button>'
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
     + '<div id="mvResults" style="display:none"><div class="mvgrid mvsearchgrid">'
     + [...new Map(MIVOZ_ITEMS.map(it=>[it.clip[1]+'|'+it.label.es,it])).values()].map(it=>'<button class="mvbtn mvresult" data-mvitem="'+it.id+'" data-words="'+esc(normTxt((it.label[L()]||'')+' '+(it.say[L()]||'')))+'" aria-label="'+esc(it.say[L()])+'" style="order:'+(((S.mivozFavs||[]).includes(it.id)?-100000:0)-(((S.mvUse||{})[it.id]||0)*1000)+it.id)+';'+picSoft('#2f7fc4')+'"><span class="emo">'+emoHTML(it.emo)+'</span><span class="picword">'+esc(it.label[L()])+'</span>'+(typeof it.cat==='number'?'<span class="piccat">'+esc(T2.cats[it.cat])+'</span>':'')+'</button>').join('')
@@ -4654,8 +4665,11 @@ function bindMivoz(main){
   }));
   const back=document.getElementById('mivozBack');
   if(back) back.addEventListener('click',()=>{ if(history.state&&history.state.detail){history.back();return;} mivozCat=(mivozCat==='dolor'?0:null); render(); });
-  const again=document.getElementById('mivozAgain');
-  if(again) again.addEventListener('click',()=>{ if(mivozLast) mivozSay(mivozLast); });
+  const listen=document.getElementById('mivozListenBtn');
+  if(listen) listen.addEventListener('click',()=>{
+    if(mivozLast) mivozSay(mivozLast);
+    else { allowExplicitSpeech(60000); speakDynamic(mivozlt().intro,true); }
+  });
   const exit=document.getElementById('mivozExit');
   if(exit) exit.addEventListener('click',()=>{ mivozCat=null; mivozPhrase=''; mivozLast=null; go('inicio'); });
 }
@@ -4985,12 +4999,147 @@ function sosPersonalHTML(){
   return '<div class="card" id="sosPersonal" style="border:1px solid var(--line)"><h3 style="margin-top:0">'+esc(q.personal)+'</h3>'
     + '<p class="muted">'+esc(q.personalSub)+'</p>'+rows+'</div>';
 }
+
+/* ===== v231 SOS con audio: en crisis escuchar es más fácil que leer.
+   Botón grande arriba de cada conducta: dice qué hacer paso a paso
+   en voz cálida y despacio, en los 5 idiomas. Tocar otra vez para. */
+const SOS_LISTEN_T={
+ es:{listen:'🔊 Escuchar qué hacer',now:'🔊 Escuchar ayuda ahora',stop:'⏹ Parar',intro:'Estoy aquí contigo. No tienes que leer. Escucha y haz solo el primer paso.',step:'Paso',dont:'Qué no hacer',say:'Di con calma, con pocas palabras',close:'Estás a salvo. Esto va a pasar. Si hay peligro o te has hecho daño, llama a emergencias de tu país.',none:'Este teléfono no puede leer en voz alta ahora. Los pasos están escritos justo debajo.'},
+ en:{listen:'🔊 Listen: what to do',now:'🔊 Listen: help now',stop:'⏹ Stop',intro:'I am here with you. You do not have to read. Listen and do only the first step.',step:'Step',dont:'What not to do',say:'Say calmly, with few words',close:'You are safe. This will pass. If there is danger or you have hurt yourself, call your country emergency number.',none:'This phone cannot read aloud right now. The steps are written just below.'},
+ pt:{listen:'🔊 Ouvir o que fazer',now:'🔊 Ouvir ajuda agora',stop:'⏹ Parar',intro:'Estou aqui contigo. Não tens de ler. Ouve e faz só o primeiro passo.',step:'Passo',dont:'O que não fazer',say:'Diz com calma, com poucas palavras',close:'Estás seguro. Isto vai passar. Se houver perigo ou te magoaste, liga para as emergências do teu país.',none:'Este telemóvel não consegue ler em voz alta agora. Os passos estão escritos logo abaixo.'},
+ fr:{listen:'🔊 Écouter quoi faire',now:'🔊 Écouter l’aide maintenant',stop:'⏹ Arrêter',intro:'Je suis là avec toi. Tu n’as pas à lire. Écoute et fais seulement le premier pas.',step:'Étape',dont:'Ce qu’il ne faut pas faire',say:'Dis calmement, avec peu de mots',close:'Tu es en sécurité. Ça va passer. S’il y a un danger ou si tu t’es fait mal, appelle les urgences de ton pays.',none:'Ce téléphone ne peut pas lire à voix haute maintenant. Les étapes sont écrites juste en dessous.'},
+ it:{listen:'🔊 Ascolta cosa fare',now:'🔊 Ascolta aiuto ora',stop:'⏹ Ferma',intro:'Sono qui con te. Non devi leggere. Ascolta e fai solo il primo passo.',step:'Passo',dont:'Cosa non fare',say:'Di’ con calma, con poche parole',close:'Sei al sicuro. Passerà. Se c’è pericolo o ti sei fatto male, chiama le emergenze del tuo Paese.',none:'Questo telefono non può leggere ad alta voce ora. I passi sono scritti proprio sotto.'}};
+function soslt(){ return SOS_LISTEN_T[L()]||SOS_LISTEN_T.es; }
+
+/* v231 SOS audio para un adulto autista solo: segunda persona,
+   pasos cortos, qué hacer ahora, sin depender de otra persona.
+   El texto visible de cada conducta no cambia; lo que se escucha
+   es esta guía propia, en los 5 idiomas. */
+const SOS_SELF={
+ansiedad:{es:['Siéntate o apóyate en una pared.','Baja el ruido y la luz si puedes.','Suelta el aire despacio por la boca, tres veces.','Aprieta un cojín o ponte algo frío en las manos.'],
+en:['Sit down or lean against a wall.','Lower noise and light if you can.','Let your breath out slowly through your mouth, three times.','Squeeze a cushion or put something cold in your hands.'],
+pt:['Senta-te ou encosta-te a uma parede.','Baixa o ruído e a luz se puderes.','Solta o ar devagar pela boca, três vezes.','Aperta uma almofada ou põe algo frio nas mãos.'],
+fr:['Assieds-toi ou appuie-toi contre un mur.','Baisse le bruit et la lumière si tu peux.','Laisse sortir l’air doucement par la bouche, trois fois.','Serre un coussin ou mets quelque chose de froid dans tes mains.'],
+it:['Siediti o appoggiati a un muro.','Abbassa rumore e luce se puoi.','Lascia uscire l’aria piano dalla bocca, tre volte.','Stringi un cuscino o metti qualcosa di freddo nelle mani.']},
+ruido:{es:['Aléjate del ruido ahora.','Busca un rincón tranquilo.','Ponte auriculares si te ayudan.','Quédate ahí hasta sentirte mejor.'],
+en:['Move away from the noise now.','Find a quiet corner.','Put headphones on if they help you.','Stay there until you feel better.'],
+pt:['Afasta-te do ruído agora.','Procura um cantinho tranquilo.','Põe auscultadores se te ajudarem.','Fica aí até te sentires melhor.'],
+fr:['Éloigne-toi du bruit maintenant.','Cherche un coin tranquille.','Mets un casque s’il t’aide.','Reste là jusqu’à te sentir mieux.'],
+it:['Allontanati dal rumore ora.','Cerca un angolo tranquillo.','Metti le cuffie se ti aiutano.','Resta lì finché ti senti meglio.']},
+oidos:{es:['Tápate los oídos, está bien.','Aléjate de la fuente de ruido.','Ponte auriculares si quieres.','Respira despacio y espera.'],
+en:['Cover your ears, that is okay.','Move away from the noise source.','Put headphones on if you want.','Breathe slowly and wait.'],
+pt:['Tapa os ouvidos, está tudo bem.','Afasta-te da fonte de ruído.','Põe auscultadores se quiseres.','Respira devagar e espera.'],
+fr:['Bouche-toi les oreilles, c’est bien.','Éloigne-toi de la source de bruit.','Mets un casque si tu veux.','Respire doucement et attends.'],
+it:['Tappati le orecchie, va bene così.','Allontanati dalla fonte di rumore.','Metti le cuffie se vuoi.','Respira piano e aspetta.']},
+llanto:{es:['Siéntate en un lugar seguro.','Bebe un poco de agua.','Revisa si tienes hambre, dolor o necesitas el baño.','Llora lo que necesites; esto pasará.'],
+en:['Sit in a safe place.','Drink a little water.','Check if you are hungry, in pain, or need the toilet.','Cry as much as you need; this will pass.'],
+pt:['Senta-te num lugar seguro.','Bebe um pouco de água.','Vê se tens fome, dor ou precisas da casa de banho.','Chora o que precisares; isto vai passar.'],
+fr:['Assieds-toi dans un endroit sûr.','Bois un peu d’eau.','Vérifie si tu as faim, mal, ou besoin des toilettes.','Pleure autant qu’il le faut ; ça va passer.'],
+it:['Siediti in un posto sicuro.','Bevi un po’ d’acqua.','Controlla se hai fame, dolore o bisogno del bagno.','Piangi quanto ti serve; passerà.']},
+gritos:{es:['Aléjate de la gente y del ruido.','Suelta el aire fuerte por la boca.','Aprieta un cojín o empuja una pared.','Baja tu voz poco a poco.'],
+en:['Move away from people and noise.','Let your breath out strongly through your mouth.','Squeeze a cushion or push against a wall.','Lower your voice little by little.'],
+pt:['Afasta-te das pessoas e do ruído.','Solta o ar forte pela boca.','Aperta uma almofada ou empurra uma parede.','Baixa a tua voz pouco a pouco.'],
+fr:['Éloigne-toi des gens et du bruit.','Laisse sortir l’air fort par la bouche.','Serre un coussin ou pousse contre un mur.','Baisse ta voix petit à petit.'],
+it:['Allontanati dalle persone e dal rumore.','Lascia uscire l’aria forte dalla bocca.','Stringi un cuscino o spingi contro un muro.','Abbassa la voce poco a poco.']},
+pega:{es:['Aléjate de personas y de objetos que puedan romperse.','Pon tus manos en un cojín y aprieta fuerte.','Ponte agua fría en las manos o en la cara.','Si te has hecho daño, busca ayuda médica.'],
+en:['Move away from people and things that can break.','Put your hands on a cushion and squeeze hard.','Put cold water on your hands or face.','If you have hurt yourself, get medical help.'],
+pt:['Afasta-te de pessoas e de objetos que possam partir.','Põe as mãos numa almofada e aperta forte.','Põe água fria nas mãos ou na cara.','Se te magoaste, procura ajuda médica.'],
+fr:['Éloigne-toi des gens et des objets qui peuvent casser.','Mets tes mains sur un coussin et serre fort.','Mets de l’eau froide sur tes mains ou ton visage.','Si tu t’es fait mal, cherche une aide médicale.'],
+it:['Allontanati da persone e oggetti che possono rompersi.','Metti le mani su un cuscino e stringi forte.','Metti acqua fredda su mani o viso.','Se ti sei fatto male, cerca aiuto medico.']},
+suelo:{es:['Quédate en el suelo si estás seguro ahí.','Aparta objetos duros de tu alrededor.','Apoya la espalda y respira despacio.','Levántate solo cuando te sientas listo.'],
+en:['Stay on the floor if you are safe there.','Move hard objects away from around you.','Rest your back and breathe slowly.','Get up only when you feel ready.'],
+pt:['Fica no chão se estiveres seguro aí.','Afasta objetos duros à tua volta.','Encosta as costas e respira devagar.','Levanta-te só quando te sentires pronto.'],
+fr:['Reste au sol si tu y es en sécurité.','Écarte les objets durs autour de toi.','Appuie ton dos et respire doucement.','Relève-toi seulement quand tu te sens prêt.'],
+it:['Resta a terra se lì sei al sicuro.','Allontana gli oggetti duri intorno a te.','Appoggia la schiena e respira piano.','Alzati solo quando ti senti pronto.']},
+comida:{es:['No te obligues a comer ahora.','Bebe agua despacio.','Elige un alimento seguro que conozcas.','Come un poco, sin prisa, o espera.'],
+en:['Do not force yourself to eat now.','Drink water slowly.','Choose a safe food you know.','Eat a little, slowly, or wait.'],
+pt:['Não te obrigues a comer agora.','Bebe água devagar.','Escolhe um alimento seguro que conheças.','Come um pouco, sem pressa, ou espera.'],
+fr:['Ne te force pas à manger maintenant.','Bois de l’eau doucement.','Choisis un aliment sûr que tu connais.','Mange un peu, sans te presser, ou attends.'],
+it:['Non forzarti a mangiare ora.','Bevi acqua piano.','Scegli un cibo sicuro che conosci.','Mangia un poco, senza fretta, o aspetta.']},
+ropa:{es:['Quítate o cambia la prenda que molesta.','Busca ropa suave y conocida.','Revisa etiquetas, costuras y zapatos.','Quédate con lo más cómodo.'],
+en:['Take off or change the clothing that bothers you.','Find soft, familiar clothes.','Check labels, seams and shoes.','Stay with whatever feels most comfortable.'],
+pt:['Tira ou muda a peça que incomoda.','Procura roupa suave e conhecida.','Vê etiquetas, costuras e sapatos.','Fica com o mais confortável.'],
+fr:['Enlève ou change le vêtement qui te gêne.','Cherche des vêtements doux et connus.','Vérifie étiquettes, coutures et chaussures.','Garde ce qui est le plus confortable.'],
+it:['Togli o cambia il capo che ti dà fastidio.','Cerca vestiti morbidi e conosciuti.','Controlla etichette, cuciture e scarpe.','Resta con ciò che è più comodo.']},
+luz:{es:['Aparta la vista de la luz.','Baja la luz o busca sombra.','Ponte gafas de sol o gorra si tienes.','Apaga pantallas que parpadeen.'],
+en:['Look away from the light.','Dim the light or find shade.','Put sunglasses or a cap on if you have them.','Turn off flickering screens.'],
+pt:['Desvia o olhar da luz.','Baixa a luz ou procura sombra.','Põe óculos de sol ou boné se tiveres.','Desliga ecrãs que tremem.'],
+fr:['Détourne le regard de la lumière.','Baisse la lumière ou cherche l’ombre.','Mets des lunettes de soleil ou une casquette si tu en as.','Éteins les écrans qui clignotent.'],
+it:['Distogli lo sguardo dalla luce.','Abbassa la luce o cerca ombra.','Metti occhiali da sole o cappellino se li hai.','Spegni gli schermi che sfarfallano.']},
+busca:{es:['Muévete de forma segura: salta, gira o camina.','Empuja una pared con las manos.','Aprieta un cojín fuerte.','Para cuando tu cuerpo se sienta mejor.'],
+en:['Move safely: jump, spin or walk.','Push against a wall with your hands.','Squeeze a cushion hard.','Stop when your body feels better.'],
+pt:['Mexe-te em segurança: salta, gira ou caminha.','Empurra uma parede com as mãos.','Aperta uma almofada forte.','Para quando o teu corpo se sentir melhor.'],
+fr:['Bouge en sécurité : saute, tourne ou marche.','Pousse contre un mur avec tes mains.','Serre un coussin fort.','Arrête quand ton corps se sent mieux.'],
+it:['Muoviti in sicurezza: salta, gira o cammina.','Spingi contro un muro con le mani.','Stringi forte un cuscino.','Fermati quando il tuo corpo sta meglio.']},
+noresponde:{es:['Siéntate y baja todo el ruido que puedas.','No tienes que hablar ahora.','Bebe agua cuando puedas.','Quédate en silencio hasta volver poco a poco.'],
+en:['Sit down and lower all the noise you can.','You do not have to talk now.','Drink water when you can.','Stay quiet until you come back little by little.'],
+pt:['Senta-te e baixa todo o ruído que puderes.','Não tens de falar agora.','Bebe água quando puderes.','Fica em silêncio até voltares pouco a pouco.'],
+fr:['Assieds-toi et baisse tout le bruit que tu peux.','Tu n’as pas à parler maintenant.','Bois de l’eau quand tu peux.','Reste en silence jusqu’à revenir petit à petit.'],
+it:['Siediti e abbassa tutto il rumore che puoi.','Non devi parlare ora.','Bevi acqua quando puoi.','Resta in silenzio finché torni poco a poco.']},
+escapar:{es:['Ve a un lugar seguro y tranquilo.','Aléjate de calles y peligros.','Siéntate y respira despacio.','Quédate ahí hasta sentirte seguro.'],
+en:['Go to a safe, quiet place.','Stay away from streets and danger.','Sit down and breathe slowly.','Stay there until you feel safe.'],
+pt:['Vai para um lugar seguro e tranquilo.','Afasta-te de ruas e perigos.','Senta-te e respira devagar.','Fica aí até te sentires seguro.'],
+fr:['Va dans un endroit sûr et tranquille.','Éloigne-toi des rues et des dangers.','Assieds-toi et respire doucement.','Reste là jusqu’à te sentir en sécurité.'],
+it:['Vai in un posto sicuro e tranquillo.','Allontanati da strade e pericoli.','Siediti e respira piano.','Resta lì finché ti senti al sicuro.']},
+generic:{es:['Busca un lugar seguro y tranquilo.','Baja el ruido y la luz.','Bebe agua y revisa tu cuerpo.','Haz solo el primer paso, sin prisa.'],
+en:['Find a safe, quiet place.','Lower noise and light.','Drink water and check your body.','Do only the first step, no rush.'],
+pt:['Procura um lugar seguro e tranquilo.','Baixa o ruído e a luz.','Bebe água e vê o teu corpo.','Faz só o primeiro passo, sem pressa.'],
+fr:['Cherche un endroit sûr et tranquille.','Baisse le bruit et la lumière.','Bois de l’eau et écoute ton corps.','Fais seulement le premier pas, sans te presser.'],
+it:['Cerca un posto sicuro e tranquillo.','Abbassa rumore e luce.','Bevi acqua e ascolta il tuo corpo.','Fai solo il primo passo, senza fretta.']}};
+
+let sosSpeaking=false;
+function sosListenText(){
+  const d=sosData(); if(!d) return '';
+  const q=soslt();
+  const self=(SOS_SELF[sosSel]||SOS_SELF.generic)[L()]||SOS_SELF.generic.es;
+  const parts=[q.intro];
+  self.forEach((st,i)=>parts.push(q.step+' '+(i+1)+'. '+st));
+  parts.push(q.close);
+  return parts.join(' ');
+}
+function sosListenReset(){
+  sosSpeaking=false;
+  const b=document.getElementById('sosListenBtn');
+  if(b){ b.textContent=soslt().listen; b.setAttribute('aria-pressed','false'); }
+}
+function sosListenToggle(){
+  const b=document.getElementById('sosListenBtn');
+  const talking=sosSpeaking && window.speechSynthesis && (speechSynthesis.speaking||speechSynthesis.pending);
+  if(talking){ try{stopAudio();}catch(e){} sosListenReset(); return; }
+  const text=sosListenText(); if(!text) return;
+  allowExplicitSpeech(180000);
+  sosSpeaking=true;
+  if(b){ b.textContent=soslt().stop; b.setAttribute('aria-pressed','true'); }
+  const done=()=>sosListenReset();
+  const fallback=()=>{
+    /* Sin voz cálida verificada: voz del teléfono, despacio y por
+       frases. Nunca un clip genérico que diga otra cosa. */
+    if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
+      try{
+        stopAudio(); sosSpeaking=true;
+        const clean=text.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' ');
+        const lines=(clean.match(/[^.!?…]+[.!?…]*/g)||[clean]).map(x=>x.trim()).filter(Boolean);
+        lines.forEach((line,i)=>{
+          const u=new SpeechSynthesisUtterance(line);
+          u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
+          u.rate=0.92; u.pitch=1.0; u.volume=1;
+          if(i===lines.length-1){ u.onend=done; u.onerror=done; }
+          speechSynthesis.speak(u);
+        });
+        return;
+      }catch(e){}
+    }
+    sosListenReset(); toast(soslt().none);
+  };
+  if(!speakWarmText(text, okapizoVoice(), done, fallback, 0.92)) fallback();
+}
 function pageSos(){
   const q=sost();
   let h='<section class="page on page-sos">'+guardHeadHTML('guard-gold',q.title,q.sub)
     + '<div class="card" style="border:3px solid #e6cf96"><p style="margin:0;font-weight:700">⚠️ '+esc(q.safety)+'</p></div>';
   if(!sosSel){
-    h+='<div class="card"><label for="sosWrite" style="font-weight:800;color:var(--blue-deep)">'+esc(q.write)+'</label>'
+    h+='<button class="bigbtn" id="sosListenNow" aria-label="'+esc(soslt().now)+'">'+esc(soslt().now)+'</button>'
+      + '<div class="card"><label for="sosWrite" style="font-weight:800;color:var(--blue-deep)">'+esc(q.write)+'</label>'
       + '<div class="searchbox"><input id="sosWrite" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(q.writePh)+'" aria-label="'+esc(q.write)+'">'
       + '<button type="button" class="searchclear" id="sosWriteClear" aria-label="'+esc(srt().clear)+'" style="display:none">✕</button></div>'
       + '<button class="bigbtn" id="sosHelpNow" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;min-height:72px;font-size:1.35rem;margin-top:12px">'+esc(q.helpNow)+'</button></div>'
@@ -5001,7 +5150,8 @@ function pageSos(){
       + sosLogsHTML();
   } else {
     const d=sosData(); const it=sosItem(sosSel);
-    h+='<button class="bigbtn soft" id="sosOther">'+esc(q.other)+'</button>'
+    h+='<button class="bigbtn" id="sosListenBtn" aria-pressed="false">'+esc(soslt().listen)+'</button>'
+      + '<button class="bigbtn soft" id="sosOther">'+esc(q.other)+'</button>'
       + sosPersonalHTML()
       + '<div class="card" style="border:3px solid #e6cf96"><h3 style="margin-top:0;font-size:1.5rem">'+(it?it.emo+' ':'💛 ')+esc(d[0])+'</h3>'
       + (sosText?'<p class="muted"><b>'+esc(q.yourText)+':</b> '+esc(sosText)+'</p>':'')
@@ -5029,7 +5179,7 @@ function pageSos(){
 }
 function bindSos(main){
   const on=(id,ev,fn)=>{ const el=document.getElementById(id); if(el) el.addEventListener(ev,fn); };
-  main.querySelectorAll('[data-sos]').forEach(b=>b.addEventListener('click',()=>{ sosSel=b.dataset.sos; sosText=''; render(); window.scrollTo(0,0); }));
+  main.querySelectorAll('[data-sos]').forEach(b=>b.addEventListener('click',()=>{ try{stopAudio();}catch(e){} sosSpeaking=false; sosSel=b.dataset.sos; sosText=''; render(); window.scrollTo(0,0); }));
   const inp=document.getElementById('sosWrite');
   if(inp){
     const clr=document.getElementById('sosWriteClear');
@@ -5047,7 +5197,9 @@ function bindSos(main){
     const m=txt?sosMatch(txt):null;
     sosSel=m?m.id:'generic'; sosText=txt; render(); window.scrollTo(0,0);
   });
-  on('sosOther','click',()=>{ sosSel=null; sosText=''; render(); window.scrollTo(0,0); });
+  on('sosListenBtn','click',sosListenToggle);
+  on('sosListenNow','click',()=>{ sosSel='generic'; sosText=''; render(); window.scrollTo(0,0); sosListenToggle(); });
+  on('sosOther','click',()=>{ try{stopAudio();}catch(e){} sosSpeaking=false; sosSel=null; sosText=''; render(); window.scrollTo(0,0); });
   on('sosSafeBtn','click',()=>{ allowExplicitSpeech(); speakClip('extra',5,plt().phrasePh); });
   on('sosSaveLog','click',()=>{
     const inp2=document.getElementById('sosWorked');
@@ -11441,7 +11593,7 @@ function solveInnerHTML(){
     +'<div><h3>💛 '+esc(q.title)+'</h3><p class="solvesay">«'+esc(solveGuide.say)+'»</p><p>'+esc(q.intro(name))+'</p></div></div>'
     +'<ol class="solvesteps">'+steps+'</ol>'
     +'<div class="row"><button type="button" class="main" data-solveact="go">'+esc(q.act[actKey]||q.act.none)+'</button>'
-    +'<button type="button" data-solveact="again">'+esc(q.again)+'</button>'
+    +(typeof page!=='undefined'&&page==='mivoz'?'':'<button type="button" data-solveact="again">'+esc(q.again)+'</button>')
     +'<button type="button" class="soft" data-solveact="close">'+esc(q.close)+'</button></div>'
     +'<p class="solvenote">'+esc(q.adult)+'</p></div>';
 }
@@ -12053,7 +12205,10 @@ function pageInicio(){
   return '<section class="page on page-inicio">'
     + '<div class="home-clean-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
     + '<div><h1>'+esc(greetName ? ({es:'¡Hola, ',en:'Hello, ',pt:'Olá, ',fr:'Bonjour, ',it:'Ciao, '}[L()]||'¡Hola, ')+greetName+'!' : t('hello'))+'</h1>'
-    + '<p>'+esc(ht().power)+'</p>'+okapiQueHTML()+'</div></div>'
+    + '<p>'+esc(ht().power)+'</p></div></div>'
+    /* v231: la historia vive en su propia fila, centrada y completa
+       dentro de pantalla; nunca en la columna del saludo. */
+    + '<div class="okstory-row">'+okapiQueHTML()+'</div>'
     + homePhraseHTML()
     /* v229: SOS, Mi voz y Calma juntos al principio, los tres grandes.
        Mi voz es herramienta fundamental de ayuda: en el centro, con
@@ -12172,6 +12327,94 @@ function totalSilence(){
   toast(plt().silenced);
 }
 
+
+/* ===== v231 Calma con audio, adulto autista solo: un Escuchar por
+   zona, sin duplicados. Guía de calma (se oculta al empezar la
+   crisis, donde ya hay Escuchar por paso), consejo de música y
+   cómo respirar. Segunda persona, pasos cortos, voz cálida. */
+const CALM_LISTEN_T={
+ es:{crisis:'🔊 Escuchar la guía de calma',music:'🔊 Escuchar el consejo',breath:'🔊 Escuchar cómo respirar',
+   crisisIntro:'Estoy aquí contigo. No tienes que leer. Escucha y haz solo el primer paso.',
+   crisisClose:'Estás a salvo. Esto va a pasar, poco a poco.',
+   musicText:'Elige el sonido que te calme: ruido blanco, rosa o marrón. Ponlo bajito, en bucle, el tiempo que necesites. Si te molesta en los oídos, para el sonido. En crisis, primero menos ruido y pocas palabras.',
+   breathText:'Siéntate cómodo y baja los hombros. Inhala suave por la nariz, contando hasta cuatro. Exhala despacio por la boca, contando hasta seis, como soplando una vela sin apagarla. Repite sin forzar. Si te mareas, para y respira normal.'},
+ en:{crisis:'🔊 Listen to the calm guide',music:'🔊 Listen to the advice',breath:'🔊 Listen: how to breathe',
+   crisisIntro:'I am here with you. You do not have to read. Listen and do only the first step.',
+   crisisClose:'You are safe. This will pass, little by little.',
+   musicText:'Choose the sound that calms you: white, pink or brown noise. Play it softly, on loop, as long as you need. If it hurts your ears, stop the sound. In a crisis, first less noise and few words.',
+   breathText:'Sit comfortably and drop your shoulders. Breathe in gently through your nose, counting to four. Breathe out slowly through your mouth, counting to six, like blowing a candle without putting it out. Repeat without forcing. If you feel dizzy, stop and breathe normally.'},
+ pt:{crisis:'🔊 Ouvir o guia de calma',music:'🔊 Ouvir o conselho',breath:'🔊 Ouvir como respirar',
+   crisisIntro:'Estou aqui contigo. Não tens de ler. Ouve e faz só o primeiro passo.',
+   crisisClose:'Estás seguro. Isto vai passar, pouco a pouco.',
+   musicText:'Escolhe o som que te acalma: ruído branco, rosa ou castanho. Põe baixinho, em repetição, o tempo que precisares. Se te incomodar os ouvidos, para o som. Na crise, primeiro menos ruído e poucas palavras.',
+   breathText:'Senta-te confortável e baixa os ombros. Inspira suave pelo nariz, contando até quatro. Expira devagar pela boca, contando até seis, como a soprar uma vela sem a apagar. Repete sem forçar. Se ficares tonto, para e respira normal.'},
+ fr:{crisis:'🔊 Écouter le guide de calme',music:'🔊 Écouter le conseil',breath:'🔊 Écouter comment respirer',
+   crisisIntro:'Je suis là avec toi. Tu n’as pas à lire. Écoute et fais seulement le premier pas.',
+   crisisClose:'Tu es en sécurité. Ça va passer, petit à petit.',
+   musicText:'Choisis le son qui te calme : bruit blanc, rose ou brun. Mets-le doucement, en boucle, aussi longtemps que nécessaire. S’il te gêne les oreilles, arrête le son. En crise, d’abord moins de bruit et peu de mots.',
+   breathText:'Assieds-toi confortablement et baisse les épaules. Inspire doucement par le nez, en comptant jusqu’à quatre. Expire lentement par la bouche, en comptant jusqu’à six, comme pour souffler une bougie sans l’éteindre. Répète sans forcer. Si tu as le vertige, arrête et respire normalement.'},
+ it:{crisis:'🔊 Ascolta la guida di calma',music:'🔊 Ascolta il consiglio',breath:'🔊 Ascolta come respirare',
+   crisisIntro:'Sono qui con te. Non devi leggere. Ascolta e fai solo il primo passo.',
+   crisisClose:'Sei al sicuro. Passerà, poco a poco.',
+   musicText:'Scegli il suono che ti calma: rumore bianco, rosa o marrone. Mettilo piano, in ripetizione, per il tempo che ti serve. Se ti dà fastidio alle orecchie, ferma il suono. In crisi, prima meno rumore e poche parole.',
+   breathText:'Siediti comodo e abbassa le spalle. Inspira piano dal naso, contando fino a quattro. Espira lentamente dalla bocca, contando fino a sei, come soffiando una candela senza spegnerla. Ripeti senza forzare. Se ti gira la testa, fermati e respira normalmente.'}};
+function calmlt(){ return CALM_LISTEN_T[L()]||CALM_LISTEN_T.es; }
+let calmSpeakingKind=null, calmMusicResume=false;
+function calmListenBtnHTML(kind){
+  const label=calmlt()[kind];
+  return '<button type="button" class="bigbtn gold calm-listen-btn" data-calm-listen="'+kind+'" data-label="'+esc(label)+'" aria-pressed="false">'+esc(label)+'</button>';
+}
+function calmListenText(kind){
+  const q=calmlt();
+  if(kind==='music') return q.musicText;
+  if(kind==='breath') return q.breathText;
+  const steps=(CRISIS_STEPS[L()]||CRISIS_STEPS.es).map(st=>st[1]);
+  return [q.crisisIntro].concat(steps).concat([q.crisisClose]).join(' ');
+}
+function calmListenReset(){
+  calmSpeakingKind=null;
+  document.querySelectorAll('[data-calm-listen]').forEach(b=>{
+    b.textContent=b.dataset.label; b.setAttribute('aria-pressed','false');
+  });
+  if(calmMusicResume){ calmMusicResume=false;
+    if(calmMusicWanted&&calmMusic){ const pr=calmMusic.play(); if(pr&&pr.catch)pr.catch(()=>{}); } }
+}
+function calmListenToggle(kind,btn){
+  const talking=calmSpeakingKind===kind && window.speechSynthesis && (speechSynthesis.speaking||speechSynthesis.pending);
+  if(talking){ try{stopAudio();}catch(e){} calmListenReset(); return; }
+  if(kind==='breath'&&typeof breathInt!=='undefined'&&breathInt){
+    const bb=document.getElementById('breathBtn'); if(bb)bb.click();
+  }
+  const text=calmListenText(kind); if(!text) return;
+  allowExplicitSpeech(180000);
+  calmSpeakingKind=kind;
+  document.querySelectorAll('[data-calm-listen]').forEach(b=>{
+    const on=b===btn;
+    b.textContent=on?soslt().stop:b.dataset.label;
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(calmMusic&&!calmMusic.paused){ calmMusic.pause(); calmMusicResume=true; }
+  const done=()=>calmListenReset();
+  const fallback=()=>{
+    if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
+      try{
+        stopAudio(); calmSpeakingKind=kind;
+        const clean=text.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' ');
+        const lines=(clean.match(/[^.!?…]+[.!?…]*/g)||[clean]).map(x=>x.trim()).filter(Boolean);
+        lines.forEach((line,i)=>{
+          const u=new SpeechSynthesisUtterance(line);
+          u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
+          u.rate=0.92; u.pitch=1.0; u.volume=1;
+          if(i===lines.length-1){ u.onend=done; u.onerror=done; }
+          speechSynthesis.speak(u);
+        });
+        return;
+      }catch(e){}
+    }
+    calmListenReset(); toast(soslt().none);
+  };
+  if(!speakWarmText(text, okapizoVoice(), done, fallback, 0.92)) fallback();
+}
 function pageCalma(){
   let crisis = '';
   if(crisisIdx >= 0){
@@ -12194,11 +12437,13 @@ function pageCalma(){
     + personalCalmHTML()
     + ''
     + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;min-height:76px;font-size:1.35rem">'+esc(t('crisisBtn'))+'</button>'
+    + (crisisIdx<0 ? calmListenBtnHTML('crisis') : '')
     + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
     + (crisisIdx>=0 ? planSummaryHTML() : '')
     + lastHelp + crisis + musicCardHTML()
     + '<div class="card center"><h3>🫧 '+esc(t('breathe'))+'</h3>'
     + '<p class="muted" style="max-width:34em;margin:6px auto 2px;font-size:.95rem;line-height:1.45">'+esc(t('breathHint'))+'</p>'
+    + calmListenBtnHTML('breath')
     + '<div class="breath" id="breathCircle">💙</div>'
     + '<p id="breathPhase" aria-live="polite" style="min-height:1.6em;margin:4px auto 10px;font-weight:800;color:var(--ok-deep,#173a56)"></p>'
     + '<button class="bigbtn gold" id="breathBtn">'+esc(t('breathe'))+'</button></div>'
@@ -14742,6 +14987,7 @@ function render(){
 }
 
 function bindPage(main){
+  try{ primeWarmVoices(); }catch(e){}
   bindHero(main);
   bindHomePhrase(main);
   bindAssistantStrip(main);
@@ -14971,6 +15217,7 @@ function bindPage(main){
   }));
 
   /* Calma / crisis */
+  main.querySelectorAll('[data-calm-listen]').forEach(b=>b.addEventListener('click',()=>calmListenToggle(b.dataset.calmListen,b)));
   on('crisisStart','click', ()=>{
     crisisIdx = 0; render(); allowExplicitSpeech(); speakClip('calma',0,CRISIS_STEPS[L()][0][1]);
   });
@@ -16828,6 +17075,87 @@ body .page-inicio .home-phrase .hp-row button{min-height:34px!important;padding:
   .home-clean-actions button small{font-size:12.5px!important}
 }
 @media(prefers-reduced-motion:reduce){.home-clean-actions button{transition:none}}
+</style>
+<style id="ok-v231-story-pill">
+/* v231: «¿Por qué un okapi? Conoce mi historia» centrado, píldora
+   completa dentro de pantalla. Compacta, minimalista, elegante,
+   estilo Meta: una sola fila bajo el saludo, título en el centro,
+   avatar y chevron pegados al texto, sin salirse por la derecha
+   en ningún ancho ni con letra grande. */
+.page-inicio .home-clean-head{padding-bottom:10px!important}
+.okstory-row{display:flex;justify-content:center;margin:0 0 14px;padding:0 2px;box-sizing:border-box}
+.okapistory-access{box-sizing:border-box;justify-content:center;text-align:center;max-width:100%}
+.okapistory-access>span{min-width:0;text-align:center;overflow-wrap:break-word}
+.okapistory-access .okstory-chev{margin-left:0;flex:0 0 auto}
+.page-inicio .okstory-row .okapistory-access{display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;width:auto!important;max-width:100%!important;min-height:44px!important;
+  margin:0 auto!important;padding:6px 14px 6px 7px!important;gap:8px!important;white-space:normal!important;
+  border-radius:999px!important;background:#fdf6e0!important;border:1px solid #ecd9a8!important;
+  color:#0b3556!important;font-size:13.5px!important;font-weight:750!important;line-height:1.3!important;
+  box-shadow:none!important;text-align:center!important;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease}
+.page-inicio .okstory-row .okapistory-access img{width:27px!important;height:27px!important;flex:0 0 27px!important}
+.page-inicio .okstory-row .okapistory-access .okstory-sub{color:#8a6a00!important;font-weight:650!important}
+.page-inicio .okstory-row .okapistory-access:active{transform:scale(.97)}
+.page-inicio .okstory-row .okapistory-access:focus-visible{outline:3px solid rgba(217,164,65,.65)!important;outline-offset:2px}
+@media(max-width:380px){
+  .page-inicio .okstory-row .okapistory-access{font-size:12.5px!important;padding:5px 10px 5px 5px!important;gap:6px!important}
+  .page-inicio .okstory-row .okapistory-access img{width:23px!important;height:23px!important;flex-basis:23px!important}
+}
+@media(prefers-reduced-motion:reduce){.page-inicio .okstory-row .okapistory-access{transition:none}}
+</style>
+<style id="ok-v231-sos-listen">
+/* v231 SOS escuchar: botón grande dorado, imposible de perder en
+   crisis, por encima del estilo global de botones. */
+#sosListenBtn{display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:76px!important;margin:12px 0!important;padding:16px 18px!important;
+  border:0!important;border-radius:20px!important;cursor:pointer!important;text-align:center!important;
+  background:linear-gradient(180deg,#f7c948,#d9a441)!important;color:#4a3200!important;
+  font:850 21px Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;
+  box-shadow:0 12px 28px rgba(201,151,47,.32)!important;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease}
+#sosListenBtn:active{transform:scale(.98)}
+#sosListenBtn:focus-visible{outline:3px solid rgba(11,53,86,.55)!important;outline-offset:2px}
+#sosListenBtn[aria-pressed="true"]{background:linear-gradient(180deg,#1d5f9e,#144a7d)!important;color:#fff!important;
+  box-shadow:0 12px 28px rgba(20,74,125,.30)!important}
+@media(prefers-reduced-motion:reduce){#sosListenBtn{transition:none}}
+</style>
+<style id="ok-v231-calm-listen">
+/* v231 Calma escuchar: un botón por zona, grande y tranquilo. */
+.calm-listen-btn{display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:64px!important;margin:10px 0!important;padding:14px 18px!important;
+  border:0!important;border-radius:18px!important;cursor:pointer!important;text-align:center!important;
+  background:linear-gradient(180deg,#7cc79b,#2e9e6b)!important;color:#fff!important;
+  font:800 19px Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;
+  box-shadow:0 10px 24px rgba(46,158,107,.28)!important;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease}
+.calm-listen-btn:active{transform:scale(.98)}
+.calm-listen-btn:focus-visible{outline:3px solid rgba(11,53,86,.55)!important;outline-offset:2px}
+.calm-listen-btn[aria-pressed="true"]{background:linear-gradient(180deg,#1d5f9e,#144a7d)!important;
+  box-shadow:0 10px 24px rgba(20,74,125,.30)!important}
+@media(prefers-reduced-motion:reduce){.calm-listen-btn{transition:none}}
+</style>
+<style id="ok-v231-emergency">
+/* v231 emergencia en solitario: SOS, Mi voz y Calma, un toque,
+   audio inmediato, sin lectura obligatoria. */
+#sosListenBtn,#sosListenNow,#mivozListenBtn{display:flex!important;align-items:center!important;
+  justify-content:center!important;width:100%!important;min-height:84px!important;margin:12px 0!important;
+  padding:16px 18px!important;border:0!important;border-radius:22px!important;cursor:pointer!important;
+  text-align:center!important;background:linear-gradient(180deg,#f7c948,#d9a441)!important;color:#4a3200!important;
+  font:850 22px Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;
+  box-shadow:0 14px 30px rgba(201,151,47,.34)!important;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease}
+#sosListenBtn:active,#sosListenNow:active,#mivozListenBtn:active{transform:scale(.98)}
+#sosListenBtn:focus-visible,#sosListenNow:focus-visible,#mivozListenBtn:focus-visible{
+  outline:3px solid rgba(11,53,86,.55)!important;outline-offset:2px}
+#sosListenBtn[aria-pressed="true"]{background:linear-gradient(180deg,#1d5f9e,#144a7d)!important;color:#fff!important;
+  box-shadow:0 14px 30px rgba(20,74,125,.30)!important}
+.calm-listen-btn[data-calm-listen="crisis"]{min-height:76px!important;font-size:21px!important;
+  background:linear-gradient(180deg,#f7c948,#d9a441)!important;color:#4a3200!important;
+  box-shadow:0 12px 28px rgba(201,151,47,.32)!important}
+.calm-listen-btn[data-calm-listen="crisis"][aria-pressed="true"]{
+  background:linear-gradient(180deg,#1d5f9e,#144a7d)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){#sosListenBtn,#sosListenNow,#mivozListenBtn{transition:none}}
 </style>
 </body>
 </html>
