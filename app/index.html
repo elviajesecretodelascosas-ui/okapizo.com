@@ -1222,6 +1222,19 @@ main{padding-top:6px}
 .rc-composer textarea{flex:1;box-sizing:border-box;padding:13px 14px;border:1px solid #d9e4f0;border-radius:22px;font:inherit;resize:none;background:#fff}
 #rcSend{width:52px;height:52px;border-radius:50%;border:0;background:#0b4f8a;color:#fff;font-size:20px;cursor:pointer;flex:0 0 auto}
 .rc-more{margin:8px 0 20px}.rc-more summary{cursor:pointer;font-weight:800;padding:8px 0}
+/* v210 logotipo compacto y elegante OKAPIZO Conecta: Inter, azul profundo, infinito dorado pequeno */
+.ok-logo{display:inline-flex;align-items:baseline;gap:.3em;font-family:Inter,system-ui,sans-serif;line-height:1.05;white-space:nowrap;color:#0b3556}
+.ok-logo .ok-brand{font-weight:600;letter-spacing:.07em;font-size:1em}
+.ok-logo .ok-o{position:relative;display:inline-block;margin-right:.2em}
+.ok-logo .ok-inf{position:absolute;width:.82em;height:.48em;top:-.27em;right:-.62em;transform:rotate(-7deg);color:#c9971f;overflow:visible}
+.ok-logo .ok-conecta{font-weight:400;letter-spacing:.02em;color:#5d748c;font-size:.97em}
+.rc-logo-head{font-size:17px}
+.rc-logo-entry{font-size:16.5px}
+.rc-head{padding:10px 14px}
+.rc-head img{width:38px;height:38px}
+.rc-entry .ok-ava-inf{background:#0b3556;color:#e3b83e;border:1.5px solid #d9a92f}
+.rc-entry .ok-ava-inf svg{width:24px;height:15px}
+@media (max-width:380px){.rc-logo-head{font-size:16px}.rc-logo-entry{font-size:15.5px}}
 /* v202 descubrimiento: familia y contactos obvios, sin saturar */
 .rc-entry{border:2px solid #e6cf96;background:linear-gradient(135deg,#fffefa,#eef6fd)}
 .rc-entry b{font-size:17px}.rc-entry small{font-size:14px}
@@ -9671,6 +9684,8 @@ reply:'<polyline points="9 16.5 4.5 12 9 7.5"/><path d="M4.5 12H14a5.5 5.5 0 0 1
 clip:'<path d="M20.5 12.2 12 20.7a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 1 1 4.8 4.8l-8 8a1.7 1.7 0 1 1-2.4-2.4l7.2-7.2"/>',
 speaker:'<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15 9.5a4 4 0 0 1 0 5"/><path d="M17.8 7a7.5 7.5 0 0 1 0 10"/>'};
 function rcIcon(name,cls){return '<svg class="rc-ic '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(RC_ICONS[name]||'')+'</svg>';}
+function rcInfinitySVG(){return '<svg class="ok-inf" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 7C10.2 4.6 7.6 3.2 5.6 4 3.7 4.7 3.7 9.3 5.6 10c2 .8 4.6-.6 6.4-3 1.8 2.4 4.4 3.8 6.4 3 1.9-.7 1.9-5.3 0-6-2-.8-4.6.6-6.4 3Z"/></svg>';}
+function rcLogoHTML(cls){return '<span class="ok-logo '+(cls||'')+'" role="img" aria-label="OKAPIZO Conecta"><span class="ok-brand" aria-hidden="true">OKAPIZ<span class="ok-o">O'+rcInfinitySVG()+'</span></span><span class="ok-conecta" aria-hidden="true">Conecta</span></span>';}
 function rcPlain(x){return String(x||'').replace(/^[^\p{L}\p{N}＋+]+/u,'').trim();}
 
 function rcEmoHTML(){
@@ -9937,10 +9952,10 @@ function rcRender(keepScroll){
   }else if(inApp){
     const viewTitle=RC.view==='contacts'?rcz().tabContacts:(RC.view==='settings'?rcz().tabSettings:'OKAPIZO Conecta');
     h='<div class="rc-head">'+(RC.view==='chats'?'<img src="okapizo-avatar-superheroe.webp" alt="">':'')
-      +'<div class="who"><b>'+esc(viewTitle)+'</b></div>'
+      +'<div class="who">'+(RC.view==='chats'?rcLogoHTML('rc-logo-head'):'<b>'+esc(viewTitle)+'</b>')+'</div>'
       +'<button type="button" class="rc-iconbtn" id="rcClose" aria-label="'+esc(t.close)+'">'+rcIcon('close')+'</button></div><div class="rc-body">';
   }else{
-    h='<div class="rc-head"><img src="okapizo-avatar-superheroe.webp" alt=""><div class="who"><b>'+esc(rcPlain(t.title))+'</b><small>'+esc(t.sub)+'</small></div><button type="button" class="rc-iconbtn" id="rcClose" aria-label="'+esc(t.close)+'">'+rcIcon('close')+'</button></div><div class="rc-body">';
+    h='<div class="rc-head"><img src="okapizo-avatar-superheroe.webp" alt=""><div class="who">'+rcLogoHTML('rc-logo-head')+'<small>'+esc(t.sub)+'</small></div><button type="button" class="rc-iconbtn" id="rcClose" aria-label="'+esc(t.close)+'">'+rcIcon('close')+'</button></div><div class="rc-body">';
   }
   if(RC.busy)h+='<p class="rc-note">'+esc(t.loading)+'</p>';
   if(RC.err)h+='<p class="rc-err" role="alert">'+esc(RC.err)+'</p>';
@@ -10187,7 +10202,7 @@ function rcBind(){
   on('rcSignOut',async()=>{try{const c=await rcClient();await c.auth.signOut();}catch(e){}RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.menuOpen=false;rcRender();});
   on('rcDelAccount',async()=>{if(!confirm(t.delAccountQ))return;try{const c=await rcClient();rcMust(await c.rpc('delete_my_account'));await c.auth.signOut();RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.menuOpen=false;RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender();});
 }
-function chatRealEntryHTML(id){const t=rct();return '<button type="button" class="rc-entry" data-realchat-open id="'+esc(id||'realChatEntry')+'"><span class="rc-ava">💬</span><span class="grow"><b>'+esc(t.discover)+'</b><small>'+esc(t.discoverSub)+'</small></span><span aria-hidden="true">›</span></button>';}
+function chatRealEntryHTML(id){const t=rct();return '<button type="button" class="rc-entry" data-realchat-open id="'+esc(id||'realChatEntry')+'"><span class="rc-ava ok-ava-inf" aria-hidden="true">'+rcInfinitySVG()+'</span><span class="grow">'+rcLogoHTML('rc-logo-entry')+'<small>'+esc(t.discoverSub)+'</small></span><span aria-hidden="true">›</span></button>';}
 function chatLocalBannerHTML(contact){
   if(!contact)return '';
   const t=rct();
