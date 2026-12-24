@@ -1274,6 +1274,16 @@ main{padding-top:6px}
 .rc-batch h3{margin:0 0 10px;font-size:17px;color:#0b3556}
 .rc-batch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #f0ead9}
 .rc-batch-row b{flex:1 1 110px}
+.rc-picked{background:#fff;border:2px solid #d9a441;border-radius:18px;padding:14px;margin:12px 0}
+.rc-picked h3{margin:0 0 6px;font-size:18px;color:#0b3556}
+.rc-picked p{margin:0 0 10px;color:#40566b;line-height:1.45}
+.rc-picked-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f0ead9}
+.rc-picked-row span{flex:1;min-width:0}.rc-picked-row b{display:block;color:#0b3556}.rc-picked-row small{color:#5a6d7f;overflow-wrap:anywhere}
+.rc-picked-remove{min-width:44px;min-height:44px;border:1px solid #d8c9a3;background:#fffaf0;border-radius:12px;font:inherit;font-weight:800;color:#7a2e2e;cursor:pointer}
+.rc-picked-actions{display:grid;gap:10px;margin-top:12px}
+.rc-create-invites{width:100%;min-height:60px;border:0;border-radius:16px;background:#147a4d;color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer}
+.rc-create-invites:disabled{opacity:.55}
+.rc-add-more{width:100%;min-height:54px;border:2px solid #0b4f8a;border-radius:16px;background:#fff;color:#0b4f8a;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
 .rc-callrow{display:flex;gap:9px;margin:8px 0 4px}
 .rc-callrow a{flex:1;text-align:center;text-decoration:none;min-height:54px;display:flex;align-items:center;justify-content:center;border-radius:16px;font-weight:900;font-size:17px;border:1px solid #d9e4f0;color:#123a5c;background:#eef6ee}
 .rc-callrow a.vid{background:#e8f1fb}
@@ -9583,11 +9593,15 @@ async function chatPickContacts(){
     try{ picked=await navigator.contacts.select(props,{multiple:true}); }
     catch(e){ if(e&&e.name==='AbortError')throw e; picked=await navigator.contacts.select(['name','tel'],{multiple:true}); }
     if(!picked||!picked.length)return;
-    chatPickedContacts=picked.slice(0,20).map(c=>({
-      name:String((c.name&&c.name[0])||'').replace(/\s+/g,' ').trim().slice(0,40),
-      tel:String((c.tel&&c.tel[0])||'').trim().slice(0,24),
-      email:String((c.email&&c.email[0])||'').trim().slice(0,80)}));
-    chatPickedSel=0;
+    const seenLocal=new Set(chatPickedContacts.map(c=>String(c.tel||c.email||c.name||'').replace(/\D/g,'')||String(c.email||c.name||'').toLowerCase()));
+    for(const raw of picked.slice(0,50)){
+      const tels=[...new Set((raw.tel||[]).map(v=>String(v||'').replace(/[^\d+]/g,'')))].filter(Boolean);
+      const mails=[...new Set((raw.email||[]).map(v=>String(v||'').trim().toLowerCase()))].filter(Boolean);
+      const c={name:String((raw.name&&raw.name[0])||'').replace(/\s+/g,' ').trim().slice(0,40),tel:String(tels[0]||'').slice(0,24),email:String(mails[0]||'').slice(0,80)};
+      const k=String(c.tel||'').replace(/\D/g,'')||String(c.email||c.name||'').toLowerCase();
+      if(!k||seenLocal.has(k))continue;seenLocal.add(k);chatPickedContacts.push(c);
+    }
+    chatPickedSel=chatPickedContacts.length?0:-1;
     const first=chatPickedContacts[0];
     if(first&&first.name)chatInvNameKeep=first.name;
     chatRender();
@@ -9688,7 +9702,7 @@ it:{title:'Account salvato su questo telefono',sub:'Le tue chat restano su quest
 function rcacct(){return RC_ACCT[L()]||RC_ACCT.es;}
 
 
-const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,codeDraft:'',codeErr:'',codeBusy:false,codeOpen:false,resendBusy:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
+const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],pickedContacts:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,codeDraft:'',codeErr:'',codeBusy:false,codeOpen:false,resendBusy:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
 try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else{const sv=String(sessionStorage.getItem('okapizo:chatreal-pending')||'').trim().toUpperCase();RC.pending=/^OK-[A-Z0-9]{8}$/.test(sv)?sv:'';}}catch(e){}
 
 const RC_ACCEPT_T={
@@ -9918,19 +9932,58 @@ async function rcCreateChat(title,uses){
   catch(e){code=rcMust(await c.rpc('create_invite',{conv:id}));}
   return {id:id,link:'https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L())};
 }
+
+const RC_PICK_T={
+ es:{pickHint:'En el selector, marca el círculo de cada persona y toca Aceptar. Si solo deja una, añádela y repite: se suman aquí.',title:'Personas elegidas',hint:'Puedes marcar varias en el selector. Si tu móvil solo deja una cada vez, toca «Añadir más» y se van sumando aquí antes de invitar.',add:'＋ Añadir más contactos',create:'Crear invitaciones',remove:'Quitar',added:'{n} persona(s) lista(s) para invitar 💛',dup:'Esa persona ya estaba elegida 💛',sendTitle:'Invitaciones listas para enviar'},
+ en:{pickHint:'In the picker, mark the circle for each person and tap Done. If it only allows one, add them and repeat: they add up here.',title:'Chosen people',hint:'You can mark several in the picker. If your phone only allows one at a time, tap “Add more” and they add up here before inviting.',add:'＋ Add more contacts',create:'Create invitations',remove:'Remove',added:'{n} person(s) ready to invite 💛',dup:'That person was already chosen 💛',sendTitle:'Invitations ready to send'},
+ pt:{pickHint:'No seletor, marca o círculo de cada pessoa e toca em Concluir. Se só deixar uma, adiciona e repete: somam aqui.',title:'Pessoas escolhidas',hint:'Podes marcar várias no seletor. Se o telemóvel só deixar uma de cada vez, toca em «Adicionar mais» e vão somando aqui antes de convidar.',add:'＋ Adicionar mais contatos',create:'Criar convites',remove:'Remover',added:'{n} pessoa(s) pronta(s) para convidar 💛',dup:'Essa pessoa já estava escolhida 💛',sendTitle:'Convites prontos para enviar'},
+ fr:{pickHint:'Dans le sélecteur, coche le cercle de chaque personne puis OK. Si une seule est possible, ajoute et répète : elles s’ajoutent ici.',title:'Personnes choisies',hint:'Tu peux en cocher plusieurs. Si ton téléphone n’en laisse qu’une à la fois, touche « Ajouter » et elles s’ajoutent ici avant l’invitation.',add:'＋ Ajouter des contacts',create:'Créer les invitations',remove:'Retirer',added:'{n} personne(s) prête(s) à inviter 💛',dup:'Cette personne était déjà choisie 💛',sendTitle:'Invitations prêtes à envoyer'},
+ it:{pickHint:'Nel selettore, segna il cerchio di ogni persona e tocca Fatto. Se ne lascia una sola, aggiungi e ripeti: si sommano qui.',title:'Persone scelte',hint:'Puoi segnarne diverse nel selettore. Se il telefono ne lascia una alla volta, tocca «Aggiungi» e si sommano qui prima di invitare.',add:'＋ Aggiungi contatti',create:'Crea inviti',remove:'Togli',added:'{n} persona/e pronta/e da invitare 💛',dup:'Quella persona era già scelta 💛',sendTitle:'Inviti pronti da inviare'}};
+function rcpick(){return RC_PICK_T[L()]||RC_PICK_T.es;}
+function rcNormTel(v){let d=String(v||'').replace(/[^\d+]/g,'');if(d.startsWith('00'))d='+'+d.slice(2);return d;}
+function rcUniqueVals(list,norm){const seen=new Set(),out=[];for(const v of (list||[])){const raw=String(v||'').trim();if(!raw)continue;const k=norm(raw);if(!k||seen.has(k))continue;seen.add(k);out.push(raw);}return out;}
+function rcCleanPicked(c){
+  const tels=rcUniqueVals(c&&c.tel,v=>rcNormTel(v).replace(/\D/g,''));
+  const mails=rcUniqueVals(c&&c.email,v=>String(v||'').trim().toLowerCase());
+  return {name:String(((c&&c.name&&c.name[0])||'')).replace(/\s+/g,' ').trim().slice(0,40),tel:rcNormTel(tels[0]||'').slice(0,24),mail:String(mails[0]||'').slice(0,80)};
+}
+function rcPickedKey(c){const tel=rcNormTel(c.tel).replace(/\D/g,'');if(tel)return 't:'+tel;const mail=String(c.mail||'').trim().toLowerCase();if(mail)return 'm:'+mail;return 'n:'+String(c.name||'').trim().toLowerCase();}
+function rcPickedHTML(){
+  if(!RC.pickedContacts.length)return '';const p=rcpick();
+  return '<section class="rc-picked" aria-live="polite"><h3>'+esc(p.title)+' ('+RC.pickedContacts.length+')</h3><p>'+esc(p.hint)+'</p>'
+   +RC.pickedContacts.map((c,i)=>'<div class="rc-picked-row"><span><b>'+esc(c.name||rcz().inviteChat)+'</b><small>'+esc([c.tel,c.mail].filter(Boolean).join(' · '))+'</small></span><button type="button" class="rc-picked-remove" data-rcpickedremove="'+i+'" aria-label="'+esc(p.remove)+' '+esc(c.name||'')+'">×</button></div>').join('')
+   +'<div class="rc-picked-actions"><button type="button" class="rc-add-more" id="rcAddMoreContacts">'+esc(p.add)+'</button>'
+   +'<button type="button" class="rc-create-invites" id="rcCreatePickedInvites" '+(RC.busy?'disabled':'')+'>'+esc(p.create)+' ('+RC.pickedContacts.length+')</button></div></section>';
+}
+async function rcCreatePickedInvites(){
+  if(RC.busy||!RC.pickedContacts.length)return;
+  RC.busy=true;RC.err='';rcRender();
+  const queue=RC.pickedContacts.slice();let madeCount=0;
+  try{
+    for(const c of queue){
+      const made=await rcCreateChat(c.name||'',1);rcRememberName(made.id,c.name);
+      RC.batch.push({id:made.id,name:c.name,tel:c.tel,mail:c.mail,link:made.link});madeCount++;
+    }
+    RC.pickedContacts=[];RC.current=null;RC.newOpen=false;RC.view='contacts';RC.contactNote='';
+  }catch(e){
+    RC.pickedContacts=queue.slice(madeCount);RC.err=rcErrText(e);RC.view='contacts';
+  }
+  RC.busy=false;await rcLoad();
+}
 function rcBatchHTML(){
   if(!RC.batch.length)return '';const t=rct(),x=rcx();
-  return '<section class="rc-batch"><h3>'+esc(rcPlain(x.batchTitle))+'</h3>'
+  return '<section class="rc-batch"><h3>'+esc(rcpick().sendTitle)+' ('+RC.batch.length+')</h3>'
     +RC.batch.map((b,i)=>{const txt=t.inviteText.replace('{name}',b.name?' '+b.name:'').replace('{link}',b.link);
       const digits=b.tel&&typeof chatWaDigits==='function'?chatWaDigits(b.tel):'';
       return '<div class="rc-batch-row"><b>'+esc(b.name||rcz().inviteChat)+'</b>'
-      +'<a class="rc-soft link" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'?text='+encodeURIComponent(txt)+'">'+esc(t.whats)+'</a>'
+      +(digits?'<a class="rc-soft link" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'?text='+encodeURIComponent(txt)+'">'+esc(t.whats)+'</a>':'')
+      +(b.mail?'<a class="rc-soft link" href="mailto:'+esc(b.mail)+'?subject='+encodeURIComponent('OKAPIZO Conecta')+'&body='+encodeURIComponent(txt)+'">'+esc(t.mail)+'</a>':'')
       +'<button type="button" class="rc-soft" data-rcbatchcopy="'+i+'">'+esc(rcz().copyShort)+'</button>'
       +'<button type="button" class="rc-soft" data-rcbatchopen="'+esc(b.id)+'">'+esc(x.openChat)+' ›</button></div>';}).join('')
     +'<button type="button" class="rc-pick-big" id="rcMoreContacts">'+rcIcon('contacts')+esc(rcPlain(x.moreContacts))+'</button></section>';
 }
 async function rcPickContacts(){
-  const t=rct();
+  const t=rct(),p=rcpick();
   if(!(navigator.contacts&&typeof navigator.contacts.select==='function')){
     RC.contactNote=t.contactsNo;RC.view='contacts';RC.inviteOpen=true;rcRender();return;
   }
@@ -9940,18 +9993,19 @@ async function rcPickContacts(){
     let picked;
     try{picked=await navigator.contacts.select(props,{multiple:true});}
     catch(e){if(e&&e.name==='AbortError')throw e;picked=await navigator.contacts.select(['name','tel'],{multiple:true});}
-    if(!picked||!picked.length)return;
-    RC.busy=true;RC.err='';rcRender();
-    for(const c of picked.slice(0,20)){
-      const name=String((c.name&&c.name[0])||'').replace(/\s+/g,' ').trim().slice(0,40);
-      const tel=String((c.tel&&c.tel[0])||'').trim().slice(0,24);
-      const mail=String((c.email&&c.email[0])||'').trim().slice(0,80);
-      const made=await rcCreateChat(name||'',1);rcRememberName(made.id,name);
-      RC.batch.unshift({id:made.id,name:name,tel:tel,mail:mail,link:made.link});
+    if(!picked||!picked.length){RC.view='contacts';rcRender();return;}
+    const seen=new Set(RC.pickedContacts.map(rcPickedKey));let added=0,dups=0;
+    for(const raw of picked.slice(0,50)){
+      const c=rcCleanPicked(raw);if(!c.name&&!c.tel&&!c.mail)continue;
+      const k=rcPickedKey(c);if(seen.has(k)){dups++;continue;}
+      seen.add(k);RC.pickedContacts.push(c);added++;
+      if(RC.pickedContacts.length>=50)break;
     }
-    RC.current=null;RC.newOpen=false;RC.view='contacts';RC.contactNote='';
-  }catch(e){if(!e||e.name!=='AbortError'){RC.contactNote=t.contactsNo;RC.view='contacts';RC.inviteOpen=true;RC.err=rcErrText(e);}}
-  RC.busy=false;await rcLoad();
+    RC.current=null;RC.newOpen=false;RC.view='contacts';RC.contactNote='';RC.err='';
+    rcRender();
+    toast(added?p.added.replace('{n}',RC.pickedContacts.length):p.dup);
+    const panel=document.querySelector('.rc-picked');if(panel)panel.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){if(!e||e.name!=='AbortError'){RC.contactNote=t.contactsNo;RC.view='contacts';RC.inviteOpen=true;RC.err=rcErrText(e);rcRender();}}
 }
 async function rcStartGroup(){
   RC.busy=true;RC.err='';rcRender();
@@ -10365,8 +10419,9 @@ function rcRender(keepScroll){
         +'<button type="button" class="rc-wa-row" id="rcNewContactBtn" aria-expanded="'+(!!RC.inviteOpen)+'"><span class="rc-wa-ava gold">'+rcIcon('userPlus')+'</span><span><b>'+esc(rcy().newContact)+'</b><small>'+esc(rcy().newContactSub)+'</small></span></button>'
         +rcChoicesHTML()
         +'<button type="button" class="rc-pick-big" id="rcPickPhone">'+rcIcon('contacts')+esc(rcPlain(rcy().pickPhone))+'</button>'
+        +'<p class="rc-small-line">'+esc(rcpick().pickHint)+'</p>'
         +(RC.contactNote?'':'<p class="rc-small-line">'+esc(rcz().privacyLine)+'</p>')
-        +rcBatchHTML()
+        +rcPickedHTML()+rcBatchHTML()
         +'<button type="button" class="rc-set-row small rc-have-invite" id="rcHaveInvite" aria-expanded="'+(!!RC.codeOpen)+'"><span class="rc-set-ic">'+rcIcon('mail')+'</span><span class="rc-set-txt"><b>'+esc(rcz().haveInvite)+'</b><small>'+esc(rcz().haveInviteSub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></button>'
         +(RC.codeOpen?rcAcceptCodeHTML():'');
     }else if(RC.view==='settings'){
@@ -10539,6 +10594,9 @@ function rcBind(){
   const contactSearch=document.getElementById('rcContactSearch');
   if(contactSearch)contactSearch.addEventListener('input',()=>{RC.contactSearch=contactSearch.value;const q=RC.contactSearch.trim().toLowerCase();document.querySelectorAll('.rc-wa-row').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});});
   on('rcMoreContacts',()=>rcPickContacts());
+  on('rcAddMoreContacts',()=>rcPickContacts());
+  on('rcCreatePickedInvites',()=>rcCreatePickedInvites());
+  document.querySelectorAll('[data-rcpickedremove]').forEach(b=>b.addEventListener('click',()=>{RC.pickedContacts.splice(+b.dataset.rcpickedremove,1);rcRender();}));
   on('rcGroupBtn',()=>rcStartGroup());
   document.querySelectorAll('[data-rcbatchcopy]').forEach(b=>b.addEventListener('click',async()=>{const it=RC.batch[+b.dataset.rcbatchcopy];if(!it)return;try{await navigator.clipboard.writeText(it.link);toast(t.copied);}catch(e){}}));
   document.querySelectorAll('[data-rcbatchopen]').forEach(b=>b.addEventListener('click',()=>rcOpenThread(b.dataset.rcbatchopen)));
