@@ -2442,6 +2442,51 @@ footer.credits b{font-weight:600!important;color:#7c8b9a!important}
 footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decoration:none!important}
 @media(max-width:380px){.page-hablar{padding-left:14px!important;padding-right:14px!important}.page-hablar .picword,.page-mivoz .mvbtn{font-size:14px!important}}
 </style>
+<style id="ok-noise-colors">
+/* Ruidos de Calma: cada uno con su color suave visible */
+.seg.noise-seg button{position:relative;border-width:2px!important}
+.seg.noise-seg button.noise-white{background:#e9f1f7!important;border-color:#8fb0c9!important;color:#24465e!important}
+.seg.noise-seg button.noise-pink{background:#fdeaf1!important;border-color:#df9db8!important;color:#7a2f4b!important}
+.seg.noise-seg button.noise-brown{background:#f5e9db!important;border-color:#c39a6e!important;color:#68431f!important}
+.seg.noise-seg button.noise-white.on{background:#d7e6f2!important;border-color:#4f7fa6!important;box-shadow:inset 0 0 0 2px #4f7fa6!important}
+.seg.noise-seg button.noise-pink.on{background:#fbd3e1!important;border-color:#c15d86!important;box-shadow:inset 0 0 0 2px #c15d86!important}
+.seg.noise-seg button.noise-brown.on{background:#ecd8bd!important;border-color:#96682f!important;box-shadow:inset 0 0 0 2px #96682f!important}
+.seg.noise-seg button.on::after{content:"✓";position:absolute;top:-9px;right:-7px;width:22px;height:22px;box-shadow:0 2px 6px rgba(11,31,51,.18);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:900;line-height:1}
+.seg.noise-seg button.noise-white.on::after{color:#2f628a}
+.seg.noise-seg button.noise-pink.on::after{color:#a83e68}
+.seg.noise-seg button.noise-brown.on::after{color:#7d5322}
+</style>
+<style id="ok-mivoz-guardian">
+/* Mi voz sin avatar que asuste: guardián OKAPIZO e icono de voz suave */
+.mivozfaces img{width:52px;height:52px}
+.page-hablar .mivoz-soft{display:flex!important;align-items:center;justify-content:center;gap:10px}
+.page-hablar .mivoz-soft img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #e9a820;background:#fff}
+.kidseg .voicewave{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:#2f628a}
+.kidseg .voicewave svg{width:22px;height:22px}
+.kidseg button[data-mvvoice="madre"] .voicewave{background:#fdeaf1;color:#a83e68}
+.kidseg button[data-mvvoice="padre"] .voicewave{background:#e9f1f7;color:#2f628a}
+.kidseg button[data-mvvoice="nina"] .voicewave{background:#f3eafd;color:#6d55b8}
+.kidseg button[data-mvvoice="nino"] .voicewave{background:#e7f4ec;color:#357a52}
+</style>
+<style id="ok-mivoz-type">
+/* Mi voz: Inter elegante, escala armoniosa y legible */
+.page-mivoz,.page-mivoz button,.page-mivoz input{font-family:Inter,sans-serif!important}
+.page-mivoz .mvhead h2{font-size:25px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.15!important}
+.page-mivoz .mvhead .mvq2{font-size:15.5px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.35!important}
+.page-mivoz .kidseg button{font-size:15px!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.2!important}
+.page-mivoz label[for="mvSearch"]{font-size:14px!important;font-weight:600!important;letter-spacing:0!important}
+.page-mivoz .searchbox input{font-size:16px!important;font-weight:500!important}
+.page-mivoz .mvbtn{font-size:16px!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.25!important}
+.page-mivoz .mvcat{font-size:17px!important;font-weight:650!important}
+.page-mivoz .mvphrase{font-size:18px!important;font-weight:650!important;letter-spacing:-.01em!important;line-height:1.35!important}
+.page-mivoz .mvq{font-size:15px!important;font-weight:600!important;letter-spacing:-.01em!important}
+.page-mivoz #mivozAgain,.page-mivoz #mivozBack,.page-mivoz #mivozExit{font-size:16px!important;font-weight:650!important;letter-spacing:-.01em!important}
+.page-mivoz h3{font-size:16px!important;font-weight:700!important;letter-spacing:-.01em!important}
+.mivozbtn{font-family:Inter,sans-serif!important;font-size:19px!important;font-weight:700!important;letter-spacing:-.015em!important;line-height:1.2!important}
+.mivozbtn small{font-size:13.5px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.35!important}
+.page-hablar .mivoz-soft{font-family:Inter,sans-serif!important;font-size:17px!important;font-weight:650!important;letter-spacing:-.01em!important}
+@media(max-width:380px){.page-mivoz .mvbtn{font-size:15px!important}.page-mivoz .mvcat{font-size:16px!important}.page-mivoz .kidseg button{font-size:14.5px!important}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -3195,20 +3240,36 @@ function speakClips(list){
 /* Música de calma en bucle (piano/mar/guitarra), se pausa sola cuando habla la voz */
 const MUSIC_T={"es": {"white": "🤍 Ruido blanco", "pink": "🌸 Ruido rosa", "brown": "🤎 Ruido marrón", "noiseNote": "Cada familia elige el sonido que calma a su hijo. Si se tapa los oídos, para el sonido.", "fav": "La música que calma a mi hijo", "advice": "En crisis, primero menos ruido y pocas palabras. La música conocida y repetida calma más que una nueva. Si se tapa los oídos, para la música.", "title": "Música de calma", "piano": "🎹 Piano", "mar": "🌊 Mar", "guitarra": "🎸 Guitarra", "stop": "⏸ Parar la música", "hint": "Suena en bucle, suave, todo el tiempo que necesitéis."}, "en": {"white": "🤍 White noise", "pink": "🌸 Pink noise", "brown": "🤎 Brown noise", "noiseNote": "Each family chooses the sound that calms their child. If they cover their ears, stop the sound.", "fav": "The music that calms my child", "advice": "In a crisis, first less noise and few words. Familiar, repeated music calms more than new music. If they cover their ears, stop the music.", "title": "Calm music", "piano": "🎹 Piano", "mar": "🌊 Sea", "guitarra": "🎸 Guitar", "stop": "⏸ Stop the music", "hint": "Plays on loop, softly, as long as you need."}, "pt": {"white": "🤍 Ruído branco", "pink": "🌸 Ruído rosa", "brown": "🤎 Ruído castanho", "noiseNote": "Cada família escolhe o som que acalma o seu filho. Se tapar os ouvidos, para o som.", "fav": "A música que acalma o meu filho", "advice": "Na crise, primeiro menos ruído e poucas palavras. A música conhecida e repetida acalma mais do que uma nova. Se tapar os ouvidos, para a música.", "title": "Música de calma", "piano": "🎹 Piano", "mar": "🌊 Mar", "guitarra": "🎸 Guitarra", "stop": "⏸ Parar a música", "hint": "Toca em repetição, suave, o tempo que precisarem."}, "fr": {"white": "🤍 Bruit blanc", "pink": "🌸 Bruit rose", "brown": "🤎 Bruit brun", "noiseNote": "Chaque famille choisit le son qui calme son enfant. S’il se bouche les oreilles, arrête le son.", "fav": "La musique qui calme mon enfant", "advice": "En crise, d’abord moins de bruit et peu de mots. Une musique connue et répétée calme plus qu’une nouvelle. S’il se bouche les oreilles, arrête la musique.", "title": "Musique de calme", "piano": "🎹 Piano", "mar": "🌊 Mer", "guitarra": "🎸 Guitare", "stop": "⏸ Arrêter la musique", "hint": "En boucle, doucement, aussi longtemps que nécessaire."}, "it": {"white": "🤍 Rumore bianco", "pink": "🌸 Rumore rosa", "brown": "🤎 Rumore marrone", "noiseNote": "Ogni famiglia sceglie il suono che calma suo figlio. Se si tappa le orecchie, ferma il suono.", "fav": "La musica che calma mio figlio", "advice": "In crisi, prima meno rumore e poche parole. La musica conosciuta e ripetuta calma più di una nuova. Se si tappa le orecchie, ferma la musica.", "title": "Musica di calma", "piano": "🎹 Pianoforte", "mar": "🌊 Mare", "guitarra": "🎸 Chitarra", "stop": "⏸ Ferma la musica", "hint": "Suona in loop, dolce, tutto il tempo che vi serve."}};
 function mst(){ return MUSIC_T[L()]||MUSIC_T.es; }
-let calmMusic=null, calmMusicSrc='', calmMusicDucked=false;
-function toggleCalmMusic(src){
-  if(calmMusic && calmMusicSrc===src && !calmMusic.paused){ calmMusic.pause(); return; }
-  if(!calmMusic){ calmMusic=new Audio(); calmMusic.loop=true; calmMusic.volume=0.35; }
-  if(calmMusicSrc!==src){ calmMusic.src=src; calmMusicSrc=src; }
-  calmMusicDucked=false;
-  const pr=calmMusic.play(); if(pr&&pr.catch) pr.catch(()=>{});
+let calmMusic=null, calmMusicSrc='', calmMusicDucked=false, calmMusicWanted=false;
+function markNoiseButtons(){
+  document.querySelectorAll('[data-music]').forEach(b=>{
+    const on=!!(calmMusicWanted && calmMusicSrc===b.dataset.music);
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
 }
-function stopCalmMusic(){ if(calmMusic){ calmMusic.pause(); } calmMusicDucked=false; }
+function noiseBtnsHTML(){
+  const m=mst();
+  const opts=[['ruido-white.mp3',m.white,'noise-white'],['ruido-pink.mp3',m.pink,'noise-pink'],['ruido-brown.mp3',m.brown,'noise-brown']];
+  return '<div class="seg noise-seg">'+opts.map(o=>{
+    const on=!!(calmMusicWanted && calmMusicSrc===o[0]);
+    return '<button class="'+o[2]+(on?' on':'')+'" data-music="'+o[0]+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(o[1])+'">'+esc(o[1])+'</button>';
+  }).join('')+'</div>';
+}
+function toggleCalmMusic(src){
+  if(calmMusic && calmMusicSrc===src && calmMusicWanted){ calmMusicWanted=false; calmMusic.pause(); markNoiseButtons(); return; }
+  if(!calmMusic){ calmMusic=new Audio(); calmMusic.loop=true; calmMusic.volume=0.35;
+    calmMusic.addEventListener('play',markNoiseButtons);
+    calmMusic.addEventListener('pause',markNoiseButtons); }
+  if(calmMusicSrc!==src){ calmMusic.src=src; calmMusicSrc=src; }
+  calmMusicDucked=false; calmMusicWanted=true;
+  const pr=calmMusic.play(); if(pr&&pr.catch) pr.catch(()=>{ calmMusicWanted=false; markNoiseButtons(); });
+  markNoiseButtons();
+}
+function stopCalmMusic(){ calmMusicWanted=false; if(calmMusic){ calmMusic.pause(); } calmMusicDucked=false; markNoiseButtons(); }
 function musicCardHTML(){
   const m=mst();
-  const opts=[['ruido-white.mp3',m.white],['ruido-pink.mp3',m.pink],['ruido-brown.mp3',m.brown]];
   return '<div class="card center"><h3>🎵 '+esc(m.title)+'</h3><p class="muted">'+esc(m.hint)+'</p>'
-    + '<div class="seg">'+opts.map(o=>'<button data-music="'+o[0]+'" aria-label="'+esc(o[1])+'">'+esc(o[1])+'</button>').join('')+'</div>'
+    + noiseBtnsHTML()
     + '<p class="muted" style="margin-top:10px">💛 '+esc(m.advice)+'</p>'
     + '<p class="muted">'+esc(m.noiseNote)+'</p>'
     + '<button class="bigbtn soft" id="musicStop" style="margin-top:10px">'+esc(m.stop)+'</button></div>';
@@ -3284,7 +3345,7 @@ function pageMivoz(){
   let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="kidseg" role="group" aria-label="'+esc(t('whoTalks'))+'">'
-    + OKAPIZO_VOICES.map(v=>'<button data-mvvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'">'+avatarImgHTML(v,'kidimg')+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('')
+    + OKAPIZO_VOICES.map(v=>'<button data-mvvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'"><span class="voicewave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7.5v9M13 5v14M17.5 8v8M21 10.5v3"/></svg></span>'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('')
     +'</div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
     +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>'
@@ -3710,7 +3771,7 @@ function pageSos(){
       + '<p class="center muted">'+esc(q.say)+'</p>'
       + '<button class="bigbtn gold" id="sosSafeBtn">'+esc(plt().safe)+'</button></div>'
       + '<div class="card center"><h3>🎵 '+esc(q.noises)+'</h3>'
-      + '<div class="seg">'+[['ruido-white.mp3',mst().white],['ruido-pink.mp3',mst().pink],['ruido-brown.mp3',mst().brown]].map(o=>'<button data-music="'+o[0]+'" aria-label="'+esc(o[1])+'">'+esc(o[1])+'</button>').join('')+'</div>'
+      + noiseBtnsHTML()
       + '<button class="bigbtn soft" id="musicStop" style="margin-top:10px">'+esc(mst().stop)+'</button></div>'
       + '<div class="grid2"><button class="bigbtn" data-go="calma">'+esc(q.goCalm)+'</button>'
       + '<button class="bigbtn gold" data-go="mivoz">'+esc(q.goMivoz)+'</button></div>'
@@ -8615,7 +8676,7 @@ function homeBigTextHTML(){
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
   const h=ht(), q=hst(), kid=S.settings.mode==='kid';
-  const voiceIcon='<span class="mivozfaces" aria-hidden="true">'+avatarImgHTML('nina','')+avatarImgHTML('nino','')+'</span>';
+  const voiceIcon='<span class="mivozfaces" aria-hidden="true"><img src="okapizo-avatar-cara.webp" alt=""></span>';
   const calmIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="rgba(255,255,255,.92)"/><path d="M32 50S14 38.5 14 26.5A10 10 0 0 1 32 20a10 10 0 0 1 18 6.5C50 38.5 32 50 32 50z" fill="#2e9e6b"/><path d="M21 26c1.6-3.4 6-4.6 9-2.6" stroke="#bfe8cf" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M24 34h5l2.4-4.4 3.4 7 2.4-2.6H42" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
   const registerVisible=regJustCreated || regOpen;
   const familyBody=kid?'':registerHTML()+homeBigTextHTML();
@@ -8683,7 +8744,7 @@ function pageHablar(){
     + '<div class="card" id="favCard"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
     + '<div class="picgrid" id="picGrid" style="margin-top:14px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
     + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
-    + '<button class="bigbtn mivoz-soft" data-go="mivoz">🗣️ '+esc(mvt().name)+'</button>'
+    + '<button class="bigbtn mivoz-soft" data-go="mivoz"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true">'+esc(mvt().name)+'</button>'
     + solveHTML() + creditsHTML() + '</section>';
 }
 
