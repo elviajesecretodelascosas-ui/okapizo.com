@@ -1184,6 +1184,60 @@ b,strong,label{font-weight:600}
 body.bigtext{letter-spacing:.01em}
 body.bigtext h1,body.bigtext h2,body.bigtext h3{font-weight:700;letter-spacing:-.01em}
 </style>
+<style id="okapizo-identidad-propia">
+/* Identidad propia OKAPIZO: botones planos, pictogramas en cápsula suave con
+   su color, avatares únicos con anillo dorado. Sin degradados duros ni bordes gruesos. */
+:root{--ok-blue:#1668dc;--ok-deep:#0b3556;--ok-gold:#e9a820;--ok-ink:#0b3556;--ok-muted:#5b7186;--ok-line:rgba(11,53,86,.10)}
+body{font-size:17px;line-height:1.5}
+h1,h2{font-size:1.75rem}h3{font-size:1.25rem}
+button{transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease}
+button:active{transform:scale(.98)}
+/* Botones: planos, un solo color, radio generoso */
+.bigbtn{background:var(--ok-blue)!important;color:#fff!important;border:none!important;border-radius:18px!important;box-shadow:0 6px 18px rgba(22,104,220,.22)!important;font-weight:700}
+.bigbtn.gold,.btn-calm,.sosbtn{background:var(--ok-gold)!important;color:#3d2c00!important;box-shadow:0 6px 18px rgba(233,168,32,.30)!important;border:none!important}
+.bigbtn.soft,.tile{background:#fff!important;color:var(--ok-deep)!important;border:1px solid var(--ok-line)!important;box-shadow:0 4px 14px rgba(11,53,86,.06)!important}
+.mivozbtn{background:var(--ok-blue)!important}
+.calmbtn{background:#4e9a72!important;color:#fff!important;box-shadow:0 6px 18px rgba(78,154,114,.26)!important}
+.listenbtn{background:var(--ok-deep)!important;color:#fff!important;border:none!important;border-radius:999px!important;box-shadow:0 6px 18px rgba(11,53,86,.22)!important}
+.backbtn{color:var(--ok-blue)!important;font-weight:700}
+.seg button,.langrow button,.qopts button,.lvlbtn,.stagegrid button,.kidseg button,.catchip{background:#fff!important;border:1px solid var(--ok-line)!important;color:var(--ok-deep)!important;box-shadow:none!important;border-radius:16px!important}
+.seg button.on,.langrow button.on,.qopts button.on,.lvlbtn.on,.stagegrid button.on,.kidseg button.on{background:#fdf3dc!important;border-color:var(--ok-gold)!important;color:#5c4300!important}
+.catchip{border-radius:999px!important}
+.catchip.on{background:var(--c)!important;color:#fff!important;border-color:transparent!important}
+.drawer nav button{background:#fff!important;border:1px solid var(--ok-line)!important;border-radius:16px!important;box-shadow:none!important}
+input,select,textarea{border:1px solid var(--ok-line)!important;border-radius:16px!important;background:#fff!important}
+.path>summary .picon{border-radius:18px!important;box-shadow:none!important}
+.today-foot button{border:1px solid var(--ok-line)!important;background:#fff!important;color:var(--ok-deep)!important;border-radius:16px!important}
+.home-voice{background:#eef4fa!important;border:1px solid var(--ok-line)!important;box-shadow:none!important}
+.home-voice button.on{background:var(--ok-deep)!important;box-shadow:none!important}
+.voicebtn{border:1px solid var(--ok-line)!important;background:#fff!important;box-shadow:0 6px 18px rgba(11,53,86,.07)!important;border-radius:24px!important}
+.voicebtn.on{background:var(--ok-deep)!important;color:#fff!important;border-color:var(--ok-deep)!important}
+/* Pictogramas: tarjeta blanca limpia, icono en cápsula con su color suave */
+.pic,.mvresult{background:#fff!important;border:1px solid var(--ok-line)!important;border-radius:24px!important;box-shadow:0 6px 18px rgba(11,53,86,.07)!important;padding:16px 8px 14px!important;gap:10px!important}
+.pic .emo,.mvresult .emo,.mvcat .emo,.today-emo,.routine-emo{width:88px!important;height:88px!important;border-radius:30px!important;background:color-mix(in srgb,var(--pc,#1668dc) 14%,#fff)!important;border:none!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc,#1668dc) 22%,#fff)!important;display:grid!important;place-items:center!important}
+.pic .emo .picicon,.mvresult .emo .picicon{width:60px!important;height:60px!important;filter:none!important}
+#homePicGrid .pic .emo{width:68px!important;height:68px!important;border-radius:24px!important}
+#homePicGrid .pic .emo .picicon{width:48px!important;height:48px!important}
+.picword{font-weight:700!important;font-size:1.15rem!important;color:var(--ok-deep)!important;letter-spacing:-.01em}
+.piccat{background:color-mix(in srgb,var(--pc,#1668dc) 12%,#fff)!important;color:var(--ok-muted)!important;font-weight:600!important;letter-spacing:.04em}
+.mvbtn{border-radius:24px!important;box-shadow:0 8px 22px rgba(11,53,86,.14)!important;border:none!important}
+.mvbtn::before,.mvbtn::after,.pic::before,.pic::after{display:none!important;content:none!important}
+.mvcat .emo{background:rgba(255,255,255,.92)!important;box-shadow:none!important}
+.routine-emo{--pc:#7a68b8;width:60px!important;height:60px!important;border-radius:20px!important}
+.routine-emo .picicon{width:42px!important;height:42px!important;filter:none!important}
+.today-emo{--pc:#7a68b8;width:60px!important;height:60px!important;border-radius:20px!important}
+.today-emo .picicon{width:42px!important;height:42px!important}
+.picicon svg{filter:none!important}
+/* Avatares únicos: mismo anillo dorado en okapi, madre, padre, niña y niño */
+.topbar .brand img,.drawer .who img,.guard-head img,.talk-head img,.routine-head img,.mvhead img,.voicebtn .voiceemo,.kidimg,.mivozfaces img,.home-voice button img,.parentpic,.food-avatar img,.onboard-head img,.okempty img,.logro img{border:none!important;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--ok-gold),0 8px 20px rgba(11,53,86,.16)!important;background:#fdf3dc}
+.home-voice button img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ok-gold)!important}
+.mivozfaces img{border-radius:50%!important}
+.avatar img{border:none!important;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ok-gold),0 14px 30px rgba(11,53,86,.22)!important}
+/* Navegación inferior: píldora suave en la sección activa */
+nav.bottom button{border-radius:16px!important;color:var(--ok-muted)!important}
+nav.bottom button.on{background:#fdf3dc!important;color:var(--ok-deep)!important;box-shadow:none!important}
+:focus-visible{outline:3px solid var(--ok-gold)!important;outline-offset:2px}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -1422,7 +1476,7 @@ function catChipsHTML(){
     return '<button class="catchip'+(picCatFilter===c?' on':'')+'" data-catfilter="'+c+'" aria-pressed="'+(picCatFilter===c)+'" style="--c:'+CAT_COLORS[c]+'"><span class="caticon" aria-hidden="true">'+(CAT_ICONS[c]||CAT_ICONS.all)+'</span>'+esc(label)+'</button>';
   }).join('')+'</div>';
 }
-function picSoft(color){ return 'background:linear-gradient(180deg,'+color+'30,'+color+'18);border:2.5px solid '+color+'88;color:#123a5c'; }
+function picSoft(color){ return '--pc:'+color+';color:#0b3556'; }
 
 const CRISIS_STEPS = {
 es:[['🌿','Estoy aquí contigo. No estás solo.'],['🫧','Respiramos despacio: inhala… exhala…'],['👂','Buscamos un lugar tranquilo y bajamos el ruido.'],['🤗','¿Quieres un abrazo o tu objeto favorito?'],['💧','Un poquito de agua, despacio.'],['⭐','Lo estás haciendo muy bien. Ya pasa.']],
@@ -1757,18 +1811,18 @@ function pageMivoz(){
     const favs=(S.mivozFavs||[]).map(mivozItem).filter(Boolean);
     if(favs.length){
       h+='<h3>⭐ '+esc(T2.favs)+'</h3><div class="mvgrid">'
-        +favs.map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,#f7c948,#d9a441)"><span class="emo">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()])+'</button>').join('')
+        +favs.map(it=>'<button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:#e9a820"><span class="emo">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()])+'</button>').join('')
         +'</div>';
     }
     h+='<div class="mvgrid mvgrid2">'+T2.cats.map((c,i)=>
-      '<button class="mvbtn mvcat" data-mvcat="'+i+'" aria-label="'+esc(c)+'" style="background:linear-gradient(180deg,'+MIVOZ_COLORS[i]+','+MIVOZ_COLORS[i]+'cc)"><span class="emo">'+emoHTML(T2.catEmo[i])+'</span>'+esc(c)+'</button>').join('')
+      '<button class="mvbtn mvcat" data-mvcat="'+i+'" aria-label="'+esc(c)+'" style="background:'+MIVOZ_COLORS[i]+'"><span class="emo">'+emoHTML(T2.catEmo[i])+'</span>'+esc(c)+'</button>').join('')
       +'</div></div>';
   } else {
     const list=MIVOZ_ITEMS.filter(x=>x.cat===mivozCat);
     const color=mivozCat==='dolor'?MIVOZ_COLORS[0]:MIVOZ_COLORS[mivozCat];
     h+='<div class="mvgrid">'+list.map(it=>{
       const fav=(S.mivozFavs||[]).includes(it.id);
-      return '<div class="mvwrap"><button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:linear-gradient(180deg,'+color+','+color+'cc)"><span class="emo">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()])+'</button>'
+      return '<div class="mvwrap"><button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:'+color+'"><span class="emo">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()])+'</button>'
         +'<button class="mvstar" data-mvfav="'+it.id+'" aria-label="⭐">'+(fav?'⭐':'☆')+'</button></div>';
     }).join('')+'</div>'
     +'<button class="bigbtn soft mvback" id="mivozBack">⬅️ '+esc(T2.back)+'</button>';
