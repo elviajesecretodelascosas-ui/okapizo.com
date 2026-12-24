@@ -3033,7 +3033,7 @@ function speakWarmText(text, v, onDone){
     if(i>=lines.length){ if(av)av.classList.remove('talking'); if(onDone)onDone(); return; }
     const u=new SpeechSynthesisUtterance(lines[i++]);
     u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-    u.voice=voice;
+    try{ u.voice=voice; }catch(e){}
     u.rate=0.95; u.pitch=(v==='nina'||v==='nino')?1.06:1.0; u.volume=1;
     u.onstart=()=>{ if(av)av.classList.add('talking'); };
     let advanced=false;
@@ -3042,7 +3042,7 @@ function speakWarmText(text, v, onDone){
     u.onerror=advance;
     /* Si el navegador no avisa del final, no quedarse mudo en esta frase. */
     setTimeout(advance,Math.max(3500,lines[i-1].length*180));
-    speechSynthesis.speak(u);
+    try{ speechSynthesis.speak(u); }catch(e){ advance(); }
   };
   sayNext();
   return true;
@@ -3982,7 +3982,7 @@ const ASST_T={
  it:{fab:'Parla con OKAPIZO',strip:'🎙️ Parla con OKAPIZO',stripSub:'Toccami e di’: «OKAPIZO, voglio acqua», «voglio calma» o «sono in crisi, aiuto».',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno» · «parla come una bambina»',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
 };
 function asstt(){ return ASST_T[L()]||ASST_T.es; }
-let asstRec=null, asstOpen=false, asstKeep=false, asstWakeUntil=0, asstBusy=false,
+let asstRec=null, asstOpen=false, asstKeep=true, asstWakeUntil=0, asstBusy=false,
     asstUserStopped=false, asstRestartT=null, asstCloseT=null, asstNetFails=0, asstLastFinal='',
     asstRetries=0, asstLastAt=0;
 function asstName(){ try{ return regName()||S.profile.childName||S.profile.name||''; }catch(e){ return ''; } }
@@ -4036,7 +4036,7 @@ function initAssistant(){
   document.getElementById('asstKeep').addEventListener('change',e=>{
     asstKeep=!!e.target.checked; asstUserStopped=false;
     if(asstKeep){ asstWakeUntil=Date.now()+12000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().sayWake,true); }
-    else if(asstRec){ /* termina la frase actual y para */ }
+    else { stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); }
   });
   document.getElementById('asstWrite').addEventListener('submit',e=>{
     e.preventDefault(); const inp=document.getElementById('asstWriteText');
@@ -4044,7 +4044,10 @@ function initAssistant(){
   });
   ov.addEventListener('pointerdown',()=>{ if(asstCloseT){ clearTimeout(asstCloseT); asstCloseT=null; } });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&asstOpen)closeAssistant(); });
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&asstRec)stopAsstRec(); });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&asstRec)stopAsstRec();
+    else if(!document.hidden&&asstOpen&&asstKeep&&!asstUserStopped&&!asstRec)scheduleAsstRestart(600);
+  });
   asstSync();
 }
 function asstSync(){
@@ -4053,6 +4056,7 @@ function asstSync(){
   set('asstFabTxt',q.fab); set('asstClose',q.close); set('asstAgain',q.again); set('asstStop',q.stop);
   set('asstKeepTxt',q.keep); set('asstKeepHint',q.keepHint); set('asstSend',q.send); set('asstNote',q.note);
   const inp=document.getElementById('asstWriteText'); if(inp){ inp.placeholder=q.writePh; inp.setAttribute('aria-label',q.writePh); }
+  const keep=document.getElementById('asstKeep'); if(keep)keep.checked=!!asstKeep;
   const fab=document.getElementById('asstFab'); if(fab)fab.setAttribute('aria-label',q.fab);
   if(!asstRec&&!asstOpen)set('asstHint',q.hint);
 }
@@ -4069,6 +4073,10 @@ function asstShow(id,label,txt){
 function openAssistant(){
   initAssistant(); asstSync();
   asstOpen=true; asstUserStopped=false; asstBusy=false; asstRetries=0; asstNetFails=0; asstLastFinal='';
+  /* Automatica: un toque y queda escuchando como Alexa con la app
+     abierta; tras cada respuesta vuelve a escuchar sola. Parar o
+     Cerrar lo detiene al instante. */
+  asstKeep=true; asstWakeUntil=Date.now()+15000; asstSync();
   const ov=document.getElementById('asstOverlay'); if(ov)ov.classList.add('open');
   const fab=document.getElementById('asstFab'); if(fab)fab.style.display='none';
   document.body.style.overflow='hidden';
