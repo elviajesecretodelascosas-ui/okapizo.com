@@ -1521,6 +1521,36 @@ button:active{transform:scale(.98)}
 .heronote{margin:12px 2px 0;font-size:.95rem;font-weight:600;color:#dceefb;text-align:center}
 @media(max-width:380px){.herobtn{flex-basis:96px;width:96px;height:96px}.herobubble{font-size:1.08rem}.herotile{min-height:124px}.herotile .emo{font-size:3.1rem}}
 </style>
+<style id="ok-casa">
+.homecard{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:18px;margin:0 0 12px;text-align:left;box-shadow:0 10px 28px rgba(11,31,51,.06)}
+.home-head{display:flex;align-items:center;gap:14px}.home-head img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #f5b301}
+.home-head h3{margin:0;font-size:21px;color:#0b1f33}.home-head p{margin:3px 0 0;color:#5b6b7c;font-size:15px;line-height:1.45}
+.phrasebox{background:linear-gradient(160deg,#0b3556,#123f66);border:2px solid #c9972f;color:#fff;border-radius:20px;padding:16px;margin-top:14px}
+.phrasebox small{font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f7c948}
+.phrasebox p{font-size:1.35rem;font-weight:750;line-height:1.35;margin:8px 0 12px}
+.phrasebox .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.phrasebox button{min-height:52px;border-radius:14px;border:0;font:inherit;font-weight:800;cursor:pointer;background:#f7c948;color:#0b3556}
+.phrasebox button.soft{background:#fff;color:#0b3556}.phrasebox button.on{background:#2e9e6b;color:#fff}
+.cmdrow{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}
+.cmdrow input{min-height:56px;border:2px solid #dbe5f0;border-radius:16px;padding:0 14px;font:inherit;font-size:17px;min-width:0}
+.cmdrow button{min-height:56px;border:0;border-radius:16px;background:#0b5fff;color:#fff;font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
+.cmdmic{width:100%;margin-top:9px;min-height:58px;border:2px solid #f0c75e;background:#fff7df;color:#0b1f33;border-radius:16px;font:inherit;font-size:17px;font-weight:850;cursor:pointer}
+.cmdmic.listening{background:#0b5fff;color:#fff;border-color:#0b5fff}
+.cmdchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cmdchips button{min-height:48px;border:1px solid #dbe5f0;background:#f6f9ff;border-radius:999px;padding:8px 13px;font:inherit;font-weight:750;color:#173a5e;cursor:pointer}
+.cmdanswer{display:none;margin-top:12px;background:#fdf6e0;border:1px solid #f0dfae;border-radius:16px;padding:14px;font-size:17px;font-weight:700;line-height:1.45;color:#0b1f33}
+.cmdanswer.show{display:block}
+.hometasks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hometask{min-height:104px;border:2px solid #e2e8f0;background:#fbfdff;border-radius:18px;font:inherit;font-size:16px;font-weight:850;color:#0b1f33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
+.hometask .emo{font-size:2.4rem}.hometask.done{border-color:#2e9e6b;background:#edf8f1}
+.taskbox{margin-top:14px;border:2px solid #c9972f;background:#fffdf4;border-radius:20px;padding:16px;text-align:center}
+.taskbox .emo{font-size:3.4rem}.taskbox h4{margin:6px 0;font-size:21px;color:#0b1f33}
+.taskbox .step{font-size:1.35rem;font-weight:800;line-height:1.35;margin:10px 0}
+.taskbar{height:12px;background:#e8eef5;border-radius:99px;overflow:hidden}.taskbar i{display:block;height:100%;background:#2e9e6b}
+.taskbox .row{display:grid;grid-template-columns:1fr 1.4fr;gap:9px;margin-top:12px}
+.taskbox button{min-height:56px;border-radius:15px;border:2px solid #0b5fff;background:#fff;color:#0b5fff;font:inherit;font-weight:850;cursor:pointer}
+.taskbox button.main{background:#0b5fff;color:#fff}
+.homenote{font-size:13.5px;color:#5b6b7c;line-height:1.45;margin:10px 0 0}
+@media(max-width:380px){.phrasebox .row,.taskbox .row{grid-template-columns:1fr}.cmdrow{grid-template-columns:1fr}}
+</style>
 <script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script></head>
 <body>
 <header class="topbar">
@@ -1886,7 +1916,7 @@ function defaultState(){
     profile:{name:'', childName:'', age:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
-    learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, visits:0}
+    learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -1927,6 +1957,7 @@ function loadState(user){
         ['pages','cats','voices','music'].forEach(k=>{ if(p.learn[k]&&typeof p.learn[k]==='object'){ Object.keys(p.learn[k]).slice(0,40).forEach(key=>{ const v=+p.learn[k][key]; if(/^[a-z0-9_-]{1,30}$/.test(key)&&isFinite(v)&&v>0) d.learn[k][key]=Math.min(999,v); }); } });
         d.learn.visits=Math.min(99999,Math.max(0,+p.learn.visits||0)); }
       ['learnOrder','learnHidden','learnDeleted'].forEach(k=>{ if(p[k] && typeof p[k]==='object'){ ['historia','consejo'].forEach(c=>{ if(Array.isArray(p[k][c])) d[k][c]=p[k][c].filter(x=>typeof x==='string'); }); } });
+      if(p.homeHelp&&typeof p.homeHelp==='object'){ d.homeHelp={progress:(p.homeHelp.progress&&typeof p.homeHelp.progress==='object')?p.homeHelp.progress:{},phraseLiked:String(p.homeHelp.phraseLiked||'')}; }
       if(p.sensoryDraft&&typeof p.sensoryDraft==='object') d.sensoryDraft=p.sensoryDraft;
       if(p.evalDraft&&typeof p.evalDraft==='object') d.evalDraft=p.evalDraft;
       return d;
@@ -2763,7 +2794,7 @@ function greetHTML(){
     + '<label class="greettoggle"><input type="checkbox" id="greetOn"'+(S.settings.greetOn===false?'':' checked')+'>'+esc(q.on)+'</label>'
     + '</details>';
 }
-async function playGreeting(voice){
+async function playGreeting(voice, thenClip){
   const v=voice||greetVoice();
   try{
     const blob=await recOp('get',greetKey(v));
@@ -2772,14 +2803,15 @@ async function playGreeting(voice){
       const url=URL.createObjectURL(blob); const a=new Audio(url); clipAudio=a;
       const av=document.querySelector('.avatar');
       a.onplay=()=>{ if(av)av.classList.add('talking'); };
-      a.onended=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); };
-      a.onerror=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); };
+      a.onended=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); if(thenClip)speakClip(thenClip[0],thenClip[1],thenClip[2]||''); };
+      a.onerror=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); if(thenClip)speakClip(thenClip[0],thenClip[1],thenClip[2]||''); };
       const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{});
       return true;
     }
   }catch(e){}
   stopAudio();
   clipQueue=[{src:'audio/'+L()+'/'+v+'-saludo-01.mp3',text:''}];
+  if(thenClip)clipQueue.push({src:clipPath(thenClip[0],thenClip[1]),text:thenClip[2]||''});
   playClipQueue();
   return false;
 }
@@ -3190,6 +3222,7 @@ async function playCompanionVoice(){
 function submitCompanion(phrase){
   const clean=String(phrase||'').trim().slice(0,240);
   if(!clean){ toast(cpt().need); const ta=document.getElementById('companionText'); if(ta)ta.focus(); return; }
+  if(/\b(crisis|crise|crisi|panico|panic|panique|meltdown|agua|water|bano|toilet|bathroom|pipi|eau|acqua|bagno|toilettes)\b|no puedo mas|nao consigo mais|je n en peux plus|non ce la faccio|casa de banho/.test(normTxt(clean))){ runCommand(clean); return; }
   companionLast=companionReply(clean); learnEvent('cats',companionLast.cat);
   render();
   setTimeout(()=>{ const box=document.querySelector('.companion-answer'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); playCompanionVoice(); },60);
@@ -3524,6 +3557,151 @@ function bindHero(main){
   if(ag)ag.addEventListener('click',()=>{ if(heroLast)heroSay(heroLast.id); });
 }
 
+/* ===== OKAPIZO en casa: frase del dia, comandos con voz y ayuda paso a paso =====
+   Escucha solo cuando la familia toca el microfono (sin escucha permanente),
+   responde con voz humana grabada y hace la accion. Las tareas de casa se
+   guardan solo en este dispositivo, por dia. Sin voz mecanizada. */
+const HOMEHELP_T={
+ es:{title:'OKAPIZO en casa',sub:n=>n?('Pídeme algo, '+n+': te escucho, te respondo con voz y te ayudo paso a paso.'):'Pídeme algo: te escucho, te respondo con voz y te ayudo paso a paso.',phrase:'Frase del día',listen:'🔊 Escuchar',like:'💛 Me gusta',liked:'💛 Guardada en tu corazón',cmdPh:'Di o escribe: OKAPIZO, ayúdame a lavarme las manos',send:'Pedir',mic:'🎙️ Hablar con OKAPIZO',listening:'🔴 Te escucho… di: OKAPIZO, …',noMic:'Este navegador no puede escuchar. Escríbeme el comando, estoy aquí igual 💛',micError:'No pude escucharte. Toca el micrófono otra vez o escribe el comando 💛',note:'Solo escucho cuando tocas el micrófono. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto.',tasks:'Ayuda en casa, paso a paso',done:'✅ ¡Hecho! Siguiente',back:'← Atrás',finish:'🎉 ¡Lo hiciste! Estoy orgulloso de ti',again:'↻ Repetir tarea',step:(a,b)=>'Paso '+a+' de '+b,unknown:'Te escucho. Prueba: «OKAPIZO, frase del día», «quiero calma», «mi rutina» o «ayúdame a recoger».',hello:'¡Hola! Soy OKAPIZO, tu amigo. ¿Qué quieres hacer hoy?',phraseAns:'Esta es tu frase del día. Te la leo con cariño.',calm:'Vamos a Calma, paso a paso. Respira conmigo.',sos:'Te llevo a pedir ayuda ahora. Estoy contigo.',crisis:n=>n?('Estoy aquí, '+n+'. Estás a salvo. Vamos a SOS y Calma, paso a paso. Respira conmigo 💛'):'Estoy aquí. Estás a salvo. Vamos a SOS y Calma, paso a paso. Respira conmigo 💛',voice:'Abro Mi voz para que puedas decir lo que necesitas.',routine:'Miramos tu día paso a paso.',learn:'Vamos a aprender jugando, sin prisa.',talk:'Hablemos con pictogramas.',task:n=>'Vamos juntos: '+n+'. Un paso cada vez, sin prisa.',thanks:'De nada, con todo mi cariño. Estoy aquí para ti.',chips:['🆘 OKAPIZO, estoy en crisis, ayuda','💧 Quiero agua','🚽 Quiero ir al baño','OKAPIZO, frase del día','Quiero calma','Mi rutina','Ayúdame a lavarme las manos','Recoger juguetes','Quiero jugar']},
+ en:{title:'OKAPIZO at home',sub:n=>n?('Ask me something, '+n+': I listen, answer with my voice and help step by step.'):'Ask me something: I listen, answer with my voice and help step by step.',phrase:'Phrase of the day',listen:'🔊 Listen',like:'💛 I like it',liked:'💛 Saved in your heart',cmdPh:'Say or type: OKAPIZO, help me wash my hands',send:'Ask',mic:'🎙️ Talk to OKAPIZO',listening:'🔴 Listening… say: OKAPIZO, …',noMic:'This browser cannot listen. Type your command, I am here anyway 💛',micError:'I could not hear you. Tap the microphone again or type it 💛',note:'I only listen when you tap the microphone. Your voice is not saved in OKAPIZO; your browser may process it into text.',tasks:'Help at home, step by step',done:'✅ Done! Next',back:'← Back',finish:'🎉 You did it! I am proud of you',again:'↻ Repeat task',step:(a,b)=>'Step '+a+' of '+b,unknown:'I hear you. Try: “OKAPIZO, phrase of the day”, “I want calm”, “my routine” or “help me tidy up”.',hello:'Hello! I am OKAPIZO, your friend. What would you like to do today?',phraseAns:'This is your phrase of the day. I will read it with love.',calm:'Let us go to Calm, step by step. Breathe with me.',sos:'I will take you to ask for help now. I am with you.',crisis:n=>n?('I am here, '+n+'. You are safe. Let us go to SOS and Calm, step by step. Breathe with me 💛'):'I am here. You are safe. Let us go to SOS and Calm, step by step. Breathe with me 💛',voice:'Opening My voice so you can say what you need.',routine:'Let us look at your day step by step.',learn:'Let us learn by playing, no rush.',talk:'Let us talk with pictograms.',task:n=>'Together: '+n+'. One step at a time, no rush.',thanks:'You are welcome, with all my love. I am here for you.',chips:['🆘 OKAPIZO, I am in crisis, help','💧 I want water','🚽 I need the toilet','OKAPIZO, phrase of the day','I want calm','My routine','Help me wash my hands','Tidy up toys','I want to play']},
+ pt:{title:'OKAPIZO em casa',sub:n=>n?('Pede-me algo, '+n+': escuto, respondo com voz e ajudo passo a passo.'):'Pede-me algo: escuto, respondo com voz e ajudo passo a passo.',phrase:'Frase do dia',listen:'🔊 Ouvir',like:'💛 Gosto',liked:'💛 Guardada no teu coração',cmdPh:'Diz ou escreve: OKAPIZO, ajuda-me a lavar as mãos',send:'Pedir',mic:'🎙️ Falar com o OKAPIZO',listening:'🔴 A escutar… diz: OKAPIZO, …',noMic:'Este navegador não consegue escutar. Escreve o comando 💛',micError:'Não consegui ouvir. Toca outra vez ou escreve 💛',note:'Só escuto quando tocas no microfone. A tua voz não fica guardada no OKAPIZO.',tasks:'Ajuda em casa, passo a passo',done:'✅ Feito! Seguinte',back:'← Voltar',finish:'🎉 Conseguiste! Estou orgulhoso de ti',again:'↻ Repetir tarefa',step:(a,b)=>'Passo '+a+' de '+b,unknown:'Escuto-te. Tenta: «OKAPIZO, frase do dia», «quero calma» ou «ajuda-me a arrumar».',hello:'Olá! Sou o OKAPIZO, o teu amigo. O que queres fazer hoje?',phraseAns:'Esta é a tua frase do dia.',calm:'Vamos à Calma, passo a passo.',sos:'Levo-te a pedir ajuda agora.',crisis:n=>n?('Estou aqui, '+n+'. Estás a salvo. Vamos ao SOS e à Calma, passo a passo. Respira comigo 💛'):'Estou aqui. Estás a salvo. Vamos ao SOS e à Calma, passo a passo. Respira comigo 💛',voice:'Abro A minha voz.',routine:'Vemos o teu dia passo a passo.',learn:'Vamos aprender a brincar.',talk:'Falemos com pictogramas.',task:n=>'Juntos: '+n+'. Um passo de cada vez.',thanks:'De nada, com carinho.',chips:['🆘 OKAPIZO, estou em crise, ajuda','💧 Quero água','🚽 Quero ir à casa de banho','OKAPIZO, frase do dia','Quero calma','A minha rotina','Ajuda-me a lavar as mãos','Arrumar brinquedos','Quero brincar']},
+ fr:{title:'OKAPIZO à la maison',sub:n=>n?('Demande-moi quelque chose, '+n+' : j’écoute, je réponds avec ma voix et j’aide pas à pas.'):'Demande-moi quelque chose : j’écoute et j’aide pas à pas.',phrase:'Phrase du jour',listen:'🔊 Écouter',like:'💛 J’aime',liked:'💛 Gardée dans ton cœur',cmdPh:'Dis ou écris : OKAPIZO, aide-moi à me laver les mains',send:'Demander',mic:'🎙️ Parler à OKAPIZO',listening:'🔴 J’écoute… dis : OKAPIZO, …',noMic:'Ce navigateur ne peut pas écouter. Écris ta demande 💛',micError:'Je n’ai pas entendu. Réessaie ou écris 💛',note:'J’écoute seulement quand tu touches le micro. Ta voix n’est pas gardée dans OKAPIZO.',tasks:'Aide à la maison, pas à pas',done:'✅ Fait ! Suivant',back:'← Retour',finish:'🎉 Tu as réussi ! Je suis fier de toi',again:'↻ Refaire',step:(a,b)=>'Étape '+a+' sur '+b,unknown:'Je t’écoute. Essaie : « OKAPIZO, phrase du jour », « je veux du calme » ou « aide-moi à ranger ».',hello:'Bonjour ! Je suis OKAPIZO, ton ami. Que veux-tu faire aujourd’hui ?',phraseAns:'Voici ta phrase du jour.',calm:'Allons au Calme, pas à pas.',sos:'Je t’emmène demander de l’aide.',crisis:n=>n?('Je suis là, '+n+'. Tu es en sécurité. Allons au SOS et au Calme, pas à pas. Respire avec moi 💛'):'Je suis là. Tu es en sécurité. Allons au SOS et au Calme, pas à pas. Respire avec moi 💛',voice:'J’ouvre Ma voix.',routine:'Regardons ta journée pas à pas.',learn:'Apprenons en jouant.',talk:'Parlons avec des pictogrammes.',task:n=>'Ensemble : '+n+'. Une étape à la fois.',thanks:'Avec plaisir, de tout cœur.',chips:['🆘 OKAPIZO, je suis en crise, aide-moi','💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','OKAPIZO, phrase du jour','Je veux du calme','Ma routine','Aide-moi à me laver les mains','Ranger les jouets','Je veux jouer']},
+ it:{title:'OKAPIZO a casa',sub:n=>n?('Chiedimi qualcosa, '+n+': ascolto, rispondo con la voce e aiuto passo dopo passo.'):'Chiedimi qualcosa: ascolto e aiuto passo dopo passo.',phrase:'Frase del giorno',listen:'🔊 Ascolta',like:'💛 Mi piace',liked:'💛 Salvata nel tuo cuore',cmdPh:'Di’ o scrivi: OKAPIZO, aiutami a lavarmi le mani',send:'Chiedi',mic:'🎙️ Parla con OKAPIZO',listening:'🔴 Ti ascolto… di’: OKAPIZO, …',noMic:'Questo browser non può ascoltare. Scrivi il comando 💛',micError:'Non ti ho sentito. Riprova o scrivi 💛',note:'Ascolto solo quando tocchi il microfono. La tua voce non viene salvata in OKAPIZO.',tasks:'Aiuto a casa, passo dopo passo',done:'✅ Fatto! Avanti',back:'← Indietro',finish:'🎉 Ce l’hai fatta! Sono orgoglioso di te',again:'↻ Ripeti',step:(a,b)=>'Passo '+a+' di '+b,unknown:'Ti ascolto. Prova: «OKAPIZO, frase del giorno», «voglio calma» o «aiutami a riordinare».',hello:'Ciao! Sono OKAPIZO, il tuo amico. Cosa vuoi fare oggi?',phraseAns:'Questa è la tua frase del giorno.',calm:'Andiamo in Calma, passo dopo passo.',sos:'Ti porto a chiedere aiuto ora.',crisis:n=>n?('Sono qui, '+n+'. Sei al sicuro. Andiamo a SOS e Calma, passo dopo passo. Respira con me 💛'):'Sono qui. Sei al sicuro. Andiamo a SOS e Calma, passo dopo passo. Respira con me 💛',voice:'Apro La mia voce.',routine:'Guardiamo la tua giornata passo dopo passo.',learn:'Impariamo giocando.',talk:'Parliamo con i pittogrammi.',task:n=>'Insieme: '+n+'. Un passo alla volta.',thanks:'Prego, con affetto.',chips:['🆘 OKAPIZO, sono in crisi, aiuto','💧 Voglio acqua','🚽 Voglio andare in bagno','OKAPIZO, frase del giorno','Voglio calma','La mia routine','Aiutami a lavarmi le mani','Riordinare i giochi','Voglio giocare']}
+};
+const HOME_TASKS=[
+ {id:'agua',emo:'💧',say:6,keys:['agua','water','sed','thirsty','sede','soif','sete','beber','drink','eau','acqua','bere','boire'],name:{es:'Quiero agua',en:'I want water',pt:'Quero água',fr:'Je veux de l’eau',it:'Voglio acqua'},steps:{es:['Vamos a por agua 💧','Elige tu vaso 🥛','Sirve despacio, con ayuda si la necesitas','Bebe a sorbitos, sin prisa 🌿'],en:['Let us get water 💧','Choose your cup 🥛','Pour slowly, with help if you need it','Drink in small sips, no rush 🌿'],pt:['Vamos buscar água 💧','Escolhe o teu copo 🥛','Serve devagar, com ajuda se precisares','Bebe aos golinhos, sem pressa 🌿'],fr:['Allons chercher de l’eau 💧','Choisis ton verre 🥛','Verse doucement, avec aide si besoin','Bois à petites gorgées, sans hâte 🌿'],it:['Andiamo a prendere l’acqua 💧','Scegli il tuo bicchiere 🥛','Versa piano, con aiuto se serve','Bevi a piccoli sorsi, senza fretta 🌿']}},
+ {id:'bano',emo:'🚽',say:14,keys:['bano','toilet','bathroom','pipi','caca','wc','toilettes','bagno','casa de banho','servicio'],name:{es:'Quiero ir al baño',en:'I need the toilet',pt:'Quero ir à casa de banho',fr:'Je veux aller aux toilettes',it:'Voglio andare in bagno'},steps:{es:['Vamos al baño 🚽','Baja tu ropa, con ayuda si la necesitas','Siéntate y espera con calma 🌿','Límpiate, sube tu ropa y tira de la cadena','Lávate las manos 🧼'],en:['Let us go to the toilet 🚽','Pull your clothes down, with help if you need it','Sit and wait calmly 🌿','Wipe, pull your clothes up and flush','Wash your hands 🧼'],pt:['Vamos à casa de banho 🚽','Baixa a roupa, com ajuda se precisares','Senta-te e espera com calma 🌿','Limpa-te, sobe a roupa e puxa o autoclismo','Lava as mãos 🧼'],fr:['Allons aux toilettes 🚽','Baisse tes vêtements, avec aide si besoin','Assieds-toi et attends calmement 🌿','Essuie-toi, remonte tes vêtements et tire la chasse','Lave-toi les mains 🧼'],it:['Andiamo in bagno 🚽','Abbassa i vestiti, con aiuto se serve','Siediti e aspetta con calma 🌿','Pulisciti, tira su i vestiti e scarica','Lavati le mani 🧼']}},
+ {id:'manos',emo:'🧼',keys:['mano','hand','mao','main','mani','lavar','wash','laver','lavare'],name:{es:'Lavarse las manos',en:'Wash hands',pt:'Lavar as mãos',fr:'Se laver les mains',it:'Lavarsi le mani'},steps:{es:['Abre el agua 💧','Pon jabón 🧼','Frota contando hasta 10 🔟','Enjuaga y seca 🌿'],en:['Turn on the water 💧','Add soap 🧼','Rub and count to 10 🔟','Rinse and dry 🌿'],pt:['Abre a água 💧','Põe sabão 🧼','Esfrega até 10 🔟','Enxagua e seca 🌿'],fr:['Ouvre l’eau 💧','Mets du savon 🧼','Frotte jusqu’à 10 🔟','Rince et sèche 🌿'],it:['Apri l’acqua 💧','Metti il sapone 🧼','Strofina fino a 10 🔟','Risciacqua e asciuga 🌿']}},
+ {id:'dientes',emo:'🪥',keys:['diente','tooth','teeth','dente','dent','denti','cepill','brush','brosser','spazzol'],name:{es:'Cepillarse los dientes',en:'Brush teeth',pt:'Escovar os dentes',fr:'Se brosser les dents',it:'Lavarsi i denti'},steps:{es:['Pon pasta en el cepillo 🪥','Cepilla arriba y abajo','Cepilla a los lados','Enjuaga y sonríe 😁'],en:['Put toothpaste on 🪥','Brush up and down','Brush the sides','Rinse and smile 😁'],pt:['Põe pasta 🪥','Escova cima e baixo','Escova os lados','Enxagua e sorri 😁'],fr:['Mets du dentifrice 🪥','Brosse haut et bas','Brosse les côtés','Rince et souris 😁'],it:['Metti il dentifricio 🪥','Spazzola su e giù','Spazzola i lati','Risciacqua e sorridi 😁']}},
+ {id:'vestirse',emo:'👕',keys:['vestir','ropa','dress','clothes','roupa','habiller','vetement','vestire','vestiti'],name:{es:'Vestirse',en:'Get dressed',pt:'Vestir-se',fr:'S’habiller',it:'Vestirsi'},steps:{es:['Elige tu ropa 👕','Ponte la parte de arriba','Ponte la parte de abajo','Zapatos y listo 👟'],en:['Choose your clothes 👕','Put on your top','Put on your bottoms','Shoes and done 👟'],pt:['Escolhe a roupa 👕','Veste a parte de cima','Veste a parte de baixo','Sapatos e pronto 👟'],fr:['Choisis tes vêtements 👕','Mets le haut','Mets le bas','Chaussures, terminé 👟'],it:['Scegli i vestiti 👕','Metti la parte sopra','Metti la parte sotto','Scarpe e fatto 👟']}},
+ {id:'recoger',emo:'🧸',keys:['recoger','ordenar','juguete','tidy','clean','toy','arrumar','brinquedo','ranger','jouet','riordinare','giochi'],name:{es:'Recoger juguetes',en:'Tidy up toys',pt:'Arrumar brinquedos',fr:'Ranger les jouets',it:'Riordinare i giochi'},steps:{es:['Elige una caja 📦','Guarda 5 juguetes 🧸','Guarda otros 5','Mira: ¡qué bonito! ✨'],en:['Choose a box 📦','Put away 5 toys 🧸','Put away 5 more','Look: how nice! ✨'],pt:['Escolhe uma caixa 📦','Guarda 5 brinquedos 🧸','Guarda mais 5','Olha: que bonito! ✨'],fr:['Choisis une boîte 📦','Range 5 jouets 🧸','Range-en 5 autres','Regarde : c’est beau ! ✨'],it:['Scegli una scatola 📦','Metti via 5 giochi 🧸','Metti via altri 5','Guarda: che bello! ✨']}},
+ {id:'mesa',emo:'🍽️',keys:['mesa','table','tavola','poner la mesa','set the table'],name:{es:'Poner la mesa',en:'Set the table',pt:'Pôr a mesa',fr:'Mettre la table',it:'Apparecchiare'},steps:{es:['Pon los platos 🍽️','Pon los vasos 🥛','Pon los cubiertos 🍴','Siéntate con calma 🌿'],en:['Put the plates 🍽️','Put the glasses 🥛','Put the cutlery 🍴','Sit down calmly 🌿'],pt:['Põe os pratos 🍽️','Põe os copos 🥛','Põe os talheres 🍴','Senta-te com calma 🌿'],fr:['Mets les assiettes 🍽️','Mets les verres 🥛','Mets les couverts 🍴','Assieds-toi calmement 🌿'],it:['Metti i piatti 🍽️','Metti i bicchieri 🥛','Metti le posate 🍴','Siediti con calma 🌿']}},
+ {id:'dormir',emo:'🌙',keys:['dormir','cama','sleep','bed','sono','dormir','coucher','dormire','letto'],name:{es:'Ir a dormir',en:'Go to sleep',pt:'Ir dormir',fr:'Aller dormir',it:'Andare a dormire'},steps:{es:['Ponte el pijama 🌙','Lávate los dientes 🪥','Elige un cuento 📖','Luz suave y a descansar 💛'],en:['Put on pyjamas 🌙','Brush your teeth 🪥','Choose a story 📖','Soft light and rest 💛'],pt:['Veste o pijama 🌙','Escova os dentes 🪥','Escolhe uma história 📖','Luz suave e descansar 💛'],fr:['Mets ton pyjama 🌙','Brosse tes dents 🪥','Choisis une histoire 📖','Lumière douce et repos 💛'],it:['Metti il pigiama 🌙','Lavati i denti 🪥','Scegli una storia 📖','Luce dolce e riposo 💛']}}
+];
+let homeTask=null, homeAnswer='', homeRec=null;
+function hht(){ return HOMEHELP_T[L()]||HOMEHELP_T.es; }
+function homeState(){ if(!S.homeHelp||typeof S.homeHelp!=='object')S.homeHelp={progress:{},phraseLiked:''}; if(!S.homeHelp.progress)S.homeHelp.progress={}; return S.homeHelp; }
+function homeKey(id){ return new Date().toISOString().slice(0,10)+':'+id; }
+function homeProgress(id){ return Math.max(0,+homeState().progress[homeKey(id)]||0); }
+function homeTaskById(id){ return HOME_TASKS.find(x=>x.id===id); }
+function homeHelpHTML(){
+  const q=hht(), name=regName()||S.profile.childName||S.profile.name||'';
+  const liked=homeState().phraseLiked===new Date().toISOString().slice(0,10)+':'+phraseIndex();
+  let h='<section class="homecard" aria-label="'+esc(q.title)+'">'
+    +'<div class="home-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>🏠 '+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
+    +'<div class="phrasebox"><small>💛 '+esc(q.phrase)+'</small><p>'+esc(phraseOfDay())+'</p>'
+    +'<div class="row"><button type="button" id="homePhraseListen">'+esc(q.listen)+'</button>'
+    +'<button type="button" class="soft'+(liked?' on':'')+'" id="homePhraseLike" aria-pressed="'+liked+'">'+esc(liked?q.liked:q.like)+'</button></div></div>'
+    +'<form class="cmdrow" id="cmdForm"><input id="cmdText" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="'+esc(q.cmdPh)+'" aria-label="'+esc(q.cmdPh)+'"><button type="submit">'+esc(q.send)+'</button></form>'
+    +'<button type="button" class="cmdmic" id="cmdMic" aria-pressed="false">'+esc(q.mic)+'</button>'
+    +'<div class="cmdchips">'+q.chips.map(c=>'<button type="button" data-cmd="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
+    +'<div class="cmdanswer'+(homeAnswer?' show':'')+'" id="cmdAnswer" aria-live="polite">'+esc(homeAnswer)+'</div>'
+    +'<p class="homenote">'+esc(q.note)+'</p>'
+    +'<h3 style="margin:16px 0 0;color:#0b1f33">🧸 '+esc(q.tasks)+'</h3>'
+    +'<div class="hometasks">'+HOME_TASKS.map(task=>{ const done=homeProgress(task.id)>=task.steps.es.length;
+      return '<button type="button" class="hometask'+(done?' done':'')+'" data-hometask="'+task.id+'"><span class="emo" aria-hidden="true">'+task.emo+'</span>'+esc(task.name[L()]||task.name.es)+(done?' ✅':'')+'</button>'; }).join('')+'</div>';
+  if(homeTask){
+    const task=homeTaskById(homeTask);
+    if(task){
+      const steps=task.steps[L()]||task.steps.es, idx=Math.min(homeProgress(task.id),steps.length);
+      h+='<div class="taskbox" id="taskBox"><div class="emo" aria-hidden="true">'+task.emo+'</div><h4>'+esc(task.name[L()]||task.name.es)+'</h4>'
+        +'<div class="taskbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+steps.length+'" aria-valuenow="'+idx+'"><i style="width:'+Math.round(idx/steps.length*100)+'%"></i></div>'
+        +(idx>=steps.length
+          ? '<p class="step">'+esc(q.finish)+'</p><div class="row"><button type="button" id="taskAgain">'+esc(q.again)+'</button><button type="button" class="main" id="taskClose">💛 OKAPIZO</button></div>'
+          : '<p class="step"><small>'+esc(q.step(idx+1,steps.length))+'</small><br>'+esc(steps[idx])+'</p><div class="row"><button type="button" id="taskBack"'+(idx===0?' disabled':'')+'>'+esc(q.back)+'</button><button type="button" class="main" id="taskDone">'+esc(q.done)+'</button></div>')
+        +'</div>';
+    }
+  }
+  return h+'</section>';
+}
+function homeSay(text,clip){
+  homeAnswer=text;
+  const box=document.getElementById('cmdAnswer');
+  if(box){ box.textContent=text; box.classList.add('show'); }
+  if(clip) speakClip(clip[0],clip[1],text);
+}
+function runCommand(raw){
+  const q=hht(), name=regName()||S.profile.childName||S.profile.name||'';
+  const txt=normTxt(raw).replace(/\bokapizo\b/g,' ').replace(/\s+/g,' ').trim();
+  if(!txt){ homeSay(q.unknown,['frase',2]); return; }
+  if(/\b(crisis|crise|crisi|panico|panic|panique|meltdown)\b|no puedo mas|nao consigo mais|je n en peux plus|non ce la faccio/.test(txt)){
+    homeAnswer=q.crisis(name);
+    go('sos'); sosSel='generic'; sosText=String(raw||'').trim().slice(0,160); render(); window.scrollTo(0,0);
+    if(navigator.vibrate){ try{ navigator.vibrate(60); }catch(e){} }
+    playGreeting(null,['calma',0,homeAnswer]);
+    return;
+  }
+  const task=HOME_TASKS.find(x=>x.keys.some(k=>txt.includes(normTxt(k))));
+  if(task){ homeTask=task.id; homeAnswer=q.task(task.name[L()]||task.name.es); learnEvent('cats','routine'); render();
+    setTimeout(()=>{ const b=document.getElementById('taskBox'); if(b)b.scrollIntoView({block:'center',behavior:'smooth'}); if(task.say!=null)speakMivozClip(task.say); else speakClip('extra',5,homeAnswer); },60); return; }
+  if(/frase|phrase|frase do dia|phrase du jour/.test(txt)){ homeSay(q.phraseAns+' «'+phraseOfDay()+'»',['frase',phraseIndex()]); return; }
+  if(/calma|calm|respir|ruido|noise|bruit|rumore/.test(txt)){ homeSay(q.calm,['calma',0]); setTimeout(()=>go('calma'),900); return; }
+  if(/ayuda|help|ajuda|aide|aiuto|sos|dolor|pain|dor|douleur|dolore/.test(txt)){ homeSay(q.sos,['calma',1]); setTimeout(()=>go('sos'),900); return; }
+  if(/rutina|routine|rotina|dia|day|journee|giornata|hoy|today/.test(txt)){ homeSay(q.routine,['extra',5]); setTimeout(()=>go('rutinas'),900); return; }
+  if(/jugar|juego|play|game|brincar|jouer|giocare|aprender|learn|apprendre|imparare/.test(txt)){ homeSay(q.learn,['extra',3]); setTimeout(()=>go('aprender'),900); return; }
+  if(/agua|water|comer|eat|bano|toilet|voz|voice|falar|parler|parlare|hablar|talk/.test(txt)){ homeSay(q.voice,['extra',0]); setTimeout(()=>go('mivoz'),900); return; }
+  if(/gracias|thank|obrigad|merci|grazie/.test(txt)){ homeSay(q.thanks,['frase',1]); return; }
+  if(/hola|hello|ola|bonjour|ciao|buenas/.test(txt)){ homeSay(name?q.hello.replace('OKAPIZO','OKAPIZO, '+name):q.hello,['saludo',0]); return; }
+  homeSay(q.unknown,['frase',2]);
+}
+function bindHomeHelp(main){
+  const q=hht();
+  const listen=document.getElementById('homePhraseListen');
+  if(listen)listen.addEventListener('click',()=>speakClip('frase',phraseIndex(),phraseOfDay()));
+  const like=document.getElementById('homePhraseLike');
+  if(like)like.addEventListener('click',()=>{
+    const key=new Date().toISOString().slice(0,10)+':'+phraseIndex();
+    homeState().phraseLiked=homeState().phraseLiked===key?'':key; save(); render();
+    if(homeState().phraseLiked)speakClip('frase',1,q.liked);
+  });
+  const form=document.getElementById('cmdForm');
+  if(form)form.addEventListener('submit',e=>{ e.preventDefault(); const inp=document.getElementById('cmdText'); runCommand(inp?inp.value:''); });
+  main.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.cmd)));
+  const mic=document.getElementById('cmdMic');
+  if(mic)mic.addEventListener('click',()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ homeSay(q.noMic,null); const inp=document.getElementById('cmdText'); if(inp)inp.focus(); return; }
+    if(homeRec){ try{homeRec.stop();}catch(e){} return; }
+    try{
+      const rec=new SR(); homeRec=rec;
+      rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
+      rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+      let finalText='';
+      rec.onstart=()=>{ mic.classList.add('listening'); mic.setAttribute('aria-pressed','true'); mic.textContent=q.listening; };
+      rec.onresult=e=>{ let interim='';
+        for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal)finalText+=t; else interim+=t; }
+        const inp=document.getElementById('cmdText'); if(inp)inp.value=(finalText||interim).trim().slice(0,160);
+      };
+      rec.onerror=()=>homeSay(q.micError,null);
+      rec.onend=()=>{ homeRec=null; mic.classList.remove('listening'); mic.setAttribute('aria-pressed','false'); mic.textContent=q.mic;
+        const heard=(finalText||'').trim(); if(heard)runCommand(heard); };
+      rec.start();
+    }catch(e){ homeRec=null; homeSay(q.micError,null); }
+  });
+  main.querySelectorAll('[data-hometask]').forEach(b=>b.addEventListener('click',()=>{
+    homeTask=b.dataset.hometask; const task=homeTaskById(homeTask);
+    homeAnswer=q.task(task.name[L()]||task.name.es); render();
+    setTimeout(()=>{ const box=document.getElementById('taskBox'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); if(task.say!=null)speakMivozClip(task.say); else speakClip('extra',5,homeAnswer); },60);
+  }));
+  const done=document.getElementById('taskDone');
+  if(done)done.addEventListener('click',()=>{
+    const task=homeTaskById(homeTask); if(!task)return;
+    const steps=task.steps[L()]||task.steps.es, next=Math.min(steps.length,homeProgress(task.id)+1);
+    homeState().progress[homeKey(task.id)]=next; save(); render();
+    setTimeout(()=>{ const box=document.getElementById('taskBox'); if(box)box.scrollIntoView({block:'center'});
+      speakClip(next>=steps.length?'frase':'extra',next>=steps.length?0:5,next>=steps.length?q.finish:steps[next]); },60);
+  });
+  const back=document.getElementById('taskBack');
+  if(back)back.addEventListener('click',()=>{ const task=homeTaskById(homeTask); if(!task)return;
+    homeState().progress[homeKey(task.id)]=Math.max(0,homeProgress(task.id)-1); save(); render(); });
+  const again=document.getElementById('taskAgain');
+  if(again)again.addEventListener('click',()=>{ const task=homeTaskById(homeTask); if(!task)return;
+    homeState().progress[homeKey(task.id)]=0; save(); render(); });
+  const close=document.getElementById('taskClose');
+  if(close)close.addEventListener('click',()=>{ homeTask=null; render(); });
+}
+
+
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
   const h=ht();
@@ -3542,6 +3720,7 @@ function pageInicio(){
     + homeVoiceHTML()
     + registerHTML()
     + companionHTML()
+    + homeHelpHTML()
     + learnHTML()
     + installCardHTML()
     + onboardHTML()
@@ -5473,6 +5652,7 @@ function bindPage(main){
   bindGreet(main);
   bindAvatars(main);
   bindCompanion(main);
+  bindHomeHelp(main);
   on('regCancel','click', ()=>{ regOpen=false; render(); });
   main.querySelectorAll('[data-regtype]').forEach(b=>b.addEventListener('click', ()=>{
     regType=b.dataset.regtype;
