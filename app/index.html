@@ -10144,6 +10144,18 @@ recoverProfileName();
 .ok-consent a{color:#0b5fff;font-weight:800}
 .ok-consent.need label{border-color:#e5a3a3;background:#fff8f8}
 .ok-welcome .ok-lock-emergency{margin-top:12px}
+.ok-intro{text-align:left;display:grid;gap:10px;margin:16px 0 4px}
+.ok-intro section{background:#fff;border:1px solid #e8dfcf;border-radius:20px;padding:15px 16px}
+.ok-intro section.mission{background:linear-gradient(120deg,#fff8e7,#fffefa 75%);border-color:#ecd9a8}
+.ok-intro section.vision{background:linear-gradient(120deg,#eaf4fc,#fffefa 75%);border-color:#c4ddef}
+.ok-intro section.goals{background:linear-gradient(120deg,#eef6ee,#fffefa 75%);border-color:#c8dfcc}
+.ok-intro h3{margin:0 0 5px;color:#0b3556;font-size:1.12rem}
+.ok-intro p{margin:0;color:#33475c;line-height:1.55;font-size:1.02rem}
+.ok-intro ul{margin:2px 0 0;padding-left:22px;color:#33475c;line-height:1.55;font-size:1.02rem}
+.ok-intro li{margin:3px 0}
+.ok-intro-next{width:100%;min-height:62px;margin-top:14px;font-size:1.08rem;border-radius:18px}
+.ok-intro-again{width:100%;margin-top:10px;background:none;border:none;color:#0b5fff;font:inherit;font-weight:850;cursor:pointer;padding:8px}
+
 @media (prefers-reduced-motion:reduce){.ok-welcome-hero img,.ok-welcome-hero .ok-mood-badge{animation:none!important}}
 @media(max-width:420px){.ok-auth-card{padding:18px}.ok-auth-actions{grid-template-columns:1fr}.ok-pattern{grid-template-columns:repeat(3,68px);gap:12px}.ok-pattern button{width:68px;height:68px}}
 </style>
@@ -10311,6 +10323,7 @@ function openPanel(msg,kind){
     (hasCred(a)?row('okAuthRemove','🛡️',t('remove'),t('removeSub')):'')+
     '</div>'+
     '<label class="ok-auth-toggle"><input type="checkbox" id="okLockOnOpen" '+(a.lockOnOpen!==false&&hasCred(a)?'checked':'')+' '+(hasCred(a)?'':'disabled')+'><span><b>'+esc(t('lockOnOpen'))+'</b><small>'+esc(t('lockOnOpenSub'))+'</small></span></label>'+
+    (hasCred(a)?'':'<button type="button" class="ok-intro-again" id="okAuthIntro">'+esc(introT('again'))+'</button>')+
     (hasCred(a)?'':consentHTML())+
     '<p class="ok-auth-note">'+esc(t('protected'))+'<br>'+esc(t('emergency'))+'</p>'+
     '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okAuthBack">'+esc(t('back'))+'</button><button type="button" class="ok-auth-btn primary" id="okAuthDone">'+esc(t('openSession'))+'</button></div></div>';
@@ -10319,6 +10332,7 @@ function openPanel(msg,kind){
   var gc=document.getElementById('okGuardianChange');if(gc)gc.onclick=function(){guardChange('guardian',guardianFlow);};
   var uc=document.getElementById('okUsageClear');if(uc)uc.onclick=function(){guardChange('usage',function(){var x=load();x.usage=[];save(x);openPanel(t('saved'));});};
   document.getElementById('okAuthBack').onclick=closePanel;
+  var ai=document.getElementById('okAuthIntro');if(ai)ai.onclick=function(){showIntro();};
   document.getElementById('okAuthDone').onclick=function(){if(hasCred(a)&&!unlocked()){closePanel();showLock();}else closePanel();};
   document.getElementById('okAuthGoogle').onclick=function(){if(!hasCred(a)&&!consentOK())return;googleFlow();};
   document.getElementById('okAuthFacebook').onclick=function(){if(!hasCred(a)&&!consentOK())return;facebookFlow();};
@@ -10568,8 +10582,47 @@ function facebookFlow(){
    nunca se bloquean y se puede entrar sin sesión. */
 function welcomeSeen(){try{return localStorage.getItem('okapizo:welcome-seen')==='1';}catch(e){return false;}}
 function markWelcomeSeen(){try{localStorage.setItem('okapizo:welcome-seen','1');}catch(e){}}
+
+/* Antes de crear sesión o ingresar: qué es OKAPIZO, para qué fue
+   creada, misión, visión y objetivos, en lenguaje sencillo.
+   Es el primer paso de la bienvenida; SOS y Calma nunca se bloquean. */
+var INTRO={
+ es:{title:'Conoce OKAPIZO antes de entrar',whatT:'¿Qué es OKAPIZO?',what:'OKAPIZO es tu amigo guardián: una app gratuita y tranquila que ayuda a niños, jóvenes y adultos a comunicarse con voz, dibujos y chat, a calmarse en momentos difíciles y a organizar el día en familia.',whyT:'¿Para qué fue creada?',why:'Nació de una familia que vive el TEA, para que nadie se sienta solo cuando faltan las palabras. Sirve en casa, en el colegio y con especialistas, a todas las edades. Acompaña con amor: no diagnostica ni sustituye a profesionales.',missionT:'💛 Nuestra misión',mission:'Que cada persona pueda decir lo que siente y necesita, y que cada familia tenga ayuda clara y con calma, todos los días.',visionT:'🌟 Nuestra visión',vision:'Un mundo donde ser diferente sea ser único: donde cada niño y cada familia sean entendidos, incluidos y acompañados.',goalsT:'🎯 Nuestros objetivos',goals:['Comunicar: voz, dibujos y chat para decirlo todo.','Calmar y proteger: SOS, calma y rutinas seguras.','Crecer: aprender jugando, a su ritmo.','Apoyar a la familia: perfil, comidas y plan del día.','Unir: una comunidad de familias que se ayudan.'],next:'Ahora sí: crear sesión o ingresar →',again:'💛 Conocer OKAPIZO: qué es, misión y visión'},
+ en:{title:'Meet OKAPIZO before entering',whatT:'What is OKAPIZO?',what:'OKAPIZO is your guardian friend: a free, calm app that helps children, young people and adults communicate with voice, pictures and chat, calm down in hard moments and organise the day as a family.',whyT:'Why was it created?',why:'It was born from a family living with autism, so nobody feels alone when words are missing. It helps at home, at school and with specialists, at every age. It supports with love: it does not diagnose or replace professionals.',missionT:'💛 Our mission',mission:'That every person can say what they feel and need, and every family has clear, calm help, every day.',visionT:'🌟 Our vision',vision:'A world where being different means being unique: where every child and every family are understood, included and supported.',goalsT:'🎯 Our goals',goals:['Communicate: voice, pictures and chat to say everything.','Calm and protect: SOS, calm and safe routines.','Grow: learn by playing, at their own pace.','Support the family: profile, meals and daily plan.','Bring together: a community of families helping each other.'],next:'Now: create a session or sign in →',again:'💛 Meet OKAPIZO: what it is, mission and vision'},
+ pt:{title:'Conhece o OKAPIZO antes de entrar',whatT:'O que é o OKAPIZO?',what:'O OKAPIZO é o teu amigo guardião: uma app gratuita e tranquila que ajuda crianças, jovens e adultos a comunicar com voz, desenhos e chat, a acalmar em momentos difíceis e a organizar o dia em família.',whyT:'Para que foi criada?',why:'Nasceu de uma família que vive o autismo, para ninguém se sentir sozinho quando faltam as palavras. Serve em casa, na escola e com especialistas, em todas as idades. Acompanha com amor: não diagnostica nem substitui profissionais.',missionT:'💛 A nossa missão',mission:'Que cada pessoa possa dizer o que sente e precisa, e que cada família tenha ajuda clara e com calma, todos os dias.',visionT:'🌟 A nossa visão',vision:'Um mundo onde ser diferente é ser único: onde cada criança e cada família são entendidas, incluídas e acompanhadas.',goalsT:'🎯 Os nossos objetivos',goals:['Comunicar: voz, desenhos e chat para dizer tudo.','Acalmar e proteger: SOS, calma e rotinas seguras.','Crescer: aprender a brincar, ao seu ritmo.','Apoiar a família: perfil, refeições e plano do dia.','Unir: uma comunidade de famílias que se ajudam.'],next:'Agora sim: criar sessão ou entrar →',again:'💛 Conhecer o OKAPIZO: o que é, missão e visão'},
+ fr:{title:'Découvre OKAPIZO avant d’entrer',whatT:'Qu’est-ce qu’OKAPIZO ?',what:'OKAPIZO est ton ami gardien : une app gratuite et tranquille qui aide enfants, jeunes et adultes à communiquer par la voix, les images et le chat, à se calmer dans les moments difficiles et à organiser la journée en famille.',whyT:'Pourquoi a-t-elle été créée ?',why:'Elle est née d’une famille qui vit l’autisme, pour que personne ne se sente seul quand les mots manquent. Elle sert à la maison, à l’école et avec les spécialistes, à tout âge. Elle accompagne avec amour : elle ne diagnostique pas et ne remplace pas les professionnels.',missionT:'💛 Notre mission',mission:'Que chaque personne puisse dire ce qu’elle ressent et ce dont elle a besoin, et que chaque famille ait une aide claire et calme, chaque jour.',visionT:'🌟 Notre vision',vision:'Un monde où être différent, c’est être unique : où chaque enfant et chaque famille sont compris, inclus et accompagnés.',goalsT:'🎯 Nos objectifs',goals:['Communiquer : voix, images et chat pour tout dire.','Calmer et protéger : SOS, calme et routines sûres.','Grandir : apprendre en jouant, à son rythme.','Soutenir la famille : profil, repas et plan du jour.','Rassembler : une communauté de familles qui s’entraident.'],next:'Maintenant : créer une session ou entrer →',again:'💛 Découvrir OKAPIZO : ce que c’est, mission et vision'},
+ it:{title:'Conosci OKAPIZO prima di entrare',whatT:'Che cos’è OKAPIZO?',what:'OKAPIZO è il tuo amico guardiano: un’app gratuita e tranquilla che aiuta bambini, giovani e adulti a comunicare con voce, disegni e chat, a calmarsi nei momenti difficili e a organizzare la giornata in famiglia.',whyT:'Per cosa è stata creata?',why:'È nata da una famiglia che vive l’autismo, perché nessuno si senta solo quando mancano le parole. Serve a casa, a scuola e con gli specialisti, a ogni età. Accompagna con amore: non diagnostica né sostituisce i professionisti.',missionT:'💛 La nostra missione',mission:'Che ogni persona possa dire ciò che sente e di cui ha bisogno, e che ogni famiglia abbia un aiuto chiaro e calmo, ogni giorno.',visionT:'🌟 La nostra visione',vision:'Un mondo dove essere diversi significa essere unici: dove ogni bambino e ogni famiglia sono capiti, inclusi e accompagnati.',goalsT:'🎯 I nostri obiettivi',goals:['Comunicare: voce, disegni e chat per dire tutto.','Calmare e proteggere: SOS, calma e routine sicure.','Crescere: imparare giocando, al proprio ritmo.','Sostenere la famiglia: profilo, pasti e piano del giorno.','Unire: una comunità di famiglie che si aiutano.'],next:'Ora sì: crea la sessione o entra →',again:'💛 Conoscere OKAPIZO: cos’è, missione e visione'}};
+function introT(k){return (INTRO[lang()]&&INTRO[lang()][k])||INTRO.es[k]||k;}
+function introHTML(){
+  return '<div class="ok-intro">'
+    +'<section><h3>'+esc(introT('whatT'))+'</h3><p>'+esc(introT('what'))+'</p></section>'
+    +'<section><h3>'+esc(introT('whyT'))+'</h3><p>'+esc(introT('why'))+'</p></section>'
+    +'<section class="mission"><h3>'+esc(introT('missionT'))+'</h3><p>'+esc(introT('mission'))+'</p></section>'
+    +'<section class="vision"><h3>'+esc(introT('visionT'))+'</h3><p>'+esc(introT('vision'))+'</p></section>'
+    +'<section class="goals"><h3>'+esc(introT('goalsT'))+'</h3><ul>'+introT('goals').map(function(g){return '<li>'+esc(g)+'</li>';}).join('')+'</ul></section></div>';
+}
+function showIntro(){
+  overlay.classList.add('open');
+  overlay.innerHTML='<div class="ok-auth-card ok-welcome">'
+    +'<div class="ok-welcome-hero"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">👋</span></div>'
+    +'<h2>OKAPIZO</h2><p class="tag">'+esc(introT('title'))+'</p>'
+    +introHTML()
+    +'<button type="button" class="ok-auth-btn primary ok-intro-next" id="okIntroNext">'+esc(introT('next'))+'</button>'
+    +'<button type="button" class="ok-auth-btn ok-welcome-skip" id="okIntroSkip">'+esc(wt('skip'))+'</button>'
+    +'<div class="ok-lock-emergency"><button type="button" class="sos" id="okIntroSos">🆘 SOS</button><button type="button" class="calm" id="okIntroCalm">🌿 Calma</button></div>'
+    +'<p class="ok-auth-note">'+esc(t('emergency'))+'</p></div>';
+  document.getElementById('okIntroNext').onclick=function(){showWelcomeOptions();};
+  document.getElementById('okIntroSkip').onclick=function(){markWelcomeSeen();closePanel();};
+  document.getElementById('okIntroSos').onclick=function(){markWelcomeSeen();closePanel();try{if(typeof go==='function')go('sos');}catch(e){location.hash='#sos';}};
+  document.getElementById('okIntroCalm').onclick=function(){markWelcomeSeen();closePanel();try{if(typeof go==='function')go('calma');}catch(e){location.hash='#calma';}};
+  overlay.scrollTop=0;
+}
+
 function showWelcome(){
   if(hasCred()||welcomeSeen())return;
+  showIntro();
+}
+function showWelcomeOptions(){
   overlay.classList.add('open');
   overlay.innerHTML='<div class="ok-auth-card ok-welcome">'
     +'<div class="ok-welcome-hero"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">👋</span></div>'
@@ -10587,7 +10640,8 @@ function showWelcome(){
     +consentHTML()
     +'<button type="button" class="ok-auth-btn ok-welcome-skip" id="okWelcomeSkip">'+esc(wt('skip'))+'</button>'
     +'<div class="ok-lock-emergency"><button type="button" class="sos" id="okWelcomeSos">🆘 SOS</button><button type="button" class="calm" id="okWelcomeCalm">🌿 Calma</button></div>'
-    +'<p class="ok-auth-note">'+esc(t('protected'))+'<br>'+esc(t('emergency'))+'</p></div>';
+    +'<p class="ok-auth-note">'+esc(t('protected'))+'<br>'+esc(t('emergency'))+'</p>'
+    +'<button type="button" class="ok-intro-again" id="okWelcomeIntro">'+esc(introT('again'))+'</button></div>';
   overlay.querySelector('#okWelcomeGoogle .ico').classList.add('g');
   overlay.querySelector('#okWelcomeFacebook .ico').classList.add('f');
   bindRoles(overlay);
@@ -10602,6 +10656,7 @@ function showWelcome(){
   document.getElementById('okWelcomeEmail').onclick=function(){if(!consentOK())return;markWelcomeSeen();emailFlow();};
   document.getElementById('okWelcomePin').onclick=function(){if(!consentOK())return;markWelcomeSeen();pinFlow();};
   document.getElementById('okWelcomeSkip').onclick=function(){markWelcomeSeen();closePanel();};
+  document.getElementById('okWelcomeIntro').onclick=function(){showIntro();};
   document.getElementById('okWelcomeSos').onclick=function(){markWelcomeSeen();closePanel();try{if(typeof go==='function')go('sos');}catch(e){location.hash='#sos';}};
   document.getElementById('okWelcomeCalm').onclick=function(){markWelcomeSeen();closePanel();try{if(typeof go==='function')go('calma');}catch(e){location.hash='#calma';}};
   overlay.scrollTop=0;
@@ -10656,7 +10711,7 @@ function addDrawerButton(){
   });
   reg.parentNode.insertBefore(b,reg.nextSibling);refreshDrawer();
 }
-window.OKAPIZO_AUTH={open:openPanel,welcome:showWelcome,facebook:facebookFlow,email:emailFlow,closeSession:closeSession,showLock:showLock,isUnlocked:unlocked,hasCredential:function(){return hasCred();},guardian:function(){return guardianOf();},usage:function(){return usageStats(load());},logUsage:logUsage};
+window.OKAPIZO_AUTH={open:openPanel,welcome:showWelcome,intro:showIntro,facebook:facebookFlow,email:emailFlow,closeSession:closeSession,showLock:showLock,isUnlocked:unlocked,hasCredential:function(){return hasCred();},guardian:function(){return guardianOf();},usage:function(){return usageStats(load());},logUsage:logUsage};
 try{
   var lastSeenPage=document.body&&document.body.dataset?document.body.dataset.page:'';
   if(window.MutationObserver&&document.body)new MutationObserver(function(){
