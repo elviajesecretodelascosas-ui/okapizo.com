@@ -6,7 +6,7 @@
 <title>OKAPIZO Familia TEA</title>
 <meta name="description" content="OKAPIZO Familia TEA: pictogramas que hablan, calma, rutinas, aprendizaje y apoyo para familias. Fundador y CEO: Maikel Duran.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://okapizo.com/app/"><link rel="alternate" hreflang="es" href="https://okapizo.com/app/?lang=es"><link rel="alternate" hreflang="en" href="https://okapizo.com/app/?lang=en"><link rel="alternate" hreflang="pt" href="https://okapizo.com/app/?lang=pt"><link rel="alternate" hreflang="fr" href="https://okapizo.com/app/?lang=fr"><link rel="alternate" hreflang="it" href="https://okapizo.com/app/?lang=it"><link rel="alternate" hreflang="x-default" href="https://okapizo.com/app/"><meta property="og:type" content="website"><meta property="og:site_name" content="OKAPIZO"><meta property="og:title" content="OKAPIZO Familia TEA — Cuando no hay palabras, ayuda a decirlo"><meta property="og:description" content="App gratuita: Mi voz, SOS, calma y rutinas. Sin registro, 5 idiomas, para todas las edades."><meta property="og:url" content="https://okapizo.com/app/"><meta property="og:image" content="https://okapizo.com/okapizo-logo-perfil.png?v=guardian"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://okapizo.com/app/"><link rel="alternate" hreflang="es" href="https://okapizo.com/app/?lang=es"><link rel="alternate" hreflang="en" href="https://okapizo.com/app/?lang=en"><link rel="alternate" hreflang="pt" href="https://okapizo.com/app/?lang=pt"><link rel="alternate" hreflang="fr" href="https://okapizo.com/app/?lang=fr"><link rel="alternate" hreflang="it" href="https://okapizo.com/app/?lang=it"><link rel="alternate" hreflang="x-default" href="https://okapizo.com/app/"><meta property="og:type" content="website"><meta property="og:site_name" content="OKAPIZO"><meta property="og:title" content="OKAPIZO Familia TEA — Cuando no hay palabras, ayuda a decirlo"><meta property="og:description" content="App gratuita: Mi voz, SOS, calma y rutinas. Registro sencillo y opcional, 5 idiomas, para todas las edades."><meta property="og:url" content="https://okapizo.com/app/"><meta property="og:image" content="https://okapizo.com/okapizo-logo-perfil.png?v=guardian"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b3556">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png?v=guardian">
@@ -1364,6 +1364,68 @@ button:active{transform:scale(.98)}
 ::selection{background:#f7d774;color:#0b3556}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style><style id="ok-global">h1,h2,h3{text-wrap:balance}img{max-width:100%}button{min-height:48px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<style id="ok-registro">
+/* Registro sencillo visible: tarjeta corporativa limpia, objetivos grandes,
+   pictogramas con imagen, sin correo ni contrasena, nunca bloquea SOS. */
+.regcard{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px;margin:0 0 12px;text-align:left}
+.reghead{display:flex;align-items:center;gap:14px}
+.reghead img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #f5b301;flex:0 0 56px}
+.reghead h3{margin:0;font-size:20px;line-height:1.2;color:#0b1f33}
+.reghead p{margin:3px 0 0;font-size:15px;line-height:1.45;color:#5b6b7c}
+.regsteps{display:flex;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+.regsteps li{flex:1;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#33475c;line-height:1.25}
+.regsteps b{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#eaf1ff;color:#0b5fff;display:grid;place-items:center;font-size:13px}
+.regtrust{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;font-weight:600;color:#177245}
+.regtrust svg{width:20px;height:20px;flex:0 0 20px}
+.regcard .bigbtn{margin:14px 0 0;width:100%}
+.regmini{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 14px;margin:0 0 12px;font:inherit;font-size:16px;font-weight:700;color:#0b1f33;text-align:left;cursor:pointer;min-height:60px}
+.regmini img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #f5b301}
+.regmini small{display:block;font-size:13.5px;font-weight:500;color:#5b6b7c}
+.regmini .chev{margin-left:auto;font-size:22px;color:#5b6b7c}
+.regwho{display:flex;align-items:center;gap:14px}
+.regwho img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #f5b301;flex:0 0 56px}
+.regwho .regname{flex:1;min-width:0}
+.regwho .regname b{display:block;font-size:19px;color:#0b1f33;line-height:1.2;overflow-wrap:break-word}
+.regwho .regname small{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:#177245;margin-top:2px}
+.regwho .regname small svg{width:16px;height:16px}
+.regedit{flex:0 0 auto;background:#f6f7f9;border:1px solid #e2e8f0;border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;font-weight:700;color:#0b1f33;cursor:pointer;min-height:48px}
+.regform{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:16px}
+.regform label{display:block;font-size:16px;font-weight:700;color:#0b1f33;margin:0 0 8px}
+.regform input{width:100%;box-sizing:border-box;min-height:58px;font-size:18px}
+.regform input[aria-invalid="true"]{border-color:#c0392b!important;outline:2px solid rgba(192,57,43,.25)}
+.regtypes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+.regtype{position:relative;background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:14px 6px 12px;font:inherit;font-size:16px;font-weight:700;color:#0b1f33;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:118px}
+.regtype .regfaces{display:flex}
+.regtype .regfaces img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.regtype .regfaces img+img{margin-left:-14px}
+.regtype.on{border-color:#0b5fff;background:#eaf1ff}
+.regtype .regcheck{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#0b5fff;color:#fff;display:none;place-items:center;font-size:14px;font-weight:800}
+.regtype.on .regcheck{display:grid}
+.regage{margin-top:16px}
+.regage small{display:block;font-weight:500;color:#5b6b7c;margin-top:2px}
+.regactions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+.regactions .bigbtn{margin:0}
+.regremove{background:none;border:0;width:100%;margin-top:8px;padding:12px;font:inherit;font-size:15px;font-weight:600;color:#b03a2e;cursor:pointer;min-height:48px}
+@media(max-width:380px){.regsteps li{font-size:12.5px}.regtype{font-size:15px;min-height:110px}.regtype .regfaces img{width:42px;height:42px}}
+.greet{margin-top:14px;border-top:1px solid #e2e8f0;padding-top:12px}
+.greet summary{cursor:pointer;font-size:16px;font-weight:700;color:#0b1f33;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px}
+.greet summary::-webkit-details-marker{display:none}
+.greet p{font-size:14.5px;line-height:1.45;color:#5b6b7c;margin:6px 0}
+.greetvoices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.greetvoice{position:relative;background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:10px 2px;font:inherit;font-size:13.5px;font-weight:700;color:#0b1f33;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:96px}
+.greetvoice img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.greetvoice.on{border-color:#0b5fff;background:#eaf1ff}
+.greetvoice .gcheck{position:absolute;top:6px;right:6px;background:#0b5fff;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.greetvoice .gdot{font-size:11px;font-weight:600;color:#177245}
+.greetscript{background:#fdf6e0;border:1px solid #f0dfae;border-radius:14px;padding:12px 14px;font-size:16.5px;font-weight:600;color:#0b1f33;line-height:1.5}
+.greetbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.greetbtns button{min-height:52px;border-radius:14px;border:1px solid #e2e8f0;background:#f6f7f9;font:inherit;font-size:15px;font-weight:700;color:#0b1f33;cursor:pointer;padding:8px}
+.greetbtns button:disabled{opacity:.45}
+.greetbtns .grec{background:#0b5fff;border-color:#0b5fff;color:#fff}
+.greetstatus{font-size:14px;font-weight:600;color:#177245;margin:10px 0 0}
+.greettoggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;font-weight:600;color:#0b1f33;min-height:48px;cursor:pointer}
+.greettoggle input{width:26px;height:26px;accent-color:#0b5fff}
+</style>
 <script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var q=new URLSearchParams(location.search).get('lang');if(ok.includes(q)){document.documentElement.lang=q;var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;try{var st=JSON.parse(localStorage.getItem(k)||'{}');st.settings=st.settings||{};st.settings.lang=q;localStorage.setItem(k,JSON.stringify(st));}catch(e){}}}catch(e){}})();</script></head>
 <body>
 <header class="topbar">
@@ -1386,6 +1448,7 @@ button:active{transform:scale(.98)}
   <div class="langrow" id="langRow"></div>
   <h4 data-i18n="more">Más</h4>
   <nav>
+    <button id="drawerRegister">Crear mi perfil</button>
     <button id="drawerLegal"><span data-i18n="legal">Aviso legal y créditos</span></button>
     <button id="drawerSite">okapizo.com</button>
     <button id="drawerShare">Compartir OKAPIZO</button>
@@ -1723,8 +1786,8 @@ const store = {
 };
 function defaultState(){
   return {
-    settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
-    profile:{name:'', childName:'', age:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
+    settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false},
+    profile:{name:'', childName:'', age:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{}
   };
@@ -1884,7 +1947,7 @@ function bindAvatar(){
     const greet = name ? t('helloName')(name) : t('hello');
     const bub = document.getElementById('bubble');
     if(bub && bub.classList.contains('bubble')) bub.textContent = greet;
-    speakClip('saludo',0,greet);
+    playGreeting();
   });
 }
 
@@ -2486,6 +2549,214 @@ function obFormHTML(){
     + '<button class="bigbtn" id="obSave" style="background:linear-gradient(180deg,#7cc79b,#2e9e6b);color:#fff">'+esc(q.save)+'</button>'
     + '<button class="bigbtn soft" id="obSkip">'+esc(q.skip)+'</button></div>';
 }
+
+/* ===== Registro sencillo visible (ninos y adultos) =====
+   Sin correo ni contrasena: nombre + quien lo usa, guardado solo en este
+   dispositivo. Opcional y nunca bloquea SOS, Mi voz ni Calma. */
+const REG_T={
+ es:{title:'Crea tu perfil',sub:'En menos de un minuto. OKAPIZO te saludará por tu nombre.',steps:['Tu nombre','¿Quién eres?','¡Listo!'],trust:'Sin correo ni contraseña. Solo en este dispositivo.',create:'Crear mi perfil',later:'Ahora no',miniSub:'Registro sencillo, sin correo ni contraseña',name:'Tu nombre',namePh:'Escribe tu nombre',who:'¿Quién usa OKAPIZO?',child:'Niño/a',adult:'Adulto/a',family:'Familia',age:'Edad (opcional)',ageHint:'Solo si quieres. Ayuda a adaptar rutinas y juegos.',save:'Guardar mi perfil',cancel:'Cancelar',edit:'Mi perfil',hello:n=>'Hola, '+n,saved:'Perfil creado',needName:'Escribe un nombre para continuar',done:'¡Listo! Ya tienes tu perfil 💛',remove:'Quitar mi perfil de este dispositivo',removeAsk:'¿Quitar tu perfil? Se borran el nombre y la edad de este dispositivo. El resto de la app no cambia.',removed:'Perfil quitado de este dispositivo'},
+ en:{title:'Create your profile',sub:'In under a minute. OKAPIZO will greet you by name.',steps:['Your name','Who are you?','Done!'],trust:'No email or password. Only on this device.',create:'Create my profile',later:'Not now',miniSub:'Simple sign-up, no email or password',name:'Your name',namePh:'Write your name',who:'Who uses OKAPIZO?',child:'Child',adult:'Adult',family:'Family',age:'Age (optional)',ageHint:'Only if you want. It helps adapt routines and games.',save:'Save my profile',cancel:'Cancel',edit:'My profile',hello:n=>'Hello, '+n,saved:'Profile created',needName:'Write a name to continue',done:'Done! Your profile is ready 💛',remove:'Remove my profile from this device',removeAsk:'Remove your profile? Name and age are deleted from this device. The rest of the app does not change.',removed:'Profile removed from this device'},
+ pt:{title:'Cria o teu perfil',sub:'Em menos de um minuto. O OKAPIZO saúda-te pelo nome.',steps:['O teu nome','Quem és?','Pronto!'],trust:'Sem e-mail nem palavra-passe. Só neste dispositivo.',create:'Criar o meu perfil',later:'Agora não',miniSub:'Registo simples, sem e-mail nem palavra-passe',name:'O teu nome',namePh:'Escreve o teu nome',who:'Quem usa o OKAPIZO?',child:'Criança',adult:'Adulto/a',family:'Família',age:'Idade (opcional)',ageHint:'Só se quiseres. Ajuda a adaptar rotinas e jogos.',save:'Guardar o meu perfil',cancel:'Cancelar',edit:'O meu perfil',hello:n=>'Olá, '+n,saved:'Perfil criado',needName:'Escreve um nome para continuar',done:'Pronto! Já tens o teu perfil 💛',remove:'Remover o meu perfil deste dispositivo',removeAsk:'Remover o perfil? O nome e a idade são apagados deste dispositivo. O resto da app não muda.',removed:'Perfil removido deste dispositivo'},
+ fr:{title:'Crée ton profil',sub:'En moins d’une minute. OKAPIZO te saluera par ton prénom.',steps:['Ton prénom','Qui es-tu ?','Prêt !'],trust:'Sans e-mail ni mot de passe. Seulement sur cet appareil.',create:'Créer mon profil',later:'Pas maintenant',miniSub:'Inscription simple, sans e-mail ni mot de passe',name:'Ton prénom',namePh:'Écris ton prénom',who:'Qui utilise OKAPIZO ?',child:'Enfant',adult:'Adulte',family:'Famille',age:'Âge (optionnel)',ageHint:'Seulement si tu veux. Aide à adapter routines et jeux.',save:'Enregistrer mon profil',cancel:'Annuler',edit:'Mon profil',hello:n=>'Bonjour, '+n,saved:'Profil créé',needName:'Écris un prénom pour continuer',done:'Prêt ! Ton profil est créé 💛',remove:'Retirer mon profil de cet appareil',removeAsk:'Retirer ton profil ? Le prénom et l’âge sont effacés de cet appareil. Le reste de l’app ne change pas.',removed:'Profil retiré de cet appareil'},
+ it:{title:'Crea il tuo profilo',sub:'In meno di un minuto. OKAPIZO ti saluterà per nome.',steps:['Il tuo nome','Chi sei?','Fatto!'],trust:'Senza e-mail né password. Solo su questo dispositivo.',create:'Crea il mio profilo',later:'Non ora',miniSub:'Registrazione semplice, senza e-mail né password',name:'Il tuo nome',namePh:'Scrivi il tuo nome',who:'Chi usa OKAPIZO?',child:'Bambino/a',adult:'Adulto/a',family:'Famiglia',age:'Età (opzionale)',ageHint:'Solo se vuoi. Aiuta ad adattare routine e giochi.',save:'Salva il mio profilo',cancel:'Annulla',edit:'Il mio profilo',hello:n=>'Ciao, '+n,saved:'Profilo creato',needName:'Scrivi un nome per continuare',done:'Fatto! Il tuo profilo è pronto 💛',remove:'Rimuovi il mio profilo da questo dispositivo',removeAsk:'Rimuovere il profilo? Nome ed età vengono cancellati da questo dispositivo. Il resto dell’app non cambia.',removed:'Profilo rimosso da questo dispositivo'}};
+function regt(){ return REG_T[L()]||REG_T.es; }
+let regOpen=false, regType='';
+const REG_SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+function regName(){ return (S.profile.type==='child' ? (S.profile.childName||S.profile.name) : (S.profile.name||S.profile.childName)) || ''; }
+function isRegistered(){ return !!(S.settings.registered && regName()); }
+function regTypeLabel(k){ const q=regt(); return k==='child'?q.child:k==='adult'?q.adult:q.family; }
+function regFormHTML(){
+  const q=regt(); const cur=regType||S.profile.type||'family';
+  const tile=(k,imgs)=>'<button type="button" class="regtype'+(cur===k?' on':'')+'" data-regtype="'+k+'" role="radio" aria-checked="'+(cur===k)+'" aria-label="'+esc(regTypeLabel(k))+'"><span class="regcheck" aria-hidden="true">✓</span><span class="regfaces" aria-hidden="true">'+imgs+'</span>'+esc(regTypeLabel(k))+'</button>';
+  return '<form class="regform" id="regForm" novalidate>'
+    + '<label for="regName">'+esc(q.name)+'</label>'
+    + '<input id="regName" value="'+esc(regName())+'" placeholder="'+esc(q.namePh)+'" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="next">'
+    + '<label id="regWhoLabel" style="margin-top:16px">'+esc(q.who)+'</label>'
+    + '<div class="regtypes" role="radiogroup" aria-labelledby="regWhoLabel">'
+    + tile('child','<img src="nina-okapizo.webp" alt=""><img src="nino-okapizo.webp" alt="">')
+    + tile('adult','<img src="madre-okapizo.webp" alt=""><img src="padre-okapizo.webp" alt="">')
+    + tile('family','<img src="okapizo-avatar-cara.webp" alt="">')
+    + '</div>'
+    + '<div class="regage"><label for="regAge">'+esc(q.age)+'<small>'+esc(q.ageHint)+'</small></label>'
+    + '<input id="regAge" value="'+esc(S.profile.age||'')+'" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="done"></div>'
+    + '<p class="regtrust">'+REG_SHIELD+esc(q.trust)+'</p>'
+    + '<div class="regactions"><button type="submit" class="bigbtn" id="regSave">'+esc(q.save)+'</button>'
+    + '<button type="button" class="bigbtn soft" id="regCancel">'+esc(q.cancel)+'</button></div>'
+    + (isRegistered() ? '<button type="button" class="regremove" id="regRemove">'+esc(q.remove)+'</button>' : '')
+    + '</form>';
+}
+function registerHTML(){
+  const q=regt();
+  if(isRegistered() && !regOpen){
+    return '<section class="regcard" aria-label="'+esc(q.edit)+'"><div class="regwho">'
+      + '<img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
+      + '<div class="regname"><b>'+esc(q.hello(regName()))+'</b><small>'+REG_SHIELD+esc(regTypeLabel(S.profile.type))+' · '+esc(q.saved)+'</small></div>'
+      + '<button type="button" class="regedit" id="regOpenBtn">'+esc(q.edit)+'</button></div>'
+      + greetHTML() + '</section>';
+  }
+  if(!isRegistered() && S.settings.regDismissed && !regOpen){
+    return '<button type="button" class="regmini" id="regOpenBtn"><img src="okapizo-avatar-cara.webp" alt="">'
+      + '<span>'+esc(q.create)+'<small>'+esc(q.miniSub)+'</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  }
+  return '<section class="regcard" aria-label="'+esc(q.title)+'">'
+    + '<div class="reghead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub)+'</p></div></div>'
+    + (regOpen ? regFormHTML()
+      : '<ol class="regsteps">'+q.steps.map((st,i)=>'<li><b aria-hidden="true">'+(i+1)+'</b>'+esc(st)+'</li>').join('')+'</ol>'
+        + '<p class="regtrust">'+REG_SHIELD+esc(q.trust)+'</p>'
+        + '<button type="button" class="bigbtn" id="regOpenBtn">'+esc(q.create)+'</button>'
+        + '<button type="button" class="regremove" id="regSkip" style="color:#5b6b7c">'+esc(q.later)+'</button>')
+    + '</section>';
+}
+
+/* ===== Saludo con el nombre, voces de la familia =====
+   Madre, padre, nina y nino graban el saludo diciendo el nombre del
+   usuario (voz humana real, nunca mecanizada). Se guarda solo en este
+   dispositivo (IndexedDB, como las historias) y suena al entrar.
+   Sin grabacion suena el saludo calido pregrabado de esa voz. */
+const GREET_T={
+ es:{title:'💛 Saludo con tu nombre',sub:'Madre, padre, niña o niño graban el saludo diciendo tu nombre. Al entrar, OKAPIZO te saludará con esa voz, con cariño. Solo en este dispositivo.',script:n=>'«¡Hola, '+n+'! ¡Hola, familia bonita! Qué alegría verte. Estoy aquí contigo, con mucho cariño.»',sayThis:'Lee esto con calma y amor:',voices:{madre:'Madre',padre:'Padre',nina:'Niña',nino:'Niño'},record:'🎙️ Grabar saludo',stop:'⏹️ Parar',play:'▶️ Escuchar',del:'🗑️ Borrar',listenNow:'🔊 Escuchar saludo ahora',on:'Saludarme al entrar',has:'Grabado 💛 Esta voz dirá tu nombre.',none:'Aún sin grabar: sonará el saludo cálido de esta voz.',recording:'Grabando… di el nombre con amor 💛',saved:'Saludo guardado 💛',deleted:'Saludo borrado',micError:'No se pudo usar el micrófono. Revisa el permiso y prueba otra vez.',stale:'El nombre cambió: graba de nuevo para que diga el nombre nuevo.'},
+ en:{title:'💛 Greeting with your name',sub:'Mother, father, girl or boy record the greeting saying your name. When you open the app, OKAPIZO will greet you with that voice, with love. Only on this device.',script:n=>'“Hello, '+n+'! Hello, beautiful family! I am so happy to see you. I am here with you, with lots of love.”',sayThis:'Read this calmly, with love:',voices:{madre:'Mother',padre:'Father',nina:'Girl',nino:'Boy'},record:'🎙️ Record greeting',stop:'⏹️ Stop',play:'▶️ Listen',del:'🗑️ Delete',listenNow:'🔊 Hear greeting now',on:'Greet me when I open the app',has:'Recorded 💛 This voice will say your name.',none:'Not recorded yet: the warm greeting of this voice will play.',recording:'Recording… say the name with love 💛',saved:'Greeting saved 💛',deleted:'Greeting deleted',micError:'The microphone could not be used. Check permission and try again.',stale:'The name changed: record again so it says the new name.'},
+ pt:{title:'💛 Saudação com o teu nome',sub:'Mãe, pai, menina ou menino gravam a saudação a dizer o teu nome. Ao entrar, o OKAPIZO saúda-te com essa voz, com carinho. Só neste dispositivo.',script:n=>'«Olá, '+n+'! Olá, família bonita! Que alegria ver-te. Estou aqui contigo, com muito carinho.»',sayThis:'Lê isto com calma e amor:',voices:{madre:'Mãe',padre:'Pai',nina:'Menina',nino:'Menino'},record:'🎙️ Gravar saudação',stop:'⏹️ Parar',play:'▶️ Ouvir',del:'🗑️ Apagar',listenNow:'🔊 Ouvir saudação agora',on:'Saudar-me ao entrar',has:'Gravado 💛 Esta voz dirá o teu nome.',none:'Ainda sem gravar: tocará a saudação calorosa desta voz.',recording:'A gravar… diz o nome com amor 💛',saved:'Saudação guardada 💛',deleted:'Saudação apagada',micError:'Não foi possível usar o microfone. Verifica a permissão e tenta outra vez.',stale:'O nome mudou: grava de novo para dizer o nome novo.'},
+ fr:{title:'💛 Salut avec ton prénom',sub:'Maman, papa, fille ou garçon enregistrent le salut en disant ton prénom. À l’ouverture, OKAPIZO te saluera avec cette voix, avec tendresse. Seulement sur cet appareil.',script:n=>'« Bonjour, '+n+' ! Bonjour, belle famille ! Je suis si heureux de te voir. Je suis là avec toi, avec beaucoup d’amour. »',sayThis:'Lis ceci au calme, avec amour :',voices:{madre:'Maman',padre:'Papa',nina:'Fille',nino:'Garçon'},record:'🎙️ Enregistrer le salut',stop:'⏹️ Arrêter',play:'▶️ Écouter',del:'🗑️ Effacer',listenNow:'🔊 Écouter le salut',on:'Me saluer à l’ouverture',has:'Enregistré 💛 Cette voix dira ton prénom.',none:'Pas encore enregistré : le salut chaleureux de cette voix jouera.',recording:'Enregistrement… dis le prénom avec amour 💛',saved:'Salut enregistré 💛',deleted:'Salut effacé',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation et réessaie.',stale:'Le prénom a changé : enregistre à nouveau.'},
+ it:{title:'💛 Saluto con il tuo nome',sub:'Mamma, papà, bambina o bambino registrano il saluto dicendo il tuo nome. All’apertura, OKAPIZO ti saluterà con quella voce, con affetto. Solo su questo dispositivo.',script:n=>'«Ciao, '+n+'! Ciao, bella famiglia! Che gioia vederti. Sono qui con te, con tanto affetto.»',sayThis:'Leggi questo con calma e amore:',voices:{madre:'Mamma',padre:'Papà',nina:'Bambina',nino:'Bambino'},record:'🎙️ Registra il saluto',stop:'⏹️ Ferma',play:'▶️ Ascolta',del:'🗑️ Cancella',listenNow:'🔊 Ascolta il saluto ora',on:'Salutami all’apertura',has:'Registrato 💛 Questa voce dirà il tuo nome.',none:'Non ancora registrato: suonerà il saluto caloroso di questa voce.',recording:'Registrazione… di’ il nome con amore 💛',saved:'Saluto salvato 💛',deleted:'Saluto cancellato',micError:'Non è stato possibile usare il microfono. Controlla il permesso e riprova.',stale:'Il nome è cambiato: registra di nuovo.'}};
+function grt(){ return GREET_T[L()]||GREET_T.es; }
+const GREET_VOICES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp'],['nina','nina-okapizo.webp'],['nino','nino-okapizo.webp']];
+let greetHas={}, greetRecState=null, greetOpen=false;
+function greetVoice(){ const v=S.settings.greetVoice; return GREET_VOICES.some(x=>x[0]===v)?v:(S.settings.voice==='father'?'padre':'madre'); }
+function greetKey(v){ return currentUser+':saludo:'+v; }
+async function refreshGreetHas(){
+  try{ const keys=await recOp('keys'); GREET_VOICES.forEach(x=>{ greetHas[x[0]]=keys.includes(greetKey(x[0])); }); }
+  catch(e){ GREET_VOICES.forEach(x=>{ greetHas[x[0]]=false; }); }
+  const el=document.getElementById('greetStatus'); if(el) el.textContent=greetStatusText();
+  document.querySelectorAll('[data-greet-dot]').forEach(d=>{ d.textContent=greetHas[d.dataset.greetDot]?'●':''; });
+  const del=document.getElementById('greetDel'); if(del) del.disabled=!greetHas[greetVoice()];
+}
+function greetStatusText(){
+  const q=grt(), v=greetVoice();
+  if(greetHas[v]){
+    const recName=(S.settings.greetRecName||{})[v];
+    if(recName && regName() && recName!==regName()) return q.stale;
+    return q.has;
+  }
+  return q.none;
+}
+function greetHTML(){
+  const q=grt(), v=greetVoice(), name=regName();
+  return '<details class="greet" id="greetBox"'+(greetOpen?' open':'')+'><summary>'+esc(q.title)+'</summary>'
+    + '<p>'+esc(q.sub)+'</p>'
+    + '<div class="greetvoices" role="radiogroup" aria-label="'+esc(q.title)+'">'
+    + GREET_VOICES.map(x=>'<button type="button" class="greetvoice'+(v===x[0]?' on':'')+'" data-greet-voice="'+x[0]+'" role="radio" aria-checked="'+(v===x[0])+'">'
+      + (v===x[0]?'<span class="gcheck" aria-hidden="true">✓</span>':'')
+      + '<img src="'+x[1]+'" alt="">'+esc(q.voices[x[0]])
+      + '<span class="gdot" data-greet-dot="'+x[0]+'" aria-hidden="true">'+(greetHas[x[0]]?'●':'')+'</span></button>').join('')
+    + '</div>'
+    + '<p>'+esc(q.sayThis)+'</p><div class="greetscript">'+esc(q.script(name||'…'))+'</div>'
+    + '<div class="greetbtns">'
+    + '<button type="button" class="grec" id="greetRecord">'+esc(q.record)+'</button>'
+    + '<button type="button" id="greetStop" disabled>'+esc(q.stop)+'</button>'
+    + '<button type="button" id="greetPlay">'+esc(q.play)+'</button>'
+    + '<button type="button" id="greetDel"'+(greetHas[v]?'':' disabled')+'>'+esc(q.del)+'</button>'
+    + '</div>'
+    + '<button type="button" class="bigbtn soft" id="greetNow" style="width:100%">'+esc(q.listenNow)+'</button>'
+    + '<p class="greetstatus" id="greetStatus" role="status">'+esc(greetStatusText())+'</p>'
+    + '<label class="greettoggle"><input type="checkbox" id="greetOn"'+(S.settings.greetOn===false?'':' checked')+'>'+esc(q.on)+'</label>'
+    + '</details>';
+}
+async function playGreeting(voice){
+  const v=voice||greetVoice();
+  try{
+    const blob=await recOp('get',greetKey(v));
+    if(blob){
+      stopAudio();
+      const url=URL.createObjectURL(blob); const a=new Audio(url); clipAudio=a;
+      const av=document.querySelector('.avatar');
+      a.onplay=()=>{ if(av)av.classList.add('talking'); };
+      a.onended=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); };
+      a.onerror=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); };
+      const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{});
+      return true;
+    }
+  }catch(e){}
+  stopAudio();
+  clipQueue=[{src:'audio/'+L()+'/'+v+'-saludo-01.mp3',text:''}];
+  playClipQueue();
+  return false;
+}
+async function startGreetRecording(){
+  const q=grt(), v=greetVoice(), status=document.getElementById('greetStatus');
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder) throw new Error('no-mic');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[]; const mr=new MediaRecorder(stream);
+    greetRecState={mr:mr,stream:stream,voice:v,timer:setTimeout(()=>{ if(mr.state!=='inactive')mr.stop(); },30000)};
+    mr.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data); };
+    mr.onstop=async()=>{
+      clearTimeout(greetRecState&&greetRecState.timer);
+      stream.getTracks().forEach(tr=>tr.stop());
+      const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      greetRecState=null;
+      const rb=document.getElementById('greetRecord'), sb=document.getElementById('greetStop');
+      if(rb)rb.disabled=false; if(sb)sb.disabled=true;
+      try{
+        await recOp('put',greetKey(v),blob);
+        S.settings.greetRecName=S.settings.greetRecName||{};
+        S.settings.greetRecName[v]=regName(); save();
+        greetHas[v]=true; toast(q.saved);
+        const st=document.getElementById('greetStatus'); if(st)st.textContent=greetStatusText();
+        document.querySelectorAll('[data-greet-dot="'+v+'"]').forEach(d=>{ d.textContent='●'; });
+        const del=document.getElementById('greetDel'); if(del)del.disabled=false;
+        playGreeting(v);
+      }catch(e){ const st=document.getElementById('greetStatus'); if(st)st.textContent=q.micError; }
+    };
+    mr.start();
+    const rb=document.getElementById('greetRecord'), sb=document.getElementById('greetStop');
+    if(rb)rb.disabled=true; if(sb)sb.disabled=false;
+    if(status)status.textContent=q.recording;
+  }catch(e){ if(status)status.textContent=q.micError; toast(q.micError); }
+}
+function bindGreet(main){
+  const box=document.getElementById('greetBox'); if(!box) return;
+  box.addEventListener('toggle',()=>{ greetOpen=box.open; if(box.open) refreshGreetHas(); });
+  main.querySelectorAll('[data-greet-voice]').forEach(b=>b.addEventListener('click',()=>{
+    S.settings.greetVoice=b.dataset.greetVoice; save(); greetOpen=true; render();
+    setTimeout(()=>{ const bx=document.getElementById('greetBox'); if(bx)bx.scrollIntoView({block:'center'}); refreshGreetHas(); },40);
+  }));
+  const on=(id,fn)=>{ const el=document.getElementById(id); if(el)el.addEventListener('click',fn); };
+  on('greetRecord',startGreetRecording);
+  on('greetStop',()=>{ if(greetRecState&&greetRecState.mr.state!=='inactive')greetRecState.mr.stop(); });
+  on('greetPlay',()=>playGreeting());
+  on('greetNow',()=>playGreeting());
+  on('greetDel',async()=>{
+    try{ await recOp('del',greetKey(greetVoice())); }catch(e){}
+    greetHas[greetVoice()]=false;
+    if(S.settings.greetRecName) delete S.settings.greetRecName[greetVoice()];
+    save(); toast(grt().deleted); greetOpen=true; render();
+  });
+  const tg=document.getElementById('greetOn');
+  if(tg)tg.addEventListener('change',()=>{ S.settings.greetOn=tg.checked; save(); });
+  refreshGreetHas();
+}
+/* Saludo al entrar: una vez por sesion. El navegador bloquea el audio
+   automatico, asi que suena con el primer toque (nunca sobre SOS). */
+function armEntryGreeting(){
+  if(!isRegistered()||S.settings.greetOn===false||!regName()) return;
+  try{ if(sessionStorage.getItem('okapizoGreeted')) return; }catch(e){}
+  const done=()=>{ try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){}
+    document.removeEventListener('pointerdown',handler,true);
+    document.removeEventListener('keydown',handler,true); };
+  const handler=e=>{
+    const t=e.target;
+    if(t&&t.closest&&t.closest('.sosbtn,[data-go="sos"],[data-go="mivoz"],[data-go="calma"],#greetBox')){ done(); return; }
+    done(); playGreeting();
+  };
+  document.addEventListener('pointerdown',handler,true);
+  document.addEventListener('keydown',handler,true);
+}
+function openRegister(){
+  regOpen=true; regType=S.profile.type||'family'; render();
+  setTimeout(()=>{ const f=document.getElementById('regName'); const c=document.querySelector('.regcard');
+    if(c) c.scrollIntoView({block:'center'}); if(f) f.focus({preventScroll:true}); },60);
+}
 function personalCalmHTML(){
   const q=obt(); const name=S.profile.childName||S.profile.name||'';
   if(!S.profile.calms && !S.profile.sensory) return '';
@@ -2596,6 +2867,7 @@ function pageInicio(){
     + '<button class="bigbtn calmbtn" data-go="calma">'+calmIcon+esc(t('calmNow').replace(/^\S+\s/,''))+'<small>'+esc(h.calmSub)+'</small></button>'
     + '</div>'
     + homeVoiceHTML()
+    + registerHTML()
     + onboardHTML()
     + homeTodayHTML()
     + '</section>';
@@ -4162,6 +4434,7 @@ function pagePadres(){
     + creditsHTML());
   return '<section class="page on page-padres">'
     + guardHeadHTML('guard-deep',t('parentsTitle'),PARENTS_SUB[L()]||PARENTS_SUB.es)
+    + registerHTML()
     + parentPath(0,PARENT_ICONS.family,'#c05a7d',familia)
     + parentPath(1,PARENT_ICONS.support,'#4c8a5f',acomp)
     + parentPath(2,PARENT_ICONS.lang,'#2f7fc4',idioma)
@@ -4173,7 +4446,8 @@ function privacyHTML(){
   return '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
     + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
     + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
-    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>';
+    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>'
+    + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>';
 }
 
 function legalHTML(){
@@ -4251,7 +4525,8 @@ function render(){
   /* wordmark fijo OKAPIZO */
   document.getElementById('brandSection').textContent = t('nav')[page] || (page==='mivoz'?'Mi voz':page==='sos'?sost().title:page==='legal'?t('legal'):t('nav').inicio);
   document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
-  document.getElementById('drawerUser').textContent = t('currentUser') + ': ' + currentUser;
+  document.getElementById('drawerUser').textContent = isRegistered() ? (regName() + ' · ' + regTypeLabel(S.profile.type)) : (t('currentUser') + ': ' + currentUser);
+  const dr=document.getElementById('drawerRegister'); if(dr) dr.textContent = isRegistered() ? regt().edit : regt().create;
   const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer;
   const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'var(--gold-pale)':'#fff';db.style.borderColor=S.settings.bigText?'var(--gold)':'var(--line)';}
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
@@ -4335,6 +4610,37 @@ function bindPage(main){
   on('onboardStart','click', ()=>{ S.settings.onboarded=true; save(); go('mivoz'); });
   on('homePersonalize','click', ()=>{ S.settings.onboarded=false; save(); render();
     const f=document.querySelector('.card.onboard'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); });
+
+  /* Registro sencillo */
+  on('regOpenBtn','click', openRegister);
+  on('regSkip','click', ()=>{ S.settings.regDismissed=true; save(); render(); });
+  bindGreet(main);
+  on('regCancel','click', ()=>{ regOpen=false; render(); });
+  main.querySelectorAll('[data-regtype]').forEach(b=>b.addEventListener('click', ()=>{
+    regType=b.dataset.regtype;
+    main.querySelectorAll('[data-regtype]').forEach(x=>{ const on2=x===b; x.classList.toggle('on',on2); x.setAttribute('aria-checked',on2); });
+  }));
+  on('regForm','submit', (e)=>{
+    e.preventDefault();
+    const nameEl=document.getElementById('regName');
+    const name=nameEl?nameEl.value.trim().slice(0,40):'';
+    if(!name){ if(nameEl){ nameEl.setAttribute('aria-invalid','true'); nameEl.focus(); } toast(regt().needName); return; }
+    const type=['child','adult','family'].includes(regType)?regType:(S.profile.type||'family');
+    const ageEl=document.getElementById('regAge');
+    const age=ageEl?ageEl.value.replace(/[^0-9]/g,'').slice(0,3):'';
+    S.profile.type=type;
+    if(type==='child') S.profile.childName=name; else S.profile.name=name;
+    if(age==='') S.profile.age=''; else if(+age<=120) S.profile.age=age;
+    S.settings.registered=true; S.settings.regDismissed=false;
+    S.settings.registeredAt=new Date().toISOString();
+    regOpen=false; greetOpen=true; save(); toast(regt().done); render(); playGreeting();
+  });
+  on('regRemove','click', ()=>{
+    if(!confirm(regt().removeAsk)) return;
+    S.settings.registered=false; S.settings.regDismissed=false; delete S.settings.registeredAt;
+    S.profile.type=''; S.profile.name=''; S.profile.childName=''; S.profile.age='';
+    regOpen=false; regType=''; save(); toast(regt().removed); render();
+  });
   on('proSummaryBtn','click', shareProSummary);
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
   main.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click', ()=>toggleCalmMusic(b.dataset.music)));
@@ -5005,6 +5311,7 @@ document.getElementById('menuBtn').addEventListener('click', ()=>{
 });
 document.getElementById('scrim').addEventListener('click', closeDrawer);
 document.getElementById('calmQuick').addEventListener('click', ()=>go('calma'));
+document.getElementById('drawerRegister').addEventListener('click', ()=>{ closeDrawer(); if(page!=='inicio') go('inicio'); openRegister(); });
 document.getElementById('drawerLegal').addEventListener('click', ()=>go('legal'));
 document.getElementById('drawerSite').addEventListener('click', ()=>window.open('https://okapizo.com','_blank'));
 document.getElementById('drawerShare').addEventListener('click', ()=>shareLink('app'));
@@ -5032,6 +5339,7 @@ rememberUser(currentUser);
   try{ history.replaceState({okapizoPage:'inicio',stack:['inicio']},'','#inicio');
        if(page!=='inicio') history.pushState({okapizoPage:page,stack:navStack.slice()},'','#'+page); }catch(e){}
   render();
+  armEntryGreeting();
   try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) setTimeout(()=>{ const st=document.getElementById('sensStart'),el=st||document.getElementById('sensoryCard'); if(el)el.scrollIntoView({block:'center'}); },120); }catch(e){}
 })();
 </script>
