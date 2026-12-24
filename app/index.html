@@ -9757,11 +9757,11 @@ const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,ms
 try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else{const sv=String(sessionStorage.getItem('okapizo:chatreal-pending')||'').trim().toUpperCase();RC.pending=/^OK-[A-Z0-9]{8}$/.test(sv)?sv:'';}}catch(e){}
 
 const RC_ACCEPT_T={
- es:{help:'Pega el código OK-… o el enlace completo de la invitación.',need:'Pega primero el código o el enlace de la invitación 💛',bad:'Ese código no parece de OKAPIZO. Revisa que sea OK- seguido de 8 letras o números, o pega el enlace completo.',invalid:'Esa invitación ya no sirve: puede haber caducado, haberse usado o haberse cancelado. Pide una invitación nueva 💛',adult:'Primero entra en OKAPIZO Conecta con tu nombre y acepta entrar. Después pega el código otra vez.',blocked:'No se pudo aceptar esta invitación. Pide a esa persona que te envíe una nueva 💛',checking:'Aceptando…',ready:'Código listo para aceptar ✓'},
- en:{help:'Paste the OK-… code or the full invitation link.',need:'Paste the invitation code or link first 💛',bad:'That does not look like an OKAPIZO code. Check it is OK- plus 8 letters or numbers, or paste the full link.',invalid:'That invitation no longer works: it may have expired, been used or been cancelled. Ask for a new invitation 💛',adult:'First enter OKAPIZO Conecta with your name and accept. Then paste the code again.',blocked:'This invitation could not be accepted. Ask that person to send a new one 💛',checking:'Accepting…',ready:'Code ready to accept ✓'},
- pt:{help:'Cola o código OK-… ou o link completo do convite.',need:'Cola primeiro o código ou o link do convite 💛',bad:'Esse código não parece OKAPIZO. Confirma OK- seguido de 8 letras ou números, ou cola o link completo.',invalid:'Esse convite já não serve: pode ter caducado, sido usado ou cancelado. Pede um convite novo 💛',adult:'Primeiro entra no OKAPIZO Conecta com o teu nome e aceita entrar. Depois cola o código outra vez.',blocked:'Não foi possível aceitar este convite. Pede a essa pessoa um novo 💛',checking:'A aceitar…',ready:'Código pronto para aceitar ✓'},
- fr:{help:'Collez le code OK-… ou le lien complet de l’invitation.',need:'Collez d’abord le code ou le lien de l’invitation 💛',bad:'Ce code ne semble pas venir d’OKAPIZO. Vérifiez OK- suivi de 8 lettres ou chiffres, ou collez le lien complet.',invalid:'Cette invitation ne fonctionne plus : elle a peut-être expiré, été utilisée ou annulée. Demandez une nouvelle invitation 💛',adult:'Entrez d’abord dans OKAPIZO Conecta avec votre nom et acceptez. Puis collez le code à nouveau.',blocked:'Cette invitation n’a pas pu être acceptée. Demandez-en une nouvelle 💛',checking:'Acceptation…',ready:'Code prêt à accepter ✓'},
- it:{help:'Incolla il codice OK-… o il link completo dell’invito.',need:'Incolla prima il codice o il link dell’invito 💛',bad:'Questo codice non sembra OKAPIZO. Controlla OK- seguito da 8 lettere o numeri, oppure incolla il link completo.',invalid:'Questo invito non funziona più: può essere scaduto, già usato o annullato. Chiedi un nuovo invito 💛',adult:'Prima entra in OKAPIZO Conecta con il tuo nome e accetta. Poi incolla di nuovo il codice.',blocked:'Non è stato possibile accettare questo invito. Chiedi un nuovo invito 💛',checking:'Accettazione…',ready:'Codice pronto da accettare ✓'}};
+ es:{help:'Pega el código OK-… o el enlace completo de la invitación.',need:'Pega primero el código o el enlace de la invitación 💛',bad:'Ese código no parece de OKAPIZO. Revisa que sea OK- seguido de 8 letras o números, o pega el enlace completo.',invalid:'Ese enlace ya se usó o pasó su tiempo. Si ya entraste, tu chat está en Chats 💛 Si no, pide a esa persona que toque «Reenviar invitación» y te mande el enlace nuevo.',adult:'Primero entra en OKAPIZO Conecta con tu nombre y acepta entrar. Después pega el código otra vez.',blocked:'No se pudo aceptar esta invitación. Pide a esa persona que te envíe una nueva 💛',checking:'Aceptando…',ready:'Código listo para aceptar ✓'},
+ en:{help:'Paste the OK-… code or the full invitation link.',need:'Paste the invitation code or link first 💛',bad:'That does not look like an OKAPIZO code. Check it is OK- plus 8 letters or numbers, or paste the full link.',invalid:'That link was already used or its time ran out. If you already joined, your chat is in Chats 💛 If not, ask that person to tap “Resend invitation” and send you the new link.',adult:'First enter OKAPIZO Conecta with your name and accept. Then paste the code again.',blocked:'This invitation could not be accepted. Ask that person to send a new one 💛',checking:'Accepting…',ready:'Code ready to accept ✓'},
+ pt:{help:'Cola o código OK-… ou o link completo do convite.',need:'Cola primeiro o código ou o link do convite 💛',bad:'Esse código não parece OKAPIZO. Confirma OK- seguido de 8 letras ou números, ou cola o link completo.',invalid:'Esse link já foi usado ou passou o seu tempo. Se já entraste, o teu chat está em Chats 💛 Se não, pede a essa pessoa para tocar em «Reenviar convite» e enviar-te o link novo.',adult:'Primeiro entra no OKAPIZO Conecta com o teu nome e aceita entrar. Depois cola o código outra vez.',blocked:'Não foi possível aceitar este convite. Pede a essa pessoa um novo 💛',checking:'A aceitar…',ready:'Código pronto para aceitar ✓'},
+ fr:{help:'Collez le code OK-… ou le lien complet de l’invitation.',need:'Collez d’abord le code ou le lien de l’invitation 💛',bad:'Ce code ne semble pas venir d’OKAPIZO. Vérifiez OK- suivi de 8 lettres ou chiffres, ou collez le lien complet.',invalid:'Ce lien a déjà été utilisé ou son délai est passé. Si vous êtes déjà entré, votre discussion est dans Chats 💛 Sinon, demandez à cette personne de toucher « Renvoyer l’invitation » et de vous envoyer le nouveau lien.',adult:'Entrez d’abord dans OKAPIZO Conecta avec votre nom et acceptez. Puis collez le code à nouveau.',blocked:'Cette invitation n’a pas pu être acceptée. Demandez-en une nouvelle 💛',checking:'Acceptation…',ready:'Code prêt à accepter ✓'},
+ it:{help:'Incolla il codice OK-… o il link completo dell’invito.',need:'Incolla prima il codice o il link dell’invito 💛',bad:'Questo codice non sembra OKAPIZO. Controlla OK- seguito da 8 lettere o numeri, oppure incolla il link completo.',invalid:'Quel link è già stato usato o è scaduto il suo tempo. Se sei già entrato, la tua chat è in Chat 💛 Se no, chiedi a quella persona di toccare «Reinvia invito» e mandarti il nuovo link.',adult:'Prima entra in OKAPIZO Conecta con il tuo nome e accetta. Poi incolla di nuovo il codice.',blocked:'Non è stato possibile accettare questo invito. Chiedi un nuovo invito 💛',checking:'Accettazione…',ready:'Codice pronto da accettare ✓'}};
 function rca(){return RC_ACCEPT_T[L()]||RC_ACCEPT_T.es;}
 function rcExtractInviteCode(raw){
   let v=String(raw||'').trim();
@@ -9773,6 +9773,21 @@ function rcExtractInviteCode(raw){
   const bare=v.toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(/^[A-Z0-9]{8}$/.test(bare))return 'OK-'+bare;
   return '';
+}
+function rcAcceptedInvites(){try{return JSON.parse(localStorage.getItem('okapizo:chatreal-accepted')||'{}')||{};}catch(e){return{};}}
+function rcRememberAccepted(code,conv){try{const m=rcAcceptedInvites();m[code]=conv;localStorage.setItem('okapizo:chatreal-accepted',JSON.stringify(m));}catch(e){}}
+async function rcAcceptInviteOnce(c,code){
+  const known=rcAcceptedInvites()[code]; if(known)return known;
+  if(RC.accepting===code&&RC.acceptPromise)return RC.acceptPromise;
+  RC.accepting=code;
+  RC.acceptPromise=(async()=>{try{const conv=await rcAcceptInviteOnce(c,code);rcRememberAccepted(code,conv);return conv;}catch(e){const k=rcAcceptedInvites()[code];if(k&&/invite_invalid/i.test(String((e&&e.message)||e)))return k;throw e;}finally{RC.accepting='';RC.acceptPromise=null;}})();
+  return RC.acceptPromise;
+}
+async function rcCreateInviteCode(c,conv){
+  /* Enlace para la familia: 30 días y reutilizable (máx. del servidor: 10 usos).
+     Antes: 7 días y 1 uso; reabrir el enlace decía «caducada o cancelada». */
+  try{return rcMust(await c.rpc('create_invite',{conv:conv,ttl_days:30,uses_max:10}));}
+  catch(e){return rcMust(await c.rpc('create_invite',{conv:conv}));}
 }
 function rcInviteErrText(e){
   const m=String((e&&e.message)||e||'');
@@ -9804,7 +9819,7 @@ async function rcLoad(){
         try{RC.profile=rcMust(await c.from('profiles').upsert({id:RC.user.id,display_name:rcKnownName().slice(0,40),role:'familia',lang:L(),is_adult:true},{onConflict:'id'}).select().single());}catch(e){}
       }
       if(RC.profile){try{localStorage.setItem('okapizo:chatreal-name',RC.profile.display_name||rcKnownName());}catch(e){}}
-      if(RC.profile&&RC.pending){const pc=rcExtractInviteCode(RC.pending);if(pc){try{const conv=rcMust(await c.rpc('accept_invite',{code:pc}));RC.pending='';RC.codeDraft='';RC.codeErr='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.current=conv;RC.view='chats';RC.setView=null;}catch(e){RC.codeDraft=pc;RC.codeErr=rcInviteErrText(e);RC.err='';RC.pending='';RC.view='contacts';RC.codeOpen=true;sessionStorage.removeItem('okapizo:chatreal-pending');}}else{RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');}}
+      if(RC.profile&&RC.pending){const pc=rcExtractInviteCode(RC.pending);if(pc){try{const conv=await rcAcceptInviteOnce(c,pc);RC.pending='';RC.codeDraft='';RC.codeErr='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.current=conv;RC.view='chats';RC.setView=null;}catch(e){RC.codeDraft=pc;RC.codeErr=rcInviteErrText(e);RC.err='';RC.pending='';RC.view='contacts';RC.codeOpen=true;sessionStorage.removeItem('okapizo:chatreal-pending');}}else{RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');}}
       if(RC.profile){
         RC.convs=rcMust(await c.from('conversations').select('*').order('created_at',{ascending:false}))||[];
         RC.last={};RC.unread={};
@@ -9976,7 +9991,7 @@ async function rcCreateInvite(){
   const id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return (ch==='x'?r:(r&0x3|0x8)).toString(16);}));
   rcMust(await c.from('conversations').insert({id:id,kind:'family_group',title:(RC.inviteName||''),created_by:RC.user.id}));
   rcMust(await c.from('conversation_members').insert({conversation_id:id,user_id:RC.user.id,member_role:'admin'}));
-  const code=rcMust(await c.rpc('create_invite',{conv:id}));
+  const code=await rcCreateInviteCode(c,id);
   rcRememberName(id,RC.inviteName);
   RC.current=id; RC.newOpen=false; RC.view='chats';
   RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());
@@ -9987,9 +10002,7 @@ async function rcCreateChat(title,uses){
   const id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return (ch==='x'?r:(r&0x3|0x8)).toString(16);}));
   rcMust(await c.from('conversations').insert({id:id,kind:'family_group',title:title,created_by:RC.user.id}));
   rcMust(await c.from('conversation_members').insert({conversation_id:id,user_id:RC.user.id,member_role:'admin'}));
-  let code;
-  try{code=rcMust(await c.rpc('create_invite',{conv:id,ttl_days:7,uses_max:uses||1}));}
-  catch(e){code=rcMust(await c.rpc('create_invite',{conv:id}));}
+  const code=await rcCreateInviteCode(c,id);
   return {id:id,link:'https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L())};
 }
 
@@ -10752,8 +10765,8 @@ function rcBind(){
   });
   document.querySelectorAll('[data-rcconv]').forEach(b=>b.addEventListener('click',()=>rcOpenThread(b.dataset.rcconv)));
   on('rcBack',()=>navRcBack());
-  on('rcInvite',async()=>{try{const c=await rcClient();const code=rcMust(await c.rpc('create_invite',{conv:RC.current}));RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());}catch(e){RC.err=rcErrText(e);}rcRender();});
-  on('rcResendInvite',async()=>{if(RC.resendBusy||!RC.current)return;RC.resendBusy=true;RC.err='';rcRender(true);try{const conv=RC.convs.find(x=>x.id===RC.current);const title=conv?rcConvTitle(conv):'';if(title&&title!==rcz().inviteChat)RC.inviteName=title;const b=RC.batch.find(x=>x.id===RC.current);if(b){RC.inviteTel=b.tel||'';RC.inviteMail=b.mail||'';}const c=await rcClient();let code;try{code=rcMust(await c.rpc('create_invite',{conv:RC.current,ttl_days:7,uses_max:(title===rcx().groupTitle?20:1)}));}catch(e){code=rcMust(await c.rpc('create_invite',{conv:RC.current}));}RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());}catch(e){RC.err=rcErrText(e);}RC.resendBusy=false;rcRender(true);});
+  on('rcInvite',async()=>{try{const c=await rcClient();const code=await rcCreateInviteCode(c,RC.current);RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());}catch(e){RC.err=rcErrText(e);}rcRender();});
+  on('rcResendInvite',async()=>{if(RC.resendBusy||!RC.current)return;RC.resendBusy=true;RC.err='';rcRender(true);try{const conv=RC.convs.find(x=>x.id===RC.current);const title=conv?rcConvTitle(conv):'';if(title&&title!==rcz().inviteChat)RC.inviteName=title;const b=RC.batch.find(x=>x.id===RC.current);if(b){RC.inviteTel=b.tel||'';RC.inviteMail=b.mail||'';}const c=await rcClient();const code=await rcCreateInviteCode(c,RC.current);RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());}catch(e){RC.err=rcErrText(e);}RC.resendBusy=false;rcRender(true);});
   on('rcCopy',async()=>{try{await navigator.clipboard.writeText(RC.inviteLink);toast(t.copied);}catch(e){const i=document.createElement('textarea');i.value=RC.inviteLink;document.body.appendChild(i);i.select();try{document.execCommand('copy');toast(t.copied);}catch(e2){}i.remove();}});
   on('rcShare',async()=>{const txt=rcInviteText();if(navigator.share){try{await navigator.share({title:'OKAPIZO',text:txt,url:RC.inviteLink});}catch(e){}}else{try{await navigator.clipboard.writeText(RC.inviteLink);toast(t.copied);}catch(e){}}});
   const send=async()=>{const ta=document.getElementById('rcText');const body=ta?ta.value.trim().slice(0,1000):'';if(!body&&!RC.attach)return;const ok=await rcSendBody(body);if(!ok){const n=document.getElementById('rcText');if(n)n.value=body;}};
