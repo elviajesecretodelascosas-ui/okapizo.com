@@ -121,10 +121,37 @@ body.bigtext h1,body.bigtext h2,body.bigtext h3{font-weight:700;letter-spacing:-
 section.screen{padding:28px 20px!important}
 section.screen h2{font-size:clamp(1.55rem,5.5vw,2.1rem)!important;margin:0 0 10px!important}
 </style>
+<style id="ok-elite-final">
+/* Élite final: ritmo 8pt, jerarquía clara, una acción por bloque */
+:root{--ink:#0f2c47;--muted:#526d82;--deep:#0b3556;--gold:#e9a820;--line:rgba(11,53,86,.10)}
+body{font-size:17px!important;line-height:1.55!important}
+.hero{padding:16px 20px 40px!important}
+.hero [aria-label="Idiomas"]{margin:0 auto 18px!important;gap:6px!important}
+.hero [aria-label="Idiomas"] button{min-width:46px!important;min-height:36px!important;padding:6px 12px!important;font-size:.9rem!important;font-weight:600!important;border:1px solid var(--line)!important;color:var(--muted)!important;box-shadow:none!important}
+.hero-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 10px 26px rgba(11,53,86,.18);margin:0 auto 12px;display:block}
+.hero h1{font-size:clamp(2.1rem,8vw,3rem)!important;letter-spacing:.06em!important}
+.hero .frase{font-size:clamp(1.7rem,6.8vw,2.5rem)!important;margin:12px auto 22px!important}
+.hero .appgratis{width:min(340px,100%);text-align:center}
+.hero .microtrust{font-size:.92rem!important}
+.hero-shot{width:min(290px,76vw)!important;border-width:8px!important}
+section.screen{padding:36px 20px!important;max-width:720px!important}
+section.screen h2{font-size:clamp(1.5rem,5.4vw,2rem)!important;margin:0 0 12px!important}
+section.screen p{font-size:1.05rem!important;color:var(--muted);max-width:36ch;margin-left:auto!important;margin-right:auto!important}
+.meta-beta{padding:32px 24px!important;border-radius:32px!important}
+.meta-beta h2{font-size:clamp(1.5rem,5.6vw,2rem)!important}
+.meta-beta p{color:#cfe0ec!important}
+details.more{padding:0 20px!important}
+details.more>summary{padding:20px 22px!important;font-size:1.12rem!important;border:1px solid var(--line);box-shadow:0 6px 20px rgba(11,53,86,.06)!important;margin:10px 0!important}
+#libro figure{max-width:340px!important}
+#libro .photo{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:contain!important;background:#0b3556;border-radius:24px!important}
+.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+footer{padding:36px 20px!important;font-size:.92rem!important;line-height:1.6}
+</style>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="screen hero"> <p aria-label="Idiomas">🌐 <button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button><button onclick="setLang('pt')">PT</button><button onclick="setLang('fr')">FR</button><button onclick="setLang('it')">IT</button></p>
+<header class="screen hero"> <p aria-label="Idiomas"><button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button><button onclick="setLang('pt')">PT</button><button onclick="setLang('fr')">FR</button><button onclick="setLang('it')">IT</button></p>
 
+<img class="hero-avatar" src="app/okapizo-avatar-superheroe.webp" alt="OKAPIZO, guardián superhéroe" width="76" height="76">
 <h1>OKAPIZO</h1>
 <p class="frase">Cuando no hay palabras, OKAPIZO ayuda a decirlo.</p>
 
@@ -141,7 +168,7 @@ section.screen h2{font-size:clamp(1.55rem,5.5vw,2.1rem)!important;margin:0 0 10p
 <h2 id="libroTituloSeccion">Un cuento que enamora</h2><p id="libroAutor">Autor del libro: Maikel Duran, fundador y CEO de OKAPIZO.</p>
 <p><strong id="libroTitulo">OKAPIZO: Cazador de trampas</strong> — <span id="libroDescripcion">el infinito dorado desaparece y solo un detective que mira despacio puede resolver el caso. Para que cada niño se quiera tal y como es.</span></p>
 <figure style="position:relative;max-width:640px;margin:16px auto"><img class="photo" src="okapizo-libro-portada.webp?v=meta" alt="Portada ilustrada de OKAPIZO: Cazador de trampas" loading="lazy" width="640" height="640"><figcaption id="libroPortada" style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,55,84,.88);color:#fff;border:2px solid #d4af37;border-radius:16px;padding:12px;font-weight:800">📚 OKAPIZO: Cazador de trampas<br><span id="libroVistaPrevia">Vista previa · Edición en español · Diferente no es menos. Diferente es único.</span></figcaption></figure>
-<p>Para 4–8 años · Edición ilustrada completa en inglés (37 páginas) y ediciones en español, portugués, francés e italiano · Audiolibro en 5 idiomas en esta página.</p><p><strong id="libroElige">🌐 Elige el idioma de tu libro:</strong></p>
+<p>Para 4–8 años · Edición ilustrada completa en inglés (37 páginas) y ediciones en español, portugués, francés e italiano · Audiolibro en 5 idiomas en esta página.</p><p><strong id="libroElige">Elige el idioma de tu libro:</strong></p>
 <p aria-label="Idioma del libro">
 <button class="btn libro-lang" data-lang="es" onclick="setLibroLang('es')">🇪🇸 Español</button>
 <button class="btn libro-lang" data-lang="en" onclick="setLibroLang('en')">🇬🇧 English</button>
@@ -152,11 +179,11 @@ section.screen h2{font-size:clamp(1.55rem,5.5vw,2.1rem)!important;margin:0 0 10p
 <p><a class="btn blue" href="https://okapizo.com/app/">📱 App</a> <a class="btn" id="comprarLibro" href="https://go.hotmart.com/A109128796Q?dp=1" target="_blank" rel="noopener">📚 Comprar el libro en español en Hotmart</a></p>
 <script>
 const LIBRO_I18N={
-es:{seccion:'📚 Un cuento que enamora',autor:'Autor del libro: Maikel Duran, fundador y CEO de OKAPIZO.',titulo:'OKAPIZO: Cazador de trampas',desc:'el infinito dorado desaparece y solo un detective que mira despacio puede resolver el caso. Para que cada niño se quiera tal y como es.',vista:'Vista previa · Edición en español · Diferente no es menos. Diferente es único.',elige:'🌐 Elige el idioma de tu libro:',comprar:'📚 Comprar el libro en español en Hotmart'},
-en:{seccion:'📚 A story to fall in love with',autor:'Book author: Maikel Duran, founder and CEO of OKAPIZO.',titulo:'OKAPIZO: The Trap Hunter',desc:'the golden infinity disappears and only a detective who looks slowly can solve the case. So every child can love themselves just as they are.',vista:'Preview · English edition · Different is not less. Different is unique.',elige:'🌐 Choose your book language:',comprar:'📚 Buy the book in English on Hotmart'},
-pt:{seccion:'📚 Uma história que encanta',autor:'Autor do livro: Maikel Duran, fundador e CEO da OKAPIZO.',titulo:'OKAPIZO: O Caçador de Armadilhas',desc:'o infinito dourado desaparece e só um detetive que olha devagar consegue resolver o caso. Para que cada criança se ame tal como é.',vista:'Pré-visualização · Edição em português · Diferente não é menos. Diferente é único.',elige:'🌐 Escolhe o idioma do teu livro:',comprar:'📚 Comprar o livro em português no Hotmart'},
-fr:{seccion:'📚 Une histoire qui fait fondre le cœur',autor:'Auteur du livre : Maikel Duran, fondateur et CEO d’OKAPIZO.',titulo:'OKAPIZO : Le Chasseur de pièges',desc:'l’infini doré disparaît et seul un détective qui regarde lentement peut résoudre l’affaire. Pour que chaque enfant s’aime tel qu’il est.',vista:'Aperçu · Édition en français · Différent n’est pas moins. Différent est unique.',elige:'🌐 Choisis la langue de ton livre :',comprar:'📚 Acheter le livre en français sur Hotmart'},
-it:{seccion:'📚 Una storia che innamora',autor:'Autore del libro: Maikel Duran, fondatore e CEO di OKAPIZO.',titulo:'OKAPIZO: Il Cacciatore di trappole',desc:'l’infinito dorato scompare e solo un detective che guarda piano può risolvere il caso. Perché ogni bambino si ami così com’è.',vista:'Anteprima · Edizione in italiano · Diverso non è meno. Diverso è unico.',elige:'🌐 Scegli la lingua del tuo libro:',comprar:'📚 Acquista il libro in italiano su Hotmart'}};
+es:{seccion:'Un cuento que enamora',autor:'Autor del libro: Maikel Duran, fundador y CEO de OKAPIZO.',titulo:'OKAPIZO: Cazador de trampas',desc:'el infinito dorado desaparece y solo un detective que mira despacio puede resolver el caso. Para que cada niño se quiera tal y como es.',vista:'Vista previa · Edición en español · Diferente no es menos. Diferente es único.',elige:'🌐 Elige el idioma de tu libro:',comprar:'📚 Comprar el libro en español en Hotmart'},
+en:{seccion:'A story to fall in love with',autor:'Book author: Maikel Duran, founder and CEO of OKAPIZO.',titulo:'OKAPIZO: The Trap Hunter',desc:'the golden infinity disappears and only a detective who looks slowly can solve the case. So every child can love themselves just as they are.',vista:'Preview · English edition · Different is not less. Different is unique.',elige:'🌐 Choose your book language:',comprar:'📚 Buy the book in English on Hotmart'},
+pt:{seccion:'Uma história que encanta',autor:'Autor do livro: Maikel Duran, fundador e CEO da OKAPIZO.',titulo:'OKAPIZO: O Caçador de Armadilhas',desc:'o infinito dourado desaparece e só um detetive que olha devagar consegue resolver o caso. Para que cada criança se ame tal como é.',vista:'Pré-visualização · Edição em português · Diferente não é menos. Diferente é único.',elige:'🌐 Escolhe o idioma do teu livro:',comprar:'📚 Comprar o livro em português no Hotmart'},
+fr:{seccion:'Une histoire qui fait fondre le cœur',autor:'Auteur du livre : Maikel Duran, fondateur et CEO d’OKAPIZO.',titulo:'OKAPIZO : Le Chasseur de pièges',desc:'l’infini doré disparaît et seul un détective qui regarde lentement peut résoudre l’affaire. Pour que chaque enfant s’aime tel qu’il est.',vista:'Aperçu · Édition en français · Différent n’est pas moins. Différent est unique.',elige:'🌐 Choisis la langue de ton livre :',comprar:'📚 Acheter le livre en français sur Hotmart'},
+it:{seccion:'Una storia che innamora',autor:'Autore del libro: Maikel Duran, fondatore e CEO di OKAPIZO.',titulo:'OKAPIZO: Il Cacciatore di trappole',desc:'l’infinito dorato scompare e solo un detective che guarda piano può risolvere il caso. Perché ogni bambino si ami così com’è.',vista:'Anteprima · Edizione in italiano · Diverso non è meno. Diverso è unico.',elige:'🌐 Scegli la lingua del tuo libro:',comprar:'📚 Acquista il libro in italiano su Hotmart'}};
 function setLibroLang(l){var d=LIBRO_I18N[l]||LIBRO_I18N.es;var set=function(id,t){var e=document.getElementById(id);if(e)e.textContent=t;};set('libroTituloSeccion',d.seccion);set('libroAutor',d.autor);set('libroTitulo',d.titulo);set('libroDescripcion',d.desc);set('libroVistaPrevia',d.vista);set('libroElige',d.elige);var portada=document.getElementById('libroPortada');if(portada&&portada.firstChild)portada.firstChild.textContent='📚 '+d.titulo;var a=document.getElementById('comprarLibro');if(a){a.textContent=d.comprar;a.href='https://go.hotmart.com/A109128796Q?dp=1';a.setAttribute('lang',l);}document.querySelectorAll('.libro-lang').forEach(function(b){b.classList.toggle('activo',b.dataset.lang===l);b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});try{localStorage.removeItem('okapizo-libro-lang');}catch(e){}}
 setLibroLang((document.documentElement.lang||'es').slice(0,2)==='es'||(navigator.language||'es').slice(0,2)==='es'?'es':'es');
 </script>
