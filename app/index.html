@@ -1612,6 +1612,20 @@ button:active{transform:scale(.98)}
 .asst-write input{min-height:58px;border-radius:16px;border:2px solid rgba(255,255,255,.45);background:#fff;color:#0b1f33;padding:0 14px;font:inherit;font-size:17px;min-width:0}
 .asst-write button{min-height:58px;border:0;border-radius:16px;background:#0b5fff;color:#fff;font:inherit;font-weight:900;padding:0 20px;cursor:pointer}
 .asst-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;max-width:560px;margin:14px auto 0}.asst-choices:empty{display:none}.asst-choices button{min-height:104px;border:3px solid #f7c948;background:#fff;border-radius:20px;font:inherit;font-size:19px;font-weight:900;color:#0b3556;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px}.asst-choices button .emo{font-size:2.7rem;line-height:1}.asst-choices button:active{transform:scale(.97)}
+.asst-chathead{display:flex;align-items:center;justify-content:center;gap:12px;max-width:560px;margin:8px auto 0;font-weight:900;font-size:1.15rem}
+.asst-chathead .me{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:2px solid rgba(247,201,72,.8);border-radius:999px;padding:5px 14px 5px 5px}
+.asst-chathead .me img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fdf3dc}
+.asst-chat{max-width:560px;margin:14px auto 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.asst-chat:empty{display:none}
+.chatrow{display:flex;gap:9px;align-items:flex-end;max-width:92%}
+.chatrow.me{align-self:flex-end;flex-direction:row-reverse}
+.chatrow>img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #f7c948;background:#fdf3dc;flex:0 0 46px}
+.chatbub{padding:12px 15px;border-radius:20px;font-size:1.18rem;font-weight:750;line-height:1.4;background:#fdf6e0;color:#0b1f33;border-bottom-left-radius:6px}
+.chatrow.me .chatbub{background:#0b5fff;color:#fff;border-bottom-left-radius:20px;border-bottom-right-radius:6px}
+.chatbub small{display:block;font-size:.8rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.asst-quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px;margin:16px auto 0}
+.asst-quick button{min-height:52px;padding:8px 16px;border-radius:999px;border:2px solid rgba(247,201,72,.9);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-weight:850;cursor:pointer}
+.asst-quick button:active{transform:scale(.96)}
 .asst-note{max-width:560px;margin:16px auto 0;font-size:.95rem;line-height:1.5;color:#bfdbfe}
 .asst-strip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:14px 16px;border-radius:24px;border:2px solid #f7c948;background:linear-gradient(160deg,#0b3556,#123f66);color:#fff;font:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(11,31,51,.22)}
 .asst-strip img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f7c948;background:#fdf3dc;flex:0 0 64px}
@@ -1619,6 +1633,52 @@ button:active{transform:scale(.98)}
 .asst-strip span{display:block;margin-top:3px;font-size:1.02rem;line-height:1.4;color:#dbeafe}
 .asst-strip .mic{font-size:2rem;margin-left:auto}
 @media(prefers-reduced-motion:reduce){#asstFab::after,#asstFab .hand,#asstFab .chapa img,#asstOverlay.listening .asst-orb::before,#asstOverlay.listening .asst-orb::after,#asstOverlay.listening .asst-eq i{animation:none}}
+
+/* ===== Chat individual OKAPIZO + invitacion familia/especialistas ===== */
+.chat-strip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:14px 16px;border-radius:24px;border:2px solid #0b5fff;background:#fff;color:#0b1f33;font:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(11,31,51,.14)}
+.chat-strip img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f7c948;background:#fdf3dc;flex:0 0 64px}
+.chat-strip b{display:block;font-size:1.28rem;line-height:1.2}
+.chat-strip span{display:block;margin-top:3px;font-size:1.02rem;line-height:1.4;color:#44566b}
+.chat-strip .mic{font-size:2rem;margin-left:auto}
+#chatOverlay{position:fixed;inset:0;z-index:210;display:none;flex-direction:column;background:#f6f1e7;color:#0b1f33}
+#chatOverlay.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(160deg,#0b3556,#123f66);color:#fff}
+.chat-head img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #f7c948;background:#fdf3dc;flex:0 0 54px}
+.chat-head .who{flex:1;min-width:0}
+.chat-head b{display:block;font-size:1.25rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head small{display:block;color:#dbeafe;font-size:.98rem;margin-top:2px}
+.chat-head button{min-height:50px;min-width:50px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.chat-tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #e3d9c8;-webkit-overflow-scrolling:touch}
+.chat-tabs button{flex:0 0 auto;min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid #0b5fff;background:#fff;color:#0b3556;font:inherit;font-weight:900;cursor:pointer}
+.chat-tabs button.on{background:#0b3556;color:#fff;border-color:#f7c948}
+.chat-invite{display:none;background:#fff8e6;border-bottom:2px solid #f7c948;padding:14px;overflow-y:auto}
+.chat-invite.open{display:block}
+.chat-invite h3{margin:0 0 6px;font-size:1.25rem}
+.chat-invite p{margin:0 0 10px;line-height:1.45;color:#44566b}
+.chat-role{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 10px}
+.chat-role button{min-height:56px;border-radius:16px;border:2px solid #0b5fff;background:#fff;color:#0b3556;font:inherit;font-size:1.08rem;font-weight:900;cursor:pointer}
+.chat-role button.on{background:#f7c948;border-color:#f7c948}
+.chat-invite input,.chat-invite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border:2px solid #d7e6f2;border-radius:16px;background:#fff;margin:0 0 10px}
+.chat-invite textarea{min-height:104px;resize:vertical;line-height:1.4}
+.chat-invbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.chat-invbtns button,.chat-invbtns a{min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;border:0;background:#0b5fff;color:#fff;font:inherit;font-weight:900;cursor:pointer;text-decoration:none;padding:8px}
+.chat-invbtns .gold{background:#f7c948;color:#0b3556}
+.chat-invbtns .soft{background:#eef4fb;color:#0b3556;border:2px solid #d7e6f2}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.chat-bub{max-width:84%;padding:13px 16px;border-radius:22px;font-size:1.12rem;line-height:1.45;white-space:pre-wrap;word-break:break-word;box-shadow:0 4px 14px rgba(11,31,51,.10)}
+.chat-bub.me{align-self:flex-end;background:#0b5fff;color:#fff;border-bottom-right-radius:6px}
+.chat-bub.ok{align-self:flex-start;background:#fff;border:2px solid #f0e2bd;border-bottom-left-radius:6px}
+.chat-bub small{display:block;margin-top:6px;font-size:.82rem;opacity:.75}
+.chat-choices{display:flex;flex-wrap:wrap;gap:9px;align-self:flex-start;max-width:92%}
+.chat-choices button{min-height:64px;padding:10px 18px;border-radius:20px;border:3px solid #f7c948;background:#fff;color:#0b3556;font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer}
+.chat-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;background:#f6f1e7}
+.chat-chips button{flex:0 0 auto;min-height:48px;padding:8px 15px;border-radius:999px;border:2px solid #f7c948;background:#fff;color:#0b3556;font:inherit;font-weight:850;cursor:pointer}
+.chat-form{display:grid;grid-template-columns:auto 1fr auto;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3d9c8}
+.chat-form input{min-height:58px;border-radius:999px;border:2px solid #d7e6f2;background:#fbfdff;color:#0b1f33;padding:0 18px;font:inherit;font-size:17px;min-width:0}
+.chat-form button{min-height:58px;min-width:58px;border:0;border-radius:999px;background:#0b5fff;color:#fff;font:inherit;font-size:1.25rem;font-weight:900;padding:0 18px;cursor:pointer}
+.chat-form .micbtn{background:#f7c948;color:#0b3556}
+.chat-note{padding:0 16px 10px;background:#f6f1e7;color:#66788c;font-size:.92rem;line-height:1.4;text-align:center}
+.chat-clear{align-self:center;background:none;border:0;color:#8a6d1f;font:inherit;font-weight:850;text-decoration:underline;cursor:pointer;padding:6px}
 @media(max-width:420px){#asstFab{width:96px}#asstFab .chapa{width:80px;height:80px}#asstFab .chapa img{width:68px;height:68px}#asstFabTxt{font-size:15px}.asst-status{font-size:1.6rem}.asst-orb,.asst-orb img{width:140px;height:140px}}
 </style>
 <style id="ok-voice4">
@@ -3099,7 +3159,7 @@ async function playGreeting(voice, thenClip){
     /* Saludo rapido: si la grabacion familiar tarda, saluda por el
        nombre al instante en vez de quedarse esperando en silencio. */
     const blob=await Promise.race([recOp('get',greetKey(v)),
-      new Promise(r=>setTimeout(()=>r(null),220))]);
+      new Promise(r=>setTimeout(()=>r(null),140))]);
     const recName=(S.settings.greetRecName||{})[v];
     const stale=!!(recName&&regName()&&recName!==regName());
     if(blob&&!stale){
@@ -4300,7 +4360,7 @@ function runCommand(raw){
   if(understood.text)raw=understood.text;
   childChoices=[]; childPaintChoices();
   const q=hht(), name=regName()||S.profile.childName||S.profile.name||'';
-  const txt=normTxt(raw).replace(/\bokapizo\b/g,' ').replace(/\s+/g,' ').trim();
+  const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|ocapiso|okapizzo|ocapizzo|okapi|capiso|ocapi)\b/g,' ').replace(/\s+/g,' ').trim();
   if(!txt){ showChildChoices(CHILD_DEFAULT.map(cmd=>childChoiceOf(childEntryByCmd(cmd),normTxt(raw))),normTxt(raw)); return; }
   const voiceReq=parseVoiceCommand(raw);
   if(voiceReq){
@@ -4310,6 +4370,20 @@ function runCommand(raw){
     homeAnswer=voiceAnswer(voiceReq.voice)+' '+homeAnswer;
     const vbox=document.getElementById('cmdAnswer');
     if(vbox){ vbox.textContent=homeAnswer; vbox.classList.add('show'); }
+    return;
+  }
+  if(/\b(socorro|auxilio|salvame|superheroe|super heroe|superhero|rescue|secours|soccorso|guardian|protector|protegeme|ven rapido|ayuda urgente)\b/.test(txt+' '+normTxt(originalRaw))){
+    /* Socorro del superheroe guardian: nino o padre lo llaman (Okapi,
+       Ocapiso...) y OKAPIZO acude al instante, por su nombre, a SOS. */
+    const rescue={es:n=>'¡Ya voy, '+(n||'familia bonita')+'! Soy OKAPIZO, tu superhéroe guardián y protector 🦸 Estoy aquí contigo. Vamos a SOS y Calma, paso a paso. Respira conmigo 💛',
+      en:n=>'I am coming, '+(n||'beautiful family')+'! I am OKAPIZO, your superhero guardian and protector 🦸 I am here with you. Let us go to SOS and Calm, step by step. Breathe with me 💛',
+      pt:n=>'Já vou, '+(n||'família bonita')+'! Sou o OKAPIZO, o teu super-herói guardião e protetor 🦸 Estou aqui contigo. Vamos ao SOS e à Calma, passo a passo. Respira comigo 💛',
+      fr:n=>'J’arrive, '+(n||'belle famille')+' ! Je suis OKAPIZO, ton super-héros gardien et protecteur 🦸 Je suis là avec toi. Allons au SOS et au Calme, pas à pas. Respire avec moi 💛',
+      it:n=>'Arrivo, '+(n||'famiglia bella')+'! Sono OKAPIZO, il tuo supereroe guardiano e protettore 🦸 Sono qui con te. Andiamo a SOS e Calma, passo dopo passo. Respira con me 💛'};
+    homeAnswer=(rescue[L()]||rescue.es)(name);
+    go('sos'); sosSel='generic'; sosText=String(raw||'').trim().slice(0,160); render(); window.scrollTo(0,0);
+    if(navigator.vibrate){ try{ navigator.vibrate([60,40,60]); }catch(e){} }
+    playGreeting(null,['calma',0,homeAnswer]);
     return;
   }
   if(/\b(crisis|crise|crisi|panico|panic|panique|meltdown)\b|no puedo mas|no aguanto mas|todo me supera|estoy desbordado|nao consigo mais|nao aguento mais|je n en peux plus|non ce la faccio/.test(txt)){
@@ -4412,18 +4486,18 @@ function bindHomeHelp(main){
    con la app cerrada o en segundo plano: eso se dice en pantalla, sin
    prometerlo. Nada de lo oido se guarda. */
 const ASST_T={
- es:{fab:'👆 ¡Tócame!',bubbleHi:n=>'¡Hola, '+n+'! Soy OKAPIZO 💛 Tócame y háblame: yo te escucho y te respondo.',bubble:'¡Hola! Soy OKAPIZO 💛 Tócame y háblame: yo te escucho y te respondo.',fabAria:'Habla con OKAPIZO: toca la chapa y dime lo que necesitas',strip:'👆 Tócame y háblame',stripSub:'Tócame y dime: «OKAPIZO, quiero agua», «quiero calma» o «estoy en crisis, ayuda».',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, recetas para mi hijo» · «quiero agua» · «quiero ir al baño» · «estoy en crisis, ayuda» · «habla como niña». Aunque lo digas a tu manera, balbuceando, te entiendo con amor 💛',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'O escribe: OKAPIZO, quiero agua',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
- en:{fab:'👆 Tap me!',bubbleHi:n=>'Hello, '+n+'! I am OKAPIZO 💛 Tap me and talk to me: I listen and answer you.',bubble:'Hello! I am OKAPIZO 💛 Tap me and talk to me: I listen and answer you.',fabAria:'Talk to OKAPIZO: tap the badge and tell me what you need',strip:'👆 Tap me and talk to me',stripSub:'Tap me and say: “OKAPIZO, I want water”, “I want calm” or “I am in crisis, help”.',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, recipes for my child” · “I want water” · “I need the toilet” · “I am in crisis, help” · “talk like a girl”. Even if you say it your own way, babbling, I understand you with love 💛',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
- pt:{fab:'👆 Toca em mim!',bubbleHi:n=>'Olá, '+n+'! Sou o OKAPIZO 💛 Toca em mim e fala comigo: escuto-te e respondo-te.',bubble:'Olá! Sou o OKAPIZO 💛 Toca em mim e fala comigo: escuto-te e respondo-te.',fabAria:'Fala com o OKAPIZO: toca na chapa e diz-me o que precisas',strip:'👆 Toca em mim e fala comigo',stripSub:'Toca em mim e diz: «OKAPIZO, quero água», «quero calma» ou «estou em crise, ajuda».',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia» · «fala como menina». Mesmo que o digas à tua maneira, a balbuciar, entendo-te com amor 💛',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
- fr:{fab:'👆 Touche-moi !',bubbleHi:n=>'Bonjour, '+n+' ! Je suis OKAPIZO 💛 Touche-moi et parle-moi : je t’écoute et je te réponds.',bubble:'Bonjour ! Je suis OKAPIZO 💛 Touche-moi et parle-moi : je t’écoute et je te réponds.',fabAria:'Parle à OKAPIZO : touche le badge et dis-moi ce qu’il te faut',strip:'👆 Touche-moi et parle-moi',stripSub:'Touche-moi et dis : « OKAPIZO, je veux de l’eau », « je veux du calme » ou « je suis en crise, aide-moi ».',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour » · « parle comme une fille ». Même si tu le dis à ta façon, en babillant, je te comprends avec amour 💛',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
- it:{fab:'👆 Toccami!',bubbleHi:n=>'Ciao, '+n+'! Sono OKAPIZO 💛 Toccami e parlami: ti ascolto e ti rispondo.',bubble:'Ciao! Sono OKAPIZO 💛 Toccami e parlami: ti ascolto e ti rispondo.',fabAria:'Parla con OKAPIZO: tocca la spilla e dimmi di cosa hai bisogno',strip:'👆 Toccami e parlami',stripSub:'Toccami e di’: «OKAPIZO, voglio acqua», «voglio calma» o «sono in crisi, aiuto».',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno» · «parla come una bambina». Anche se lo dici a modo tuo, balbettando, ti capisco con amore 💛',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
+ es:{fab:'👆 ¡Tócame!',chatTitle:n=>n?('Chat de '+n+' con OKAPIZO'):'Tu chat con OKAPIZO',you:'Tú',quick:['🦸 ¡Socorro, superhéroe!','🆘 Estoy en crisis, ayuda','🔊 Hay mucho ruido','😨 Tengo miedo','🤕 Me duele','🌿 Quiero calma','💧 Quiero agua','🚽 Quiero ir al baño','🍎 Recetas para mi hijo'],bubbleHi:n=>'¡Hola, '+n+'! Soy OKAPIZO 💛 Tócame y háblame: yo te escucho y te respondo.',bubble:'¡Hola! Soy OKAPIZO 💛 Tócame y háblame: yo te escucho y te respondo.',fabAria:'Habla con OKAPIZO: toca la chapa y dime lo que necesitas',strip:'👆 Tócame y háblame',stripSub:'Tócame y dime: «OKAPIZO, quiero agua», «quiero calma» o «estoy en crisis, ayuda».',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, recetas para mi hijo» · «quiero agua» · «quiero ir al baño» · «estoy en crisis, ayuda» · «habla como niña». Aunque lo digas a tu manera, balbuceando, te entiendo con amor 💛',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'O escribe: OKAPIZO, quiero agua',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
+ en:{fab:'👆 Tap me!',chatTitle:n=>n?('Chat of '+n+' with OKAPIZO'):'Your chat with OKAPIZO',you:'You',quick:['🦸 Help, superhero!','🆘 I am in crisis, help','🔊 It is too loud','😨 I am scared','🤕 It hurts','🌿 I want calm','💧 I want water','🚽 I need the toilet','🍎 Recipes for my child'],bubbleHi:n=>'Hello, '+n+'! I am OKAPIZO 💛 Tap me and talk to me: I listen and answer you.',bubble:'Hello! I am OKAPIZO 💛 Tap me and talk to me: I listen and answer you.',fabAria:'Talk to OKAPIZO: tap the badge and tell me what you need',strip:'👆 Tap me and talk to me',stripSub:'Tap me and say: “OKAPIZO, I want water”, “I want calm” or “I am in crisis, help”.',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, recipes for my child” · “I want water” · “I need the toilet” · “I am in crisis, help” · “talk like a girl”. Even if you say it your own way, babbling, I understand you with love 💛',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
+ pt:{fab:'👆 Toca em mim!',chatTitle:n=>n?('Chat de '+n+' com o OKAPIZO'):'O teu chat com o OKAPIZO',you:'Tu',quick:['🦸 Socorro, super-herói!','🆘 Estou em crise, ajuda','🔊 Há muito ruído','😨 Tenho medo','🤕 Dói-me','🌿 Quero calma','💧 Quero água','🚽 Quero ir à casa de banho','🍎 Receitas para o meu filho'],bubbleHi:n=>'Olá, '+n+'! Sou o OKAPIZO 💛 Toca em mim e fala comigo: escuto-te e respondo-te.',bubble:'Olá! Sou o OKAPIZO 💛 Toca em mim e fala comigo: escuto-te e respondo-te.',fabAria:'Fala com o OKAPIZO: toca na chapa e diz-me o que precisas',strip:'👆 Toca em mim e fala comigo',stripSub:'Toca em mim e diz: «OKAPIZO, quero água», «quero calma» ou «estou em crise, ajuda».',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia» · «fala como menina». Mesmo que o digas à tua maneira, a balbuciar, entendo-te com amor 💛',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
+ fr:{fab:'👆 Touche-moi !',chatTitle:n=>n?('Chat de '+n+' avec OKAPIZO'):'Ton chat avec OKAPIZO',you:'Toi',quick:['🦸 Au secours, super-héros !','🆘 Je suis en crise, aide-moi','🔊 Il y a trop de bruit','😨 J’ai peur','🤕 J’ai mal','🌿 Je veux du calme','💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','🍎 Des recettes pour mon enfant'],bubbleHi:n=>'Bonjour, '+n+' ! Je suis OKAPIZO 💛 Touche-moi et parle-moi : je t’écoute et je te réponds.',bubble:'Bonjour ! Je suis OKAPIZO 💛 Touche-moi et parle-moi : je t’écoute et je te réponds.',fabAria:'Parle à OKAPIZO : touche le badge et dis-moi ce qu’il te faut',strip:'👆 Touche-moi et parle-moi',stripSub:'Touche-moi et dis : « OKAPIZO, je veux de l’eau », « je veux du calme » ou « je suis en crise, aide-moi ».',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour » · « parle comme une fille ». Même si tu le dis à ta façon, en babillant, je te comprends avec amour 💛',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
+ it:{fab:'👆 Toccami!',chatTitle:n=>n?('Chat di '+n+' con OKAPIZO'):'La tua chat con OKAPIZO',you:'Tu',quick:['🦸 Soccorso, supereroe!','🆘 Sono in crisi, aiuto','🔊 C’è troppo rumore','😨 Ho paura','🤕 Mi fa male','🌿 Voglio calma','💧 Voglio acqua','🚽 Voglio andare in bagno','🍎 Ricette per mio figlio'],bubbleHi:n=>'Ciao, '+n+'! Sono OKAPIZO 💛 Toccami e parlami: ti ascolto e ti rispondo.',bubble:'Ciao! Sono OKAPIZO 💛 Toccami e parlami: ti ascolto e ti rispondo.',fabAria:'Parla con OKAPIZO: tocca la spilla e dimmi di cosa hai bisogno',strip:'👆 Toccami e parlami',stripSub:'Toccami e di’: «OKAPIZO, voglio acqua», «voglio calma» o «sono in crisi, aiuto».',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno» · «parla come una bambina». Anche se lo dici a modo tuo, balbettando, ti capisco con amore 💛',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
 };
 function asstt(){ return ASST_T[L()]||ASST_T.es; }
 let asstRec=null, asstOpen=false, asstKeep=true, asstWakeUntil=0, asstBusy=false, asstEchoNorm='', asstEchoUntil=0, lastDynamicText='', lastDynamicAt=0,
     asstUserStopped=false, asstRestartT=null, asstCloseT=null, asstNetFails=0, asstLastFinal='',
     asstRetries=0, asstLastAt=0;
 function asstName(){ try{ return regName()||S.profile.childName||S.profile.name||''; }catch(e){ return ''; } }
-const ASST_WAKE_RE=/\b(okapizo|ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito|o\s*capizo|oca\s*piso|ok\s*a\s*piso|ca\s*piso)\b/;
+const ASST_WAKE_RE=/\b(okapizo|ocapizo|okapiso|ocapiso|okapizzo|ocapizzo|okapisso|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito|o\s*capizo|oca\s*piso|ok\s*a\s*piso|ca\s*piso)\b/;
 function asstCanonical(txt){
   return String(txt||'').replace(/\b(ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito|o\s*capizo|oca\s*piso|ok\s*a\s*piso|ca\s*piso)\b/gi,'OKAPIZO');
 }
@@ -4485,6 +4559,9 @@ function initAssistant(){
     +'<p class="asst-hint" id="asstHint"></p>'
     +'<div class="asst-heard" id="asstHeard" aria-live="polite"></div>'
     +'<div class="asst-answer" id="asstAnswer" aria-live="polite"></div>'
+    +'<div class="asst-chathead" id="asstChatHead"></div>'
+    +'<div class="asst-chat" id="asstChat" aria-live="polite"></div>'
+    +'<div class="asst-quick" id="asstQuick"></div>'
     +'<div class="asst-choices" id="asstChoices"></div>'
     +'<div class="asst-btns"><button type="button" id="asstAgain"></button>'
     +'<button type="button" class="ghost" id="asstStop"></button></div>'
@@ -4521,6 +4598,7 @@ function asstSync(){
   const keep=document.getElementById('asstKeep'); if(keep)keep.checked=!!asstKeep;
   const fab=document.getElementById('asstFab'); if(fab){ fab.setAttribute('aria-label',q.fabAria||q.fab); fab.title=q.fabAria||q.fab; }
   if(!asstRec&&!asstOpen)set('asstHint',q.hint);
+  if(typeof chatPaintHead==='function')chatPaintHead();
 }
 function asstSetStatus(txt,listening){
   const ov=document.getElementById('asstOverlay'), st=document.getElementById('asstStatus');
@@ -4531,6 +4609,44 @@ function asstShow(id,label,txt){
   const el=document.getElementById(id); if(!el)return;
   el.innerHTML=''; const sm=document.createElement('small'); sm.textContent=label;
   el.appendChild(sm); el.appendChild(document.createTextNode(txt)); el.classList.add('show');
+}
+/* Ventana de chat individual: burbujas con el avatar propio (foto de
+   padre/madre/nino/nina si la familia la creo) y el guardian OKAPIZO.
+   Solo en esta sesion: no se guarda la conversacion. */
+function chatRole(){ try{ return okapizoVoice()||'madre'; }catch(e){ return 'madre'; } }
+function chatAdd(who,txt){
+  const box=document.getElementById('asstChat'); if(!box||!txt)return;
+  const q=asstt(), name=asstName();
+  const row=document.createElement('div'); row.className='chatrow'+(who==='me'?' me':'');
+  const img=document.createElement('img'); img.alt='';
+  img.src=who==='me'?((typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-superheroe.webp'):'okapizo-avatar-superheroe.webp';
+  const bub=document.createElement('div'); bub.className='chatbub';
+  const sm=document.createElement('small'); sm.textContent=who==='me'?(name||q.you||'Tú'):'OKAPIZO';
+  bub.appendChild(sm); bub.appendChild(document.createTextNode(txt));
+  row.appendChild(img); row.appendChild(bub); box.appendChild(row);
+  while(box.children.length>30)box.removeChild(box.firstChild);
+  row.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function chatPaintHead(){
+  const q=asstt(), name=asstName(), head=document.getElementById('asstChatHead');
+  if(head){
+    head.innerHTML='';
+    const t=document.createElement('span'); t.textContent=q.chatTitle?q.chatTitle(name):'OKAPIZO';
+    const me=document.createElement('span'); me.className='me';
+    const img=document.createElement('img'); img.alt='';
+    img.src=(typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-superheroe.webp';
+    const nm=document.createElement('span'); nm.textContent=name||(q.you||'Tú');
+    me.appendChild(img); me.appendChild(nm); head.appendChild(t); head.appendChild(me);
+  }
+  const quick=document.getElementById('asstQuick');
+  if(quick&&q.quick){
+    quick.innerHTML='';
+    q.quick.forEach(label=>{
+      const b=document.createElement('button'); b.type='button'; b.textContent=label;
+      b.addEventListener('click',()=>{ asstWakeUntil=Date.now()+60000; handleAsstFinal(label.replace(/^[^A-Za-zÀ-ÿ]+/,''),true); });
+      quick.appendChild(b);
+    });
+  }
 }
 function openAssistant(){
   initAssistant(); asstSync();
@@ -4555,6 +4671,7 @@ function openAssistant(){
     const hello={es:'¡Hola, '+greetName+'! Te escucho.',en:'Hello, '+greetName+'! I am listening.',pt:'Olá, '+greetName+'! Estou a ouvir.',fr:'Bonjour, '+greetName+' ! Je t’écoute.',it:'Ciao, '+greetName+'! Ti ascolto.'}[L()]||('¡Hola, '+greetName+'! Te escucho.');
     asstSetStatus(hello,true);
     asstShow('asstAnswer',asstt().answer,hello);
+    chatAdd('ok',hello);
     asstSetEcho(hello);
     /* Saluda y escucha a la vez: no hay que esperar a que termine
        para pedirle algo; su propia voz no se ejecuta (eco). */
@@ -4698,10 +4815,12 @@ function handleAsstFinal(raw,typed){
     asstSetStatus(q.sayWake,true); return false;
   }
   asstShow('asstHeard',q.heard,clean);
-  const rest=norm.replace(/\b(okapizo|ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito)\b/g,' ').replace(/\s+/g,' ').trim();
+  chatAdd('me',clean);
+  const rest=norm.replace(/\b(okapizo|ocapizo|okapiso|ocapiso|okapizzo|ocapizzo|okapisso|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito)\b/g,' ').replace(/\s+/g,' ').trim();
   if(!rest){
     const msg=q.wake(asstName());
     asstShow('asstAnswer',q.answer,msg);
+    chatAdd('ok',msg);
     asstWakeUntil=Date.now()+12000;
     asstSetStatus(q.listening(asstName()),true);
     /* Dice el nombre con la voz elegida; si no hay voz calida,
@@ -4728,6 +4847,7 @@ function handleAsstFinal(raw,typed){
   ans=asstAnswerWithName(ans);
   homeAnswer=ans;
   asstShow('asstAnswer',q.answer,ans);
+  chatAdd('ok',ans);
   asstSpeakAnswer(ans,clean);
   if(asstKeep){
     asstWakeUntil=0;
@@ -4749,6 +4869,256 @@ function bindAssistantStrip(main){
   const b=main?main.querySelector('#asstStrip'):document.getElementById('asstStrip');
   if(b)b.addEventListener('click',openAssistant);
 }
+
+/* ===== Ventana de chat individual + invitacion a familiares/especialistas =====
+   Chat 1:1 con OKAPIZO (burbujas, historial solo en este dispositivo,
+   escribir o dictar, responde al instante con el mismo motor de comandos
+   e intenciones y saluda por el nombre registrado) e hilos individuales
+   por familiar o especialista invitado. La invitacion se comparte por
+   WhatsApp, correo o el menu de compartir del movil con un enlace
+   ?invite=familia|especialista: quien lo abre entra en la app en su
+   propio movil y crea su perfil. Sin servidor de cuentas: ningun dato
+   del nino viaja en la invitacion y el historial no sale de aqui. */
+const CHAT_T={
+ es:{strip:'💬 Chat con OKAPIZO',stripSub:'Tu ventana de chat individual: escríbeme o háblame e invita a familiares o especialistas.',title:'Chat con OKAPIZO',status:n=>n?('Te escucho con amor, '+n+' 💛'):'Te escucho con amor 💛',invite:'👥 Invitar',close:'✕',ph:'Escribe a OKAPIZO…',send:'➤',mic:'🎙️',typing:'OKAPIZO está escribiendo…',hello:n=>n?('¡Hola, '+n+'! 💛 Soy OKAPIZO, tu amigo y tu guardián. Este es nuestro chat individual: escríbeme o háblame a tu manera, aunque balbucees, y te respondo con amor. ¿Qué necesitas hoy?'):'¡Hola! 💛 Soy OKAPIZO, tu amigo y tu guardián. Este es nuestro chat individual: escríbeme o háblame a tu manera y te respondo con amor. ¿Qué necesitas hoy?',fallback:n=>n?('Te escucho con todo mi amor, '+n+'. Cuéntame un poquito más o toca un dibujo de abajo y te ayudo paso a paso 💛'):'Te escucho con todo mi amor. Cuéntame un poquito más o toca un dibujo de abajo y te ayudo paso a paso 💛',openGuide:'Te abro la guía paso a paso 💛',chips:['💧 Quiero agua','🚽 Quiero ir al baño','🌿 Quiero calma','🍎 Recetas para mi hijo','🆘 Estoy en crisis, ayuda','Frase del día'],note:'Este chat se guarda solo en este dispositivo. Puedes borrarlo cuando quieras.',clear:'Borrar este chat',cleared:'Chat borrado de este dispositivo',invTitle:'Invitar a familiares o especialistas',invSub:'Elige a quién invitas y comparte la invitación. Al abrir el enlace, esa persona entra en OKAPIZO en su móvil y crea su perfil para acompañaros.',family:'👨‍👩‍👧 Familiar',specialist:'🩺 Especialista',namePh:'Nombre de quien invitas (opcional)',share:'📲 Compartir invitación',copy:'🔗 Copiar enlace',whats:'WhatsApp',mail:'✉️ Correo',copied:'Invitación copiada 💛 Pégala donde quieras.',invNote:'La invitación no lleva datos de tu hijo ni de tu perfil: solo el enlace de la app. Cada persona habla con OKAPIZO en su propio móvil; para hablar entre vosotros, compartid por WhatsApp o correo desde aquí.',msgFam:n=>('¡Hola'+(n?' '+n:'')+'! 💛 Te invito a OKAPIZO, la app gratuita de nuestra familia TEA: chat con OKAPIZO, Mi voz con pictogramas, SOS, calma, rutinas y recetas. Ábrela aquí y crea tu perfil: '),msgEsp:n=>('¡Hola'+(n?' '+n:'')+'! 💛 Le invito a conocer OKAPIZO, la app gratuita que acompaña a nuestra familia TEA: chat, Mi voz con pictogramas, SOS sensorial, calma, rutinas, perfil sensorial y recetas. Puede abrirla aquí: '),welcomeFam:'💛 ¡Bienvenido/a a OKAPIZO! Tu familia te ha invitado. Crea tu perfil y OKAPIZO te saludará por tu nombre.',welcomeEsp:'💛 ¡Bienvenido/a a OKAPIZO! Una familia TEA le ha invitado a conocer la app. Cree su perfil y explore Mi voz, SOS, calma y el perfil sensorial.',contactNote:'Este hilo es vuestro espacio en este móvil. Escribe el mensaje y envíaselo por WhatsApp o compártelo: OKAPIZO no envía nada sin tu toque.',sendVia:'Enviar este mensaje:',added:'Guardado en tus chats 💛',delContact:'Quitar este chat',roleFam:'Familiar',roleEsp:'Especialista'},
+ en:{strip:'💬 Chat with OKAPIZO',stripSub:'Your one-to-one chat window: write or talk to me and invite family or specialists.',title:'Chat with OKAPIZO',status:n=>n?('Listening with love, '+n+' 💛'):'Listening with love 💛',invite:'👥 Invite',close:'✕',ph:'Write to OKAPIZO…',send:'➤',mic:'🎙️',typing:'OKAPIZO is typing…',hello:n=>n?('Hello, '+n+'! 💛 I am OKAPIZO, your friend and guardian. This is our one-to-one chat: write or talk to me your own way, even babbling, and I answer with love. What do you need today?'):'Hello! 💛 I am OKAPIZO, your friend and guardian. This is our one-to-one chat: write or talk to me your own way and I answer with love. What do you need today?',fallback:n=>n?('I hear you with all my love, '+n+'. Tell me a little more or tap a picture below and I help step by step 💛'):'I hear you with all my love. Tell me a little more or tap a picture below and I help step by step 💛',openGuide:'Opening your step-by-step guide 💛',chips:['💧 I want water','🚽 I need the toilet','🌿 I want calm','🍎 Recipes for my child','🆘 I am in crisis, help','Phrase of the day'],note:'This chat is saved only on this device. You can delete it any time.',clear:'Delete this chat',cleared:'Chat deleted from this device',invTitle:'Invite family or specialists',invSub:'Choose who you invite and share the invitation. Opening the link, that person enters OKAPIZO on their phone and creates their profile to support you.',family:'👨‍👩‍👧 Family',specialist:'🩺 Specialist',namePh:'Name of the person you invite (optional)',share:'📲 Share invitation',copy:'🔗 Copy link',whats:'WhatsApp',mail:'✉️ Email',copied:'Invitation copied 💛 Paste it anywhere.',invNote:'The invitation carries no data about your child or profile: only the app link. Each person talks to OKAPIZO on their own phone; to talk to each other, share via WhatsApp or email from here.',msgFam:n=>('Hello'+(n?' '+n:'')+'! 💛 I invite you to OKAPIZO, our free TEA family app: chat with OKAPIZO, My voice with pictograms, SOS, calm, routines and recipes. Open it here and create your profile: '),msgEsp:n=>('Hello'+(n?' '+n:'')+'! 💛 I invite you to discover OKAPIZO, the free app supporting our TEA family: chat, My voice with pictograms, sensory SOS, calm, routines, sensory profile and recipes. Open it here: '),welcomeFam:'💛 Welcome to OKAPIZO! Your family invited you. Create your profile and OKAPIZO will greet you by name.',welcomeEsp:'💛 Welcome to OKAPIZO! A TEA family invited you to discover the app. Create your profile and explore My voice, SOS, calm and the sensory profile.',contactNote:'This thread is your space on this phone. Write the message and send it via WhatsApp or share it: OKAPIZO sends nothing without your tap.',sendVia:'Send this message:',added:'Saved in your chats 💛',delContact:'Remove this chat',roleFam:'Family',roleEsp:'Specialist'},
+ pt:{strip:'💬 Chat com o OKAPIZO',stripSub:'A tua janela de chat individual: escreve-me ou fala-me e convida familiares ou especialistas.',title:'Chat com o OKAPIZO',status:n=>n?('A escutar com amor, '+n+' 💛'):'A escutar com amor 💛',invite:'👥 Convidar',close:'✕',ph:'Escreve ao OKAPIZO…',send:'➤',mic:'🎙️',typing:'O OKAPIZO está a escrever…',hello:n=>n?('Olá, '+n+'! 💛 Sou o OKAPIZO, o teu amigo e guardião. Este é o nosso chat individual: escreve-me ou fala-me à tua maneira e respondo-te com amor. O que precisas hoje?'):'Olá! 💛 Sou o OKAPIZO, o teu amigo e guardião. Este é o nosso chat individual: escreve-me ou fala-me à tua maneira e respondo-te com amor. O que precisas hoje?',fallback:n=>n?('Escuto-te com todo o meu amor, '+n+'. Conta-me um pouco mais ou toca num desenho abaixo e ajudo-te passo a passo 💛'):'Escuto-te com todo o meu amor. Conta-me um pouco mais ou toca num desenho abaixo e ajudo-te passo a passo 💛',openGuide:'Abro-te o guia passo a passo 💛',chips:['💧 Quero água','🚽 Quero ir à casa de banho','🌿 Quero calma','🍎 Receitas para o meu filho','🆘 Estou em crise, ajuda','Frase do dia'],note:'Este chat fica guardado só neste dispositivo. Podes apagá-lo quando quiseres.',clear:'Apagar este chat',cleared:'Chat apagado deste dispositivo',invTitle:'Convidar familiares ou especialistas',invSub:'Escolhe quem convidas e partilha o convite. Ao abrir a ligação, essa pessoa entra no OKAPIZO no seu telemóvel e cria o seu perfil.',family:'👨‍👩‍👧 Familiar',specialist:'🩺 Especialista',namePh:'Nome de quem convidas (opcional)',share:'📲 Partilhar convite',copy:'🔗 Copiar ligação',whats:'WhatsApp',mail:'✉️ E-mail',copied:'Convite copiado 💛 Cola onde quiseres.',invNote:'O convite não leva dados do teu filho nem do teu perfil: só a ligação da app. Cada pessoa fala com o OKAPIZO no seu telemóvel; para falarem entre vocês, partilhem por WhatsApp ou e-mail daqui.',msgFam:n=>('Olá'+(n?' '+n:'')+'! 💛 Convido-te para o OKAPIZO, a app gratuita da nossa família TEA: chat com o OKAPIZO, A minha voz com pictogramas, SOS, calma, rotinas e receitas. Abre aqui e cria o teu perfil: '),msgEsp:n=>('Olá'+(n?' '+n:'')+'! 💛 Convido-o/a a conhecer o OKAPIZO, a app gratuita que acompanha a nossa família TEA: chat, A minha voz com pictogramas, SOS sensorial, calma, rotinas, perfil sensorial e receitas. Pode abrir aqui: '),welcomeFam:'💛 Bem-vindo/a ao OKAPIZO! A tua família convidou-te. Cria o teu perfil e o OKAPIZO saúda-te pelo nome.',welcomeEsp:'💛 Bem-vindo/a ao OKAPIZO! Uma família TEA convidou-o/a a conhecer a app. Crie o seu perfil e explore A minha voz, SOS, calma e o perfil sensorial.',contactNote:'Este fio é o vosso espaço neste telemóvel. Escreve a mensagem e envia por WhatsApp ou partilha: o OKAPIZO não envia nada sem o teu toque.',sendVia:'Enviar esta mensagem:',added:'Guardado nos teus chats 💛',delContact:'Remover este chat',roleFam:'Familiar',roleEsp:'Especialista'},
+ fr:{strip:'💬 Chat avec OKAPIZO',stripSub:'Ta fenêtre de chat individuel : écris-moi ou parle-moi et invite famille ou spécialistes.',title:'Chat avec OKAPIZO',status:n=>n?('Je t’écoute avec amour, '+n+' 💛'):'Je t’écoute avec amour 💛',invite:'👥 Inviter',close:'✕',ph:'Écris à OKAPIZO…',send:'➤',mic:'🎙️',typing:'OKAPIZO écrit…',hello:n=>n?('Bonjour, '+n+' ! 💛 Je suis OKAPIZO, ton ami et ton gardien. Voici notre chat individuel : écris-moi ou parle-moi à ta façon et je te réponds avec amour. De quoi as-tu besoin aujourd’hui ?'):'Bonjour ! 💛 Je suis OKAPIZO, ton ami et ton gardien. Voici notre chat individuel : écris-moi ou parle-moi à ta façon et je te réponds avec amour. De quoi as-tu besoin aujourd’hui ?',fallback:n=>n?('Je t’écoute avec tout mon amour, '+n+'. Dis-m’en un peu plus ou touche un dessin ci-dessous et je t’aide pas à pas 💛'):'Je t’écoute avec tout mon amour. Dis-m’en un peu plus ou touche un dessin ci-dessous et je t’aide pas à pas 💛',openGuide:'Je t’ouvre le guide pas à pas 💛',chips:['💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','🌿 Je veux du calme','🍎 Recettes pour mon enfant','🆘 Je suis en crise, aide-moi','Phrase du jour'],note:'Ce chat est gardé seulement sur cet appareil. Tu peux l’effacer quand tu veux.',clear:'Effacer ce chat',cleared:'Chat effacé de cet appareil',invTitle:'Inviter famille ou spécialistes',invSub:'Choisis qui tu invites et partage l’invitation. En ouvrant le lien, cette personne entre dans OKAPIZO sur son téléphone et crée son profil.',family:'👨‍👩‍👧 Famille',specialist:'🩺 Spécialiste',namePh:'Prénom de la personne invitée (optionnel)',share:'📲 Partager l’invitation',copy:'🔗 Copier le lien',whats:'WhatsApp',mail:'✉️ E-mail',copied:'Invitation copiée 💛 Colle-la où tu veux.',invNote:'L’invitation ne contient aucune donnée sur ton enfant ni ton profil : seulement le lien de l’app. Chacun parle à OKAPIZO sur son téléphone ; pour vous parler, partagez par WhatsApp ou e-mail d’ici.',msgFam:n=>('Bonjour'+(n?' '+n:'')+' ! 💛 Je t’invite sur OKAPIZO, l’app gratuite de notre famille TEA : chat avec OKAPIZO, Ma voix avec pictogrammes, SOS, calme, routines et recettes. Ouvre-la ici et crée ton profil : '),msgEsp:n=>('Bonjour'+(n?' '+n:'')+' ! 💛 Je vous invite à découvrir OKAPIZO, l’app gratuite qui accompagne notre famille TEA : chat, Ma voix avec pictogrammes, SOS sensoriel, calme, routines, profil sensorial et recettes. Vous pouvez l’ouvrir ici : '),welcomeFam:'💛 Bienvenue sur OKAPIZO ! Ta famille t’a invité. Crée ton profil et OKAPIZO te saluera par ton prénom.',welcomeEsp:'💛 Bienvenue sur OKAPIZO ! Une famille TEA vous a invité à découvrir l’app. Créez votre profil et explorez Ma voix, SOS, calme et le profil sensorial.',contactNote:'Ce fil est votre espace sur ce téléphone. Écris le message et envoie-le par WhatsApp ou partage-le : OKAPIZO n’envoie rien sans ton toucher.',sendVia:'Envoyer ce message :',added:'Gardé dans tes chats 💛',delContact:'Retirer ce chat',roleFam:'Famille',roleEsp:'Spécialiste'},
+ it:{strip:'💬 Chat con OKAPIZO',stripSub:'La tua finestra di chat individuale: scrivimi o parlami e invita familiari o specialisti.',title:'Chat con OKAPIZO',status:n=>n?('Ti ascolto con amore, '+n+' 💛'):'Ti ascolto con amore 💛',invite:'👥 Invita',close:'✕',ph:'Scrivi a OKAPIZO…',send:'➤',mic:'🎙️',typing:'OKAPIZO sta scrivendo…',hello:n=>n?('Ciao, '+n+'! 💛 Sono OKAPIZO, il tuo amico e guardiano. Questa è la nostra chat individuale: scrivimi o parlami a modo tuo e ti rispondo con amore. Di cosa hai bisogno oggi?'):'Ciao! 💛 Sono OKAPIZO, il tuo amico e guardiano. Questa è la nostra chat individuale: scrivimi o parlami a modo tuo e ti rispondo con amore. Di cosa hai bisogno oggi?',fallback:n=>n?('Ti ascolto con tutto il mio amore, '+n+'. Raccontami un po’ di più o tocca un disegno sotto e ti aiuto passo passo 💛'):'Ti ascolto con tutto il mio amore. Raccontami un po’ di più o tocca un disegno sotto e ti aiuto passo passo 💛',openGuide:'Ti apro la guida passo passo 💛',chips:['💧 Voglio acqua','🚽 Voglio andare in bagno','🌿 Voglio calma','🍎 Ricette per mio figlio','🆘 Sono in crisi, aiuto','Frase del giorno'],note:'Questa chat è salvata solo su questo dispositivo. Puoi cancellarla quando vuoi.',clear:'Cancella questa chat',cleared:'Chat cancellata da questo dispositivo',invTitle:'Invita familiari o specialisti',invSub:'Scegli chi inviti e condividi l’invito. Aprendo il link, quella persona entra in OKAPIZO sul suo telefono e crea il suo profilo.',family:'👨‍👩‍👧 Familiare',specialist:'🩺 Specialista',namePh:'Nome di chi inviti (opzionale)',share:'📲 Condividi invito',copy:'🔗 Copia link',whats:'WhatsApp',mail:'✉️ E-mail',copied:'Invito copiato 💛 Incollalo dove vuoi.',invNote:'L’invito non porta dati di tuo figlio né del tuo profilo: solo il link dell’app. Ognuno parla con OKAPIZO sul suo telefono; per parlarvi, condividete via WhatsApp o e-mail da qui.',msgFam:n=>('Ciao'+(n?' '+n:'')+'! 💛 Ti invito su OKAPIZO, l’app gratuita della nostra famiglia TEA: chat con OKAPIZO, La mia voce con pittogrammi, SOS, calma, routine e ricette. Aprila qui e crea il tuo profilo: '),msgEsp:n=>('Ciao'+(n?' '+n:'')+'! 💛 La invito a conoscere OKAPIZO, l’app gratuita che accompagna la nostra famiglia TEA: chat, La mia voce con pittogrammi, SOS sensoriale, calma, routine, profilo sensoriale e ricette. Può aprirla qui: '),welcomeFam:'💛 Benvenuto/a in OKAPIZO! La tua famiglia ti ha invitato. Crea il tuo profilo e OKAPIZO ti saluterà per nome.',welcomeEsp:'💛 Benvenuto/a in OKAPIZO! Una famiglia TEA l’ha invitata a conoscere l’app. Crei il suo profilo ed esplori La mia voce, SOS, calma e il profilo sensoriale.',contactNote:'Questo filo è il vostro spazio su questo telefono. Scrivi il messaggio e invialo via WhatsApp o condividilo: OKAPIZO non invia nulla senza il tuo tocco.',sendVia:'Invia questo messaggio:',added:'Salvato nelle tue chat 💛',delContact:'Rimuovi questa chat',roleFam:'Familiare',roleEsp:'Specialista'}
+};
+function chatt(){ return CHAT_T[L()]||CHAT_T.es; }
+let chatThread='okapizo', chatInvRole='familia', chatOpenFlag=false;
+function chatKey(){ return 'okapizo:chat:'+(typeof currentUser!=='undefined'?currentUser:'familia'); }
+function chatLoad(){
+  try{ const d=JSON.parse(store.get(chatKey())||'{}');
+    return {msgs:Array.isArray(d.msgs)?d.msgs.slice(-200):[],contacts:Array.isArray(d.contacts)?d.contacts.slice(0,20):[]};
+  }catch(e){ return {msgs:[],contacts:[]}; }
+}
+function chatSave(d){ d.msgs=d.msgs.slice(-200); d.contacts.forEach(c=>{c.msgs=(c.msgs||[]).slice(-100);}); store.set(chatKey(),JSON.stringify(d)); }
+function chatInviteLink(role){ return 'https://okapizo.com/app/?invite='+(role==='especialista'?'especialista':'familia')+'&lang='+L(); }
+function chatInviteText(role,name){
+  const q=chatt();
+  return (role==='especialista'?q.msgEsp(name):q.msgFam(name))+chatInviteLink(role);
+}
+function chatStripHTML(){
+  const q=chatt();
+  return '<button type="button" class="chat-strip" id="chatStrip"><img src="okapizo-avatar-superheroe.webp" alt="">'
+    +'<span><b>'+esc(q.strip)+'</b><span>'+esc(q.stripSub)+'</span></span><span class="mic" aria-hidden="true">💬</span></button>';
+}
+function bindChatStrip(main){
+  const b=main?main.querySelector('#chatStrip'):document.getElementById('chatStrip');
+  if(b)b.addEventListener('click',()=>openChat('okapizo'));
+}
+function chatEnsure(){
+  let ov=document.getElementById('chatOverlay');
+  if(ov)return ov;
+  ov=document.createElement('div');
+  ov.id='chatOverlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','OKAPIZO');
+  document.body.appendChild(ov);
+  return ov;
+}
+function chatTime(ts){ try{ return new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+function chatRender(){
+  const ov=chatEnsure(), q=chatt(), d=chatLoad(), name=regName();
+  const contact=d.contacts.find(c=>c.id===chatThread);
+  const title=contact?contact.name:q.title;
+  const status=contact?((contact.role==='especialista'?q.roleEsp:q.roleFam)+' · OKAPIZO 💛'):q.status(name);
+  const msgs=contact?(contact.msgs||[]):d.msgs;
+  let h='<div class="chat-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
+    +'<div class="who"><b>'+esc(title)+'</b><small>'+esc(status)+'</small></div>'
+    +'<button type="button" id="chatInviteBtn">'+esc(q.invite)+'</button>'
+    +'<button type="button" id="chatCloseBtn" aria-label="'+esc(q.close)+'">'+esc(q.close)+'</button></div>';
+  h+='<div class="chat-tabs" role="tablist"><button type="button" data-chatthread="okapizo" class="'+(chatThread==='okapizo'?'on':'')+'">💛 OKAPIZO</button>'
+    +d.contacts.map(c=>'<button type="button" data-chatthread="'+esc(c.id)+'" class="'+(chatThread===c.id?'on':'')+'">'+(c.role==='especialista'?'🩺 ':'👨‍👩‍👧 ')+esc(c.name)+'</button>').join('')
+    +'<button type="button" id="chatAddBtn">＋ '+esc(q.invite.replace('👥 ',''))+'</button></div>';
+  h+='<div class="chat-invite" id="chatInvitePanel"><h3>'+esc(q.invTitle)+'</h3><p>'+esc(q.invSub)+'</p>'
+    +'<div class="chat-role"><button type="button" data-chatrole="familia" class="'+(chatInvRole==='familia'?'on':'')+'">'+esc(q.family)+'</button>'
+    +'<button type="button" data-chatrole="especialista" class="'+(chatInvRole==='especialista'?'on':'')+'">'+esc(q.specialist)+'</button></div>'
+    +'<input id="chatInvName" maxlength="40" autocomplete="off" placeholder="'+esc(q.namePh)+'" aria-label="'+esc(q.namePh)+'">'
+    +'<textarea id="chatInvText" readonly aria-label="'+esc(q.invTitle)+'">'+esc(chatInviteText(chatInvRole,''))+'</textarea>'
+    +'<div class="chat-invbtns"><button type="button" class="gold" id="chatInvShare">'+esc(q.share)+'</button>'
+    +'<button type="button" class="soft" id="chatInvCopy">'+esc(q.copy)+'</button>'
+    +'<a id="chatInvWhats" target="_blank" rel="noopener" href="#">'+esc(q.whats)+'</a>'
+    +'<a id="chatInvMail" class="soft" href="#">'+esc(q.mail)+'</a></div>'
+    +'<p style="margin-top:10px">'+esc(q.invNote)+'</p></div>';
+  h+='<div class="chat-msgs" id="chatMsgs">';
+  if(contact&&!msgs.length)h+='<div class="chat-bub ok">'+esc(q.contactNote)+'</div>';
+  h+=msgs.map(m=>'<div class="chat-bub '+(m.who==='me'?'me':'ok')+'">'+esc(m.text)+'<small>'+esc(chatTime(m.at))+'</small></div>').join('');
+  if(msgs.length)h+='<button type="button" class="chat-clear" id="chatClearBtn">'+esc(contact?q.delContact:q.clear)+'</button>';
+  h+='</div>';
+  if(!contact)h+='<div class="chat-chips">'+q.chips.map(c=>'<button type="button" data-chatchip="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>';
+  h+='<form class="chat-form" id="chatForm"><button type="button" class="micbtn" id="chatMicBtn" aria-label="'+esc(q.mic)+'">'+esc(q.mic)+'</button>'
+    +'<input id="chatInput" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="'+esc(q.ph)+'" aria-label="'+esc(q.ph)+'">'
+    +'<button type="submit" aria-label="'+esc(q.send)+'">'+esc(q.send)+'</button></form>';
+  h+='<div class="chat-note">'+esc(q.note)+'</div>';
+  ov.innerHTML=h;
+  const box=document.getElementById('chatMsgs'); if(box)box.scrollTop=box.scrollHeight;
+  document.getElementById('chatCloseBtn').addEventListener('click',closeChat);
+  const invPanel=document.getElementById('chatInvitePanel');
+  const toggleInvite=()=>{ invPanel.classList.toggle('open'); chatSyncInvite(); };
+  document.getElementById('chatInviteBtn').addEventListener('click',toggleInvite);
+  document.getElementById('chatAddBtn').addEventListener('click',()=>{ invPanel.classList.add('open'); chatSyncInvite(); const n=document.getElementById('chatInvName'); if(n)n.focus(); });
+  ov.querySelectorAll('[data-chatthread]').forEach(b=>b.addEventListener('click',()=>{ chatThread=b.dataset.chatthread; chatRender(); }));
+  ov.querySelectorAll('[data-chatrole]').forEach(b=>b.addEventListener('click',()=>{ chatInvRole=b.dataset.chatrole; const keep=chatInvName(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); const n=document.getElementById('chatInvName'); if(n)n.value=keep; chatSyncInvite(); }));
+  const nameInp=document.getElementById('chatInvName');
+  if(nameInp)nameInp.addEventListener('input',chatSyncInvite);
+  document.getElementById('chatInvShare').addEventListener('click',chatShareInvite);
+  document.getElementById('chatInvCopy').addEventListener('click',async()=>{ const ok=await copyShareText(chatInviteText(chatInvRole,chatInvName())); toast(ok?q.copied:chatInviteLink(chatInvRole)); chatRememberContact(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); });
+  const whats=document.getElementById('chatInvWhats');
+  if(whats)whats.addEventListener('click',()=>{ chatRememberContact(); setTimeout(()=>{ chatRender(); },300); });
+  ov.querySelectorAll('[data-chatchip]').forEach(b=>b.addEventListener('click',()=>chatSend(b.dataset.chatchip.replace(/^\S+\s/,''))));
+  const clear=document.getElementById('chatClearBtn');
+  if(clear)clear.addEventListener('click',()=>{
+    const dd=chatLoad();
+    if(contact){ dd.contacts=dd.contacts.filter(c=>c.id!==contact.id); chatThread='okapizo'; }
+    else dd.msgs=[];
+    chatSave(dd); toast(q.cleared); chatRender();
+  });
+  document.getElementById('chatForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const inp=document.getElementById('chatInput');
+    const v=inp?inp.value.trim():'';
+    if(v)chatSend(v);
+  });
+  document.getElementById('chatMicBtn').addEventListener('click',chatDictate);
+  chatSyncInvite();
+}
+function chatInvName(){ const n=document.getElementById('chatInvName'); return n?n.value.replace(/\s+/g,' ').trim().slice(0,40):''; }
+function chatSyncInvite(){
+  const txt=chatInviteText(chatInvRole,chatInvName());
+  const ta=document.getElementById('chatInvText'); if(ta)ta.value=txt;
+  const w=document.getElementById('chatInvWhats'); if(w)w.href='https://wa.me/?text='+encodeURIComponent(txt);
+  const m=document.getElementById('chatInvMail'); if(m)m.href='mailto:?subject='+encodeURIComponent(chatt().invTitle+' · OKAPIZO')+'&body='+encodeURIComponent(txt);
+}
+function chatRememberContact(){
+  const name=chatInvName(); if(!name)return null;
+  const d=chatLoad();
+  let c=d.contacts.find(x=>normTxt(x.name)===normTxt(name)&&x.role===chatInvRole);
+  if(!c){ c={id:'c'+Date.now().toString(36),name:name,role:chatInvRole,msgs:[]}; d.contacts.push(c); chatSave(d); }
+  return c;
+}
+async function chatShareInvite(){
+  const q=chatt(), txt=chatInviteText(chatInvRole,chatInvName());
+  chatRememberContact();
+  if(navigator.share){
+    try{ await navigator.share({title:q.invTitle+' · OKAPIZO',text:txt,url:chatInviteLink(chatInvRole)}); chatRender(); return; }
+    catch(e){ if(e&&e.name==='AbortError'){ chatRender(); return; } }
+  }
+  const ok=await copyShareText(txt);
+  toast(ok?q.copied:chatInviteLink(chatInvRole));
+  chatRender();
+}
+function openChat(thread){
+  if(thread)chatThread=thread;
+  const d=chatLoad();
+  if(!d.msgs.length){
+    let welcome='';
+    try{ const inv=new URLSearchParams(location.search).get('invite');
+      if(inv==='familia')welcome=chatt().welcomeFam;
+      else if(inv==='especialista')welcome=chatt().welcomeEsp;
+    }catch(e){}
+    d.msgs.push({who:'ok',text:(welcome?welcome+' ':'')+chatt().hello(regName()),at:Date.now()});
+    chatSave(d);
+  }
+  chatOpenFlag=true;
+  chatRender();
+  chatEnsure().classList.add('open');
+  const inp=document.getElementById('chatInput'); if(inp&&window.innerWidth>700)inp.focus();
+}
+function closeChat(){
+  chatOpenFlag=false;
+  const ov=document.getElementById('chatOverlay'); if(ov)ov.classList.remove('open');
+}
+function chatPush(who,text){
+  const d=chatLoad();
+  const contact=d.contacts.find(c=>c.id===chatThread);
+  const m={who:who,text:String(text||'').slice(0,1200),at:Date.now()};
+  if(contact){ contact.msgs=contact.msgs||[]; contact.msgs.push(m); }
+  else d.msgs.push(m);
+  chatSave(d);
+  return m;
+}
+function chatSend(text){
+  text=String(text||'').trim(); if(!text)return;
+  const q=chatt(), d=chatLoad(), contact=d.contacts.find(c=>c.id===chatThread);
+  chatPush('me',text);
+  chatRender();
+  if(contact){
+    const box=document.getElementById('chatMsgs');
+    if(box){
+      const row=document.createElement('div'); row.className='chat-choices';
+      row.innerHTML='<span style="align-self:center;font-weight:850">'+esc(q.sendVia)+'</span>'
+        +'<button type="button" data-sendvia="whats">'+esc(q.whats)+'</button>'
+        +'<button type="button" data-sendvia="share">'+esc(q.share)+'</button>'
+        +'<button type="button" data-sendvia="copy">'+esc(q.copy)+'</button>';
+      box.appendChild(row); box.scrollTop=box.scrollHeight;
+      row.querySelectorAll('[data-sendvia]').forEach(b=>b.addEventListener('click',async()=>{
+        if(b.dataset.sendvia==='whats')window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+        else if(b.dataset.sendvia==='share'&&navigator.share){ try{ await navigator.share({title:'OKAPIZO',text:text}); }catch(e){} }
+        else { const ok=await copyShareText(text); toast(ok?q.copied:text); }
+      }));
+    }
+    return;
+  }
+  const box=document.getElementById('chatMsgs');
+  let typing=null;
+  if(box){ typing=document.createElement('div'); typing.className='chat-bub ok'; typing.textContent=q.typing; box.appendChild(typing); box.scrollTop=box.scrollHeight; }
+  setTimeout(()=>{
+    const beforePage=page;
+    homeAnswer='';
+    try{ runCommand(text); }catch(e){}
+    if(typing&&typing.parentNode)typing.parentNode.removeChild(typing);
+    const choices=(typeof childChoices!=='undefined'&&Array.isArray(childChoices))?childChoices.slice():[];
+    let ans=String(homeAnswer||'').trim();
+    if(!ans)ans=q.fallback(regName());
+    chatPush('ok',ans);
+    chatRender();
+    if(choices.length){
+      const b2=document.getElementById('chatMsgs');
+      if(b2){
+        const row=document.createElement('div'); row.className='chat-choices';
+        row.innerHTML=choices.map((c,i)=>'<button type="button" data-chatpick="'+i+'">'+esc((c.emo||'💛')+' '+(c.label||c.cmd||''))+'</button>').join('');
+        b2.appendChild(row); b2.scrollTop=b2.scrollHeight;
+        row.querySelectorAll('[data-chatpick]').forEach(b=>b.addEventListener('click',()=>{
+          const c=choices[+b.dataset.chatpick];
+          chatPush('me',(c.emo||'')+' '+(c.label||c.cmd||''));
+          homeAnswer='';
+          try{ pickChildChoice(+b.dataset.chatpick); }catch(e){}
+          const a2=String(homeAnswer||'').trim()||q.openGuide;
+          chatPush('ok',a2);
+          chatRender();
+          setTimeout(()=>{ if(chatOpenFlag)closeChat(); },1500);
+        }));
+      }
+      return;
+    }
+    if(page!==beforePage||homeTask||(typeof solveGuide!=='undefined'&&solveGuide)){
+      setTimeout(()=>{ if(chatOpenFlag)closeChat(); },1600);
+    }
+  },320);
+}
+function chatDictate(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const inp=document.getElementById('chatInput');
+  if(!SR){ toast(asstt().unsupported); if(inp)inp.focus(); return; }
+  try{
+    const rec=new SR();
+    rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
+    rec.interimResults=true; rec.maxAlternatives=5;
+    if(inp)inp.placeholder=asstt().listening(regName());
+    rec.onresult=e=>{
+      let best='';
+      for(let i=0;i<e.results.length;i++){ const r=e.results[i]; if(r&&r[0]&&r[0].transcript)best=r[0].transcript; }
+      if(inp&&best)inp.value=best;
+      const last=e.results[e.results.length-1];
+      if(last&&last.isFinal&&best.trim())chatSend(best.trim());
+    };
+    rec.onerror=()=>{ toast(asstt().nospeech); if(inp)inp.placeholder=chatt().ph; };
+    rec.onend=()=>{ if(inp)inp.placeholder=chatt().ph; };
+    rec.start();
+  }catch(e){ toast(asstt().nospeech); }
+}
+
 
 /* ===== OKAPIZO ayuda a solucionarlo: TODOS los pictogramas y comandos =====
    Cada pictograma de Mi voz (34) y de Hablar (34), y cada comando de voz
@@ -5131,6 +5501,7 @@ function pageInicio(){
     + '</div>'
     + heroHTML()
     + asstStripHTML()
+    + chatStripHTML()
     + homeVoiceHTML()
     + ((S.settings.mode==='kid'&&isRegistered())?'':registerHTML())
     + companionHTML()
@@ -7017,6 +7388,7 @@ function render(){
 function bindPage(main){
   bindHero(main);
   bindAssistantStrip(main);
+  bindChatStrip(main);
   bindInstall(main);
   bindLearn(main);
   bindFood(main);
