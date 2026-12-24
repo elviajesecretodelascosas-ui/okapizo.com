@@ -1546,6 +1546,7 @@ button:active{transform:scale(.98)}
 .cmdchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cmdchips button{min-height:48px;border:1px solid #dbe5f0;background:#f6f9ff;border-radius:999px;padding:8px 13px;font:inherit;font-weight:750;color:#173a5e;cursor:pointer}
 .cmdanswer{display:none;margin-top:12px;background:#fdf6e0;border:1px solid #f0dfae;border-radius:16px;padding:14px;font-size:17px;font-weight:700;line-height:1.45;color:#0b1f33}
 .cmdanswer.show{display:block}
+.childchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:12px}.childchoices:empty{display:none}.childchoices button{min-height:104px;border:3px solid #f0c75e;background:#fff;border-radius:20px;font:inherit;font-size:19px;font-weight:900;color:#0b3556;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px}.childchoices button .emo{font-size:2.7rem;line-height:1}.childchoices button:active{transform:scale(.97)}
 .hometasks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .hometask{min-height:104px;border:2px solid #e2e8f0;background:#fbfdff;border-radius:18px;font:inherit;font-size:16px;font-weight:850;color:#0b1f33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
 .hometask .emo{font-size:2.4rem}.hometask.done{border-color:#2e9e6b;background:#edf8f1}
@@ -1596,6 +1597,7 @@ button:active{transform:scale(.98)}
 .asst-write{display:grid;grid-template-columns:1fr auto;gap:9px;max-width:560px;margin:16px auto 0}
 .asst-write input{min-height:58px;border-radius:16px;border:2px solid rgba(255,255,255,.45);background:#fff;color:#0b1f33;padding:0 14px;font:inherit;font-size:17px;min-width:0}
 .asst-write button{min-height:58px;border:0;border-radius:16px;background:#0b5fff;color:#fff;font:inherit;font-weight:900;padding:0 20px;cursor:pointer}
+.asst-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;max-width:560px;margin:14px auto 0}.asst-choices:empty{display:none}.asst-choices button{min-height:104px;border:3px solid #f7c948;background:#fff;border-radius:20px;font:inherit;font-size:19px;font-weight:900;color:#0b3556;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px}.asst-choices button .emo{font-size:2.7rem;line-height:1}.asst-choices button:active{transform:scale(.97)}
 .asst-note{max-width:560px;margin:16px auto 0;font-size:.95rem;line-height:1.5;color:#bfdbfe}
 .asst-strip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:14px 16px;border-radius:24px;border:2px solid #f7c948;background:linear-gradient(160deg,#0b3556,#123f66);color:#fff;font:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(11,31,51,.22)}
 .asst-strip img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f7c948;background:#fdf3dc;flex:0 0 64px}
@@ -2122,7 +2124,7 @@ function setOkapizoVoice(v,opts){
    Si el pedido trae algo más («habla como niña y quiero agua»), se
    cambia la voz y se ejecuta también lo demás, ya con la voz nueva. */
 function parseVoiceCommand(raw){
-  const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|okapizzo)\b/g,' ').replace(/\s+/g,' ').trim();
+  const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito)\b/g,' ').replace(/\s+/g,' ').trim();
   if(!txt) return null;
   const alias='(madre|mama|mother|mom|mum|mae|maman|mamma|padre|papa|father|dad|pai|nina|girl|menina|fille|bambina|nino|boy|menino|garcon|bambino)';
   const patterns=[
@@ -3503,7 +3505,7 @@ async function playCompanionVoice(){
 function submitCompanion(phrase){
   const clean=String(phrase||'').trim().slice(0,240);
   if(!clean){ toast(cpt().need); const ta=document.getElementById('companionText'); if(ta)ta.focus(); return; }
-  if(parseVoiceCommand(clean)||/\b(crisis|crise|crisi|panico|panic|panique|meltdown|agua|water|bano|toilet|bathroom|pipi|eau|acqua|bagno|toilettes)\b|no puedo mas|nao consigo mais|je n en peux plus|non ce la faccio|casa de banho/.test(normTxt(clean))){ runCommand(clean); return; }
+  if(parseVoiceCommand(clean)||childUnderstand(clean).matched||childUnderstand(clean).choices||/\b(crisis|crise|crisi|panico|panic|panique|meltdown|agua|water|bano|toilet|bathroom|pipi|eau|acqua|bagno|toilettes)\b|no puedo mas|nao consigo mais|je n en peux plus|non ce la faccio|casa de banho/.test(normTxt(clean))){ runCommand(clean); return; }
   companionLast=companionReply(clean); learnEvent('cats',companionLast.cat);
   { const sm=solveMatch(clean); if(sm){ if(sm.item)solveFromMivoz(sm.item); else solveFromPic(sm.pic); } }
   render();
@@ -3530,13 +3532,15 @@ function bindCompanion(main){
     try{
       const rec=new SR(); companionRec=rec;
       rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-      rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+      rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=5;
       let finalText='';
       rec.onstart=()=>{ mic.classList.add('listening'); mic.setAttribute('aria-pressed','true'); mic.textContent=cpt().listening; if(status)status.textContent=cpt().listening; };
       rec.onresult=e=>{
         let interim='';
         for(let i=e.resultIndex;i<e.results.length;i++){
-          const txt=e.results[i][0].transcript;
+          let txt=e.results[i][0].transcript||'';
+          let bestScore=childAltScore(txt)+((e.results[i][0].confidence||0)*.5);
+          for(let a=1;a<e.results[i].length;a++){ const alt=e.results[i][a].transcript||''; const sc=childAltScore(alt)+((e.results[i][a].confidence||0)*.5); if(sc>bestScore){ txt=alt; bestScore=sc; } }
           if(e.results[i].isFinal)finalText+=txt; else interim+=txt;
         }
         if(ta)ta.value=(finalText||interim).trim().slice(0,240);
@@ -3618,7 +3622,7 @@ function bindLearn(main){
   if(del) del.addEventListener('click',()=>{
     if(!window.confirm(lnt().delAsk)) return;
     const wasOn=learnState().on;
-    S.learn={on:wasOn,pages:{},cats:{},voices:{},music:{},visits:0};
+    S.learn={on:wasOn,pages:{},cats:{},voices:{},music:{},visits:0}; S.childWords={};
     save(); toast(lnt().deleted); render();
   });
 }
@@ -3880,7 +3884,7 @@ function homeHelpHTML(){
     +'<form class="cmdrow" id="cmdForm"><input id="cmdText" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="'+esc(q.cmdPh)+'" aria-label="'+esc(q.cmdPh)+'"><button type="submit">'+esc(q.send)+'</button></form>'
     +'<button type="button" class="cmdmic" id="cmdMic" aria-pressed="false">'+esc(q.mic)+'</button>'
     +'<div class="cmdchips">'+q.chips.concat([voicet().example]).map(c=>'<button type="button" data-cmd="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
-    +'<div class="cmdanswer'+(homeAnswer?' show':'')+'" id="cmdAnswer" aria-live="polite">'+esc(homeAnswer)+'</div>'
+    +'<div class="cmdanswer'+(homeAnswer?' show':'')+'" id="cmdAnswer" aria-live="polite">'+esc(homeAnswer)+'</div>'+childChoicesHTML()
     +recipeCardHTML()
     +solveHTML()
     +'<p class="homenote">'+esc(q.note)+'</p>'
@@ -3910,10 +3914,252 @@ function homeSay(text,clip){
   if(regName()&&text.length<=260&&speakWarmText(text,okapizoVoice(),null,()=>{ if(clip)speakClip(clip[0],clip[1],text); })) return;
   if(clip) speakClip(clip[0],clip[1],text);
 }
+
+/* ===== Entiende a cada nino: balbuceo y pronunciacion a su manera =====
+   Hay ninos que balbucean, no hablan bien o no pronuncian bien las
+   palabras: OKAPIZO los entiende con amor. Acepta como llamen a OKAPIZO
+   (capiso, okapi...), palabras aproximadas (aua, pano, abazo, kiero),
+   silabas repetidas (ba-ba-bano), palabras cortadas (cole, juga) y
+   sonidos cambiados (b/p, c/k, z/s). Compara todas las alternativas
+   que oye el navegador y se queda con la que mas se parece a un pedido
+   real. Si duda entre dos cosas, no adivina: pregunta con carino y
+   ofrece dibujos grandes para tocar. Si el nino toca el dibujo, OKAPIZO
+   aprende su palabra solo en este dispositivo (se borra con el
+   aprendizaje en Inicio) y la proxima vez ya la entiende. */
+let childChoices=[];
+const CHILD_T={
+ es:{ask:(n,l)=>'Te escucho con todo mi amor'+(n?', '+n:'')+'. ¿Quieres decir '+l+'? Toca el dibujo 💛',pick:n=>'Te escucho con todo mi amor'+(n?', '+n:'')+'. Toca el dibujo de lo que quieres 💛',or:' o '},
+ en:{ask:(n,l)=>'I hear you with all my love'+(n?', '+n:'')+'. Do you mean '+l+'? Tap the picture 💛',pick:n=>'I hear you with all my love'+(n?', '+n:'')+'. Tap the picture of what you want 💛',or:' or '},
+ pt:{ask:(n,l)=>'Ouço-te com todo o meu amor'+(n?', '+n:'')+'. Queres dizer '+l+'? Toca no desenho 💛',pick:n=>'Ouço-te com todo o meu amor'+(n?', '+n:'')+'. Toca no desenho do que queres 💛',or:' ou '},
+ fr:{ask:(n,l)=>'Je t’écoute avec tout mon amour'+(n?', '+n:'')+'. Tu veux dire '+l+' ? Touche le dessin 💛',pick:n=>'Je t’écoute avec tout mon amour'+(n?', '+n:'')+'. Touche le dessin de ce que tu veux 💛',or:' ou '},
+ it:{ask:(n,l)=>'Ti ascolto con tutto il mio amore'+(n?', '+n:'')+'. Vuoi dire '+l+'? Tocca il disegno 💛',pick:n=>'Ti ascolto con tutto il mio amore'+(n?', '+n:'')+'. Tocca il disegno di ciò che vuoi 💛',or:' o '}
+};
+function childt(){ return CHILD_T[L()]||CHILD_T.es; }
+const CHILD_VOCAB=[
+ ['quiero agua','💧',['Agua','Water','Água','Eau','Acqua'],'agua water eau acqua beber drink boire bere aua aba awa agwa wawa'],
+ ['quiero ir al bano','🚽',['Baño','Bathroom','Casa de banho','Toilettes','Bagno'],'bano toilet bathroom toilettes bagno banho pipi caca potty wc servicio pano popo pis'],
+ ['quiero comer','🍽️',['Comer','Eat','Comer','Manger','Mangiare'],'comer eat manger mangiare comida food nourriture cibo pappa numnum yummy merienda snack lanche gouter merenda'],
+ ['tengo hambre','🍎',['Hambre','Hungry','Fome','Faim','Fame'],'hambre hungry fome faim fame ambre'],
+ ['tengo sed','🥤',['Sed','Thirsty','Sede','Soif','Sete'],'sed thirsty sede soif sete'],
+ ['necesito ayuda','🆘',['Ayuda','Help','Ajuda','Aide','Aiuto'],'ayuda help ajuda aide aiuto socorro auxilio ayua aiuda'],
+ ['quiero calma','🌿',['Calma','Calm','Calma','Calme','Calma'],'calma calm calme'],
+ ['quiero jugar','🎮',['Jugar','Play','Brincar','Jouer','Giocare'],'jugar play brincar jouer giocare juego game jeu gioco juga'],
+ ['quiero dormir','😴',['Dormir','Sleep','Dormir','Dormir','Dormire'],'dormir sleep dodo nanna mimir sueno sleepy sono sommeil sonno'],
+ ['quiero a mama','👩',['Mamá','Mom','Mãe','Maman','Mamma'],'mama mom mummy mae maman mamma mami ama'],
+ ['quiero a papa','👨',['Papá','Dad','Pai','Papa','Papà'],'papa dad daddy dada pai papi apa'],
+ ['quiero un abrazo','🤗',['Abrazo','Hug','Abraço','Câlin','Abbraccio'],'abrazo hug abraco calin abbraccio abazo'],
+ ['tengo miedo','😨',['Miedo','Scared','Medo','Peur','Paura'],'miedo scared medo peur paura'],
+ ['hay mucho ruido','🔊',['Ruido','Noise','Ruído','Bruit','Rumore'],'ruido noise barulho bruit rumore uido sonido sound'],
+ ['me duele','🤕',['Dolor','Pain','Dor','Douleur','Dolore'],'dolor pain dor douleur dolore duele duelen hurt owie ouchie male'],
+ ['me duele la cabeza','🤕',['Cabeza','Head','Cabeça','Tête','Testa'],'cabeza head cabeca tete testa cabesa'],
+ ['me duele la barriga','🤢',['Barriga','Tummy','Barriga','Ventre','Pancia'],'barriga tummy ventre pancia bariga panza'],
+ ['me duelen los dientes','🦷',['Dientes','Teeth','Dentes','Dents','Denti'],'dientes teeth dentes dents denti diente tooth teef cepillo cepillarse'],
+ ['me duele el oido','👂',['Oído','Ear','Ouvido','Oreille','Orecchio'],'oido ear ouvido oreille orecchio oreja'],
+ ['necesito parar','🛑',['Parar','Stop','Parar','Arrêter','Fermati'],'parar stop arreter fermati alto'],
+ ['necesito esperar','✋',['Esperar','Wait','Esperar','Attendre','Aspettare'],'esperar wait attendre aspettare espera espea'],
+ ['mas','➕',['Más','More','Mais','Plus','Di più'],'mas more mais plus'],
+ ['otra vez','🔁',['Otra vez','Again','Outra vez','Encore','Ancora'],'otravez again encore ancora vez'],
+ ['terminado','🏁',['Terminado','Finished','Terminado','Terminé','Finito'],'terminado finished termine finito done'],
+ ['gracias','💛',['Gracias','Thank you','Obrigado','Merci','Grazie'],'gracias obrigado merci grazie gacias thanks'],
+ ['por favor','🙏',['Por favor','Please','Por favor','S’il te plaît','Per favore'],'favor please favo'],
+ ['quiero los auriculares','🎧',['Auriculares','Headphones','Auscultadores','Casque','Cuffie'],'auriculares headphones auscultadores casque cuffie fones'],
+ ['quiero ir a casa','🏠',['Casa','Home','Casa','Maison','Casa'],'casa home maison caza'],
+ ['colegio','🏫',['Colegio','School','Escola','École','Scuola'],'colegio school escola ecole scuola cole'],
+ ['leer','📖',['Leer','Read','Ler','Lire','Leggere'],'leer read ler lire leggere cuento book livre libro'],
+ ['escuchar','🎵',['Escuchar','Listen','Ouvir','Écouter','Ascoltare'],'escuchar listen ouvir ecouter ascoltare musica music musique'],
+ ['estoy triste','😢',['Triste','Sad','Triste','Triste','Triste'],'triste sad tiste'],
+ ['estoy enfadado','😠',['Enfadado','Angry','Zangado','En colère','Arrabbiato'],'enfadado angry zangado arrabbiato enfao mad fache'],
+ ['estoy cansado','🥱',['Cansado','Tired','Cansado','Fatigué','Stanco'],'cansado tired cansao fatigue stanco'],
+ ['estoy contento','😄',['Contento','Happy','Contente','Content','Contento'],'contento happy contente felice feliz'],
+ ['estoy bien','😊',['Bien','Fine','Bem','Bien','Bene'],'bien fine bem bene'],
+ ['lavarme las manos','🧼',['Manos','Hands','Mãos','Mains','Mani'],'manos hands maos mains mani mano hand mao main'],
+ ['quiero vestirme','👕',['Vestirse','Get dressed','Vestir-se','S’habiller','Vestirsi'],'vestirse vestir ropa clothes roupa vetement vestiti zapatos shoes'],
+ ['recoger juguetes','🧸',['Recoger','Tidy up','Arrumar','Ranger','Riordinare'],'recoger ordenar tidy arrumar ranger riordinare juguetes toys brinquedos jouets giochi'],
+ ['poner la mesa','🍽️',['Mesa','Table','Mesa','Table','Tavola'],'mesa table tavola'],
+ ['recetas para mi hijo','🍎',['Recetas','Recipes','Receitas','Recettes','Ricette'],'receta recetas recipe recipes receita receitas recette recettes ricetta ricette'],
+ ['frase del dia','💛',['Frase','Phrase','Frase','Phrase','Frase'],'frase phrase'],
+ ['mi rutina','🗓️',['Rutina','Routine','Rotina','Routine','Giornata'],'rutina routine rotina giornata'],
+ ['hola','👋',['Hola','Hello','Olá','Bonjour','Ciao'],'hola hello ola bonjour ciao buenas hi hey'],
+ ['estoy en crisis ayuda','🆘',['Crisis','Crisis','Crise','Crise','Crisi'],'crisis crise crisi panico panic panique clisis'],
+ ['si','✅',['Sí','Yes','Sim','Oui','Sì'],'si yes sim oui sisi'],
+ ['no','🚫',['No','No','Não','Non','No'],'no non nao nono'],
+ ['quiero la tablet','📱',['Tablet','Tablet','Tablet','Tablette','Tablet'],'tablet tablette'],
+ ['necesito descansar','🛋️',['Descanso','Rest','Descanso','Repos','Riposo'],'descansar descanso rest repos riposo']
+];
+const CHILD_DEFAULT=['quiero agua','quiero ir al bano','quiero comer','quiero calma','necesito ayuda','quiero jugar'];
+const CHILD_ALIAS={kiero:'quiero',kelo:'quiero',kero:'quiero',quelo:'quiero',qero:'quiero',nesesito:'necesito',necito:'necesito',nesito:'necesito',teno:'tengo',tego:'tengo',etoy:'estoy',abla:'habla',ablar:'habla',ota:'otra vez',mamama:'mama',papapa:'papa',masmas:'mas',dumi:'dormir',dormi:'dormir',come:'comer'};
+const CHILD_ALIAS_ES={toy:'estoy'};
+const CHILD_AMBIG={cama:['quiero calma','quiero dormir'],bebe:['quiero agua','quiero comer'],tete:['quiero agua','quiero comer']};
+const CHILD_CANON={'otra vez':'otra vez','por favor':'por favor'};
+const CHILD_KEEP=new Set('merienda snack lanche gouter merenda descanso vez favor frase rutina crisis panico tablet casa colegio mesa manos dientes cepillarse receta recetas frase rutina hola gracias mas si no'.split(' '));
+const CHILD_WAKE=new Set('okapizo ocapizo okapiso okapizzo okapi capizo capiso ocapi apizo apiso okapito capito capi'.split(' '));
+const CHILD_PROTECT=new Set('quiero quero veux voglio want necesito preciso besoin bisogno need tengo tenho estoy estou suis sono siento sinto feel para por con sin una uno un mi me la el los las de del al a en y e et and otra otro idea facil gusto le les hijo hija child filho enfant figlio huevo leche gluten que habla hable hablar como voz nina nino madre padre girl boy mother father menina menino fille garcon bambina bambino cambia pon use usar dia day hoje oggi ir go aller andare mucho mucha muy lavarme ayudame'.split(' '));
+let childWordMap=null;
+function childVocabMap(){
+  if(childWordMap)return childWordMap;
+  childWordMap=new Map();
+  CHILD_VOCAB.forEach((e,i)=>{ e[3].split(' ').forEach(w=>{ if(!childWordMap.has(w))childWordMap.set(w,[]); childWordMap.get(w).push(i); }); });
+  return childWordMap;
+}
+function childPhon(w){
+  let s=normTxt(w).replace(/ /g,'');
+  s=s.replace(/ph/g,'f').replace(/qu/g,'k').replace(/c([ei])/g,'s$1').replace(/c/g,'k').replace(/z/g,'s').replace(/v/g,'b').replace(/ll/g,'y').replace(/h/g,'').replace(/g([ei])/g,'j$1').replace(/x/g,'ks').replace(/w/g,'u');
+  return s.replace(/(.)\1+/g,'$1');
+}
+function childSkel(w){ const p=childPhon(w); return p.replace(/[aeiou]/g,'')||p; }
+function childEdit(a,b){
+  const m=a.length,n=b.length; if(Math.abs(m-n)>3)return 9;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } prev=cur; }
+  return prev[n];
+}
+function childSim(a,b){
+  if(a===b)return 1;
+  const pa=childPhon(a),pb=childPhon(b); if(!pa||!pb)return 0;
+  if(pa===pb)return .97;
+  let sim=1-childEdit(pa,pb)/Math.max(pa.length,pb.length);
+  if(pa.length>=3&&pb.startsWith(pa))sim=Math.max(sim,.72+.26*(pa.length/pb.length));
+  if(pb.length>=3&&pa.startsWith(pb))sim=Math.max(sim,.70+.24*(pb.length/pa.length));
+  if(childSkel(a).length>=2&&childSkel(a)===childSkel(b))sim=Math.max(sim,.9);
+  if(pa[0]===pb[0])sim+=.02;
+  return Math.min(sim,.98);
+}
+function childCollapse(tok){
+  let s=String(tok||'').replace(/(.)\1{2,}/g,'$1');
+  for(const n of [3,2]){
+    const pat=s.slice(0,n); if(pat.length<n)continue;
+    let rest=s,reps=0;
+    while(rest.startsWith(pat)){ rest=rest.slice(n); reps++; }
+    if(reps>=2&&rest.length>=1){ s=pat+rest; break; }
+  }
+  return s;
+}
+function childEntryByCmd(cmd){ return CHILD_VOCAB.find(e=>e[0]===cmd)||null; }
+function childChoiceOf(entry,heard){
+  if(!entry)return null;
+  const li={es:0,en:1,pt:2,fr:3,it:4}[L()]||0;
+  return {cmd:entry[0],emo:entry[1],label:entry[2][li]||entry[2][0],heard:heard||''};
+}
+function childUnderstand(raw){
+  const heard=normTxt(raw);
+  const learned=(S&&S.childWords&&typeof S.childWords==='object')?S.childWords:{};
+  if(heard&&learned[heard])return {text:learned[heard],score:12,matched:true,choices:null,heard:heard};
+  let phrase=heard.replace(/\b(oca piso|o capizo|ok a piso|ca piso)\b/g,'okapizo');
+  const PH={'po favo':'por favor','por favo':'por favor','ota ve':'otra vez','otra ve':'otra vez','a mimir':'dormir','no puedo mas':'estoy en crisis ayuda','quiero a la cama':'quiero dormir','ir a la cama':'quiero dormir','en la cama':'dormir'};
+  Object.keys(PH).forEach(k=>{ phrase=phrase.replace(new RegExp('\\b'+k+'\\b','g'),PH[k]); });
+  const toks=phrase.split(' ').filter(t=>t&&!CHILD_WAKE.has(t));
+  const nameToks=new Set();
+  try{ [regName(),S.profile.childName,S.profile.name].forEach(n=>{ normTxt(n||'').split(' ').forEach(t=>{ if(t)nameToks.add(t); }); }); }catch(e){}
+  const map=childVocabMap(), out=[], weak=[];
+  let matched=0, score=0, unprotected=0;
+  for(const rawTok of toks){
+    const tok=childCollapse(rawTok);
+    if(out.length&&out[out.length-1]===tok)continue;
+    if(learned[tok]){ out.push(learned[tok]); matched++; score+=6; continue; }
+    const alias=CHILD_ALIAS[tok]||(L()==='es'?(CHILD_ALIAS_ES[tok]||null):null);
+    if(alias){ out.push(alias); matched++; score+=5; continue; }
+    if(map.has(tok)||CHILD_PROTECT.has(tok)||nameToks.has(tok)){
+      if(map.has(tok)){ matched++; score+=5;
+        const entry=CHILD_VOCAB[map.get(tok)[0]];
+        out.push(CHILD_KEEP.has(tok)?tok:(CHILD_CANON[entry[0]]||entry[3].split(' ')[0]));
+      } else out.push(tok);
+      continue;
+    }
+    if(/^(ba|da|ta|ga|na|la|bu|mu|eh|ah|uh|mmm|baba|tata|gaga|bababa|lalala)$/.test(tok)){ unprotected++; continue; } /* balbuceo de relleno: no estorba */
+    let joined=null;
+    if(tok.length>=7){ for(const w of map.keys()){ if(w.length>=4&&tok!==w&&tok.includes(w)){ joined=w; break; } } }
+    if(joined){ out.push(joined); matched++; score+=4; continue; }
+    unprotected++;
+    if(tok.length<3){ out.push(tok); continue; }
+    const cand=new Map();
+    for(const pair of map){ const w=pair[0], idxs=pair[1]; const sim=childSim(tok,w);
+      if(sim>=.5)idxs.forEach(i=>{ if(!cand.has(i)||cand.get(i).sim<sim)cand.set(i,{i:i,sim:sim,word:w}); }); }
+    const ranked=Array.from(cand.values()).sort((a,b)=>b.sim-a.sim);
+    if(ranked.length){
+      const best=ranked[0], second=ranked[1];
+      const need=tok.length<=3?.82:(tok.length===4?.72:(tok.length<=6?.68:.62));
+      const ambig=second&&best.sim<.95&&(best.sim-second.sim)<.07;
+      if(best.sim>=need&&!ambig){ out.push(best.word); matched++; score+=best.sim*5; continue; }
+      weak.push({tok:tok,ranked:ranked.slice(0,3)});
+      out.push(tok); continue;
+    }
+    out.push(tok);
+  }
+  const text=out.join(' ').replace(/\s+/g,' ').trim();
+  let choices=null;
+  const ambTok=toks.find(t=>CHILD_AMBIG[t]&&!(t==='tete'&&L()==='fr')&&!(t==='cama'&&/dormir/.test(phrase)));
+  if(ambTok&&toks.length<=4&&matched<=1)choices=CHILD_AMBIG[ambTok].map(cmd=>childChoiceOf(childEntryByCmd(cmd),heard));
+  else if(weak.length&&toks.length<=4&&matched===0)choices=weak[0].ranked.map(r=>childChoiceOf(CHILD_VOCAB[r.i],heard));
+  else if(!matched&&toks.length>=1&&toks.length<=4&&unprotected>0)choices=CHILD_DEFAULT.map(cmd=>childChoiceOf(childEntryByCmd(cmd),heard));
+  if(choices){
+    const seen=new Set();
+    choices=choices.filter(c=>c&&!seen.has(c.cmd)&&seen.add(c.cmd));
+    if(choices.length<2)choices=null;
+  }
+  return {text:text||heard,score:score+(matched?2:0),matched:matched>0,choices:choices,heard:heard};
+}
+function childAltScore(txt){
+  try{
+    const u=childUnderstand(txt);
+    let sc=u.score+(u.matched?4:0)-(u.choices?1:0);
+    if(/\b(okapizo|ocapizo|okapiso|okapi|capizo|capiso|ocapi|apizo|apiso)\b/.test(normTxt(txt)))sc+=6;
+    return sc;
+  }catch(e){ return 0; }
+}
+function childAskText(choices){
+  const q=childt();
+  let name=''; try{ name=regName()||S.profile.childName||S.profile.name||''; }catch(e){}
+  if(choices.length>=6)return q.pick(name);
+  const parts=choices.map(c=>c.emo+' '+c.label);
+  const list=parts.length>1?parts.slice(0,-1).join(', ')+q.or+parts[parts.length-1]:parts[0];
+  return q.ask(name,list);
+}
+function childChoicesHTML(){
+  if(!childChoices.length)return '';
+  return '<div class="childchoices" role="group" aria-label="OKAPIZO">'+childChoices.map((c,i)=>'<button type="button" data-childchoice="'+i+'"><span class="emo" aria-hidden="true">'+c.emo+'</span>'+esc(c.label)+'</button>').join('')+'</div>';
+}
+function childPaintChoices(){
+  const box=document.getElementById('asstChoices'); if(!box)return;
+  box.innerHTML=childChoices.map((c,i)=>'<button type="button" data-asstchoice="'+i+'"><span class="emo" aria-hidden="true">'+c.emo+'</span>'+esc(c.label)+'</button>').join('');
+  box.querySelectorAll('[data-asstchoice]').forEach(b=>b.addEventListener('click',()=>pickChildChoice(+b.dataset.asstchoice)));
+}
+function showChildChoices(choices,heard){
+  childChoices=(choices||[]).map(c=>Object.assign({},c,{heard:c.heard||heard||''}));
+  const q=childAskText(childChoices);
+  homeAnswer=q;
+  try{ render(); }catch(e){}
+  childPaintChoices();
+  homeSay(q,['frase',2]);
+  return q;
+}
+function pickChildChoice(i){
+  const c=childChoices[i]; if(!c)return;
+  /* Aprende la palabra propia del nino, solo en este dispositivo y
+     solo si el aprendizaje esta activo; se borra en Inicio. */
+  try{
+    const heard=normTxt(c.heard||'');
+    if(heard&&heard!==normTxt(c.cmd)&&heard.length<=40&&heard.split(' ').length<=3&&learnState().on!==false){
+      if(!S.childWords||typeof S.childWords!=='object')S.childWords={};
+      if(S.childWords[heard]||Object.keys(S.childWords).length<80){ S.childWords[heard]=c.cmd; save(); }
+    }
+  }catch(e){}
+  childChoices=[]; childPaintChoices();
+  try{ if(navigator.vibrate)navigator.vibrate(30); }catch(e){}
+  if(typeof asstOpen!=='undefined'&&asstOpen)handleAsstFinal(c.cmd,true);
+  else runCommand(c.cmd);
+}
+
 function runCommand(raw){
+  const understood=childUnderstand(raw);
+  if(understood.choices&&!parseVoiceCommand(understood.text)){
+    if(recipeFollowCommand(understood.text))return;
+    showChildChoices(understood.choices,understood.heard); return;
+  }
+  if(understood.text)raw=understood.text;
+  childChoices=[]; childPaintChoices();
   const q=hht(), name=regName()||S.profile.childName||S.profile.name||'';
   const txt=normTxt(raw).replace(/\bokapizo\b/g,' ').replace(/\s+/g,' ').trim();
-  if(!txt){ homeSay(q.unknown,['frase',2]); return; }
+  if(!txt){ showChildChoices(CHILD_DEFAULT.map(cmd=>childChoiceOf(childEntryByCmd(cmd),normTxt(raw))),normTxt(raw)); return; }
   const voiceReq=parseVoiceCommand(raw);
   if(voiceReq){
     if(!voiceReq.rest){ setOkapizoVoice(voiceReq.voice,{announce:true}); return; }
@@ -3948,7 +4194,7 @@ function runCommand(raw){
   if(/agua|water|comer|eat|bano|toilet|voz|voice|falar|parler|parlare|hablar|talk/.test(txt)){ homeSay(q.voice,['extra',0]); setTimeout(()=>go('mivoz'),900); return; }
   if(/gracias|thank|obrigad|merci|grazie/.test(txt)){ homeSay(q.thanks,['frase',1]); return; }
   if(/hola|hello|ola|bonjour|ciao|buenas/.test(txt)){ if(name&&!(typeof asstBusy!=='undefined'&&asstBusy)){ homeAnswer=(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '); const hb=document.getElementById('cmdAnswer'); if(hb){hb.textContent=homeAnswer;hb.classList.add('show');} playGreeting(); return; } homeSay(name?(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '):q.hello,['saludo',0]); return; }
-  homeSay(q.unknown,['frase',2]);
+  showChildChoices(CHILD_DEFAULT.map(cmd=>childChoiceOf(childEntryByCmd(cmd),normTxt(raw))),normTxt(raw));
 }
 function bindHomeHelp(main){
   bindSolve(main);
@@ -3965,6 +4211,7 @@ function bindHomeHelp(main){
   const form=document.getElementById('cmdForm');
   if(form)form.addEventListener('submit',e=>{ e.preventDefault(); const inp=document.getElementById('cmdText'); runCommand(inp?inp.value:''); });
   main.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.cmd)));
+  main.querySelectorAll('[data-childchoice]').forEach(b=>b.addEventListener('click',()=>pickChildChoice(+b.dataset.childchoice)));
   const mic=document.getElementById('cmdMic');
   if(mic)mic.addEventListener('click',openAssistant);
   main.querySelectorAll('[data-hometask]').forEach(b=>b.addEventListener('click',()=>{
@@ -4000,20 +4247,20 @@ function bindHomeHelp(main){
    con la app cerrada o en segundo plano: eso se dice en pantalla, sin
    prometerlo. Nada de lo oido se guarda. */
 const ASST_T={
- es:{fab:'Habla con OKAPIZO',strip:'🎙️ Habla con OKAPIZO',stripSub:'Tócame y dime: «OKAPIZO, quiero agua», «quiero calma» o «estoy en crisis, ayuda».',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, recetas para mi hijo» · «quiero agua» · «quiero ir al baño» · «estoy en crisis, ayuda» · «habla como niña»',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'O escribe: OKAPIZO, quiero agua',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
- en:{fab:'Talk to OKAPIZO',strip:'🎙️ Talk to OKAPIZO',stripSub:'Tap me and say: “OKAPIZO, I want water”, “I want calm” or “I am in crisis, help”.',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, recipes for my child” · “I want water” · “I need the toilet” · “I am in crisis, help” · “talk like a girl”',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
- pt:{fab:'Fala com o OKAPIZO',strip:'🎙️ Fala com o OKAPIZO',stripSub:'Toca em mim e diz: «OKAPIZO, quero água», «quero calma» ou «estou em crise, ajuda».',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia» · «fala como menina»',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
- fr:{fab:'Parle à OKAPIZO',strip:'🎙️ Parle à OKAPIZO',stripSub:'Touche-moi et dis : « OKAPIZO, je veux de l’eau », « je veux du calme » ou « je suis en crise, aide-moi ».',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour » · « parle comme une fille »',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
- it:{fab:'Parla con OKAPIZO',strip:'🎙️ Parla con OKAPIZO',stripSub:'Toccami e di’: «OKAPIZO, voglio acqua», «voglio calma» o «sono in crisi, aiuto».',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno» · «parla come una bambina»',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
+ es:{fab:'Habla con OKAPIZO',strip:'🎙️ Habla con OKAPIZO',stripSub:'Tócame y dime: «OKAPIZO, quiero agua», «quiero calma» o «estoy en crisis, ayuda».',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, recetas para mi hijo» · «quiero agua» · «quiero ir al baño» · «estoy en crisis, ayuda» · «habla como niña». Aunque lo digas a tu manera, balbuceando, te entiendo con amor 💛',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'O escribe: OKAPIZO, quiero agua',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
+ en:{fab:'Talk to OKAPIZO',strip:'🎙️ Talk to OKAPIZO',stripSub:'Tap me and say: “OKAPIZO, I want water”, “I want calm” or “I am in crisis, help”.',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, recipes for my child” · “I want water” · “I need the toilet” · “I am in crisis, help” · “talk like a girl”. Even if you say it your own way, babbling, I understand you with love 💛',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
+ pt:{fab:'Fala com o OKAPIZO',strip:'🎙️ Fala com o OKAPIZO',stripSub:'Toca em mim e diz: «OKAPIZO, quero água», «quero calma» ou «estou em crise, ajuda».',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia» · «fala como menina». Mesmo que o digas à tua maneira, a balbuciar, entendo-te com amor 💛',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
+ fr:{fab:'Parle à OKAPIZO',strip:'🎙️ Parle à OKAPIZO',stripSub:'Touche-moi et dis : « OKAPIZO, je veux de l’eau », « je veux du calme » ou « je suis en crise, aide-moi ».',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour » · « parle comme une fille ». Même si tu le dis à ta façon, en babillant, je te comprends avec amour 💛',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
+ it:{fab:'Parla con OKAPIZO',strip:'🎙️ Parla con OKAPIZO',stripSub:'Toccami e di’: «OKAPIZO, voglio acqua», «voglio calma» o «sono in crisi, aiuto».',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno» · «parla come una bambina». Anche se lo dici a modo tuo, balbettando, ti capisco con amore 💛',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
 };
 function asstt(){ return ASST_T[L()]||ASST_T.es; }
 let asstRec=null, asstOpen=false, asstKeep=true, asstWakeUntil=0, asstBusy=false,
     asstUserStopped=false, asstRestartT=null, asstCloseT=null, asstNetFails=0, asstLastFinal='',
     asstRetries=0, asstLastAt=0;
 function asstName(){ try{ return regName()||S.profile.childName||S.profile.name||''; }catch(e){ return ''; } }
-const ASST_WAKE_RE=/\b(okapizo|ocapizo|okapiso|okapizzo|o\s*capizo|oca\s*piso|ok\s*a\s*piso)\b/;
+const ASST_WAKE_RE=/\b(okapizo|ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito|o\s*capizo|oca\s*piso|ok\s*a\s*piso|ca\s*piso)\b/;
 function asstCanonical(txt){
-  return String(txt||'').replace(/\b(ocapizo|okapiso|okapizzo|o\s*capizo|oca\s*piso|ok\s*a\s*piso)\b/gi,'OKAPIZO');
+  return String(txt||'').replace(/\b(ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito|o\s*capizo|oca\s*piso|ok\s*a\s*piso|ca\s*piso)\b/gi,'OKAPIZO');
 }
 function asstAnswerWithName(ans){
   const name=asstName(), txt=String(ans||'').trim();
@@ -4049,6 +4296,7 @@ function initAssistant(){
     +'<p class="asst-hint" id="asstHint"></p>'
     +'<div class="asst-heard" id="asstHeard" aria-live="polite"></div>'
     +'<div class="asst-answer" id="asstAnswer" aria-live="polite"></div>'
+    +'<div class="asst-choices" id="asstChoices"></div>'
     +'<div class="asst-btns"><button type="button" id="asstAgain"></button>'
     +'<button type="button" class="ghost" id="asstStop"></button></div>'
     +'<label class="asst-keep"><input type="checkbox" id="asstKeep"><span><span id="asstKeepTxt"></span><br><small id="asstKeepHint"></small></span></label>'
@@ -4105,6 +4353,7 @@ function openAssistant(){
   const ov=document.getElementById('asstOverlay'); if(ov)ov.classList.add('open');
   const fab=document.getElementById('asstFab'); if(fab)fab.style.display='none';
   document.body.style.overflow='hidden';
+  childChoices=[]; childPaintChoices();
   const heard=document.getElementById('asstHeard'), ans=document.getElementById('asstAnswer');
   if(heard){ heard.classList.remove('show'); heard.textContent=''; }
   if(ans){ ans.classList.remove('show'); ans.textContent=''; }
@@ -4177,10 +4426,14 @@ function startAsstListening(){
       if(asstBusy)return;
       let interim='', finalText='';
       for(let i=e.resultIndex;i<e.results.length;i++){
+        /* Balbuceo: entre todas las alternativas que oye el navegador,
+           gana la que mas se parece a un pedido real del nino. */
         let best=e.results[i][0].transcript||'';
+        let bestScore=childAltScore(best)+((e.results[i][0].confidence||0)*.5);
         for(let a=1;a<e.results[i].length;a++){
           const alt=e.results[i][a].transcript||'';
-          if(ASST_WAKE_RE.test(normTxt(alt))&&!ASST_WAKE_RE.test(normTxt(best)))best=alt;
+          const sc=childAltScore(alt)+((e.results[i][a].confidence||0)*.5);
+          if(sc>bestScore){ best=alt; bestScore=sc; }
         }
         if(e.results[i].isFinal)finalText+=best; else interim+=best;
       }
@@ -4255,7 +4508,7 @@ function handleAsstFinal(raw,typed){
     asstSetStatus(q.sayWake,true); return false;
   }
   asstShow('asstHeard',q.heard,clean);
-  const rest=norm.replace(/\b(okapizo|ocapizo|okapiso|okapizzo)\b/g,' ').replace(/\s+/g,' ').trim();
+  const rest=norm.replace(/\b(okapizo|ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito)\b/g,' ').replace(/\s+/g,' ').trim();
   if(!rest){
     const msg=q.wake(asstName());
     asstShow('asstAnswer',q.answer,msg);
@@ -4291,7 +4544,7 @@ function handleAsstFinal(raw,typed){
   }else{
     asstSetStatus(q.answer.replace(/:$/,''),false);
     if(asstCloseT)clearTimeout(asstCloseT);
-    asstCloseT=setTimeout(()=>{ asstCloseT=null; if(asstOpen)closeAssistant(); },8000);
+    asstCloseT=setTimeout(()=>{ asstCloseT=null; if(asstOpen)closeAssistant(); },childChoices.length?25000:8000);
   }
   return true;
 }
@@ -6444,7 +6697,7 @@ function privacyHTML(){
     + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>'
     + '<p>Avatares desde fotos: si la familia elige una foto de madre, padre, niña o niño, la app la acomoda y crea el avatar solo en este dispositivo. La foto no se sube a ningún servidor, no se comparte y puedes quitarla cuando quieras en «Avatares de la familia». Solo entrará en un respaldo si tú decides exportarlo.</p>'
     + '<p>Perfil sensorial y comidas: lo que los padres registran (perfil sensorial, observaciones y alimentos seguros, probados o rechazados) se guarda solo en este dispositivo, dentro del perfil local de cada usuario. OKAPIZO lo resume en «Lo que OKAPIZO ya sabe» para acompañar mejor; no se envía a ningún servidor, no diagnostica y cada alimento u observación se puede borrar. Solo entrará en un respaldo si la familia decide exportarlo.</p>'
-    + '<p>OKAPIZO aprende contigo solo en este dispositivo: guarda conteos de páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges, para sugerirte lo que más te gusta. Nada sale del dispositivo, no aprende de SOS, dolor ni ayuda, y puedes pausarlo o borrar lo aprendido en Inicio.</p>';
+    + '<p>OKAPIZO aprende contigo solo en este dispositivo: guarda conteos de páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges, para sugerirte lo que más te gusta. Nada sale del dispositivo, no aprende de SOS, dolor ni ayuda, y puedes pausarlo o borrar lo aprendido en Inicio. Si un niño balbucea o pronuncia a su manera y toca el dibujo de lo que quería, OKAPIZO aprende esa palabra suya solo en este dispositivo para entenderle la próxima vez; también se borra con lo aprendido.</p>';
 }
 
 function legalHTML(){
