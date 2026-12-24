@@ -3593,7 +3593,7 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .piccat-head{flex-wrap:wrap}.piccat-head h3{white-space:nowrap}.piccat-count,.piccat-back{white-space:nowrap}
 
 /* v225 auditoría: fuera duplicados/obsoleto, funciones útiles en su sección */
-.btn-web,.btn-calm{display:none!important}
+.btn-calm{display:none!important}
 #asstFab{display:none!important}
 #bottomNav .nav-spacer{display:none!important}
 body:not([data-page="legal"]) .credits{display:none!important}
@@ -3610,6 +3610,15 @@ body:not([data-page="legal"]) .credits{display:none!important}
 .page-inicio .home-phrase p{font-size:15.5px!important;line-height:1.4!important;margin:3px 0 8px!important}
 .page-inicio .home-phrase button{min-height:44px!important}
 </style>
+<style id="ok-v232-web">
+/* v232 boton Web visible arriba derecha: compacto, minimalista, elegante */
+.topbar .btn-web{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:none;margin-left:auto;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid #e3d3a8;background:rgba(255,255,255,.88);color:#173a56;font-family:Inter,sans-serif;font-size:14.5px;font-weight:700;letter-spacing:.01em;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 10px rgba(23,58,86,.08);-webkit-tap-highlight-color:transparent}
+.topbar .btn-web svg{flex:none;color:#b98a2e}
+.topbar .btn-web:active{transform:scale(.97)}
+.topbar .btn-web:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+@media(max-width:460px){.topbar .btn-web{min-height:42px;padding:8px 12px;font-size:13.5px;gap:5px}.topbar .btn-web svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.topbar .btn-web:active{transform:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -3618,7 +3627,7 @@ body:not([data-page="legal"]) .credits{display:none!important}
     <img src="okapizo-avatar-cara.webp" alt="OKAPIZO">
     <div class="wordmark"><b id="brandTitle" aria-label="OKAPIZO"><span class="wm-blue">OKAPI</span><span class="wm-gold">ZO</span><span class="wm-inf" aria-hidden="true"><svg viewBox="0 0 72 36"><defs><linearGradient id="infg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a441"/><stop offset=".5" stop-color="#f2cd7e"/><stop offset="1" stop-color="#c9972f"/></linearGradient></defs><path d="M20 6c9 0 23 24 32 24 7 0 12-5.4 12-12S59 6 52 6C43 6 29 30 20 30 13 30 8 24.6 8 18S13 6 20 6z" fill="none" stroke="url(#infg)" stroke-width="3.6" stroke-linecap="round"/></svg></span></b><small id="brandSection">Inicio</small></div>
   </div>
-  <a class="btn-web" id="webQuick" href="https://okapizo.com" target="_blank" rel="noopener" aria-label="okapizo.com">🌐 <span data-i18n="website">Web</span></a>
+  <a class="btn-web" id="webQuick" href="https://okapizo.com" target="_blank" rel="noopener" aria-label="okapizo.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span data-i18n="website">Web</span></a>
   <button class="btn-calm" id="calmQuick" aria-label="Calma">≋ <span data-i18n="calm">Calma</span></button>
 </header>
 
