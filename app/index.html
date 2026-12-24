@@ -6283,7 +6283,7 @@ async function sharePhraseOfDay(){
 }
 function bindHomePhrase(main){
   const l=document.getElementById('homePhraseListenBtn');
-  if(l)l.addEventListener('click',()=>speakClip('frase',phraseIndex(),phraseOfDay()));
+  if(l)l.addEventListener('click',()=>{ allowExplicitSpeech(); speakClip('frase',phraseIndex(),phraseOfDay()); });
   const sh=document.getElementById('homePhraseShareBtn');
   if(sh)sh.addEventListener('click',sharePhraseOfDay);
 }
@@ -8425,7 +8425,7 @@ function bindHomeHelp(main){
   bindRecipeCard(main);
   const q=hht();
   const listen=document.getElementById('homePhraseListen');
-  if(listen)listen.addEventListener('click',()=>speakClip('frase',phraseIndex(),phraseOfDay()));
+  if(listen)listen.addEventListener('click',()=>{ allowExplicitSpeech(); speakClip('frase',phraseIndex(),phraseOfDay()); });
   const like=document.getElementById('homePhraseLike');
   if(like)like.addEventListener('click',()=>{
     const key=new Date().toISOString().slice(0,10)+':'+phraseIndex();
@@ -11558,11 +11558,21 @@ function recipeAnswer(pick){
     +q.tex+': '+tex+' · '+q.level+': '+level+' · '+q.time+': '+r[3]+'. '
     +q.nutri+': '+(RECIPE_NUTRI[L()]||RECIPE_NUTRI.es)[pick.idx]+'. '+q.serve+' '+q.next;
 }
-function speakDynamic(text){
+function speakDynamic(text,explicit){
   const clean=String(text||'').replace(/\s+/g,' ').trim();
   if(!clean)return;
   lastDynamicText=clean; lastDynamicAt=Date.now(); try{ asstSetEcho(clean); }catch(e){}
-  if(!speakWarmText(clean, okapizoVoice(), null, ()=>speakClip('saludo',0,clean))) speakClip('saludo',0,clean);
+  if(explicit)allowExplicitSpeech(60000);
+  const fallback=()=>{
+    /* v227: Escuchar explicito (plan/receta) lee SU texto siempre:
+       si no hay voz calida, voz del telefono, nunca un clip generico. */
+    if(explicit&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
+      try{ stopAudio(); const u=new SpeechSynthesisUtterance(clean.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' '));
+        u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES'; u.rate=1; speechSynthesis.speak(u); return; }catch(e){}
+    }
+    speakClip('saludo',0,clean);
+  };
+  if(!speakWarmText(clean, okapizoVoice(), null, fallback)) fallback();
 }
 function recipeShow(opts){
   opts=opts||{};
@@ -11571,8 +11581,15 @@ function recipeShow(opts){
   recipeChat={idx:pick.idx,exclude:(opts.exclude||[]).slice(),avoid:(opts.avoid||[]).slice()};
   homeAnswer=recipeAnswer(pick);
   learnEvent('cats','food');
-  if(typeof page!=='undefined'&&page!=='inicio')go('inicio'); else render();
-  setTimeout(()=>{ const box=document.getElementById('recipeCard'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); },80);
+  allowExplicitSpeech(30000);
+  if(typeof page!=='undefined'&&page==='aprender'){
+    /* v227: pedir recetas desde Aprender se queda en Aprender, nunca expulsa a Inicio */
+    foodOpen=true; foodPathOpen=true; foodFilter=RECIPES[pick.idx][1]; render();
+    setTimeout(()=>{ const fp=document.getElementById('foodPath'); if(fp)fp.open=true;
+      const d=document.getElementById('foodDetails'); if(d)d.open=true;
+      const list=document.getElementById('foodRecipes'); if(list)list.scrollIntoView({block:'start',behavior:'smooth'}); },80);
+  } else if(typeof page!=='undefined'&&page!=='inicio'&&!(typeof asstOpen!=='undefined'&&asstOpen))go('inicio'); else render();
+  setTimeout(()=>{ const box=document.getElementById('recipeCard'); if(box&&page==='inicio')box.scrollIntoView({block:'center',behavior:'smooth'}); },80);
   speakDynamic(homeAnswer);
   if(typeof asstOpen!=='undefined'&&asstOpen)chatAddRecipeCard();
   return true;
@@ -12765,7 +12782,7 @@ function terapiasHTML(){
   areas.forEach((ar,ai)=>{
     h+='<div class="card therapy-card accent-'+(ai%6)+'"><h3 style="text-align:left">'+esc(ar[0])+'</h3>'
       +'<p><b>'+esc(T2.para)+':</b> '+esc(ar[1])+'</p>'
-      +'<button class="bigbtn soft" data-clip="terapia:'+ai+'">'+esc(t('listen'))+'</button>';
+      +'';
     ar[3].forEach((ac,ci)=>{
       const key=ai+'-'+ci, log=S.terapiaLog[key]||'';
       h+='<details style="margin-top:14px;border-top:1.5px solid var(--line);padding-top:10px">'
@@ -12830,7 +12847,6 @@ function learnFormHTML(cat){
   const hasRec=!!pendingRec[cat]||(!!d.audioKey&&!d.removeRec);
   return '<div class="card learn-form" id="learnForm-'+cat+'"><h3>'+esc(cust(d.id?(isStory?'editStory':'editTip'):(isStory?'formStory':'formTip')))+'</h3>'
     +'<p class="muted">'+esc(cust('hint'))+'</p>'
-    +'<button class="bigbtn soft" data-learn-guide="'+cat+'">'+esc(cust('guide'))+'</button>'
     +'<label for="learnTitle-'+cat+'">'+esc(cust('title'))+'</label><input id="learnTitle-'+cat+'" maxlength="90" placeholder="'+esc(cust('titlePh'))+'" value="'+esc(d.title)+'">'
     +'<label for="learnText-'+cat+'">'+esc(cust('text'))+'</label><textarea id="learnText-'+cat+'" maxlength="1800" placeholder="'+esc(cust('textPh'))+'">'+esc(d.text)+'</textarea>'
     +'<label>'+esc(cust('voice'))+'</label><div class="learn-voice">'
@@ -12980,7 +12996,7 @@ function bindLearnCustom(main){
   main.querySelectorAll('[data-learn-guide]').forEach(b=>b.addEventListener('click',()=>{
     const cat=b.dataset.learnGuide, d=learnDraft[cat];
     const voice=d?d.voice:(S.settings.voice==='father'?'father':'mother');
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+(voice==='father'?'padre':'madre')+'-'+cat+'-04.mp3',text:''}]; playClipQueue();
+    allowExplicitSpeech(60000); stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+(voice==='father'?'padre':'madre')+'-'+cat+'-04.mp3',text:''}]; playClipQueue();
   }));
   main.querySelectorAll('[data-learn-edit]').forEach(b=>b.addEventListener('click',()=>{
     const cat=b.dataset.learnEdit; learnEdit[cat]=!learnEdit[cat];
@@ -13284,7 +13300,7 @@ function foodRecipesHTML(){
   const F=foodt();
   const chips=[['all',F.all]].concat(Object.keys(F.textures).map(k=>[k,F.textures[k]]))
     .map(c=>'<button class="lvlbtn'+(foodFilter===c[0]?' on':'')+'" data-foodfilter="'+c[0]+'" aria-pressed="'+(foodFilter===c[0])+'">'+esc(c[1])+'</button>').join('');
-  return '<div class="card food-recipes" id="foodRecipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-recipeask>'+esc(recipet().ask)+'</button><button class="bigbtn gold" data-clip="comida:14">'+esc(t('listen'))+'</button>'
+  return '<div class="card food-recipes" id="foodRecipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-recipeask>'+esc(recipet().ask)+'</button>'
     +'<div class="lvlrow" role="group">'+chips+'</div><div id="foodRecipeList">'+foodRecipeListHTML()+'</div></div>';
 }
 function foodLogHTML(){
@@ -13328,13 +13344,13 @@ function foodCardHTML(){
     +'<div class="food-hero-head"><span class="food-avatar"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"></span>'
     +'<div><h3>'+esc(F.title)+'</h3><p class="food-tag">'+esc(H.tag)+'</p></div></div>'
     +'<div class="food-points">'
-    +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'<button class="bigbtn gold food-point-listen" data-clip="comida:1">'+esc(t('listen'))+'</button></p>'
-    +'<p><b>'+esc(H.who)+'</b><br>'+esc(H.whoTx)+'<button class="bigbtn gold food-point-listen" data-clip="comida:2">'+esc(t('listen'))+'</button></p>'
-    +'<p><b>'+esc(H.how)+'</b><br>'+esc(H.howTx)+'<button class="bigbtn gold food-point-listen" data-clip="comida:3">'+esc(t('listen'))+'</button></p></div>'
-    +'<button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
+    +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'</p>'
+    +'<p><b>'+esc(H.who)+'</b><br>'+esc(H.whoTx)+'</p>'
+    +'<p><b>'+esc(H.how)+'</b><br>'+esc(H.howTx)+'</p></div>'
+    +'<button class="bigbtn gold food-main-listen" data-clip="comida:0" aria-label="'+esc(t('listen'))+': '+esc(F.title)+'">'+esc(t('listen'))+'</button>'
     +'<details id="foodDetails"'+(foodOpen?' open':'')+'>'
     +'<summary class="food-open">'+esc(H.open)+'</summary>'
-    +'<p>'+esc(F.intro)+'</p><button class="bigbtn gold" data-clip="comida:4">'+esc(t('listen'))+'</button><div class="warn">⚠️ '+esc(F.warn)+'</div>'
+    +'<p class="food-intro">'+esc(F.intro)+'</p><div class="warn">⚠️ '+esc(F.warn)+'</div>'
     +foodSensHTML()
     +needsHTML('food')
     +foodPlanHTML()
@@ -13361,7 +13377,7 @@ function bindFoodRecipes(root){
     if(b.dataset.bound)return; b.dataset.bound='1';
     b.addEventListener('click',()=>{ const r=RECIPES[+b.dataset.recipelisten]; if(!r)return;
       const d=r[4][L()]||r[4].es;
-      speakDynamic(d[0]+'. '+foodt().ing+': '+d[1]+'. '+foodt().how+': '+d[2]+' '+foodt().swap+': '+d[3]); });
+      speakDynamic(d[0]+'. '+foodt().ing+': '+d[1]+'. '+foodt().how+': '+d[2]+' '+foodt().swap+': '+d[3],true); });
   });
   root.querySelectorAll('.food-recipe details').forEach(d=>{
     if(d.dataset.bound) return; d.dataset.bound='1';
@@ -13376,7 +13392,7 @@ function bindFoodRecipes(root){
 }
 function bindFood(main){
   main.querySelectorAll('[data-foodplanlisten]').forEach(b=>{ if(b.dataset.bound)return; b.dataset.bound='1';
-    b.addEventListener('click',()=>speakDynamic(foodPlanText())); });
+    b.addEventListener('click',()=>{ speakDynamic(foodPlanText(),true); }); });
   main.querySelectorAll('[data-foodattr]').forEach(b=>{ if(b.dataset.bound)return; b.dataset.bound='1';
     b.addEventListener('click',()=>{ const a=b.dataset.foodattr;
       foodAttrSel=foodAttrSel.includes(a)?foodAttrSel.filter(x=>x!==a):foodAttrSel.concat([a]);
@@ -14675,7 +14691,7 @@ function bindPage(main){
     regOpen=false; regType=''; regStep=1; regDraft=null; save(); toast(regt().removed); render();
   });
   on('proSummaryBtn','click', shareProSummary);
-  on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
+  on('listenPhrase','click', ()=>{ allowExplicitSpeech(); speakClip('frase', phraseIndex(), phraseOfDay()); });
   main.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click', ()=>{ learnEvent('music',String(b.dataset.music).split('/').pop().replace(/[^a-z0-9_-]/gi,'').slice(0,30)); toggleCalmMusic(b.dataset.music); }));
   on('musicStop','click', stopCalmMusic);
   main.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click', ()=>{
@@ -14767,7 +14783,7 @@ function bindPage(main){
   on('crisisStart','click', ()=>{
     crisisIdx = 0; render(); allowExplicitSpeech(); speakClip('calma',0,CRISIS_STEPS[L()][0][1]);
   });
-  on('crisisListen','click', ()=>speakClip('calma',crisisIdx,CRISIS_STEPS[L()][crisisIdx][1]));
+  on('crisisListen','click', ()=>{ allowExplicitSpeech(); speakClip('calma',crisisIdx,CRISIS_STEPS[L()][crisisIdx][1]); });
   on('crisisNext','click', ()=>{
     crisisIdx = Math.min(crisisIdx+1, CRISIS_STEPS[L()].length-1); render();
     allowExplicitSpeech(); speakClip('calma',crisisIdx,CRISIS_STEPS[L()][crisisIdx][1]);
@@ -16379,5 +16395,42 @@ details[open]>.ok-accord-summary .ok-accord-chev,details.home-group[open]>summar
 })();
 </script>
 
+<style id="ok-v227-listen">
+/* v227: un solo Escuchar por bloque, guia compacta */
+.page-aprender .food-card .food-main-listen{display:inline-flex;width:auto!important;min-height:44px!important;margin:4px 0 10px!important;padding:9px 20px!important;border-radius:999px!important;font-size:15px!important}
+.page-aprender .food-card .food-open{padding:12px 16px!important;font-size:1.05rem!important;line-height:1.35}
+.page-aprender .food-card .food-intro{margin:10px 2px 8px!important;font-size:1.0625rem;line-height:1.55}
+.page-aprender .food-points p{margin:8px 0!important}
+.page .bigbtn[data-clip],.page .bigbtn[data-learn-guide]{min-height:44px}
+</style>
+<script id="ok-v227-listen-js">
+(function(){
+  var running=false,timer=null;
+  function dedupe(){
+    if(running)return;running=true;
+    try{
+      var main=document.getElementById('main');if(!main)return;
+      var seen={};
+      main.querySelectorAll('[data-clip],[data-learn-guide],[data-recipelisten],[data-foodplanlisten]').forEach(function(b){
+        var key=b.hasAttribute('data-clip')?'clip:'+b.getAttribute('data-clip')
+          :b.hasAttribute('data-learn-guide')?'guide:'+b.getAttribute('data-learn-guide')
+          :b.hasAttribute('data-recipelisten')?'recipe:'+b.getAttribute('data-recipelisten'):'foodplan';
+        if(seen[key])b.remove();else seen[key]=1;
+      });
+    }catch(e){}
+    running=false;
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(dedupe,80);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);else schedule();
+  try{
+    var main=document.getElementById('main');
+    if(window.MutationObserver&&main)new MutationObserver(function(muts){
+      if(running)return;
+      for(var i=0;i<muts.length;i++){if(muts[i].addedNodes&&muts[i].addedNodes.length){schedule();break;}}
+    }).observe(main,{childList:true,subtree:true});
+  }catch(e){}
+  window.OKAPIZO_LISTEN_DEDUPE=dedupe;
+})();
+</script>
 </body>
 </html>
