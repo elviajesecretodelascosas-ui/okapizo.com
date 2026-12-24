@@ -4260,11 +4260,12 @@ function setOkapizoVoice(v,opts){
   if(opts&&opts.announce){
     homeAnswer=voiceAnswer(v);
     render();
-    /* Confirmacion diciendo el nombre con la voz elegida. */
+    /* v233: muestra inmediata de la voz tocada (niña/niño/madre/
+       padre), también en modo Por escrito, sin salir de Mi voz.
+       Antes speakClip quedaba bloqueado por speechAllowed() y la
+       muestra no sonaba hasta salir y volver a entrar. */
     if(!(typeof asstBusy!=='undefined'&&asstBusy)){
-      /* Respuesta conocida: clip humano grabado de la voz elegida.
-         El nombre queda visible; no se dice con voz mecanizada. */
-      speakClip('saludo',0,homeAnswer);
+      playVoiceExample(v);
     }
   }
   return v;
@@ -4323,6 +4324,10 @@ const CHILD_PIC_TO_MANDO={0:34,1:33,2:6,3:7,4:15,5:14,6:16,7:8,10:9,11:3,12:13,1
 const ADULT_MANDO_TO_PIC={30:21,31:22,32:23,33:1,34:0,35:32,36:15};
 function clipPath(cat, idx){
   const who=okapizoVoice(), n=idx+1;
+  /* v233: «No» corto e inmediato en las 4 voces (antes se alargaba,
+     niña ES 5,7 s). Nombre nuevo para no servir el clip largo de caché. */
+  if((cat==='mando'&&idx===34)||(cat==='picto'&&idx===0))
+    return 'audio/'+L()+'/'+who+'-no.mp3';
   const path=(w,c,i)=>'audio/'+L()+'/'+w+'-'+c+'-'+String(i+1).padStart(2,'0')+'.mp3';
   if(((VOICE_CLIP_COUNTS[who]||{})[cat]||0)>=n) return path(who,cat,idx);
   if((who==='nina'||who==='nino')&&cat==='picto'&&CHILD_PIC_TO_MANDO[idx]!=null)
@@ -4359,15 +4364,14 @@ function boostClipVolume(a,src){
     if(!AC) return Promise.resolve();
     if(!clipCtx) clipCtx=new AC();
     if(clipCtx.state==='running'){ applyClipGain(a,src); return Promise.resolve(); }
-    /* Primer toque en Android: esperar un instante a que arranque
-       para aplicar la ganancia; si no arranca, reproducir directo
-       (audible) y aplicar la ganancia en cuanto despierte. */
-    const routed=clipGraph.has(a);
-    return Promise.race([clipCtx.resume().catch(()=>{}),
-      new Promise(r=>setTimeout(r,routed?800:400))]).then(()=>{
-        if(clipCtx.state==='running') applyClipGain(a,src);
-        else if(!routed) clipCtx.resume().then(()=>{ if(clipCtx.state==='running')applyClipGain(a,src); }).catch(()=>{});
-      });
+    /* v233: play() debe salir dentro del toque. Esperar a que
+       WebAudio despierte hacía que Chrome Android rechazara la
+       muestra de niña/niño (NotAllowedError) y hubiera que salir
+       y volver a entrar. Se despierta en paralelo y se reproduce
+       ya: directo si aún no está enrutado, y si ya lo estaba el
+       sonido entra en cuanto el contexto arranca. */
+    clipCtx.resume().then(()=>{ if(clipCtx.state==='running')applyClipGain(a,src); }).catch(()=>{});
+    return Promise.resolve();
   }catch(e){}
   return Promise.resolve();
 }
@@ -4438,8 +4442,9 @@ function playClipQueue(){
   try{ a.currentTime=0; }catch(e){}
   try{ a.playbackRate=item.rate||1; a.preservesPitch=true; }catch(e){}
   let done=false, watchdog=null;
-  const next=()=>{
+  const next=(failed)=>{
     if(done) return; done=true;
+    if(failed&&item.onError)item.onError(); else if(!failed&&item.onDone)item.onDone();
     if(watchdog){ clearTimeout(watchdog); watchdog=null; }
     if(av) av.classList.remove('talking');
     if(clipAudio===a) clipAudio=null;
@@ -4454,7 +4459,7 @@ function playClipQueue(){
     watchdog=setTimeout(next,Math.min(45000,dur+5000));
   };
   a.onended = next;
-  a.onerror = next;
+  a.onerror = ()=>next(true);
   /* Si no arranca en 3,5 s (red/cache), no quedarse mudo esperando. */
   watchdog=setTimeout(next,3500);
   const startPlay=()=>{ if(done)return; const p=a.play(); if(p&&p.catch)p.catch(onPlayErr); };
@@ -4472,7 +4477,7 @@ function playClipQueue(){
       if(av)av.classList.remove('talking');
       return;
     }
-    next();
+    next(true);
   };
   boostClipVolume(a,item.src).then(startPlay,startPlay);
 }
@@ -4486,6 +4491,15 @@ function speakClips(list){
   if(!speechAllowed()){ stopAudio(); return; }
   stopAudio();
   clipQueue = list.map(x=>({src:clipPath(x[0],x[1]), text:x[2]||''}));
+  playClipQueue();
+}
+/* v233 guías grabadas con voz cálida humana (madre/padre; niña→madre
+   y niño→padre en guías largas, como el resto de frases largas).
+   Sin TTS robótico en Calma, SOS ni Mi voz cuando hay clip. */
+function guideVoice(){ const v=okapizoVoice(); return (v==='padre'||v==='nino')?'padre':'madre'; }
+function playGuideClip(src,onDone,onError){
+  allowExplicitSpeech(180000); stopAudio();
+  clipQueue=[{src:src,text:'',onDone:onDone,onError:onError}];
   playClipQueue();
 }
 
@@ -4584,7 +4598,8 @@ function mivozSay(item){
 }
 function speakMivozClip(idx){
   allowExplicitSpeech();
-  if(idx==null||idx<0){ const t=mivozPhrase||(solveGuide&&solveGuide.say)||''; if(t)speakDynamic(t); return; }
+  if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
+    playGuideClip('audio/'+L()+'/'+okapizoVoice()+'-familia.mp3',null,()=>{ const t=mivozPhrase||''; if(t)speakDynamic(t); }); return; }
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4677,7 +4692,7 @@ function bindMivoz(main){
   const listen=document.getElementById('mivozListenBtn');
   if(listen) listen.addEventListener('click',()=>{
     if(mivozLast) mivozSay(mivozLast);
-    else { allowExplicitSpeech(60000); speakDynamic(mivozlt().intro,true); }
+    else playGuideClip('audio/'+L()+'/'+okapizoVoice()+'-guia-mivoz.mp3',null,()=>speakDynamic(mivozlt().intro,true));
   });
   const exit=document.getElementById('mivozExit');
   if(exit) exit.addEventListener('click',()=>{ mivozCat=null; mivozPhrase=''; mivozLast=null; go('inicio'); });
@@ -5113,34 +5128,13 @@ function sosListenReset(){
 }
 function sosListenToggle(){
   const b=document.getElementById('sosListenBtn');
-  const talking=sosSpeaking && window.speechSynthesis && (speechSynthesis.speaking||speechSynthesis.pending);
-  if(talking){ try{stopAudio();}catch(e){} sosListenReset(); return; }
-  const text=sosListenText(); if(!text) return;
-  allowExplicitSpeech(180000);
+  if(sosSpeaking){ try{stopAudio();}catch(e){} sosListenReset(); return; }
+  const key=SOS_SELF[sosSel]?sosSel:'generic';
   sosSpeaking=true;
   if(b){ b.textContent=soslt().stop; b.setAttribute('aria-pressed','true'); }
-  const done=()=>sosListenReset();
-  const fallback=()=>{
-    /* Sin voz cálida verificada: voz del teléfono, despacio y por
-       frases. Nunca un clip genérico que diga otra cosa. */
-    if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
-      try{
-        stopAudio(); sosSpeaking=true;
-        const clean=text.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' ');
-        const lines=(clean.match(/[^.!?…]+[.!?…]*/g)||[clean]).map(x=>x.trim()).filter(Boolean);
-        lines.forEach((line,i)=>{
-          const u=new SpeechSynthesisUtterance(line);
-          u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-          u.rate=0.92; u.pitch=1.0; u.volume=1;
-          if(i===lines.length-1){ u.onend=done; u.onerror=done; }
-          speechSynthesis.speak(u);
-        });
-        return;
-      }catch(e){}
-    }
-    sosListenReset(); toast(soslt().none);
-  };
-  if(!speakWarmText(text, okapizoVoice(), done, fallback, 0.92)) fallback();
+  playGuideClip('audio/'+L()+'/'+guideVoice()+'-guia-sos-'+key+'.mp3',
+    ()=>sosListenReset(),
+    ()=>{ sosListenReset(); toast(soslt().none); });
 }
 function pageSos(){
   const q=sost();
@@ -5616,8 +5610,8 @@ function speakWarmText(text, v, onDone, onFail, rate){
       u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
       try{ u.voice=voice; }catch(e){}
       /* Ritmo humano y tranquilo, sin forzar el tono: menos maquina. */
-      u.rate=rate||((v==='nina'||v==='nino')?1.02:1.0);
-      u.pitch=1.0; u.volume=1;
+      u.rate=rate||0.96;
+      u.pitch=(v==='madre'||v==='nina')?1.03:0.98; u.volume=1;
       u.onstart=()=>{ started=true; if(av)av.classList.add('talking'); };
       /* Error en cualquier frase sin haber empezado = fallo ya, para
          que suene el clip grabado y no haya silencio. */
@@ -9877,11 +9871,11 @@ fr:{contacts:'📇 Mes contacts',group:'👥 Groupe',call:'📞 Appeler',vid:'�
 it:{contacts:'📇 I miei contatti',group:'👥 Gruppo',call:'📞 Chiama',vid:'🎥 Video',callNote:'La chiamata si apre dentro OKAPIZO e chiederà microfono (e fotocamera in video). Entra solo chi è in questa chat.',searchChats:'🔎 Cerca una chat…',batchTitle:'Chat create 💛',moreContacts:'📇 Scegli altri contatti',groupTitle:'👥 Gruppo OKAPIZO',typeOpt:'Tipo di chat (facoltativo)',openChat:'Apri'}};
 function rcx(){return RC_X[L()]||RC_X.es;}
 const RC_CALL={
-es:{callTitle:'Llamada OKAPIZO',videoTitle:'Videollamada OKAPIZO',connecting:'Conectando…',waiting:'Esperando a tu gente…',inCall:'En llamada',hangup:'Colgar',backChat:'Volver al chat',retry:'Reintentar',loadErr:'No se pudo abrir la llamada dentro de OKAPIZO. Revisa tu conexión y reinténtalo, sin salir de la app.',perm:'Permite el micrófono para hablar.',permCam:'Permite micrófono y cámara para veros.',calling:'Llamando…',incoming:'Llamada entrante',incomingAudio:'Te llama por OKAPIZO Conecta',incomingVideo:'Te llama por vídeo en OKAPIZO Conecta',accept:'Aceptar',decline:'Rechazar',mic:'Micrófono',cam:'Cámara',speaker:'Altavoz',ended:'Llamada terminada',rejected:'No aceptó la llamada',busy:'Está en otra llamada',noAnswer:'No contestó. Inténtalo de nuevo en un momento 💛',noPeer:'Aún no hay nadie en este chat. Invita a tu persona y luego llámala 💛',groupSoon:'La llamada de grupo llega pronto 💛 Por ahora llama a una persona en su chat.',permErr:'Permite el micrófono para hablar 💛',permCamErr:'Permite micrófono y cámara para veros 💛',connErr:'La llamada se cortó. Revisa tu conexión y reinténtalo 💛',ringing:'Sonando en su móvil…',noMic:'No se encontró micrófono o cámara en este móvil 💛',micBusy:'El micrófono o la cámara están en uso por otra app 💛',sigErr:'No se pudo conectar con el servidor de llamadas. Revisa tu conexión y reinténtalo 💛'},
-en:{callTitle:'OKAPIZO call',videoTitle:'OKAPIZO video call',connecting:'Connecting…',waiting:'Waiting for your people…',inCall:'In call',hangup:'Hang up',backChat:'Back to chat',retry:'Retry',loadErr:'The call could not open inside OKAPIZO. Check your connection and retry, without leaving the app.',perm:'Allow the microphone to talk.',permCam:'Allow microphone and camera to see each other.',calling:'Calling…',incoming:'Incoming call',incomingAudio:'Calling you on OKAPIZO Conecta',incomingVideo:'Video calling you on OKAPIZO Conecta',accept:'Accept',decline:'Decline',mic:'Microphone',cam:'Camera',speaker:'Speaker',ended:'Call ended',rejected:'They did not accept the call',busy:'They are on another call',noAnswer:'No answer. Try again in a moment 💛',noPeer:'Nobody is in this chat yet. Invite your person, then call them 💛',groupSoon:'Group calls are coming soon 💛 For now, call one person in their chat.',permErr:'Allow the microphone to talk 💛',permCamErr:'Allow microphone and camera to see each other 💛',connErr:'The call dropped. Check your connection and retry 💛',ringing:'Ringing on their phone…',noMic:'No microphone or camera found on this phone 💛',micBusy:'Microphone or camera is in use by another app 💛',sigErr:'Could not reach the call server. Check your connection and retry 💛'},
-pt:{callTitle:'Chamada OKAPIZO',videoTitle:'Videochamada OKAPIZO',connecting:'A ligar…',waiting:'À espera da tua gente…',inCall:'Em chamada',hangup:'Desligar',backChat:'Voltar ao chat',retry:'Tentar outra vez',loadErr:'Não foi possível abrir a chamada dentro do OKAPIZO. Verifica a ligação e tenta outra vez, sem sair da app.',perm:'Permite o microfone para falar.',permCam:'Permite microfone e câmera para se verem.',calling:'A ligar…',incoming:'Chamada recebida',incomingAudio:'Está a ligar-te no OKAPIZO Conecta',incomingVideo:'Chamada de vídeo no OKAPIZO Conecta',accept:'Aceitar',decline:'Recusar',mic:'Microfone',cam:'Câmera',speaker:'Altifalante',ended:'Chamada terminada',rejected:'Não aceitou a chamada',busy:'Está noutra chamada',noAnswer:'Não atendeu. Tenta outra vez daqui a pouco 💛',noPeer:'Ainda não há ninguém neste chat. Convida a tua pessoa e depois liga-lhe 💛',groupSoon:'A chamada de grupo chega em breve 💛 Por agora liga a uma pessoa no chat dela.',permErr:'Permite o microfone para falar 💛',permCamErr:'Permite microfone e câmera para se verem 💛',connErr:'A chamada caiu. Verifica a ligação e tenta outra vez 💛',ringing:'A tocar no telemóvel dela…',noMic:'Não se encontrou microfone ou câmera neste telemóvel 💛',micBusy:'O microfone ou a câmera estão em uso por outra app 💛',sigErr:'Não foi possível ligar ao servidor de chamadas. Verifica a ligação e tenta outra vez 💛'},
-fr:{callTitle:'Appel OKAPIZO',videoTitle:'Appel vidéo OKAPIZO',connecting:'Connexion…',waiting:'En attente de tes proches…',inCall:'En appel',hangup:'Raccrocher',backChat:'Retour au chat',retry:'Réessayer',loadErr:'Impossible d’ouvrir l’appel dans OKAPIZO. Vérifie ta connexion et réessaie, sans quitter l’app.',perm:'Autorise le micro pour parler.',permCam:'Autorise micro et caméra pour vous voir.',calling:'Appel…',incoming:'Appel entrant',incomingAudio:'T’appelle sur OKAPIZO Conecta',incomingVideo:'Appel vidéo sur OKAPIZO Conecta',accept:'Accepter',decline:'Refuser',mic:'Micro',cam:'Caméra',speaker:'Haut-parleur',ended:'Appel terminé',rejected:'Appel refusé',busy:'Déjà en appel',noAnswer:'Pas de réponse. Réessaie dans un moment 💛',noPeer:'Personne dans cette discussion pour le moment. Invite ta personne, puis appelle-la 💛',groupSoon:'L’appel de groupe arrive bientôt 💛 Pour l’instant, appelle une personne dans sa discussion.',permErr:'Autorise le micro pour parler 💛',permCamErr:'Autorise micro et caméra pour vous voir 💛',connErr:'L’appel a été coupé. Vérifie ta connexion et réessaie 💛',ringing:'Ça sonne sur son téléphone…',noMic:'Aucun micro ou caméra trouvé sur ce téléphone 💛',micBusy:'Le micro ou la caméra est utilisé par une autre app 💛',sigErr:'Impossible de joindre le serveur d’appels. Vérifie ta connexion et réessaie 💛'},
-it:{callTitle:'Chiamata OKAPIZO',videoTitle:'Videochiamata OKAPIZO',connecting:'Connessione…',waiting:'In attesa della tua gente…',inCall:'In chiamata',hangup:'Riaggancia',backChat:'Torna alla chat',retry:'Riprova',loadErr:'Non è stato possibile aprire la chiamata dentro OKAPIZO. Controlla la connessione e riprova, senza uscire dall’app.',perm:'Consenti il microfono per parlare.',permCam:'Consenti microfono e fotocamera per vedervi.',calling:'Chiamata…',incoming:'Chiamata in arrivo',incomingAudio:'Ti chiama su OKAPIZO Conecta',incomingVideo:'Videochiamata su OKAPIZO Conecta',accept:'Accetta',decline:'Rifiuta',mic:'Microfono',cam:'Fotocamera',speaker:'Altoparlante',ended:'Chiamata terminata',rejected:'Non ha accettato la chiamata',busy:'È in un’altra chiamata',noAnswer:'Nessuna risposta. Riprova tra un momento 💛',noPeer:'Non c’è ancora nessuno in questa chat. Invita la tua persona e poi chiamala 💛',groupSoon:'La chiamata di gruppo arriva presto 💛 Per ora chiama una persona nella sua chat.',permErr:'Consenti il microfono per parlare 💛',permCamErr:'Consenti microfono e fotocamera per vedervi 💛',connErr:'La chiamata è caduta. Controlla la connessione e riprova 💛',ringing:'Sta squillando sul suo telefono…',noMic:'Nessun microfono o fotocamera trovato su questo telefono 💛',micBusy:'Microfono o fotocamera in uso da un’altra app 💛',sigErr:'Impossibile raggiungere il server delle chiamate. Controlla la connessione e riprova 💛'}};
+es:{callTitle:'Llamada OKAPIZO',videoTitle:'Videollamada OKAPIZO',connecting:'Conectando…',waiting:'Esperando a tu gente…',inCall:'En llamada',hangup:'Colgar',backChat:'Volver al chat',retry:'Reintentar',loadErr:'No se pudo abrir la llamada dentro de OKAPIZO. Revisa tu conexión y reinténtalo, sin salir de la app.',perm:'Permite el micrófono para hablar.',permCam:'Permite micrófono y cámara para veros.',calling:'Llamando…',incoming:'Llamada entrante',incomingAudio:'Te llama por OKAPIZO Conecta',incomingVideo:'Te llama por vídeo en OKAPIZO Conecta',accept:'Aceptar',decline:'Rechazar',mic:'Micrófono',cam:'Cámara',speaker:'Altavoz',ended:'Llamada terminada',rejected:'No aceptó la llamada',busy:'Está en otra llamada',noAnswer:'No contestó. Inténtalo de nuevo en un momento 💛',noPeer:'Aún no hay nadie en este chat. Invita a tu persona y luego llámala 💛',groupSoon:'La llamada de grupo llega pronto 💛 Por ahora llama a una persona en su chat.',permErr:'Permite el micrófono para hablar 💛',permCamErr:'Permite micrófono y cámara para veros 💛',connErr:'La llamada se cortó. Revisa tu conexión y reinténtalo 💛',ringing:'Sonando en su móvil…',noMic:'No se encontró micrófono o cámara en este móvil 💛',micBusy:'El micrófono o la cámara están en uso por otra app 💛',sigErr:'No se pudo conectar con el servidor de llamadas. Revisa tu conexión y reinténtalo 💛',preparing:'Preparando tu llamada…',permHelp:'El móvil no dejó usar el micrófono. Toca el candado junto a la dirección de la página, permite Micrófono y toca Reintentar 💛',permCamHelp:'El móvil no dejó usar micrófono o cámara. Toca el candado junto a la dirección, permite Micrófono y Cámara y toca Reintentar 💛',camOff:'La cámara no se pudo abrir: seguimos solo con voz 💛'},
+en:{callTitle:'OKAPIZO call',videoTitle:'OKAPIZO video call',connecting:'Connecting…',waiting:'Waiting for your people…',inCall:'In call',hangup:'Hang up',backChat:'Back to chat',retry:'Retry',loadErr:'The call could not open inside OKAPIZO. Check your connection and retry, without leaving the app.',perm:'Allow the microphone to talk.',permCam:'Allow microphone and camera to see each other.',calling:'Calling…',incoming:'Incoming call',incomingAudio:'Calling you on OKAPIZO Conecta',incomingVideo:'Video calling you on OKAPIZO Conecta',accept:'Accept',decline:'Decline',mic:'Microphone',cam:'Camera',speaker:'Speaker',ended:'Call ended',rejected:'They did not accept the call',busy:'They are on another call',noAnswer:'No answer. Try again in a moment 💛',noPeer:'Nobody is in this chat yet. Invite your person, then call them 💛',groupSoon:'Group calls are coming soon 💛 For now, call one person in their chat.',permErr:'Allow the microphone to talk 💛',permCamErr:'Allow microphone and camera to see each other 💛',connErr:'The call dropped. Check your connection and retry 💛',ringing:'Ringing on their phone…',noMic:'No microphone or camera found on this phone 💛',micBusy:'Microphone or camera is in use by another app 💛',sigErr:'Could not reach the call server. Check your connection and retry 💛',preparing:'Preparing your call…',permHelp:'Your phone did not let OKAPIZO use the microphone. Tap the lock next to the page address, allow Microphone and tap Retry 💛',permCamHelp:'Your phone did not let OKAPIZO use microphone or camera. Tap the lock next to the address, allow Microphone and Camera and tap Retry 💛',camOff:'The camera could not open: we continue with voice only 💛'},
+pt:{callTitle:'Chamada OKAPIZO',videoTitle:'Videochamada OKAPIZO',connecting:'A ligar…',waiting:'À espera da tua gente…',inCall:'Em chamada',hangup:'Desligar',backChat:'Voltar ao chat',retry:'Tentar outra vez',loadErr:'Não foi possível abrir a chamada dentro do OKAPIZO. Verifica a ligação e tenta outra vez, sem sair da app.',perm:'Permite o microfone para falar.',permCam:'Permite microfone e câmera para se verem.',calling:'A ligar…',incoming:'Chamada recebida',incomingAudio:'Está a ligar-te no OKAPIZO Conecta',incomingVideo:'Chamada de vídeo no OKAPIZO Conecta',accept:'Aceitar',decline:'Recusar',mic:'Microfone',cam:'Câmera',speaker:'Altifalante',ended:'Chamada terminada',rejected:'Não aceitou a chamada',busy:'Está noutra chamada',noAnswer:'Não atendeu. Tenta outra vez daqui a pouco 💛',noPeer:'Ainda não há ninguém neste chat. Convida a tua pessoa e depois liga-lhe 💛',groupSoon:'A chamada de grupo chega em breve 💛 Por agora liga a uma pessoa no chat dela.',permErr:'Permite o microfone para falar 💛',permCamErr:'Permite microfone e câmera para se verem 💛',connErr:'A chamada caiu. Verifica a ligação e tenta outra vez 💛',ringing:'A tocar no telemóvel dela…',noMic:'Não se encontrou microfone ou câmera neste telemóvel 💛',micBusy:'O microfone ou a câmera estão em uso por outra app 💛',sigErr:'Não foi possível ligar ao servidor de chamadas. Verifica a ligação e tenta outra vez 💛',preparing:'A preparar a tua chamada…',permHelp:'O telemóvel não deixou usar o microfone. Toca no cadeado junto ao endereço, permite Microfone e toca Tentar outra vez 💛',permCamHelp:'O telemóvel não deixou usar microfone ou câmera. Toca no cadeado junto ao endereço, permite Microfone e Câmera e toca Tentar outra vez 💛',camOff:'A câmera não abriu: seguimos só com voz 💛'},
+fr:{callTitle:'Appel OKAPIZO',videoTitle:'Appel vidéo OKAPIZO',connecting:'Connexion…',waiting:'En attente de tes proches…',inCall:'En appel',hangup:'Raccrocher',backChat:'Retour au chat',retry:'Réessayer',loadErr:'Impossible d’ouvrir l’appel dans OKAPIZO. Vérifie ta connexion et réessaie, sans quitter l’app.',perm:'Autorise le micro pour parler.',permCam:'Autorise micro et caméra pour vous voir.',calling:'Appel…',incoming:'Appel entrant',incomingAudio:'T’appelle sur OKAPIZO Conecta',incomingVideo:'Appel vidéo sur OKAPIZO Conecta',accept:'Accepter',decline:'Refuser',mic:'Micro',cam:'Caméra',speaker:'Haut-parleur',ended:'Appel terminé',rejected:'Appel refusé',busy:'Déjà en appel',noAnswer:'Pas de réponse. Réessaie dans un moment 💛',noPeer:'Personne dans cette discussion pour le moment. Invite ta personne, puis appelle-la 💛',groupSoon:'L’appel de groupe arrive bientôt 💛 Pour l’instant, appelle une personne dans sa discussion.',permErr:'Autorise le micro pour parler 💛',permCamErr:'Autorise micro et caméra pour vous voir 💛',connErr:'L’appel a été coupé. Vérifie ta connexion et réessaie 💛',ringing:'Ça sonne sur son téléphone…',noMic:'Aucun micro ou caméra trouvé sur ce téléphone 💛',micBusy:'Le micro ou la caméra est utilisé par une autre app 💛',sigErr:'Impossible de joindre le serveur d’appels. Vérifie ta connexion et réessaie 💛',preparing:'Préparation de ton appel…',permHelp:'Le téléphone n’a pas laissé utiliser le micro. Touche le cadenas près de l’adresse, autorise Micro et touche Réessayer 💛',permCamHelp:'Le téléphone n’a pas laissé utiliser micro ou caméra. Touche le cadenas près de l’adresse, autorise Micro et Caméra et touche Réessayer 💛',camOff:'La caméra n’a pas pu s’ouvrir : on continue en voix seule 💛'},
+it:{callTitle:'Chiamata OKAPIZO',videoTitle:'Videochiamata OKAPIZO',connecting:'Connessione…',waiting:'In attesa della tua gente…',inCall:'In chiamata',hangup:'Riaggancia',backChat:'Torna alla chat',retry:'Riprova',loadErr:'Non è stato possibile aprire la chiamata dentro OKAPIZO. Controlla la connessione e riprova, senza uscire dall’app.',perm:'Consenti il microfono per parlare.',permCam:'Consenti microfono e fotocamera per vedervi.',calling:'Chiamata…',incoming:'Chiamata in arrivo',incomingAudio:'Ti chiama su OKAPIZO Conecta',incomingVideo:'Videochiamata su OKAPIZO Conecta',accept:'Accetta',decline:'Rifiuta',mic:'Microfono',cam:'Fotocamera',speaker:'Altoparlante',ended:'Chiamata terminata',rejected:'Non ha accettato la chiamata',busy:'È in un’altra chiamata',noAnswer:'Nessuna risposta. Riprova tra un momento 💛',noPeer:'Non c’è ancora nessuno in questa chat. Invita la tua persona e poi chiamala 💛',groupSoon:'La chiamata di gruppo arriva presto 💛 Per ora chiama una persona nella sua chat.',permErr:'Consenti il microfono per parlare 💛',permCamErr:'Consenti microfono e fotocamera per vedervi 💛',connErr:'La chiamata è caduta. Controlla la connessione e riprova 💛',ringing:'Sta squillando sul suo telefono…',noMic:'Nessun microfono o fotocamera trovato su questo telefono 💛',micBusy:'Microfono o fotocamera in uso da un’altra app 💛',sigErr:'Impossibile raggiungere il server delle chiamate. Controlla la connessione e riprova 💛',preparing:'Preparazione della chiamata…',permHelp:'Il telefono non ha lasciato usare il microfono. Tocca il lucchetto vicino all’indirizzo, consenti Microfono e tocca Riprova 💛',permCamHelp:'Il telefono non ha lasciato usare microfono o fotocamera. Tocca il lucchetto vicino all’indirizzo, consenti Microfono e Fotocamera e tocca Riprova 💛',camOff:'La fotocamera non si è aperta: continuiamo solo con la voce 💛'}};
 function rccall(){return RC_CALL[L()]||RC_CALL.es;}
 
 const RC_Y={
@@ -10378,7 +10372,7 @@ function rcEnsureCallOverlay(){
    broadcast en canal privado por conversación. Sin servicios externos de
    reunión, sin PIN y sin iniciar sesión en ningún sitio. */
 const RC_ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
-function rcCallState(){if(!RC.call)RC.call={pc:null,stream:null,convId:null,callId:null,peerId:null,peerName:'',video:false,role:null,state:'idle',iceQueue:[],timer:null,ringTimer:null,acked:false,micOn:true,camOn:true,speaker:false,pendingOffer:null};return RC.call;}
+function rcCallState(){if(!RC.call)RC.call={pc:null,stream:null,convId:null,callId:null,peerId:null,peerName:'',video:false,role:null,state:'idle',iceQueue:[],timer:null,ringTimer:null,acked:false,micOn:true,camOn:true,speaker:false,pendingOffer:null,accepting:false,acceptedAt:0,answerTimer:null,answerPayload:null,offerPayload:null,localIce:[],remoteIceSeen:{},restarts:0,discTimer:null};return RC.call;}
 function rcCallChan(convId){
   if(!RC.callChans)RC.callChans={};
   const cached=RC.callChans[convId];
@@ -10432,7 +10426,7 @@ function rcCallOverlayHTML(video,peerName,incoming){
     +'<div class="rc-call-stage" id="rcCallStage">'
     +'<video id="rcCallRemote" autoplay playsinline></video>'
     +'<div class="rc-call-wait" id="rcCallWait"><div><span class="rc-call-ava" aria-hidden="true">'+esc(initial)+'</span>'
-    +'<h2>'+esc(peerName||title)+'</h2><p id="rcCallWaitTxt">'+esc(incoming?(video?ct.incomingVideo:ct.incomingAudio):(video?ct.permCam:ct.perm))+'</p>'
+    +'<h2>'+esc(peerName||title)+'</h2><p id="rcCallWaitTxt">'+esc(incoming?(video?ct.incomingVideo:ct.incomingAudio):ct.preparing)+'</p>'
     +(incoming?'':'<span class="rc-spin" aria-hidden="true"></span>')+'</div></div>'
     +'<video id="rcCallLocal" autoplay playsinline muted hidden></video>'
     +'<div class="rc-call-err" id="rcCallErr" hidden><p id="rcCallErrTxt"></p><button type="button" id="rcCallErrBack">'+esc(ct.backChat)+'</button></div>'
@@ -10447,21 +10441,62 @@ function rcCallOverlayHTML(video,peerName,incoming){
        +'<button type="button" class="rc-call-hang" id="rcCallHang" aria-label="'+esc(ct.hangup)+'" title="'+esc(ct.hangup)+'">'+rcIcon('phone')+'</button>')
     +'</div>';
 }
-function rcCallShowErr(txt){
+function rcCallShowErr(txt,canRetry){
   const ct=rccall();const el=document.getElementById('rcCallErr');const w=document.getElementById('rcCallWait');
   if(w)w.hidden=true;
   if(el){el.hidden=false;const p=document.getElementById('rcCallErrTxt');if(p)p.textContent=txt||ct.loadErr;
-    const b=document.getElementById('rcCallErrBack');if(b)b.addEventListener('click',()=>rcHangupCall(true));}
+    const b=document.getElementById('rcCallErrBack');if(b)b.addEventListener('click',()=>rcHangupCall(true));
+    let r=document.getElementById('rcCallErrRetry');
+    if(canRetry&&!r&&b){r=document.createElement('button');r.type='button';r.id='rcCallErrRetry';r.textContent=ct.retry;b.parentNode.insertBefore(r,b);}
+    if(r){r.hidden=!canRetry;if(canRetry)r.onclick=()=>{const c=rcCallState();
+      if(c.role==='callee'&&c.pendingOffer){const e2=document.getElementById('rcCallErr');if(e2)e2.hidden=true;const w2=document.getElementById('rcCallWait');if(w2)w2.hidden=false;rcCallAccept();}
+      else{const v=c.video;rcHangupCall(false,true);rcOpenCall(v);}};}}
   rcCallSetStatus(ct.ended);
 }
 async function rcCallMedia(video){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error('no-media'),{name:'NotFoundError'});
-  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:'user',width:{ideal:1280},height:{ideal:720}}:false});
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.isSecureContext)throw Object.assign(new Error('no-media'),{name:'NotFoundError'});
+  /* Libera el micrófono de Mi amigo / nota de voz: si queda ocupado,
+     Android devuelve NotReadableError aunque el permiso esté activo. */
+  try{if(typeof stopAsstRec==='function'&&typeof asstRec!=='undefined'&&asstRec){asstKeep=false;stopAsstRec();}}catch(e){}
+  try{if(RC.rec)RC.rec.stop();}catch(e){}
+  try{if(typeof companionRec!=='undefined'&&companionRec){companionRec.stop();companionRec=null;}}catch(e){}
+  try{if(typeof chatDictateRec!=='undefined'&&chatDictateRec){chatDictateRec.stop();chatDictateRec=null;}}catch(e){}
+  /* Sin pre-chequeo permissions.query: en algunos Android devuelve
+     'denied' aunque getUserMedia sí mostraría el permiso, y eso
+     colgaba la llamada al aceptar sin pedir nada. El permiso real
+     lo decide getUserMedia. */
+  const tries=video?[
+    {audio:{echoCancellation:true,noiseSuppression:true},video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}}},
+    {audio:true,video:true},
+    {audio:true,video:false}
+  ]:[
+    {audio:{echoCancellation:true,noiseSuppression:true},video:false},
+    {audio:true,video:false}
+  ];
+  let lastErr=null;
+  for(let i=0;i<tries.length;i++){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia(tries[i]);
+      const gotVideo=stream.getVideoTracks().length>0;
+      if(video&&!gotVideo){rcCallState().video=false;rcCallSetStatus(rccall().camOff);}
+      return stream;
+    }catch(e){
+      lastErr=e;
+      if(e&&(e.name==='NotReadableError'||e.name==='TrackStartError')&&i<tries.length-1){
+        await new Promise(r=>setTimeout(r,700));continue;
+      }
+      /* Cámara denegada en videollamada: seguir solo con voz en vez
+         de rechazar la llamada al aceptar. Solo se rinde si también
+         falla el intento de solo audio. */
+      if(e&&e.name==='NotAllowedError'&&i>=tries.length-1)throw e;
+    }
+  }
+  throw lastErr||Object.assign(new Error('no-media'),{name:'NotFoundError'});
 }
 function rcCallPermErr(e,video){const ct=rccall();const n=(e&&e.name)||'';
   if(n==='NotFoundError'||n==='DevicesNotFoundError'||n==='OverconstrainedError')return ct.noMic;
   if(n==='NotReadableError'||n==='TrackStartError')return ct.micBusy;
-  return video?ct.permCamErr:ct.permErr;}
+  return video?ct.permCamHelp:ct.permHelp;}
 function rcCallAttachLocal(stream,video){
   const lv=document.getElementById('rcCallLocal');
   if(lv&&video){lv.srcObject=stream;lv.hidden=false;lv.play().catch(()=>{});}
@@ -10470,7 +10505,9 @@ function rcCallNewPc(call){
   const pc=new RTCPeerConnection({iceServers:RC_ICE,iceCandidatePoolSize:4});
   call.pc=pc;
   pc.onicecandidate=e=>{
-    if(e.candidate)rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:e.candidate.toJSON?e.candidate.toJSON():e.candidate});
+    if(e.candidate){const cand=e.candidate.toJSON?e.candidate.toJSON():e.candidate;
+      if(!call.localIce.some(x=>x.candidate===cand.candidate))call.localIce.push(cand);
+      rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand});}
   };
   pc.ontrack=e=>{
     const rv=document.getElementById('rcCallRemote');
@@ -10479,16 +10516,66 @@ function rcCallNewPc(call){
   };
   pc.onconnectionstatechange=()=>{
     const ct=rccall();
-    if(pc.connectionState==='connected'){call.state='connected';rcCallSetStatus(ct.inCall);if(call.timer){clearTimeout(call.timer);call.timer=null;}
+    if(pc.connectionState==='connected'){call.state='connected';call.restarts=0;rcCallSetStatus(ct.inCall);
+      if(call.timer){clearTimeout(call.timer);call.timer=null;}
+      if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;}
+      if(call.discTimer){clearTimeout(call.discTimer);call.discTimer=null;}
       if(!call.video){const p=document.getElementById('rcCallWaitTxt');if(p)p.textContent=ct.inCall;}}
     else if(pc.connectionState==='failed'){
-      if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
-      rcCallShowErr(ct.connErr);call.state='ended';
-    }else if(pc.connectionState==='disconnected'&&call.state==='connected'){
+      /* No colgar al primer fallo ICE: un reinicio ICE suele salvar
+         la llamada entre dos móviles (WiFi/datos, NAT). */
+      rcCallIceFailed(call);
+    }else if(pc.connectionState==='disconnected'&&(call.state==='connected'||call.state==='connecting')){
       rcCallSetStatus(ct.connecting);
+      if(call.discTimer)clearTimeout(call.discTimer);
+      call.discTimer=setTimeout(()=>{if(call.pc===pc&&pc.connectionState==='disconnected')rcCallIceFailed(call);},12000);
     }
   };
+  pc.oniceconnectionstatechange=()=>{
+    if(pc.iceConnectionState==='failed')rcCallIceFailed(call);
+  };
   return pc;
+}
+function rcCallResetPc(call){
+  if(call.pc){try{call.pc.close();}catch(e){}call.pc=null;}
+  if(call.stream){call.stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});call.stream=null;}
+  call.localIce=[];call.remoteIceSeen={};
+}
+async function rcCallRestartIce(call){
+  const ct=rccall();
+  if(!call.pc||call.role!=='caller')return false;
+  try{
+    call.restarts=(call.restarts||0)+1;
+    if(call.pc.restartIce)call.pc.restartIce();
+    const offer=await call.pc.createOffer({iceRestart:true});
+    await call.pc.setLocalDescription(offer);
+    call.offerPayload={type:'offer',restart:true,callId:call.callId,video:!!call.video,sdp:call.pc.localDescription};
+    call.state='connecting';rcCallSetStatus(ct.connecting);
+    await rcCallSend(call.convId,call.offerPayload);
+    call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand}));
+    return true;
+  }catch(e){return false;}
+}
+function rcCallIceFailed(call){
+  const ct=rccall();
+  if(call.state==='ended'||call.state==='idle')return;
+  if((call.restarts||0)<1){
+    rcCallSetStatus(ct.connecting);
+    if(call.role==='caller'){rcCallRestartIce(call);return;}
+    /* Quien aceptó pide al que llama que reinicie ICE; espera con
+       gracia antes de dar la llamada por cortada. */
+    call.restarts=(call.restarts||0)+1;
+    rcCallSend(call.convId,{type:'restart-request',callId:call.callId});
+    if(call.discTimer)clearTimeout(call.discTimer);
+    call.discTimer=setTimeout(()=>{
+      if(call.state!=='connected'&&call.state!=='idle'&&call.state!=='ended'){
+        if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
+        rcCallShowErr(ct.connErr,true);call.state='ended';
+      }},15000);
+    return;
+  }
+  if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
+  rcCallShowErr(ct.connErr,true);call.state='ended';
 }
 async function rcCallFlushIce(call){
   const q=call.iceQueue.splice(0);
@@ -10515,43 +10602,66 @@ async function rcOpenCall(video){
   call.callId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
   const cachedOthers=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
   call.peerId=cachedOthers[0]?cachedOthers[0].id:null;call.peerName=cachedOthers[0]?cachedOthers[0].name:rcCallTitle();
-  call.micOn=true;call.camOn=true;call.iceQueue=[];
+  call.micOn=true;call.camOn=true;call.iceQueue=[];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.acceptedAt=Date.now();call.answerPayload=null;
   ov.setAttribute('aria-label',video?ct.videoTitle:ct.callTitle);
   ov.innerHTML=rcCallOverlayHTML(video,call.peerName,false);
   ov.classList.add('open');
   rcCallBindControls();
-  await rcRefreshMembers(convId);
-  const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
-  if(others.length>1){rcCallShowErr(ct.groupSoon);return;}
-  if(!others.length){rcCallShowErr(ct.noPeer);return;}
+  /* Antes se esperaba a la red (rcRefreshMembers) ANTES de pedir el
+     micrófono: si Supabase tardaba, la pantalla se quedaba en
+     «Permite el micrófono» sin pedirlo nunca y la llamada no salía.
+     Ahora el micrófono se pide en el gesto del toque y la red va en
+     paralelo con límite de 6 s. */
+  const refreshP=Promise.race([rcRefreshMembers(convId),new Promise(r=>setTimeout(r,6000))]);
   try{
     call.stream=await rcCallMedia(video);
-  }catch(e){rcCallShowErr(rcCallPermErr(e,video));return;}
+  }catch(e){rcCallShowErr(rcCallPermErr(e,video),true);return;}
+  video=call.video;
+  /* Con la otra persona ya conocida no se espera a la red: la llamada sale ya. */
+  if(cachedOthers.length!==1)await refreshP;
+  const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
+  if(others.length>1){rcCallShowErr(ct.groupSoon);return;}
+  if(!others.length&&!cachedOthers.length){rcCallShowErr(ct.noPeer);return;}
+  if(others.length){call.peerId=others[0].id;call.peerName=others[0].name;}
   rcCallAttachLocal(call.stream,video);
   const pc=rcCallNewPc(call);
   call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
   try{
     const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-    const offerPayload={type:'offer',callId:call.callId,video:!!video,sdp:pc.localDescription};
+    const offerPayload={type:'offer',callId:call.callId,video:!!video,sdp:pc.localDescription};call.offerPayload=offerPayload;
     const ok=await rcCallSend(convId,offerPayload);
-    if(!ok){rcCallShowErr(ct.sigErr);return;}
+    if(!ok){rcCallShowErr(ct.sigErr,true);return;}
     call.acked=false;
     if(call.ringTimer)clearInterval(call.ringTimer);
     call.ringTimer=setInterval(()=>{if(call.state==='calling'&&!call.acked)rcCallSend(convId,offerPayload);else if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}},3000);
-  }catch(e){rcCallShowErr(ct.connErr);return;}
+  }catch(e){rcCallShowErr(ct.connErr,true);return;}
   rcCallSetStatus(ct.calling);
   call.timer=setTimeout(()=>{if(call.state==='calling'){rcCallSend(convId,{type:'cancel',callId:call.callId});rcCallShowErr(ct.noAnswer);}},45000);
 }
 async function rcCallAccept(){
   const call=rcCallState();const ct=rccall();const offer=call.pendingOffer;
-  if(!offer)return;
+  if(!offer||call.accepting)return;
+  if(call.state==='connected'||(call.state==='connecting'&&call.pc))return;
+  call.accepting=true;call.acceptedAt=Date.now();
+  if(call.timer){clearTimeout(call.timer);call.timer=null;}
   call.state='connecting';call.role='callee';
   const ov=rcEnsureCallOverlay();
   ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,false);
   ov.classList.add('open');rcCallBindControls();rcCallSetStatus(ct.connecting);
   try{
     call.stream=await rcCallMedia(call.video);
-  }catch(e){rcCallSend(call.convId,{type:'decline',callId:call.callId});rcCallShowErr(rcCallPermErr(e,call.video));return;}
+  }catch(e){
+    /* Antes esto enviaba 'decline' y colgaba a la otra persona al
+       instante. Ahora la llamada sigue esperando: se avisa en llano
+       y Reintentar vuelve a pedir el permiso sin perder la llamada. */
+    call.accepting=false;call.state='incoming';
+    rcCallSend(call.convId,{type:'ringing',callId:call.callId});
+    rcCallShowErr(rcCallPermErr(e,call.video),true);
+    rcCallSetStatus(ct.incoming);
+    if(call.timer)clearTimeout(call.timer);
+    call.timer=setTimeout(()=>{if(call.state==='incoming'){rcCallSend(call.convId,{type:'decline',callId:call.callId});rcHangupCall(true,true);}},60000);
+    return;
+  }
   rcCallAttachLocal(call.stream,call.video);
   const pc=rcCallNewPc(call);
   call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
@@ -10559,14 +10669,32 @@ async function rcCallAccept(){
     await pc.setRemoteDescription(offer.sdp);
     await rcCallFlushIce(call);
     const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
-    await rcCallSend(call.convId,{type:'answer',callId:call.callId,sdp:pc.localDescription});
-    call.pendingOffer=null;
-  }catch(e){rcCallShowErr(ct.connErr);}
+    call.answerPayload={type:'answer',callId:call.callId,sdp:pc.localDescription};
+    await rcCallSend(call.convId,call.answerPayload);
+    call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand}));
+    /* Si la respuesta se pierde en la red, se reenvía hasta que el
+       que llama confirma (answer-ack) o la llamada conecta. Antes
+       una sola pérdida dejaba la llamada colgada hasta el cancel. */
+    if(call.answerTimer)clearInterval(call.answerTimer);
+    let tries=0;
+    call.answerTimer=setInterval(()=>{
+      tries++;
+      if(call.state==='connected'||call.state==='idle'||call.state==='ended'||tries>15){
+        clearInterval(call.answerTimer);call.answerTimer=null;return;}
+      if(call.answerPayload)rcCallSend(call.convId,call.answerPayload);
+      call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand}));
+    },2000);
+    call.pendingOffer=null;call.accepting=false;
+  }catch(e){
+    call.accepting=false;rcCallResetPc(call);call.state='incoming';call.pendingOffer=offer;
+    rcCallSend(call.convId,{type:'ringing',callId:call.callId});
+    rcCallShowErr(ct.connErr,true);rcCallSetStatus(ct.incoming);
+  }
 }
 function rcCallBindControls(){
   const call=rcCallState();
   const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener('click',fn);};
-  on('rcCallHang',()=>rcHangupCall(true));
+  on('rcCallHang',()=>{/* Doble toque al aceptar caía sobre Colgar (misma zona): ignorar 1,8 s. */if(Date.now()-(call.acceptedAt||0)<1800&&call.state==='connecting')return;rcHangupCall(true);});
   on('rcCallDecline',()=>{rcCallSend(call.convId,{type:'decline',callId:call.callId});rcHangupCall(true,true);});
   on('rcCallAccept',()=>rcCallAccept());
   on('rcCallMic',e=>{
@@ -10591,11 +10719,22 @@ async function rcCallSignal(convId,p){
   if(!p||!RC.user||p.from===RC.user.id)return;
   const call=rcCallState();const ct=rccall();
   if(p.type==='offer'){
+    if(p.restart&&call.callId===p.callId&&call.pc&&(call.state==='connecting'||call.state==='connected')){
+      try{
+        await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);
+        const ans=await call.pc.createAnswer();await call.pc.setLocalDescription(ans);
+        call.answerPayload={type:'answer',callId:call.callId,sdp:call.pc.localDescription};
+        await rcCallSend(convId,call.answerPayload);
+        call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:call.callId,candidate:cand}));
+        call.state='connecting';rcCallSetStatus(ct.connecting);
+      }catch(e){}
+      return;
+    }
     if(call.callId===p.callId&&(call.state==='incoming'||call.state==='connecting'||call.state==='connected')){rcCallSend(convId,{type:'ringing',callId:p.callId});return;}
     if(call.state!=='idle'&&call.state!=='ended'){rcCallSend(convId,{type:'busy',callId:p.callId});return;}
     rcCallSend(convId,{type:'ringing',callId:p.callId});
     call.convId=convId;call.callId=p.callId;call.peerId=p.from;call.peerName=p.name||rcCallTitle();
-    call.video=!!p.video;call.role='callee';call.state='incoming';call.pendingOffer=p;call.iceQueue=[];
+    call.video=!!p.video;call.role='callee';call.state='incoming';call.pendingOffer=p;call.iceQueue=[];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.accepting=false;call.answerPayload=null;
     const ov=rcEnsureCallOverlay();
     ov.setAttribute('aria-label',call.video?ct.videoTitle:ct.callTitle);
     ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,true);
@@ -10605,17 +10744,34 @@ async function rcCallSignal(convId,p){
     return;
   }
   if(!call.callId||p.callId!==call.callId)return;
-  if(p.type==='ringing'){call.acked=true;if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}if(call.state==='calling')rcCallSetStatus(ct.ringing);}
+  if(p.type==='ringing'){call.acked=true;if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
+    if(call.state==='calling'){rcCallSetStatus(ct.ringing);
+      /* Ya suena en su móvil: dar tiempo a aceptar y dar permiso,
+         no cancelar a los 45 s mientras acepta. */
+      if(call.timer)clearTimeout(call.timer);
+      call.timer=setTimeout(()=>{if(call.state==='calling'){rcCallSend(convId,{type:'cancel',callId:call.callId});rcCallShowErr(ct.noAnswer);}},60000);}}
   else if(p.type==='answer'&&call.pc){call.acked=true;if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
-    try{await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);call.state='connecting';rcCallSetStatus(ct.connecting);}catch(e){}
+    if(call.timer){clearTimeout(call.timer);call.timer=null;}
+    rcCallSend(convId,{type:'answer-ack',callId:call.callId});
+    if(call.pc.remoteDescription&&call.pc.signalingState==='stable'){/* respuesta reenviada: ya aplicada */}
+    else{try{await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);if(call.state!=='connected')call.state='connecting';rcCallSetStatus(call.state==='connected'?ct.inCall:ct.connecting);}catch(e){}}
+  }else if(p.type==='answer-ack'){
+    if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;}
+  }else if(p.type==='restart-request'){
+    if(call.role==='caller'&&(call.state==='connecting'||call.state==='connected')&&(call.restarts||0)<1)rcCallRestartIce(call);
   }else if(p.type==='ice'&&p.candidate){
-    if(call.pc&&call.pc.remoteDescription){try{await call.pc.addIceCandidate(p.candidate);}catch(e){}}
+    const key=p.candidate.candidate||JSON.stringify(p.candidate);
+    if(call.remoteIceSeen[key])return;
+    call.remoteIceSeen[key]=1;
+    if(call.pc&&call.pc.remoteDescription){try{await call.pc.addIceCandidate(p.candidate);}catch(e){call.iceQueue.push(p.candidate);}}
     else call.iceQueue.push(p.candidate);
   }else if(p.type==='decline'||p.type==='busy'){
+    if(call.state==='connected')return; /* rechazo viejo no cuelga una llamada viva */
     if(call.timer){clearTimeout(call.timer);call.timer=null;}
     rcCallShowErr(p.type==='busy'?ct.busy:ct.rejected);
     call.state='ended';
   }else if(p.type==='hangup'||p.type==='cancel'){
+    if(p.type==='cancel'&&call.state==='connected')return; /* cancel viejo no cuelga */
     if(call.state==='incoming'||call.state==='connected'||call.state==='connecting'||call.state==='calling'){
       const wasConnected=call.state==='connected';
       rcHangupCall(false,true);
@@ -10631,9 +10787,12 @@ function rcHangupCall(backToChat,silent){
     }
     if(call.timer){clearTimeout(call.timer);call.timer=null;}
     if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
+    if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;}
+    if(call.discTimer){clearTimeout(call.discTimer);call.discTimer=null;}
     if(call.pc){try{call.pc.close();}catch(e){}call.pc=null;}
     if(call.stream){call.stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});call.stream=null;}
     call.state='idle';call.pendingOffer=null;call.iceQueue=[];call.callId=null;call.role=null;
+    call.accepting=false;call.answerPayload=null;call.offerPayload=null;call.localIce=[];call.remoteIceSeen={};call.restarts=0;
   }
   RC.callMode=null;RC.callJoined=false;RC.callPeers=0;
   const ov=document.getElementById('rcCallOverlay');
@@ -12389,13 +12548,10 @@ function calmListenReset(){
     if(calmMusicWanted&&calmMusic){ const pr=calmMusic.play(); if(pr&&pr.catch)pr.catch(()=>{}); } }
 }
 function calmListenToggle(kind,btn){
-  const talking=calmSpeakingKind===kind && window.speechSynthesis && (speechSynthesis.speaking||speechSynthesis.pending);
-  if(talking){ try{stopAudio();}catch(e){} calmListenReset(); return; }
+  if(calmSpeakingKind===kind){ try{stopAudio();}catch(e){} calmListenReset(); return; }
   if(kind==='breath'&&typeof breathInt!=='undefined'&&breathInt){
     const bb=document.getElementById('breathBtn'); if(bb)bb.click();
   }
-  const text=calmListenText(kind); if(!text) return;
-  allowExplicitSpeech(180000);
   calmSpeakingKind=kind;
   document.querySelectorAll('[data-calm-listen]').forEach(b=>{
     const on=b===btn;
@@ -12403,26 +12559,9 @@ function calmListenToggle(kind,btn){
     b.setAttribute('aria-pressed',on?'true':'false');
   });
   if(calmMusic&&!calmMusic.paused){ calmMusic.pause(); calmMusicResume=true; }
-  const done=()=>calmListenReset();
-  const fallback=()=>{
-    if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
-      try{
-        stopAudio(); calmSpeakingKind=kind;
-        const clean=text.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' ');
-        const lines=(clean.match(/[^.!?…]+[.!?…]*/g)||[clean]).map(x=>x.trim()).filter(Boolean);
-        lines.forEach((line,i)=>{
-          const u=new SpeechSynthesisUtterance(line);
-          u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-          u.rate=0.92; u.pitch=1.0; u.volume=1;
-          if(i===lines.length-1){ u.onend=done; u.onerror=done; }
-          speechSynthesis.speak(u);
-        });
-        return;
-      }catch(e){}
-    }
-    calmListenReset(); toast(soslt().none);
-  };
-  if(!speakWarmText(text, okapizoVoice(), done, fallback, 0.92)) fallback();
+  playGuideClip('audio/'+L()+'/'+guideVoice()+'-guia-calma-'+kind+'.mp3',
+    ()=>calmListenReset(),
+    ()=>{ calmListenReset(); toast(soslt().none); });
 }
 function pageCalma(){
   let crisis = '';
@@ -14867,7 +15006,7 @@ function go(p,opts){
     navStack.push(p);
     navPush(null,navDetailKey(),null);
   }
-  if(p==='mivoz'&&!opts.fromPop) speakMivozClip(37);
+  /* v233: entrar en Mi voz en silencio; suena al tocar un dibujo o Escuchar. */
 }
 function goBack(){
   if(document.getElementById('drawer').classList.contains('open')){ navCloseLayer('drawer',closeDrawer); return; }
@@ -14910,7 +15049,7 @@ window.addEventListener('popstate', e=>{
       return;
     }
     /* 3) Capas: cerrar las que el paso anterior no tenía. */
-    if(rcOpen&&st.layer!=='realchat'){ closeRealChat(); navLastRc=null; }
+    if(rcOpen&&st.layer!=='realchat'&&!(typeof RC!=='undefined'&&RC.call&&['incoming','calling','connecting','connected'].includes(RC.call.state))){ closeRealChat(); navLastRc=null; }
     if(document.getElementById('okapiStoryModal')&&st.layer!=='story'&&typeof closeOkapiStory==='function')closeOkapiStory();
     if(typeof chatOpenFlag!=='undefined'&&chatOpenFlag&&st.layer!=='chat')closeChat();
     if(typeof asstOpen!=='undefined'&&asstOpen&&st.layer!=='asst')closeAssistant();
@@ -15878,7 +16017,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     if(typeof page!=='undefined'&&page==='sos') return false;
     var ae=document.activeElement;
     if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
-    if(document.querySelector('#chatOverlay.open,#asstOverlay.open,#adultAlarmOverlay.open')) return false;
+    if(document.querySelector('#chatOverlay.open,#asstOverlay.open,#adultAlarmOverlay.open,#realChatOverlay.open,#rcCallOverlay.open')) return false;
     return true;
   }
   function okApplyUpdate(reg){

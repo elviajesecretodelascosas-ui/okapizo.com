@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v232';
+const CACHE = 'okapizo-app-v236';
 const PACK_CACHE = 'okapizo-offline-pack-v1';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -30,6 +30,12 @@ for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
 for (const who of ['nina', 'nino']) {
   for (let i = 1; i <= 38; i++) ASSETS.push('./audio/es/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
 }
+for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' + who + '-no.mp3');
+for (const who of ['madre', 'padre']) {
+  ASSETS.push('./audio/es/' + who + '-guia-sos-generic.mp3');
+  ASSETS.push('./audio/es/' + who + '-guia-calma-crisis.mp3');
+}
+for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' + who + '-guia-mivoz.mp3');
 
 /* Todas las voces de un idioma + audiolibros (madre, padre, nina y nino). */
 function packAssets(lang) {
@@ -51,6 +57,15 @@ function packAssets(lang) {
   list.push('./audiolibro-padre-' + lang + '.mp3');
   list.push('./audiolibro-nina-' + lang + '.mp3');
   list.push('./audiolibro-nino-' + lang + '.mp3');
+  for (const who of ['madre', 'padre', 'nina', 'nino']) list.push('./audio/' + lang + '/' + who + '-no.mp3');
+  for (const who of ['madre', 'padre']) {
+    for (const k of ['ansiedad', 'ruido', 'oidos', 'llanto', 'gritos', 'pega', 'suelo', 'comida', 'ropa', 'luz', 'busca', 'noresponde', 'escapar', 'generic']) list.push('./audio/' + lang + '/' + who + '-guia-sos-' + k + '.mp3');
+    for (const k of ['crisis', 'music', 'breath']) list.push('./audio/' + lang + '/' + who + '-guia-calma-' + k + '.mp3');
+  }
+  for (const who of ['madre', 'padre', 'nina', 'nino']) {
+    list.push('./audio/' + lang + '/' + who + '-guia-mivoz.mp3');
+    list.push('./audio/' + lang + '/' + who + '-familia.mp3');
+  }
   return list;
 }
 
