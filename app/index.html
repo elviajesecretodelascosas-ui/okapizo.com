@@ -1555,10 +1555,33 @@ button:active{transform:scale(.98)}
 .fbmore>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#173a5e;cursor:pointer;list-style:none}
 .fbmore>summary::-webkit-details-marker{display:none}
 .fbmore>summary .fbchev{margin-left:auto;color:#5b6b7c;font-size:20px}
-/* v194 que es un okapi, visible en Inicio */
-.okapique{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #2e9e6b;border-radius:16px;padding:12px 16px;margin:0 0 12px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
+/* v198 historia del okapi guardada: acceso bonito junto al guardian,
+   sin sobrecargar Inicio; se abre solo si la familia quiere conocerla */
+.okapistory{grid-column:1/-1;margin:10px 0 0;text-align:left}
+.okapistory>summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 11px 6px 7px;background:rgba(255,255,255,.82);border:1px solid #e6cf96;border-radius:999px;cursor:pointer;list-style:none;font-size:13px;font-weight:800;color:#0b3556;box-shadow:0 4px 14px rgba(11,31,51,.06)}
+.okapistory>summary::-webkit-details-marker{display:none}
+.okapistory>summary img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #d9a92f;flex:0 0 auto}
+.okapistory>summary .okstory-sub{font-weight:600;color:#7a6420;font-size:12px}
+.okapistory>summary .okstory-chev{margin-left:auto;color:#b98a1c;font-size:20px;line-height:1;transition:transform .2s}
+.okapistory[open]>summary .okstory-chev{transform:rotate(90deg)}
+.okapique{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #2e9e6b;border-radius:16px;padding:12px 16px;margin:10px 0 2px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
 .okapique h3{margin:0 0 4px;font-size:16.5px;font-weight:800;color:#0b1f33}
-.okapique .okapidream{font-weight:700;color:#0b3556;background:#fff8e6;border-radius:12px;padding:10px 12px}.okapique p{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:#41566b}.okapique figure{margin:0 0 10px;text-align:center}.okapique img{display:block;width:auto;height:240px;margin:0 auto;border-radius:12px;object-fit:contain;box-shadow:0 8px 20px rgba(23,54,38,.25)}
+.okapique .okapidream{font-weight:700;color:#0b3556;background:#fff8e6;border-radius:12px;padding:10px 12px}.okapique p{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:#41566b}.okapique figure{margin:0 0 10px;text-align:center}.okapique img{display:block;width:auto;max-width:100%;height:240px;margin:0 auto;border-radius:12px;object-fit:contain;box-shadow:0 8px 20px rgba(23,54,38,.25)}
+.ok-intro .okapistory{margin:0 0 12px}
+/* v198 categorias Hablar: pictogramas justo bajo las categorias,
+   con titulo de la abierta y vuelta a todas; nada de lista muerta */
+.piccat-head{display:flex;align-items:center;gap:10px;margin:14px 0 10px;scroll-margin-top:76px}
+.piccat-head h3{margin:0;font-size:19px;font-weight:800;color:#0b3556}
+.piccat-head .piccat-count{font-size:13px;font-weight:700;color:#5b6b7c;background:#eef4fb;border-radius:999px;padding:3px 10px}
+.piccat-head .piccat-back{margin-left:auto;border:1px solid #d9e4f0;background:#fff;color:#123a5c;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;min-height:40px;cursor:pointer}
+ .page-hablar .picgrid{margin-top:2px}
+.page-hablar .catchips{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;background:transparent!important;border:0!important;padding:0!important;margin:12px 0 4px!important}
+.page-hablar .catchip{min-height:46px!important;padding:5px 8px 5px 6px!important;gap:7px!important;background:#fff!important;border:1px solid #e6e2d8!important;border-radius:14px!important;font-size:13.5px!important}
+.page-hablar .catchip+.catchip{border-top:1px solid #e6e2d8!important;border-radius:14px!important}
+.page-hablar .catchip .caticon{width:28px!important;height:28px!important;flex:0 0 28px!important;border-radius:9px!important}
+.page-hablar .catchip::after{font-size:17px!important}
+.piccat-head{flex-wrap:wrap}.piccat-head h3{white-space:nowrap}.piccat-count,.piccat-back{white-space:nowrap}
+#picGrid .pic[hidden],#homePicGrid .pic[hidden]{display:none!important}
 </style>
 <style id="ok-heroe">
 /* Heroe amigo para ninos que no leen: guardian grande que saluda por el
@@ -3108,6 +3131,15 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 @media(max-width:460px){.topbar .brand{flex:1 1 0;overflow:hidden}}
 @media(max-width:350px){.topbar .brand img{display:none!important}}
 </style>
+<style id="ok-v198-categorias">
+/* v198 categorias Hablar compactas en dos columnas: pictogramas a la vista */
+.page-hablar .catchips{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;background:transparent!important;border:0!important;padding:0!important;margin:12px 0 4px!important}
+.page-hablar .catchip{min-height:46px!important;padding:5px 8px 5px 6px!important;gap:7px!important;background:#fff!important;border:1px solid #e6e2d8!important;border-radius:14px!important;font-size:13.5px!important}
+.page-hablar .catchip+.catchip{border-top:1px solid #e6e2d8!important;border-radius:14px!important}
+.page-hablar .catchip .caticon{width:28px!important;height:28px!important;flex:0 0 28px!important;border-radius:9px!important}
+.page-hablar .catchip::after{font-size:17px!important}
+.piccat-head{flex-wrap:wrap}.piccat-head h3{white-space:nowrap}.piccat-count,.piccat-back{white-space:nowrap}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -3402,6 +3434,15 @@ function catChipsHTML(){
   }).join('')+'</div>';
 }
 function picSoft(color){ return '--pc:'+color+';color:#0b3556'; }
+const PIC_HEAD_T={es:{all:'⭐ Frecuentes',back:'← Todas',pics:'pictogramas'},en:{all:'⭐ Frequent',back:'← All',pics:'pictures'},pt:{all:'⭐ Frequentes',back:'← Todas',pics:'pictogramas'},fr:{all:'⭐ Fréquents',back:'← Toutes',pics:'pictogrammes'},it:{all:'⭐ Frequenti',back:'← Tutte',pics:'pittogrammi'}};
+function picCatTitle(c){ const q=PIC_HEAD_T[L()]||PIC_HEAD_T.es; return c==='all'?q.all:(PIC_CAT_T[L()]||PIC_CAT_T.es)[c]; }
+function picCatCount(c){ return c==='all'?PICTOGRAMS.length:PIC_CATS.filter(x=>x===c).length; }
+function picCatHeadHTML(){
+  const q=PIC_HEAD_T[L()]||PIC_HEAD_T.es;
+  return '<div class="piccat-head" id="picCatHead"><h3 id="picCatTitle">'+esc(picCatTitle(picCatFilter))+'</h3>'
+    +'<span class="piccat-count" id="picCatCount">'+picCatCount(picCatFilter)+' '+esc(q.pics)+'</span>'
+    +'<button type="button" class="piccat-back" id="picCatBack"'+(picCatFilter==='all'?' hidden':'')+'>'+esc(q.back)+'</button></div>';
+}
 
 const CRISIS_STEPS = {
 es:[['🌿','Estoy aquí contigo. No estás solo.'],['🫧','Respiramos despacio: inhala… exhala…'],['👂','Buscamos un lugar tranquilo y bajamos el ruido.'],['🤗','¿Quieres un abrazo o tu objeto favorito?'],['💧','Un poquito de agua, despacio.'],['⭐','Lo estás haciendo muy bien. Ya pasa.']],
@@ -5583,14 +5624,15 @@ let fbStars=0, fbCat=0;
 /* ===== Que es un okapi (v194): mucha gente no lo conoce; se explica
    visible en Inicio, breve y con corazon, en 5 idiomas. ===== */
 const OKAPI_T={
- es:{alt:'Familia completa de okapis en la selva: madre, cría y otro adulto, sin marca de agua',title:'💛 La historia del okapi que nos enamoró',body:'En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.',body2:'Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.',dream:'Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️'},
- en:{alt:'A complete okapi family in the rainforest: mother, calf and another adult, with no watermark',title:'💛 The story of the okapi we fell in love with',body:'In the Congo rainforest lives the okapi: shy, endangered, big listening ears, striped legs and giraffe family.',body2:'Our family saw in it someone who feels the world in their own way and deserves to be understood while being unique.',dream:'We dream OKAPIZO becomes a beloved symbol of autism and its families. Different is not less. Different is unique. ♾️'},
- pt:{alt:'Família completa de okapis na floresta: mãe, cria e outro adulto, sem marca de água',title:'💛 A história do okapi que nos apaixonou',body:'Na floresta do Congo vive o okapi: tímido, em perigo, grandes orelhas que escutam, riscas nas patas e família girafa.',body2:'A nossa família viu nele quem sente o mundo à sua maneira e merece ser compreendido sendo único.',dream:'Sonhamos que o OKAPIZO seja um símbolo querido do autismo e das suas famílias. Diferente não é menos. Diferente é único. ♾️'},
- fr:{alt:'Une famille complète d’okapis dans la forêt : mère, petit et un autre adulte, sans filigrane',title:'💛 L’histoire de l’okapi qui nous a fait fondre',body:'Dans la forêt du Congo vit l’okapi : timide, en danger, grandes oreilles qui écoutent, pattes rayées et famille girafe.',body2:'Notre famille a vu en lui quelqu’un qui ressent le monde à sa manière et mérite d’être compris en restant unique.',dream:'Nous rêvons qu’OKAPIZO devienne un symbole attachant de l’autisme et de ses familles. Différent n’est pas moins. Différent est unique. ♾️'},
- it:{alt:'Una famiglia completa di okapi nella foresta: madre, piccolo e un altro adulto, senza filigrana',title:'💛 La storia dell’okapi che ci ha fatto innamorare',body:'Nella foresta del Congo vive l’okapi: timido, in pericolo, grandi orecchie che ascoltano, zampe a strisce e famiglia giraffa.',body2:'La nostra famiglia ha visto in lui chi sente il mondo a modo suo e merita di essere capito restando unico.',dream:'Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico. ♾️'},};
+ es:{access:'💛 ¿Por qué un okapi?',accessSub:'Mi historia',alt:'Familia completa de okapis en la selva: madre, cría y otro adulto, sin marca de agua',title:'💛 La historia del okapi que nos enamoró',body:'En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.',body2:'Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.',dream:'Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️'},
+ en:{access:'💛 Why an okapi?',accessSub:'My story',alt:'A complete okapi family in the rainforest: mother, calf and another adult, with no watermark',title:'💛 The story of the okapi we fell in love with',body:'In the Congo rainforest lives the okapi: shy, endangered, big listening ears, striped legs and giraffe family.',body2:'Our family saw in it someone who feels the world in their own way and deserves to be understood while being unique.',dream:'We dream OKAPIZO becomes a beloved symbol of autism and its families. Different is not less. Different is unique. ♾️'},
+ pt:{access:'💛 Porquê um okapi?',accessSub:'A minha história',alt:'Família completa de okapis na floresta: mãe, cria e outro adulto, sem marca de água',title:'💛 A história do okapi que nos apaixonou',body:'Na floresta do Congo vive o okapi: tímido, em perigo, grandes orelhas que escutam, riscas nas patas e família girafa.',body2:'A nossa família viu nele quem sente o mundo à sua maneira e merece ser compreendido sendo único.',dream:'Sonhamos que o OKAPIZO seja um símbolo querido do autismo e das suas famílias. Diferente não é menos. Diferente é único. ♾️'},
+ fr:{access:'💛 Pourquoi un okapi ?',accessSub:'Mon histoire',alt:'Une famille complète d’okapis dans la forêt : mère, petit et un autre adulte, sans filigrane',title:'💛 L’histoire de l’okapi qui nous a fait fondre',body:'Dans la forêt du Congo vit l’okapi : timide, en danger, grandes oreilles qui écoutent, pattes rayées et famille girafe.',body2:'Notre famille a vu en lui quelqu’un qui ressent le monde à sa manière et mérite d’être compris en restant unique.',dream:'Nous rêvons qu’OKAPIZO devienne un symbole attachant de l’autisme et de ses familles. Différent n’est pas moins. Différent est unique. ♾️'},
+ it:{access:'💛 Perché un okapi?',accessSub:'La mia storia',alt:'Una famiglia completa di okapi nella foresta: madre, piccolo e un altro adulto, senza filigrana',title:'💛 La storia dell’okapi che ci ha fatto innamorare',body:'Nella foresta del Congo vive l’okapi: timido, in pericolo, grandi orecchie che ascoltano, zampe a strisce e famiglia giraffa.',body2:'La nostra famiglia ha visto in lui chi sente il mondo a modo suo e merita di essere capito restando unico.',dream:'Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico. ♾️'},};
 function okapiQueHTML(){
   const q=OKAPI_T[L()]||OKAPI_T.es;
-  return '<section class="okapique" aria-label="'+esc(q.title)+'"><figure><img src="okapi-familia.webp" alt="'+esc(q.alt||q.title)+'" width="720" height="1271" loading="lazy"></figure><h3>'+esc(q.title)+'</h3><p>'+esc(q.body)+'</p><p>'+esc(q.body2)+'</p><p class="okapidream">'+esc(q.dream)+'</p></section>';
+  return '<details class="okapistory"><summary aria-label="'+esc(q.access+' · '+q.accessSub)+'"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true"><span>'+esc(q.access)+' <span class="okstory-sub">'+esc(q.accessSub)+'</span></span><span class="okstory-chev" aria-hidden="true">›</span></summary>'
+    +'<section class="okapique" aria-label="'+esc(q.title)+'"><figure><img src="okapi-familia.webp" alt="'+esc(q.alt||q.title)+'" width="720" height="1271" loading="lazy"></figure><h3>'+esc(q.title)+'</h3><p>'+esc(q.body)+'</p><p>'+esc(q.body2)+'</p><p class="okapidream">'+esc(q.dream)+'</p></section></details>';
 }
 function feedbackHTML(){
   const q=fbt();
@@ -10338,13 +10380,12 @@ function pageInicio(){
   return '<section class="page on page-inicio">'
     + '<div class="hero">' + avatarHTML()
     + '<h1 class="tapme" id="bubble">'+esc(greetName ? t('helloName')(greetName) : t('hello'))+'</h1>'
-    + '<p class="powerphrase">'+esc(h.power)+'</p></div>'
+    + '<p class="powerphrase">'+esc(h.power)+'</p>' + okapiQueHTML() + '</div>'
     + '<button class="sosbtn" data-go="sos">'+esc(sost().home)+'<span>'+esc(sost().homeSub)+'</span></button>'
     + '<div class="primary-actions">'
     + '<button class="bigbtn mivozbtn" data-go="mivoz">'+voiceIcon+esc(mvt().name)+'<small>'+esc(h.voiceSub)+'</small></button>'
     + '<button class="bigbtn calmbtn" data-go="calma">'+calmIcon+esc(t('calmNow').replace(/^\S+\s/,''))+'<small>'+esc(h.calmSub)+'</small></button>'
     + '</div>'
-    + okapiQueHTML()
     + homePhraseHTML()
     + homeSectionHTML(q.need,q.needSub)
     + heroHTML()
@@ -10384,24 +10425,24 @@ function bindSearch(inputId, apply){
   const run=()=>{ const q=normTxt(inp.value); if(clr) clr.style.display=q?'block':'none'; apply(q); };
   inp.addEventListener('input',run);
   inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault();
-    const vis=[...document.querySelectorAll('[data-pic]')].filter(b=>b.style.display!=='none');
+    const vis=[...document.querySelectorAll('[data-pic]')].filter(b=>!b.hidden);
     if(normTxt(inp.value) && vis.length===1) vis[0].click(); }});
   if(clr) clr.addEventListener('click',()=>{ inp.value=''; run(); inp.focus(); });
 }
 function pageHablar(){
-  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-cat="'+PIC_CATS[i]+'" data-words="'+esc(normTxt(p.w[L()]+' '+picCat(i)))+'" aria-label="'+esc(p.w[L()])+'" style="order:'+picRank(i)+';'+picSoft(p.color)+'"><span class="emo">'+emoHTML(p.emo)+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
+  const pics = PICTOGRAMS.map((p,i)=>'<button class="pic" data-pic="'+i+'" data-cat="'+PIC_CATS[i]+'" data-words="'+esc(normTxt(p.w[L()]+' '+picCat(i)))+'" aria-label="'+esc(p.w[L()])+'" style="order:'+picRank(i)+';'+picSoft(p.color)+'"'+((picCatFilter==='all'||PIC_CATS[i]===picCatFilter)?'':' hidden')+'><span class="emo">'+emoHTML(p.emo)+'</span><span class="picword">'+esc(p.w[L()])+'</span><span class="piccat">'+esc(picCat(i))+'</span></button>').join('');
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : okEmptyHTML(vt().emptyFav);
   return '<section class="page on page-hablar"><div class="talk-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(t('talkTitle'))+'</h2><p>'+esc(t('talkSub'))+'</p></div></div>'
-    + searchBoxHTML('picSearch') + catChipsHTML()
+    + searchBoxHTML('picSearch') + catChipsHTML() + picCatHeadHTML()
+    + '<div class="picgrid" id="picGrid" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
+    + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
     + '<button class="bigbtn soft" id="clearBuilt">'+esc(t('clear'))+'</button></div>'
     + '<button class="bigbtn gold" id="favBuilt">⭐ '+esc(t('addFav'))+'</button>'
     + '<div class="card" id="favCard"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
-    + '<div class="picgrid" id="picGrid" style="margin-top:14px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
-    + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
     + '<button class="bigbtn mivoz-soft" data-go="mivoz"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true">'+esc(mvt().name)+'</button>'
     + solveHTML() + creditsHTML() + '</section>';
 }
@@ -13060,21 +13101,36 @@ function bindPage(main){
   const applyPicFilter=q=>{
     let shown=0;
     main.querySelectorAll('#picGrid [data-pic]').forEach(b=>{
-      const ok=matchSearch(b.dataset.words,q) && (picCatFilter==='all'||b.dataset.cat===picCatFilter);
-      b.style.display=ok?'':'none'; if(ok) shown++;
+      const ok=matchSearch(b.dataset.words,q) && (!!q||picCatFilter==='all'||b.dataset.cat===picCatFilter);
+      b.hidden=!ok; if(ok) shown++;
     });
     const grid=document.getElementById('picGrid'); if(grid) grid.classList.toggle('searching',!!q);
     return shown;
   };
-  main.querySelectorAll('[data-catfilter]').forEach(b=>b.addEventListener('click',()=>{
-    picCatFilter=b.dataset.catfilter;
-    main.querySelectorAll('[data-catfilter]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); });
+  const updatePicCatHead=shown=>{
+    const q=PIC_HEAD_T[L()]||PIC_HEAD_T.es;
+    const ti=document.getElementById('picCatTitle'); if(ti) ti.textContent=picCatTitle(picCatFilter);
+    const co=document.getElementById('picCatCount'); if(co) co.textContent=shown+' '+q.pics;
+    const bk=document.getElementById('picCatBack'); if(bk) bk.hidden=picCatFilter==='all';
+  };
+  const openPicCat=(c,scroll)=>{
+    picCatFilter=c;
+    main.querySelectorAll('[data-catfilter]').forEach(x=>{ const on=x.dataset.catfilter===c;
+      x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
     const inp=document.getElementById('picSearch'); const q=inp?normTxt(inp.value):'';
-    const shown=applyPicFilter(q);
+    const shown=applyPicFilter(q); updatePicCatHead(shown);
     const nr=document.getElementById('picNoResults'); if(nr) nr.style.display=shown?'none':'block';
-  }));
+    if(scroll){ const head=document.getElementById('picCatHead');
+      if(head) head.scrollIntoView({behavior:'auto',block:'start'}); }
+  };
+  main.querySelectorAll('[data-catfilter]').forEach(b=>b.addEventListener('click',()=>openPicCat(b.dataset.catfilter,true)));
+  const picBack=document.getElementById('picCatBack');
+  if(picBack) picBack.addEventListener('click',()=>openPicCat('all',true));
   bindSearch('picSearch', q=>{
-    const shown=applyPicFilter(q);
+    const shown=applyPicFilter(q); updatePicCatHead(shown);
+    if(q){ const head=document.getElementById('picCatHead');
+      if(head && head.getBoundingClientRect().top>window.innerHeight*0.55)
+        head.scrollIntoView({behavior:'auto',block:'start'}); }
     let favShown=0;
     main.querySelectorAll('[data-fav]').forEach(b=>{ const ok=matchSearch(b.dataset.words,q); b.style.display=ok?'':'none'; if(ok) favShown++; });
     const nr=document.getElementById('picNoResults'); if(nr) nr.style.display=(q&&!shown&&!favShown)?'block':'none';
@@ -13085,7 +13141,7 @@ function bindPage(main){
     let shown=0;
     main.querySelectorAll('[data-homepic]').forEach(b=>{
       const ok=q ? matchSearch(b.dataset.words,q) : b.dataset.freq==='1';
-      b.style.display=ok?'':'none'; if(ok) shown++;
+      b.hidden=!ok; if(ok) shown++;
     });
     const nr=document.getElementById('homePicNoResults'); if(nr) nr.style.display=(q&&!shown)?'block':'none';
     const hg=document.getElementById('homePicGrid'); if(hg) hg.classList.toggle('searching',!!q);
