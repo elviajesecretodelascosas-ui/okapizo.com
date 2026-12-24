@@ -1426,7 +1426,7 @@ button:active{transform:scale(.98)}
 .regactions .bigbtn{margin:0}
 .regremove{background:none;border:0;width:100%;margin-top:8px;padding:12px;font:inherit;font-size:15px;font-weight:600;color:#b03a2e;cursor:pointer;min-height:48px}
 @media(max-width:380px){.regsteps li{font-size:12.5px}.regtype{font-size:15px;min-height:110px}.regtype .regfaces img{width:42px;height:42px}}
-.greet{margin-top:14px;border-top:1px solid #e2e8f0;padding-top:12px}
+.quizprogress{height:10px;background:#eaf1ff;border-radius:999px;overflow:hidden;margin:14px 0 6px}.quizprogress i{display:block;height:100%;background:linear-gradient(90deg,#0b5fff,#f5b301);border-radius:999px;transition:width .25s}.quizcount{font-size:13.5px;font-weight:800;color:#5b6b7c}.quizq{font-size:22px;line-height:1.25;color:#0b1f33;margin:14px 0 6px}.quizsub{color:#5b6b7c;line-height:1.45;margin:0 0 14px}.quizoptions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.quizopt{min-height:76px;border:2px solid #e2e8f0;background:#fff;border-radius:18px;padding:12px;font:inherit;font-size:17px;font-weight:800;color:#0b1f33;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.quizopt span{font-size:28px}.quizopt.on{border-color:#0b5fff;background:#eaf1ff;box-shadow:0 0 0 3px rgba(11,95,255,.12)}.quiznav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}.quiznav .bigbtn{margin:0}.quizsummary{background:#fdf3dc;border:1px solid #f0d48a;border-radius:16px;padding:13px 14px;line-height:1.5;color:#4a3200;margin-top:14px}.regstart{width:100%;margin-top:12px}.purpose-grid{display:grid;gap:10px;margin-top:12px}.purpose-item{background:#f7f9fc;border:1px solid #e3ebf4;border-radius:18px;padding:15px}.purpose-item h4{margin:0 0 6px;font-size:18px;color:#0b3556}.purpose-item p,.purpose-item li{color:#33475c;line-height:1.55}.purpose-item p{margin:0}.purpose-item ul{margin:0;padding-left:20px}.purpose-note{background:#fdf3dc;border:1px solid #f0d48a;border-radius:16px;padding:13px 14px;color:#4a3200;line-height:1.5;margin-top:12px}.greet{margin-top:14px;border-top:1px solid #e2e8f0;padding-top:12px}
 .greet summary{cursor:pointer;font-size:16px;font-weight:700;color:#0b1f33;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px}
 .greet summary::-webkit-details-marker{display:none}
 .greet p{font-size:14.5px;line-height:1.45;color:#5b6b7c;margin:6px 0}
@@ -2295,7 +2295,7 @@ const store = {
 function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', okapizoVoice:'madre', greetVoice:'madre', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false},
-    profile:{name:'', childName:'', age:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
+    profile:{name:'', childName:'', age:'', ageRange:'', interact:'', calmChoice:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
     learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
@@ -3260,25 +3260,84 @@ const REG_SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function regName(){ const clean=x=>String(x||'').replace(/\s+/g,' ').trim(); return clean(S.profile.type==='child' ? (S.profile.childName||S.profile.name) : (S.profile.name||S.profile.childName)); }
 function isRegistered(){ return !!regName(); }
 function regTypeLabel(k){ const q=regt(); return k==='child'?q.child:k==='adult'?q.adult:q.family; }
+
+/* Cuestionario básico para interactuar: nombre, edad, quién entra,
+   cómo prefiere comunicarse y qué le ayuda. Una pregunta cada vez. */
+const QUIZ_T={
+ es:{title:'Conozcámonos',sub:'5 preguntas cortitas para saludarte por tu nombre e interactuar a tu manera.',count:(a,b)=>'Pregunta '+a+' de '+b,qName:'¿Cómo te llamas?',nameSub:'OKAPIZO te saludará por tu nombre, con cariño.',qAge:'¿Cuántos años tienes?',ageSub:'Toca tu edad o escribe la exacta. También puedes saltarla.',ageExact:'Edad exacta (opcional)',skipAge:'Prefiero no decirla',qWho:'¿Quién entra en OKAPIZO?',qInteract:'¿Cómo quieres interactuar?',interactSub:'Elige lo más cómodo. Puedes cambiarlo cuando quieras.',voice:'Hablar',pictures:'Dibujos',text:'Escribir',mixed:'Un poco de todo',qCalm:'¿Qué te ayuda o te gusta?',calmSub:'Así OKAPIZO sabrá acompañarte mejor.',calm:'Calma',music:'Música',hug:'Un abrazo',play:'Jugar',quiet:'Silencio',back:'Atrás',next:'Siguiente',finish:'¡Listo, a interactuar!',start:'▶️ Empezar a interactuar',years:'años',summary:(n,a,i,c)=>'💛 ¡Hola, '+n+'! '+(a?'Tienes '+a+'. ':'')+'Interactuaremos con '+i.toLowerCase()+(c?' y te ayuda: '+c.toLowerCase():'')+'. Estoy aquí contigo.'},
+ en:{title:'Let us get to know each other',sub:'5 short questions so I can greet you by name and interact your way.',count:(a,b)=>'Question '+a+' of '+b,qName:'What is your name?',nameSub:'OKAPIZO will greet you by name, with love.',qAge:'How old are you?',ageSub:'Tap your age or write the exact age. You can also skip it.',ageExact:'Exact age (optional)',skipAge:'I prefer not to say',qWho:'Who is entering OKAPIZO?',qInteract:'How do you want to interact?',interactSub:'Choose what feels easiest. You can change it any time.',voice:'Talk',pictures:'Pictures',text:'Write',mixed:'A bit of everything',qCalm:'What helps you or do you like?',calmSub:'This helps OKAPIZO support you better.',calm:'Calm',music:'Music',hug:'A hug',play:'Play',quiet:'Quiet',back:'Back',next:'Next',finish:'Done, let us interact!',start:'▶️ Start interacting',years:'years old',summary:(n,a,i,c)=>'💛 Hello, '+n+'! '+(a?'You are '+a+'. ':'')+'We will interact with '+i.toLowerCase()+(c?' and this helps you: '+c.toLowerCase():'')+'. I am here with you.'},
+ pt:{title:'Vamos conhecer-nos',sub:'5 perguntas curtinhas para te saudar pelo nome e interagir à tua maneira.',count:(a,b)=>'Pergunta '+a+' de '+b,qName:'Como te chamas?',nameSub:'O OKAPIZO saúda-te pelo nome, com carinho.',qAge:'Quantos anos tens?',ageSub:'Toca na tua idade ou escreve a exata. Também podes saltar.',ageExact:'Idade exata (opcional)',skipAge:'Prefiro não dizer',qWho:'Quem entra no OKAPIZO?',qInteract:'Como queres interagir?',interactSub:'Escolhe o mais cómodo. Podes mudar quando quiseres.',voice:'Falar',pictures:'Desenhos',text:'Escrever',mixed:'Um pouco de tudo',qCalm:'O que te ajuda ou gostas?',calmSub:'Assim o OKAPIZO acompanha-te melhor.',calm:'Calma',music:'Música',hug:'Um abraço',play:'Brincar',quiet:'Silêncio',back:'Voltar',next:'Seguinte',finish:'Pronto, vamos interagir!',start:'▶️ Começar a interagir',years:'anos',summary:(n,a,i,c)=>'💛 Olá, '+n+'! '+(a?'Tens '+a+'. ':'')+'Vamos interagir com '+i.toLowerCase()+(c?' e ajuda-te: '+c.toLowerCase():'')+'. Estou aqui contigo.'},
+ fr:{title:'Faisons connaissance',sub:'5 petites questions pour te saluer par ton prénom et interagir à ta manière.',count:(a,b)=>'Question '+a+' sur '+b,qName:'Comment t’appelles-tu ?',nameSub:'OKAPIZO te saluera par ton prénom, avec tendresse.',qAge:'Quel âge as-tu ?',ageSub:'Touche ton âge ou écris l’âge exact. Tu peux aussi passer.',ageExact:'Âge exact (optionnel)',skipAge:'Je préfère ne pas le dire',qWho:'Qui entre dans OKAPIZO ?',qInteract:'Comment veux-tu interagir ?',interactSub:'Choisis le plus facile. Tu pourras changer quand tu veux.',voice:'Parler',pictures:'Dessins',text:'Écrire',mixed:'Un peu de tout',qCalm:'Qu’est-ce qui t’aide ou te plaît ?',calmSub:'OKAPIZO pourra mieux t’accompagner.',calm:'Calme',music:'Musique',hug:'Un câlin',play:'Jouer',quiet:'Silence',back:'Retour',next:'Suivant',finish:'Prêt, interagissons !',start:'▶️ Commencer à interagir',years:'ans',summary:(n,a,i,c)=>'💛 Bonjour, '+n+' ! '+(a?'Tu as '+a+'. ':'')+'Nous interagirons avec '+i.toLowerCase()+(c?' et ceci t’aide : '+c.toLowerCase():'')+'. Je suis là avec toi.'},
+ it:{title:'Conosciamoci',sub:'5 domande brevi per salutarti per nome e interagire a modo tuo.',count:(a,b)=>'Domanda '+a+' di '+b,qName:'Come ti chiami?',nameSub:'OKAPIZO ti saluterà per nome, con affetto.',qAge:'Quanti anni hai?',ageSub:'Tocca la tua età o scrivi quella esatta. Puoi anche saltarla.',ageExact:'Età esatta (opzionale)',skipAge:'Preferisco non dirlo',qWho:'Chi entra in OKAPIZO?',qInteract:'Come vuoi interagire?',interactSub:'Scegli il modo più comodo. Puoi cambiarlo quando vuoi.',voice:'Parlare',pictures:'Disegni',text:'Scrivere',mixed:'Un po’ di tutto',qCalm:'Cosa ti aiuta o ti piace?',calmSub:'Così OKAPIZO ti accompagnerà meglio.',calm:'Calma',music:'Musica',hug:'Un abbraccio',play:'Giocare',quiet:'Silenzio',back:'Indietro',next:'Avanti',finish:'Fatto, interagiamo!',start:'▶️ Inizia a interagire',years:'anni',summary:(n,a,i,c)=>'💛 Ciao, '+n+'! '+(a?'Hai '+a+'. ':'')+'Interagiremo con '+i.toLowerCase()+(c?' e ti aiuta: '+c.toLowerCase():'')+'. Sono qui con te.'}};
+function quizt(){ return QUIZ_T[L()]||QUIZ_T.es; }
+let regStep=1, regDraft=null;
+function regDraftInit(){
+  regStep=1;
+  regDraft={name:regName(),age:S.profile.age||'',ageRange:S.profile.ageRange||'',type:S.profile.type||'family',interact:S.profile.interact||'mixed',calmChoice:S.profile.calmChoice||''};
+  regType=regDraft.type;
+}
+function quizAgeLabel(d){
+  const q=quizt(); d=d||regDraft||{};
+  if(d.age) return d.age+' '+q.years;
+  if(d.ageRange) return d.ageRange+' '+q.years;
+  return '';
+}
+function quizInteractLabel(k){ const q=quizt(); return ({voice:q.voice,pictures:q.pictures,text:q.text,mixed:q.mixed})[k]||q.mixed; }
+function quizCalmLabel(k){ const q=quizt(); return ({calm:q.calm,music:q.music,hug:q.hug,play:q.play,quiet:q.quiet})[k]||''; }
+function quizSummaryText(){
+  const d=regDraft||{name:regName(),age:S.profile.age,ageRange:S.profile.ageRange,interact:S.profile.interact,calmChoice:S.profile.calmChoice};
+  return quizt().summary(d.name||regName(),quizAgeLabel(d),quizInteractLabel(d.interact),quizCalmLabel(d.calmChoice));
+}
+
 function regFormHTML(){
-  const q=regt(); const cur=regType||S.profile.type||'family';
-  const tile=(k,imgs)=>'<button type="button" class="regtype'+(cur===k?' on':'')+'" data-regtype="'+k+'" role="radio" aria-checked="'+(cur===k)+'" aria-label="'+esc(regTypeLabel(k))+'"><span class="regcheck" aria-hidden="true">✓</span><span class="regfaces" aria-hidden="true">'+imgs+'</span>'+esc(regTypeLabel(k))+'</button>';
+  const q=regt(), z=quizt();
+  if(!regDraft) regDraftInit();
+  const d=regDraft, cur=d.type||'family';
+  const tile=(k,imgs)=>'<button type="button" class="regtype'+(cur===k?' on':'')+'" data-quiz-field="type" data-quiz-value="'+k+'" role="radio" aria-checked="'+(cur===k)+'" aria-label="'+esc(regTypeLabel(k))+'"><span class="regcheck" aria-hidden="true">✓</span><span class="regfaces" aria-hidden="true">'+imgs+'</span>'+esc(regTypeLabel(k))+'</button>';
+  const opt=(field,value,ico,label)=>'<button type="button" class="quizopt'+(d[field]===value?' on':'')+'" data-quiz-field="'+field+'" data-quiz-value="'+value+'" aria-pressed="'+(d[field]===value)+'"><span aria-hidden="true">'+ico+'</span>'+esc(label)+'</button>';
+  let body='';
+  if(regStep===1){
+    body='<h4 class="quizq">👋 '+esc(z.qName)+'</h4><p class="quizsub">'+esc(z.nameSub)+'</p>'
+      +'<label for="regName">'+esc(q.name)+'</label>'
+      +'<input id="regName" value="'+esc(d.name||'')+'" placeholder="'+esc(q.namePh)+'" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="next">';
+  }else if(regStep===2){
+    body='<h4 class="quizq">🎂 '+esc(z.qAge)+'</h4><p class="quizsub">'+esc(z.ageSub)+'</p>'
+      +'<div class="quizoptions">'
+      +['0–3','4–6','7–9','10–12','13–17','18+'].map(r=>opt('ageRange',r,'🎈',r+' '+z.years)).join('')
+      +opt('ageRange','','🙈',z.skipAge)+'</div>'
+      +'<label for="regAge">'+esc(z.ageExact)+'</label>'
+      +'<input id="regAge" value="'+esc(d.age||'')+'" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="next">';
+  }else if(regStep===3){
+    body='<h4 class="quizq">💛 '+esc(z.qWho)+'</h4>'
+      +'<div class="regtypes" role="radiogroup">'
+      +tile('child',avatarImgHTML('nina','')+avatarImgHTML('nino',''))
+      +tile('adult',avatarImgHTML('madre','')+avatarImgHTML('padre',''))
+      +tile('family','<img src="okapizo-avatar-cara.webp" alt="">')
+      +'</div>';
+  }else if(regStep===4){
+    body='<h4 class="quizq">🗣️ '+esc(z.qInteract)+'</h4><p class="quizsub">'+esc(z.interactSub)+'</p>'
+      +'<div class="quizoptions">'
+      +opt('interact','voice','🎙️',z.voice)+opt('interact','pictures','🖼️',z.pictures)
+      +opt('interact','text','✍️',z.text)+opt('interact','mixed','🤝',z.mixed)
+      +'</div>';
+  }else{
+    body='<h4 class="quizq">🌿 '+esc(z.qCalm)+'</h4><p class="quizsub">'+esc(z.calmSub)+'</p>'
+      +'<div class="quizoptions">'
+      +opt('calmChoice','calm','🌿',z.calm)+opt('calmChoice','music','🎵',z.music)
+      +opt('calmChoice','hug','🤗',z.hug)+opt('calmChoice','play','🎲',z.play)
+      +opt('calmChoice','quiet','🤫',z.quiet)+'</div>'
+      +'<div class="quizsummary" id="quizSummary">'+esc(quizSummaryText())+'</div>';
+  }
   return '<form class="regform" id="regForm" novalidate>'
-    + '<label for="regName">'+esc(q.name)+'</label>'
-    + '<input id="regName" value="'+esc(regName())+'" placeholder="'+esc(q.namePh)+'" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="next">'
-    + '<label id="regWhoLabel" style="margin-top:16px">'+esc(q.who)+'</label>'
-    + '<div class="regtypes" role="radiogroup" aria-labelledby="regWhoLabel">'
-    + tile('child',avatarImgHTML('nina','')+avatarImgHTML('nino',''))
-    + tile('adult',avatarImgHTML('madre','')+avatarImgHTML('padre',''))
-    + tile('family','<img src="okapizo-avatar-cara.webp" alt="">')
-    + '</div>'
-    + '<div class="regage"><label for="regAge">'+esc(q.age)+'<small>'+esc(q.ageHint)+'</small></label>'
-    + '<input id="regAge" value="'+esc(S.profile.age||'')+'" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="done"></div>'
-    + '<p class="regtrust">'+REG_SHIELD+esc(q.trust)+'</p>'
-    + '<div class="regactions"><button type="submit" class="bigbtn" id="regSave">'+esc(q.save)+'</button>'
-    + '<button type="button" class="bigbtn soft" id="regCancel">'+esc(q.cancel)+'</button></div>'
-    + (isRegistered() ? '<button type="button" class="regremove" id="regRemove">'+esc(q.remove)+'</button>' : '')
-    + '</form>';
+    +'<div class="quizprogress" aria-hidden="true"><i style="width:'+(regStep*20)+'%"></i></div>'
+    +'<div class="quizcount">'+esc(z.count(regStep,5))+' · '+esc(z.title)+'</div>'
+    +body
+    +'<p class="regtrust">'+REG_SHIELD+esc(q.trust)+'</p>'
+    +'<div class="quiznav">'
+    +(regStep>1?'<button type="button" class="bigbtn soft" id="regBack">'+esc(z.back)+'</button>':'<button type="button" class="bigbtn soft" id="regCancel">'+esc(q.cancel)+'</button>')
+    +'<button type="submit" class="bigbtn" id="regNext">'+esc(regStep===5?z.finish:z.next)+'</button></div>'
+    +(isRegistered()&&regStep===1?'<button type="button" class="regremove" id="regRemove">'+esc(q.remove)+'</button>':'')
+    +'</form>';
 }
 function registerHTML(){
   const q=regt();
@@ -3287,6 +3346,8 @@ function registerHTML(){
       + '<img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
       + '<div class="regname"><b>'+esc(q.hello(regName()))+'</b><small>'+REG_SHIELD+esc(regTypeLabel(S.profile.type))+' · '+esc(q.saved)+'</small></div>'
       + '<button type="button" class="regedit" id="regOpenBtn">'+esc(q.edit)+'</button></div>'
+      + '<div class="quizsummary">'+esc(quizSummaryText())+'</div>'
+      + '<button type="button" class="bigbtn regstart" id="regStartInteract">'+esc(quizt().start)+'</button>'
       + greetHTML() + familyAvatarsHTML() + '</section>';
   }
   if(!isRegistered() && S.settings.regDismissed && !regOpen){
@@ -3295,7 +3356,7 @@ function registerHTML(){
       + '<section class="regcard" aria-label="'+esc(avt().title)+'">'+familyAvatarsHTML()+'</section>';
   }
   return '<section class="regcard" aria-label="'+esc(q.title)+'">'
-    + '<div class="reghead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub)+'</p></div></div>'
+    + '<div class="reghead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(quizt().title)+'</h3><p>'+esc(quizt().sub)+'</p></div></div>'
     + (regOpen ? regFormHTML()
       : '<ol class="regsteps">'+q.steps.map((st,i)=>'<li><b aria-hidden="true">'+(i+1)+'</b>'+esc(st)+'</li>').join('')+'</ol>'
         + '<p class="regtrust">'+REG_SHIELD+esc(q.trust)+'</p>'
@@ -4043,7 +4104,7 @@ function bindLearn(main){
 }
 
 function openRegister(){
-  regOpen=true; regType=S.profile.type||'family'; render();
+  regOpen=true; regDraftInit(); render();
   setTimeout(()=>{ const f=document.getElementById('regName'); const c=document.querySelector('.regcard');
     if(c) c.scrollIntoView({block:'center'}); if(f) f.focus({preventScroll:true}); },60);
 }
@@ -7751,7 +7812,7 @@ let learnPathsOpen=[false,false,false,false,false,false];
 let parentsOpen=[true,false,false,false,false];
 let acompOpen=[false,false,false,false,false];
 let familiaOpen=[false,false,false];
-let datosOpen=[false,false,false];
+let datosOpen=[false,false,false,false];
 
 /* ===== Plan elite sensorial-comida: perfil + registro -> semana =====
    Une perfil sensorial (gusto, olfato, tacto, oido, vista), comidas
@@ -8796,13 +8857,54 @@ function parentPath(i,icon,color,body){
   const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];
   return pathHTML(icon,color,g[0],g[1],body,parentsOpen[i],'parentPath'+i);
 }
-const SUB_T={es:{voice:['¿Quién te habla?','Voz de madre o de padre.'],profile:['Perfil de mi hijo','Nombre, edad, comunicación y qué le calma.'],stage:['Etapa y edad','Recomendaciones según su momento.'],plan:['Plan de crisis familiar','Señales, qué ayuda y frase corta.'],diary:['Diario','Notas del día a día.'],eval:['Evaluación orientativa','Paso a paso, con soluciones. No es un diagnóstico.'],sens:['Perfil sensorial','Cómo siente el mundo y qué le calma.'],summary:['Resumen para profesionales','Listo para colegio, terapia o fundación.'],users:['Usuarios e instalar','Perfiles en este dispositivo.'],backup:['Respaldo','Copia de seguridad de la familia.'],privacy:['Privacidad y créditos','Datos solo en este dispositivo.']},
-en:{voice:['Who talks to you?','Mother or father voice.'],profile:['My child’s profile','Name, age, communication and what calms them.'],stage:['Stage and age','Recommendations for their moment.'],plan:['Family crisis plan','Signs, what helps and short phrase.'],diary:['Diary','Everyday notes.'],eval:['Guidance assessment','Step by step, with solutions. Not a diagnosis.'],sens:['Sensory profile','How they feel the world and what calms them.'],summary:['Summary for professionals','Ready for school, therapy or foundation.'],users:['Users and install','Profiles on this device.'],backup:['Backup','Family safety copy.'],privacy:['Privacy and credits','Data only on this device.']},
-pt:{voice:['Quem te fala?','Voz de mãe ou de pai.'],profile:['Perfil do meu filho','Nome, idade, comunicação e o que o acalma.'],stage:['Etapa e idade','Recomendações para o momento dele.'],plan:['Plano de crise familiar','Sinais, o que ajuda e frase curta.'],diary:['Diário','Notas do dia a dia.'],eval:['Avaliação orientativa','Passo a passo, com soluções. Não é diagnóstico.'],sens:['Perfil sensorial','Como sente o mundo e o que o acalma.'],summary:['Resumo para profissionais','Pronto para escola, terapia ou fundação.'],users:['Utilizadores e instalar','Perfis neste dispositivo.'],backup:['Cópia de segurança','Cópia da família.'],privacy:['Privacidade e créditos','Dados só neste dispositivo.']},
-fr:{voice:['Qui te parle ?','Voix de mère ou de père.'],profile:['Profil de mon enfant','Nom, âge, communication et ce qui le calme.'],stage:['Étape et âge','Conseils selon son moment.'],plan:['Plan de crise familial','Signes, ce qui aide et phrase courte.'],diary:['Journal','Notes du quotidien.'],eval:['Évaluation d’orientation','Pas à pas, avec solutions. Pas un diagnostic.'],sens:['Profil sensoriel','Comment il ressent le monde et ce qui le calme.'],summary:['Résumé pour professionnels','Prêt pour école, thérapie ou fondation.'],users:['Utilisateurs et installer','Profils sur cet appareil.'],backup:['Sauvegarde','Copie de sécurité de la famille.'],privacy:['Confidentialité et crédits','Données seulement sur cet appareil.']},
-it:{voice:['Chi ti parla?','Voce di madre o di padre.'],profile:['Profilo di mio figlio','Nome, età, comunicazione e cosa lo calma.'],stage:['Tappa ed età','Consigli per il suo momento.'],plan:['Piano di crisi familiare','Segnali, cosa aiuta e frase breve.'],diary:['Diario','Note di ogni giorno.'],eval:['Valutazione orientativa','Passo passo, con soluzioni. Non è una diagnosi.'],sens:['Profilo sensoriale','Come sente il mondo e cosa lo calma.'],summary:['Riassunto per professionisti','Pronto per scuola, terapia o fondazione.'],users:['Utenti e installa','Profili su questo dispositivo.'],backup:['Backup','Copia di sicurezza della famiglia.'],privacy:['Privacy e crediti','Dati solo su questo dispositivo.']}};
+const SUB_T={es:{voice:['¿Quién te habla?','Voz de madre o de padre.'],profile:['Perfil de mi hijo','Nombre, edad, comunicación y qué le calma.'],stage:['Etapa y edad','Recomendaciones según su momento.'],plan:['Plan de crisis familiar','Señales, qué ayuda y frase corta.'],diary:['Diario','Notas del día a día.'],eval:['Evaluación orientativa','Paso a paso, con soluciones. No es un diagnóstico.'],sens:['Perfil sensorial','Cómo siente el mundo y qué le calma.'],summary:['Resumen para profesionales','Listo para colegio, terapia o fundación.'],users:['Usuarios e instalar','Perfiles en este dispositivo.'],backup:['Respaldo','Copia de seguridad de la familia.'],purpose:['Función, propósito, finalidad y objetivos','Para qué sirve OKAPIZO y qué queremos lograr.'],privacy:['Datos protegidos y ley legal','Privacidad, derechos y seguridad en este dispositivo.']},
+en:{voice:['Who talks to you?','Mother or father voice.'],profile:['My child’s profile','Name, age, communication and what calms them.'],stage:['Stage and age','Recommendations for their moment.'],plan:['Family crisis plan','Signs, what helps and short phrase.'],diary:['Diary','Everyday notes.'],eval:['Guidance assessment','Step by step, with solutions. Not a diagnosis.'],sens:['Sensory profile','How they feel the world and what calms them.'],summary:['Summary for professionals','Ready for school, therapy or foundation.'],users:['Users and install','Profiles on this device.'],backup:['Backup','Family safety copy.'],purpose:['Function, purpose, aim and goals','What OKAPIZO is for and what we want to achieve.'],privacy:['Protected data and legal notice','Privacy, rights and security on this device.']},
+pt:{voice:['Quem te fala?','Voz de mãe ou de pai.'],profile:['Perfil do meu filho','Nome, idade, comunicação e o que o acalma.'],stage:['Etapa e idade','Recomendações para o momento dele.'],plan:['Plano de crise familiar','Sinais, o que ajuda e frase curta.'],diary:['Diário','Notas do dia a dia.'],eval:['Avaliação orientativa','Passo a passo, com soluções. Não é diagnóstico.'],sens:['Perfil sensorial','Como sente o mundo e o que o acalma.'],summary:['Resumo para profissionais','Pronto para escola, terapia ou fundação.'],users:['Utilizadores e instalar','Perfis neste dispositivo.'],backup:['Cópia de segurança','Cópia da família.'],purpose:['Função, propósito, finalidade e objetivos','Para que serve o OKAPIZO e o que queremos alcançar.'],privacy:['Dados protegidos e aviso legal','Privacidade, direitos e segurança neste dispositivo.']},
+fr:{voice:['Qui te parle ?','Voix de mère ou de père.'],profile:['Profil de mon enfant','Nom, âge, communication et ce qui le calme.'],stage:['Étape et âge','Conseils selon son moment.'],plan:['Plan de crise familial','Signes, ce qui aide et phrase courte.'],diary:['Journal','Notes du quotidien.'],eval:['Évaluation d’orientation','Pas à pas, avec solutions. Pas un diagnostic.'],sens:['Profil sensoriel','Comment il ressent le monde et ce qui le calme.'],summary:['Résumé pour professionnels','Prêt pour école, thérapie ou fondation.'],users:['Utilisateurs et installer','Profils sur cet appareil.'],backup:['Sauvegarde','Copie de sécurité de la famille.'],purpose:['Fonction, but, finalité et objectifs','À quoi sert OKAPIZO et ce que nous voulons accomplir.'],privacy:['Données protégées et mentions légales','Confidentialité, droits et sécurité sur cet appareil.']},
+it:{voice:['Chi ti parla?','Voce di madre o di padre.'],profile:['Profilo di mio figlio','Nome, età, comunicazione e cosa lo calma.'],stage:['Tappa ed età','Consigli per il suo momento.'],plan:['Piano di crisi familiare','Segnali, cosa aiuta e frase breve.'],diary:['Diario','Note di ogni giorno.'],eval:['Valutazione orientativa','Passo passo, con soluzioni. Non è una diagnosi.'],sens:['Profilo sensoriale','Come sente il mondo e cosa lo calma.'],summary:['Riassunto per professionisti','Pronto per scuola, terapia o fondazione.'],users:['Utenti e installa','Profili su questo dispositivo.'],backup:['Backup','Copia di sicurezza della famiglia.'],purpose:['Funzione, scopo, finalità e obiettivi','A cosa serve OKAPIZO e cosa vogliamo raggiungere.'],privacy:['Dati protetti e avviso legale','Privacy, diritti e sicurezza su questo dispositivo.']}};
 function subPath(id,key,open,body){ const x=(SUB_T[L()]||SUB_T.es)[key];
   return '<details class="subpath" id="'+id+'"'+(open?' open':'')+'><summary><span>'+esc(x[0])+'<small>'+esc(x[1])+'</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="subbody">'+body+'</div></details>'; }
+
+/* Función, propósito, finalidad y objetivos de OKAPIZO, separados y claros. */
+const PURPOSE_T={
+ es:{title:'Función, propósito, finalidad y objetivos',intro:'OKAPIZO es el amigo guardián que ayuda a comunicar, calmar y acompañar a niños, familias y cuidadores, a su ritmo y con amor.',items:[
+  ['🧭 Función','Ayudar cada día a decir lo que se necesita con voz, dibujos y chat; dar calma y socorro en crisis; ordenar rutinas; aprender jugando; conocer el perfil sensorial y las comidas; organizar a la familia y conectar con cuidadores, especialistas y comunidad.'],
+  ['💛 Propósito','Que ningún niño ni ninguna familia se sienta sola. Acompañar con amor, calma, respeto y dignidad, celebrando cada avance, por pequeño que sea.'],
+  ['🎯 Finalidad','Ser una herramienta práctica y gratuita para casa, colegio, fundaciones y profesionales: útil para todas las edades, en 5 idiomas, fácil de usar y con los datos protegidos en el dispositivo. Acompaña y orienta; no diagnostica ni sustituye a los profesionales.']],
+  goalsTitle:'⭐ Objetivos',goals:['Comunicar: que cada niño pueda pedir, elegir y expresarse, hable o no hable.','Calmar y proteger: SOS, calma y un adulto responsable vinculado.','Crecer: rutinas, aprendizaje y autonomía paso a paso.','Apoyar: dar ideas y soluciones a padres, cuidadores y especialistas.','Unir: crear comunidad entre familias y otros OKAPIZO que aprenden juntos.','Incluir: acceso gratuito, privado y comprensible para todas las familias.'],
+  note:'Diferente no es menos. Diferente es único. 💛'},
+ en:{title:'Function, purpose, aim and goals',intro:'OKAPIZO is the guardian friend who helps children, families and caregivers communicate, find calm and feel supported, at their pace and with love.',items:[
+  ['🧭 Function','Help every day to say what is needed with voice, pictures and chat; bring calm and rescue in a crisis; organise routines; learn through play; understand sensory profile and food; organise the family and connect with caregivers, specialists and community.'],
+  ['💛 Purpose','So no child and no family feels alone. To support with love, calm, respect and dignity, celebrating every step, however small.'],
+  ['🎯 Aim','To be a practical, free tool for home, school, foundations and professionals: useful for all ages, in 5 languages, easy to use and with data protected on the device. It supports and guides; it does not diagnose or replace professionals.']],
+  goalsTitle:'⭐ Goals',goals:['Communicate: every child can ask, choose and express themselves, speaking or not.','Calm and protect: SOS, calm and a linked responsible adult.','Grow: routines, learning and independence step by step.','Support: ideas and solutions for parents, caregivers and specialists.','Unite: build community among families and other OKAPIZO learning together.','Include: free, private and understandable access for every family.'],
+  note:'Different is not less. Different is unique. 💛'},
+ pt:{title:'Função, propósito, finalidade e objetivos',intro:'O OKAPIZO é o amigo guardião que ajuda crianças, famílias e cuidadores a comunicar, acalmar e sentir apoio, ao seu ritmo e com amor.',items:[
+  ['🧭 Função','Ajudar todos os dias a dizer o que é preciso com voz, desenhos e chat; dar calma e socorro em crise; organizar rotinas; aprender a brincar; conhecer o perfil sensorial e as comidas; organizar a família e ligar cuidadores, especialistas e comunidade.'],
+  ['💛 Propósito','Que nenhuma criança nem família se sinta sozinha. Acompanhar com amor, calma, respeito e dignidade, celebrando cada avanço, por pequeno que seja.'],
+  ['🎯 Finalidade','Ser uma ferramenta prática e gratuita para casa, escola, fundações e profissionais: útil para todas as idades, em 5 idiomas, fácil de usar e com dados protegidos no dispositivo. Acompanha e orienta; não diagnostica nem substitui profissionais.']],
+  goalsTitle:'⭐ Objetivos',goals:['Comunicar: cada criança pode pedir, escolher e expressar-se, fale ou não.','Acalmar e proteger: SOS, calma e um adulto responsável ligado.','Crescer: rotinas, aprendizagem e autonomia passo a passo.','Apoiar: ideias e soluções para pais, cuidadores e especialistas.','Unir: criar comunidade entre famílias e outros OKAPIZO que aprendem juntos.','Incluir: acesso gratuito, privado e compreensível para todas as famílias.'],
+  note:'Diferente não é menos. Diferente é único. 💛'},
+ fr:{title:'Fonction, but, finalité et objectifs',intro:'OKAPIZO est l’ami gardien qui aide enfants, familles et aidants à communiquer, se calmer et se sentir soutenus, à leur rythme et avec amour.',items:[
+  ['🧭 Fonction','Aider chaque jour à dire ce qu’il faut avec la voix, les dessins et le chat ; apporter calme et secours en crise ; organiser les routines ; apprendre en jouant ; connaître le profil sensoriel et les repas ; organiser la famille et relier aidants, spécialistes et communauté.'],
+  ['💛 But','Qu’aucun enfant ni aucune famille ne se sente seul. Accompagner avec amour, calme, respect et dignité, en célébrant chaque progrès, même petit.'],
+  ['🎯 Finalité','Être un outil pratique et gratuit pour la maison, l’école, les fondations et les professionnels : utile à tous les âges, en 5 langues, facile à utiliser et avec des données protégées sur l’appareil. Il accompagne et guide ; il ne diagnostique pas et ne remplace pas les professionnels.']],
+  goalsTitle:'⭐ Objectifs',goals:['Communiquer : chaque enfant peut demander, choisir et s’exprimer, qu’il parle ou non.','Calmer et protéger : SOS, calme et un adulte responsable lié.','Grandir : routines, apprentissage et autonomie pas à pas.','Soutenir : idées et solutions pour parents, aidants et spécialistes.','Unir : créer une communauté de familles et d’autres OKAPIZO qui apprennent ensemble.','Inclure : un accès gratuit, privé et compréhensible pour toutes les familles.'],
+  note:'Différent n’est pas moins. Différent est unique. 💛'},
+ it:{title:'Funzione, scopo, finalità e obiettivi',intro:'OKAPIZO è l’amico guardiano che aiuta bambini, famiglie e caregiver a comunicare, calmarsi e sentirsi sostenuti, al loro ritmo e con amore.',items:[
+  ['🧭 Funzione','Aiutare ogni giorno a dire ciò che serve con voce, disegni e chat; dare calma e soccorso in crisi; organizzare routine; imparare giocando; conoscere profilo sensoriale e cibi; organizzare la famiglia e collegare caregiver, specialisti e comunità.'],
+  ['💛 Scopo','Che nessun bambino e nessuna famiglia si senta sola. Accompagnare con amore, calma, rispetto e dignità, celebrando ogni progresso, anche piccolo.'],
+  ['🎯 Finalità','Essere uno strumento pratico e gratuito per casa, scuola, fondazioni e professionisti: utile per tutte le età, in 5 lingue, facile da usare e con dati protetti sul dispositivo. Accompagna e orienta; non diagnostica e non sostituisce i professionisti.']],
+  goalsTitle:'⭐ Obiettivi',goals:['Comunicare: ogni bambino può chiedere, scegliere ed esprimersi, parli o no.','Calmare e proteggere: SOS, calma e un adulto responsabile collegato.','Crescere: routine, apprendimento e autonomia passo dopo passo.','Sostenere: idee e soluzioni per genitori, caregiver e specialisti.','Unire: creare comunità tra famiglie e altri OKAPIZO che imparano insieme.','Includere: accesso gratuito, privato e comprensibile per tutte le famiglie.'],
+  note:'Diverso non è meno. Diverso è unico. 💛'}};
+function purposeHTML(){
+  const q=PURPOSE_T[L()]||PURPOSE_T.es;
+  return '<div class="card"><h3>💛 '+esc(q.title)+'</h3><p>'+esc(q.intro)+'</p><div class="purpose-grid">'
+    +q.items.map(x=>'<div class="purpose-item"><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p></div>').join('')
+    +'<div class="purpose-item"><h4>'+esc(q.goalsTitle)+'</h4><ul>'+q.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul></div>'
+    +'</div><div class="purpose-note">'+esc(q.note)+'</div></div>';
+}
+
 function pagePadres(){
   const p = S.profile;
   const diary = S.diary.slice().reverse().slice(0,8)
@@ -8839,7 +8941,8 @@ function pagePadres(){
   const modo = '<div class="card"><div class="seg">'
     + '<button data-mode="parents" aria-pressed="'+(S.settings.mode==='parents')+'" class="'+(S.settings.mode==='parents'?'on':'')+'">'+esc(t('parentMode'))+'</button>'
     + '<button data-mode="kid" aria-pressed="'+(S.settings.mode==='kid')+'" class="'+(S.settings.mode==='kid'?'on':'')+'">'+esc(t('kidMode'))+'</button></div></div>';
-  const datos = subPath('datosPath0','users',datosOpen[0],'<div class="card"><h3>'+esc(t('settings'))+'</h3>'
+  const datos = subPath('datosPath3','purpose',datosOpen[3],purposeHTML())
+    + subPath('datosPath0','users',datosOpen[0],'<div class="card"><h3>'+esc(t('settings'))+'</h3>'
     + '<label style="display:block">'+esc(t('localUser'))+'</label>'
     + '<select id="userSelect">'+users+'</select>'
     + '<input id="newUser" placeholder="'+esc(t('switchUser'))+'">'
@@ -8861,18 +8964,84 @@ function pagePadres(){
     + parentPath(4,PARENT_ICONS.data,'#b57f14',datos)
     + '</section>';
 }
-function privacyHTML(){
-  return '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
-    + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
-    + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
-    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras. '
-    + 'Solo si tocas «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto; la frase no se guarda en la app y siempre puedes escribirla.</p>'
-    + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>'
-    + '<p>Avatares desde fotos: si la familia elige una foto de madre, padre, niña o niño, la app la acomoda y crea el avatar solo en este dispositivo. La foto no se sube a ningún servidor, no se comparte y puedes quitarla cuando quieras en «Avatares de la familia». Solo entrará en un respaldo si tú decides exportarlo.</p>'
-    + '<p>Perfil sensorial y comidas: lo que los padres registran (perfil sensorial, observaciones y alimentos seguros, probados o rechazados) se guarda solo en este dispositivo, dentro del perfil local de cada usuario. OKAPIZO lo resume en «Lo que OKAPIZO ya sabe» para acompañar mejor; no se envía a ningún servidor, no diagnostica y cada alimento u observación se puede borrar. Solo entrará en un respaldo si la familia decide exportarlo.</p>'
-    + '<p>Plan inteligente: las tareas, prioridades y fechas que añadas se guardan solo en este dispositivo. OKAPIZO las ordena en tu móvil para proponer el siguiente paso; el resumen profesional solo se comparte si tú lo tocas y puedes revisarlo antes.</p>'
-    + '<p>OKAPIZO aprende contigo solo en este dispositivo: guarda conteos de páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges, para sugerirte lo que más te gusta. Nada sale del dispositivo, no aprende de SOS, dolor ni ayuda, y puedes pausarlo o borrar lo aprendido en Inicio. Si un niño balbucea o pronuncia a su manera y toca el dibujo de lo que quería, OKAPIZO aprende esa palabra suya solo en este dispositivo para entenderle la próxima vez; también se borra con lo aprendido.</p>';
+
+/* Datos protegidos y ley legal: RGPD (UE) 2016/679 y LOPDGDD 3/2018,
+   explicados en llano y sin inventar estructura ni credenciales. */
+const LEGAL_T={
+ es:{title:'🛡️ Datos protegidos y ley legal',intro:'Tus datos son de tu familia. OKAPIZO está diseñado para no recogerlos en un servidor: se guardan solo en este dispositivo y tú decides si compartes algo.',confirm:'¿Borrar todos los datos de OKAPIZO de este dispositivo? Se borrarán perfiles, estudios, rutinas, chat, sesión, vinculación, registro de uso, grabaciones y avatares guardados aquí.',items:[
+  ['Responsable y contacto','Proyecto OKAPIZO. Fundador y CEO: Maikel Duran. Titular de derechos: Maikel Darwin Duran Lopez. Contacto de privacidad: okapizoss@gmail.com. No se publica domicilio personal.'],
+  ['Qué datos y dónde','Solo en este móvil: nombre, edad o franja si la das, quién entra, forma de interactuar, rutinas, diario, perfil sensorial, comidas, plan de crisis, tareas, chat, fotos convertidas en avatar, grabaciones familiares, sesión, adulto responsable vinculado y registro de uso del niño sin frases, voz, ubicación ni contenido. OKAPIZO no tiene servidor de cuentas ni recibe esos datos.'],
+  ['Base legal y finalidad','Tratamiento local necesario para prestar la ayuda que pide la familia y, cuando la familia decide guardar datos, su consentimiento. Finalidad: comunicar, calmar, organizar rutinas, aprender, acompañar y proteger. No hay publicidad, venta de datos, analítica ni seguimiento.'],
+  ['Menores y adulto responsable','Un adulto debe configurar el perfil del niño y confirmar su vinculación. En España, el consentimiento para servicios de la sociedad de la información es válido desde los 14 años; por debajo, debe darlo quien tenga la patria potestad o tutela. OKAPIZO no pide datos del niño a un servidor.'],
+  ['Datos de salud y estudios','Si la familia registra información sensorial, alimentaria o de crisis, puede ser dato de salud y merece especial protección. Queda solo en el dispositivo, no se usa para diagnosticar y solo se comparte si la familia exporta o envía un resumen revisado por ella.'],
+  ['Seguridad','Clave o patrón nunca se guardan escritos: solo una huella PBKDF2 con sal. Tras intentos fallidos hay espera. El PIN bloquea la entrada a la app, pero no cifra el almacenamiento del navegador: protege también el móvil con su bloqueo y no compartas respaldos sin revisar. SOS y Calma nunca se bloquean en una crisis.'],
+  ['Tus derechos','Puedes acceder, rectificar, borrar, limitar, oponerte y pedir portabilidad cuando sea aplicable conforme al RGPD y la LOPDGDD. Como los datos están en tu móvil, puedes ejercerlo en la app: editar perfil, borrar chat, uso, aprendizaje, grabaciones o todos los datos, y exportar respaldo. También puedes escribir a okapizoss@gmail.com y reclamar ante la Agencia Española de Protección de Datos (AEPD).'],
+  ['Conservación y borrado','Los datos se conservan hasta que la familia los borra, quita el perfil, borra el registro de uso, limpia el navegador o desinstala. El registro de uso guarda como máximo los últimos 400 eventos. «Borrar todos mis datos» elimina perfiles, estudios, rutinas, chat, sesión, vinculación, uso, grabaciones y avatares de este dispositivo.'],
+  ['Servicios externos','Solo si tú lo tocas o lo pides pueden intervenir tu navegador o servicios como Wikipedia, Open-Meteo, MyMemory, Frankfurter, Jitsi, Google Meet, Google, SMS u otras IA. Entonces viaja solo lo necesario para esa petición y se aplica la política de ese servicio, incluidas posibles transferencias internacionales. OKAPIZO no envía tu perfil ni datos del niño a esos servicios.'],
+  ['Cookies y almacenamiento','Sin cookies publicitarias ni de seguimiento. La app usa almacenamiento local, IndexedDB y service worker, necesarios para recordar idioma, perfil, sesión y funcionar sin internet.'],
+  ['Salud, propiedad y límites','OKAPIZO acompaña y orienta; no diagnostica, no receta, no promete resultados y no sustituye a profesionales. Es una mascota familiar, no oficial ni reconocida. Textos, ilustraciones, libro, logo y app están protegidos por derechos de autor; no se pueden copiar o vender sin autorización.']],
+  note:'Ley de referencia: Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD). Este resumen es información clara para familias, no asesoramiento jurídico.'},
+ en:{title:'🛡️ Protected data and legal notice',intro:'Your data belongs to your family. OKAPIZO is designed not to collect it on a server: it stays only on this device and you decide whether to share anything.',confirm:'Delete all OKAPIZO data from this device? Profiles, studies, routines, chat, session, link, use log, recordings and avatars stored here will be deleted.',items:[
+  ['Controller and contact','OKAPIZO project. Founder and CEO: Maikel Duran. Rights holder: Maikel Darwin Duran Lopez. Privacy contact: okapizoss@gmail.com. No personal home address is published.'],
+  ['What data and where','Only on this phone: name, age or age range if given, who enters, interaction preference, routines, diary, sensory profile, food, crisis plan, tasks, chat, photos turned into avatars, family recordings, session, linked responsible adult and child use log with no phrases, voice, location or content. OKAPIZO has no account server and does not receive that data.'],
+  ['Legal basis and purpose','Local processing needed to provide the help the family asks for and, when the family chooses to save data, its consent. Purpose: communicate, calm, organise routines, learn, support and protect. No advertising, data selling, analytics or tracking.'],
+  ['Children and responsible adult','An adult must set up the child profile and confirm the link. In Spain, consent for information society services is valid from age 14; below that, the holder of parental authority or guardianship must give it. OKAPIZO does not request child data to a server.'],
+  ['Health data and studies','If the family records sensory, food or crisis information, it may be health data and deserves special protection. It stays only on the device, is not used to diagnose and is shared only if the family exports or sends a summary it has checked.'],
+  ['Security','Key or pattern are never stored written down: only a salted PBKDF2 fingerprint. Failed tries cause a wait. The PIN locks entry to the app but does not encrypt browser storage: also protect the phone with its lock and do not share backups unchecked. SOS and Calm are never blocked in a crisis.'],
+  ['Your rights','You may access, rectify, erase, restrict, object and request portability where applicable under the GDPR and Spanish LOPDGDD. Because data is on your phone, you can exercise this in the app: edit profile, delete chat, use log, learning, recordings or all data, and export a backup. You can also write to okapizoss@gmail.com and complain to the Spanish Data Protection Agency (AEPD).'],
+  ['Retention and deletion','Data is kept until the family deletes it, removes the profile, deletes the use log, clears the browser or uninstalls. The use log keeps at most the last 400 events. “Delete all my data” removes profiles, studies, routines, chat, session, link, use, recordings and avatars from this device.'],
+  ['External services','Only if you tap or ask may your browser or services such as Wikipedia, Open-Meteo, MyMemory, Frankfurter, Jitsi, Google Meet, Google, SMS or other AIs take part. Only what is needed for that request travels and that service policy applies, including possible international transfers. OKAPIZO does not send your profile or child data to those services.'],
+  ['Cookies and storage','No advertising or tracking cookies. The app uses local storage, IndexedDB and a service worker, needed to remember language, profile, session and work offline.'],
+  ['Health, ownership and limits','OKAPIZO supports and guides; it does not diagnose, prescribe, promise results or replace professionals. It is a family mascot, not official or recognised. Texts, illustrations, book, logo and app are copyright protected; they may not be copied or sold without permission.']],
+  note:'Reference law: Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD). This summary is clear information for families, not legal advice.'},
+ pt:{title:'🛡️ Dados protegidos e aviso legal',intro:'Os dados são da tua família. O OKAPIZO foi feito para não os recolher num servidor: ficam só neste dispositivo e tu decides se partilhas algo.',confirm:'Apagar todos os dados do OKAPIZO deste dispositivo? Perfis, estudos, rotinas, chat, sessão, ligação, registo de uso, gravações e avatares aqui guardados serão apagados.',items:[
+  ['Responsável e contacto','Projeto OKAPIZO. Fundador e CEO: Maikel Duran. Titular de direitos: Maikel Darwin Duran Lopez. Contacto de privacidade: okapizoss@gmail.com. Não se publica morada pessoal.'],
+  ['Que dados e onde','Só neste telemóvel: nome, idade ou faixa se a deres, quem entra, forma de interagir, rotinas, diário, perfil sensorial, comidas, plano de crise, tarefas, chat, fotos transformadas em avatar, gravações familiares, sessão, adulto responsável ligado e registo de uso da criança sem frases, voz, localização nem conteúdo. O OKAPIZO não tem servidor de contas nem recebe esses dados.'],
+  ['Base legal e finalidade','Tratamento local necessário para prestar a ajuda pedida pela família e, quando a família decide guardar dados, o seu consentimento. Finalidade: comunicar, acalmar, organizar rotinas, aprender, acompanhar e proteger. Sem publicidade, venda de dados, analítica ou rastreamento.'],
+  ['Crianças e adulto responsável','Um adulto deve configurar o perfil da criança e confirmar a ligação. Em Espanha, o consentimento para serviços da sociedade da informação é válido a partir dos 14 anos; abaixo disso, deve dá-lo quem tem autoridade parental ou tutela. O OKAPIZO não pede dados da criança para um servidor.'],
+  ['Dados de saúde e estudos','Se a família registar informação sensorial, alimentar ou de crise, pode ser dado de saúde e merece proteção especial. Fica só no dispositivo, não diagnostica e só se partilha se a família exportar ou enviar um resumo revisto por ela.'],
+  ['Segurança','Chave ou padrão nunca ficam escritos: só uma impressão PBKDF2 com sal. Tentativas falhadas causam espera. O PIN bloqueia a entrada na app, mas não cifra o armazenamento do navegador: protege também o telemóvel com o seu bloqueio. SOS e Calma nunca são bloqueados em crise.'],
+  ['Os teus direitos','Podes aceder, retificar, apagar, limitar, opor-te e pedir portabilidade quando aplicável, conforme RGPD e LOPDGDD espanhola. Como os dados estão no telemóvel, exerces na app: editar perfil, apagar chat, uso, aprendizagem, gravações ou todos os dados, e exportar cópia. Também podes escrever para okapizoss@gmail.com e reclamar à AEPD espanhola.'],
+  ['Conservação e apagamento','Os dados ficam até a família os apagar, remover o perfil, apagar o registo de uso, limpar o navegador ou desinstalar. O registo guarda no máximo os últimos 400 eventos. «Apagar todos os meus dados» remove perfis, estudos, rotinas, chat, sessão, ligação, uso, gravações e avatares deste dispositivo.'],
+  ['Serviços externos','Só se tocares ou pedires podem intervir navegador ou serviços como Wikipedia, Open-Meteo, MyMemory, Frankfurter, Jitsi, Google Meet, Google, SMS ou outras IA. Viaja só o necessário e aplica-se a política desse serviço, incluindo possíveis transferências internacionais. O OKAPIZO não envia perfil nem dados da criança.'],
+  ['Cookies e armazenamento','Sem cookies de publicidade ou rastreamento. A app usa armazenamento local, IndexedDB e service worker, necessários para idioma, perfil, sessão e uso sem internet.'],
+  ['Saúde, propriedade e limites','O OKAPIZO acompanha e orienta; não diagnostica, não receita, não promete resultados e não substitui profissionais. É uma mascote familiar, não oficial nem reconhecida. Textos, ilustrações, livro, logo e app têm direitos de autor.']],
+  note:'Lei de referência: Regulamento (UE) 2016/679 (RGPD) e Lei Orgânica espanhola 3/2018 (LOPDGDD). Resumo claro para famílias, não aconselhamento jurídico.'},
+ fr:{title:'🛡️ Données protégées et mentions légales',intro:'Vos données appartiennent à votre famille. OKAPIZO est conçu pour ne pas les collecter sur un serveur : elles restent seulement sur cet appareil et vous décidez de partager ou non.',confirm:'Effacer toutes les données OKAPIZO de cet appareil ? Profils, études, routines, chat, session, lien, journal d’utilisation, enregistrements et avatars gardés ici seront effacés.',items:[
+  ['Responsable et contact','Projet OKAPIZO. Fondateur et CEO : Maikel Duran. Titulaire des droits : Maikel Darwin Duran Lopez. Contact confidentialité : okapizoss@gmail.com. Aucune adresse personnelle n’est publiée.'],
+  ['Quelles données et où','Seulement sur ce téléphone : nom, âge ou tranche si donné, qui entre, façon d’interagir, routines, journal, profil sensoriel, repas, plan de crise, tâches, chat, photos transformées en avatar, enregistrements familiaux, session, adulte responsable lié et journal d’utilisation de l’enfant sans phrases, voix, localisation ni contenu. OKAPIZO n’a pas de serveur de comptes et ne reçoit pas ces données.'],
+  ['Base légale et finalité','Traitement local nécessaire pour fournir l’aide demandée par la famille et, quand elle choisit de garder des données, son consentement. Finalité : communiquer, calmer, organiser les routines, apprendre, accompagner et protéger. Aucune publicité, vente de données, analytique ou suivi.'],
+  ['Enfants et adulte responsable','Un adulte doit configurer le profil de l’enfant et confirmer le lien. En Espagne, le consentement aux services de la société de l’information est valable dès 14 ans ; en dessous, le titulaire de l’autorité parentale ou de la tutelle doit le donner. OKAPIZO ne demande pas les données de l’enfant vers un serveur.'],
+  ['Données de santé et études','Si la famille enregistre des informations sensorielles, alimentaires ou de crise, ce peut être une donnée de santé méritant une protection spéciale. Elle reste sur l’appareil, ne diagnostique pas et n’est partagée que si la famille exporte ou envoie un résumé vérifié par elle.'],
+  ['Sécurité','Clé ou schéma ne sont jamais écrits : seulement une empreinte PBKDF2 salée. Les échecs entraînent une attente. Le PIN verrouille l’entrée dans l’app mais ne chiffre pas le stockage du navigateur : protégez aussi le téléphone par son verrouillage. SOS et Calme ne sont jamais bloqués en crise.'],
+  ['Vos droits','Accès, rectification, effacement, limitation, opposition et portabilité lorsque applicable, selon RGPD et LOPDGDD espagnole. Les données étant sur votre téléphone, vous les exercez dans l’app : modifier le profil, effacer chat, utilisation, apprentissage, enregistrements ou toutes les données, exporter une sauvegarde. Vous pouvez écrire à okapizoss@gmail.com et réclamer auprès de l’AEPD espagnole.'],
+  ['Conservation et effacement','Les données restent jusqu’à effacement par la famille, retrait du profil, effacement du journal, nettoyage du navigateur ou désinstallation. Le journal garde au maximum les 400 derniers événements. « Effacer toutes mes données » retire profils, études, routines, chat, session, lien, utilisation, enregistrements et avatars de cet appareil.'],
+  ['Services externes','Seulement si vous touchez ou demandez, votre navigateur ou des services comme Wikipedia, Open-Meteo, MyMemory, Frankfurter, Jitsi, Google Meet, Google, SMS ou d’autres IA peuvent intervenir. Seul le nécessaire voyage et la politique de ce service s’applique, y compris d’éventuels transferts internationaux. OKAPIZO n’envoie ni profil ni données de l’enfant.'],
+  ['Cookies et stockage','Aucun cookie publicitaire ou de suivi. L’app utilise stockage local, IndexedDB et service worker, nécessaires à la langue, au profil, à la session et au hors-ligne.'],
+  ['Santé, propriété et limites','OKAPIZO accompagne et guide ; il ne diagnostique pas, ne prescrit pas, ne promet pas de résultats et ne remplace pas les professionnels. Mascotte familiale, non officielle ni reconnue. Textes, illustrations, livre, logo et app sont protégés par le droit d’auteur.']],
+  note:'Loi de référence : Règlement (UE) 2016/679 (RGPD) et loi organique espagnole 3/2018 (LOPDGDD). Résumé clair pour familles, pas un avis juridique.'},
+ it:{title:'🛡️ Dati protetti e avviso legale',intro:'I dati sono della tua famiglia. OKAPIZO è progettato per non raccoglierli su un server: restano solo su questo dispositivo e decidi tu se condividere qualcosa.',confirm:'Cancella tutti i dati OKAPIZO da questo dispositivo? Profili, studi, routine, chat, sessione, collegamento, registro d’uso, registrazioni e avatar salvati qui saranno cancellati.',items:[
+  ['Responsabile e contatto','Progetto OKAPIZO. Fondatore e CEO: Maikel Duran. Titolare dei diritti: Maikel Darwin Duran Lopez. Contatto privacy: okapizoss@gmail.com. Nessun indirizzo personale pubblicato.'],
+  ['Quali dati e dove','Solo su questo telefono: nome, età o fascia se data, chi entra, modo di interagire, routine, diario, profilo sensoriale, cibi, piano di crisi, compiti, chat, foto trasformate in avatar, registrazioni familiari, sessione, adulto responsabile collegato e registro d’uso del bambino senza frasi, voce, posizione o contenuto. OKAPIZO non ha un server account e non riceve quei dati.'],
+  ['Base giuridica e finalità','Trattamento locale necessario per fornire l’aiuto richiesto dalla famiglia e, quando la famiglia decide di salvare dati, il suo consenso. Finalità: comunicare, calmare, organizzare routine, imparare, accompagnare e proteggere. Nessuna pubblicità, vendita dati, analitica o tracciamento.'],
+  ['Bambini e adulto responsabile','Un adulto deve configurare il profilo del bambino e confermare il collegamento. In Spagna il consenso ai servizi della società dell’informazione è valido dai 14 anni; sotto, deve darlo chi ha potestà genitoriale o tutela. OKAPIZO non chiede dati del bambino a un server.'],
+  ['Dati sanitari e studi','Se la famiglia registra informazioni sensoriali, alimentari o di crisi, può essere dato sanitario e merita protezione speciale. Resta sul dispositivo, non diagnostica e si condivide solo se la famiglia esporta o invia un riassunto controllato.'],
+  ['Sicurezza','Chiave o sequenza non sono mai scritte: solo impronta PBKDF2 con sale. I tentativi falliti causano attesa. Il PIN blocca l’ingresso nell’app ma non cifra lo storage del browser: proteggi anche il telefono con il suo blocco. SOS e Calma non sono mai bloccati in crisi.'],
+  ['I tuoi diritti','Accesso, rettifica, cancellazione, limitazione, opposizione e portabilità quando applicabile, secondo GDPR e LOPDGDD spagnola. Poiché i dati sono sul telefono, li eserciti nell’app: modificare profilo, cancellare chat, uso, apprendimento, registrazioni o tutti i dati, esportare backup. Puoi scrivere a okapizoss@gmail.com e reclamare all’AEPD spagnola.'],
+  ['Conservazione e cancellazione','I dati restano finché la famiglia li cancella, rimuove il profilo, cancella il registro, pulisce il browser o disinstalla. Il registro conserva al massimo gli ultimi 400 eventi. «Cancella tutti i miei dati» rimuove profili, studi, routine, chat, sessione, collegamento, uso, registrazioni e avatar da questo dispositivo.'],
+  ['Servizi esterni','Solo se tocchi o chiedi possono intervenire browser o servizi come Wikipedia, Open-Meteo, MyMemory, Frankfurter, Jitsi, Google Meet, Google, SMS o altre IA. Viaggia solo il necessario e si applica la policy di quel servizio, inclusi possibili trasferimenti internazionali. OKAPIZO non invia profilo né dati del bambino.'],
+  ['Cookie e storage','Nessun cookie pubblicitario o di tracciamento. L’app usa storage locale, IndexedDB e service worker, necessari per lingua, profilo, sessione e offline.'],
+  ['Salute, proprietà e limiti','OKAPIZO accompagna e orienta; non diagnostica, non prescrive, non promette risultati e non sostituisce i professionisti. Mascotte familiare, non ufficiale né riconosciuta. Testi, illustrazioni, libro, logo e app sono protetti da copyright.']],
+  note:'Legge di riferimento: Regolamento (UE) 2016/679 (GDPR) e legge organica spagnola 3/2018 (LOPDGDD). Riassunto chiaro per famiglie, non consulenza legale.'}};
+function legalt(){ return LEGAL_T[L()]||LEGAL_T.es; }
+function legalDataHTML(){
+  const q=legalt();
+  return '<h3>'+esc(q.title)+'</h3><p>'+esc(q.intro)+'</p><div class="purpose-grid">'
+    +q.items.map(x=>'<div class="purpose-item"><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p></div>').join('')
+    +'</div><div class="purpose-note">'+esc(q.note)+' <a href="mailto:okapizoss@gmail.com">okapizoss@gmail.com</a></div>';
 }
+
+function privacyHTML(){ return legalDataHTML(); }
 
 function legalHTML(){
   return '<p><b>Fundador y CEO: Maikel Duran</b></p>'
@@ -8882,13 +9051,11 @@ function legalHTML(){
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener">okapizo.com</a></p>'
     + '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
     + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
-    + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
-    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras. '
-    + 'Solo si tocas «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto; la frase no se guarda en la app y siempre puedes escribirla.</p>';
+    + legalDataHTML();
 }
 function pageLegal(){
   return '<section class="page on page-padres">'+guardHeadHTML('guard-deep',t('legalTitle'),'')
-    + '<div class="card">'+legalHTML()+'</div>' + creditsHTML() + '</section>';
+    + purposeHTML() + '<div class="card">'+legalHTML()+'</div>' + creditsHTML() + '</section>';
 }
 
 /* ================= Render y eventos ================= */
@@ -9059,31 +9226,73 @@ function bindPage(main){
   bindAvatars(main);
   bindCompanion(main);
   bindHomeHelp(main);
-  on('regCancel','click', ()=>{ regOpen=false; render(); });
-  main.querySelectorAll('[data-regtype]').forEach(b=>b.addEventListener('click', ()=>{
-    regType=b.dataset.regtype;
-    main.querySelectorAll('[data-regtype]').forEach(x=>{ const on2=x===b; x.classList.toggle('on',on2); x.setAttribute('aria-checked',on2); });
-  }));
-  on('regForm','submit', (e)=>{
-    e.preventDefault();
+  on('regCancel','click', ()=>{ regOpen=false; regStep=1; regDraft=null; render(); });
+  on('regStartInteract','click', ()=>{
+    const mode=S.profile.interact||'mixed';
+    if(mode==='pictures') go('mivoz');
+    else if(mode==='text') openChat();
+    else openAssistant();
+  });
+  const syncRegDraft=()=>{
+    if(!regDraft) regDraftInit();
     const nameEl=document.getElementById('regName');
-    const name=nameEl?nameEl.value.trim().slice(0,40):'';
-    if(!name){ if(nameEl){ nameEl.setAttribute('aria-invalid','true'); nameEl.focus(); } toast(regt().needName); return; }
-    const type=['child','adult','family'].includes(regType)?regType:(S.profile.type||'family');
+    if(nameEl) regDraft.name=nameEl.value.trim().slice(0,40);
     const ageEl=document.getElementById('regAge');
-    const age=ageEl?ageEl.value.replace(/[^0-9]/g,'').slice(0,3):'';
+    if(ageEl){
+      const age=ageEl.value.replace(/[^0-9]/g,'').slice(0,3);
+      regDraft.age=(age!==''&&+age<=120)?age:'';
+      if(regDraft.age){
+        const n=+regDraft.age;
+        regDraft.ageRange=n<=3?'0–3':n<=6?'4–6':n<=9?'7–9':n<=12?'10–12':n<=17?'13–17':'18+';
+      }
+    }
+  };
+  const saveRegisterQuiz=()=>{
+    syncRegDraft();
+    const d=regDraft||{};
+    if(!d.name){ regStep=1; render(); setTimeout(()=>{const f=document.getElementById('regName');if(f){f.setAttribute('aria-invalid','true');f.focus();}},60); toast(regt().needName); return; }
+    const type=['child','adult','family'].includes(d.type)?d.type:'family';
     S.profile.type=type;
-    if(type==='child') S.profile.childName=name; else S.profile.name=name;
-    if(age==='') S.profile.age=''; else if(+age<=120) S.profile.age=age;
+    if(type==='child') S.profile.childName=d.name; else S.profile.name=d.name;
+    S.profile.age=d.age||''; S.profile.ageRange=d.ageRange||'';
+    S.profile.interact=d.interact||'mixed'; S.profile.calmChoice=d.calmChoice||'';
+    if(S.profile.calmChoice&&!S.profile.calms) S.profile.calms=quizCalmLabel(S.profile.calmChoice);
     S.settings.registered=true; S.settings.regDismissed=false;
     S.settings.registeredAt=new Date().toISOString();
-    regOpen=false; greetOpen=true; save(); toast(regt().done); render(); try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){} playGreeting();
+    regOpen=false; regStep=1; regDraft=null; greetOpen=true; save(); toast(regt().done); render();
+    try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){} playGreeting();
+  };
+  main.querySelectorAll('[data-quiz-field]').forEach(b=>b.addEventListener('click', ()=>{
+    syncRegDraft();
+    const field=b.dataset.quizField, value=b.dataset.quizValue;
+    regDraft[field]=value;
+    if(field==='type') regType=value;
+    if(field==='ageRange'&&value) regDraft.age='';
+    if(regStep<5){ regStep++; render(); }
+    else{
+      main.querySelectorAll('[data-quiz-field="calmChoice"]').forEach(x=>{
+        const on2=x===b; x.classList.toggle('on',on2); x.setAttribute('aria-pressed',on2);
+      });
+      const sum=document.getElementById('quizSummary'); if(sum) sum.textContent=quizSummaryText();
+    }
+  }));
+  on('regBack','click', ()=>{ syncRegDraft(); if(regStep>1) regStep--; render(); });
+  on('regForm','submit', (e)=>{
+    e.preventDefault(); syncRegDraft();
+    if(regStep===1&&!regDraft.name){
+      const nameEl=document.getElementById('regName');
+      if(nameEl){ nameEl.setAttribute('aria-invalid','true'); nameEl.focus(); }
+      toast(regt().needName); return;
+    }
+    if(regStep<5){ regStep++; render(); return; }
+    saveRegisterQuiz();
   });
-  on('regRemove','click', ()=>{
+  on('regRemove'
+,'click', ()=>{
     if(!confirm(regt().removeAsk)) return;
     S.settings.registered=false; S.settings.regDismissed=false; delete S.settings.registeredAt;
-    S.profile.type=''; S.profile.name=''; S.profile.childName=''; S.profile.age='';
-    regOpen=false; regType=''; save(); toast(regt().removed); render();
+    S.profile.type=''; S.profile.name=''; S.profile.childName=''; S.profile.age=''; S.profile.ageRange=''; S.profile.interact=''; S.profile.calmChoice='';
+    regOpen=false; regType=''; regStep=1; regDraft=null; save(); toast(regt().removed); render();
   });
   on('proSummaryBtn','click', shareProSummary);
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
@@ -9513,12 +9722,18 @@ function bindPage(main){
     if(regName()){ try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){} playGreeting(); }
   });
   on('deleteData','click', async()=>{
+    if(!confirm(legalt().confirm)) return;
     try{ const keys=await recOp('keys');
-      for(const key of keys){ if(String(key).startsWith(currentUser+':')) await recOp('del',key); } }catch(e){}
-    store.del('okapizo:user:'+currentUser); clearCustomAvatarURLs();
-    S = defaultState(); save();
+      for(const key of keys){ await recOp('del',key); } }catch(e){}
+    try{
+      Object.keys(localStorage).filter(k=>k.startsWith('okapizo')).forEach(k=>localStorage.removeItem(k));
+      Object.keys(sessionStorage).filter(k=>k.startsWith('okapizo')).forEach(k=>sessionStorage.removeItem(k));
+    }catch(e){}
+    clearCustomAvatarURLs();
+    currentUser='familia'; S=defaultState(); save();
     builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; evalStep=0; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     toast(t('deleted')); render();
+    setTimeout(()=>{ try{location.hash='#inicio';location.reload();}catch(e){} },700);
   });
 }
 
@@ -9841,7 +10056,7 @@ recoverProfileName();
   try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) setTimeout(()=>{ const st=document.getElementById('sensStart'),el=st||document.getElementById('sensoryCard'); if(el)el.scrollIntoView({block:'center'}); },120); }catch(e){}
 })();
 </script>
-<!-- OKAPIZO sesión segura v140: clave/patrón locales; Google y SMS solo con configuración real -->
+<!-- OKAPIZO sesión segura v141: niño vinculado a adulto responsable y uso local; Google y SMS solo con configuración real -->
 <style id="ok-auth-css">
 #okAuthOverlay,#okLockOverlay{position:fixed;inset:0;z-index:320;display:none;overflow-y:auto;background:rgba(8,28,48,.55);backdrop-filter:blur(10px);padding:calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
 #okAuthOverlay.open,#okLockOverlay.open{display:block}
@@ -9862,7 +10077,7 @@ recoverProfileName();
 .ok-role-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.ok-role-row button{flex:1 1 30%;font-size:.95rem;padding:8px 6px;min-height:52px;border-radius:999px;border:1.5px solid #cbd8e6;background:#fff;font:inherit;font-weight:850;color:#425b73;cursor:pointer}.ok-role-row button.on{background:#0b3556;border-color:#0b3556;color:#fff}
 .ok-lock-emergency{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.ok-lock-emergency button{min-height:62px;border-radius:18px;font:inherit;font-size:1.08rem;font-weight:950;cursor:pointer}.ok-lock-emergency .sos{background:#fff1f1;border:2px solid #e5a3a3;color:#7a1f1f}.ok-lock-emergency .calm{background:#eef6ee;border:2px solid #a9cdb0;color:#14532d}
 #okEmergencyReturn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:310;display:none;background:#0b3556;color:#fff;border:2px solid #f5b301;border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;box-shadow:0 14px 34px rgba(8,28,48,.35);cursor:pointer}#okEmergencyReturn.open{display:block}
-.ok-auth-toggle{display:flex;gap:12px;align-items:center;background:#f7f9fc;border:1px solid #e3ebf4;border-radius:16px;padding:13px 14px;margin:12px 0}.ok-auth-toggle input{width:26px;height:26px;accent-color:#0b5fff}.ok-auth-toggle b{display:block}.ok-auth-toggle small{color:#66788c;line-height:1.35}
+.ok-guardian-card{background:#f7f9fc;border:1px solid #dbe7f3;border-radius:20px;padding:16px;margin:14px 0}.ok-guardian-card h3{margin:0 0 6px;color:#0b3556;font-size:1.12rem}.ok-guardian-card p{margin:5px 0;color:#425b73;line-height:1.45}.ok-usage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.ok-usage-grid div{background:#fff;border:1px solid #e3ebf4;border-radius:16px;padding:10px;text-align:center}.ok-usage-grid b{display:block;color:#0b3556;font-size:1.05rem}.ok-usage-grid small{color:#66788c}.ok-usage-list{margin:8px 0;padding-left:20px;color:#425b73;line-height:1.55}.ok-auth-field input.text{letter-spacing:0;text-align:left;font-size:1.05rem}.ok-auth-toggle{display:flex;gap:12px;align-items:center;background:#f7f9fc;border:1px solid #e3ebf4;border-radius:16px;padding:13px 14px;margin:12px 0}.ok-auth-toggle input{width:26px;height:26px;accent-color:#0b5fff}.ok-auth-toggle b{display:block}.ok-auth-toggle small{color:#66788c;line-height:1.35}
 @media(max-width:420px){.ok-auth-card{padding:18px}.ok-auth-actions{grid-template-columns:1fr}.ok-pattern{grid-template-columns:repeat(3,68px);gap:12px}.ok-pattern button{width:68px;height:68px}}
 </style>
 <div id="okAuthOverlay" role="dialog" aria-modal="true" aria-label="OKAPIZO sesión y seguridad"></div>
@@ -9893,6 +10108,83 @@ function unlocked(){try{return sessionStorage.getItem(SESSION)==='1';}catch(e){r
 function setUnlocked(v){try{v?sessionStorage.setItem(SESSION,'1'):sessionStorage.removeItem(SESSION);}catch(e){}}
 function role(){try{return localStorage.getItem(ROLE)||'parent';}catch(e){return 'parent';}}
 function setRole(r){try{localStorage.setItem(ROLE,r);}catch(e){}}
+var FT={
+ es:{title:'Niño vinculado a un adulto responsable',sub:'El adulto confirma la vinculación y puede ver en este móvil cuándo entró el niño y qué partes de OKAPIZO usó.',child:'Nombre del niño / niña',adult:'Nombre del adulto responsable',relation:'Relación',relPh:'Padre, madre, tutor/a…',confirm:'Soy el adulto responsable y confirmo esta vinculación.',link:'Vincular niño y adulto',change:'Cambiar adulto responsable',linked:'Vinculado/a a',need:'Para usar la opción Niño, primero un adulto responsable debe vincular esta cuenta.',local:'Solo en este móvil: no guarda frases, voz, ubicación ni contenido. El aviso a otro móvil llegará cuando se conecte la cuenta segura.',usage:'Uso del niño',now:'🟢 Está en la app ahora',last:'Última entrada',today:'Hoy',sessions:'entradas',minutes:'min aprox.',sections:'Partes más usadas',recent:'Actividad reciente',none:'Todavía no hay uso registrado.',clear:'Borrar registro de uso',entered:'Entró en OKAPIZO',exited:'Salió / se cerró la sesión',used:'Usó',sos:'Usó SOS',calm:'Usó Calma',pages:{inicio:'Inicio',hablar:'Hablar',mivoz:'Mi voz',calma:'Calma',rutinas:'Rutinas',aprender:'Aprender',sos:'SOS'}},
+ en:{title:'Child linked to a responsible adult',sub:'The adult confirms the link and can see on this phone when the child entered and which parts of OKAPIZO they used.',child:'Child name',adult:'Responsible adult name',relation:'Relationship',relPh:'Father, mother, guardian…',confirm:'I am the responsible adult and I confirm this link.',link:'Link child and adult',change:'Change responsible adult',linked:'Linked to',need:'To use the Child option, a responsible adult must link this account first.',local:'Only on this phone: no phrases, voice, location or content are stored. Alerts to another phone will come when the secure account is connected.',usage:'Child use',now:'🟢 In the app now',last:'Last entry',today:'Today',sessions:'entries',minutes:'approx. min',sections:'Most used parts',recent:'Recent activity',none:'No use recorded yet.',clear:'Delete use log',entered:'Entered OKAPIZO',exited:'Left / session closed',used:'Used',sos:'Used SOS',calm:'Used Calm',pages:{inicio:'Home',hablar:'Talk',mivoz:'My voice',calma:'Calm',rutinas:'Routines',aprender:'Learn',sos:'SOS'}},
+ pt:{title:'Criança ligada a um adulto responsável',sub:'O adulto confirma a ligação e pode ver neste telemóvel quando a criança entrou e que partes do OKAPIZO usou.',child:'Nome da criança',adult:'Nome do adulto responsável',relation:'Relação',relPh:'Pai, mãe, tutor/a…',confirm:'Sou o adulto responsável e confirmo esta ligação.',link:'Ligar criança e adulto',change:'Mudar adulto responsável',linked:'Ligado/a a',need:'Para usar a opção Criança, primeiro um adulto responsável deve ligar esta conta.',local:'Só neste telemóvel: não guarda frases, voz, localização nem conteúdo. O aviso a outro telemóvel chegará quando a conta segura estiver ligada.',usage:'Uso da criança',now:'🟢 Está na app agora',last:'Última entrada',today:'Hoje',sessions:'entradas',minutes:'min aprox.',sections:'Partes mais usadas',recent:'Atividade recente',none:'Ainda não há uso registado.',clear:'Apagar registo de uso',entered:'Entrou no OKAPIZO',exited:'Saiu / sessão fechada',used:'Usou',sos:'Usou SOS',calm:'Usou Calma',pages:{inicio:'Início',hablar:'Falar',mivoz:'A minha voz',calma:'Calma',rutinas:'Rotinas',aprender:'Aprender',sos:'SOS'}},
+ fr:{title:'Enfant lié à un adulte responsable',sub:'L’adulte confirme le lien et peut voir sur ce téléphone quand l’enfant est entré et quelles parties d’OKAPIZO il a utilisées.',child:'Nom de l’enfant',adult:'Nom de l’adulte responsable',relation:'Lien',relPh:'Père, mère, tuteur/trice…',confirm:'Je suis l’adulte responsable et je confirme ce lien.',link:'Lier enfant et adulte',change:'Changer d’adulte responsable',linked:'Lié/e à',need:'Pour utiliser l’option Enfant, un adulte responsable doit d’abord lier ce compte.',local:'Seulement sur ce téléphone : aucune phrase, voix, localisation ni contenu. L’alerte vers un autre téléphone viendra avec le compte sécurisé connecté.',usage:'Utilisation de l’enfant',now:'🟢 Dans l’app maintenant',last:'Dernière entrée',today:'Aujourd’hui',sessions:'entrées',minutes:'min approx.',sections:'Parties les plus utilisées',recent:'Activité récente',none:'Aucune utilisation enregistrée.',clear:'Effacer le journal d’utilisation',entered:'Est entré dans OKAPIZO',exited:'Est sorti / session fermée',used:'A utilisé',sos:'A utilisé SOS',calm:'A utilisé Calme',pages:{inicio:'Accueil',hablar:'Parler',mivoz:'Ma voix',calma:'Calme',rutinas:'Routines',aprender:'Apprendre',sos:'SOS'}},
+ it:{title:'Bambino collegato a un adulto responsabile',sub:'L’adulto conferma il collegamento e può vedere su questo telefono quando il bambino è entrato e quali parti di OKAPIZO ha usato.',child:'Nome del bambino / della bambina',adult:'Nome dell’adulto responsabile',relation:'Relazione',relPh:'Padre, madre, tutore/trice…',confirm:'Sono l’adulto responsabile e confermo questo collegamento.',link:'Collega bambino e adulto',change:'Cambia adulto responsabile',linked:'Collegato/a a',need:'Per usare l’opzione Bambino, prima un adulto responsabile deve collegare questo account.',local:'Solo su questo telefono: nessuna frase, voce, posizione o contenuto. L’avviso a un altro telefono arriverà con l’account sicuro collegato.',usage:'Uso del bambino',now:'🟢 È nell’app ora',last:'Ultimo ingresso',today:'Oggi',sessions:'ingressi',minutes:'min circa',sections:'Parti più usate',recent:'Attività recente',none:'Nessun uso registrato.',clear:'Cancella registro d’uso',entered:'È entrato in OKAPIZO',exited:'È uscito / sessione chiusa',used:'Ha usato',sos:'Ha usato SOS',calm:'Ha usato Calma',pages:{inicio:'Inizio',hablar:'Parla',mivoz:'La mia voce',calma:'Calma',rutinas:'Routine',aprender:'Impara',sos:'SOS'}}
+};
+function ft(k){return (FT[lang()]&&FT[lang()][k])||FT.es[k]||k;}
+function profileNames(){try{var u=localStorage.getItem('okapizo:current')||'familia';var d=JSON.parse(localStorage.getItem('okapizo:user:'+u)||'{}');var pr=d.profile||{};return {child:String(pr.childName||pr.name||'').trim(),adult:String(pr.name||'').trim()};}catch(e){return {child:'',adult:''};}}
+function guardianOf(a){a=a||load();return a.guardian&&a.guardian.adultName?a.guardian:null;}
+function childNameOf(a){var g=guardianOf(a);return (g&&g.childName)||profileNames().child||'';}
+function accountHintOf(a){a=a||load();if(a.google&&a.google.email)return a.google.email;if(a.phoneHint)return a.phoneHint;return '';}
+function logUsage(type,pageName,force){
+  var a=load();if(!guardianOf(a))return;
+  var now=Date.now(),list=Array.isArray(a.usage)?a.usage:[],last=list[list.length-1];
+  if(!force&&last){
+    if(type==='enter'&&last.type==='enter'&&now-last.at<120000)return;
+    if(type==='page'&&last.type==='page'&&last.page===pageName&&now-last.at<20000)return;
+    if(type==='active'&&last.type==='active'&&now-last.at<50000)return;
+  }
+  list.push({at:now,type:type,page:pageName||''});
+  a.usage=list.slice(-400);save(a);
+}
+function logChildEntry(){if(role()==='child')logUsage('enter','');}
+function fmtTime(ts){try{return new Intl.DateTimeFormat(lang(),{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(ts));}catch(e){return new Date(ts).toLocaleString();}}
+function usageStats(a){
+  var list=Array.isArray(a.usage)?a.usage:[],start=new Date();start.setHours(0,0,0,0);
+  var today=list.filter(function(e){return e.at>=start.getTime();});
+  var sections={};list.forEach(function(e){if(e.type==='page'&&e.page)sections[e.page]=(sections[e.page]||0)+1;if(e.type==='sos')sections.sos=(sections.sos||0)+1;if(e.type==='calm')sections.calma=(sections.calma||0)+1;});
+  var enters=list.filter(function(e){return e.type==='enter';});
+  return {list:list,lastEnter:enters.length?enters[enters.length-1].at:0,todaySessions:today.filter(function(e){return e.type==='enter';}).length,todayMinutes:today.filter(function(e){return e.type==='active';}).length,sections:Object.keys(sections).sort(function(x,y){return sections[y]-sections[x];}).map(function(k){return {page:k,count:sections[k]};}),recent:list.filter(function(e){return e.type!=='active';}).slice(-6).reverse(),lastAt:list.length?list[list.length-1].at:0};
+}
+function eventLabel(e){
+  if(e.type==='enter')return ft('entered');if(e.type==='exit')return ft('exited');
+  if(e.type==='sos')return ft('sos');if(e.type==='calm')return ft('calm');
+  var pages=ft('pages')||{};return ft('used')+' '+(pages[e.page]||e.page||'OKAPIZO');
+}
+function guardianCardHTML(a){
+  var g=guardianOf(a);
+  if(!g){
+    return '<div class="ok-guardian-card"><h3>👨‍👩‍👧 '+esc(ft('title'))+'</h3><p>'+esc(role()==='child'?ft('need'):ft('sub'))+'</p><p><small>'+esc(ft('local'))+'</small></p><button type="button" class="ok-auth-btn gold" id="okGuardianLink" style="width:100%">'+esc(ft('link'))+'</button></div>';
+  }
+  var hint=accountHintOf(a),child=childNameOf(a);
+  var h='<div class="ok-guardian-card"><h3>👨‍👩‍👧 '+esc(ft('title'))+'</h3><p><b>'+esc(child||ft('child'))+'</b> · '+esc(ft('linked'))+' <b>'+esc(g.adultName)+'</b>'+(g.relation?' ('+esc(g.relation)+')':'')+(hint?' · '+esc(hint):'')+'</p>';
+  if(role()==='child'){
+    h+='<p>'+esc(ft('local'))+'</p></div>';return h;
+  }
+  var st=usageStats(a),pages=ft('pages')||{};
+  h+='<h3 style="margin-top:14px">📊 '+esc(ft('usage'))+(child?' · '+esc(child):'')+'</h3>';
+  if(role()==='child'&&Date.now()-st.lastAt<150000)h+='<p><b>'+esc(ft('now'))+'</b></p>';
+  if(!st.list.length)h+='<p>'+esc(ft('none'))+'</p>';
+  else{
+    h+='<div class="ok-usage-grid"><div><b>'+esc(st.lastEnter?fmtTime(st.lastEnter):'—')+'</b><small>'+esc(ft('last'))+'</small></div><div><b>'+st.todaySessions+'</b><small>'+esc(ft('today'))+' · '+esc(ft('sessions'))+'</small></div><div><b>'+st.todayMinutes+'</b><small>'+esc(ft('today'))+' · '+esc(ft('minutes'))+'</small></div></div>';
+    if(st.sections.length)h+='<p><b>'+esc(ft('sections'))+':</b> '+st.sections.slice(0,5).map(function(x){return esc(pages[x.page]||x.page)+' ×'+x.count;}).join(' · ')+'</p>';
+    if(st.recent.length)h+='<p><b>'+esc(ft('recent'))+'</b></p><ul class="ok-usage-list">'+st.recent.map(function(e){return '<li>'+esc(fmtTime(e.at))+' — '+esc(eventLabel(e))+'</li>';}).join('')+'</ul>';
+  }
+  h+='<p><small>'+esc(ft('local'))+'</small></p><div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okGuardianChange">'+esc(ft('change'))+'</button><button type="button" class="ok-auth-btn danger" id="okUsageClear">'+esc(ft('clear'))+'</button></div></div>';
+  return h;
+}
+function guardianFlow(msg,draft){
+  var a=load(),g=guardianOf(a)||{},names=profileNames();draft=draft||{};
+  overlay.classList.add('open');
+  overlay.innerHTML='<div class="ok-auth-card">'+head(ft('sub'))+status(msg,'warn')+
+  '<label class="ok-auth-field"><span>'+esc(ft('child'))+'</span><input class="text" id="okGuardianChild" autocomplete="off" maxlength="40" value="'+esc(draft.child||g.childName||names.child||'')+'"></label>'+
+  '<label class="ok-auth-field"><span>'+esc(ft('adult'))+'</span><input class="text" id="okGuardianAdult" autocomplete="name" maxlength="60" value="'+esc(draft.adult||g.adultName||(a.google&&a.google.name)||names.adult||'')+'"></label>'+
+  '<label class="ok-auth-field"><span>'+esc(ft('relation'))+'</span><input class="text" id="okGuardianRelation" autocomplete="off" maxlength="40" placeholder="'+esc(ft('relPh'))+'" value="'+esc(draft.relation||g.relation||'')+'"></label>'+
+  '<label class="ok-auth-toggle"><input type="checkbox" id="okGuardianConfirm"><span><b>'+esc(ft('confirm'))+'</b><small>'+esc(ft('local'))+'</small></span></label>'+
+  '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okGuardianBack">'+esc(t('back'))+'</button><button type="button" class="ok-auth-btn primary" id="okGuardianSave">'+esc(ft('link'))+'</button></div></div>';
+  document.getElementById('okGuardianBack').onclick=function(){openPanel();};
+  document.getElementById('okGuardianSave').onclick=function(){
+    var child=document.getElementById('okGuardianChild').value.trim(),adult=document.getElementById('okGuardianAdult').value.trim(),rel=document.getElementById('okGuardianRelation').value.trim(),ok=document.getElementById('okGuardianConfirm').checked;
+    if(!child||!adult||!ok){guardianFlow(ft('need'),{child:child,adult:adult,relation:rel});return;}
+    var x=load();x.guardian={childName:child,adultName:adult,relation:rel,linkedAt:new Date().toISOString(),accountHint:accountHintOf(x)};save(x);
+    if(role()==='child')logUsage('enter','',true);
+    openPanel(t('saved'));
+  };
+}
 function b64(bytes){var s='';bytes.forEach(function(b){s+=String.fromCharCode(b);});return btoa(s);}
 function unb64(s){var bin=atob(s),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
 async function hashSecret(secret,saltB64){
@@ -9924,14 +10216,14 @@ var pendingAfterVerify=null,emergencyOnly=false;
 function head(sub){return '<div class="ok-auth-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(t('title'))+'</h2><p>'+esc(sub||t('sub'))+'</p></div></div>';}
 function status(msg,kind){return msg?'<div class="ok-auth-status '+(kind||'')+'" role="status">'+esc(msg)+'</div>':'';}
 function roleRow(){var r=role();return '<p class="ok-auth-note"><b>'+esc(t('role'))+'</b></p><div class="ok-role-row">'+[['parent',t('parent')],['child',t('child')],['caregiver',t('caregiver')]].map(function(x){return '<button type="button" data-ok-role="'+x[0]+'" class="'+(r===x[0]?'on':'')+'">'+esc(x[1])+'</button>';}).join('')+'</div>';}
-function bindRoles(root){root.querySelectorAll('[data-ok-role]').forEach(function(b){b.addEventListener('click',function(){setRole(b.dataset.okRole);root.querySelectorAll('[data-ok-role]').forEach(function(x){x.classList.toggle('on',x===b);});});});}
+function bindRoles(root){root.querySelectorAll('[data-ok-role]').forEach(function(b){b.addEventListener('click',function(){var old=role(),next=b.dataset.okRole;if(old==='child'&&next!=='child')logUsage('exit','',true);setRole(next);if(next==='child'&&old!=='child')logChildEntry();if(root===overlay)openPanel();else if(root===lock)showLock();});});}
 function row(id,ico,title,sub,badge){return '<button type="button" class="ok-auth-row" id="'+id+'"><span class="ico">'+ico+'</span><span><b>'+esc(title)+(badge?'<span class="ok-auth-badge">'+esc(badge)+'</span>':'')+'</b><small>'+esc(sub)+'</small></span><span class="go">›</span></button>';}
 function openPanel(msg,kind){
   var a=load();overlay.classList.add('open');
   var firstRows=row('okAuthPin','🔢',t('pin'),t('pinSub'),a.pin?'✓':'')+row('okAuthPattern','⠿',t('pattern'),t('patternSub'),a.pattern?'✓':'');
   var accountRows=row('okAuthGoogle','G',t('google'),a.google&&a.google.email?a.google.email:t('googleSub'),a.google?'✓':'')+row('okAuthPhone','✉️',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'),a.phoneHint?'✓':'');
   overlay.innerHTML='<div class="ok-auth-card">'+head(hasCred(a)?t('sub'):t('createFirst'))+
-    status(msg||(!hasCred(a)?t('createSession'):unlocked()?t('open'):t('closed')),kind)+roleRow()+
+    status(msg||(!hasCred(a)?t('createSession'):unlocked()?t('open'):t('closed')),kind)+roleRow()+guardianCardHTML(a)+
     '<div class="ok-auth-list">'+(hasCred(a)?accountRows+firstRows:firstRows+accountRows)+
     row('okAuthClose','🔒',t('close'),t('closeSub'))+
     (hasCred(a)?row('okAuthRemove','🛡️',t('remove'),t('removeSub')):'')+
@@ -9940,6 +10232,9 @@ function openPanel(msg,kind){
     '<p class="ok-auth-note">'+esc(t('protected'))+'<br>'+esc(t('emergency'))+'</p>'+
     '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okAuthBack">'+esc(t('back'))+'</button><button type="button" class="ok-auth-btn primary" id="okAuthDone">'+esc(t('openSession'))+'</button></div></div>';
   bindRoles(overlay);
+  var gl=document.getElementById('okGuardianLink');if(gl)gl.onclick=function(){guardChange('guardian',guardianFlow);};
+  var gc=document.getElementById('okGuardianChange');if(gc)gc.onclick=function(){guardChange('guardian',guardianFlow);};
+  var uc=document.getElementById('okUsageClear');if(uc)uc.onclick=function(){guardChange('usage',function(){var x=load();x.usage=[];save(x);openPanel(t('saved'));});};
   document.getElementById('okAuthBack').onclick=closePanel;
   document.getElementById('okAuthDone').onclick=function(){if(hasCred(a)&&!unlocked()){closePanel();showLock();}else closePanel();};
   document.getElementById('okAuthGoogle').onclick=googleFlow;
@@ -9947,7 +10242,7 @@ function openPanel(msg,kind){
   document.getElementById('okAuthPin').onclick=function(){guardChange('pin',pinFlow);};
   document.getElementById('okAuthPattern').onclick=function(){guardChange('pattern',patternFlow);};
   document.getElementById('okAuthClose').onclick=closeSession;
-  var rm=document.getElementById('okAuthRemove');if(rm)rm.onclick=function(){guardChange('remove',function(){save({});setUnlocked(true);openPanel(t('saved'));});};
+  var rm=document.getElementById('okAuthRemove');if(rm)rm.onclick=function(){guardChange('remove',function(){var old=load();save({guardian:old.guardian,usage:old.usage});setUnlocked(true);openPanel(t('saved'));});};
   var tg=document.getElementById('okLockOnOpen');if(tg)tg.onchange=function(){var x=load();x.lockOnOpen=tg.checked;save(x);};
   overlay.scrollTop=0;
 }
@@ -10072,7 +10367,7 @@ function phoneFlow(msg,kind){
     try{
       var r=await fetch(cfg.phoneAuthEndpoint.replace(/\/$/,'')+'/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,code:code})});
       if(!r.ok)throw new Error('bad');
-      var x=load();x.phone=phone;x.phoneHint=maskPhone(phone);x.phoneVerifiedAt=new Date().toISOString();save(x);setUnlocked(true);openPanel(t('saved'));
+      var x=load();x.phone=phone;x.phoneHint=maskPhone(phone);x.phoneVerifiedAt=new Date().toISOString();save(x);setUnlocked(true);logChildEntry();openPanel(t('saved'));
     }catch(e){phoneFlow(t('wrong'),'err');}
   };
 }
@@ -10087,7 +10382,7 @@ function googleFlow(){
     google.accounts.id.initialize({client_id:cfg.googleClientId,callback:function(resp){
       try{
         var payload=JSON.parse(decodeURIComponent(escape(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
-        var a=load();a.google={name:payload.name||'',email:payload.email||'',sub:payload.sub||''};save(a);setUnlocked(true);openPanel(t('saved'));
+        var a=load();a.google={name:payload.name||'',email:payload.email||'',sub:payload.sub||''};save(a);setUnlocked(true);logChildEntry();openPanel(t('saved'));
       }catch(e){openPanel(t('wrong'),'err');}
     }});
     google.accounts.id.renderButton(document.getElementById('okGoogleBtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:300});
@@ -10098,18 +10393,20 @@ function googleFlow(){
 function closeSession(){
   var a=load();
   if(!hasCred(a)){openPanel(t('createFirst'),'warn');return;}
+  if(role()==='child')logUsage('exit','',true);
   setUnlocked(false);closePanel();showLock();
   try{var d=document.getElementById('drawer'),sc=document.getElementById('scrim');if(d)d.classList.remove('open');if(sc)sc.classList.remove('open');}catch(e){}
 }
 function showLock(){
   var a=load();if(!hasCred(a))return;
   emergencyOnly=false;ret.classList.remove('open');lock.classList.add('open');
-  lock.innerHTML='<div class="ok-auth-card">'+head(t('closed'))+roleRow()+unlockHTML('lock')+
+  lock.innerHTML='<div class="ok-auth-card">'+head(t('closed'))+roleRow()+(role()==='child'?guardianCardHTML(a):'')+unlockHTML('lock')+
   '<div class="ok-auth-list">'+row('okLockGoogle','G',t('google'),t('googleSub'))+row('okLockPhone','✉️',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'))+'</div>'+
   '<p class="ok-auth-note" style="text-align:center">'+esc(t('emergency'))+'</p>'+
   '<div class="ok-lock-emergency"><button type="button" class="sos" id="okLockSos">🆘 SOS</button><button type="button" class="calm" id="okLockCalm">🌿 Calma</button></div></div>';
   bindRoles(lock);
-  bindUnlock(lock,'lock',function(){setUnlocked(true);lock.classList.remove('open');lock.innerHTML='';refreshDrawer();});
+  bindUnlock(lock,'lock',function(){setUnlocked(true);lock.classList.remove('open');lock.innerHTML='';refreshDrawer();logChildEntry();if(role()==='child'&&!guardianOf())openPanel(ft('need'),'warn');});
+  var lgl=document.getElementById('okGuardianLink');if(lgl)lgl.onclick=function(){lock.classList.remove('open');guardChange('guardian',guardianFlow);};
   document.getElementById('okLockGoogle').onclick=function(){lock.classList.remove('open');googleFlow();};
   document.getElementById('okLockPhone').onclick=function(){lock.classList.remove('open');phoneFlow();};
   document.getElementById('okLockSos').onclick=function(){emergency('sos');};
@@ -10117,6 +10414,7 @@ function showLock(){
   lock.scrollTop=0;
 }
 function emergency(pageName){
+  if(role()==='child')logUsage(pageName==='sos'?'sos':'calm',pageName,true);
   emergencyOnly=true;lock.classList.remove('open');ret.classList.add('open');
   try{if(typeof go==='function')go(pageName);}catch(e){location.hash='#'+pageName;}
 }
@@ -10140,10 +10438,19 @@ function addDrawerButton(){
   });
   reg.parentNode.insertBefore(b,reg.nextSibling);refreshDrawer();
 }
-window.OKAPIZO_AUTH={open:openPanel,closeSession:closeSession,showLock:showLock,isUnlocked:unlocked,hasCredential:function(){return hasCred();}};
+window.OKAPIZO_AUTH={open:openPanel,closeSession:closeSession,showLock:showLock,isUnlocked:unlocked,hasCredential:function(){return hasCred();},guardian:function(){return guardianOf();},usage:function(){return usageStats(load());},logUsage:logUsage};
+try{
+  var lastSeenPage=document.body&&document.body.dataset?document.body.dataset.page:'';
+  if(window.MutationObserver&&document.body)new MutationObserver(function(){
+    var pg=document.body.dataset.page;if(!pg||pg===lastSeenPage)return;lastSeenPage=pg;
+    if(role()==='child'&&['inicio','hablar','mivoz','calma','rutinas','aprender','sos'].indexOf(pg)>=0)logUsage('page',pg);
+  }).observe(document.body,{attributes:true,attributeFilter:['data-page']});
+  setInterval(function(){if(role()==='child'&&!document.hidden&&(unlocked()||!hasCred()))logUsage('active','');},60000);
+}catch(e){}
 addDrawerButton();
 var menu=document.getElementById('menuBtn');if(menu)menu.addEventListener('click',function(){setTimeout(addDrawerButton,0);});
 var a0=load();
+if(role()==='child'&&guardianOf(a0)&&(!hasCred(a0)||unlocked()))logChildEntry();
 if(hasCred(a0)&&a0.lockOnOpen!==false&&!unlocked())showLock();
 })();
 </script>
