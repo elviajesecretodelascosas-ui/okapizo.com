@@ -1559,6 +1559,52 @@ button:active{transform:scale(.98)}
 .homenote{font-size:13.5px;color:#5b6b7c;line-height:1.45;margin:10px 0 0}
 @media(max-width:380px){.phrasebox .row,.taskbox .row{grid-template-columns:1fr}.cmdrow{grid-template-columns:1fr}}
 </style><style id="ok-solve">.solvebox:empty{display:none}.solvecard{background:#fff;border:2px solid #d9a441;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(11,31,51,.10)}.solvehead{display:flex;gap:14px;align-items:center}.solveemo{font-size:3.4rem;line-height:1;background:#fdf3d8;border-radius:18px;padding:12px}.solvecard h3{margin:0;color:#0b1f33}.solvesay{font-size:1.35rem;font-weight:800;color:#0b5fff;margin:4px 0}.solvesteps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.solvesteps li{display:flex;gap:12px;align-items:flex-start;font-size:1.12rem;line-height:1.35}.solvesteps b{background:#0b5fff;color:#fff;border-radius:50%;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}.solvecard .row{display:flex;flex-wrap:wrap;gap:10px}.solvecard .row button{min-height:56px;border-radius:16px;padding:10px 16px;font-size:1.05rem;font-weight:800;border:2px solid #d9a441;background:#fdf3d8;color:#0b1f33;cursor:pointer}.solvecard .row button.main{background:#0b5fff;border-color:#0b5fff;color:#fff}.solvenote{color:#44566b;margin:12px 0 0}</style>
+<style id="ok-asistente">
+#asstFab{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:9px;min-height:62px;padding:8px 18px 8px 10px;border:2px solid #f7c948;border-radius:999px;background:linear-gradient(160deg,#0b3556,#123f66);color:#fff;font:inherit;font-size:16.5px;font-weight:850;cursor:pointer;box-shadow:0 12px 30px rgba(11,31,51,.35)}
+#asstFab img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2.5px solid #f7c948;background:#fdf3dc}
+#asstFab .mic{font-size:1.35rem}
+#asstFab::after{content:"";position:absolute;inset:-7px;border-radius:999px;border:3px solid rgba(247,201,72,.65);animation:asstPulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes asstPulse{0%{opacity:.9;transform:scale(.98)}70%{opacity:0;transform:scale(1.06)}100%{opacity:0}}
+#asstOverlay{position:fixed;inset:0;z-index:200;display:none;background:linear-gradient(180deg,#081c30 0%,#0b3556 55%,#123f66 100%);color:#fff;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));text-align:center}
+#asstOverlay.open{display:block}
+.asst-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;min-height:52px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);color:#fff;font:inherit;font-weight:850;cursor:pointer}
+.asst-orb{position:relative;width:168px;height:168px;margin:34px auto 6px}
+.asst-orb img{width:168px;height:168px;border-radius:50%;object-fit:cover;border:5px solid #f7c948;background:#fdf3dc;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.asst-orb::before,.asst-orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px solid rgba(247,201,72,.75);opacity:0;pointer-events:none}
+#asstOverlay.listening .asst-orb::before{animation:asstRing 1.8s ease-out infinite}
+#asstOverlay.listening .asst-orb::after{animation:asstRing 1.8s ease-out .9s infinite}
+@keyframes asstRing{0%{opacity:.95;transform:scale(.94)}100%{opacity:0;transform:scale(1.28)}}
+.asst-eq{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:52px;margin:8px auto 2px}
+.asst-eq i{width:11px;border-radius:99px;background:linear-gradient(180deg,#f7c948,#0b5fff);height:14px}
+#asstOverlay.listening .asst-eq i{animation:asstEq .9s ease-in-out infinite alternate}
+.asst-eq i:nth-child(2){animation-delay:.12s}.asst-eq i:nth-child(3){animation-delay:.24s}.asst-eq i:nth-child(4){animation-delay:.36s}.asst-eq i:nth-child(5){animation-delay:.48s}.asst-eq i:nth-child(6){animation-delay:.6s}.asst-eq i:nth-child(7){animation-delay:.72s}
+@keyframes asstEq{from{height:12px}to{height:50px}}
+.asst-status{font-size:1.9rem;font-weight:900;line-height:1.2;margin:10px auto 4px;max-width:560px}
+.asst-hint{font-size:1.12rem;line-height:1.45;color:#dbeafe;margin:6px auto;max-width:560px}
+.asst-heard,.asst-answer{display:none;max-width:560px;margin:14px auto 0;padding:16px 18px;border-radius:20px;text-align:left;font-size:1.35rem;font-weight:800;line-height:1.4}
+.asst-heard.show,.asst-answer.show{display:block}
+.asst-heard{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.35)}
+.asst-heard small,.asst-answer small{display:block;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.asst-heard small{color:#f7c948}
+.asst-answer{background:#fdf6e0;color:#0b1f33;border:2px solid #f7c948}
+.asst-answer small{color:#8a6d1f}
+.asst-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px auto 0;max-width:560px}
+.asst-btns button{min-height:60px;padding:10px 22px;border-radius:999px;font:inherit;font-size:1.08rem;font-weight:900;cursor:pointer;border:2px solid #f7c948;background:#f7c948;color:#0b3556}
+.asst-btns button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.asst-keep{display:flex;align-items:center;justify-content:center;gap:12px;max-width:560px;margin:18px auto 0;padding:14px 16px;border:2px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(255,255,255,.08);font-size:1.05rem;font-weight:800;line-height:1.35;cursor:pointer;text-align:left}
+.asst-keep input{width:30px;height:30px;flex:0 0 30px;accent-color:#f7c948}
+.asst-write{display:grid;grid-template-columns:1fr auto;gap:9px;max-width:560px;margin:16px auto 0}
+.asst-write input{min-height:58px;border-radius:16px;border:2px solid rgba(255,255,255,.45);background:#fff;color:#0b1f33;padding:0 14px;font:inherit;font-size:17px;min-width:0}
+.asst-write button{min-height:58px;border:0;border-radius:16px;background:#0b5fff;color:#fff;font:inherit;font-weight:900;padding:0 20px;cursor:pointer}
+.asst-note{max-width:560px;margin:16px auto 0;font-size:.95rem;line-height:1.5;color:#bfdbfe}
+.asst-strip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:14px 16px;border-radius:24px;border:2px solid #f7c948;background:linear-gradient(160deg,#0b3556,#123f66);color:#fff;font:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(11,31,51,.22)}
+.asst-strip img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f7c948;background:#fdf3dc;flex:0 0 64px}
+.asst-strip b{display:block;font-size:1.28rem;line-height:1.2}
+.asst-strip span{display:block;margin-top:3px;font-size:1.02rem;line-height:1.4;color:#dbeafe}
+.asst-strip .mic{font-size:2rem;margin-left:auto}
+@media(prefers-reduced-motion:reduce){#asstFab::after,#asstOverlay.listening .asst-orb::before,#asstOverlay.listening .asst-orb::after,#asstOverlay.listening .asst-eq i{animation:none}}
+@media(max-width:420px){#asstFab{font-size:15px;min-height:56px;padding-right:14px}.asst-status{font-size:1.6rem}.asst-orb,.asst-orb img{width:140px;height:140px}}
+</style>
 <script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script></head>
 <body>
 <header class="topbar">
@@ -3736,26 +3782,7 @@ function bindHomeHelp(main){
   if(form)form.addEventListener('submit',e=>{ e.preventDefault(); const inp=document.getElementById('cmdText'); runCommand(inp?inp.value:''); });
   main.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>runCommand(b.dataset.cmd)));
   const mic=document.getElementById('cmdMic');
-  if(mic)mic.addEventListener('click',()=>{
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){ homeSay(q.noMic,null); const inp=document.getElementById('cmdText'); if(inp)inp.focus(); return; }
-    if(homeRec){ try{homeRec.stop();}catch(e){} return; }
-    try{
-      const rec=new SR(); homeRec=rec;
-      rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-      rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
-      let finalText='';
-      rec.onstart=()=>{ mic.classList.add('listening'); mic.setAttribute('aria-pressed','true'); mic.textContent=q.listening; };
-      rec.onresult=e=>{ let interim='';
-        for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal)finalText+=t; else interim+=t; }
-        const inp=document.getElementById('cmdText'); if(inp)inp.value=(finalText||interim).trim().slice(0,160);
-      };
-      rec.onerror=()=>homeSay(q.micError,null);
-      rec.onend=()=>{ homeRec=null; mic.classList.remove('listening'); mic.setAttribute('aria-pressed','false'); mic.textContent=q.mic;
-        const heard=(finalText||'').trim(); if(heard)runCommand(heard); };
-      rec.start();
-    }catch(e){ homeRec=null; homeSay(q.micError,null); }
-  });
+  if(mic)mic.addEventListener('click',openAssistant);
   main.querySelectorAll('[data-hometask]').forEach(b=>b.addEventListener('click',()=>{
     homeTask=b.dataset.hometask; const task=homeTaskById(homeTask);
     homeAnswer=q.task(task.name[L()]||task.name.es); render();
@@ -3779,6 +3806,219 @@ function bindHomeHelp(main){
   if(close)close.addEventListener('click',()=>{ homeTask=null; render(); });
 }
 
+
+/* ===== Asistente OKAPIZO visible, tipo Siri/Alexa =====
+   Boton flotante siempre a la vista + pantalla de escucha: guardian con
+   anillos, ondas, lo que oye en letras grandes y respuesta con voz humana
+   grabada que ejecuta el comando (runCommand). Un toque escucha una vez;
+   "seguir escuchando" mantiene la escucha con la app abierta y responde
+   al oir "OKAPIZO" + el pedido, como Alexa. Una web/PWA no puede escuchar
+   con la app cerrada o en segundo plano: eso se dice en pantalla, sin
+   prometerlo. Nada de lo oido se guarda. */
+const ASST_T={
+ es:{fab:'Habla con OKAPIZO',strip:'🎙️ Habla con OKAPIZO',stripSub:'Tócame y dime: «OKAPIZO, quiero agua», «quiero calma» o «estoy en crisis, ayuda».',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, quiero agua» · «quiero ir al baño» · «frase del día» · «estoy en crisis, ayuda»',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'O escribe: OKAPIZO, quiero agua',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
+ en:{fab:'Talk to OKAPIZO',strip:'🎙️ Talk to OKAPIZO',stripSub:'Tap me and say: “OKAPIZO, I want water”, “I want calm” or “I am in crisis, help”.',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, I want water” · “I need the toilet” · “phrase of the day” · “I am in crisis, help”',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
+ pt:{fab:'Fala com o OKAPIZO',strip:'🎙️ Fala com o OKAPIZO',stripSub:'Toca em mim e diz: «OKAPIZO, quero água», «quero calma» ou «estou em crise, ajuda».',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia»',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
+ fr:{fab:'Parle à OKAPIZO',strip:'🎙️ Parle à OKAPIZO',stripSub:'Touche-moi et dis : « OKAPIZO, je veux de l’eau », « je veux du calme » ou « je suis en crise, aide-moi ».',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour »',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
+ it:{fab:'Parla con OKAPIZO',strip:'🎙️ Parla con OKAPIZO',stripSub:'Toccami e di’: «OKAPIZO, voglio acqua», «voglio calma» o «sono in crisi, aiuto».',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno»',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
+};
+function asstt(){ return ASST_T[L()]||ASST_T.es; }
+let asstRec=null, asstOpen=false, asstKeep=false, asstWakeUntil=0, asstBusy=false,
+    asstUserStopped=false, asstRestartT=null, asstCloseT=null, asstNetFails=0, asstLastFinal='';
+function asstName(){ try{ return regName()||S.profile.childName||S.profile.name||''; }catch(e){ return ''; } }
+function initAssistant(){
+  if(document.getElementById('asstFab')){ asstSync(); return; }
+  const fab=document.createElement('button');
+  fab.type='button'; fab.id='asstFab';
+  fab.innerHTML='<img src="okapizo-avatar-cara.webp" alt=""><span class="mic" aria-hidden="true">🎙️</span><span id="asstFabTxt"></span>';
+  fab.addEventListener('click',openAssistant);
+  document.body.appendChild(fab);
+  const ov=document.createElement('div');
+  ov.id='asstOverlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','OKAPIZO');
+  ov.innerHTML='<button type="button" class="asst-close" id="asstClose"></button>'
+    +'<div class="asst-orb"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"></div>'
+    +'<div class="asst-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+    +'<p class="asst-status" id="asstStatus" aria-live="polite"></p>'
+    +'<p class="asst-hint" id="asstHint"></p>'
+    +'<div class="asst-heard" id="asstHeard" aria-live="polite"></div>'
+    +'<div class="asst-answer" id="asstAnswer" aria-live="polite"></div>'
+    +'<div class="asst-btns"><button type="button" id="asstAgain"></button>'
+    +'<button type="button" class="ghost" id="asstStop"></button></div>'
+    +'<label class="asst-keep"><input type="checkbox" id="asstKeep"><span><span id="asstKeepTxt"></span><br><small id="asstKeepHint"></small></span></label>'
+    +'<form class="asst-write" id="asstWrite"><input id="asstWriteText" maxlength="160" autocomplete="off" enterkeyhint="send"><button type="submit" id="asstSend"></button></form>'
+    +'<p class="asst-note" id="asstNote"></p>';
+  document.body.appendChild(ov);
+  document.getElementById('asstClose').addEventListener('click',closeAssistant);
+  document.getElementById('asstStop').addEventListener('click',()=>{ asstUserStopped=true; asstKeep=false; const k=document.getElementById('asstKeep'); if(k)k.checked=false; stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); });
+  document.getElementById('asstAgain').addEventListener('click',()=>{ asstUserStopped=false; startAsstListening(); });
+  document.getElementById('asstKeep').addEventListener('change',e=>{
+    asstKeep=!!e.target.checked; asstUserStopped=false;
+    if(asstKeep){ asstWakeUntil=Date.now()+12000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().sayWake,true); }
+    else if(asstRec){ /* termina la frase actual y para */ }
+  });
+  document.getElementById('asstWrite').addEventListener('submit',e=>{
+    e.preventDefault(); const inp=document.getElementById('asstWriteText');
+    const v=inp?inp.value.trim():''; if(v){ asstWakeUntil=Date.now()+60000; handleAsstFinal(v,true); if(inp)inp.value=''; }
+  });
+  ov.addEventListener('pointerdown',()=>{ if(asstCloseT){ clearTimeout(asstCloseT); asstCloseT=null; } });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&asstOpen)closeAssistant(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&asstRec)stopAsstRec(); });
+  asstSync();
+}
+function asstSync(){
+  const q=asstt();
+  const set=(id,txt)=>{ const el=document.getElementById(id); if(el)el.textContent=txt; };
+  set('asstFabTxt',q.fab); set('asstClose',q.close); set('asstAgain',q.again); set('asstStop',q.stop);
+  set('asstKeepTxt',q.keep); set('asstKeepHint',q.keepHint); set('asstSend',q.send); set('asstNote',q.note);
+  const inp=document.getElementById('asstWriteText'); if(inp){ inp.placeholder=q.writePh; inp.setAttribute('aria-label',q.writePh); }
+  const fab=document.getElementById('asstFab'); if(fab)fab.setAttribute('aria-label',q.fab);
+  if(!asstRec&&!asstOpen)set('asstHint',q.hint);
+}
+function asstSetStatus(txt,listening){
+  const ov=document.getElementById('asstOverlay'), st=document.getElementById('asstStatus');
+  if(st)st.textContent=txt;
+  if(ov)ov.classList.toggle('listening',!!listening);
+}
+function asstShow(id,label,txt){
+  const el=document.getElementById(id); if(!el)return;
+  el.innerHTML=''; const sm=document.createElement('small'); sm.textContent=label;
+  el.appendChild(sm); el.appendChild(document.createTextNode(txt)); el.classList.add('show');
+}
+function openAssistant(){
+  initAssistant(); asstSync();
+  asstOpen=true; asstUserStopped=false; asstNetFails=0; asstLastFinal='';
+  const ov=document.getElementById('asstOverlay'); if(ov)ov.classList.add('open');
+  const fab=document.getElementById('asstFab'); if(fab)fab.style.display='none';
+  document.body.style.overflow='hidden';
+  const heard=document.getElementById('asstHeard'), ans=document.getElementById('asstAnswer');
+  if(heard){ heard.classList.remove('show'); heard.textContent=''; }
+  if(ans){ ans.classList.remove('show'); ans.textContent=''; }
+  const hint=document.getElementById('asstHint'); if(hint)hint.textContent=asstt().hint;
+  try{ if(navigator.vibrate)navigator.vibrate(30); }catch(e){}
+  startAsstListening();
+}
+function closeAssistant(){
+  asstOpen=false; asstUserStopped=true;
+  if(asstRestartT){ clearTimeout(asstRestartT); asstRestartT=null; }
+  if(asstCloseT){ clearTimeout(asstCloseT); asstCloseT=null; }
+  stopAsstRec();
+  const ov=document.getElementById('asstOverlay'); if(ov){ ov.classList.remove('open'); ov.classList.remove('listening'); }
+  const fab=document.getElementById('asstFab'); if(fab)fab.style.display='';
+  document.body.style.overflow='';
+}
+function stopAsstRec(){
+  if(asstRec){ const r=asstRec; asstRec=null; try{ r.onend=null; r.onerror=null; r.onresult=null; r.abort(); }catch(e){ try{ r.stop(); }catch(e2){} } }
+}
+function scheduleAsstRestart(ms){
+  if(asstRestartT)clearTimeout(asstRestartT);
+  asstRestartT=setTimeout(()=>{ asstRestartT=null; if(asstOpen&&!asstUserStopped&&!asstRec)startAsstListening(); },ms||500);
+}
+function startAsstListening(){
+  if(!asstOpen)return;
+  const q=asstt();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ asstSetStatus(q.unsupported,false); const inp=document.getElementById('asstWriteText'); if(inp)inp.focus(); return; }
+  if(asstRec)return;
+  /* Una sola escucha a la vez: parar dictados de otras tarjetas. */
+  try{ if(homeRec){ homeRec.stop(); homeRec=null; } }catch(e){}
+  try{ if(typeof companionRec!=='undefined'&&companionRec){ companionRec.stop(); companionRec=null; } }catch(e){}
+  stopAudio();
+  try{
+    const rec=new SR(); asstRec=rec;
+    rec.lang=(typeof SPEECH_LANG!=='undefined'&&SPEECH_LANG[L()])||'es-ES';
+    rec.interimResults=true; rec.continuous=!!asstKeep; rec.maxAlternatives=3;
+    rec.onstart=()=>{ asstSetStatus(asstKeep&&Date.now()>asstWakeUntil?q.sayWake:q.listening(asstName()),true); };
+    rec.onresult=e=>{
+      if(asstBusy)return;
+      let interim='', finalText='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        let best=e.results[i][0].transcript||'';
+        for(let a=1;a<e.results[i].length;a++){
+          const alt=e.results[i][a].transcript||'';
+          if(/okapizo|ocapizo|okapiso/i.test(alt)&&!/okapizo|ocapizo|okapiso/i.test(best))best=alt;
+        }
+        if(e.results[i].isFinal)finalText+=best; else interim+=best;
+      }
+      const shown=(finalText||interim).trim();
+      if(shown)asstShow('asstHeard',q.heard,shown.slice(0,200));
+      if(finalText.trim())handleAsstFinal(finalText.trim(),false);
+    };
+    rec.onerror=e=>{
+      const err=(e&&e.error)||'';
+      if(err==='aborted')return;
+      if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'){
+        asstKeep=false; asstUserStopped=true;
+        const k=document.getElementById('asstKeep'); if(k)k.checked=false;
+        asstSetStatus(q.denied,false); return;
+      }
+      if(err==='network'){
+        asstNetFails++;
+        if(asstNetFails>=3){ asstUserStopped=true; asstSetStatus(q.network,false); }
+        return;
+      }
+      if(err==='no-speech'&&!asstKeep)asstSetStatus(q.nospeech,false);
+    };
+    rec.onend=()=>{
+      if(asstRec===rec)asstRec=null;
+      if(!asstOpen||asstUserStopped||asstBusy)return;
+      if(asstKeep){ scheduleAsstRestart(450); }
+      else{
+        const st=document.getElementById('asstStatus');
+        if(st&&st.textContent===q.listening(asstName()))asstSetStatus(q.nospeech,false);
+        const ov=document.getElementById('asstOverlay'); if(ov)ov.classList.remove('listening');
+      }
+    };
+    rec.start();
+  }catch(e){ asstRec=null; asstSetStatus(q.nospeech,false); }
+}
+function handleAsstFinal(raw,typed){
+  const q=asstt();
+  const clean=String(raw||'').trim().slice(0,200);
+  if(!clean)return;
+  if(!typed&&clean===asstLastFinal&&asstBusy)return;
+  const norm=normTxt(clean);
+  const hasWake=/\b(okapizo|ocapizo|okapiso|okapizzo)\b/.test(norm);
+  if(asstKeep&&!typed&&!hasWake&&Date.now()>asstWakeUntil){
+    /* Ambiente: sin "OKAPIZO" no ejecuta, como Alexa. */
+    asstSetStatus(q.sayWake,true); return;
+  }
+  asstShow('asstHeard',q.heard,clean);
+  const rest=norm.replace(/\b(okapizo|ocapizo|okapiso|okapizzo)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(!rest){
+    const msg=q.wake(asstName());
+    asstShow('asstAnswer',q.answer,msg);
+    asstWakeUntil=Date.now()+12000;
+    asstSetStatus(q.listening(asstName()),true);
+    speakClip('saludo',0,msg);
+    if(!asstKeep&&!typed){ stopAsstRec(); scheduleAsstRestart(3200); }
+    return;
+  }
+  asstLastFinal=clean; asstBusy=true;
+  stopAsstRec(); /* no oirse a si mismo mientras responde */
+  asstSetStatus(q.thinking,false);
+  runCommand(clean);
+  const ans=homeAnswer||q.wake(asstName());
+  asstShow('asstAnswer',q.answer,ans);
+  asstBusy=false;
+  if(asstKeep){
+    asstWakeUntil=0;
+    asstSetStatus(q.sayWake,false);
+    scheduleAsstRestart(2800); /* deja hablar a la voz grabada */
+  }else{
+    asstSetStatus(q.answer.replace(/:$/,''),false);
+    if(asstCloseT)clearTimeout(asstCloseT);
+    asstCloseT=setTimeout(()=>{ asstCloseT=null; if(asstOpen)closeAssistant(); },6500);
+  }
+}
+function asstStripHTML(){
+  const q=asstt();
+  return '<button type="button" class="asst-strip" id="asstStrip"><img src="okapizo-avatar-superheroe.webp" alt="">'
+    +'<span><b>'+esc(q.strip)+'</b><span>'+esc(q.stripSub)+'</span></span><span class="mic" aria-hidden="true">🎙️</span></button>';
+}
+function bindAssistantStrip(main){
+  const b=main?main.querySelector('#asstStrip'):document.getElementById('asstStrip');
+  if(b)b.addEventListener('click',openAssistant);
+}
 
 /* ===== OKAPIZO ayuda a solucionarlo: TODOS los pictogramas y comandos =====
    Cada pictograma de Mi voz (34) y de Hablar (34), y cada comando de voz
@@ -3976,6 +4216,7 @@ function pageInicio(){
     + '<button class="bigbtn calmbtn" data-go="calma">'+calmIcon+esc(t('calmNow').replace(/^\S+\s/,''))+'<small>'+esc(h.calmSub)+'</small></button>'
     + '</div>'
     + heroHTML()
+    + asstStripHTML()
     + homeVoiceHTML()
     + ((S.settings.mode==='kid'&&isRegistered())?'':registerHTML())
     + companionHTML()
@@ -5805,6 +6046,7 @@ function closeDrawer(){
 }
 function render(){
   document.documentElement.lang = L();
+  if(typeof asstSync==='function')asstSync();
   document.body.dataset.page=page;
   document.body.classList.toggle('kidmode', S.settings.mode==='kid');
   document.body.classList.toggle('bigtext', !!S.settings.bigText);
@@ -5859,6 +6101,7 @@ function render(){
 
 function bindPage(main){
   bindHero(main);
+  bindAssistantStrip(main);
   bindInstall(main);
   bindLearn(main);
   bindFood(main);
@@ -6681,6 +6924,7 @@ rememberUser(currentUser);
   try{ history.replaceState({okapizoPage:'inicio',stack:['inicio']},'','#inicio');
        if(page!=='inicio') history.pushState({okapizoPage:page,stack:navStack.slice()},'','#'+page); }catch(e){}
   render();
+  initAssistant();
   refreshCustomAvatars(true);
   armEntryGreeting();
   try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) setTimeout(()=>{ const st=document.getElementById('sensStart'),el=st||document.getElementById('sensoryCard'); if(el)el.scrollIntoView({block:'center'}); },120); }catch(e){}
