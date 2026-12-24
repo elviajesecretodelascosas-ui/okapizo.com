@@ -1546,6 +1546,15 @@ button:active{transform:scale(.98)}
 .fbcard label{display:block;font-size:15px;font-weight:800;color:#0b1f33;margin:12px 0 6px}
 .fbcard .bigbtn{width:100%;margin:14px 0 0}
 .fbcopy{background:none;border:0;width:100%;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#173a5e;cursor:pointer;min-height:48px}
+/* v193 estrellas visibles en Inicio, sin esconder en Mas ayuda */
+.fbvisible{padding:16px 18px 8px}
+.fbvisible h3{margin:0;font-size:18px;font-weight:800;color:#0b1f33;text-align:left}
+.fbvisible .fbsub{margin:4px 0 2px}
+.fbvisible .fbstars{margin:8px 0 4px}
+.fbvisible .fbstars button{min-height:58px;font-size:32px}
+.fbmore>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#173a5e;cursor:pointer;list-style:none}
+.fbmore>summary::-webkit-details-marker{display:none}
+.fbmore>summary .fbchev{margin-left:auto;color:#5b6b7c;font-size:20px}
 </style>
 <style id="ok-heroe">
 /* Heroe amigo para ninos que no leen: guardian grande que saluda por el
@@ -3087,6 +3096,14 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .page-rutinas .rout-sec-head h3{margin:0;text-align:left;font-size:18px;font-weight:750;letter-spacing:-.01em;color:#173a56}
 .page-rutinas .rout-sec-head p{margin:3px 0 0;text-align:left;font-size:14px;font-weight:500;line-height:1.45;color:#68798c}
 </style>
+<style id="ok-v193-web-visible">
+/* v193 acceso visible a la pagina web: fijo en la barra superior, en todas las pantallas */
+.topbar .btn-web{display:inline-flex;align-items:center;gap:5px;flex:none;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid #b9d2f2;background:#e8f0fe;color:#173a56;font-family:Inter,sans-serif;font-size:15px;font-weight:700;text-decoration:none;line-height:1;white-space:nowrap}
+.topbar .btn-web:active{transform:scale(.985)}
+@media(max-width:460px){.topbar{gap:5px!important;padding:8px 8px!important}.topbar .iconbtn{width:40px;min-width:40px}.topbar .brand{gap:6px}.topbar .brand img{width:34px!important;height:34px!important}.wordmark b{font-size:16.5px!important}.wm-inf svg{width:20px}.topbar .btn-web{padding:8px;font-size:13.5px}.topbar .btn-calm{padding:8px!important;font-size:13.5px}}
+@media(max-width:460px){.topbar .brand{flex:1 1 0;overflow:hidden}}
+@media(max-width:350px){.topbar .brand img{display:none!important}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -3095,6 +3112,7 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
     <img src="okapizo-avatar-cara.webp" alt="OKAPIZO">
     <div class="wordmark"><b id="brandTitle" aria-label="OKAPIZO"><span class="wm-blue">OKAPI</span><span class="wm-gold">ZO</span><span class="wm-inf" aria-hidden="true"><svg viewBox="0 0 72 36"><defs><linearGradient id="infg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a441"/><stop offset=".5" stop-color="#f2cd7e"/><stop offset="1" stop-color="#c9972f"/></linearGradient></defs><path d="M20 6c9 0 23 24 32 24 7 0 12-5.4 12-12S59 6 52 6C43 6 29 30 20 30 13 30 8 24.6 8 18S13 6 20 6z" fill="none" stroke="url(#infg)" stroke-width="3.6" stroke-linecap="round"/></svg></span></b><small id="brandSection">Inicio</small></div>
   </div>
+  <a class="btn-web" id="webQuick" href="https://okapizo.com" target="_blank" rel="noopener" aria-label="okapizo.com">🌐 <span data-i18n="website">Web</span></a>
   <button class="btn-calm" id="calmQuick" aria-label="Calma">≋ <span data-i18n="calm">Calma</span></button>
 </header>
 
@@ -3132,7 +3150,7 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
       <summary><span class="dicon" aria-hidden="true">§</span><span data-i18n="drawerLegalInfo">Información legal</span><span class="dchev" aria-hidden="true">›</span></summary>
       <div class="dcat-body">
         <button id="drawerLegal"><span data-i18n="legal">Aviso legal y créditos</span></button>
-        <button id="drawerSite">okapizo.com</button>
+        <button id="drawerSite">🌐 okapizo.com</button>
       </div>
     </details>
   </nav>
@@ -3170,7 +3188,7 @@ const AUDIOBOOK_FATHER = {
 function audiobookSrc(){ return S.settings.voice==='father' ? AUDIOBOOK_FATHER[L()] : AUDIOBOOK[L()]; }
 
 const T = {
-es:{brandSub:'Familia TEA',calm:'Calma',sections:'Secciones',language:'Idioma',more:'Más',drawerAccount:'Mi cuenta',drawerShareInstall:'Compartir e instalar',drawerAccess:'Accesibilidad',drawerLegalInfo:'Información legal',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
+es:{brandSub:'Familia TEA',calm:'Calma',website:'Web',sections:'Secciones',language:'Idioma',more:'Más',drawerAccount:'Mi cuenta',drawerShareInstall:'Compartir e instalar',drawerAccess:'Accesibilidad',drawerLegalInfo:'Información legal',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
 nav:{inicio:'Inicio',hablar:'Hablar',calma:'Calma',rutinas:'Rutinas',aprender:'Aprender',padres:'Padres'},
 hello:'¡Hola, familia bonita!',helloName:n=>'¡Hola, '+n+'! ¡Hola, familia bonita! ¿Qué quieres hacer hoy?',tapMe:'Te saludo con cariño 💛',homeSub:'Sabemos que hay días difíciles. Estamos contigo, paso a paso, sin juzgar y sin prisa.',phraseSub:'Nueva frase cada 6 horas, con amor para padres y niños.',
 phraseOfDay:'Frase del día',listenPhrase:'🔊 Escuchar la frase',whoTalks:'¿Quién te habla?',motherVoice:'Voz de madre',fatherVoice:'Voz de padre',
@@ -3192,7 +3210,7 @@ evalStart:'Empezar la evaluación',evalResult:'Resultado orientativo',whereHelp:
 never:'Nunca',sometimes:'A veces',often:'A menudo',
 legalTitle:'Aviso legal, privacidad y créditos',install:'Instalar la app en el móvil',installHint:'En el menú del navegador elige «Añadir a pantalla de inicio».',
 saved:'Guardado 💛',routineDone:'¡Muy bien! Paso hecho ⭐',allDone:'¡Día completado! Estoy orgulloso de ti 💛'},
-en:{brandSub:'ASD Family',calm:'Calm',sections:'Sections',language:'Language',more:'More',drawerAccount:'My account',drawerShareInstall:'Share & install',drawerAccess:'Accessibility',drawerLegalInfo:'Legal information',legal:'Legal notice & credits',kidMode:'Kid mode',parentMode:'Parent mode',
+en:{brandSub:'ASD Family',calm:'Calm',website:'Website',sections:'Sections',language:'Language',more:'More',drawerAccount:'My account',drawerShareInstall:'Share & install',drawerAccess:'Accessibility',drawerLegalInfo:'Legal information',legal:'Legal notice & credits',kidMode:'Kid mode',parentMode:'Parent mode',
 nav:{inicio:'Home',hablar:'Talk',calma:'Calm',rutinas:'Routines',aprender:'Learn',padres:'Parents'},
 hello:'Hello, beautiful family!',helloName:n=>'Hello, '+n+'! Hello, beautiful family! What would you like to do today?',tapMe:'A warm hello for you 💛',homeSub:'We know there are hard days. We are with you, step by step, without judging and without rushing.',phraseSub:'A new phrase every 6 hours, with love for parents and children.',
 phraseOfDay:'Phrase of the day',listenPhrase:'🔊 Listen to the phrase',whoTalks:'Who talks to you?',motherVoice:'Mother voice',fatherVoice:'Father voice',
@@ -3214,7 +3232,7 @@ evalStart:'Start the assessment',evalResult:'Guidance result',whereHelp:'Where t
 never:'Never',sometimes:'Sometimes',often:'Often',
 legalTitle:'Legal notice, privacy & credits',install:'Install the app on your phone',installHint:'In your browser menu choose “Add to home screen”.',
 saved:'Saved 💛',routineDone:'Great! Step done ⭐',allDone:'Day completed! I am proud of you 💛'},
-pt:{brandSub:'Família TEA',calm:'Calma',sections:'Secções',language:'Idioma',more:'Mais',drawerAccount:'A minha conta',drawerShareInstall:'Partilhar e instalar',drawerAccess:'Acessibilidade',drawerLegalInfo:'Informação legal',legal:'Aviso legal e créditos',kidMode:'Modo criança',parentMode:'Modo pais',
+pt:{brandSub:'Família TEA',calm:'Calma',website:'Site',sections:'Secções',language:'Idioma',more:'Mais',drawerAccount:'A minha conta',drawerShareInstall:'Partilhar e instalar',drawerAccess:'Acessibilidade',drawerLegalInfo:'Informação legal',legal:'Aviso legal e créditos',kidMode:'Modo criança',parentMode:'Modo pais',
 nav:{inicio:'Início',hablar:'Falar',calma:'Calma',rutinas:'Rotinas',aprender:'Aprender',padres:'Pais'},
 hello:'Olá, família bonita!',helloName:n=>'Olá, '+n+'! Olá, família bonita! O que queres fazer hoje?',tapMe:'Um olá com carinho 💛',homeSub:'Sabemos que há dias difíceis. Estamos contigo, passo a passo, sem julgar e sem pressa.',phraseSub:'Nova frase a cada 6 horas, com amor para pais e crianças.',
 phraseOfDay:'Frase do dia',listenPhrase:'🔊 Ouvir a frase',whoTalks:'Quem fala contigo?',motherVoice:'Voz de mãe',fatherVoice:'Voz de pai',
@@ -3236,7 +3254,7 @@ evalStart:'Começar a avaliação',evalResult:'Resultado orientativo',whereHelp:
 never:'Nunca',sometimes:'Às vezes',often:'Muitas vezes',
 legalTitle:'Aviso legal, privacidade e créditos',install:'Instalar a app no telemóvel',installHint:'No menu do navegador escolhe «Adicionar ao ecrã principal».',
 saved:'Guardado 💛',routineDone:'Muito bem! Passo feito ⭐',allDone:'Dia completo! Estou orgulhoso de ti 💛'},
-fr:{brandSub:'Famille TSA',calm:'Calme',sections:'Sections',language:'Langue',more:'Plus',drawerAccount:'Mon compte',drawerShareInstall:'Partager et installer',drawerAccess:'Accessibilité',drawerLegalInfo:'Informations légales',legal:'Mentions légales et crédits',kidMode:'Mode enfant',parentMode:'Mode parents',
+fr:{brandSub:'Famille TSA',calm:'Calme',website:'Site',sections:'Sections',language:'Langue',more:'Plus',drawerAccount:'Mon compte',drawerShareInstall:'Partager et installer',drawerAccess:'Accessibilité',drawerLegalInfo:'Informations légales',legal:'Mentions légales et crédits',kidMode:'Mode enfant',parentMode:'Mode parents',
 nav:{inicio:'Accueil',hablar:'Parler',calma:'Calme',rutinas:'Routines',aprender:'Apprendre',padres:'Parents'},
 hello:'Bonjour, belle famille !',helloName:n=>'Bonjour, '+n+' ! Bonjour, belle famille ! Que veux-tu faire aujourd’hui ?',tapMe:'Un bonjour tout doux 💛',homeSub:'Nous savons qu’il y a des jours difficiles. Nous sommes avec toi, pas à pas, sans juger et sans presse.',phraseSub:'Nouvelle phrase toutes les 6 heures, avec amour pour les parents et les enfants.',
 phraseOfDay:'Phrase du jour',listenPhrase:'🔊 Écouter la phrase',whoTalks:'Qui te parle ?',motherVoice:'Voix de maman',fatherVoice:'Voix de papa',
@@ -3258,7 +3276,7 @@ evalStart:'Commencer l’évaluation',evalResult:'Résultat d’orientation',whe
 never:'Jamais',sometimes:'Parfois',often:'Souvent',
 legalTitle:'Mentions légales, confidentialité et crédits',install:'Installer l’app sur le téléphone',installHint:'Dans le menu du navigateur, choisis « Ajouter à l’écran d’accueil ».',
 saved:'Gardé 💛',routineDone:'Bravo ! Étape faite ⭐',allDone:'Journée terminée ! Je suis fier de toi 💛'},
-it:{brandSub:'Famiglia TEA',calm:'Calma',sections:'Sezioni',language:'Lingua',more:'Altro',drawerAccount:'Il mio account',drawerShareInstall:'Condividi e installa',drawerAccess:'Accessibilità',drawerLegalInfo:'Informazioni legali',legal:'Avviso legale e crediti',kidMode:'Modo bambino',parentMode:'Modo genitori',
+it:{brandSub:'Famiglia TEA',calm:'Calma',website:'Sito',sections:'Sezioni',language:'Lingua',more:'Altro',drawerAccount:'Il mio account',drawerShareInstall:'Condividi e installa',drawerAccess:'Accessibilità',drawerLegalInfo:'Informazioni legali',legal:'Avviso legale e crediti',kidMode:'Modo bambino',parentMode:'Modo genitori',
 nav:{inicio:'Inizio',hablar:'Parlare',calma:'Calma',rutinas:'Routine',aprender:'Imparare',padres:'Genitori'},
 hello:'Ciao, bella famiglia!',helloName:n=>'Ciao, '+n+'! Ciao, bella famiglia! Cosa vuoi fare oggi?',tapMe:'Un saluto con affetto 💛',homeSub:'Sappiamo che ci sono giorni difficili. Siamo con te, passo dopo passo, senza giudicare e senza fretta.',phraseSub:'Nuova frase ogni 6 ore, con amore per genitori e bambini.',
 phraseOfDay:'Frase del giorno',listenPhrase:'🔊 Ascolta la frase',whoTalks:'Chi ti parla?',motherVoice:'Voce di mamma',fatherVoice:'Voce di papà',
@@ -5509,18 +5527,19 @@ function fbt(){ return FEEDBACK_T[L()]||FEEDBACK_T.es; }
 let fbStars=0, fbCat=0;
 function feedbackHTML(){
   const q=fbt();
-  return '<details class="fbcard" id="fbCard"><summary>'+esc(q.title)+'<span class="fbchev" aria-hidden="true">›</span></summary>'
-    + '<p>'+esc(q.sub)+'</p>'
-    + '<label>'+esc(q.stars)+'</label><div class="fbstars" role="radiogroup" aria-label="'+esc(q.stars)+'">'
+  return '<section class="fbcard fbvisible" id="fbCard" aria-label="'+esc(q.title)+'"><h3>⭐ '+esc(q.title.replace(/^\S+\s/,''))+'</h3>'
+    + '<p class="fbsub">'+esc(q.stars)+' 💛</p>'
+    + '<div class="fbstars" role="radiogroup" aria-label="'+esc(q.stars)+'">'
     + [1,2,3,4,5].map(n=>'<button type="button" data-fbstar="'+n+'" class="'+(n<=fbStars?'on':'')+'" aria-label="'+esc(q.star(n))+'" aria-pressed="'+(n===fbStars)+'">★</button>').join('')
-    + '</div><div class="fbcats">'
+    + '</div><details class="fbmore" id="fbMore"><summary>'+esc(q.comment)+'<span class="fbchev" aria-hidden="true">›</span></summary>'
+    + '<p>'+esc(q.sub)+'</p><div class="fbcats">'
     + q.cats.map((c,i)=>'<button type="button" data-fbcat="'+i+'" class="'+(i===fbCat?'on':'')+'" aria-pressed="'+(i===fbCat)+'">'+esc(c)+'</button>').join('')
     + '</div>'
     + '<label for="fbText">'+esc(q.comment)+'</label><textarea id="fbText" rows="4" maxlength="1500" placeholder="'+esc(q.ph)+'"></textarea>'
     + '<label for="fbReply">'+esc(q.reply)+'</label><input type="email" id="fbReply" inputmode="email" autocomplete="email" placeholder="'+esc(q.replyPh)+'">'
     + '<button type="button" class="bigbtn gold" id="fbSend">'+esc(q.send)+'</button>'
     + '<button type="button" class="fbcopy" id="fbCopy">'+esc(q.copy)+'</button>'
-    + '<p>'+esc(q.note)+'</p></details>';
+    + '<p>'+esc(q.note)+'</p></details></section>';
 }
 function feedbackText(){
   const q=fbt();
@@ -5537,6 +5556,7 @@ function bindFeedback(main){
   const card=document.getElementById('fbCard'); if(!card) return;
   card.querySelectorAll('[data-fbstar]').forEach(b=>b.addEventListener('click',()=>{
     fbStars=+b.dataset.fbstar;
+    const more=document.getElementById('fbMore'); if(more) more.open=true;
     card.querySelectorAll('[data-fbstar]').forEach(x=>{ const n=+x.dataset.fbstar;
       x.classList.toggle('on',n<=fbStars); x.setAttribute('aria-pressed',n===fbStars); });
   }));
@@ -7552,7 +7572,7 @@ const GUIDE_T={
   settings:'En Ajustes puedes cambiar: la voz de OKAPIZO (madre, padre, niña o niño) y si responde hablando, por escrito o ambos; el idioma (5 idiomas); letra grande y contraste; tu perfil y avatares; y borrar tus datos. Di «cambiar la voz» o «cambiar idioma» y te guío, o entra en Padres → Datos y configuración ⚙️',
   voice:'Para cambiar mi voz di «habla como niña», «pon voz de padre»… o en el chat toca Opciones → Voz. También puedes activar o desactivar mi audio con el altavoz de arriba 🔊 Si no me oyes, sube el volumen multimedia y toca de nuevo.',
   lang:'Hablo 5 idiomas: español, inglés, portugués, francés e italiano 🌍 Cámbialo en Padres → Idioma y letra, o abre https://okapizo.com/app/?lang=en (en, pt, fr, it).',
-  sound:'Si no se oye mi voz 🔊: 1) sube el volumen multimedia, 2) mira que el altavoz del chat esté activado, 3) cierra y abre la app para actualizarla. Las voces de niña y niño suenan suaves a propósito. Si sigue igual, cuéntamelo en Inicio → Más ayuda → ¿Qué te pareció esta app? y lo solucionamos.',
+  sound:'Si no se oye mi voz 🔊: 1) sube el volumen multimedia, 2) mira que el altavoz del chat esté activado, 3) cierra y abre la app para actualizarla. Las voces de niña y niño suenan suaves a propósito. Si sigue igual, cuéntamelo en Inicio → ¿Qué te pareció esta app? y lo solucionamos.',
   mic:'Si el micrófono no escucha 🎙️: toca el micrófono dentro de la caja de escribir y permite el micrófono cuando el móvil lo pida. Hablo mejor con la app abierta y un poco de silencio. También puedes escribirme: te entiendo igual 💛',
   login:'Para entrar puedes crear sesión con clave o patrón, o con Google. Facebook aún está en revisión de Meta, así que puede no dejar entrar a todo el mundo todavía. Cerrar sesión no borra tus datos: vuelves a entrar y todo sigue en tu móvil 🔐',
   install:'Puedes instalarme gratis 📱: abre https://okapizo.com/app/ en Chrome, toca ⋮ → «Añadir a pantalla de inicio» o «Instalar app». Funciono en todo el mundo y también sin internet en lo esencial. Aún no estoy en Play Store: el enlace es la vía oficial.',
@@ -7564,11 +7584,11 @@ const GUIDE_T={
   ages:'OKAPIZO es para todas las edades 💛: niños, jóvenes, adultos y abuelos con autismo, y también familias, cuidadores, colegios, fundaciones y profesionales. Las rutinas están separadas por edad para que cada quien encuentre lo suyo.',
   routines:'Las rutinas están clasificadas por edad ⏰: en Rutinas toca Niños (fichas visuales paso a paso), Jóvenes o Adultos (agenda con recordatorios y alarmas con mi voz). Puedes crear las tuyas, editarlas y resetear el día. Las alarmas suenan con la app abierta o en segundo plano reciente.',
   sos:'SOS es ayuda inmediata 🆘: toca SOS y te acompaño paso a paso con calma, respiración y tu plan familiar. Si hay peligro real, llama al 112. No estás solo/a 💛',
-  problem:'Siento que algo no funcione 🛠️ Probemos juntos: 1) cierra y abre la app (se actualiza sola), 2) revisa tu conexión, 3) si es la voz o el micrófono, dímelo y te guío. Si sigue, cuéntalo en Inicio → Más ayuda → ¿Qué te pareció esta app?: llega directo a nuestro correo y lo solucionamos 💛',
+  problem:'Siento que algo no funcione 🛠️ Probemos juntos: 1) cierra y abre la app (se actualiza sola), 2) revisa tu conexión, 3) si es la voz o el micrófono, dímelo y te guío. Si sigue, cuéntalo en Inicio → ¿Qué te pareció esta app?: llega directo a nuestro correo y lo solucionamos 💛',
   update:'Me actualizo sola 💛 Busco mejoras en okapizo.com y me aplico la versión nueva sin interrumpirte ni borrar tus datos. Si ves «Hay una versión nueva», toca Actualizar.',
   offline:'Sin internet sigo contigo 📴: pictogramas, Mi voz, SOS, Calma, rutinas y recetas guardadas funcionan. Con internet busco información, el clima y me actualizo.',
   book:'Tenemos un libro ilustrado precioso 📖, «OKAPIZO: Cazador de trampas», en 5 idiomas con audiolibro, en https://okapizo.com/#libro',
-  opinion:'Tu opinión nos ayuda a mejorar 💛 En Inicio → Más ayuda → «¿Qué te pareció esta app?» puedes clasificarnos con estrellas y contarnos qué falta o qué no funciona: llega directo a nuestro correo.',
+  opinion:'Tu opinión nos ayuda a mejorar 💛 En Inicio → «¿Qué te pareció esta app?» puedes clasificarnos con estrellas y contarnos qué falta o qué no funciona: llega directo a nuestro correo.',
   fallbackHint:'Si quieres, toca una opción y te guío:'},
  en:{menu:'Of course 💛 I am your assistant. Tap an option or ask me in your own words:',choices:[['que es okapizo','🦸','What is OKAPIZO?'],['que puedes hacer','✨','What can you do?'],['como uso la app','📱','How to use the app'],['ajustes de la app','⚙️','Settings'],['algo no funciona','🛠️','Something is not working'],['rutinas y recordatorios','⏰','Routines']],
   what:'I am OKAPIZO 🦸, your okapi guardian and friend. OKAPIZO is a free app created with love by a family living with autism, to support children, young people, adults and grandparents with autism and their families: communicating with pictures and voice, calm, SOS, routines by age, recipes and learning. Different is not less: different is unique 💛 Shall I show you how to use it?',
@@ -7595,7 +7615,7 @@ const GUIDE_T={
   update:'I update myself 💛 without interrupting you or deleting your data.',
   offline:'Offline I stay with you 📴: pictures, My voice, SOS, Calm, routines and saved recipes work.',
   book:'Our illustrated book 📖 is at https://okapizo.com/#libro',
-  opinion:'Rate us in Home → More help → “What did you think of this app?” 💛 It reaches our email directly.',
+  opinion:'Rate us in Home → “What did you think of this app?” 💛 It reaches our email directly.',
   fallbackHint:'If you like, tap an option and I guide you:'},
  pt:{menu:'Claro 💛 Sou o teu assistente. Toca numa opção ou pergunta com as tuas palavras:',choices:[['que es okapizo','🦸','O que é o OKAPIZO?'],['que puedes hacer','✨','O que podes fazer?'],['como uso la app','📱','Como usar a app'],['ajustes de la app','⚙️','Definições'],['algo no funciona','🛠️','Algo não funciona'],['rutinas y recordatorios','⏰','Rotinas']],
   what:'Sou o OKAPIZO 🦸, o teu okapi guardião e amigo. É uma app gratuita criada com amor por uma família que vive o TEA, para todas as idades: comunicar com pictogramas e voz, calma, SOS, rotinas por idade, receitas e aprendizagem 💛',
@@ -7607,8 +7627,8 @@ const GUIDE_T={
   login:'Entra com código, padrão ou Google 🔐',install:'Instala grátis em https://okapizo.com/app/ 📱',share:'Partilha https://okapizo.com/app/ 💛',
   contacts:'Toca no botão de contactos no topo do chat 📇',deleteChat:'Toca no caixote do lixo no topo do chat 🗑️',privacy:'Os teus dados ficam só no teu telemóvel 🔐',
   cost:'O OKAPIZO é gratuito 💛',ages:'Para todas as idades 💛',routines:'Rotinas por idade: Crianças, Jovens e Adultos ⏰',sos:'SOS é ajuda imediata 🆘 Em perigo real liga 112.',
-  problem:'Reabre a app e verifica a ligação 🛠️ Conta-nos em Início → Mais ajuda.',update:'Atualizo-me sozinho 💛',offline:'Sem internet continuo contigo 📴',
-  book:'O livro ilustrado está em https://okapizo.com/#libro 📖',opinion:'Avalia-nos em Início → Mais ajuda 💛',fallbackHint:'Toca numa opção e guio-te:'},
+  problem:'Reabre a app e verifica a ligação 🛠️ Conta-nos em Início.',update:'Atualizo-me sozinho 💛',offline:'Sem internet continuo contigo 📴',
+  book:'O livro ilustrado está em https://okapizo.com/#libro 📖',opinion:'Avalia-nos em Início 💛',fallbackHint:'Toca numa opção e guio-te:'},
  fr:{menu:'Bien sûr 💛 Je suis ton assistant. Touche une option ou pose ta question avec tes mots :',choices:[['que es okapizo','🦸','Qu’est-ce qu’OKAPIZO ?'],['que puedes hacer','✨','Que peux-tu faire ?'],['como uso la app','📱','Comment utiliser l’app'],['ajustes de la app','⚙️','Réglages'],['algo no funciona','🛠️','Quelque chose ne marche pas'],['rutinas y recordatorios','⏰','Routines']],
   what:'Je suis OKAPIZO 🦸, ton okapi gardien et ami. Une app gratuite créée avec amour par une famille qui vit l’autisme, pour tous les âges : communiquer, calme, SOS, routines par âge, recettes et apprentissage 💛',
   okapi:'L’okapi est un animal réel et spécial de la forêt du Congo, aux pattes rayées, timide et unique 💛',who:'Créé par Maikel Duran, fondateur d’OKAPIZO, avec sa famille 💛',
@@ -7619,8 +7639,8 @@ const GUIDE_T={
   login:'Entre avec code, schéma ou Google 🔐',install:'Installe gratuitement https://okapizo.com/app/ 📱',share:'Partage https://okapizo.com/app/ 💛',
   contacts:'Touche le bouton contacts en haut du chat 📇',deleteChat:'Touche la corbeille en haut du chat 🗑️',privacy:'Tes données restent sur ton téléphone 🔐',
   cost:'OKAPIZO est gratuit 💛',ages:'Pour tous les âges 💛',routines:'Routines par âge : Enfants, Jeunes et Adultes ⏰',sos:'SOS est une aide immédiate 🆘 En danger réel appelle le 112.',
-  problem:'Rouvre l’app et vérifie la connexion 🛠️ Dis-le-nous dans Accueil → Plus d’aide.',update:'Je me mets à jour tout seul 💛',offline:'Sans internet je reste avec toi 📴',
-  book:'Le livre illustré est sur https://okapizo.com/#libro 📖',opinion:'Note-nous dans Accueil → Plus d’aide 💛',fallbackHint:'Touche une option et je te guide :'},
+  problem:'Rouvre l’app et vérifie la connexion 🛠️ Dis-le-nous dans Accueil.',update:'Je me mets à jour tout seul 💛',offline:'Sans internet je reste avec toi 📴',
+  book:'Le livre illustré est sur https://okapizo.com/#libro 📖',opinion:'Note-nous dans Accueil 💛',fallbackHint:'Touche une option et je te guide :'},
  it:{menu:'Certo 💛 Sono il tuo assistente. Tocca un’opzione o chiedimi con le tue parole:',choices:[['que es okapizo','🦸','Che cos’è OKAPIZO?'],['que puedes hacer','✨','Cosa puoi fare?'],['como uso la app','📱','Come usare l’app'],['ajustes de la app','⚙️','Impostazioni'],['algo no funciona','🛠️','Qualcosa non funziona'],['rutinas y recordatorios','⏰','Routine']],
   what:'Sono OKAPIZO 🦸, il tuo okapi guardiano e amico. Un’app gratuita creata con amore da una famiglia che vive l’autismo, per tutte le età: comunicare, calma, SOS, routine per età, ricette e apprendimento 💛',
   okapi:'L’okapi è un animale vero e speciale della foresta del Congo, con zampe a strisce, timido e unico 💛',who:'Creato da Maikel Duran, fondatore di OKAPIZO, con la sua famiglia 💛',
@@ -7631,8 +7651,8 @@ const GUIDE_T={
   login:'Entra con codice, sequenza o Google 🔐',install:'Installa gratis https://okapizo.com/app/ 📱',share:'Condividi https://okapizo.com/app/ 💛',
   contacts:'Tocca il pulsante contatti in alto nella chat 📇',deleteChat:'Tocca il cestino in alto nella chat 🗑️',privacy:'I tuoi dati restano sul tuo telefono 🔐',
   cost:'OKAPIZO è gratuito 💛',ages:'Per tutte le età 💛',routines:'Routine per età: Bambini, Giovani e Adulti ⏰',sos:'SOS è aiuto immediato 🆘 In pericolo vero chiama il 112.',
-  problem:'Riapri l’app e controlla la connessione 🛠️ Raccontacelo in Inizio → Più aiuto.',update:'Mi aggiorno da solo 💛',offline:'Senza internet resto con te 📴',
-  book:'Il libro illustrato è su https://okapizo.com/#libro 📖',opinion:'Valutaci in Inizio → Più aiuto 💛',fallbackHint:'Tocca un’opzione e ti guido:'}
+  problem:'Riapri l’app e controlla la connessione 🛠️ Raccontacelo in Inizio.',update:'Mi aggiorno da solo 💛',offline:'Senza internet resto con te 📴',
+  book:'Il libro illustrato è su https://okapizo.com/#libro 📖',opinion:'Valutaci in Inizio 💛',fallbackHint:'Tocca un’opzione e ti guido:'}
 };
 function guideChoices(){
   const q=GUIDE_T[L()]||GUIDE_T.es;
@@ -10264,9 +10284,10 @@ function pageInicio(){
     + asstStripHTML()
     + '<button type="button" class="home-talk-more" id="homeTalkMoreBtn" aria-expanded="'+(!!window.__htOpen)+'" aria-controls="homeTalkMore" onclick="window.__htOpen=!window.__htOpen;var p=document.getElementById(\'homeTalkMore\');if(p)p.hidden=!window.__htOpen;this.setAttribute(\'aria-expanded\',!!window.__htOpen);this.classList.toggle(\'open\',!!window.__htOpen)"><span>'+esc(q.more||q.talk)+'</span><span class="htm-chev" aria-hidden="true">›</span></button>'
     + '<div class="home-talk-panel" id="homeTalkMore"'+(window.__htOpen?'':' hidden')+'>' + chatStripHTML() + homeVoiceHTML() + '</div></section>'
+    + feedbackHTML()
     + (registerVisible?registerHTML():'')
     + homeGroupHTML('',q.family,q.familySub,familyBody)
-    + homeGroupHTML('',q.help,q.helpSub,(kid?'':onboardHTML()+homeTodayHTML())+prodHTML()+companionHTML()+homeHelpHTML()+learnHTML()+feedbackHTML()+(kid?'':communityHTML()+installCardHTML()))
+    + homeGroupHTML('',q.help,q.helpSub,(kid?'':onboardHTML()+homeTodayHTML())+prodHTML()+companionHTML()+homeHelpHTML()+learnHTML()+(kid?'':communityHTML()+installCardHTML()))
     + '</section>';
 }
 const SEARCH_T={
