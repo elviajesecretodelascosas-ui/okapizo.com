@@ -1530,6 +1530,22 @@ button:active{transform:scale(.98)}
 .learn-toggle{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#0b1f33;min-height:48px;cursor:pointer}
 .learn-toggle input{width:26px;height:26px;accent-color:#0b5fff}
 .learn-del{background:none;border:0;width:100%;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#b3261e;cursor:pointer;min-height:48px}
+/* Comentarios y clasificacion: opinion directa al correo de OKAPIZO */
+.fbcard{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:6px 18px 18px;margin:0 0 12px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
+.fbcard>summary{min-height:56px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#0b1f33;cursor:pointer;list-style:none}
+.fbcard>summary::-webkit-details-marker{display:none}
+.fbcard>summary .fbchev{margin-left:auto;color:#5b6b7c;font-size:22px}
+.fbcard p{font-size:15px;line-height:1.5;color:#5b6b7c;margin:0 0 10px}
+.fbstars{display:flex;gap:6px;margin:6px 0 12px}
+.fbstars button{flex:1;min-height:56px;border:2px solid #e2e8f0;border-radius:14px;background:#fff;font-size:28px;line-height:1;color:#cbd5e1;cursor:pointer;padding:6px 0}
+.fbstars button.on{border-color:#f5b301;background:#fff7dd;color:#f5b301}
+.fbcats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fbcats button{min-height:48px;border:2px solid #e2e8f0;border-radius:999px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:#173a5e;cursor:pointer;padding:8px 14px}
+.fbcats button.on{border-color:#0b5fff;background:#e8f0fe;color:#0b3556}
+.fbcard textarea,.fbcard input[type=email]{width:100%;box-sizing:border-box;border:2px solid #e2e8f0;border-radius:14px;font:inherit;font-size:16px;padding:12px;color:#0b1f33;background:#fff}
+.fbcard label{display:block;font-size:15px;font-weight:800;color:#0b1f33;margin:12px 0 6px}
+.fbcard .bigbtn{width:100%;margin:14px 0 0}
+.fbcopy{background:none;border:0;width:100%;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#173a5e;cursor:pointer;min-height:48px}
 </style>
 <style id="ok-heroe">
 /* Heroe amigo para ninos que no leen: guardian grande que saluda por el
@@ -5475,6 +5491,76 @@ function bindLearn(main){
     const wasOn=learnState().on;
     S.learn={on:wasOn,pages:{},cats:{},voices:{},music:{},pics:{},groups:{},hours:{},visits:0}; S.childWords={}; delete S.weatherPlace;
     save(); toast(lnt().deleted); render();
+  });
+}
+
+
+/* ===== Comentarios y clasificacion (v191): la opinion llega al correo
+   de OKAPIZO para poder solucionar. Sin servidor: se abre el correo del
+   usuario ya escrito hacia okapizoss@gmail.com y el usuario toca Enviar.
+   Nada se envia solo ni se guarda el comentario en la app. ===== */
+const FEEDBACK_T={
+ es:{title:'💬 ¿Qué te pareció esta app?',sub:'Tu opinión nos ayuda a mejorar y a solucionar lo que falle. Llega directamente al correo de OKAPIZO.',stars:'Clasifícanos con estrellas',star:n=>n+(n===1?' estrella':' estrellas'),cats:['💛 Me encanta','💡 Sugerencia','🛠️ Algo no funciona','🙋 Necesito ayuda'],comment:'Tu comentario',ph:'Cuéntanos qué te gustó, qué falta o qué no funcionó…',reply:'Tu correo para responderte (opcional)',replyPh:'nombre@correo.com',send:'✉️ Enviar mi opinión por correo',copy:'📋 Copiar mi opinión',copied:'Opinión copiada 💛 Pégala donde quieras.',need:'Toca las estrellas o escribe tu comentario 💛',note:'Al tocar enviar se abre tu correo ya escrito para okapizoss@gmail.com: solo tienes que tocar Enviar. No escribas datos sensibles de salud de tu hijo.',subject:'Opinión OKAPIZO',rating:'Clasificación',kind:'Tipo',text:'Comentario',from:'Responder a',lang:'Idioma',thanks:'Gracias por tu opinión 💛'},
+ en:{title:'💬 What did you think of this app?',sub:'Your opinion helps us improve and fix what fails. It goes straight to the OKAPIZO email.',stars:'Rate us with stars',star:n=>n+(n===1?' star':' stars'),cats:['💛 I love it','💡 Suggestion','🛠️ Something is not working','🙋 I need help'],comment:'Your comment',ph:'Tell us what you liked, what is missing or what did not work…',reply:'Your email so we can reply (optional)',replyPh:'name@email.com',send:'✉️ Send my opinion by email',copy:'📋 Copy my opinion',copied:'Opinion copied 💛 Paste it wherever you like.',need:'Tap the stars or write your comment 💛',note:'When you tap send, your email opens already written to okapizoss@gmail.com: you only tap Send. Do not write sensitive health data about your child.',subject:'OKAPIZO opinion',rating:'Rating',kind:'Type',text:'Comment',from:'Reply to',lang:'Language',thanks:'Thank you for your opinion 💛'},
+ pt:{title:'💬 O que achaste desta app?',sub:'A tua opinião ajuda-nos a melhorar e a resolver o que falhar. Chega diretamente ao email do OKAPIZO.',stars:'Classifica-nos com estrelas',star:n=>n+(n===1?' estrela':' estrelas'),cats:['💛 Adoro','💡 Sugestão','🛠️ Algo não funciona','🙋 Preciso de ajuda'],comment:'O teu comentário',ph:'Conta-nos o que gostaste, o que falta ou o que não funcionou…',reply:'O teu email para respondermos (opcional)',replyPh:'nome@email.com',send:'✉️ Enviar a minha opinião por email',copy:'📋 Copiar a minha opinião',copied:'Opinião copiada 💛 Cola onde quiseres.',need:'Toca nas estrelas ou escreve o teu comentário 💛',note:'Ao tocar em enviar, o teu email abre já escrito para okapizoss@gmail.com: só tens de tocar em Enviar. Não escrevas dados sensíveis de saúde do teu filho.',subject:'Opinião OKAPIZO',rating:'Classificação',kind:'Tipo',text:'Comentário',from:'Responder para',lang:'Idioma',thanks:'Obrigado pela tua opinião 💛'},
+ fr:{title:'💬 Qu’as-tu pensé de cette app ?',sub:'Ton avis nous aide à améliorer et à réparer ce qui ne marche pas. Il arrive directement sur l’email d’OKAPIZO.',stars:'Note-nous avec des étoiles',star:n=>n+(n===1?' étoile':' étoiles'),cats:['💛 Je l’adore','💡 Suggestion','🛠️ Quelque chose ne marche pas','🙋 J’ai besoin d’aide'],comment:'Ton commentaire',ph:'Dis-nous ce que tu as aimé, ce qui manque ou ce qui n’a pas marché…',reply:'Ton email pour te répondre (optionnel)',replyPh:'nom@email.com',send:'✉️ Envoyer mon avis par email',copy:'📋 Copier mon avis',copied:'Avis copié 💛 Colle-le où tu veux.',need:'Touche les étoiles ou écris ton commentaire 💛',note:'En touchant envoyer, ton email s’ouvre déjà écrit pour okapizoss@gmail.com : tu touches seulement Envoyer. N’écris pas de données de santé sensibles de ton enfant.',subject:'Avis OKAPIZO',rating:'Note',kind:'Type',text:'Commentaire',from:'Répondre à',lang:'Langue',thanks:'Merci pour ton avis 💛'},
+ it:{title:'💬 Cosa pensi di questa app?',sub:'La tua opinione ci aiuta a migliorare e a risolvere ciò che non funziona. Arriva direttamente alla email di OKAPIZO.',stars:'Classificaci con le stelle',star:n=>n+(n===1?' stella':' stelle'),cats:['💛 La adoro','💡 Suggerimento','🛠️ Qualcosa non funziona','🙋 Ho bisogno di aiuto'],comment:'Il tuo commento',ph:'Raccontaci cosa ti è piaciuto, cosa manca o cosa non ha funzionato…',reply:'La tua email per risponderti (facoltativo)',replyPh:'nome@email.com',send:'✉️ Invia la mia opinione via email',copy:'📋 Copia la mia opinione',copied:'Opinione copiata 💛 Incollala dove vuoi.',need:'Tocca le stelle o scrivi il tuo commento 💛',note:'Toccando invia, la tua email si apre già scritta per okapizoss@gmail.com: devi solo toccare Invia. Non scrivere dati sensibili di salute di tuo figlio.',subject:'Opinione OKAPIZO',rating:'Classificazione',kind:'Tipo',text:'Commento',from:'Rispondere a',lang:'Lingua',thanks:'Grazie per la tua opinione 💛'}};
+function fbt(){ return FEEDBACK_T[L()]||FEEDBACK_T.es; }
+let fbStars=0, fbCat=0;
+function feedbackHTML(){
+  const q=fbt();
+  return '<details class="fbcard" id="fbCard"><summary>'+esc(q.title)+'<span class="fbchev" aria-hidden="true">›</span></summary>'
+    + '<p>'+esc(q.sub)+'</p>'
+    + '<label>'+esc(q.stars)+'</label><div class="fbstars" role="radiogroup" aria-label="'+esc(q.stars)+'">'
+    + [1,2,3,4,5].map(n=>'<button type="button" data-fbstar="'+n+'" class="'+(n<=fbStars?'on':'')+'" aria-label="'+esc(q.star(n))+'" aria-pressed="'+(n===fbStars)+'">★</button>').join('')
+    + '</div><div class="fbcats">'
+    + q.cats.map((c,i)=>'<button type="button" data-fbcat="'+i+'" class="'+(i===fbCat?'on':'')+'" aria-pressed="'+(i===fbCat)+'">'+esc(c)+'</button>').join('')
+    + '</div>'
+    + '<label for="fbText">'+esc(q.comment)+'</label><textarea id="fbText" rows="4" maxlength="1500" placeholder="'+esc(q.ph)+'"></textarea>'
+    + '<label for="fbReply">'+esc(q.reply)+'</label><input type="email" id="fbReply" inputmode="email" autocomplete="email" placeholder="'+esc(q.replyPh)+'">'
+    + '<button type="button" class="bigbtn gold" id="fbSend">'+esc(q.send)+'</button>'
+    + '<button type="button" class="fbcopy" id="fbCopy">'+esc(q.copy)+'</button>'
+    + '<p>'+esc(q.note)+'</p></details>';
+}
+function feedbackText(){
+  const q=fbt();
+  const txt=(document.getElementById('fbText')||{}).value||'';
+  const reply=((document.getElementById('fbReply')||{}).value||'').trim();
+  const stars=fbStars?('★'.repeat(fbStars)+'☆'.repeat(5-fbStars)+' ('+fbStars+'/5)'):'—';
+  const lines=[q.subject,'',q.rating+': '+stars,q.kind+': '+q.cats[fbCat].replace(/^\S+\s/,''),q.lang+': '+L(),'',
+    q.text+':',txt.trim()||'—'];
+  if(reply) lines.push('',q.from+': '+reply);
+  lines.push('','okapizo.com/app');
+  return lines.join('\n');
+}
+function bindFeedback(main){
+  const card=document.getElementById('fbCard'); if(!card) return;
+  card.querySelectorAll('[data-fbstar]').forEach(b=>b.addEventListener('click',()=>{
+    fbStars=+b.dataset.fbstar;
+    card.querySelectorAll('[data-fbstar]').forEach(x=>{ const n=+x.dataset.fbstar;
+      x.classList.toggle('on',n<=fbStars); x.setAttribute('aria-pressed',n===fbStars); });
+  }));
+  card.querySelectorAll('[data-fbcat]').forEach(b=>b.addEventListener('click',()=>{
+    fbCat=+b.dataset.fbcat;
+    card.querySelectorAll('[data-fbcat]').forEach(x=>{ const on=+x.dataset.fbcat===fbCat;
+      x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+  }));
+  const valid=()=>{ const txt=((document.getElementById('fbText')||{}).value||'').trim();
+    if(!fbStars&&!txt){ toast(fbt().need); return false; } return true; };
+  const send=document.getElementById('fbSend');
+  if(send) send.addEventListener('click',()=>{
+    if(!valid()) return;
+    const q=fbt();
+    const subject='['+q.subject+(fbStars?' '+'★'.repeat(fbStars):'')+'] '+q.cats[fbCat].replace(/^\S+\s/,'');
+    window.location.href='mailto:okapizoss@gmail.com?subject='+encodeURIComponent(subject)
+      +'&body='+encodeURIComponent(feedbackText());
+    toast(q.thanks);
+  });
+  const copy=document.getElementById('fbCopy');
+  if(copy) copy.addEventListener('click',async()=>{
+    if(!valid()) return;
+    const ok=await copyShareText(feedbackText());
+    toast(ok?fbt().copied:feedbackText());
   });
 }
 
@@ -10036,7 +10122,7 @@ function pageInicio(){
     + '<div class="home-talk-panel" id="homeTalkMore"'+(window.__htOpen?'':' hidden')+'>' + chatStripHTML() + homeVoiceHTML() + '</div></section>'
     + (registerVisible?registerHTML():'')
     + homeGroupHTML('',q.family,q.familySub,familyBody)
-    + homeGroupHTML('',q.help,q.helpSub,(kid?'':onboardHTML()+homeTodayHTML())+prodHTML()+companionHTML()+homeHelpHTML()+learnHTML()+(kid?'':communityHTML()+installCardHTML()))
+    + homeGroupHTML('',q.help,q.helpSub,(kid?'':onboardHTML()+homeTodayHTML())+prodHTML()+companionHTML()+homeHelpHTML()+learnHTML()+feedbackHTML()+(kid?'':communityHTML()+installCardHTML()))
     + '</section>';
 }
 const SEARCH_T={
@@ -12588,6 +12674,7 @@ function bindPage(main){
   const hbt=document.getElementById('homeBigText'); if(hbt)hbt.addEventListener('click',()=>{ S.settings.bigText=!S.settings.bigText; save(); render(); });
   bindInstall(main);
   bindLearn(main);
+  bindFeedback(main);
   bindFood(main);
   for(let i=0;i<5;i++){ const el=document.getElementById('parentPath'+i);
     if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) parentsOpen[i]=el.open; }); }
