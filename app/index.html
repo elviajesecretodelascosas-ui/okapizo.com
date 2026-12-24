@@ -8100,7 +8100,7 @@ const GUIDE_T={
   lang:'Hablo 5 idiomas: español, inglés, portugués, francés e italiano 🌍 Cámbialo en Padres → Idioma y letra, o abre https://okapizo.com/app/?lang=en (en, pt, fr, it).',
   sound:'Si no se oye mi voz 🔊: 1) sube el volumen multimedia, 2) mira que el altavoz del chat esté activado, 3) cierra y abre la app para actualizarla. Las voces de niña y niño suenan suaves a propósito. Si sigue igual, cuéntamelo en Padres → Tu opinión y lo solucionamos.',
   mic:'Si el micrófono no escucha 🎙️: toca el micrófono dentro de la caja de escribir y permite el micrófono cuando el móvil lo pida. Hablo mejor con la app abierta y un poco de silencio. También puedes escribirme: te entiendo igual 💛',
-  login:'Para entrar puedes crear sesión con clave o patrón, o con Google. Facebook aún está en revisión de Meta, así que puede no dejar entrar a todo el mundo todavía. Cerrar sesión no borra tus datos: vuelves a entrar y todo sigue en tu móvil 🔐',
+  login:'Para entrar puedes crear sesión con clave o patrón, o con Google. Cerrar sesión no borra tus datos: vuelves a entrar y todo sigue en tu móvil 🔐',
   install:'Puedes instalarme gratis 📱: abre https://okapizo.com/app/ en Chrome, toca ⋮ → «Añadir a pantalla de inicio» o «Instalar app». Funciono en todo el mundo y también sin internet en lo esencial. Aún no estoy en Play Store: el enlace es la vía oficial.',
   share:'Para compartir OKAPIZO 💛: en el chat toca Opciones → Compartir en redes (WhatsApp, Instagram, Threads, TikTok, YouTube, Facebook, Pinterest y X), o copia https://okapizo.com/app/ y pégalo donde quieras. Para invitar a un contacto, toca el botón de contactos de arriba.',
   contacts:'Para hablar con tus contactos 📇: toca el botón de persona con + arriba del chat, elige un contacto de tu teléfono y le llega tu invitación por WhatsApp, llamada, SMS o correo con tu código de chat y videollamada. Por privacidad, ninguna app web puede leer tus contactos de WhatsApp o Facebook; los del teléfono sí, solo con tu permiso.',
@@ -8127,7 +8127,7 @@ const GUIDE_T={
   lang:'I speak 5 languages 🌍 Change it in Parents → Language, or open https://okapizo.com/app/?lang=es',
   sound:'If you cannot hear my voice 🔊: raise the media volume, check the chat speaker is on, and reopen the app to update it.',
   mic:'If the microphone does not listen 🎙️: tap the microphone in the writing box and allow microphone permission. You can also write to me 💛',
-  login:'You can sign in with a PIN or pattern, or with Google. Facebook is still under Meta review. Signing out does not delete your data 🔐',
+  login:'You can sign in with a PIN or pattern, or with Google. Signing out does not delete your data 🔐',
   install:'Install me free 📱: open https://okapizo.com/app/ in Chrome → ⋮ → Add to Home screen. I work worldwide and offline for the essentials.',
   share:'To share OKAPIZO 💛: chat Options → Share on social networks, or copy https://okapizo.com/app/',
   contacts:'Tap the person-with-+ button at the top of chat 📇, choose a phone contact and invite them by WhatsApp, call, SMS or email with your chat code.',
@@ -9788,7 +9788,7 @@ function openRealChat(){const ov=rcEnsureOverlay();ov.classList.add('open');rcLo
 function closeRealChat(){rcHangupCall(false);const ov=document.getElementById('realChatOverlay');if(ov)ov.classList.remove('open');if(RC.unsub){RC.unsub();RC.unsub=null;}}
 function rcClock(iso){try{return new Intl.DateTimeFormat(L(),{hour:'2-digit',minute:'2-digit'}).format(new Date(iso));}catch(e){return '';}}
 function rcListTime(iso){try{const d=new Date(iso),now=new Date();const sameDay=d.toDateString()===now.toDateString();if(sameDay)return new Intl.DateTimeFormat(L(),{hour:'2-digit',minute:'2-digit'}).format(d);const y=new Date(now);y.setDate(now.getDate()-1);if(d.toDateString()===y.toDateString())return new Intl.DateTimeFormat(L(),{weekday:'short'}).format(d);return new Intl.DateTimeFormat(L(),{day:'2-digit',month:'2-digit',year:'2-digit'}).format(d);}catch(e){return '';}}
-function rcKnownName(){try{const a=(typeof load==='function')?load():{};return (localStorage.getItem('okapizo:chatreal-name')||(a.google&&a.google.name)||(a.facebook&&a.facebook.name)||S.profile.name||regName()||'').trim();}catch(e){return regName()||'';}}
+function rcKnownName(){try{const a=(typeof load==='function')?load():{};return (localStorage.getItem('okapizo:chatreal-name')||(a.google&&a.google.name)||S.profile.name||regName()||'').trim();}catch(e){return regName()||'';}}
 function rcAvatarHTML(person,small){
   const name=(person&&person.name)||'OKAPIZO';const col=(person&&person.avatar_color)||'#0b4f8a';
   const url=person&&person.avatar_path?RC.avaSigned[person.avatar_path]:'';
@@ -15470,9 +15470,8 @@ recoverProfileName();
 'use strict';
 /* Configuración real. Google conectado (v150); sin App ID/servidor OKAPIZO no finge Meta ni SMS:
    - googleClientId: Client ID web de Google Cloud para okapizo.com (público, GIS).
-   - facebookAppId: App ID de Meta for Developers para okapizo.com.
    - phoneAuthEndpoint: servidor seguro propio que envía/verifica códigos SMS. */
-window.OKAPIZO_AUTH_CONFIG=Object.assign({googleClientId:'581761019288-d48ribhm19vcf6sg6u9d1b4v4d5q0bsk.apps.googleusercontent.com',facebookAppId:'1208859934991249',phoneAuthEndpoint:''},window.OKAPIZO_AUTH_CONFIG||{});if(!window.OKAPIZO_AUTH_CONFIG.googleClientId)window.OKAPIZO_AUTH_CONFIG.googleClientId='581761019288-d48ribhm19vcf6sg6u9d1b4v4d5q0bsk.apps.googleusercontent.com';if(!window.OKAPIZO_AUTH_CONFIG.facebookAppId)window.OKAPIZO_AUTH_CONFIG.facebookAppId='1208859934991249';
+window.OKAPIZO_AUTH_CONFIG=Object.assign({googleClientId:'581761019288-d48ribhm19vcf6sg6u9d1b4v4d5q0bsk.apps.googleusercontent.com',phoneAuthEndpoint:''},window.OKAPIZO_AUTH_CONFIG||{});if(!window.OKAPIZO_AUTH_CONFIG.googleClientId)window.OKAPIZO_AUTH_CONFIG.googleClientId='581761019288-d48ribhm19vcf6sg6u9d1b4v4d5q0bsk.apps.googleusercontent.com';
 var KEY='okapizo:auth:v1', SESSION='okapizo:auth-unlocked', ROLE='okapizo:auth-role';
 var T={
  es:{title:'Sesión y seguridad',sub:'Padres, niños y cuidadores protegidos en este dispositivo.',open:'Sesión abierta',closed:'Sesión cerrada',google:'Entrar con Google',googleSub:'Con tu cuenta de Google',phone:'Código por teléfono',phoneSub:'Mensaje de seguridad al número asociado',pin:'Clave PIN',pinSub:'Crear, generar o cambiar tu clave',pattern:'Patrón',patternSub:'Dibujar un patrón de 4 a 9 puntos',close:'Cerrar sesión',closeSub:'Bloquear OKAPIZO ahora',openSession:'Abrir sesión',createSession:'Crear sesión',back:'Volver',save:'Guardar',cancel:'Cancelar',createFirst:'Primero crea una clave o un patrón. Así nadie se queda fuera y SOS/Calma siguen disponibles.',googleMissing:'No se pudo cargar Google. Revisa tu conexión e inténtalo otra vez; mientras tanto usa clave o patrón.',phoneMissing:'El código SMS aún no está activado: necesita un servidor seguro de mensajes. No se enviará ningún código falso. Puedes guardar el número asociado y usar clave o patrón.',saved:'Guardado con amor y seguridad 💛',wrong:'Esa clave o patrón no coincide. Inténtalo otra vez, con calma.',lockedWait:'Demasiados intentos. Espera unos segundos.',role:'¿Quién entra?',parent:'Padre / madre',child:'Niño / niña',caregiver:'Cuidador / a',lockOnOpen:'Pedir clave o patrón al abrir',lockOnOpenSub:'Protege perfiles, estudios, rutinas y datos de la familia.',remove:'Quitar seguridad',removeSub:'Borrar clave, patrón y accesos guardados',protected:'Perfiles y estudios protegidos solo en este móvil. La clave y el patrón nunca se guardan escritos: solo una huella segura.',emergency:'En una crisis, SOS y Calma nunca se bloquean.'},
@@ -15502,7 +15501,7 @@ function ft(k){return (FT[lang()]&&FT[lang()][k])||FT.es[k]||k;}
 function profileNames(){try{var u=localStorage.getItem('okapizo:current')||'familia';var d=JSON.parse(localStorage.getItem('okapizo:user:'+u)||'{}');var pr=d.profile||{};return {child:String(pr.childName||pr.name||'').trim(),adult:String(pr.name||'').trim()};}catch(e){return {child:'',adult:''};}}
 function guardianOf(a){a=a||load();return a.guardian&&a.guardian.adultName?a.guardian:null;}
 function childNameOf(a){var g=guardianOf(a);return (g&&g.childName)||profileNames().child||'';}
-function accountHintOf(a){a=a||load();if(a.google&&a.google.email)return a.google.email;if(a.facebook&&a.facebook.email)return a.facebook.email;if(a.phoneHint)return a.phoneHint;return '';}
+function accountHintOf(a){a=a||load();if(a.google&&a.google.email)return a.google.email;if(a.phoneHint)return a.phoneHint;return '';}
 function logUsage(type,pageName,force){
   var a=load();if(!guardianOf(a))return;
   var now=Date.now(),list=Array.isArray(a.usage)?a.usage:[],last=list[list.length-1];
@@ -15616,7 +15615,7 @@ function row(id,ico,title,sub,badge){return '<button type="button" class="ok-aut
 function openPanel(msg,kind){
   var a=load();overlay.classList.add('open');
   var firstRows=row('okAuthPin','🔢',t('pin'),t('pinSub'),a.pin?'✓':'')+row('okAuthPattern','⠿',t('pattern'),t('patternSub'),a.pattern?'✓':'');
-  var accountRows=row('okAuthGoogle','G',t('google'),a.google&&a.google.email?a.google.email:t('googleSub'),a.google?'✓':'')+row('okAuthFacebook','f',wt('facebook'),a.facebook&&a.facebook.email?a.facebook.email:wt('fbSub'),a.facebook?'✓':'')+row('okAuthEmail','📧',et('email'),a.email||et('emailSub'),a.email?'✓':'')+row('okAuthPhone','✉️',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'),a.phoneHint?'✓':'');
+  var accountRows=row('okAuthGoogle','G',t('google'),a.google&&a.google.email?a.google.email:t('googleSub'),a.google?'✓':'')+row('okAuthEmail','📧',et('email'),a.email||et('emailSub'),a.email?'✓':'')+row('okAuthPhone','✉️',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'),a.phoneHint?'✓':'');
   var moodState=(kind==='err'||kind==='warn')?'sad':(msg===t('saved')?'celebrate':(!hasCred(a)?'greet':'celebrate'));
   var moodMsg=moodState==='sad'?mt('sad'):(moodState==='greet'?mt('greet'):mt('celebrate'));
   overlay.innerHTML='<div class="ok-auth-card">'+head(hasCred(a)?t('sub'):t('createFirst'),moodState,moodMsg)+
@@ -15638,7 +15637,6 @@ function openPanel(msg,kind){
   var ai=document.getElementById('okAuthIntro');if(ai)ai.onclick=function(){showIntro();};
   document.getElementById('okAuthDone').onclick=function(){if(hasCred(a)&&!unlocked()){closePanel();showLock();}else closePanel();};
   document.getElementById('okAuthGoogle').onclick=function(){if(!hasCred(a)&&!consentOK())return;googleFlow();};
-  document.getElementById('okAuthFacebook').onclick=function(){if(!hasCred(a)&&!consentOK())return;facebookFlow();};
   document.getElementById('okAuthEmail').onclick=function(){if(!hasCred(a)&&!consentOK())return;emailFlow();};
   document.getElementById('okAuthPhone').onclick=function(){if(!hasCred(a)&&!consentOK())return;phoneFlow();};
   document.getElementById('okAuthPin').onclick=function(){if(!hasCred(a)&&!consentOK())return;guardChange('pin',pinFlow);};
@@ -15810,23 +15808,23 @@ function googleFlow(){
 }
 
 var WT={
- es:{tag:'Tu amigo guardián para comunicar, calmar y crecer en familia',create:'Crea tu sesión para entrar',google:'Continuar con Google',facebook:'Continuar con Facebook',phone:'Continuar con mi teléfono',pin:'Crear clave o patrón',pinSub:'Sin cuentas: tu clave segura en este móvil',skip:'Entrar sin sesión por ahora',fbSub:'Con tu cuenta de Facebook',fbMissing:'Facebook está conectado, pero la app de Meta aún no está publicada: por ahora solo pueden entrar las cuentas con rol en la app. Si Meta no te deja, entra con Google, clave o patrón.'},
- en:{tag:'Your guardian friend to communicate, calm and grow as a family',create:'Create your session to enter',google:'Continue with Google',facebook:'Continue with Facebook',phone:'Continue with my phone',pin:'Create key or pattern',pinSub:'No accounts: your secure key on this phone',skip:'Enter without a session for now',fbSub:'With your Facebook account',fbMissing:'Facebook is connected, but the Meta app is not published yet: for now only accounts with a role in the app can sign in. If Meta does not let you in, use Google, key or pattern.'},
- pt:{tag:'O teu amigo guardião para comunicar, acalmar e crescer em família',create:'Cria a tua sessão para entrar',google:'Continuar com Google',facebook:'Continuar com Facebook',phone:'Continuar com o meu telefone',pin:'Criar chave ou padrão',pinSub:'Sem contas: a tua chave segura neste telemóvel',skip:'Entrar sem sessão por agora',fbSub:'Com a tua conta Facebook',fbMissing:'O Facebook está ligado, mas a app Meta ainda não está publicada: por agora só entram contas com função na app. Se a Meta não deixar, usa Google, chave ou padrão.'},
- fr:{tag:'Ton ami gardien pour communiquer, calmer et grandir en famille',create:'Crée ta session pour entrer',google:'Continuer avec Google',facebook:'Continuer avec Facebook',phone:'Continuer avec mon téléphone',pin:'Créer clé ou schéma',pinSub:'Sans compte : ta clé sécurisée sur ce téléphone',skip:'Entrer sans session pour l’instant',fbSub:'Avec ton compte Facebook',fbMissing:'Facebook est connecté, mais l’app Meta n’est pas encore publiée : pour l’instant, seuls les comptes avec un rôle dans l’app peuvent entrer. Sinon, Google, clé ou schéma.'},
- it:{tag:'Il tuo amico guardiano per comunicare, calmare e crescere in famiglia',create:'Crea la tua sessione per entrare',google:'Continua con Google',facebook:'Continua con Facebook',phone:'Continua con il mio telefono',pin:'Crea chiave o sequenza',pinSub:'Senza account: la tua chiave sicura su questo telefono',skip:'Entra senza sessione per ora',fbSub:'Con il tuo account Facebook',fbMissing:'Facebook è collegato, ma l’app Meta non è ancora pubblicata: per ora entrano solo gli account con un ruolo nell’app. Altrimenti usa Google, chiave o sequenza.'}};
+ es:{tag:'Tu amigo guardián para comunicar, calmar y crecer en familia',create:'Crea tu sesión para entrar',google:'Continuar con Google',phone:'Continuar con mi teléfono',pin:'Crear clave o patrón',pinSub:'Sin cuentas: tu clave segura en este móvil',skip:'Entrar sin sesión por ahora'},
+ en:{tag:'Your guardian friend to communicate, calm and grow as a family',create:'Create your session to enter',google:'Continue with Google',phone:'Continue with my phone',pin:'Create key or pattern',pinSub:'No accounts: your secure key on this phone',skip:'Enter without a session for now'},
+ pt:{tag:'O teu amigo guardião para comunicar, acalmar e crescer em família',create:'Cria a tua sessão para entrar',google:'Continuar com Google',phone:'Continuar com o meu telefone',pin:'Criar chave ou padrão',pinSub:'Sem contas: a tua chave segura neste telemóvel',skip:'Entrar sem sessão por agora'},
+ fr:{tag:'Ton ami gardien pour communiquer, calmer et grandir en famille',create:'Crée ta session pour entrer',google:'Continuer avec Google',phone:'Continuer avec mon téléphone',pin:'Créer clé ou schéma',pinSub:'Sans compte : ta clé sécurisée sur ce téléphone',skip:'Entrer sans session pour l’instant'},
+ it:{tag:'Il tuo amico guardiano per comunicare, calmare e crescere in famiglia',create:'Crea la tua sessione per entrare',google:'Continua con Google',phone:'Continua con il mio telefono',pin:'Crea chiave o sequenza',pinSub:'Senza account: la tua chiave sicura su questo telefono',skip:'Entra senza sessione per ora'}};
 function wt(k){return (WT[lang()]&&WT[lang()][k])||WT.es[k]||k;}
 
-/* Concepto de acceso: Google y Meta (Facebook) usan la cuenta que la
+/* Concepto de acceso: Google usa la cuenta que la
    familia ya tiene; con correo nuevo se crea el acceso OKAPIZO en este
    móvil (correo asociado + clave). Confirmar el correo necesitará un
    servidor seguro: no se envía ningún correo falso. */
 var ET={
- es:{email:'Crear con correo nuevo',emailSub:'Tu correo + una clave segura',concept:'Google y Meta (Facebook) usan tu cuenta de siempre. Con correo nuevo creas tu acceso OKAPIZO aquí, en tu móvil.',note:'Tu correo queda asociado solo en este móvil. Ahora crea tu clave para entrar: así tu sesión queda protegida. La confirmación por correo llegará cuando OKAPIZO conecte su servidor seguro; no te enviaremos ningún correo falso.',bad:'Ese correo no parece completo 🥺 Revísalo y lo intentamos otra vez, juntitos.'},
- en:{email:'Create with a new email',emailSub:'Your email + a secure key',concept:'Google and Meta (Facebook) use the account you already have. With a new email you create your OKAPIZO access here, on your phone.',note:'Your email stays linked only on this phone. Now create your key to enter, so your session stays protected. Email confirmation will come when OKAPIZO connects its secure server; we will not send any fake email.',bad:'That email looks incomplete 🥺 Check it and let us try again, together.'},
- pt:{email:'Criar com correio novo',emailSub:'O teu correio + uma chave segura',concept:'Google e Meta (Facebook) usam a conta que já tens. Com correio novo crias o teu acesso OKAPIZO aqui, no teu telemóvel.',note:'O teu correio fica associado só neste telemóvel. Agora cria a tua chave para entrar e proteger a sessão. A confirmação por correio chegará quando o OKAPIZO ligar o servidor seguro; não enviamos correio falso.',bad:'Esse correio parece incompleto 🥺 Revê e tentamos outra vez, juntinhos.'},
- fr:{email:'Créer avec un nouvel e-mail',emailSub:'Ton e-mail + une clé sécurisée',concept:'Google et Meta (Facebook) utilisent le compte que tu as déjà. Avec un nouvel e-mail, tu crées ton accès OKAPIZO ici, sur ton téléphone.',note:'Ton e-mail reste associé seulement sur ce téléphone. Crée maintenant ta clé pour entrer et protéger ta session. La confirmation par e-mail viendra quand OKAPIZO connectera son serveur sécurisé ; aucun faux e-mail.',bad:'Cet e-mail semble incomplet 🥺 Vérifie-le et réessayons, ensemble.'},
- it:{email:'Crea con una nuova e-mail',emailSub:'La tua e-mail + una chiave sicura',concept:'Google e Meta (Facebook) usano l’account che hai già. Con una nuova e-mail crei il tuo accesso OKAPIZO qui, sul tuo telefono.',note:'La tua e-mail resta collegata solo su questo telefono. Ora crea la chiave per entrare e proteggere la sessione. La conferma via e-mail arriverà quando OKAPIZO collegherà il server sicuro; nessuna e-mail falsa.',bad:'Quella e-mail sembra incompleta 🥺 Controllala e riproviamo, insieme.'}};
+ es:{email:'Crear con correo nuevo',emailSub:'Tu correo + una clave segura',concept:'Google usa tu cuenta de siempre. Con correo nuevo creas tu acceso OKAPIZO aquí, en tu móvil.',note:'Tu correo queda asociado solo en este móvil. Ahora crea tu clave para entrar: así tu sesión queda protegida. La confirmación por correo llegará cuando OKAPIZO conecte su servidor seguro; no te enviaremos ningún correo falso.',bad:'Ese correo no parece completo 🥺 Revísalo y lo intentamos otra vez, juntitos.'},
+ en:{email:'Create with a new email',emailSub:'Your email + a secure key',concept:'Google uses the account you already have. With a new email you create your OKAPIZO access here, on your phone.',note:'Your email stays linked only on this phone. Now create your key to enter, so your session stays protected. Email confirmation will come when OKAPIZO connects its secure server; we will not send any fake email.',bad:'That email looks incomplete 🥺 Check it and let us try again, together.'},
+ pt:{email:'Criar com correio novo',emailSub:'O teu correio + uma chave segura',concept:'O Google usa a conta que já tens. Com correio novo crias o teu acesso OKAPIZO aqui, no teu telemóvel.',note:'O teu correio fica associado só neste telemóvel. Agora cria a tua chave para entrar e proteger a sessão. A confirmação por correio chegará quando o OKAPIZO ligar o servidor seguro; não enviamos correio falso.',bad:'Esse correio parece incompleto 🥺 Revê e tentamos outra vez, juntinhos.'},
+ fr:{email:'Créer avec un nouvel e-mail',emailSub:'Ton e-mail + une clé sécurisée',concept:'Google utilise le compte que tu as déjà. Avec un nouvel e-mail, tu crées ton accès OKAPIZO ici, sur ton téléphone.',note:'Ton e-mail reste associé seulement sur ce téléphone. Crée maintenant ta clé pour entrer et protéger ta session. La confirmation par e-mail viendra quand OKAPIZO connectera son serveur sécurisé ; aucun faux e-mail.',bad:'Cet e-mail semble incomplet 🥺 Vérifie-le et réessayons, ensemble.'},
+ it:{email:'Crea con una nuova e-mail',emailSub:'La tua e-mail + una chiave sicura',concept:'Google usa l’account che hai già. Con una nuova e-mail crei il tuo accesso OKAPIZO qui, sul tuo telefono.',note:'La tua e-mail resta collegata solo su questo telefono. Ora crea la chiave per entrare e proteggere la sessione. La conferma via e-mail arriverà quando OKAPIZO collegherà il server sicuro; nessuna e-mail falsa.',bad:'Quella e-mail sembra incompleta 🥺 Controllala e riproviamo, insieme.'}};
 function et(k){return (ET[lang()]&&ET[lang()][k])||ET.es[k]||k;}
 function emailFlow(msg){
   var a=load();overlay.classList.add('open');
@@ -15876,25 +15874,8 @@ function consentOK(){
   if(box)box.scrollIntoView({behavior:'smooth',block:'center'});
   return false;
 }
-function facebookFlow(){
-  var cfg=window.OKAPIZO_AUTH_CONFIG||{};
-  if(!cfg.facebookAppId){openPanel(wt('fbMissing'),'warn');return;}
-  function doLogin(){
-    try{
-      window.FB.init({appId:String(cfg.facebookAppId),cookie:true,xfbml:false,version:'v21.0'});
-      window.FB.login(function(resp){
-        if(!resp||!resp.authResponse){openPanel(wt('fbMissing'),'warn');return;}
-        window.FB.api('/me',{fields:'name,email'},function(me){
-          var a=load();a.facebook={name:(me&&me.name)||'',email:(me&&me.email)||'',id:(me&&me.id)||''};save(a);enterApp();toast(t('saved'));if(role()==='child'&&!guardianOf())openPanel(ft('need'),'warn');
-        });
-      },{scope:'public_profile,email'});
-    }catch(e){openPanel(wt('fbMissing'),'warn');}
-  }
-  if(window.FB)doLogin();
-  else{var s=document.createElement('script');s.src='https://connect.facebook.net/'+({es:'es_ES',en:'en_US',pt:'pt_PT',fr:'fr_FR',it:'it_IT'}[lang()]||'es_ES')+'/sdk.js';s.async=true;s.onload=doLogin;s.onerror=function(){openPanel(wt('fbMissing'),'warn');};document.head.appendChild(s);}
-}
 /* Primera imagen al ingresar: OKAPIZO saluda y la familia crea su
-   sesión con Google, Facebook, teléfono o clave/patrón. SOS y Calma
+   sesión con Google, teléfono o clave/patrón. SOS y Calma
    nunca se bloquean y se puede entrar sin sesión. */
 function welcomeSeen(){try{return localStorage.getItem('okapizo:welcome-seen')==='1';}catch(e){return false;}}
 function markWelcomeSeen(){try{localStorage.setItem('okapizo:welcome-seen','1');}catch(e){}}
@@ -15903,7 +15884,7 @@ function markWelcomeSeen(){try{localStorage.setItem('okapizo:welcome-seen','1');
    Sin clave creada también cierra: al ingresar se ofrece crear clave. */
 function signedOut(){try{return localStorage.getItem('okapizo:signed-out')==='1';}catch(e){return false;}}
 function setSignedOut(v){try{v?localStorage.setItem('okapizo:signed-out','1'):localStorage.removeItem('okapizo:signed-out');}catch(e){}}
-function hasProfileOrAccount(a){a=a||load();var n=profileNames();return !!(n.child||n.adult||a.email||a.phoneHint||(a.google&&a.google.email)||(a.facebook&&a.facebook.email)||guardianOf(a));}
+function hasProfileOrAccount(a){a=a||load();var n=profileNames();return !!(n.child||n.adult||a.email||a.phoneHint||(a.google&&a.google.email)||guardianOf(a));}
 function inSession(){if(signedOut())return false;if(hasCred())return unlocked();return welcomeSeen()||hasProfileOrAccount();}
 function enterApp(){setSignedOut(false);markWelcomeSeen();setUnlocked(true);closePanel();lock.classList.remove('open');lock.innerHTML='';refreshDrawer();refreshSessionUI();logChildEntry();}
 var ST={
@@ -15969,7 +15950,6 @@ function showWelcomeOptions(){
     +(cred?unlockHTML('welcome'):'')
     +'<div class="ok-auth-list">'
     +row('okWelcomeGoogle','G',wt('google'),a.google&&a.google.email?a.google.email:t('googleSub'))
-    +row('okWelcomeFacebook','f',wt('facebook'),a.facebook&&a.facebook.email?a.facebook.email:wt('fbSub'))
     +row('okWelcomePhone','☎',wt('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'))
     +row('okWelcomeEmail','@',et('email'),a.email||et('emailSub'))
     +(cred?'':row('okWelcomePin','•••',st('createKey'),wt('pinSub')))
@@ -15980,7 +15960,6 @@ function showWelcomeOptions(){
     +'<p class="ok-auth-note">'+esc(t('protected'))+'<br>'+esc(t('emergency'))+'</p>'
     +'<button type="button" class="ok-intro-again" id="okWelcomeIntro">'+esc(introT('again'))+'</button></div>';
   overlay.querySelector('#okWelcomeGoogle .ico').classList.add('g');
-  overlay.querySelector('#okWelcomeFacebook .ico').classList.add('f');
   bindRoles(overlay);
   /* Cambiar de rol reabre el panel: en la bienvenida solo guarda el rol */
   overlay.querySelectorAll('[data-ok-role]').forEach(function(b){
@@ -15989,7 +15968,6 @@ function showWelcomeOptions(){
   });
   if(cred)bindUnlock(overlay,'welcome',function(){enterApp();if(role()==='child'&&!guardianOf())openPanel(ft('need'),'warn');});
   document.getElementById('okWelcomeGoogle').onclick=function(){if(!cred&&!consentOK())return;googleFlow();};
-  document.getElementById('okWelcomeFacebook').onclick=function(){if(!cred&&!consentOK())return;facebookFlow();};
   document.getElementById('okWelcomePhone').onclick=function(){if(!cred&&!consentOK())return;phoneFlow();};
   document.getElementById('okWelcomeEmail').onclick=function(){if(!cred&&!consentOK())return;emailFlow();};
   var wp=document.getElementById('okWelcomePin');if(wp)wp.onclick=function(){if(!consentOK())return;pinFlow();};
@@ -16012,14 +15990,13 @@ function showLock(){
   var a=load();if(!hasCred(a))return;
   emergencyOnly=false;ret.classList.remove('open');lock.classList.add('open');
   lock.innerHTML='<div class="ok-auth-card">'+head(t('closed'),'greet',mt('wait'))+roleRow()+(role()==='child'?guardianCardHTML(a):'')+unlockHTML('lock')+
-  '<div class="ok-auth-list">'+row('okLockGoogle','G',t('google'),t('googleSub'))+row('okLockFacebook','f',wt('facebook'),wt('fbSub'))+row('okLockEmail','@',et('email'),a.email||et('emailSub'))+row('okLockPhone','☎',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'))+'</div>'+
+  '<div class="ok-auth-list">'+row('okLockGoogle','G',t('google'),t('googleSub'))+row('okLockEmail','@',et('email'),a.email||et('emailSub'))+row('okLockPhone','☎',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'))+'</div>'+
   '<p class="ok-auth-note" style="text-align:center">'+esc(t('emergency'))+'</p>'+
   '<div class="ok-lock-emergency"><button type="button" class="sos" id="okLockSos">SOS</button><button type="button" class="calm" id="okLockCalm">Calma</button></div></div>';
   bindRoles(lock);
   bindUnlock(lock,'lock',function(){setSignedOut(false);markWelcomeSeen();setUnlocked(true);lock.classList.remove('open');lock.innerHTML='';refreshDrawer();refreshSessionUI();logChildEntry();if(role()==='child'&&!guardianOf())openPanel(ft('need'),'warn');});
   var lgl=document.getElementById('okGuardianLink');if(lgl)lgl.onclick=function(){lock.classList.remove('open');guardChange('guardian',guardianFlow);};
   document.getElementById('okLockGoogle').onclick=function(){lock.classList.remove('open');googleFlow();};
-  document.getElementById('okLockFacebook').onclick=function(){lock.classList.remove('open');facebookFlow();};
   document.getElementById('okLockEmail').onclick=function(){lock.classList.remove('open');emailFlow();};
   document.getElementById('okLockPhone').onclick=function(){lock.classList.remove('open');phoneFlow();};
   document.getElementById('okLockSos').onclick=function(){emergency('sos');};
@@ -16076,7 +16053,7 @@ function addDrawerButton(){
   }
   refreshDrawer();refreshSessionUI();
 }
-window.OKAPIZO_AUTH={open:openPanel,google:googleFlow,welcome:showWelcome,intro:showIntro,options:showWelcomeOptions,facebook:facebookFlow,email:emailFlow,closeSession:closeSession,showLock:showLock,isUnlocked:unlocked,inSession:inSession,signedOut:signedOut,hasCredential:function(){return hasCred();},guardian:function(){return guardianOf();},usage:function(){return usageStats(load());},logUsage:logUsage};
+window.OKAPIZO_AUTH={open:openPanel,google:googleFlow,welcome:showWelcome,intro:showIntro,options:showWelcomeOptions,email:emailFlow,closeSession:closeSession,showLock:showLock,isUnlocked:unlocked,inSession:inSession,signedOut:signedOut,hasCredential:function(){return hasCred();},guardian:function(){return guardianOf();},usage:function(){return usageStats(load());},logUsage:logUsage};
 try{
   var lastSeenPage=document.body&&document.body.dataset?document.body.dataset.page:'';
   if(window.MutationObserver&&document.body)new MutationObserver(function(){
