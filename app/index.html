@@ -2355,7 +2355,7 @@ function pageRutinas(){
       + '<p style="text-align:center;font-weight:700;color:var(--blue-deep);margin:10px 0 0">'+esc(rt('editHint'))+'</p></div>';
     editHTML += '<div class="card"><h3>'+esc(t('addStep'))+'</h3>'
         + '<input id="newStep" placeholder="'+esc(t('stepPlaceholder'))+'">'
-        + '<div class="iconpick" role="group" aria-label="Icono del paso">'+['⭐','🍎','💧','🚿','👕','🎒','📚','🎵','🌿','💛','🏠','🚗'].map((e,i)=>'<button data-stepicon="'+e+'" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+emoHTML(e)+'</button>').join('')+'</div>'
+        + '<div class="iconpick" role="group" aria-label="Icono del paso">'+['⭐','🍎','💧','🚿','👕','🎒','📚','🎵','🌿','💛','🏠','🚗'].map((e,i)=>'<button data-stepicon="'+e+'" aria-label="Icono de la tarea" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+emoHTML(e)+'</button>').join('')+'</div>'
         + '<button class="bigbtn gold" id="addStepBtn">'+esc(t('add'))+'</button>'
         + '</div>';
     if(editing){
