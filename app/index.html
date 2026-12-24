@@ -3059,6 +3059,18 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .page-inicio .home-talk-panel .chat-strip{width:100%!important}
 @media(max-width:380px){.page-inicio .home-talk-one .asst-strip b{font-size:15.5px!important}}
 </style>
+<style id="ok-v189-rutinas-grupos">
+/* v189 Rutinas clasificadas: ninos / jovenes / adultos, cada uno lo suyo */
+.page-rutinas .rout-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#f1eee4;border:1px solid #e6e2d8;border-radius:16px;padding:5px;margin:2px 0 14px;font-family:Inter,sans-serif}
+.page-rutinas .rout-tabs button{min-height:52px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#68798c;cursor:pointer;padding:6px 2px;line-height:1.15}
+.page-rutinas .rout-tabs button .rc{display:block;font-size:12px;font-weight:600;color:#93a2b1;margin-top:1px}
+.page-rutinas .rout-tabs button.on{background:#fff;color:#173a56;box-shadow:0 2px 10px rgba(23,58,86,.10)}
+.page-rutinas .rout-tabs button.on .rc{color:#8a6d1f}
+.page-rutinas .rout-sec-head{display:flex;gap:12px;align-items:flex-start;margin:0 2px 12px;font-family:Inter,sans-serif}
+.page-rutinas .rout-sec-head .aico{flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:#eef3fd;display:grid;place-items:center;font-size:1.45rem}
+.page-rutinas .rout-sec-head h3{margin:0;text-align:left;font-size:18px;font-weight:750;letter-spacing:-.01em;color:#173a56}
+.page-rutinas .rout-sec-head p{margin:3px 0 0;text-align:left;font-size:14px;font-weight:500;line-height:1.45;color:#68798c}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -3442,9 +3454,9 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', okapizoVoice:'madre', greetVoice:'madre', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false, humanVoiceAlways:true, responseMode:'both', audioOn:true},
     profile:{name:'', childName:'', age:'', ageRange:'', interact:'', calmChoice:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], solFavs:[], customCmds:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], adultRoutines:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], solFavs:[], customCmds:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], adultRoutines:[], routineGroup:'', routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
-    learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
+    learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, pics:{}, groups:{}, hours:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -3482,6 +3494,7 @@ function loadState(user){
       ['favorites','solFavs','customCmds','foodLog','diary','crisisLog','sosLog','customSteps','adultRoutines','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
+      if(['ninos','jovenes','adultos'].includes(p.routineGroup)) d.routineGroup = p.routineGroup;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
       { const okVoices=['madre','padre','nina','nino'];
         let ov=d.settings.okapizoVoice;
@@ -3494,7 +3507,7 @@ function loadState(user){
       if(p.picUse && typeof p.picUse==='object') d.picUse = p.picUse;
       if(p.mvUse && typeof p.mvUse==='object') d.mvUse = p.mvUse;
       if(p.learn && typeof p.learn==='object'){ d.learn.on=p.learn.on!==false;
-        ['pages','cats','voices','music'].forEach(k=>{ if(p.learn[k]&&typeof p.learn[k]==='object'){ Object.keys(p.learn[k]).slice(0,40).forEach(key=>{ const v=+p.learn[k][key]; if(/^[a-z0-9_-]{1,30}$/.test(key)&&isFinite(v)&&v>0) d.learn[k][key]=Math.min(999,v); }); } });
+        ['pages','cats','voices','music','pics','groups','hours'].forEach(k=>{ if(p.learn[k]&&typeof p.learn[k]==='object'){ Object.keys(p.learn[k]).slice(0,40).forEach(key=>{ const v=+p.learn[k][key]; if(/^[a-z0-9_-]{1,30}$/.test(key)&&isFinite(v)&&v>0) d.learn[k][key]=Math.min(999,v); }); } });
         d.learn.visits=Math.min(99999,Math.max(0,+p.learn.visits||0)); }
       ['learnOrder','learnHidden','learnDeleted'].forEach(k=>{ if(p[k] && typeof p[k]==='object'){ ['historia','consejo'].forEach(c=>{ if(Array.isArray(p[k][c])) d[k][c]=p[k][c].filter(x=>typeof x==='string'); }); } });
       if(p.homeHelp&&typeof p.homeHelp==='object'){ d.homeHelp={progress:(p.homeHelp.progress&&typeof p.homeHelp.progress==='object')?p.homeHelp.progress:{},phraseLiked:String(p.homeHelp.phraseLiked||'')}; }
@@ -4019,7 +4032,7 @@ function bindMivoz(main){
   main.querySelectorAll('[data-mvcat]').forEach(b=>b.addEventListener('click',()=>{ mivozCat=+b.dataset.mvcat; render(); }));
   main.querySelectorAll('[data-mvitem]').forEach(b=>b.addEventListener('click',()=>{
     const it=mivozItem(+b.dataset.mvitem); if(!it) return;
-    S.mvUse=S.mvUse||{}; S.mvUse[it.id]=(S.mvUse[it.id]||0)+1; save();
+    S.mvUse=S.mvUse||{}; S.mvUse[it.id]=(S.mvUse[it.id]||0)+1; save(); if(it.id!==2) learnEvent('pics','mv'+(typeof it.cat==='number'?it.cat:1));
     if(it.id===2 && mivozCat===0){ mivozCat='dolor'; render(); }
     mivozSay(it);
   }));
@@ -4030,7 +4043,7 @@ function bindMivoz(main){
     save(); render();
   }));
   main.querySelectorAll('[data-mvquick]').forEach(b=>b.addEventListener('click',()=>{
-    const i=+b.dataset.mvpicto;
+    const i=+b.dataset.mvpicto; learnEvent('pics',PIC_CATS[i]);
     mivozSay({pic:i,emo:PICTOGRAMS[i].emo,say:{es:PICTOGRAMS[i].w.es,en:PICTOGRAMS[i].w.en,pt:PICTOGRAMS[i].w.pt,fr:PICTOGRAMS[i].w.fr,it:PICTOGRAMS[i].w.it},clip:['mando',+b.dataset.mvquick]});
   }));
   main.querySelectorAll('[data-mvvoice]').forEach(b=>b.addEventListener('click',()=>{
@@ -5385,26 +5398,29 @@ function bindCompanion(main){
    servidor ni analitica. Se puede pausar y borrar cuando quieras.
    No aprende de SOS ni de dolor/ayuda, y no diagnostica nada. */
 const LEARN_T={
- es:{title:'OKAPIZO aprende contigo',sub:n=>n?('Como una amiga, '+n+': recuerdo lo que te gusta usar para acompañarte mejor. Solo en este dispositivo.'):'Como una amiga: recuerdo lo que te gusta usar para acompañarte mejor. Solo en este dispositivo.',forYou:'💛 Para ti hoy: ',whyUsed:'Te lo sugiero porque es lo que más usas conmigo. Tú mandas: tócalo solo si te apetece.',whyNew:'Aún te estoy conociendo. Usa la app a tu ritmo y aprenderé qué te gusta, sin prisa.',controls:'Tu control y privacidad',on:'Aprender de mi uso (solo en este dispositivo)',note:'Guardo solo conteos: páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges. Nada sale de tu dispositivo y no aprendo de SOS, dolor ni ayuda.',del:'🗑️ Borrar lo aprendido',delAsk:'¿Borrar todo lo que OKAPIZO ha aprendido de tu uso en este dispositivo?',deleted:'Lo aprendido se borró 💛 Empezamos de cero.',paused:'Aprendizaje en pausa. No guardaré nada nuevo.',resumed:'Aprendizaje activado 💛 Solo en este dispositivo.'},
- en:{title:'OKAPIZO learns with you',sub:n=>n?('Like a friend, '+n+': I remember what you like to use so I can stay with you better. Only on this device.'):'Like a friend: I remember what you like to use so I can stay with you better. Only on this device.',forYou:'💛 For you today: ',whyUsed:'I suggest it because it is what you use most with me. You are in charge: tap it only if you feel like it.',whyNew:'I am still getting to know you. Use the app at your pace and I will learn what you like, with no rush.',controls:'Your control and privacy',on:'Learn from my use (only on this device)',note:'I only keep counts: pages you visit, topics of your sentences (never the sentence), voice and music you choose. Nothing leaves your device and I do not learn from SOS, pain or help.',del:'🗑️ Delete what was learned',delAsk:'Delete everything OKAPIZO has learned from your use on this device?',deleted:'What was learned is deleted 💛 We start from zero.',paused:'Learning paused. I will not save anything new.',resumed:'Learning on 💛 Only on this device.'},
- pt:{title:'O OKAPIZO aprende contigo',sub:n=>n?('Como uma amiga, '+n+': lembro-me do que gostas de usar para te acompanhar melhor. Só neste dispositivo.'):'Como uma amiga: lembro-me do que gostas de usar para te acompanhar melhor. Só neste dispositivo.',forYou:'💛 Para ti hoje: ',whyUsed:'Sugiro isto porque é o que mais usas comigo. Tu decides: toca só se te apetecer.',whyNew:'Ainda estou a conhecer-te. Usa a app ao teu ritmo e aprendo o que gostas, sem pressa.',controls:'O teu controlo e privacidade',on:'Aprender com o meu uso (só neste dispositivo)',note:'Guardo só contagens: páginas que visitas, temas das tuas frases (nunca a frase), voz e música que escolhes. Nada sai do teu dispositivo e não aprendo com SOS, dor nem ajuda.',del:'🗑️ Apagar o que foi aprendido',delAsk:'Apagar tudo o que o OKAPIZO aprendeu com o teu uso neste dispositivo?',deleted:'O que foi aprendido foi apagado 💛 Começamos do zero.',paused:'Aprendizagem em pausa. Não guardo nada novo.',resumed:'Aprendizagem ativa 💛 Só neste dispositivo.'},
- fr:{title:'OKAPIZO apprend avec toi',sub:n=>n?('Comme une amie, '+n+' : je retiens ce que tu aimes utiliser pour mieux t’accompagner. Seulement sur cet appareil.'):'Comme une amie : je retiens ce que tu aimes utiliser pour mieux t’accompagner. Seulement sur cet appareil.',forYou:'💛 Pour toi aujourd’hui : ',whyUsed:'Je te le propose parce que c’est ce que tu utilises le plus avec moi. C’est toi qui décides : touche-le seulement si tu en as envie.',whyNew:'Je suis encore en train de te connaître. Utilise l’app à ton rythme et j’apprendrai ce que tu aimes, sans hâte.',controls:'Ton contrôle et ta vie privée',on:'Apprendre de mon usage (seulement sur cet appareil)',note:'Je garde seulement des compteurs : pages visitées, thèmes de tes phrases (jamais la phrase), voix et musique choisies. Rien ne quitte ton appareil et je n’apprends pas du SOS, de la douleur ni de l’aide.',del:'🗑️ Effacer ce qui a été appris',delAsk:'Effacer tout ce qu’OKAPIZO a appris de ton usage sur cet appareil ?',deleted:'Ce qui a été appris est effacé 💛 On repart de zéro.',paused:'Apprentissage en pause. Je ne garderai rien de nouveau.',resumed:'Apprentissage activé 💛 Seulement sur cet appareil.'},
- it:{title:'OKAPIZO impara con te',sub:n=>n?('Come un’amica, '+n+': ricordo cosa ti piace usare per accompagnarti meglio. Solo su questo dispositivo.'):'Come un’amica: ricordo cosa ti piace usare per accompagnarti meglio. Solo su questo dispositivo.',forYou:'💛 Per te oggi: ',whyUsed:'Te lo suggerisco perché è ciò che usi di più con me. Decidi tu: toccalo solo se ti va.',whyNew:'Sto ancora imparando a conoscerti. Usa l’app al tuo ritmo e imparerò cosa ti piace, senza fretta.',controls:'Il tuo controllo e la privacy',on:'Imparare dal mio uso (solo su questo dispositivo)',note:'Conservo solo conteggi: pagine visitate, temi delle tue frasi (mai la frase), voce e musica scelte. Niente lascia il tuo dispositivo e non imparo da SOS, dolore o aiuto.',del:'🗑️ Cancella ciò che è stato imparato',delAsk:'Cancellare tutto ciò che OKAPIZO ha imparato dal tuo uso su questo dispositivo?',deleted:'Ciò che era stato imparato è cancellato 💛 Ripartiamo da zero.',paused:'Apprendimento in pausa. Non salverò niente di nuovo.',resumed:'Apprendimento attivo 💛 Solo su questo dispositivo.'}};
+ es:{title:'OKAPIZO aprende contigo',sub:n=>n?('Como una amiga, '+n+': recuerdo lo que te gusta usar para acompañarte mejor. Solo en este dispositivo.'):'Como una amiga: recuerdo lo que te gusta usar para acompañarte mejor. Solo en este dispositivo.',forYou:'💛 Para ti hoy: ',whyUsed:'Te lo sugiero porque es lo que más usas conmigo. Tú mandas: tócalo solo si te apetece.',whyNew:'Aún te estoy conociendo. Usa la app a tu ritmo y aprenderé qué te gusta, sin prisa.',controls:'Tu control y privacidad',on:'Aprender de mi uso (solo en este dispositivo)',note:'Guardo solo conteos: páginas que visitas, temas de tus frases (nunca la frase), pictogramas que tocas, rutinas por edad, voz, música y hora del día. Nada sale de tu dispositivo y no aprendo de SOS, dolor ni ayuda.',learned:'Ya aprendí de ti',interactions:n=>n+' interacciones conmigo',favPage:'Lo que más usas',favGroup:'Rutinas que más miras',favVoice:'Tu voz favorita',favHour:'Tu momento del día',hours:{morning:'la mañana',afternoon:'la tarde',evening:'el atardecer',night:'la noche'},del:'🗑️ Borrar lo aprendido',delAsk:'¿Borrar todo lo que OKAPIZO ha aprendido de tu uso en este dispositivo?',deleted:'Lo aprendido se borró 💛 Empezamos de cero.',paused:'Aprendizaje en pausa. No guardaré nada nuevo.',resumed:'Aprendizaje activado 💛 Solo en este dispositivo.'},
+ en:{title:'OKAPIZO learns with you',sub:n=>n?('Like a friend, '+n+': I remember what you like to use so I can stay with you better. Only on this device.'):'Like a friend: I remember what you like to use so I can stay with you better. Only on this device.',forYou:'💛 For you today: ',whyUsed:'I suggest it because it is what you use most with me. You are in charge: tap it only if you feel like it.',whyNew:'I am still getting to know you. Use the app at your pace and I will learn what you like, with no rush.',controls:'Your control and privacy',on:'Learn from my use (only on this device)',note:'I only keep counts: pages you visit, topics of your sentences (never the sentence), pictograms you tap, routines by age, voice, music and time of day. Nothing leaves your device and I do not learn from SOS, pain or help.',learned:'What I have learned from you',interactions:n=>n+' interactions with me',favPage:'What you use most',favGroup:'Routines you look at most',favVoice:'Your favourite voice',favHour:'Your time of day',hours:{morning:'the morning',afternoon:'the afternoon',evening:'the evening',night:'the night'},del:'🗑️ Delete what was learned',delAsk:'Delete everything OKAPIZO has learned from your use on this device?',deleted:'What was learned is deleted 💛 We start from zero.',paused:'Learning paused. I will not save anything new.',resumed:'Learning on 💛 Only on this device.'},
+ pt:{title:'O OKAPIZO aprende contigo',sub:n=>n?('Como uma amiga, '+n+': lembro-me do que gostas de usar para te acompanhar melhor. Só neste dispositivo.'):'Como uma amiga: lembro-me do que gostas de usar para te acompanhar melhor. Só neste dispositivo.',forYou:'💛 Para ti hoje: ',whyUsed:'Sugiro isto porque é o que mais usas comigo. Tu decides: toca só se te apetecer.',whyNew:'Ainda estou a conhecer-te. Usa a app ao teu ritmo e aprendo o que gostas, sem pressa.',controls:'O teu controlo e privacidade',on:'Aprender com o meu uso (só neste dispositivo)',note:'Guardo só contagens: páginas que visitas, temas das tuas frases (nunca a frase), pictogramas que tocas, rotinas por idade, voz, música e hora do dia. Nada sai do teu dispositivo e não aprendo com SOS, dor nem ajuda.',learned:'O que já aprendi contigo',interactions:n=>n+' interações comigo',favPage:'O que mais usas',favGroup:'Rotinas que mais vês',favVoice:'A tua voz favorita',favHour:'O teu momento do dia',hours:{morning:'a manhã',afternoon:'a tarde',evening:'o entardecer',night:'a noite'},del:'🗑️ Apagar o que foi aprendido',delAsk:'Apagar tudo o que o OKAPIZO aprendeu com o teu uso neste dispositivo?',deleted:'O que foi aprendido foi apagado 💛 Começamos do zero.',paused:'Aprendizagem em pausa. Não guardo nada novo.',resumed:'Aprendizagem ativa 💛 Só neste dispositivo.'},
+ fr:{title:'OKAPIZO apprend avec toi',sub:n=>n?('Comme une amie, '+n+' : je retiens ce que tu aimes utiliser pour mieux t’accompagner. Seulement sur cet appareil.'):'Comme une amie : je retiens ce que tu aimes utiliser pour mieux t’accompagner. Seulement sur cet appareil.',forYou:'💛 Pour toi aujourd’hui : ',whyUsed:'Je te le propose parce que c’est ce que tu utilises le plus avec moi. C’est toi qui décides : touche-le seulement si tu en as envie.',whyNew:'Je suis encore en train de te connaître. Utilise l’app à ton rythme et j’apprendrai ce que tu aimes, sans hâte.',controls:'Ton contrôle et ta vie privée',on:'Apprendre de mon usage (seulement sur cet appareil)',note:'Je garde seulement des compteurs : pages visitées, thèmes de tes phrases (jamais la phrase), pictogrammes touchés, routines par âge, voix, musique et moment de la journée. Rien ne quitte ton appareil et je n’apprends pas du SOS, de la douleur ni de l’aide.',learned:'Ce que j’ai déjà appris de toi',interactions:n=>n+' interactions avec moi',favPage:'Ce que tu utilises le plus',favGroup:'Routines que tu regardes le plus',favVoice:'Ta voix préférée',favHour:'Ton moment de la journée',hours:{morning:'le matin',afternoon:'l’après-midi',evening:'le soir',night:'la nuit'},del:'🗑️ Effacer ce qui a été appris',delAsk:'Effacer tout ce qu’OKAPIZO a appris de ton usage sur cet appareil ?',deleted:'Ce qui a été appris est effacé 💛 On repart de zéro.',paused:'Apprentissage en pause. Je ne garderai rien de nouveau.',resumed:'Apprentissage activé 💛 Seulement sur cet appareil.'},
+ it:{title:'OKAPIZO impara con te',sub:n=>n?('Come un’amica, '+n+': ricordo cosa ti piace usare per accompagnarti meglio. Solo su questo dispositivo.'):'Come un’amica: ricordo cosa ti piace usare per accompagnarti meglio. Solo su questo dispositivo.',forYou:'💛 Per te oggi: ',whyUsed:'Te lo suggerisco perché è ciò che usi di più con me. Decidi tu: toccalo solo se ti va.',whyNew:'Sto ancora imparando a conoscerti. Usa l’app al tuo ritmo e imparerò cosa ti piace, senza fretta.',controls:'Il tuo controllo e la privacy',on:'Imparare dal mio uso (solo su questo dispositivo)',note:'Conservo solo conteggi: pagine visitate, temi delle tue frasi (mai la frase), pittogrammi toccati, routine per età, voce, musica e momento della giornata. Niente lascia il tuo dispositivo e non imparo da SOS, dolore o aiuto.',learned:'Cosa ho già imparato da te',interactions:n=>n+' interazioni con me',favPage:'Ciò che usi di più',favGroup:'Routine che guardi di più',favVoice:'La tua voce preferita',favHour:'Il tuo momento della giornata',hours:{morning:'la mattina',afternoon:'il pomeriggio',evening:'la sera',night:'la notte'},del:'🗑️ Cancella ciò che è stato imparato',delAsk:'Cancellare tutto ciò che OKAPIZO ha imparato dal tuo uso su questo dispositivo?',deleted:'Ciò che era stato imparato è cancellato 💛 Ripartiamo da zero.',paused:'Apprendimento in pausa. Non salverò niente di nuovo.',resumed:'Apprendimento attivo 💛 Solo su questo dispositivo.'}};
 function lnt(){ return LEARN_T[L()]||LEARN_T.es; }
 const LEARN_PAGES=['calma','aprender','rutinas','mivoz','hablar'];
-function learnState(){ if(!S.learn||typeof S.learn!=='object') S.learn={on:true,pages:{},cats:{},voices:{},music:{},visits:0}; return S.learn; }
+function learnState(){ if(!S.learn||typeof S.learn!=='object') S.learn={on:true,pages:{},cats:{},voices:{},music:{},pics:{},groups:{},hours:{},visits:0}; ['pages','cats','voices','music','pics','groups','hours'].forEach(k=>{ if(!S.learn[k]||typeof S.learn[k]!=='object') S.learn[k]={}; }); return S.learn; }
 function learnEvent(kind,key){
   try{
     const lr=learnState();
     if(lr.on===false) return;
-    if(!['pages','cats','voices','music'].includes(kind)) return;
+    if(!['pages','cats','voices','music','pics','groups'].includes(kind)) return;
     if(kind==='cats'&&['pain','help'].includes(key)) return;
+    if(kind==='pics'&&['help','pain'].includes(key)) return;
     if(!/^[a-z0-9_-]{1,30}$/.test(String(key||''))) return;
     lr[kind]=lr[kind]||{};
     lr[kind][key]=Math.min(999,(+lr[kind][key]||0)+1);
     lr.visits=(+lr.visits||0)+1;
+    const hh=new Date().getHours(); const bucket=hh<7?'night':hh<13?'morning':hh<20?'afternoon':hh<23?'evening':'night';
+    lr.hours[bucket]=Math.min(999,(+lr.hours[bucket]||0)+1);
     /* Olvido suave: lo reciente pesa mas que lo antiguo */
-    if(lr.visits%60===0){ ['pages','cats','voices','music'].forEach(k=>{ Object.keys(lr[k]||{}).forEach(key2=>{ lr[k][key2]=Math.floor(lr[k][key2]/2); if(lr[k][key2]<=0) delete lr[k][key2]; }); }); }
+    if(lr.visits%60===0){ ['pages','cats','voices','music','pics','groups','hours'].forEach(k=>{ Object.keys(lr[k]||{}).forEach(key2=>{ lr[k][key2]=Math.floor(lr[k][key2]/2); if(lr[k][key2]<=0) delete lr[k][key2]; }); }); }
     save();
   }catch(e){}
 }
@@ -5415,18 +5431,32 @@ function learnSuggestion(){
     const action=COMPANION_ACTION[cat];
     if(action&&LEARN_PAGES.includes(action)) score[action]+=(+lr.cats[cat]||0)*1.5;
   });
+  const picAction={need:'mivoz',feel:'calma',sense:'calma',play:'aprender',act:'rutinas',place:'rutinas',family:'hablar',resp:'hablar',mv0:'mivoz',mv1:'mivoz',mv2:'mivoz',mv3:'calma'};
+  Object.keys(lr.pics||{}).forEach(cat=>{ const a=picAction[cat]; if(a) score[a]+=(+lr.pics[cat]||0); });
+  if(Object.keys(lr.groups||{}).length) score.rutinas+=Math.max(...Object.values(lr.groups))*0.5;
   let best=null,bestScore=0;
   LEARN_PAGES.forEach(p=>{ if(score[p]>bestScore){ best=p; bestScore=score[p]; } });
   return {page:best||'aprender', known:bestScore>=3, score:bestScore};
 }
 function learnPageLabel(p){ return p==='mivoz' ? mvt().name : (t('nav')[p]||p); }
+function learnTop(obj){ let best='',n=0; Object.keys(obj||{}).forEach(k=>{ if((+obj[k]||0)>n){ n=+obj[k]; best=k; } }); return n>=2?{key:best,n:n}:null; }
+function learnSummaryHTML(){
+  const q=lnt(), lr=learnState(); if((+lr.visits||0)<3) return '';
+  const rows=[]; const tp=learnTop(lr.pages), tg=learnTop(lr.groups), tv=learnTop(lr.voices), th=learnTop(lr.hours);
+  if(tp&&LEARN_PAGES.includes(tp.key)) rows.push('⭐ '+esc(q.favPage)+': <b>'+esc(learnPageLabel(tp.key))+'</b>');
+  if(tg){ try{ const lbl=rgt().tabs[['ninos','jovenes','adultos'].indexOf(tg.key)]; if(lbl) rows.push('☀️ '+esc(q.favGroup)+': <b>'+esc(lbl)+'</b>'); }catch(e){} }
+  if(tv){ try{ rows.push('🗣️ '+esc(q.favVoice)+': <b>'+esc(voiceLabel(tv.key))+'</b>'); }catch(e){} }
+  if(th&&q.hours[th.key]) rows.push('🕐 '+esc(q.favHour)+': <b>'+esc(q.hours[th.key])+'</b>');
+  if(!rows.length) return '';
+  return '<p class="learn-why"><b>'+esc(q.learned)+'</b> · '+esc(q.interactions(+lr.visits||0))+'<br>'+rows.join('<br>')+'</p>';
+}
 function learnHTML(){
   const q=lnt(), lr=learnState(), sug=learnSuggestion();
   const name=regName()||S.profile.childName||S.profile.name||'';
   return '<section class="learncard" aria-label="'+esc(q.title)+'">'
     + '<div class="learn-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
     + '<button type="button" class="bigbtn gold" data-go="'+sug.page+'">'+esc(q.forYou+learnPageLabel(sug.page))+'</button>'
-    + '<p class="learn-why">'+esc(sug.known?q.whyUsed:q.whyNew)+'</p>'
+    + '<p class="learn-why">'+esc(sug.known?q.whyUsed:q.whyNew)+'</p>' + learnSummaryHTML()
     + '<details class="learn-controls"><summary>'+esc(q.controls)+'</summary>'
     + '<label class="learn-toggle"><input type="checkbox" id="learnOn"'+(lr.on===false?'':' checked')+'>'+esc(q.on)+'</label>'
     + '<p class="learn-why">'+esc(q.note)+'</p>'
@@ -5443,7 +5473,7 @@ function bindLearn(main){
   if(del) del.addEventListener('click',()=>{
     if(!window.confirm(lnt().delAsk)) return;
     const wasOn=learnState().on;
-    S.learn={on:wasOn,pages:{},cats:{},voices:{},music:{},visits:0}; S.childWords={}; delete S.weatherPlace;
+    S.learn={on:wasOn,pages:{},cats:{},voices:{},music:{},pics:{},groups:{},hours:{},visits:0}; S.childWords={}; delete S.weatherPlace;
     save(); toast(lnt().deleted); render();
   });
 }
@@ -5570,11 +5600,11 @@ function homeVoiceHTML(){
 }
 
 const INSTALL_T={
- es:{title:'⬇️ Descarga OKAPIZO en tu móvil',sub:'Instálala como una app de verdad. Se abre desde tu pantalla, funciona sin internet y conserva fijo el idioma que tú elijas: Google no te lo cambiará.',btn:'Descargar / instalar OKAPIZO',installed:'✅ OKAPIZO ya está instalada',installedSub:'Ya la estás usando como app. Tu idioma elegido queda fijo en este dispositivo.',android:'Si no aparece el instalador: toca ⋮ en Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».',ios:'En iPhone/iPad: toca Compartir y después «Añadir a pantalla de inicio».',drawer:'⬇️ Descargar / instalar app',done:'✅ OKAPIZO instalada. Tu idioma queda fijo.',offlineBtn:'🌿 Descargar todo para usar sin internet',offlineNote:'Lo esencial ya funciona sin internet después de abrirla una vez. Este botón guarda además todas las voces y el audiolibro de tu idioma (unos 55 MB; mejor con wifi).',offlineDone:'✅ Todo guardado: OKAPIZO funciona sin internet',offlineWorking:'Guardando para sin internet… ',offlineBanner:'🌿 Sin internet — OKAPIZO sigue contigo',updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar',updated:'✅ OKAPIZO actualizado. Gracias por estar aquí 💛',updateNote:'Con internet, OKAPIZO busca mejoras solo en okapizo.com y te avisa antes de actualizar. Nunca envía tu nombre, tus frases ni tus datos sin tu permiso.'},
- en:{title:'⬇️ Download OKAPIZO to your phone',sub:'Install it as a real app. It opens from your home screen, works without internet and keeps the language you choose fixed: Google will not change it.',btn:'Download / install OKAPIZO',installed:'✅ OKAPIZO is already installed',installedSub:'You are already using it as an app. Your chosen language stays fixed on this device.',android:'If the installer does not appear: tap ⋮ in Chrome and choose “Install app” or “Add to home screen”.',ios:'On iPhone/iPad: tap Share, then “Add to Home Screen”.',drawer:'⬇️ Download / install app',done:'✅ OKAPIZO installed. Your language stays fixed.',offlineBtn:'🌿 Download everything to use without internet',offlineNote:'The essentials already work without internet after opening it once. This button also saves all the voices and the audiobook in your language (about 55 MB; wifi is best).',offlineDone:'✅ Everything saved: OKAPIZO works without internet',offlineWorking:'Saving for offline… ',offlineBanner:'🌿 No internet — OKAPIZO is still with you',updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update',updated:'✅ OKAPIZO updated. Thank you for being here 💛',updateNote:'With internet, OKAPIZO looks for improvements only on okapizo.com and asks you before updating. It never sends your name, your sentences or your data without your permission.'},
- pt:{title:'⬇️ Descarrega o OKAPIZO para o telemóvel',sub:'Instala-o como uma app verdadeira. Abre a partir do ecrã principal, funciona sem internet e mantém fixo o idioma que escolheres: o Google não o muda.',btn:'Descarregar / instalar OKAPIZO',installed:'✅ O OKAPIZO já está instalado',installedSub:'Já o estás a usar como app. O idioma escolhido fica fixo neste dispositivo.',android:'Se o instalador não aparecer: toca em ⋮ no Chrome e escolhe «Instalar app» ou «Adicionar ao ecrã principal».',ios:'No iPhone/iPad: toca em Partilhar e depois «Adicionar ao ecrã principal».',drawer:'⬇️ Descarregar / instalar app',done:'✅ OKAPIZO instalado. O teu idioma fica fixo.',offlineBtn:'🌿 Descarregar tudo para usar sem internet',offlineNote:'O essencial já funciona sem internet depois de a abrires uma vez. Este botão guarda ainda todas as vozes e o audiolivro do teu idioma (cerca de 55 MB; melhor com wifi).',offlineDone:'✅ Tudo guardado: o OKAPIZO funciona sem internet',offlineWorking:'A guardar para sem internet… ',offlineBanner:'🌿 Sem internet — o OKAPIZO continua contigo',updateReady:'✨ Há uma nova versão do OKAPIZO',updateBtn:'Atualizar',updated:'✅ OKAPIZO atualizado. Obrigado por estares aqui 💛',updateNote:'Com internet, o OKAPIZO procura melhorias apenas em okapizo.com e avisa antes de atualizar. Nunca envia o teu nome, as tuas frases nem os teus dados sem a tua permissão.'},
- fr:{title:'⬇️ Télécharge OKAPIZO sur ton téléphone',sub:'Installe-la comme une vraie app. Elle s’ouvre depuis ton écran d’accueil, fonctionne sans internet et garde fixe la langue que tu choisis : Google ne la changera pas.',btn:'Télécharger / installer OKAPIZO',installed:'✅ OKAPIZO est déjà installée',installedSub:'Tu l’utilises déjà comme une app. Ta langue choisie reste fixe sur cet appareil.',android:'Si l’installateur n’apparaît pas : touche ⋮ dans Chrome et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',ios:'Sur iPhone/iPad : touche Partager, puis « Sur l’écran d’accueil ».',drawer:'⬇️ Télécharger / installer l’app',done:'✅ OKAPIZO installée. Ta langue reste fixe.',offlineBtn:'🌿 Tout télécharger pour utiliser sans internet',offlineNote:'L’essentiel fonctionne déjà sans internet après une première ouverture. Ce bouton enregistre aussi toutes les voix et le livre audio dans ta langue (environ 55 Mo ; wifi conseillé).',offlineDone:'✅ Tout est enregistré : OKAPIZO fonctionne sans internet',offlineWorking:'Enregistrement hors ligne… ',offlineBanner:'🌿 Sans internet — OKAPIZO reste avec toi',updateReady:'✨ Une nouvelle version d’OKAPIZO est prête',updateBtn:'Mettre à jour',updated:'✅ OKAPIZO mis à jour. Merci d’être là 💛',updateNote:'Avec internet, OKAPIZO cherche des améliorations uniquement sur okapizo.com et te prévient avant de mettre à jour. Il n’envoie jamais ton nom, tes phrases ni tes données sans ta permission.'},
- it:{title:'⬇️ Scarica OKAPIZO sul telefono',sub:'Installala come una vera app. Si apre dalla schermata Home, funziona senza internet e mantiene fissa la lingua che scegli: Google non la cambierà.',btn:'Scarica / installa OKAPIZO',installed:'✅ OKAPIZO è già installata',installedSub:'La stai già usando come app. La lingua scelta resta fissa su questo dispositivo.',android:'Se l’installatore non appare: tocca ⋮ in Chrome e scegli «Installa app» o «Aggiungi a schermata Home».',ios:'Su iPhone/iPad: tocca Condividi, poi «Aggiungi alla schermata Home».',drawer:'⬇️ Scarica / installa app',done:'✅ OKAPIZO installata. La tua lingua resta fissa.',offlineBtn:'🌿 Scarica tutto per usarla senza internet',offlineNote:'L’essenziale funziona già senza internet dopo averla aperta una volta. Questo pulsante salva anche tutte le voci e l’audiolibro nella tua lingua (circa 55 MB; meglio con wifi).',offlineDone:'✅ Tutto salvato: OKAPIZO funziona senza internet',offlineWorking:'Salvataggio per offline… ',offlineBanner:'🌿 Senza internet — OKAPIZO è ancora con te',updateReady:'✨ È pronta una nuova versione di OKAPIZO',updateBtn:'Aggiorna',updated:'✅ OKAPIZO aggiornato. Grazie per essere qui 💛',updateNote:'Con internet, OKAPIZO cerca miglioramenti solo su okapizo.com e ti avvisa prima di aggiornare. Non invia mai il tuo nome, le tue frasi né i tuoi dati senza il tuo permesso.'}
+ es:{title:'⬇️ Descarga OKAPIZO en tu móvil',sub:'Instálala como una app de verdad. Se abre desde tu pantalla, funciona sin internet y conserva fijo el idioma que tú elijas: Google no te lo cambiará.',btn:'Descargar / instalar OKAPIZO',installed:'✅ OKAPIZO ya está instalada',installedSub:'Ya la estás usando como app. Tu idioma elegido queda fijo en este dispositivo.',android:'Si no aparece el instalador: toca ⋮ en Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».',ios:'En iPhone/iPad: toca Compartir y después «Añadir a pantalla de inicio».',drawer:'⬇️ Descargar / instalar app',done:'✅ OKAPIZO instalada. Tu idioma queda fijo.',offlineBtn:'🌿 Descargar todo para usar sin internet',offlineNote:'Lo esencial ya funciona sin internet después de abrirla una vez. Este botón guarda además todas las voces y el audiolibro de tu idioma (unos 55 MB; mejor con wifi).',offlineDone:'✅ Todo guardado: OKAPIZO funciona sin internet',offlineWorking:'Guardando para sin internet… ',offlineBanner:'🌿 Sin internet — OKAPIZO sigue contigo',updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar',updated:'✅ OKAPIZO actualizado. Gracias por estar aquí 💛',updateNote:'Con internet, OKAPIZO busca mejoras solo en okapizo.com y se actualiza sola cuando no te interrumpe (nunca en SOS, en el chat ni con una alarma). Nunca envía tu nombre, tus frases ni tus datos sin tu permiso.'},
+ en:{title:'⬇️ Download OKAPIZO to your phone',sub:'Install it as a real app. It opens from your home screen, works without internet and keeps the language you choose fixed: Google will not change it.',btn:'Download / install OKAPIZO',installed:'✅ OKAPIZO is already installed',installedSub:'You are already using it as an app. Your chosen language stays fixed on this device.',android:'If the installer does not appear: tap ⋮ in Chrome and choose “Install app” or “Add to home screen”.',ios:'On iPhone/iPad: tap Share, then “Add to Home Screen”.',drawer:'⬇️ Download / install app',done:'✅ OKAPIZO installed. Your language stays fixed.',offlineBtn:'🌿 Download everything to use without internet',offlineNote:'The essentials already work without internet after opening it once. This button also saves all the voices and the audiobook in your language (about 55 MB; wifi is best).',offlineDone:'✅ Everything saved: OKAPIZO works without internet',offlineWorking:'Saving for offline… ',offlineBanner:'🌿 No internet — OKAPIZO is still with you',updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update',updated:'✅ OKAPIZO updated. Thank you for being here 💛',updateNote:'With internet, OKAPIZO looks for improvements only on okapizo.com and updates itself when it will not interrupt you (never in SOS, in chat or during an alarm). It never sends your name, your sentences or your data without your permission.'},
+ pt:{title:'⬇️ Descarrega o OKAPIZO para o telemóvel',sub:'Instala-o como uma app verdadeira. Abre a partir do ecrã principal, funciona sem internet e mantém fixo o idioma que escolheres: o Google não o muda.',btn:'Descarregar / instalar OKAPIZO',installed:'✅ O OKAPIZO já está instalado',installedSub:'Já o estás a usar como app. O idioma escolhido fica fixo neste dispositivo.',android:'Se o instalador não aparecer: toca em ⋮ no Chrome e escolhe «Instalar app» ou «Adicionar ao ecrã principal».',ios:'No iPhone/iPad: toca em Partilhar e depois «Adicionar ao ecrã principal».',drawer:'⬇️ Descarregar / instalar app',done:'✅ OKAPIZO instalado. O teu idioma fica fixo.',offlineBtn:'🌿 Descarregar tudo para usar sem internet',offlineNote:'O essencial já funciona sem internet depois de a abrires uma vez. Este botão guarda ainda todas as vozes e o audiolivro do teu idioma (cerca de 55 MB; melhor com wifi).',offlineDone:'✅ Tudo guardado: o OKAPIZO funciona sem internet',offlineWorking:'A guardar para sem internet… ',offlineBanner:'🌿 Sem internet — o OKAPIZO continua contigo',updateReady:'✨ Há uma nova versão do OKAPIZO',updateBtn:'Atualizar',updated:'✅ OKAPIZO atualizado. Obrigado por estares aqui 💛',updateNote:'Com internet, o OKAPIZO procura melhorias apenas em okapizo.com e atualiza-se sozinho quando não te interrompe (nunca no SOS, no chat nem com um alarme). Nunca envia o teu nome, as tuas frases nem os teus dados sem a tua permissão.'},
+ fr:{title:'⬇️ Télécharge OKAPIZO sur ton téléphone',sub:'Installe-la comme une vraie app. Elle s’ouvre depuis ton écran d’accueil, fonctionne sans internet et garde fixe la langue que tu choisis : Google ne la changera pas.',btn:'Télécharger / installer OKAPIZO',installed:'✅ OKAPIZO est déjà installée',installedSub:'Tu l’utilises déjà comme une app. Ta langue choisie reste fixe sur cet appareil.',android:'Si l’installateur n’apparaît pas : touche ⋮ dans Chrome et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',ios:'Sur iPhone/iPad : touche Partager, puis « Sur l’écran d’accueil ».',drawer:'⬇️ Télécharger / installer l’app',done:'✅ OKAPIZO installée. Ta langue reste fixe.',offlineBtn:'🌿 Tout télécharger pour utiliser sans internet',offlineNote:'L’essentiel fonctionne déjà sans internet après une première ouverture. Ce bouton enregistre aussi toutes les voix et le livre audio dans ta langue (environ 55 Mo ; wifi conseillé).',offlineDone:'✅ Tout est enregistré : OKAPIZO fonctionne sans internet',offlineWorking:'Enregistrement hors ligne… ',offlineBanner:'🌿 Sans internet — OKAPIZO reste avec toi',updateReady:'✨ Une nouvelle version d’OKAPIZO est prête',updateBtn:'Mettre à jour',updated:'✅ OKAPIZO mis à jour. Merci d’être là 💛',updateNote:'Avec internet, OKAPIZO cherche des améliorations uniquement sur okapizo.com et se met à jour tout seul quand il ne te dérange pas (jamais en SOS, dans le chat ni pendant une alarme). Il n’envoie jamais ton nom, tes phrases ni tes données sans ta permission.'},
+ it:{title:'⬇️ Scarica OKAPIZO sul telefono',sub:'Installala come una vera app. Si apre dalla schermata Home, funziona senza internet e mantiene fissa la lingua che scegli: Google non la cambierà.',btn:'Scarica / installa OKAPIZO',installed:'✅ OKAPIZO è già installata',installedSub:'La stai già usando come app. La lingua scelta resta fissa su questo dispositivo.',android:'Se l’installatore non appare: tocca ⋮ in Chrome e scegli «Installa app» o «Aggiungi a schermata Home».',ios:'Su iPhone/iPad: tocca Condividi, poi «Aggiungi alla schermata Home».',drawer:'⬇️ Scarica / installa app',done:'✅ OKAPIZO installata. La tua lingua resta fissa.',offlineBtn:'🌿 Scarica tutto per usarla senza internet',offlineNote:'L’essenziale funziona già senza internet dopo averla aperta una volta. Questo pulsante salva anche tutte le voci e l’audiolibro nella tua lingua (circa 55 MB; meglio con wifi).',offlineDone:'✅ Tutto salvato: OKAPIZO funziona senza internet',offlineWorking:'Salvataggio per offline… ',offlineBanner:'🌿 Senza internet — OKAPIZO è ancora con te',updateReady:'✨ È pronta una nuova versione di OKAPIZO',updateBtn:'Aggiorna',updated:'✅ OKAPIZO aggiornato. Grazie per essere qui 💛',updateNote:'Con internet, OKAPIZO cerca miglioramenti solo su okapizo.com e si aggiorna da solo quando non ti interrompe (mai in SOS, nella chat o durante un allarme). Non invia mai il tuo nome, le tue frasi né i tuoi dati senza il tuo permesso.'}
 };
 function inst(){ return INSTALL_T[L()]||INSTALL_T.es; }
 function isStandaloneApp(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
@@ -10180,11 +10210,51 @@ pt:{title:'O meu assistente: agenda e lembretes',sub:'Para jovens e adultos: rot
 fr:{title:'Mon assistant : agenda et rappels',sub:'Pour jeunes et adultes : routines et tâches avec heure, jours et étapes. OKAPIZO te prévient avec un son doux et la voix.',next:'Prochain rappel',agenda:'Ton agenda',today:'aujourd’hui',tomorrow:'demain',add:'＋ Nouvelle routine ou tâche',edit:'Modifier',del:'Supprimer',on:'Activée',off:'En pause',test:'🔔 Tester le rappel',kindRoutine:'🔁 Routine',kindTask:'📌 Tâche',name:'Que dois-tu faire ?',namePh:'Ex. : Me préparer à sortir',time:'Heure',date:'Jour de la tâche',days:'Jours',dayNames:['D','L','M','M','J','V','S'],everyDay:'Chaque jour',weekdays:'Lun–Ven',steps:'Étapes, une par ligne (optionnel)',stepsPh:'Me doucher\nM’habiller\nPrendre mes clés',sound:'🔔 Son doux d’OKAPIZO',voice:'🗣️ Voix qui me rappelle la tâche',notify:'📱 Notification du téléphone',save:'Enregistrer',cancel:'Annuler',saved:'Enregistré 💛 Je te préviendrai à ton heure.',deleted:'Supprimé 🗑️',needName:'Écris ce que tu dois faire 💛',needDay:'Choisis au moins un jour 💛',perm:'Activer les notifications du téléphone',permOk:'Notifications activées 💛',permNo:'Sans autorisation de notifications : je te préviendrai dans OKAPIZO.',note:'Les rappels sonnent avec OKAPIZO ouvert ou en arrière-plan récent. Si le téléphone ferme complètement l’app, il peut ne pas sonner : garde OKAPIZO installé et ouvert quand tu peux. Tout reste uniquement sur cet appareil.',presets:[['🌅','Me lever et petit-déjeuner','07:30'],['🎒','Partir étudier ou travailler','08:15'],['💧','Boire de l’eau et pause calme','11:00'],['🚶','Bouger un peu','17:30'],['📋','Préparer demain','21:00'],['🌙','Au lit, sans écrans','22:30'],['📅','Réunion','10:00',['Regarder où c’est','Préparer ce qu’il me faut','Partir en avance']],['🩺','Rendez-vous chez le médecin','09:00',['Prendre ma carte de santé','Prendre la liste de mes médicaments','Noter ce que je veux demander']],['🐢','Commencer sans procrastiner','16:00',['Juste 2 minutes, rien de plus','Je prépare ce qu’il me faut','Je fais le premier petit pas','Je me repose et je célèbre']],['🥗','Manger selon mon profil','13:00',['Me laver les mains','Manger au calme, sans hâte','Boire de l’eau']]],alarmKick:'C’est ton moment',done:'✅ Fait, merci',snooze:'⏰ Rappelle-moi dans 10 minutes',close:'Fermer le rappel',snoozed:'D’accord, je te le rappelle dans 10 minutes 💛',doneMsg:'Bravo ! Fait ⭐',voiceMsg:(n,t)=>'Bonjour'+(n?', '+n:'')+'. C’est l’heure de : '+t+'. Tu peux le faire, pas à pas, au calme.',notifBody:t=>'C’est l’heure de : '+t},
 it:{title:'Il mio assistente: agenda e promemoria',sub:'Per giovani e adulti: routine e compiti con ora, giorni e passi. OKAPIZO ti avvisa con un suono dolce e la voce.',next:'Prossimo avviso',agenda:'La tua agenda',today:'oggi',tomorrow:'domani',add:'＋ Nuova routine o compito',edit:'Modifica',del:'Cancella',on:'Attiva',off:'In pausa',test:'🔔 Prova l’avviso',kindRoutine:'🔁 Routine',kindTask:'📌 Compito',name:'Cosa devi fare?',namePh:'Es.: Prepararmi per uscire',time:'Ora',date:'Giorno del compito',days:'Giorni',dayNames:['D','L','M','M','G','V','S'],everyDay:'Ogni giorno',weekdays:'Lun–Ven',steps:'Passi, uno per riga (facoltativo)',stepsPh:'Fare la doccia\nVestirmi\nPrendere le chiavi',sound:'🔔 Suono dolce di OKAPIZO',voice:'🗣️ Voce che mi ricorda il compito',notify:'📱 Notifica del telefono',save:'Salva',cancel:'Annulla',saved:'Salvato 💛 Ti avviserò alla tua ora.',deleted:'Cancellato 🗑️',needName:'Scrivi cosa devi fare 💛',needDay:'Scegli almeno un giorno 💛',perm:'Attiva le notifiche del telefono',permOk:'Notifiche attivate 💛',permNo:'Senza permesso di notifiche: ti avviserò dentro OKAPIZO.',note:'Gli avvisi suonano con OKAPIZO aperto o in background recente. Se il telefono chiude del tutto l’app, potrebbe non suonare: tieni OKAPIZO installato e aperto quando puoi. Tutto resta solo su questo dispositivo.',presets:[['🌅','Alzarmi e fare colazione','07:30'],['🎒','Uscire per studiare o lavorare','08:15'],['💧','Bere acqua e pausa tranquilla','11:00'],['🚶','Muovermi un po’','17:30'],['📋','Preparare domani','21:00'],['🌙','A dormire, senza schermi','22:30'],['📅','Riunione','10:00',['Guardare dove è','Preparare ciò che mi serve','Uscire con anticipo']],['🩺','Visita dal medico','09:00',['Portare la mia tessera sanitaria','Portare la lista delle mie medicine','Annotare cosa voglio chiedere']],['🐢','Iniziare senza procrastinare','16:00',['Solo 2 minuti, niente di più','Preparo ciò che mi serve','Faccio il primo piccolo passo','Riposo e festeggio']],['🥗','Mangiare secondo il mio profilo','13:00',['Lavarmi le mani','Mangiare con calma, senza fretta','Bere acqua']]],alarmKick:'È il tuo momento',done:'✅ Fatto, grazie',snooze:'⏰ Ricordamelo tra 10 minuti',close:'Chiudi avviso',snoozed:'Va bene, te lo ricordo tra 10 minuti 💛',doneMsg:'Bravissimo! Fatto ⭐',voiceMsg:(n,t)=>'Ciao'+(n?', '+n:'')+'. È l’ora di: '+t+'. Puoi farcela, passo dopo passo, con calma.',notifBody:t=>'È l’ora di: '+t}};
 function adultt(){ return ADULT_T[L()]||ADULT_T.es; }
+/* v189 Clasificacion por edad: ninos (fichas visuales), jovenes y
+   adultos (agenda con recordatorios), cada grupo por separado. */
+const ROUT_GROUP_T={
+es:{tabs:['🧒 Niños','🌱 Jóvenes','🌳 Adultos'],kidTitle:'Rutinas de niños',kidSub:'Fichas visuales paso a paso para el día: tocar, hacer y celebrar. La familia puede editarlas.',jovenTitle:'Mi asistente joven: agenda y recordatorios',jovenSub:'Para jóvenes: estudio, rutinas y tareas con hora, días y pasos. OKAPIZO te avisa con sonido amable y voz.',adultoTitle:'Mi asistente adulto: agenda y recordatorios',adultoSub:'Para adultos: trabajo, citas, rutinas y tareas con hora, días y pasos. OKAPIZO te avisa con sonido amable y voz.',forWho:'¿Para quién es?',templatesJ:'Plantillas rápidas para jóvenes',templatesA:'Plantillas rápidas para adultos',count:n=>n===1?'1 rutina':n+' rutinas',steps:n=>n===1?'1 ficha':n+' fichas'},
+en:{tabs:['🧒 Children','🌱 Teens','🌳 Adults'],kidTitle:'Children’s routines',kidSub:'Visual step-by-step cards for the day: touch, do and celebrate. The family can edit them.',jovenTitle:'My teen assistant: agenda & reminders',jovenSub:'For teens: study, routines and tasks with time, days and steps. OKAPIZO reminds you with a gentle sound and voice.',adultoTitle:'My adult assistant: agenda & reminders',adultoSub:'For adults: work, appointments, routines and tasks with time, days and steps. OKAPIZO reminds you with a gentle sound and voice.',forWho:'Who is it for?',templatesJ:'Quick templates for teens',templatesA:'Quick templates for adults',count:n=>n===1?'1 routine':n+' routines',steps:n=>n===1?'1 card':n+' cards'},
+pt:{tabs:['🧒 Crianças','🌱 Jovens','🌳 Adultos'],kidTitle:'Rotinas das crianças',kidSub:'Fichas visuais passo a passo para o dia: tocar, fazer e celebrar. A família pode editá-las.',jovenTitle:'O meu assistente jovem: agenda e lembretes',jovenSub:'Para jovens: estudo, rotinas e tarefas com hora, dias e passos. O OKAPIZO avisa com som suave e voz.',adultoTitle:'O meu assistente adulto: agenda e lembretes',adultoSub:'Para adultos: trabalho, consultas, rotinas e tarefas com hora, dias e passos. O OKAPIZO avisa com som suave e voz.',forWho:'Para quem é?',templatesJ:'Modelos rápidos para jovens',templatesA:'Modelos rápidos para adultos',count:n=>n===1?'1 rotina':n+' rotinas',steps:n=>n===1?'1 ficha':n+' fichas'},
+fr:{tabs:['🧒 Enfants','🌱 Jeunes','🌳 Adultes'],kidTitle:'Routines des enfants',kidSub:'Fiches visuelles pas à pas pour la journée : toucher, faire et célébrer. La famille peut les modifier.',jovenTitle:'Mon assistant jeune : agenda et rappels',jovenSub:'Pour les jeunes : études, routines et tâches avec heure, jours et étapes. OKAPIZO te prévient avec un son doux et la voix.',adultoTitle:'Mon assistant adulte : agenda et rappels',adultoSub:'Pour les adultes : travail, rendez-vous, routines et tâches avec heure, jours et étapes. OKAPIZO te prévient avec un son doux et la voix.',forWho:'Pour qui ?',templatesJ:'Modèles rapides pour jeunes',templatesA:'Modèles rapides pour adultes',count:n=>n===1?'1 routine':n+' routines',steps:n=>n===1?'1 fiche':n+' fiches'},
+it:{tabs:['🧒 Bambini','🌱 Giovani','🌳 Adulti'],kidTitle:'Routine dei bambini',kidSub:'Schede visive passo passo per la giornata: toccare, fare e festeggiare. La famiglia può modificarle.',jovenTitle:'Il mio assistente giovane: agenda e promemoria',jovenSub:'Per i giovani: studio, routine e compiti con ora, giorni e passi. OKAPIZO ti avvisa con un suono dolce e la voce.',adultoTitle:'Il mio assistente adulto: agenda e promemoria',adultoSub:'Per gli adulti: lavoro, appuntamenti, routine e compiti con ora, giorni e passi. OKAPIZO ti avvisa con un suono dolce e la voce.',forWho:'Per chi è?',templatesJ:'Modelli rapidi per giovani',templatesA:'Modelli rapidi per adulti',count:n=>n===1?'1 routine':n+' routine',steps:n=>n===1?'1 scheda':n+' schede'}};
+function rgt(){ return ROUT_GROUP_T[L()]||ROUT_GROUP_T.es; }
+function routineGroupNow(){
+  if(['ninos','jovenes','adultos'].includes(S.routineGroup)) return S.routineGroup;
+  const ar=S.profile.ageRange||'';
+  if(S.settings.mode==='kid'||S.profile.type==='child'||['0–3','4–6','7–9','10–12'].includes(ar)) return 'ninos';
+  if(ar==='13–17') return 'jovenes';
+  if(ar==='18+') return 'adultos';
+  return (S.adultRoutines&&S.adultRoutines.length)?'adultos':'ninos';
+}
+function adultGroupOf(r){
+  if(r&&r.group==='jovenes') return 'jovenes';
+  if(r&&r.group==='adultos') return 'adultos';
+  const t=String((r&&r.title)||'').toLowerCase();
+  if(/estudi|deber|mochila|colegio|instituto|school|homework|backpack|escola|trabalhos de casa|mochila|devoirs|cartable|compiti|zaino|scuola/.test(t)) return 'jovenes';
+  return 'adultos';
+}
+function adultPresetsFor(group){
+  const q=adultt(), P=q.presets;
+  const extra={
+   es:{study:['🎒','Salir a estudiar','08:15',['Mochila lista','Llaves y móvil','Salir con tiempo']],homework:['📚','Hacer los deberes','16:30',['Solo 2 minutos para empezar','Una tarea cada vez','Pausa tranquila y celebro']],work:['💼','Salir a trabajar','08:15',['Llaves y cartera','Móvil cargado','Salir con tiempo']]},
+   en:{study:['🎒','Leave for school / study','08:15',['Backpack ready','Keys and phone','Leave with time to spare']],homework:['📚','Do my homework','16:30',['Just 2 minutes to start','One task at a time','Quiet break and celebrate']],work:['💼','Leave for work','08:15',['Keys and wallet','Phone charged','Leave with time to spare']]},
+   pt:{study:['🎒','Sair para estudar','08:15',['Mochila pronta','Chaves e telemóvel','Sair com tempo']],homework:['📚','Fazer os trabalhos de casa','16:30',['Só 2 minutos para começar','Uma tarefa de cada vez','Pausa tranquila e celebro']],work:['💼','Sair para trabalhar','08:15',['Chaves e carteira','Telemóvel carregado','Sair com tempo']]},
+   fr:{study:['🎒','Partir étudier','08:15',['Sac prêt','Clés et téléphone','Partir en avance']],homework:['📚','Faire mes devoirs','16:30',['Juste 2 minutes pour commencer','Une tâche à la fois','Pause calme et je célèbre']],work:['💼','Partir travailler','08:15',['Clés et portefeuille','Téléphone chargé','Partir en avance']]},
+   it:{study:['🎒','Uscire per studiare','08:15',['Zaino pronto','Chiavi e telefono','Uscire con anticipo']],homework:['📚','Fare i compiti','16:30',['Solo 2 minuti per iniziare','Un compito alla volta','Pausa tranquilla e festeggio']],work:['💼','Uscire per lavorare','08:15',['Chiavi e portafoglio','Telefono carico','Uscire con anticipo']]}}[L()]||{};
+  const mk=(pr,kind,food)=>({icon:pr[0],title:pr[1],time:pr[2],steps:Array.isArray(pr[3])?pr[3].slice():[],kind:kind||'routine',food:!!food});
+  if(group==='jovenes') return [mk(P[0]),mk(extra.study),mk(P[2]),mk(extra.homework),mk(P[8]),mk(P[3]),mk(P[9],'routine',true),mk(P[4]),mk(P[5])];
+  return [mk(P[0]),mk(extra.work),mk(P[6],'task'),mk(P[7],'task'),mk(P[2]),mk(P[3]),mk(P[8]),mk(P[9],'routine',true),mk(P[4]),mk(P[5])];
+}
+function adultPresetsHTML(group){
+  return '<div class="adult-presets">'+adultPresetsFor(group).map((pr,i)=>'<button type="button" data-adult-preset="'+group+':'+i+'">'+esc(pr.icon)+' '+esc(pr.title)+' · '+esc(pr.time)+'</button>').join('')+'</div>';
+}
+
 let adultForm=null; /* {id,kind,title,icon,time,date,days,steps,sound,voice,notify} */
 function adultList(){
   if(!Array.isArray(S.adultRoutines)) S.adultRoutines=[];
   return S.adultRoutines.filter(r=>r&&r.id&&r.title).map(r=>({
-    id:String(r.id), kind:r.kind==='task'?'task':'routine', title:String(r.title).slice(0,120),
+    id:String(r.id), group:adultGroupOf(r), kind:r.kind==='task'?'task':'routine', title:String(r.title).slice(0,120),
     icon:String(r.icon||'⏰').slice(0,4), time:/^\d{2}:\d{2}$/.test(r.time||'')?r.time:'09:00',
     date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:'',
     days:Array.isArray(r.days)?r.days.filter(d=>d>=0&&d<=6):[1,2,3,4,5],
@@ -10240,12 +10310,13 @@ function adultWhenLabel(d){
   if(adultDateKey(d)===adultDateKey(tom)) return q.tomorrow+' · '+time;
   try{ return d.toLocaleDateString(L(),{weekday:'short',day:'numeric',month:'short'})+' · '+time; }catch(e){ return time; }
 }
-function adultRoutinesHTML(){
-  const q=adultt(), list=adultList();
+function adultRoutinesHTML(group){
+  group=(group==='jovenes')?'jovenes':'adultos';
+  const q=adultt(), g=rgt(), list=adultList().filter(r=>r.group===group);
   const upcoming=list.filter(r=>r.enabled).map(r=>({r,next:adultNext(r)})).filter(x=>x.next)
     .sort((a,b)=>a.next-b.next);
-  let h='<div class="adult-card" id="adultCard"><div class="adult-head"><span class="aico" aria-hidden="true">⏰</span>'
-    +'<div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub)+'</p></div></div>';
+  let h='<div class="adult-card" id="adultCard"><div class="adult-head"><span class="aico" aria-hidden="true">'+(group==='jovenes'?'🌱':'🌳')+'</span>'
+    +'<div><h3>'+esc(group==='jovenes'?g.jovenTitle:g.adultoTitle)+'</h3><p>'+esc(group==='jovenes'?g.jovenSub:g.adultoSub)+'</p></div></div>';
   if(upcoming.length){
     h+='<p class="adult-next">🔔 '+esc(q.next)+': <b>'+esc(upcoming[0].r.title)+'</b> · '+esc(adultWhenLabel(upcoming[0].next))+'</p>'
       +'<ul class="adult-agenda" aria-label="'+esc(q.agenda)+'">'
@@ -10270,12 +10341,13 @@ function adultRoutinesHTML(){
         +'<button type="button" data-adult-del="'+esc(r.id)+'" aria-label="'+esc(q.del)+': '+esc(r.title)+'">🗑️</button></div></div>';
     }).join('')+'</div>';
   } else {
-    h+='<div class="adult-presets">'+q.presets.map((pr,i)=>'<button type="button" data-adult-preset="'+i+'">'+esc(pr[0])+' '+esc(pr[1])+' · '+esc(pr[2])+'</button>').join('')+'</div>';
+    h+=adultPresetsHTML(group);
   }
-  if(adultForm){
+  if(adultForm&&(adultForm.group||'adultos')===group){
     const f=adultForm;
     const dayOrder=[1,2,3,4,5,6,0];
     h+='<div class="adult-form" id="adultForm">'
+      +'<label>'+esc(g.forWho)+'<span class="adult-kinds" role="group"><button type="button" data-adult-groupform="jovenes" class="'+(f.group==='jovenes'?'on':'')+'" aria-pressed="'+(f.group==='jovenes')+'">'+esc(g.tabs[1])+'</button><button type="button" data-adult-groupform="adultos" class="'+(f.group!=='jovenes'?'on':'')+'" aria-pressed="'+(f.group!=='jovenes')+'">'+esc(g.tabs[2])+'</button></span></label>'
       +'<div class="adult-kinds" role="group"><button type="button" data-adult-kind="routine" class="'+(f.kind==='routine'?'on':'')+'" aria-pressed="'+(f.kind==='routine')+'">'+esc(q.kindRoutine)+'</button>'
       +'<button type="button" data-adult-kind="task" class="'+(f.kind==='task'?'on':'')+'" aria-pressed="'+(f.kind==='task')+'">'+esc(q.kindTask)+'</button></div>'
       +'<label>'+esc(q.name)+'<input type="text" id="adultTitle" maxlength="120" value="'+esc(f.title)+'" placeholder="'+esc(q.namePh)+'"></label>'
@@ -10295,8 +10367,8 @@ function adultRoutinesHTML(){
       +'<div class="adult-formacts"><button type="button" class="adult-cancel" id="adultCancel">'+esc(q.cancel)+'</button>'
       +'<button type="button" class="adult-save" id="adultSave">'+esc(q.save)+'</button></div></div>';
   } else {
-    if(list.length) h+='<details class="adult-templates"><summary>✨ '+esc({es:'Plantillas rápidas: reunión, médico, empezar sin procrastinar',en:'Quick templates: meeting, doctor, start without procrastinating',pt:'Modelos rápidos: reunião, médico, começar sem procrastinar',fr:'Modèles rapides : réunion, médecin, commencer sans procrastiner',it:'Modelli rapidi: riunione, medico, iniziare senza procrastinare'}[L()]||'')+'</summary><div class="adult-presets">'+q.presets.map((pr,i)=>'<button type="button" data-adult-preset="'+i+'">'+esc(pr[0])+' '+esc(pr[1])+' · '+esc(pr[2])+'</button>').join('')+'</div></details>';
-    h+='<button type="button" class="adult-add" id="adultAdd">'+esc(q.add)+'</button>';
+    if(list.length) h+='<details class="adult-templates"><summary>✨ '+esc(group==='jovenes'?g.templatesJ:g.templatesA)+'</summary>'+adultPresetsHTML(group)+'</details>';
+    h+='<button type="button" class="adult-add" id="adultAdd" data-group="'+group+'">'+esc(q.add)+'</button>';
   }
   if('Notification' in window&&Notification.permission==='default')
     h+='<button type="button" class="adult-perm" id="adultPerm">📱 '+esc(q.perm)+'</button>';
@@ -10316,22 +10388,29 @@ function adultReadForm(){
 }
 function bindAdultRoutines(main){
   const q=adultt();
+  main.querySelectorAll('[data-routine-group]').forEach(b=>b.addEventListener('click',()=>{
+    S.routineGroup=b.dataset.routineGroup; adultForm=null; routineEdit=false; save(); learnEvent('groups',b.dataset.routineGroup); render();
+  }));
+  main.querySelectorAll('[data-adult-groupform]').forEach(b=>b.addEventListener('click',()=>{
+    adultReadForm(); adultForm.group=b.dataset.adultGroupform; S.routineGroup=b.dataset.adultGroupform; save(); render();
+  }));
   const add=document.getElementById('adultAdd');
   if(add) add.addEventListener('click',()=>{
-    adultForm={id:'',kind:'routine',title:'',icon:'⏰',time:'09:00',date:adultDateKey(new Date()),days:[1,2,3,4,5],steps:[],repeat:'',endTime:'20:00',sound:true,voice:true,notify:true};
+    adultForm={id:'',group:(add.dataset.group==='jovenes'?'jovenes':'adultos'),kind:'routine',title:'',icon:'⏰',time:'09:00',date:adultDateKey(new Date()),days:[1,2,3,4,5],steps:[],repeat:'',endTime:'20:00',sound:true,voice:true,notify:true};
     render();
     setTimeout(()=>{ const el=document.getElementById('adultTitle'); if(el){el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus();} },60);
   });
   main.querySelectorAll('[data-adult-preset]').forEach(b=>b.addEventListener('click',()=>{
-    const pr=q.presets[+b.dataset.adultPreset]; if(!pr)return;
-    let psteps=Array.isArray(pr[3])?pr[3].slice():[];
-    if(+b.dataset.adultPreset===9&&typeof needsData==='function'){
+    const parts=String(b.dataset.adultPreset).split(':'); const grp=parts[0]==='jovenes'?'jovenes':'adultos';
+    const pr=adultPresetsFor(grp)[+parts[1]]; if(!pr)return;
+    let psteps=pr.steps.slice();
+    if(pr.food&&typeof needsData==='function'){
       try{ const nd=needsData();
         if(nd.safe&&nd.safe.length) psteps=[({es:'Mis comidas seguras: ',en:'My safe foods: ',pt:'As minhas comidas seguras: ',fr:'Mes aliments sûrs : ',it:'I miei cibi sicuri: '}[L()]||'')+nd.safe.slice(0,5).join(', ')].concat(psteps);
         if(nd.no&&nd.no.length) psteps.push(({es:'Hoy evitar: ',en:'Avoid today: ',pt:'Evitar hoje: ',fr:'Éviter aujourd’hui : ',it:'Evitare oggi: '}[L()]||'')+nd.no.slice(0,5).join(', '));
       }catch(e){}
     }
-    adultForm={id:'',kind:(+b.dataset.adultPreset>=6&&+b.dataset.adultPreset<8)?'task':'routine',title:pr[1],icon:pr[0],time:pr[2],date:adultDateKey(new Date()),days:[1,2,3,4,5,6,0],steps:psteps,repeat:'',endTime:'20:00',sound:true,voice:true,notify:true};
+    adultForm={id:'',group:grp,kind:pr.kind,title:pr.title,icon:pr.icon,time:pr.time,date:adultDateKey(new Date()),days:[1,2,3,4,5,6,0],steps:psteps,repeat:'',endTime:'20:00',sound:true,voice:true,notify:true};
     render();
     setTimeout(()=>{ const el=document.getElementById('adultForm'); if(el)el.scrollIntoView({block:'center',behavior:'smooth'}); },60);
   }));
@@ -10357,15 +10436,15 @@ function bindAdultRoutines(main){
     if(!f.title){ toast(q.needName); return; }
     if(f.kind==='routine'&&!f.days.length){ toast(q.needDay); return; }
     const list=adultList();
-    const item={id:f.id||('a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),kind:f.kind,title:f.title,icon:f.icon||'⏰',time:f.time,date:f.kind==='task'?f.date:'',days:f.days,steps:f.steps,enabled:true,repeat:f.repeat||'',endTime:f.endTime||'20:00',sound:f.sound,voice:f.voice,notify:f.notify,lastFired:'',snoozeUntil:0,snoozePending:false,doneDate:''};
+    const item={id:f.id||('a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),group:(f.group==='jovenes'?'jovenes':'adultos'),kind:f.kind,title:f.title,icon:f.icon||'⏰',time:f.time,date:f.kind==='task'?f.date:'',days:f.days,steps:f.steps,enabled:true,repeat:f.repeat||'',endTime:f.endTime||'20:00',sound:f.sound,voice:f.voice,notify:f.notify,lastFired:'',snoozeUntil:0,snoozePending:false,doneDate:''};
     const i=list.findIndex(r=>r.id===item.id);
     if(i>=0){ item.enabled=list[i].enabled; list[i]=item; } else list.push(item);
-    adultSaveList(list); adultForm=null; toast(q.saved); render();
+    adultSaveList(list); S.routineGroup=item.group; save(); adultForm=null; toast(q.saved); render();
     if(item.notify) adultAskNotification(false);
   });
   main.querySelectorAll('[data-adult-edit]').forEach(b=>b.addEventListener('click',()=>{
     const r=adultList().find(x=>x.id===b.dataset.adultEdit); if(!r)return;
-    adultForm={id:r.id,kind:r.kind,title:r.title,icon:r.icon,time:r.time,date:r.date||adultDateKey(new Date()),days:r.days.slice(),steps:r.steps.slice(),repeat:r.repeat||'',endTime:r.endTime||'20:00',sound:r.sound,voice:r.voice,notify:r.notify};
+    adultForm={id:r.id,group:r.group,kind:r.kind,title:r.title,icon:r.icon,time:r.time,date:r.date||adultDateKey(new Date()),days:r.days.slice(),steps:r.steps.slice(),repeat:r.repeat||'',endTime:r.endTime||'20:00',sound:r.sound,voice:r.voice,notify:r.notify};
     render();
     setTimeout(()=>{ const el=document.getElementById('adultForm'); if(el)el.scrollIntoView({block:'center',behavior:'smooth'}); },60);
   }));
@@ -10580,8 +10659,15 @@ function pageRutinas(){
       }
     }
   }
+  const grp=routineGroupNow(), g=rgt(), allAdult=adultList();
+  const counts=[visible.length,allAdult.filter(r=>r.group==='jovenes').length,allAdult.filter(r=>r.group==='adultos').length];
+  const tabs='<div class="rout-tabs" role="tablist" aria-label="'+esc(t('routinesTitle'))+'">'
+    +['ninos','jovenes','adultos'].map((k,i)=>'<button type="button" role="tab" data-routine-group="'+k+'" class="'+(grp===k?'on':'')+'" aria-selected="'+(grp===k)+'">'+esc(g.tabs[i])+'<span class="rc">'+esc(i===0?g.steps(counts[i]):g.count(counts[i]))+'</span></button>').join('')
+    +'</div>';
+  const kidHead='<div class="rout-sec-head"><span class="aico" aria-hidden="true">🧒</span><div><h3>'+esc(g.kidTitle)+'</h3><p>'+esc(g.kidSub)+'</p></div></div>';
+  const body = grp==='ninos' ? (kidHead + editHTML + rows + editBottom) : adultRoutinesHTML(grp);
   return '<section class="page on page-rutinas">'+guardHeadHTML('guard-lav',t('routinesTitle'),({es:'Un paso cada vez, con calma.',en:'One step at a time, calmly.',pt:'Um passo de cada vez, com calma.',fr:'Une étape à la fois, au calme.',it:'Un passo alla volta, con calma.'})[L()]||'')
-    + adultRoutinesHTML() + editHTML + rows + editBottom
+    + tabs + body
     + creditsHTML() + '</section>';
 }
 
@@ -12642,7 +12728,7 @@ function bindPage(main){
   /* Hablar */
   main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
     const i = +b.dataset.pic; const word = PICTOGRAMS[i].w[L()];
-    S.picUse=S.picUse||{}; S.picUse[i]=(S.picUse[i]||0)+1; save();
+    S.picUse=S.picUse||{}; S.picUse[i]=(S.picUse[i]||0)+1; save(); learnEvent('pics',PIC_CATS[i]);
     builtPhrase.push(word); builtIdx.push(i); solveFromPic(i);
     ['built','builtHome'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=builtPhrase.join(' '); });
     allowExplicitSpeech(); speakClip('picto', i, word);
@@ -12773,6 +12859,7 @@ function bindPage(main){
     if(!S.routineDone[key]) delete S.routineDone[key];
     save();
     if(S.routineDone[key]){
+      learnEvent('groups','ninos'); learnEvent('cats','routine');
       toast(t('routineDone'));
       if(baseIdx>=0) speakClip('rutina', baseIdx, ROUTINE_DEFAULT[L()][baseIdx][1]);
     }
@@ -13335,19 +13422,40 @@ document.addEventListener('click',function(e){
   if(b){ S.routineDone={}; save(); render(); toast('🌅 Día nuevo: marcas borradas'); var nb=document.getElementById('resetDay'); if(nb){nb.textContent='✅ Día reseteado'; setTimeout(render,1600);} }
 });
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  var okUpdating=false, okLastCheck=0;
+  var okUpdating=false, okLastCheck=0, okLastTouch=Date.now(), okAutoTimer=null;
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ okLastTouch=Date.now(); },{passive:true}); });
+  function okCanAutoUpdate(){
+    if(document.hidden) return true;
+    if(Date.now()-okLastTouch<25000) return false;
+    if(typeof page!=='undefined'&&page==='sos') return false;
+    var ae=document.activeElement;
+    if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
+    if(document.querySelector('#chatOverlay.open,#asstOverlay.open,#adultAlarmOverlay.open')) return false;
+    return true;
+  }
+  function okApplyUpdate(reg){
+    if(okUpdating||!reg.waiting)return;
+    okUpdating=true;
+    try{ sessionStorage.setItem('okapizoUpdated','1'); }catch(e){}
+    reg.waiting.postMessage({type:'OKAPIZO_SKIP_WAITING'});
+    var pill=document.getElementById('updatePill'); if(pill)pill.remove();
+  }
   function showUpdatePill(reg){
-    if(document.getElementById('updatePill')||!reg.waiting)return;
-    var pill=document.createElement('div'); pill.id='updatePill'; pill.setAttribute('role','status');
-    var txt=document.createElement('span'); txt.textContent=inst().updateReady;
-    var btn=document.createElement('button'); btn.type='button'; btn.textContent=inst().updateBtn;
-    btn.addEventListener('click',function(){
-      okUpdating=true;
-      try{ sessionStorage.setItem('okapizoUpdated','1'); }catch(e){}
-      if(reg.waiting)reg.waiting.postMessage({type:'OKAPIZO_SKIP_WAITING'});
-      pill.remove();
-    });
-    pill.appendChild(txt); pill.appendChild(btn); document.body.appendChild(pill);
+    if(!reg.waiting)return;
+    if(!document.getElementById('updatePill')){
+      var pill=document.createElement('div'); pill.id='updatePill'; pill.setAttribute('role','status');
+      var txt=document.createElement('span'); txt.textContent=inst().updateReady;
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent=inst().updateBtn;
+      btn.addEventListener('click',function(){ okApplyUpdate(reg); });
+      pill.appendChild(txt); pill.appendChild(btn); document.body.appendChild(pill);
+    }
+    /* Se actualiza sola en cuanto no interrumpe: nunca en SOS,
+       chat abierto, alarma sonando ni escribiendo. */
+    if(okAutoTimer)clearInterval(okAutoTimer);
+    okAutoTimer=setInterval(function(){
+      if(!reg.waiting){ clearInterval(okAutoTimer); okAutoTimer=null; return; }
+      if(okCanAutoUpdate()){ clearInterval(okAutoTimer); okAutoTimer=null; okApplyUpdate(reg); }
+    },4000);
   }
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
     /* Solo se pide el archivo de la app a okapizo.com: ningún dato privado sale del dispositivo. */
@@ -13366,7 +13474,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     checkUpdate();
     window.addEventListener('online',checkUpdate);
     document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkUpdate(); });
-    setInterval(checkUpdate,3600000);
+    setInterval(checkUpdate,900000);
   }).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(okUpdating){ okUpdating=false; location.reload(); }
