@@ -3043,6 +3043,20 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .page-inicio .home-group .gtext small{display:block;line-height:1.3;margin-top:1px}
 @media(max-width:380px){.page-inicio{padding-left:12px;padding-right:12px}.page-inicio .hero{grid-template-columns:1fr 76px!important;padding:13px 14px!important}.page-inicio .hero .avatarwrap,.page-inicio .hero .avatar,.page-inicio .hero .avatar img{width:76px!important;height:76px!important}.page-inicio .tapme{font-size:20px!important}.page-inicio .herotile{min-height:80px!important;font-size:14.5px!important}}
 </style>
+<style id="ok-v179-inicio-un-boton">
+/* v179 Inicio: un solo boton grande Hablar; dentro, desplegable con Chat y Cambiar voz */
+.page-inicio .home-talk-one{padding:10px!important}
+.page-inicio .home-talk-one .asst-strip{width:100%!important;height:64px!important;min-height:64px!important;margin:0!important;border-radius:16px!important;background:linear-gradient(135deg,#e8f0fe,#fdf6e3)!important;border:1px solid #cfdef5!important;padding:8px 14px!important}
+.page-inicio .home-talk-one .asst-strip img{width:44px!important;height:44px!important;flex-basis:44px!important}
+.page-inicio .home-talk-one .asst-strip b{font-size:17px!important;font-weight:700!important}
+.page-inicio .home-talk-one .asst-strip .mic{font-size:1.25rem!important}
+.page-inicio .home-talk-more{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 6px 2px;background:none;border:0;font:inherit;font-size:14px;font-weight:650;color:#44566b;cursor:pointer;text-align:left}
+.page-inicio .home-talk-more .htm-chev{margin-left:auto;color:#93a2b1;font-size:20px;line-height:1;transition:transform .2s}
+.page-inicio .home-talk-more.open .htm-chev{transform:rotate(90deg)}
+.page-inicio .home-talk-panel{padding-top:6px}
+.page-inicio .home-talk-panel .chat-strip{width:100%!important}
+@media(max-width:380px){.page-inicio .home-talk-one .asst-strip b{font-size:15.5px!important}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -9267,11 +9281,11 @@ function bindCommunity(main){
   });
 }
 const HOME_SIMPLE_T={
- es:{need:'¿Qué necesitas ahora?',needSub:'Toca un dibujo. OKAPIZO lo dice y te ayuda paso a paso.',talk:'Hablar con OKAPIZO',talkSub:'Habla, escribe o invita a tu familia y especialistas.',family:'Mi familia',familySub:'Perfil, avatares y letra grande.',help:'Más ayuda',helpSub:'En casa, consejos y aprendizaje.',app:'La app en tu móvil',appSub:'Instalar y usar sin internet.',community:'Comunidad OKAPIZO',communitySub:'Crecer y aprender con otras familias.'},
- en:{need:'What do you need now?',needSub:'Tap a picture. OKAPIZO says it and helps step by step.',talk:'Talk to OKAPIZO',talkSub:'Talk, write or invite your family and specialists.',family:'My family',familySub:'Profile, avatars and large text.',help:'More help',helpSub:'At home, tips and learning.',app:'The app on your phone',appSub:'Install and use without internet.',community:'OKAPIZO Community',communitySub:'Grow and learn with other families.'},
- pt:{need:'O que precisas agora?',needSub:'Toca num desenho. O OKAPIZO diz e ajuda passo a passo.',talk:'Falar com o OKAPIZO',talkSub:'Fala, escreve ou convida a família e especialistas.',family:'A minha família',familySub:'Perfil, avatares e letra grande.',help:'Mais ajuda',helpSub:'Em casa, conselhos e aprendizagem.',app:'A app no telemóvel',appSub:'Instalar e usar sem internet.',community:'Comunidade OKAPIZO',communitySub:'Crescer e aprender com outras famílias.'},
- fr:{need:'De quoi as-tu besoin ?',needSub:'Touche un dessin. OKAPIZO le dit et t’aide pas à pas.',talk:'Parler à OKAPIZO',talkSub:'Parle, écris ou invite ta famille et les spécialistes.',family:'Ma famille',familySub:'Profil, avatars et grandes lettres.',help:'Plus d’aide',helpSub:'À la maison, conseils et apprentissage.',app:'L’app sur ton téléphone',appSub:'Installer et utiliser sans internet.',community:'Communauté OKAPIZO',communitySub:'Grandir et apprendre avec d’autres familles.'},
- it:{need:'Di cosa hai bisogno ora?',needSub:'Tocca un disegno. OKAPIZO lo dice e ti aiuta passo dopo passo.',talk:'Parla con OKAPIZO',talkSub:'Parla, scrivi o invita famiglia e specialisti.',family:'La mia famiglia',familySub:'Profilo, avatar e lettere grandi.',help:'Altro aiuto',helpSub:'A casa, consigli e apprendimento.',app:'L’app sul telefono',appSub:'Installare e usare senza internet.',community:'Comunità OKAPIZO',communitySub:'Crescere e imparare con altre famiglie.'}
+ es:{need:'¿Qué necesitas ahora?',needSub:'Toca un dibujo. OKAPIZO lo dice y te ayuda paso a paso.',talk:'Hablar con OKAPIZO',talkSub:'Habla, escribe o invita a tu familia y especialistas.',family:'Mi familia',familySub:'Perfil, avatares y letra grande.',help:'Más ayuda',helpSub:'En casa, consejos y aprendizaje.',app:'La app en tu móvil',appSub:'Instalar y usar sin internet.',community:'Comunidad OKAPIZO',communitySub:'Crecer y aprender con otras familias.',more:'Chat y cambiar la voz'},
+ en:{need:'What do you need now?',needSub:'Tap a picture. OKAPIZO says it and helps step by step.',talk:'Talk to OKAPIZO',talkSub:'Talk, write or invite your family and specialists.',family:'My family',familySub:'Profile, avatars and large text.',help:'More help',helpSub:'At home, tips and learning.',app:'The app on your phone',appSub:'Install and use without internet.',community:'OKAPIZO Community',communitySub:'Grow and learn with other families.',more:'Chat and change the voice'},
+ pt:{need:'O que precisas agora?',needSub:'Toca num desenho. O OKAPIZO diz e ajuda passo a passo.',talk:'Falar com o OKAPIZO',talkSub:'Fala, escreve ou convida a família e especialistas.',family:'A minha família',familySub:'Perfil, avatares e letra grande.',help:'Mais ajuda',helpSub:'Em casa, conselhos e aprendizagem.',app:'A app no telemóvel',appSub:'Instalar e usar sem internet.',community:'Comunidade OKAPIZO',communitySub:'Crescer e aprender com outras famílias.',more:'Chat e mudar a voz'},
+ fr:{need:'De quoi as-tu besoin ?',needSub:'Touche un dessin. OKAPIZO le dit et t’aide pas à pas.',talk:'Parler à OKAPIZO',talkSub:'Parle, écris ou invite ta famille et les spécialistes.',family:'Ma famille',familySub:'Profil, avatars et grandes lettres.',help:'Plus d’aide',helpSub:'À la maison, conseils et apprentissage.',app:'L’app sur ton téléphone',appSub:'Installer et utiliser sans internet.',community:'Communauté OKAPIZO',communitySub:'Grandir et apprendre avec d’autres familles.',more:'Chat et changer la voix'},
+ it:{need:'Di cosa hai bisogno ora?',needSub:'Tocca un disegno. OKAPIZO lo dice e ti aiuta passo dopo passo.',talk:'Parla con OKAPIZO',talkSub:'Parla, scrivi o invita famiglia e specialisti.',family:'La mia famiglia',familySub:'Profilo, avatar e lettere grandi.',help:'Altro aiuto',helpSub:'A casa, consigli e apprendimento.',app:'L’app sul telefono',appSub:'Installare e usare senza internet.',community:'Comunità OKAPIZO',communitySub:'Crescere e imparare con altre famiglie.',more:'Chat e cambia la voce'}
 };
 function hst(){ return HOME_SIMPLE_T[L()]||HOME_SIMPLE_T.es; }
 function homeSectionHTML(title,sub){
@@ -9308,9 +9322,10 @@ function pageInicio(){
     + homePhraseHTML()
     + homeSectionHTML(q.need,q.needSub)
     + heroHTML()
-    + '<section class="home-talk" aria-label="'+esc(q.talk)+'">'
-    + '<div class="home-talk-head"><h2>'+esc(q.talk)+'</h2><p>'+esc(q.talkSub)+'</p></div>'
-    + asstStripHTML() + chatStripHTML() + homeVoiceHTML() + '</section>'
+    + '<section class="home-talk home-talk-one" aria-label="'+esc(q.talk)+'">'
+    + asstStripHTML()
+    + '<button type="button" class="home-talk-more" id="homeTalkMoreBtn" aria-expanded="'+(!!window.__htOpen)+'" aria-controls="homeTalkMore" onclick="window.__htOpen=!window.__htOpen;var p=document.getElementById(\'homeTalkMore\');if(p)p.hidden=!window.__htOpen;this.setAttribute(\'aria-expanded\',!!window.__htOpen);this.classList.toggle(\'open\',!!window.__htOpen)"><span>'+esc(q.more||q.talk)+'</span><span class="htm-chev" aria-hidden="true">›</span></button>'
+    + '<div class="home-talk-panel" id="homeTalkMore"'+(window.__htOpen?'':' hidden')+'>' + chatStripHTML() + homeVoiceHTML() + '</div></section>'
     + (registerVisible?registerHTML():'')
     + homeGroupHTML('',q.family,q.familySub,familyBody)
     + homeGroupHTML('',q.help,q.helpSub,(kid?'':onboardHTML()+homeTodayHTML())+prodHTML()+companionHTML()+homeHelpHTML()+learnHTML()+(kid?'':communityHTML()+installCardHTML()))
