@@ -998,6 +998,11 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .food-recipes p{font-size:1.13rem;line-height:1.6}
 .food-recipes .lvlbtn{font-size:1.05rem;min-height:52px;padding:10px 16px}
 .food-recipes details{background:#fffefa;border:1.5px solid #ecd9a8;border-radius:18px;padding:6px 14px;margin:12px 0}
+/* Recetas: pasos simples para cocinar con niños */
+.recipe-steps{margin:8px 0 12px;padding-left:1.5em;display:grid;gap:8px}
+.recipe-steps li{font-size:1.14rem;line-height:1.55;color:#243447}
+.recipe-steps li::marker{color:#c9972f;font-weight:900}
+.food-recipes summary{font-family:'Nunito',system-ui,sans-serif;letter-spacing:.01em}
 </style>
 </head>
 <body>
@@ -2686,7 +2691,8 @@ function foodRecipesHTML(){
     const d=r[4][L()]||r[4].es;
     return '<details style="margin:12px 0;border-top:1.5px solid var(--line);padding-top:8px">'
       +'<summary style="font-weight:900;cursor:pointer;padding:8px 0">'+r[0]+' '+esc(d[0])+' · '+esc(F.textures[r[1]])+' · '+esc(F.levels[r[2]])+' · '+esc(r[3])+'</summary>'
-      +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b> '+esc(d[2])+'</p>'
+      +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b></p><ol class="recipe-steps">'
+      + d[2].split(/\.\s+/).filter(Boolean).map(x=>'<li>'+esc(x.replace(/\.$/,''))+'.</li>').join('') + '</ol>'
       +'<p><b>'+esc(F.swap)+':</b> '+esc(d[3])+'</p></details>';
   }).join('');
   return '<div class="card food-recipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
