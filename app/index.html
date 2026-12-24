@@ -2713,9 +2713,10 @@ function foodCardHTML(){
     +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'</p>'
     +'<p><b>'+esc(H.who)+'</b><br>'+esc(H.whoTx)+'</p>'
     +'<p><b>'+esc(H.how)+'</b><br>'+esc(H.howTx)+'</p></div>'
+    +'<button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
     +'<details id="foodDetails"'+(foodOpen?' open':'')+'>'
     +'<summary class="food-open">'+esc(H.open)+'</summary>'
-    +'<p>'+esc(F.intro)+'</p><div class="warn">⚠️ '+esc(F.warn)+'</div>'
+    +'<p>'+esc(F.intro)+'</p><button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button><div class="warn">⚠️ '+esc(F.warn)+'</div>'
     +foodSensHTML()
     +foodSectionHTML(F.why,F.whyItems)
     +foodSectionHTML(F.steps,F.stepsItems)
