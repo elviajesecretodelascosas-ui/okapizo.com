@@ -965,6 +965,15 @@ section.page{animation:none}
 .sosbtn span{font-size:1.06rem;line-height:1.35;max-width:24em}
 @media (max-height:900px){.page-inicio .hero .avatar{width:88px}.sosbtn{min-height:92px;font-size:1.6rem}}
 .sosbtn .picicon{width:36px;height:36px;vertical-align:-8px;margin-right:6px}
+/* Calma visible y centrada en Inicio y navegación */
+body[data-page="inicio"] #bottomNav [data-page="calma"],
+body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
+.calmbtn{text-align:center;align-items:center;justify-content:center}
+.calmbtn small{text-align:center}
+#bottomNav button{text-align:center;align-items:center;justify-content:center}
+#bottomNav{display:flex}
+#bottomNav button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:.78rem;line-height:1.15;flex-direction:column;gap:2px}
+#bottomNav button .emo svg{width:24px;height:24px}
 </style>
 </head>
 <body>
