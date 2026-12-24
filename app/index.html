@@ -2270,11 +2270,20 @@ body{background:#f6f5f1!important;font-family:Inter,system-ui,sans-serif!importa
 .msgbar-tools button svg{width:27px;height:27px;flex:0 0 auto}
 .msgbar-tools button:active{background:#eef3f8;transform:scale(.96)}
 .msgbar-tools button.on{color:#17242f;font-weight:800}
+/* Cada boton con su color suave que lo representa */
+.msgbar-tools button[data-msgtool="mensaje"]{color:#2f6fb4}
+.msgbar-tools button[data-msgtool="ayuda"]{color:#b8862b}
+.msgbar-tools button[data-msgtool="pictos"]{color:#7d6fb8}
 .msgbar-tools button[data-msgtool="sos"]{color:#b04a42}
 .msgbar-tools button[data-msgtool="calma"]{color:#5f7f6a}
+.msgbar-tools button.on[data-msgtool="mensaje"]{color:#1d5fa8}
 .chat-form button.msgbar-send[type=submit],.asst-write button.msgbar-send[type=submit]{background:#a9d3f7!important;color:#12395e!important}
-.msgbar-tools button[data-msgtool="sos"] span{visibility:hidden}
-.msgbar-tools button[data-msgtool="sos"] svg{width:37px;height:23px;margin:2px 0}
+/* SOS grande y visible, sin abrumar: pildora roja suave y etiqueta debajo */
+.msgbar-tools button[data-msgtool="sos"]{color:#a83a32;font-weight:800}
+.msgbar-tools button[data-msgtool="sos"] span{visibility:visible;font-size:12.5px;font-weight:800;letter-spacing:.06em}
+.msgbar-tools button[data-msgtool="sos"] svg{width:54px;height:33px;margin:0}
+.msgbar-tools button[data-msgtool="sos"] svg rect{fill:#c94f45;stroke:#c94f45}
+.msgbar-tools button[data-msgtool="sos"] svg text{fill:#fff;font-size:9px}
 .msgbar-attach{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 9px}
 .msgbar-attach button{display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #e3e8ee;background:#fff;border-radius:16px;padding:11px 13px;font:inherit;font-size:15px;font-weight:700;color:#0b1f33;cursor:pointer;text-align:left}
 .msgbar-attach button span{font-size:1.3rem}
@@ -2287,7 +2296,7 @@ body{background:#f6f5f1!important;font-family:Inter,system-ui,sans-serif!importa
 .asst-write{display:block!important}
 .asst-write .msgbar-mic{position:static;transform:none;font-size:inherit}
 #asstOverlay.listening .msgbar-mic{background:#dcecfb!important;color:#0b5fff!important}
-@media(max-width:380px){.msgbar{padding-left:5px}.msgbar-plus,.msgbar-mic{width:41px;height:41px;min-width:41px!important;min-height:41px!important}.msgbar-send{width:46px;height:46px;min-width:46px!important;min-height:46px!important}.msgbar input{font-size:16px!important;padding:0 3px!important}.msgbar-tools button{font-size:11px;min-height:54px}.msgbar-tools button svg{width:25px;height:25px}}
+@media(max-width:380px){.msgbar{padding-left:5px}.msgbar-plus,.msgbar-mic{width:41px;height:41px;min-width:41px!important;min-height:41px!important}.msgbar-send{width:46px;height:46px;min-width:46px!important;min-height:46px!important}.msgbar input{font-size:16px!important;padding:0 3px!important}.msgbar-tools button{font-size:11px;min-height:54px}.msgbar-tools button svg{width:25px;height:25px}.msgbar-tools button[data-msgtool="sos"] svg{width:50px;height:31px}.msgbar-tools button[data-msgtool="sos"] span{font-size:12px}}
 </style>
 </head>
 <body>
