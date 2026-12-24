@@ -2011,6 +2011,9 @@ function loadState(user){
       d.settings = Object.assign(d.settings, p.settings||{}); const fixedLang=store.get('okapizo:lang-fixed'); if(['es','en','pt','fr','it'].includes(fixedLang)){d.settings.lang=fixedLang;d.settings.langFixed=true;} if(!['es','en','pt','fr','it'].includes(d.settings.lang))d.settings.lang='es';
       if(d.settings.voice!=='father') d.settings.voice='mother';
       d.profile = Object.assign(d.profile, p.profile||{});
+      /* Si el nombre ya esta en el perfil (Padres/Personaliza), cuenta
+         como registrado: OKAPIZO saluda y responde por ese nombre. */
+      if(String(d.profile.name||'').trim()||String(d.profile.childName||'').trim()) d.settings.registered=true;
       ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
@@ -2107,8 +2110,11 @@ function setOkapizoVoice(v,opts){
   if(opts&&opts.announce){
     homeAnswer=voiceAnswer(v);
     render();
-    /* Confirmación con la voz grabada elegida: se oye el cambio. */
-    speakClip('saludo',0,homeAnswer);
+    /* Confirmacion diciendo el nombre con la voz elegida. */
+    if(!(typeof asstBusy!=='undefined'&&asstBusy)){
+      if(regName()&&speakWarmText(homeAnswer,v,null,()=>speakClip('saludo',0,homeAnswer))) {}
+      else speakClip('saludo',0,homeAnswer);
+    }
   }
   return v;
 }
@@ -2868,8 +2874,8 @@ const REG_T={
 function regt(){ return REG_T[L()]||REG_T.es; }
 let regOpen=false, regType='';
 const REG_SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
-function regName(){ return (S.profile.type==='child' ? (S.profile.childName||S.profile.name) : (S.profile.name||S.profile.childName)) || ''; }
-function isRegistered(){ return !!(S.settings.registered && regName()); }
+function regName(){ const clean=x=>String(x||'').replace(/\s+/g,' ').trim(); return clean(S.profile.type==='child' ? (S.profile.childName||S.profile.name) : (S.profile.name||S.profile.childName)); }
+function isRegistered(){ return !!regName(); }
 function regTypeLabel(k){ const q=regt(); return k==='child'?q.child:k==='adult'?q.adult:q.family; }
 function regFormHTML(){
   const q=regt(); const cur=regType||S.profile.type||'family';
@@ -3008,38 +3014,41 @@ function pickWarmVoice(v){
 /* Voz calida, humana y respetuosa para textos con nombre/receta:
    mejor voz natural del dispositivo, ritmo natural (nada lento ni
    arrastrado), tono sin forzar y respiro entre frases. */
-function speakWarmText(text, v, onDone){
+function speakWarmText(text, v, onDone, onFail, retried){
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return false;
   /* En Android las voces pueden tardar en cargar: si aun no hay lista,
      se espera a voiceschanged (con limite) en vez de rendirse y no
      decir el nombre. */
-  if(speechSynthesis.getVoices && !speechSynthesis.getVoices().length){
+  if(!retried && speechSynthesis.getVoices && !speechSynthesis.getVoices().length){
     let started=false;
     const go=()=>{ if(started)return; started=true;
-      if(!speakWarmText(text,v,onDone)&&onDone)onDone(); };
+      /* Solo un reintento: si la lista de voces sigue vacia se habla
+         igual con la voz por defecto del telefono, para decir el
+         nombre en vez de quedarse mudo esperando para siempre. */
+      if(!speakWarmText(text,v,onDone,onFail,true)&&onFail)onFail(); };
     try{ speechSynthesis.onvoiceschanged=go; }catch(e){}
     setTimeout(go,900);
     return true;
   }
-  const voice=pickWarmVoice(v);
-  if(!voice) return false;
+  const voice=pickWarmVoice(v); /* puede ser null: se usa la voz por defecto */
   stopAudio();
   try{ if(speechSynthesis.paused)speechSynthesis.resume(); }catch(e){}
   const clean=String(text||'').replace(/[·•|]/g,'. ').replace(/\s+/g,' ').trim();
   const lines=(clean.match(/[^.!?…]+[.!?…]*/g)||[clean]).map(x=>x.trim()).filter(Boolean);
   const av=document.querySelector('.avatar');
-  let i=0;
+  let i=0, startedAny=false, failedAny=false;
   const sayNext=()=>{
-    if(i>=lines.length){ if(av)av.classList.remove('talking'); if(onDone)onDone(); return; }
+    if(i>=lines.length){ if(av)av.classList.remove('talking');
+      if(failedAny&&!startedAny&&onFail)onFail(); else if(onDone)onDone(); return; }
     const u=new SpeechSynthesisUtterance(lines[i++]);
     u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-    try{ u.voice=voice; }catch(e){}
+    if(voice){ try{ u.voice=voice; }catch(e){} }
     u.rate=0.95; u.pitch=(v==='nina'||v==='nino')?1.06:1.0; u.volume=1;
-    u.onstart=()=>{ if(av)av.classList.add('talking'); };
+    u.onstart=()=>{ startedAny=true; if(av)av.classList.add('talking'); };
     let advanced=false;
     const advance=()=>{ if(advanced)return; advanced=true; setTimeout(sayNext,420); };
     u.onend=advance;
-    u.onerror=advance;
+    u.onerror=()=>{ failedAny=true; advance(); };
     /* Si el navegador no avisa del final, no quedarse mudo en esta frase. */
     setTimeout(advance,Math.max(3500,lines[i-1].length*180));
     try{ speechSynthesis.speak(u); }catch(e){ advance(); }
@@ -3051,21 +3060,28 @@ function speakGreetingByName(v, thenClip){
   const name=regName();
   if(!name) return false;
   const lines=(GREET_SAY[L()]||GREET_SAY.es)(name);
-  return speakWarmText(lines.join(' '), v, thenClip?()=>setTimeout(()=>speakClip(thenClip[0],thenClip[1],thenClip[2]||''),500):null);
+  return speakWarmText(lines.join(' '), v,
+    thenClip?()=>setTimeout(()=>speakClip(thenClip[0],thenClip[1],thenClip[2]||''),500):null,
+    ()=>{ stopAudio();
+      clipQueue=[{src:'audio/'+L()+'/'+v+'-saludo-01.mp3',text:'',rate:1,gapAfter:550}];
+      if(thenClip)clipQueue.push({src:clipPath(thenClip[0],thenClip[1]),text:thenClip[2]||''});
+      playClipQueue(); });
 }
 
 async function playGreeting(voice, thenClip){
   const v=voice||greetVoice();
   try{
     const blob=await recOp('get',greetKey(v));
-    if(blob){
+    const recName=(S.settings.greetRecName||{})[v];
+    const stale=!!(recName&&regName()&&recName!==regName());
+    if(blob&&!stale){
       stopAudio();
       const url=URL.createObjectURL(blob); const a=new Audio(url); clipAudio=a;
       const av=document.querySelector('.avatar');
       a.onplay=()=>{ if(av)av.classList.add('talking'); };
       a.onended=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); if(thenClip)setTimeout(()=>speakClip(thenClip[0],thenClip[1],thenClip[2]||''),650); };
       a.onerror=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); if(thenClip)setTimeout(()=>speakClip(thenClip[0],thenClip[1],thenClip[2]||''),650); };
-      const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{});
+      const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{ if(!speakGreetingByName(v,thenClip)){ stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+v+'-saludo-01.mp3',text:'',rate:1,gapAfter:550}]; if(thenClip)clipQueue.push({src:clipPath(thenClip[0],thenClip[1]),text:thenClip[2]||''}); playClipQueue(); } });
       return true;
     }
   }catch(e){}
@@ -3140,7 +3156,10 @@ function armEntryGreeting(){
     document.removeEventListener('keydown',handler,true); };
   const handler=e=>{
     const t=e.target;
-    if(t&&t.closest&&t.closest('.sosbtn,[data-go="sos"],[data-go="mivoz"],[data-go="calma"],#greetBox,#avatarBox')){ done(); return; }
+    /* Un toque en un boton/comando no consume el saludo en silencio:
+       ese comando ya responde diciendo el nombre, y el saludo queda
+       armado para el primer toque tranquilo. SOS nunca se bloquea. */
+    if(t&&t.closest&&t.closest('button,a,input,textarea,select,summary,[role="button"],#greetBox,#avatarBox')) return;
     done(); playGreeting();
   };
   document.addEventListener('pointerdown',handler,true);
@@ -3883,9 +3902,12 @@ function homeHelpHTML(){
   return h+'</section>';
 }
 function homeSay(text,clip){
+  text=asstAnswerWithName(text);
   homeAnswer=text;
   const box=document.getElementById('cmdAnswer');
   if(box){ box.textContent=text; box.classList.add('show'); }
+  if(typeof asstBusy!=='undefined'&&asstBusy) return; /* el asistente la dice con el nombre */
+  if(regName()&&text.length<=260&&speakWarmText(text,okapizoVoice(),null,()=>{ if(clip)speakClip(clip[0],clip[1],text); })) return;
   if(clip) speakClip(clip[0],clip[1],text);
 }
 function runCommand(raw){
@@ -3912,8 +3934,11 @@ function runCommand(raw){
   if(recipeFollowCommand(raw)) return;
   if(recipeCommand(raw)) return;
   const task=HOME_TASKS.find(x=>x.keys.some(k=>txt.includes(normTxt(k))));
-  if(task){ homeTask=task.id; homeAnswer=q.task(task.name[L()]||task.name.es); learnEvent('cats','routine'); render();
-    setTimeout(()=>{ const b=document.getElementById('taskBox'); if(b)b.scrollIntoView({block:'center',behavior:'smooth'}); if(task.say!=null)speakMivozClip(task.say); else speakClip('extra',5,homeAnswer); },60); return; }
+  if(task){ homeTask=task.id; homeAnswer=asstAnswerWithName(q.task(task.name[L()]||task.name.es)); learnEvent('cats','routine'); render();
+    setTimeout(()=>{ const b=document.getElementById('taskBox'); if(b)b.scrollIntoView({block:'center',behavior:'smooth'});
+      if(typeof asstBusy!=='undefined'&&asstBusy) return;
+      if(regName()&&speakWarmText(homeAnswer,okapizoVoice(),null,()=>{ if(task.say!=null)speakMivozClip(task.say); else speakClip('extra',5,homeAnswer); })) return;
+      if(task.say!=null)speakMivozClip(task.say); else speakClip('extra',5,homeAnswer); },60); return; }
   if(solveCommand(raw)) return;
   if(/frase|phrase|frase do dia|phrase du jour/.test(txt)){ homeSay(q.phraseAns+' «'+phraseOfDay()+'»',['frase',phraseIndex()]); return; }
   if(/calma|calm|respir|ruido|noise|bruit|rumore/.test(txt)){ homeSay(q.calm,['calma',0]); setTimeout(()=>go('calma'),900); return; }
@@ -3922,7 +3947,7 @@ function runCommand(raw){
   if(/jugar|juego|play|game|brincar|jouer|giocare|aprender|learn|apprendre|imparare/.test(txt)){ homeSay(q.learn,['extra',3]); setTimeout(()=>go('aprender'),900); return; }
   if(/agua|water|comer|eat|bano|toilet|voz|voice|falar|parler|parlare|hablar|talk/.test(txt)){ homeSay(q.voice,['extra',0]); setTimeout(()=>go('mivoz'),900); return; }
   if(/gracias|thank|obrigad|merci|grazie/.test(txt)){ homeSay(q.thanks,['frase',1]); return; }
-  if(/hola|hello|ola|bonjour|ciao|buenas/.test(txt)){ homeSay(name?q.hello.replace('OKAPIZO','OKAPIZO, '+name):q.hello,['saludo',0]); return; }
+  if(/hola|hello|ola|bonjour|ciao|buenas/.test(txt)){ if(name&&!(typeof asstBusy!=='undefined'&&asstBusy)){ homeAnswer=(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '); const hb=document.getElementById('cmdAnswer'); if(hb){hb.textContent=homeAnswer;hb.classList.add('show');} playGreeting(); return; } homeSay(name?(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '):q.hello,['saludo',0]); return; }
   homeSay(q.unknown,['frase',2]);
 }
 function bindHomeHelp(main){
@@ -4085,6 +4110,19 @@ function openAssistant(){
   if(ans){ ans.classList.remove('show'); ans.textContent=''; }
   const hint=document.getElementById('asstHint'); if(hint)hint.textContent=asstt().hint;
   try{ if(navigator.vibrate)navigator.vibrate(30); }catch(e){}
+  const greetName=asstName();
+  let greeted=false; try{ greeted=!!sessionStorage.getItem('okapizoGreeted'); }catch(e){}
+  if(greetName&&!greeted&&S.settings.greetOn!==false){
+    try{ sessionStorage.setItem('okapizoGreeted','1'); }catch(e){}
+    const hello={es:'¡Hola, '+greetName+'! Te escucho.',en:'Hello, '+greetName+'! I am listening.',pt:'Olá, '+greetName+'! Estou a ouvir.',fr:'Bonjour, '+greetName+' ! Je t’écoute.',it:'Ciao, '+greetName+'! Ti ascolto.'}[L()]||('¡Hola, '+greetName+'! Te escucho.');
+    asstSetStatus(hello,false);
+    asstShow('asstAnswer',asstt().answer,hello);
+    let listening=false;
+    const begin=()=>{ if(listening)return; listening=true; if(asstOpen&&!asstUserStopped)startAsstListening(); };
+    if(!speakWarmText(hello,okapizoVoice(),begin,begin)) begin();
+    setTimeout(begin,3800);
+    return;
+  }
   startAsstListening();
 }
 function closeAssistant(){
@@ -4443,7 +4481,10 @@ function solveCommand(raw){
   else { solveFromPic(m.pic); }
   homeAnswer=solveGuide?('«'+solveGuide.say+'» '+solvet().intro(regName()||S.profile.childName||S.profile.name||'')):'';
   render();
-  setTimeout(()=>{ const box=document.querySelector('.solvecard'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); solveSpeak(); },80);
+  setTimeout(()=>{ const box=document.querySelector('.solvecard'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'});
+    if(typeof asstBusy!=='undefined'&&asstBusy) return;
+    if(regName()&&homeAnswer&&speakWarmText(homeAnswer,okapizoVoice(),null,solveSpeak)) return;
+    solveSpeak(); },80);
   return true;
 }
 
@@ -6570,7 +6611,10 @@ function bindPage(main){
     S.crisisPlan.phrase=g('obPhrase');
     if(S.profile.calms) S.crisisPlan.helpsText=S.profile.calms;
     if(S.profile.sensory) S.crisisPlan.signs=S.profile.sensory;
-    S.settings.onboarded=true; save(); toast(obt().done); render();
+    S.settings.onboarded=true;
+    if(regName()){ S.settings.registered=true; S.settings.regDismissed=false; }
+    save(); toast(obt().done); render();
+    if(regName()){ try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){} playGreeting(); }
   });
   on('onboardStart','click', ()=>{ S.settings.onboarded=true; save(); go('mivoz'); });
   on('homePersonalize','click', ()=>{ S.settings.onboarded=false; save(); render();
@@ -6601,7 +6645,7 @@ function bindPage(main){
     if(age==='') S.profile.age=''; else if(+age<=120) S.profile.age=age;
     S.settings.registered=true; S.settings.regDismissed=false;
     S.settings.registeredAt=new Date().toISOString();
-    regOpen=false; greetOpen=true; save(); toast(regt().done); render(); playGreeting();
+    regOpen=false; greetOpen=true; save(); toast(regt().done); render(); try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){} playGreeting();
   });
   on('regRemove','click', ()=>{
     if(!confirm(regt().removeAsk)) return;
@@ -6873,7 +6917,10 @@ function bindPage(main){
     S.profile.sensory = document.getElementById('pfSensory').value.trim();
     S.profile.likes = document.getElementById('pfLikes').value.trim();
     S.profile.calms = document.getElementById('pfCalms').value.trim();
+    if(regName()){ S.settings.registered=true; S.settings.regDismissed=false; }
+    else S.settings.registered=false;
     save(); toast(t('profileSaved')); render();
+    if(regName()){ try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){} playGreeting(); }
   });
   on('saveNote','click', ()=>{
     const ta = document.getElementById('diaryText');
@@ -7031,6 +7078,7 @@ function bindPage(main){
     currentUser = u; rememberUser(u); S = loadState(u);
     builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; evalStep=0; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     render(); refreshCustomAvatars(true); toast(t('currentUser')+': '+u);
+    if(regName()){ try{sessionStorage.setItem('okapizoGreeted','1');}catch(e){} playGreeting(); }
   });
   on('deleteData','click', async()=>{
     try{ const keys=await recOp('keys');
