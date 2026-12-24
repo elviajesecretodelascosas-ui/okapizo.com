@@ -7909,13 +7909,14 @@ function sharePanelHTML(){
   const txt=(chatShareTarget.text||'OKAPIZO 💛')+' '+app;
   const e=encodeURIComponent(txt),u=encodeURIComponent(app);
   const links=[
+    ['WhatsApp','https://wa.me/?text='+e,''],
     ['Instagram','https://www.instagram.com/','download'],
-    ['Threads','https://www.threads.net/intent/post?text='+e,''],
+    ['Threads','https://www.threads.com/intent/post?text='+e,''],
     ['TikTok','https://www.tiktok.com/upload','download'],
     ['YouTube','https://www.youtube.com/upload','download'],
-    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u+'&quote='+e,''],
-    ['Pinterest','https://pinterest.com/pin/create/button/?url='+u+'&description='+e,''],
-    ['X','https://twitter.com/intent/tweet?text='+e,'']
+    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u,''],
+    ['Pinterest','https://pinterest.com/pin/create/button/?url='+u+'&media='+encodeURIComponent('https://okapizo.com/okapizo-logo-perfil.png')+'&description='+e,''],
+    ['X','https://x.com/intent/post?text='+e,'']
   ];
   return '<div class="share-panel-back" id="sharePanelBack"><div class="share-panel" role="dialog" aria-modal="true" aria-label="'+esc(q.shareTitle)+'"><h3>'+esc(q.shareTitle)+'</h3><p>'+esc(q.shareNote)+'</p>'
     +'<div class="share-grid"><button type="button" class="main" id="shareMenuBtn">📲 '+esc(q.menu)+'</button>'
@@ -8171,11 +8172,11 @@ function runCustomCmd(c){
    telefono y correo viven solo en memoria mientras la ventana esta
    abierta; en el chat guardado queda solo nombre, rol y codigo. */
 const CONTACT_T={
- es:{btn:'📇 Buscar en mis contactos',note:'Con tu permiso, el navegador te deja elegir un contacto. No se sube ni se guarda su teléfono o correo: solo se usa para abrir WhatsApp, llamada, SMS o correo con tu invitación.',unavailable:'Este navegador no deja buscar contactos. Escribe el teléfono o correo abajo y te preparo la invitación 💛',call:'📞 Llamar',sms:'💬 SMS',telPh:'Teléfono (opcional)',mailPh:'Correo (opcional)',picked:'Contacto elegido 💛 Revisa la invitación y envíala por donde quieras.'},
- en:{btn:'📇 Search my contacts',note:'With your permission, the browser lets you pick a contact. Their phone or email is never uploaded or saved: it is only used to open WhatsApp, call, SMS or email with your invitation.',unavailable:'This browser cannot search contacts. Type the phone or email below and I prepare the invitation 💛',call:'📞 Call',sms:'💬 SMS',telPh:'Phone (optional)',mailPh:'Email (optional)',picked:'Contact chosen 💛 Check the invitation and send it however you like.'},
- pt:{btn:'📇 Procurar nos meus contactos',note:'Com a tua permissão, o navegador deixa-te escolher um contacto. O telefone ou e-mail não é enviado nem guardado: só serve para abrir WhatsApp, chamada, SMS ou e-mail com o teu convite.',unavailable:'Este navegador não deixa procurar contactos. Escreve o telefone ou e-mail abaixo e preparo o convite 💛',call:'📞 Ligar',sms:'💬 SMS',telPh:'Telefone (opcional)',mailPh:'E-mail (opcional)',picked:'Contacto escolhido 💛 Revê o convite e envia como quiseres.'},
- fr:{btn:'📇 Chercher dans mes contacts',note:'Avec ton autorisation, le navigateur te laisse choisir un contact. Son téléphone ou e-mail n’est ni envoyé ni gardé : il sert seulement à ouvrir WhatsApp, appel, SMS ou e-mail avec ton invitation.',unavailable:'Ce navigateur ne peut pas chercher de contacts. Écris le téléphone ou l’e-mail ci-dessous et je prépare l’invitation 💛',call:'📞 Appeler',sms:'💬 SMS',telPh:'Téléphone (optionnel)',mailPh:'E-mail (optionnel)',picked:'Contact choisi 💛 Vérifie l’invitation et envoie-la comme tu veux.'},
- it:{btn:'📇 Cerca nei miei contatti',note:'Con il tuo permesso, il browser ti lascia scegliere un contatto. Telefono o e-mail non vengono caricati né salvati: servono solo ad aprire WhatsApp, chiamata, SMS o e-mail con il tuo invito.',unavailable:'Questo browser non può cercare contatti. Scrivi telefono o e-mail sotto e preparo l’invito 💛',call:'📞 Chiama',sms:'💬 SMS',telPh:'Telefono (facoltativo)',mailPh:'E-mail (facoltativa)',picked:'Contatto scelto 💛 Controlla l’invito e invialo come vuoi.'}};
+ es:{btn:'📇 Buscar en mis contactos',note:'Con tu permiso, el navegador te deja elegir un contacto. No se sube ni se guarda su teléfono o correo: solo se usa para abrir WhatsApp, llamada, SMS o correo con tu invitación.',unavailable:'Este navegador no deja buscar contactos. Escribe el teléfono o correo abajo y te preparo la invitación 💛',call:'📞 Llamar',sms:'💬 SMS',telPh:'Teléfono (opcional)',mailPh:'Correo (opcional)',picked:'Contacto elegido 💛 Revisa la invitación y envíala por donde quieras.',open:'Contactos',openChat:'💬 Abrir su chat en OKAPIZO'},
+ en:{btn:'📇 Search my contacts',note:'With your permission, the browser lets you pick a contact. Their phone or email is never uploaded or saved: it is only used to open WhatsApp, call, SMS or email with your invitation.',unavailable:'This browser cannot search contacts. Type the phone or email below and I prepare the invitation 💛',call:'📞 Call',sms:'💬 SMS',telPh:'Phone (optional)',mailPh:'Email (optional)',picked:'Contact chosen 💛 Check the invitation and send it however you like.',open:'Contacts',openChat:'💬 Open their chat in OKAPIZO'},
+ pt:{btn:'📇 Procurar nos meus contactos',note:'Com a tua permissão, o navegador deixa-te escolher um contacto. O telefone ou e-mail não é enviado nem guardado: só serve para abrir WhatsApp, chamada, SMS ou e-mail com o teu convite.',unavailable:'Este navegador não deixa procurar contactos. Escreve o telefone ou e-mail abaixo e preparo o convite 💛',call:'📞 Ligar',sms:'💬 SMS',telPh:'Telefone (opcional)',mailPh:'E-mail (opcional)',picked:'Contacto escolhido 💛 Revê o convite e envia como quiseres.',open:'Contactos',openChat:'💬 Abrir o chat no OKAPIZO'},
+ fr:{btn:'📇 Chercher dans mes contacts',note:'Avec ton autorisation, le navigateur te laisse choisir un contact. Son téléphone ou e-mail n’est ni envoyé ni gardé : il sert seulement à ouvrir WhatsApp, appel, SMS ou e-mail avec ton invitation.',unavailable:'Ce navigateur ne peut pas chercher de contacts. Écris le téléphone ou l’e-mail ci-dessous et je prépare l’invitation 💛',call:'📞 Appeler',sms:'💬 SMS',telPh:'Téléphone (optionnel)',mailPh:'E-mail (optionnel)',picked:'Contact choisi 💛 Vérifie l’invitation et envoie-la comme tu veux.',open:'Contacts',openChat:'💬 Ouvrir son chat dans OKAPIZO'},
+ it:{btn:'📇 Cerca nei miei contatti',note:'Con il tuo permesso, il browser ti lascia scegliere un contatto. Telefono o e-mail non vengono caricati né salvati: servono solo ad aprire WhatsApp, chiamata, SMS o e-mail con il tuo invito.',unavailable:'Questo browser non può cercare contatti. Scrivi telefono o e-mail sotto e preparo l’invito 💛',call:'📞 Chiama',sms:'💬 SMS',telPh:'Telefono (facoltativo)',mailPh:'E-mail (facoltativa)',picked:'Contatto scelto 💛 Controlla l’invito e invialo come vuoi.',open:'Contatti',openChat:'💬 Apri la sua chat in OKAPIZO'}};
 function contactt(){ return CONTACT_T[L()]||CONTACT_T.es; }
 let chatPickedContacts=[], chatPickedSel=-1, chatManualTel='', chatManualMail='', chatInvNameKeep='';
 function chatPicked(){ return chatPickedSel>=0?chatPickedContacts[chatPickedSel]:null; }
@@ -8187,6 +8188,7 @@ function chatContactsHTML(){
     +'<p class="chat-contacts-note">'+esc(t.note)+'</p>';
   if(chatPickedContacts.length)h+='<div class="chat-contact-list">'+chatPickedContacts.map((c,i)=>
     '<button type="button" class="chat-contact-row'+(i===chatPickedSel?' on':'')+'" data-pickedcontact="'+i+'" aria-pressed="'+(i===chatPickedSel)+'"><span aria-hidden="true">👤</span><span><b>'+esc(c.name||'OKAPIZO')+'</b><small>'+esc([c.tel,c.email].filter(Boolean).join(' · '))+'</small></span></button>').join('')+'</div>';
+  if(chatPicked())h+='<button type="button" class="chat-contacts-btn" id="chatOpenPickedBtn" style="margin-top:10px">'+esc(t.openChat)+'</button>';
   h+='<div class="chat-manual"><input id="chatManualTel" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="'+esc(t.telPh)+'" aria-label="'+esc(t.telPh)+'" value="'+esc(chatManualTel)+'">'
     +'<input id="chatManualMail" type="email" autocomplete="off" maxlength="80" placeholder="'+esc(t.mailPh)+'" aria-label="'+esc(t.mailPh)+'" value="'+esc(chatManualMail)+'"></div></div>';
   return h;
@@ -8199,7 +8201,11 @@ async function chatPickContacts(){
     return;
   }
   try{
-    const picked=await navigator.contacts.select(['name','tel','email'],{multiple:true});
+    let props=['name','tel','email'];
+    try{ if(typeof navigator.contacts.getProperties==='function'){ const sup=await navigator.contacts.getProperties(); const ok=props.filter(x=>sup.indexOf(x)>=0); if(ok.length)props=ok; } }catch(e){}
+    let picked;
+    try{ picked=await navigator.contacts.select(props,{multiple:true}); }
+    catch(e){ if(e&&e.name==='AbortError')throw e; picked=await navigator.contacts.select(['name','tel'],{multiple:true}); }
     if(!picked||!picked.length)return;
     chatPickedContacts=picked.slice(0,20).map(c=>({
       name:String((c.name&&c.name[0])||'').replace(/\s+/g,' ').trim().slice(0,40),
@@ -8244,6 +8250,7 @@ function chatRender(){
   let h='<div class="chat-head">'+(contact?'<span class="head-ava" aria-hidden="true">'+esc(contact.avatar||'💛')+'</span>':'<img src="okapizo-avatar-superheroe.webp" alt="">')
     +'<div class="who"><b>'+esc(title)+'</b><small>'+esc(status)+'</small></div>'
     +audioBtnHTML()
+    +'<button type="button" class="chat-del-head" id="chatContactsHeadBtn" aria-label="'+esc(contactt().open)+'" title="'+esc(contactt().open)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M18.5 5v6M15.5 8h6"/></svg></button>'
     +'<button type="button" class="chat-del-head" id="chatClearHeadBtn"'+(msgs.length?'':' disabled')+' aria-label="'+esc(q.clear)+'" title="'+esc(q.clear)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>'
     +'<button type="button" class="chat-options-btn" id="chatOptionsBtn" aria-expanded="'+chatOptionsOpen+'" aria-haspopup="true">☰ '+esc(ot.options)+'</button>'
     +'<button type="button" id="chatCloseBtn" aria-label="'+esc(q.close)+'">'+esc(q.close)+'</button></div>';
@@ -8264,6 +8271,12 @@ function chatRender(){
     +'<button type="button" data-chatrole="comunidad" class="'+(chatInvRole==='comunidad'?'on':'')+'">'+esc(communityt().inviteRole)+'</button></div>'
     +'<input id="chatInvName" maxlength="40" autocomplete="off" placeholder="'+esc(q.namePh)+'" aria-label="'+esc(q.namePh)+'" value="'+esc(chatInvNameKeep)+'">'
     +chatContactsHTML()
+    +'<div class="chat-invbtns"><button type="button" class="gold" id="chatInvShare">'+esc(q.share)+'</button>'
+    +'<button type="button" class="soft" id="chatInvCopy">'+esc(q.copy)+'</button>'
+    +'<a id="chatInvWhats" target="_blank" rel="noopener" href="#">'+esc(q.whats)+'</a>'
+    +'<a id="chatInvCall" class="soft" href="#">'+esc(contactt().call)+'</a>'
+    +'<a id="chatInvSms" class="soft" href="#">'+esc(contactt().sms)+'</a>'
+    +'<a id="chatInvMail" class="soft" href="#">'+esc(q.mail)+'</a></div>'
     +'<p style="margin:0 0 8px"><b>'+esc(chatlistt().avatar)+'</b></p><div class="chat-ava-pick" role="group" aria-label="'+esc(chatlistt().avatar)+'">'
     +CHAT_AVATARS.map(a=>'<button type="button" data-chatava="'+a+'" class="'+(chatInvAvatar===a?'on':'')+'" aria-pressed="'+(chatInvAvatar===a)+'" aria-label="'+a+'">'+a+'</button>').join('')+'</div>'
     +'<div class="chat-invbtns" style="margin-bottom:10px"><button type="button" class="gold" id="chatCreateBtn">'+esc(chatlistt().create)+'</button></div>'
@@ -8271,12 +8284,6 @@ function chatRender(){
     +'<input id="chatCodeInp" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="'+esc(chatlistt().codePh)+'" aria-label="'+esc(chatlistt().codePh)+'">'
     +'<div class="chat-invbtns" style="margin-bottom:10px"><button type="button" class="soft" id="chatAddCodeBtn">'+esc(chatlistt().addCode)+'</button></div>'
     +'<textarea id="chatInvText" readonly aria-label="'+esc(q.invTitle)+'">'+esc(chatInviteText(chatInvRole,''))+'</textarea>'
-    +'<div class="chat-invbtns"><button type="button" class="gold" id="chatInvShare">'+esc(q.share)+'</button>'
-    +'<button type="button" class="soft" id="chatInvCopy">'+esc(q.copy)+'</button>'
-    +'<a id="chatInvWhats" target="_blank" rel="noopener" href="#">'+esc(q.whats)+'</a>'
-    +'<a id="chatInvCall" class="soft" href="#">'+esc(contactt().call)+'</a>'
-    +'<a id="chatInvSms" class="soft" href="#">'+esc(contactt().sms)+'</a>'
-    +'<a id="chatInvMail" class="soft" href="#">'+esc(q.mail)+'</a></div>'
     +'<p style="margin-top:10px">'+esc(q.invNote)+'</p>'
     +'<div class="chat-video-box"><h4>'+esc(videot().title)+'</h4><p>'+esc(videot().sub)+'</p>'
     +'<div class="chat-video-actions"><button type="button" class="main" id="chatInvVideoStart">'+esc(videot().start)+'</button>'
@@ -8368,6 +8375,10 @@ function chatRender(){
   if(nameInp)nameInp.addEventListener('input',()=>{ chatInvNameKeep=chatInvName(); chatSyncInvite(); });
   const contactsBtn=document.getElementById('chatContactsBtn');
   if(contactsBtn)contactsBtn.addEventListener('click',chatPickContacts);
+  const contactsHead=document.getElementById('chatContactsHeadBtn');
+  if(contactsHead)contactsHead.addEventListener('click',()=>{ chatOptionsOpen=true; optOpen['chat:com']=true; chatRender(); const p=document.getElementById('chatInvitePanel'); if(p){ p.classList.add('open'); chatSyncInvite(); p.scrollIntoView({block:'start',behavior:'smooth'}); } chatPickContacts(); });
+  const openPicked=document.getElementById('chatOpenPickedBtn');
+  if(openPicked)openPicked.addEventListener('click',()=>{ const c=chatRememberContact(); if(c){ chatThread=c.id; chatOptionsOpen=false; chatRender(); } });
   ov.querySelectorAll('[data-pickedcontact]').forEach(b=>b.addEventListener('click',()=>{
     chatPickedSel=+b.dataset.pickedcontact;
     const c=chatPicked(); if(c&&c.name)chatInvNameKeep=c.name;
@@ -8380,7 +8391,7 @@ function chatRender(){
   const manMail=document.getElementById('chatManualMail');
   if(manMail)manMail.addEventListener('input',()=>{ chatManualMail=manMail.value; chatSyncInvite(); });
   const invShare=document.getElementById('chatInvShare'); if(invShare)invShare.addEventListener('click',chatShareInvite);
-  const invCopy=document.getElementById('chatInvCopy'); if(invCopy)invCopy.addEventListener('click',async()=>{ const ok=await copyShareText(chatInviteText(chatInvRole,chatInvName())); toast(ok?q.copied:chatInviteLink(chatInvRole)); chatRememberContact(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); });
+  const invCopy=document.getElementById('chatInvCopy'); if(invCopy)invCopy.addEventListener('click',async()=>{ chatRememberContact(); const ok=await copyShareText(chatInviteText(chatInvRole,chatInvName())); toast(ok?q.copied:chatInviteLink(chatInvRole)); chatRememberContact(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); });
   const bindVideo=(id,fn)=>{ const el=document.getElementById(id); if(el)el.addEventListener('click',fn); };
   bindVideo('chatVideoStart',()=>window.open(chatVideoLink(contact),'_blank','noopener'));
   bindVideo('chatVideoShare',()=>chatShareVideo(contact));
@@ -8389,8 +8400,7 @@ function chatRender(){
   bindVideo('chatInvVideoShare',async()=>{ const c=chatRememberContact(); await chatShareVideo(c); if(c){ chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); } });
   bindVideo('chatInvVideoCopy',async()=>{ const c=chatRememberContact(); const ok=await copyShareText(chatVideoText(c)); toast(ok?videot().copied:chatVideoLink(c)); if(c){ chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); } });
   bindVideo('chatInvVideoMeet',()=>window.open('https://meet.google.com/new','_blank','noopener'));
-  const whats=document.getElementById('chatInvWhats');
-  if(whats)whats.addEventListener('click',()=>{ chatRememberContact(); setTimeout(()=>{ chatRender(); },300); });
+  ['chatInvWhats','chatInvCall','chatInvSms','chatInvMail'].forEach(id=>{ const a=document.getElementById(id); if(a)a.addEventListener('click',()=>{ chatRememberContact(); chatSyncInvite(); }); });
   ov.querySelectorAll('[data-chatchip]').forEach(b=>b.addEventListener('click',()=>{ chatOptionsOpen=false; chatSend(b.dataset.chatchip.replace(/^[^A-Za-zÀ-ÿ0-9]+\s*/,'')); }));
   bindOptSecs(ov);
   bindAudioToggle(ov,chatRender);
@@ -8494,15 +8504,27 @@ function chatRender(){
   ov.querySelectorAll('[data-share-net]').forEach(a=>a.addEventListener('click',async()=>{
     const txt=(chatShareTarget.text||'OKAPIZO 💛')+' https://okapizo.com/app/';
     await copyShareText(txt);
-    if(a.dataset.shareMode==='download'){const file=await shareTargetFile();if(file)chatAttDownload(file,file.name);toast(chatAttT().needAttach);}
+    if(a.dataset.shareMode==='download'){const file=await shareTargetFile();if(file){chatAttDownload(file,file.name);toast(chatAttT().needAttach);}else toast(chatAttT().copied);}
   }));
   chatSyncInvite();
 }
 function chatInvName(){ const n=document.getElementById('chatInvName'); return n?n.value.replace(/\s+/g,' ').trim().slice(0,40):''; }
+function chatWaDigits(tel){
+  let d=String(tel||'').replace(/\D/g,'');
+  if(String(tel||'').trim().indexOf('+')===0)return d;
+  if(d.indexOf('00')===0)return d.slice(2);
+  const codes={ES:['34',9],PT:['351',9],FR:['33',9],IT:['39',9],MX:['52',10],CO:['57',10],AR:['54',10],CL:['56',9],PE:['51',9],US:['1',10],GB:['44',10]};
+  let region='';
+  try{ region=(navigator.language||'').split('-')[1]||''; }catch(e){}
+  if(!region){ try{ if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Madrid')region='ES'; }catch(e){} }
+  const cc=codes[String(region).toUpperCase()];
+  if(cc&&d.length===cc[1]&&d.indexOf(cc[0])!==0)d=cc[0]+d;
+  return d;
+}
 function chatSyncInvite(){
   const txt=chatInviteText(chatInvRole,chatInvName());
   const ta=document.getElementById('chatInvText'); if(ta)ta.value=txt;
-  const tel=chatTargetTel(), digits=tel.replace(/\D/g,''), mail=chatTargetMail();
+  const tel=chatTargetTel(), digits=chatWaDigits(tel), mail=chatTargetMail();
   const w=document.getElementById('chatInvWhats'); if(w)w.href='https://wa.me/'+digits+'?text='+encodeURIComponent(txt);
   const call=document.getElementById('chatInvCall'); if(call){ call.href=tel?'tel:'+tel:'#'; call.style.opacity=tel?'1':'.55'; }
   const sms=document.getElementById('chatInvSms'); if(sms){ sms.href='sms:'+tel+'?&body='+encodeURIComponent(txt); sms.style.opacity=tel?'1':'.55'; }
@@ -8517,8 +8539,8 @@ function chatRememberContact(){
   return c;
 }
 async function chatShareInvite(){
-  const q=chatt(), txt=chatInviteText(chatInvRole,chatInvName());
   chatRememberContact();
+  const q=chatt(), txt=chatInviteText(chatInvRole,chatInvName());
   if(navigator.share){
     try{ await navigator.share({title:q.invTitle+' · OKAPIZO',text:txt,url:chatInviteLink(chatInvRole)}); chatRender(); return; }
     catch(e){ if(e&&e.name==='AbortError'){ chatRender(); return; } }
