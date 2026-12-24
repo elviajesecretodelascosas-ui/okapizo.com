@@ -991,6 +991,13 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .food-card details p,.food-card li{font-size:1.12rem;line-height:1.6;color:#243447}
 .food-card summary{font-size:1.18rem;color:#123a5c}
 .food-card .bigbtn{font-size:1.24rem;min-height:68px}
+/* Recetas selectividad bonitas letra grande */
+.food-recipes{font-size:1.14rem;line-height:1.55;color:#243447}
+.food-recipes h3{font-size:1.5rem;color:#123a5c}
+.food-recipes summary{font-size:1.18rem;line-height:1.4;color:#123a5c;padding:12px 4px}
+.food-recipes p{font-size:1.13rem;line-height:1.6}
+.food-recipes .lvlbtn{font-size:1.05rem;min-height:52px;padding:10px 16px}
+.food-recipes details{background:#fffefa;border:1.5px solid #ecd9a8;border-radius:18px;padding:6px 14px;margin:12px 0}
 </style>
 </head>
 <body>
@@ -2682,7 +2689,7 @@ function foodRecipesHTML(){
       +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b> '+esc(d[2])+'</p>'
       +'<p><b>'+esc(F.swap)+':</b> '+esc(d[3])+'</p></details>';
   }).join('');
-  return '<div class="card"><h3>'+esc(F.recipes)+'</h3><p class="muted">'+esc(F.recipesHint)+'</p>'
+  return '<div class="card food-recipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
     +'<div class="lvlrow" role="group">'+chips+'</div>'+list+'</div>';
 }
 function foodLogHTML(){
