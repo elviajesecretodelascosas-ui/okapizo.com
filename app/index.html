@@ -1015,6 +1015,27 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .food-recipes .lvlbtn{font-weight:700;color:#33536e}
 .food-recipes .recipe-steps li::marker{color:#b98a3e;font-weight:700}
 .food-card summary{font-weight:700;color:#33536e}
+
+/* Historias y consejos propios de cada familia */
+.learn-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.learn-tools .bigbtn{min-height:82px;margin:0;padding:10px 6px;font-size:1.02rem;line-height:1.2}
+.learn-form label{display:block;text-align:left;font-weight:800;color:var(--blue-deep);margin:12px 0 5px}
+.learn-form input,.learn-form textarea{width:100%;box-sizing:border-box}
+.learn-form textarea{min-height:132px;resize:vertical;line-height:1.55}
+.learn-voice{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.learn-voice button{min-height:62px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;color:var(--blue-deep);padding:10px}
+.learn-voice button.on{background:linear-gradient(150deg,#1d6fb8,#123a5c);color:#fff;border-color:#c9972f}
+.learn-rec{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.learn-rec .bigbtn{margin:0;min-height:62px}
+.recstatus{text-align:center;font-weight:800;color:var(--blue-deep);min-height:1.5em;margin:10px 0}
+.ownbadge{display:inline-block;background:#fdf3dc;border:1.5px solid #e6cf96;color:#6b4a00;border-radius:999px;padding:3px 10px;font-size:.88rem;font-weight:800;margin:0 0 8px}
+.learn-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.learn-ctl button{min-height:54px;border-radius:16px;border:2px solid #e6cf96;background:#fff8e8;color:#5c4300;font:inherit;font-weight:800;padding:8px 5px;line-height:1.15}
+.learn-ctl button:disabled{opacity:.35}
+.learn-hiddenitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fffefa;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.learn-hiddenitem button{min-height:52px;border-radius:15px;border:2px solid #9fc6e4;background:#eef6fd;color:var(--blue-deep);font:inherit;font-weight:800;padding:8px 14px}
+.food-point-listen{width:100%;margin-top:10px}
+@media(max-width:380px){.learn-tools{grid-template-columns:1fr}.learn-tools .bigbtn{min-height:62px}}
 </style>
 </head>
 <body>
@@ -1379,7 +1400,7 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{}
   };
 }
@@ -1396,6 +1417,7 @@ let evalResult = null;
 let sensAnswers = null;
 let sensResult = null;
 let sensMeta = null;
+let sensStep = 0;
 let sensMsg = '';
 let timerInt = null, breathInt = null;
 let deferredInstall = null;
@@ -1407,7 +1429,7 @@ function loadState(user){
       d.settings = Object.assign(d.settings, p.settings||{});
       if(d.settings.voice!=='father') d.settings.voice='mother';
       d.profile = Object.assign(d.profile, p.profile||{});
-      ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
@@ -1415,6 +1437,8 @@ function loadState(user){
       if(p.terapiaLog && typeof p.terapiaLog==='object') d.terapiaLog = p.terapiaLog;
       if(p.picUse && typeof p.picUse==='object') d.picUse = p.picUse;
       if(p.mvUse && typeof p.mvUse==='object') d.mvUse = p.mvUse;
+      ['learnOrder','learnHidden','learnDeleted'].forEach(k=>{ if(p[k] && typeof p[k]==='object'){ ['historia','consejo'].forEach(c=>{ if(Array.isArray(p[k][c])) d[k][c]=p[k][c].filter(x=>typeof x==='string'); }); } });
+      if(p.sensoryDraft&&typeof p.sensoryDraft==='object') d.sensoryDraft=p.sensoryDraft;
       return d;
     }
   }catch(e){}
@@ -2021,7 +2045,7 @@ function pageSos(){
       + '<div class="grid2"><button class="bigbtn" data-go="calma">'+esc(q.goCalm)+'</button>'
       + '<button class="bigbtn gold" data-go="mivoz">'+esc(q.goMivoz)+'</button></div>'
       + '<div class="grid2"><button class="bigbtn soft" data-go="padres">'+esc(q.goPlan)+'</button>'
-      + '<button class="bigbtn soft" data-go="padres">'+esc(q.goSensory)+'</button></div>'
+      + '<button class="bigbtn soft" data-go-sensory>'+esc(q.goSensory)+'</button></div>'
       + '<div class="card"><h3>'+esc(q.regTitle)+'</h3>'
       + '<label>'+esc(sospt().cause)+'</label><input id="sosCause" placeholder="'+esc(sospt().causePh)+'">'
       + '<label style="display:block;margin-top:10px">'+esc(sospt().calmed)+'</label><input id="sosWorked" placeholder="'+esc(q.workedPh)+'">'
@@ -2620,6 +2644,287 @@ function learnCards(cat, items){
     + '<button class="bigbtn soft" data-clip="'+cat+':'+i+'">'+esc(t('listen'))+'</button></div>').join('');
 }
 
+
+/* ===== Historias sociales y Consejos con amor propios de cada familia ===== */
+const CUSTOM_T={
+es:{addStory:'➕ Agregar historia',addTip:'➕ Agregar consejo',edit:'✏️ Editar / Acomodar',done:'✅ Terminar',reset:'↩️ Resetear original',guide:'🔊 Escuchar guía',own:'💛 De vuestra familia',formStory:'Crear vuestra historia social',formTip:'Crear vuestro consejo con amor',editStory:'Editar vuestra historia',editTip:'Editar vuestro consejo',hint:'Escribe título y texto, graba tu voz de madre o padre y escúchalo junto a tu hijo. Se guarda solo en este dispositivo, en su perfil.',title:'Título',titlePh:'Ej.: Ir a la peluquería',text:'Texto para escuchar juntos',textPh:'Escribe frases cortas y claras, paso a paso…',voice:'¿Quién lo graba?',mother:'Voz de madre',father:'Voz de padre',record:'🎙️ Grabar mi voz',stop:'⏹️ Parar grabación',play:'▶️ Escuchar grabación',delRec:'🗑️ Borrar grabación',noRec:'Aún no hay grabación: graba tu voz para escucharla con tu hijo.',recording:'Grabando… habla con calma 💛',recorded:'Grabación lista 💛 Escúchala antes de guardar.',micError:'No se pudo usar el micrófono. Revisa el permiso del navegador y prueba otra vez.',save:'Guardar 💛',saved:'Guardado en vuestro perfil 💛',cancel:'Cancelar',need:'Escribe título y texto 💛',up:'↑ Subir',down:'↓ Bajar',hide:'🙈 Quitar por ahora',del:'🗑️ Borrar',editItem:'✏️ Editar',hidden:'Quitados por ahora',hiddenHint:'No se han borrado: puedes restaurarlos cuando quieras.',restore:'Restaurar',restoreAll:'Restaurar todos',resetConfirm:'¿Resetear a los originales? Se quitan el orden cambiado, los quitados y los que agregasteis, con sus grabaciones.',resetDone:'Originales restaurados 💛',delConfirm:'¿Borrarlo para siempre?',deleted:'Borrado 🗑️',listenOwn:'🔊 Escuchar con mi hijo',recordFirst:'🎙️ Grabar para escuchar',editHint:'Sube, baja, quita o borra cada tarjeta y acomoda el orden como en Rutinas.'},
+en:{addStory:'➕ Add story',addTip:'➕ Add tip',edit:'✏️ Edit / Arrange',done:'✅ Done',reset:'↩️ Reset originals',guide:'🔊 Listen to guide',own:'💛 From your family',formStory:'Create your social story',formTip:'Create your loving tip',editStory:'Edit your story',editTip:'Edit your tip',hint:'Write a title and text, record your mother or father voice and listen together with your child. Saved only on this device, in their profile.',title:'Title',titlePh:'E.g.: Going to the hairdresser',text:'Text to listen to together',textPh:'Write short, clear sentences, step by step…',voice:'Who records it?',mother:'Mother voice',father:'Father voice',record:'🎙️ Record my voice',stop:'⏹️ Stop recording',play:'▶️ Listen to recording',delRec:'🗑️ Delete recording',noRec:'No recording yet: record your voice to listen with your child.',recording:'Recording… speak calmly 💛',recorded:'Recording ready 💛 Listen before saving.',micError:'The microphone could not be used. Check browser permission and try again.',save:'Save 💛',saved:'Saved in your profile 💛',cancel:'Cancel',need:'Write a title and text 💛',up:'↑ Move up',down:'↓ Move down',hide:'🙈 Remove for now',del:'🗑️ Delete',editItem:'✏️ Edit',hidden:'Removed for now',hiddenHint:'They are not deleted: restore them anytime.',restore:'Restore',restoreAll:'Restore all',resetConfirm:'Reset to the originals? Your order, removed cards and added cards with recordings will be removed.',resetDone:'Originals restored 💛',delConfirm:'Delete it forever?',deleted:'Deleted 🗑️',listenOwn:'🔊 Listen with my child',recordFirst:'🎙️ Record to listen',editHint:'Move, remove or delete each card and arrange the order like in Routines.'},
+pt:{addStory:'➕ Adicionar história',addTip:'➕ Adicionar conselho',edit:'✏️ Editar / Arrumar',done:'✅ Terminar',reset:'↩️ Repor originais',guide:'🔊 Ouvir guia',own:'💛 Da vossa família',formStory:'Criar a vossa história social',formTip:'Criar o vosso conselho com amor',editStory:'Editar a vossa história',editTip:'Editar o vosso conselho',hint:'Escreve título e texto, grava a tua voz de mãe ou pai e ouve com o teu filho. Guardado só neste dispositivo, no perfil dele.',title:'Título',titlePh:'Ex.: Ir ao cabeleireiro',text:'Texto para ouvir juntos',textPh:'Escreve frases curtas e claras, passo a passo…',voice:'Quem grava?',mother:'Voz de mãe',father:'Voz de pai',record:'🎙️ Gravar a minha voz',stop:'⏹️ Parar gravação',play:'▶️ Ouvir gravação',delRec:'🗑️ Apagar gravação',noRec:'Ainda não há gravação: grava a tua voz para ouvir com o teu filho.',recording:'A gravar… fala com calma 💛',recorded:'Gravação pronta 💛 Ouve antes de guardar.',micError:'Não foi possível usar o microfone. Verifica a permissão do navegador e tenta outra vez.',save:'Guardar 💛',saved:'Guardado no vosso perfil 💛',cancel:'Cancelar',need:'Escreve título e texto 💛',up:'↑ Subir',down:'↓ Descer',hide:'🙈 Tirar por agora',del:'🗑️ Apagar',editItem:'✏️ Editar',hidden:'Tirados por agora',hiddenHint:'Não foram apagados: podes restaurá-los quando quiseres.',restore:'Restaurar',restoreAll:'Restaurar todos',resetConfirm:'Repor os originais? Saem a ordem mudada, os tirados e os que adicionaram, com as gravações.',resetDone:'Originais repostos 💛',delConfirm:'Apagar para sempre?',deleted:'Apagado 🗑️',listenOwn:'🔊 Ouvir com o meu filho',recordFirst:'🎙️ Gravar para ouvir',editHint:'Sobe, desce, tira ou apaga cada cartão e arruma a ordem como nas Rotinas.'},
+fr:{addStory:'➕ Ajouter une histoire',addTip:'➕ Ajouter un conseil',edit:'✏️ Modifier / Ranger',done:'✅ Terminer',reset:'↩️ Réinitialiser',guide:'🔊 Écouter le guide',own:'💛 De votre famille',formStory:'Créer votre histoire sociale',formTip:'Créer votre conseil avec amour',editStory:'Modifier votre histoire',editTip:'Modifier votre conseil',hint:'Écris un titre et un texte, enregistre ta voix de maman ou de papa et écoute avec ton enfant. Gardé seulement sur cet appareil, dans son profil.',title:'Titre',titlePh:'Ex. : Aller chez le coiffeur',text:'Texte à écouter ensemble',textPh:'Écris des phrases courtes et claires, pas à pas…',voice:'Qui enregistre ?',mother:'Voix de maman',father:'Voix de papa',record:'🎙️ Enregistrer ma voix',stop:'⏹️ Arrêter',play:'▶️ Écouter l’enregistrement',delRec:'🗑️ Effacer l’enregistrement',noRec:'Pas encore d’enregistrement : enregistre ta voix pour écouter avec ton enfant.',recording:'Enregistrement… parle au calme 💛',recorded:'Enregistrement prêt 💛 Écoute avant d’enregistrer.',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation du navigateur et réessaie.',save:'Enregistrer 💛',saved:'Enregistré dans votre profil 💛',cancel:'Annuler',need:'Écris un titre et un texte 💛',up:'↑ Monter',down:'↓ Descendre',hide:'🙈 Retirer pour le moment',del:'🗑️ Effacer',editItem:'✏️ Modifier',hidden:'Retirés pour le moment',hiddenHint:'Ils ne sont pas effacés : tu peux les restaurer quand tu veux.',restore:'Restaurer',restoreAll:'Tout restaurer',resetConfirm:'Revenir aux originaux ? L’ordre, les cartes retirées et vos ajouts avec enregistrements seront retirés.',resetDone:'Originaux restaurés 💛',delConfirm:'L’effacer pour toujours ?',deleted:'Effacé 🗑️',listenOwn:'🔊 Écouter avec mon enfant',recordFirst:'🎙️ Enregistrer pour écouter',editHint:'Monte, descends, retire ou efface chaque carte et range l’ordre comme dans Routines.'},
+it:{addStory:'➕ Aggiungi storia',addTip:'➕ Aggiungi consiglio',edit:'✏️ Modifica / Ordina',done:'✅ Finisci',reset:'↩️ Ripristina originali',guide:'🔊 Ascolta la guida',own:'💛 Della vostra famiglia',formStory:'Crea la vostra storia sociale',formTip:'Crea il vostro consiglio con amore',editStory:'Modifica la vostra storia',editTip:'Modifica il vostro consiglio',hint:'Scrivi titolo e testo, registra la tua voce di mamma o papà e ascoltalo con tuo figlio. Salvato solo su questo dispositivo, nel suo profilo.',title:'Titolo',titlePh:'Es.: Andare dal parrucchiere',text:'Testo da ascoltare insieme',textPh:'Scrivi frasi brevi e chiare, passo passo…',voice:'Chi lo registra?',mother:'Voce di mamma',father:'Voce di papà',record:'🎙️ Registra la mia voce',stop:'⏹️ Ferma registrazione',play:'▶️ Ascolta registrazione',delRec:'🗑️ Cancella registrazione',noRec:'Nessuna registrazione: registra la tua voce per ascoltarla con tuo figlio.',recording:'Registrazione… parla con calma 💛',recorded:'Registrazione pronta 💛 Ascoltala prima di salvare.',micError:'Non è stato possibile usare il microfono. Controlla il permesso del browser e riprova.',save:'Salva 💛',saved:'Salvato nel vostro profilo 💛',cancel:'Annulla',need:'Scrivi titolo e testo 💛',up:'↑ Sposta su',down:'↓ Sposta giù',hide:'🙈 Togli per ora',del:'🗑️ Cancella',editItem:'✏️ Modifica',hidden:'Tolti per ora',hiddenHint:'Non sono cancellati: puoi ripristinarli quando vuoi.',restore:'Ripristina',restoreAll:'Ripristina tutti',resetConfirm:'Tornare agli originali? Ordine, carte tolte e vostre aggiunte con registrazioni saranno rimossi.',resetDone:'Originali ripristinati 💛',delConfirm:'Cancellarlo per sempre?',deleted:'Cancellato 🗑️',listenOwn:'🔊 Ascolta con mio figlio',recordFirst:'🎙️ Registra per ascoltare',editHint:'Sposta, togli o cancella ogni carta e ordina come nelle Routine.'}};
+function cust(k){ return (CUSTOM_T[L()]&&CUSTOM_T[L()][k])||CUSTOM_T.es[k]; }
+let learnEdit={historia:false,consejo:false};
+let learnFormOpen={historia:false,consejo:false};
+let learnDraft={historia:null,consejo:null};
+let pendingRec={historia:null,consejo:null};
+let recState={historia:null,consejo:null};
+function ensureLearnState(){
+  if(!Array.isArray(S.customStories)) S.customStories=[];
+  if(!Array.isArray(S.customTips)) S.customTips=[];
+  ['learnOrder','learnHidden','learnDeleted'].forEach(k=>{ if(!S[k]||typeof S[k]!=='object') S[k]={historia:[],consejo:[]};
+    ['historia','consejo'].forEach(c=>{ if(!Array.isArray(S[k][c])) S[k][c]=[]; }); });
+}
+function learnCustomList(cat){ ensureLearnState(); return cat==='historia'?S.customStories:S.customTips; }
+function learnAllItems(cat){
+  ensureLearnState();
+  const built=(cat==='historia'?LEARN.stories[L()]:LEARN.tips[L()]).map((it,i)=>({id:'b'+i,custom:false,baseIdx:i,title:it[0],text:it[1]}));
+  const own=learnCustomList(cat).filter(x=>x&&x.id).map(x=>({id:String(x.id),custom:true,title:x.title||'',text:x.text||'',voice:x.voice==='father'?'father':'mother',audioKey:x.audioKey||'',lang:x.lang||'es'}));
+  return built.concat(own);
+}
+function learnOrderedItems(cat){
+  const all=learnAllItems(cat), by={}; all.forEach(x=>by[x.id]=x);
+  const order=(S.learnOrder[cat]||[]).filter(id=>by[id]);
+  all.forEach(x=>{ if(!order.includes(x.id)) order.push(x.id); });
+  return order.map(id=>by[id]);
+}
+function learnVisibleItems(cat){
+  return learnOrderedItems(cat).filter(x=>!S.learnHidden[cat].includes(x.id)&&!S.learnDeleted[cat].includes(x.id));
+}
+function learnDraftFor(cat){
+  if(!learnDraft[cat]) learnDraft[cat]={id:'',title:'',text:'',voice:S.settings.voice==='father'?'father':'mother',audioKey:'',removeRec:false};
+  return learnDraft[cat];
+}
+function learnFormHTML(cat){
+  if(!learnFormOpen[cat]) return '';
+  const d=learnDraftFor(cat), isStory=cat==='historia';
+  const hasRec=!!pendingRec[cat]||(!!d.audioKey&&!d.removeRec);
+  return '<div class="card learn-form" id="learnForm-'+cat+'"><h3>'+esc(cust(d.id?(isStory?'editStory':'editTip'):(isStory?'formStory':'formTip')))+'</h3>'
+    +'<p class="muted">'+esc(cust('hint'))+'</p>'
+    +'<button class="bigbtn soft" data-learn-guide="'+cat+'">'+esc(cust('guide'))+'</button>'
+    +'<label for="learnTitle-'+cat+'">'+esc(cust('title'))+'</label><input id="learnTitle-'+cat+'" maxlength="90" placeholder="'+esc(cust('titlePh'))+'" value="'+esc(d.title)+'">'
+    +'<label for="learnText-'+cat+'">'+esc(cust('text'))+'</label><textarea id="learnText-'+cat+'" maxlength="1800" placeholder="'+esc(cust('textPh'))+'">'+esc(d.text)+'</textarea>'
+    +'<label>'+esc(cust('voice'))+'</label><div class="learn-voice">'
+    +'<button data-learn-voice="'+cat+':mother" aria-pressed="'+(d.voice!=='father')+'" class="'+(d.voice!=='father'?'on':'')+'">👩 '+esc(cust('mother'))+'</button>'
+    +'<button data-learn-voice="'+cat+':father" aria-pressed="'+(d.voice==='father')+'" class="'+(d.voice==='father'?'on':'')+'">👨 '+esc(cust('father'))+'</button></div>'
+    +'<div class="recstatus" id="learnRecStatus-'+cat+'" role="status">'+esc(hasRec?cust('recorded'):cust('noRec'))+'</div>'
+    +'<div class="learn-rec"><button class="bigbtn gold" data-learn-record="'+cat+'">'+esc(cust('record'))+'</button>'
+    +'<button class="bigbtn soft" data-learn-stoprec="'+cat+'" disabled>'+esc(cust('stop'))+'</button>'
+    +'<button class="bigbtn soft" data-learn-playrec="'+cat+'" '+(hasRec?'':'disabled')+'>'+esc(cust('play'))+'</button>'
+    +'<button class="bigbtn soft" data-learn-delrec="'+cat+'" '+(hasRec?'':'disabled')+'>'+esc(cust('delRec'))+'</button></div>'
+    +'<button class="bigbtn gold" data-learn-save="'+cat+'">'+esc(cust('save'))+'</button>'
+    +'<button class="bigbtn soft" data-learn-cancel="'+cat+'">'+esc(cust('cancel'))+'</button></div>';
+}
+function learnSectionHTML(cat){
+  ensureLearnState();
+  const isStory=cat==='historia', visible=learnVisibleItems(cat);
+  const hidden=learnOrderedItems(cat).filter(x=>S.learnHidden[cat].includes(x.id)&&!S.learnDeleted[cat].includes(x.id));
+  let h='<div class="card"><div class="learn-tools">'
+    +'<button class="bigbtn gold" data-learn-edit="'+cat+'" aria-pressed="'+learnEdit[cat]+'">'+esc(learnEdit[cat]?cust('done'):cust('edit'))+'</button>'
+    +'<button class="bigbtn soft" data-learn-add="'+cat+'">'+esc(cust(isStory?'addStory':'addTip'))+'</button>'
+    +'<button class="bigbtn soft" data-learn-reset="'+cat+'">'+esc(cust('reset'))+'</button></div>'
+    +'<button class="bigbtn soft" data-learn-guide="'+cat+'" style="margin-top:10px">'+esc(cust('guide'))+'</button>'
+    +(learnEdit[cat]?'<p class="muted center">'+esc(cust('editHint'))+'</p>':'')+'</div>'
+    +learnFormHTML(cat);
+  h+=visible.map((it,idx)=>{
+    let card='<div class="card learn-card accent-'+(idx%6)+'">'
+      +(it.custom?'<span class="ownbadge">'+esc(cust('own'))+' · '+esc(it.voice==='father'?cust('father'):cust('mother'))+'</span>':'')
+      +'<h3 style="text-align:left">'+esc(it.title)+'</h3><p>'+esc(it.text)+'</p>';
+    if(it.custom){
+      card+=it.audioKey
+        ? '<button class="bigbtn gold" data-custom-listen="'+cat+':'+esc(it.id)+'">'+esc(cust('listenOwn'))+'</button>'
+        : '<button class="bigbtn soft" data-learn-edititem="'+cat+':'+esc(it.id)+'">'+esc(cust('recordFirst'))+'</button>';
+    } else {
+      card+='<button class="bigbtn soft" data-clip="'+cat+':'+it.baseIdx+'">'+esc(t('listen'))+'</button>';
+    }
+    if(learnEdit[cat]){
+      card+='<div class="learn-ctl">'
+        +'<button data-learn-move="'+cat+':'+esc(it.id)+':up" '+(idx===0?'disabled':'')+'>'+esc(cust('up'))+'</button>'
+        +'<button data-learn-move="'+cat+':'+esc(it.id)+':down" '+(idx===visible.length-1?'disabled':'')+'>'+esc(cust('down'))+'</button>'
+        +'<button data-learn-hide="'+cat+':'+esc(it.id)+'">'+esc(cust('hide'))+'</button>'
+        +(it.custom?'<button data-learn-edititem="'+cat+':'+esc(it.id)+'">'+esc(cust('editItem'))+'</button>':'')
+        +'<button data-learn-delete="'+cat+':'+esc(it.id)+'">'+esc(cust('del'))+'</button></div>';
+    }
+    return card+'</div>';
+  }).join('');
+  if(learnEdit[cat]&&hidden.length){
+    h+='<div class="card"><h3>'+esc(cust('hidden'))+'</h3><p class="muted">'+esc(cust('hiddenHint'))+'</p>'
+      +hidden.map(it=>'<div class="learn-hiddenitem"><span><b>'+esc(it.title)+'</b></span><button data-learn-restore="'+cat+':'+esc(it.id)+'">'+esc(cust('restore'))+'</button></div>').join('')
+      +'<button class="bigbtn soft" data-learn-restoreall="'+cat+'">'+esc(cust('restoreAll'))+'</button></div>';
+  }
+  return h;
+}
+/* Grabaciones propias en IndexedDB, por perfil, sin salir del dispositivo */
+function recDB(){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB){ reject(new Error('no-idb')); return; }
+    const req=indexedDB.open('okapizo-familia-tea',1);
+    req.onupgradeneeded=()=>{ if(!req.result.objectStoreNames.contains('recordings')) req.result.createObjectStore('recordings'); };
+    req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
+  });
+}
+async function recOp(mode,key,value){
+  const db=await recDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('recordings',mode==='get'||mode==='keys'?'readonly':'readwrite');
+    const st=tx.objectStore('recordings'); let req;
+    if(mode==='get') req=st.get(key); else if(mode==='put') req=st.put(value,key);
+    else if(mode==='del') req=st.delete(key); else req=st.getAllKeys();
+    req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
+    tx.oncomplete=()=>db.close(); tx.onerror=()=>reject(tx.error);
+  });
+}
+function recKey(cat,id){ return currentUser+':'+cat+':'+id; }
+async function playRecordingKey(key){
+  try{
+    const blob=await recOp('get',key);
+    if(!blob){ toast(cust('noRec')); return; }
+    stopAudio();
+    const url=URL.createObjectURL(blob); const a=new Audio(url); clipAudio=a;
+    a.onended=()=>URL.revokeObjectURL(url); a.onerror=()=>URL.revokeObjectURL(url);
+    const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>toast(cust('noRec')));
+  }catch(e){ toast(cust('noRec')); }
+}
+function captureLearnDraft(cat){
+  const d=learnDraftFor(cat);
+  const ti=document.getElementById('learnTitle-'+cat), tx=document.getElementById('learnText-'+cat);
+  if(ti) d.title=ti.value; if(tx) d.text=tx.value;
+  return d;
+}
+function openLearnForm(cat,item){
+  learnPathsOpen[cat==='historia'?2:5]=true; learnFormOpen[cat]=true;
+  learnDraft[cat]=item?{id:item.id,title:item.title,text:item.text,voice:item.voice||'mother',audioKey:item.audioKey||'',removeRec:false}
+    :{id:'',title:'',text:'',voice:S.settings.voice==='father'?'father':'mother',audioKey:'',removeRec:false};
+  pendingRec[cat]=null; render();
+  setTimeout(()=>{ const f=document.getElementById('learnForm-'+cat); if(f)f.scrollIntoView({block:'start'});
+    const i=document.getElementById('learnTitle-'+cat); if(i&&!item)i.focus(); },60);
+}
+function setRecButtons(cat,recording){
+  const q=s=>document.querySelector(s+'[data-learn-'+s.slice(1)+']');
+  document.querySelectorAll('[data-learn-record="'+cat+'"]').forEach(b=>b.disabled=recording);
+  document.querySelectorAll('[data-learn-stoprec="'+cat+'"]').forEach(b=>b.disabled=!recording);
+}
+async function startLearnRecording(cat){
+  captureLearnDraft(cat);
+  const status=document.getElementById('learnRecStatus-'+cat);
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder) throw new Error('no-mic');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[]; const mr=new MediaRecorder(stream);
+    recState[cat]={mr:mr,stream:stream,chunks:chunks,timer:setTimeout(()=>{ if(mr.state!=='inactive')mr.stop(); },180000)};
+    mr.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data); };
+    mr.onstop=()=>{
+      clearTimeout(recState[cat]&&recState[cat].timer);
+      stream.getTracks().forEach(tr=>tr.stop());
+      pendingRec[cat]=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      learnDraftFor(cat).removeRec=false; recState[cat]=null; setRecButtons(cat,false);
+      const st=document.getElementById('learnRecStatus-'+cat); if(st)st.textContent=cust('recorded');
+      document.querySelectorAll('[data-learn-playrec="'+cat+'"],[data-learn-delrec="'+cat+'"]').forEach(b=>b.disabled=false);
+    };
+    mr.start(); setRecButtons(cat,true);
+    if(status)status.textContent=cust('recording');
+  }catch(e){ if(status)status.textContent=cust('micError'); toast(cust('micError')); }
+}
+async function saveLearnCustom(cat){
+  const d=captureLearnDraft(cat);
+  const title=d.title.trim(), text=d.text.trim();
+  if(!title||!text){ toast(cust('need')); return; }
+  const list=learnCustomList(cat);
+  const id=d.id||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+  const key=recKey(cat,id);
+  try{
+    if(pendingRec[cat]) await recOp('put',key,pendingRec[cat]);
+    else if(d.removeRec) await recOp('del',key);
+  }catch(e){ toast(cust('micError')); return; }
+  const item={id:id,title:title,text:text,voice:d.voice==='father'?'father':'mother',lang:L(),
+    audioKey:(pendingRec[cat]||(d.audioKey&&!d.removeRec))?key:'',updatedAt:new Date().toISOString()};
+  const ix=list.findIndex(x=>String(x.id)===id);
+  if(ix>=0) list[ix]=item; else list.push(item);
+  if(!S.learnOrder[cat].includes(id)) S.learnOrder[cat].push(id);
+  S.learnHidden[cat]=S.learnHidden[cat].filter(x=>x!==id);
+  S.learnDeleted[cat]=S.learnDeleted[cat].filter(x=>x!==id);
+  pendingRec[cat]=null; learnDraft[cat]=null; learnFormOpen[cat]=false;
+  learnPathsOpen[cat==='historia'?2:5]=true; save(); toast(cust('saved')); render();
+}
+function bindLearnCustom(main){
+  ensureLearnState();
+  main.querySelectorAll('[data-learn-guide]').forEach(b=>b.addEventListener('click',()=>{
+    const cat=b.dataset.learnGuide, d=learnDraft[cat];
+    const voice=d?d.voice:(S.settings.voice==='father'?'father':'mother');
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+(voice==='father'?'padre':'madre')+'-'+cat+'-04.mp3',text:''}]; playClipQueue();
+  }));
+  main.querySelectorAll('[data-learn-edit]').forEach(b=>b.addEventListener('click',()=>{
+    const cat=b.dataset.learnEdit; learnEdit[cat]=!learnEdit[cat];
+    learnPathsOpen[cat==='historia'?2:5]=true; render();
+  }));
+  main.querySelectorAll('[data-learn-add]').forEach(b=>b.addEventListener('click',()=>openLearnForm(b.dataset.learnAdd,null)));
+  main.querySelectorAll('[data-learn-edititem]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.learnEdititem.split(':'), cat=p[0], id=p.slice(1).join(':');
+    const item=learnAllItems(cat).find(x=>x.id===id); if(item)openLearnForm(cat,item);
+  }));
+  main.querySelectorAll('[data-learn-voice]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.learnVoice.split(':'), cat=p[0]; captureLearnDraft(cat).voice=p[1];
+    main.querySelectorAll('[data-learn-voice^="'+cat+':"]').forEach(x=>{
+      const on=x.dataset.learnVoice===b.dataset.learnVoice; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+  }));
+  main.querySelectorAll('[data-learn-record]').forEach(b=>b.addEventListener('click',()=>startLearnRecording(b.dataset.learnRecord)));
+  main.querySelectorAll('[data-learn-stoprec]').forEach(b=>b.addEventListener('click',()=>{
+    const st=recState[b.dataset.learnStoprec]; if(st&&st.mr.state!=='inactive')st.mr.stop();
+  }));
+  main.querySelectorAll('[data-learn-playrec]').forEach(b=>b.addEventListener('click',()=>{
+    const cat=b.dataset.learnPlayrec, d=learnDraftFor(cat);
+    if(pendingRec[cat]){ stopAudio(); const url=URL.createObjectURL(pendingRec[cat]); const a=new Audio(url); clipAudio=a;
+      a.onended=()=>URL.revokeObjectURL(url); const pr=a.play(); if(pr&&pr.catch)pr.catch(()=>{}); }
+    else if(d.audioKey) playRecordingKey(d.audioKey);
+  }));
+  main.querySelectorAll('[data-learn-delrec]').forEach(b=>b.addEventListener('click',()=>{
+    const cat=b.dataset.learnDelrec; captureLearnDraft(cat); pendingRec[cat]=null; learnDraft[cat].removeRec=true; render();
+    setTimeout(()=>{ const f=document.getElementById('learnForm-'+cat); if(f)f.scrollIntoView({block:'start'}); },30);
+  }));
+  main.querySelectorAll('[data-learn-save]').forEach(b=>b.addEventListener('click',()=>saveLearnCustom(b.dataset.learnSave)));
+  main.querySelectorAll('[data-learn-cancel]').forEach(b=>b.addEventListener('click',()=>{
+    const cat=b.dataset.learnCancel; pendingRec[cat]=null; learnDraft[cat]=null; learnFormOpen[cat]=false; render();
+  }));
+  main.querySelectorAll('[data-custom-listen]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.customListen.split(':'), cat=p[0], id=p.slice(1).join(':');
+    const item=learnAllItems(cat).find(x=>x.id===id); if(item&&item.audioKey)playRecordingKey(item.audioKey);
+  }));
+  main.querySelectorAll('[data-learn-move]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.learnMove.split(':'), cat=p[0], dir=p[p.length-1], id=p.slice(1,-1).join(':');
+    const visible=learnVisibleItems(cat).map(x=>x.id), vi=visible.indexOf(id), vj=dir==='up'?vi-1:vi+1;
+    if(vi<0||vj<0||vj>=visible.length)return;
+    const order=learnOrderedItems(cat).map(x=>x.id), oi=order.indexOf(id), oj=order.indexOf(visible[vj]);
+    order[oi]=visible[vj]; order[oj]=id; S.learnOrder[cat]=order;
+    learnPathsOpen[cat==='historia'?2:5]=true; save(); render();
+  }));
+  main.querySelectorAll('[data-learn-hide]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.learnHide.split(':'), cat=p[0], id=p.slice(1).join(':');
+    if(!S.learnHidden[cat].includes(id))S.learnHidden[cat].push(id);
+    learnPathsOpen[cat==='historia'?2:5]=true; save(); render();
+  }));
+  main.querySelectorAll('[data-learn-restore]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.learnRestore.split(':'), cat=p[0], id=p.slice(1).join(':');
+    S.learnHidden[cat]=S.learnHidden[cat].filter(x=>x!==id);
+    learnPathsOpen[cat==='historia'?2:5]=true; save(); render();
+  }));
+  main.querySelectorAll('[data-learn-restoreall]').forEach(b=>b.addEventListener('click',()=>{
+    const cat=b.dataset.learnRestoreall; S.learnHidden[cat]=[];
+    learnPathsOpen[cat==='historia'?2:5]=true; save(); render();
+  }));
+  main.querySelectorAll('[data-learn-delete]').forEach(b=>b.addEventListener('click',async()=>{
+    const p=b.dataset.learnDelete.split(':'), cat=p[0], id=p.slice(1).join(':');
+    if(!window.confirm(cust('delConfirm')))return;
+    const item=learnAllItems(cat).find(x=>x.id===id);
+    if(item&&item.custom){
+      const list=learnCustomList(cat), ix=list.findIndex(x=>String(x.id)===id);
+      if(ix>=0)list.splice(ix,1);
+      if(item.audioKey){ try{ await recOp('del',item.audioKey); }catch(e){} }
+    } else if(!S.learnDeleted[cat].includes(id)) S.learnDeleted[cat].push(id);
+    S.learnOrder[cat]=S.learnOrder[cat].filter(x=>x!==id);
+    S.learnHidden[cat]=S.learnHidden[cat].filter(x=>x!==id);
+    learnPathsOpen[cat==='historia'?2:5]=true; save(); toast(cust('deleted')); render();
+  }));
+  main.querySelectorAll('[data-learn-reset]').forEach(b=>b.addEventListener('click',async()=>{
+    const cat=b.dataset.learnReset;
+    if(!window.confirm(cust('resetConfirm')))return;
+    const own=learnCustomList(cat).slice();
+    for(const item of own){ if(item.audioKey){ try{ await recOp('del',item.audioKey); }catch(e){} } }
+    if(cat==='historia')S.customStories=[]; else S.customTips=[];
+    S.learnOrder[cat]=[]; S.learnHidden[cat]=[]; S.learnDeleted[cat]=[];
+    learnEdit[cat]=false; learnFormOpen[cat]=false; learnDraft[cat]=null; pendingRec[cat]=null;
+    learnPathsOpen[cat==='historia'?2:5]=true; save(); toast(cust('resetDone')); render();
+  }));
+}
+
 /* ===== Comer con calma: selectividad alimentaria, recetas y meriendas ===== */
 const FOOD_T={
 es:{title:'🍎 Comer con calma: selectividad, recetas y meriendas',intro:'Si tu hijo come pocas cosas, no es un capricho: la textura, el color, el olor, la temperatura o la mezcla pueden sentirse muy fuerte. Aquí ampliamos su comida paso a paso, sin forzar y con su plato seguro siempre presente.',warn:'Orientación para casa, sin promesas médicas. No escondas alimentos engañándole ni uses la comida como premio o castigo. Ante alergias, sigue siempre a su pediatra.',
@@ -2716,19 +3021,20 @@ let parentsOpen=[true,false,false,false,false];
 function foodSensHTML(){
   const F=foodt(), X=senst();
   const prof=(S.sensoryProfiles||[]).length ? S.sensoryProfiles[S.sensoryProfiles.length-1] : null;
-  let h='<div class="card"><h3>'+esc(F.sens)+'</h3>';
+  let h='<div class="card"><h3>'+esc(F.sens)+'</h3><button class="bigbtn gold" data-clip="comida:5">'+esc(t('listen'))+'</button>';
   if(prof && prof.bySense){
     h+=[3,4,2].map(si=>'<div class="logitem">'+SENS_ICONS[si]+' <b>'+esc(X.senses[si])+':</b> '+esc(X[sensLabel(prof.bySense[si])]||'')
       +'<br><span class="muted">'+esc(X.calms)+': '+esc(sensAdv(si)[0])+'</span></div>').join('');
   } else {
-    h+='<p>'+esc(F.sensNone)+'</p><button class="bigbtn soft" data-go="padres">'+esc(F.sensBtn)+'</button>';
+    h+='<p>'+esc(F.sensNone)+'</p><button class="bigbtn soft" data-go-sensory>'+esc(F.sensBtn)+'</button>';
   }
   h+='<div class="seg" style="margin-top:10px"><button data-go="mivoz">'+esc(F.mivozBtn)+'</button>'
     +'<button data-go="rutinas">'+esc(F.rutBtn)+'</button></div></div>';
   return h;
 }
-function foodSectionHTML(title,items){
+function foodSectionHTML(title,items,clipIdx){
   return '<details style="margin:12px 0"><summary style="font-weight:900;cursor:pointer;padding:10px 0">'+esc(title)+'</summary>'
+    + '<button class="bigbtn gold" data-clip="comida:'+clipIdx+'" aria-label="'+esc(t('listen'))+': '+esc(title)+'">'+esc(t('listen'))+'</button>'
     + items.map(x=>'<p>💛 '+esc(x)+'</p>').join('') + '</details>';
 }
 function foodRecipeListHTML(){
@@ -2747,7 +3053,7 @@ function foodRecipesHTML(){
   const F=foodt();
   const chips=[['all',F.all]].concat(Object.keys(F.textures).map(k=>[k,F.textures[k]]))
     .map(c=>'<button class="lvlbtn'+(foodFilter===c[0]?' on':'')+'" data-foodfilter="'+c[0]+'" aria-pressed="'+(foodFilter===c[0])+'">'+esc(c[1])+'</button>').join('');
-  return '<div class="card food-recipes" id="foodRecipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
+  return '<div class="card food-recipes" id="foodRecipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-clip="comida:14">'+esc(t('listen'))+'</button>'
     +'<div class="lvlrow" role="group">'+chips+'</div><div id="foodRecipeList">'+foodRecipeListHTML()+'</div></div>';
 }
 function foodLogHTML(){
@@ -2761,7 +3067,7 @@ function foodLogHTML(){
       +(e.note?'<br><span class="muted">'+esc(e.note)+'</span>':'')
       +' <button class="lvlbtn" data-fooddel="'+idx+'" aria-label="'+esc(F.del)+': '+esc(e.name)+'">✕</button></div>';
   }).join('');
-  return '<div class="card"><h3>'+esc(F.log)+'</h3><p class="muted">'+esc(F.logHint)+'</p>'
+  return '<div class="card"><h3>'+esc(F.log)+'</h3><p class="muted">'+esc(F.logHint)+'</p><button class="bigbtn gold" data-clip="comida:15">'+esc(t('listen'))+'</button>'
     +'<p class="center" style="font-weight:800">'+esc(F.counts(counts[0],counts[1],counts[2]))+'</p>'
     +'<input id="foodName" placeholder="'+esc(F.foodName)+'">'
     +'<div class="seg" style="margin:10px 0">'+['ok','tried','no'].map((k,i)=>'<button data-foodstatus="'+k+'" class="'+(i===0?'on':'')+'" aria-pressed="'+(i===0)+'">'+esc(F.status[k])+'</button>').join('')+'</div>'
@@ -2784,22 +3090,22 @@ function foodCardHTML(){
     +'<div class="food-hero-head"><span class="food-avatar"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"></span>'
     +'<div><h3>'+esc(F.title)+'</h3><p class="food-tag">'+esc(H.tag)+'</p></div></div>'
     +'<div class="food-points">'
-    +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'</p>'
-    +'<p><b>'+esc(H.who)+'</b><br>'+esc(H.whoTx)+'</p>'
-    +'<p><b>'+esc(H.how)+'</b><br>'+esc(H.howTx)+'</p></div>'
+    +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'<button class="bigbtn gold food-point-listen" data-clip="comida:1">'+esc(t('listen'))+'</button></p>'
+    +'<p><b>'+esc(H.who)+'</b><br>'+esc(H.whoTx)+'<button class="bigbtn gold food-point-listen" data-clip="comida:2">'+esc(t('listen'))+'</button></p>'
+    +'<p><b>'+esc(H.how)+'</b><br>'+esc(H.howTx)+'<button class="bigbtn gold food-point-listen" data-clip="comida:3">'+esc(t('listen'))+'</button></p></div>'
     +'<button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
     +'<details id="foodDetails"'+(foodOpen?' open':'')+'>'
     +'<summary class="food-open">'+esc(H.open)+'</summary>'
-    +'<p>'+esc(F.intro)+'</p><button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button><div class="warn">⚠️ '+esc(F.warn)+'</div>'
+    +'<p>'+esc(F.intro)+'</p><button class="bigbtn gold" data-clip="comida:4">'+esc(t('listen'))+'</button><div class="warn">⚠️ '+esc(F.warn)+'</div>'
     +foodSensHTML()
-    +foodSectionHTML(F.why,F.whyItems)
-    +foodSectionHTML(F.steps,F.stepsItems)
-    +foodSectionHTML(F.chain,F.chainItems)
-    +foodSectionHTML(F.routine,F.routineItems)
-    +foodSectionHTML(F.kitchen,F.kitchenItems)
-    +foodSectionHTML(F.safety,F.safetyItems)
-    +foodSectionHTML(F.red,F.redItems)
-    +foodSectionHTML(medt().med,medt().medItems)
+    +foodSectionHTML(F.why,F.whyItems,6)
+    +foodSectionHTML(F.steps,F.stepsItems,7)
+    +foodSectionHTML(F.chain,F.chainItems,8)
+    +foodSectionHTML(F.routine,F.routineItems,9)
+    +foodSectionHTML(F.kitchen,F.kitchenItems,10)
+    +foodSectionHTML(F.safety,F.safetyItems,11)
+    +foodSectionHTML(F.red,F.redItems,12)
+    +foodSectionHTML(medt().med,medt().medItems,13)
     +foodRecipesHTML()
     +foodLogHTML()
     +'</details></div>';
@@ -2888,10 +3194,10 @@ function pageAprender(){
   return '<section class="page on page-aprender">'+guardHeadHTML('guard-gold',t('learnTitle'),q.games)
     + pathHTML(PATH_ICONS.food,'#d97b2f',foodHeroT().routines.replace(/^\S+\s/,'').split(' · ')[0],q.food,foodCardHTML(),foodPathOpen,'foodPath')
     + pathHTML(PATH_ICONS.ther,'#4c8a5f',t('therapies'),q.ther,terapiasHTML(),learnPathsOpen[1],'learnPath1')
-    + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnCards('historia', LEARN.stories[L()]),learnPathsOpen[2],'learnPath2')
+    + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnSectionHTML('historia'),learnPathsOpen[2],'learnPath2')
     + pathHTML(PATH_ICONS.games,'#c9972f',t('games'),q.games,games,learnPathsOpen[3],'learnPath3')
     + pathHTML(PATH_ICONS.story,'#7a68b8',t('storybook'),q.story,'<div class="card center story-card"><p class="muted">'+esc(t('audiobookBy'))+'</p><audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>',learnPathsOpen[4],'learnPath4')
-    + pathHTML(PATH_ICONS.tips,'#e58aa5',t('tips'),q.tips,learnCards('consejo', LEARN.tips[L()]),learnPathsOpen[5],'learnPath5')
+    + pathHTML(PATH_ICONS.tips,'#e58aa5',t('tips'),q.tips,learnSectionHTML('consejo'),learnPathsOpen[5],'learnPath5')
     + creditsHTML() + '</section>';
 }
 
@@ -3133,6 +3439,16 @@ sit:[['🌅 Mattina','Vestiti scelti la sera prima, senza etichette se infastidi
 ['🚶 Strada','Cuffie nello zaino, percorso conosciuto, avvisare i cambiamenti: «oggi giriamo qui».'],
 ['💛 Crisi','Prima: segnali e piano familiare. Durante: poco rumore, poche parole, spazio sicuro. Dopo: acqua, riposo e annotare cosa ha aiutado.']]}};
 function sensp(){ return SENS_P[L()]||SENS_P.es; }
+const SENS_W={
+es:{create:'✨ Crear perfil sensorial',resume:'▶️ Seguir creando su perfil',step:(a,b)=>'Paso '+a+' de '+b,autosaved:'💛 Se guarda solo en este dispositivo, respuesta a respuesta. Puedes parar y seguir luego.',next:'Siguiente sistema →',back:'← Anterior',pause:'Guardar y seguir luego',finish:'Ver su perfil y soluciones 💛',need:'Responde las 3 preguntas y las 4 opciones de este sistema para seguir 💛',solution:'💡 Solución práctica para probar',problem:'Lo que puede estar pasando',tryWeek:'Prueba UNA sola cosa durante una semana y anota en el registro si ayudó. Si no ayuda, se cambia: no es un diagnóstico ni una promesa.',observe:'Observa: ¿se satura menos, se recupera antes o participa más?',ifNot:'Si duele, empeora, deja de comer/dormir o te preocupa, coméntalo con su pediatra, médico o terapeuta ocupacional.',savedAuto:'Perfil creado y guardado 💛'},
+en:{create:'✨ Create sensory profile',resume:'▶️ Continue creating their profile',step:(a,b)=>'Step '+a+' of '+b,autosaved:'💛 It saves itself on this device, answer by answer. You can stop and continue later.',next:'Next system →',back:'← Back',pause:'Save and continue later',finish:'See their profile and solutions 💛',need:'Answer the 3 questions and 4 options for this system to continue 💛',solution:'💡 Practical solution to try',problem:'What may be happening',tryWeek:'Try ONE thing for a week and note in the log whether it helped. If it does not help, change it: this is not a diagnosis or a promise.',observe:'Observe: less overload, faster recovery, or more participation?',ifNot:'If it hurts, worsens, they stop eating/sleeping or you are worried, talk to their pediatrician, doctor or occupational therapist.',savedAuto:'Profile created and saved 💛'},
+pt:{create:'✨ Criar perfil sensorial',resume:'▶️ Continuar a criar o perfil dele',step:(a,b)=>'Passo '+a+' de '+b,autosaved:'💛 Guarda-se sozinho neste dispositivo, resposta a resposta. Podes parar e continuar depois.',next:'Sistema seguinte →',back:'← Anterior',pause:'Guardar e continuar depois',finish:'Ver o perfil e as soluções 💛',need:'Responde às 3 perguntas e às 4 opções deste sistema para continuar 💛',solution:'💡 Solução prática para testar',problem:'O que pode estar a acontecer',tryWeek:'Testa UMA coisa durante uma semana e anota no registo se ajudou. Se não ajuda, muda-se: não é diagnóstico nem promessa.',observe:'Observa: satura menos, recupera mais rápido ou participa mais?',ifNot:'Se dói, piora, deixa de comer/dormir ou te preocupa, fala com pediatra, médico ou terapeuta ocupacional.',savedAuto:'Perfil criado e guardado 💛'},
+fr:{create:'✨ Créer le profil sensoriel',resume:'▶️ Continuer à créer son profil',step:(a,b)=>'Étape '+a+' sur '+b,autosaved:'💛 Il se garde tout seul sur cet appareil, réponse après réponse. Tu peux arrêter et continuer plus tard.',next:'Système suivant →',back:'← Précédent',pause:'Garder et continuer plus tard',finish:'Voir son profil et les solutions 💛',need:'Réponds aux 3 questions et aux 4 options de ce système pour continuer 💛',solution:'💡 Solution pratique à essayer',problem:'Ce qui peut se passer',tryWeek:'Essaie UNE chose pendant une semaine et note dans le journal si ça a aidé. Si ça n’aide pas, on change : ce n’est ni un diagnostic ni une promesse.',observe:'Observe : moins de saturation, récupération plus rapide ou plus de participation ?',ifNot:'Si ça fait mal, s’aggrave, s’il arrête de manger/dormir ou si tu t’inquiètes, parles-en au pédiatre, médecin ou ergothérapeute.',savedAuto:'Profil créé et gardé 💛'},
+it:{create:'✨ Crea profilo sensoriale',resume:'▶️ Continua a creare il suo profilo',step:(a,b)=>'Passo '+a+' di '+b,autosaved:'💛 Si salva da solo su questo dispositivo, risposta dopo risposta. Puoi fermarti e continuare dopo.',next:'Sistema successivo →',back:'← Precedente',pause:'Salva e continua dopo',finish:'Vedi il suo profilo e le soluzioni 💛',need:'Rispondi alle 3 domande e alle 4 opzioni di questo sistema per continuare 💛',solution:'💡 Soluzione pratica da provare',problem:'Cosa può stare succedendo',tryWeek:'Prova UNA cosa per una settimana e annota nel registro se ha aiutato. Se non aiuta, si cambia: non è una diagnosi né una promessa.',observe:'Osserva: si satura meno, si riprende prima o partecipa di più?',ifNot:'Se fa male, peggiora, smette di mangiare/dormire o sei preoccupato, parlane con pediatra, medico o terapista occupazionale.',savedAuto:'Profilo creato e salvato 💛'}};
+function sensw(){ return SENS_W[L()]||SENS_W.es; }
+function sensDraftSave(){ if(sensAnswers&&sensMeta){ S.sensoryDraft={answers:sensAnswers.slice(),meta:JSON.parse(JSON.stringify(sensMeta)),step:sensStep,updatedAt:Date.now()}; save(); } }
+function sensStepDone(si){ return [0,1,2].every(k=>sensAnswers[si*3+k]!==null)&&sensMeta[si].intensity!==null&&sensMeta[si].freq!==null&&sensMeta[si].impact!==null&&sensMeta[si].ctx.length>0; }
+
 
 
 /* Perfil sensorial completo: intensidad, frecuencia, impacto, contextos, señales, fortalezas, dieta prudente y kit */
@@ -3207,14 +3523,19 @@ function sensDiaryHTML(){
 function sensLabel(c){ const m=Math.max(c[0],c[1],c[2],c[3]||0); if(m<2) return 'balanced'; return c[1]===m?'avoider':(c[2]===m?'sensitive':(c[0]===m?'seeker':'lowreg')); }
 function sensHTML(){
   const X=senst();
-  let h='<div class="card"><h3>'+esc(X.title)+'</h3><p><b>'+esc(sensx().complete)+'</b></p><p>'+esc(X.intro)+'</p>'+sensGuideHTML();
+  let h='<div class="card" id="sensoryCard" style="scroll-margin-top:96px"><h3>'+esc(X.title)+'</h3><p><b>'+esc(sensx().complete)+'</b></p><p>'+esc(X.intro)+'</p>';
   if(!sensAnswers){
-    h+='<button class="bigbtn gold" id="sensStart">'+esc(X.start)+'</button>';
+    const draft=S.sensoryDraft, dn=draft&&Array.isArray(draft.answers)?draft.answers.filter(a=>a!==null).length:0;
+    h+='<button class="bigbtn gold" id="sensStart" style="font-size:1.15rem;padding:18px">'+esc(dn?sensw().resume:sensw().create)+'</button>'
+      +'<p class="muted center">'+esc(sensw().autosaved)+(dn?' '+esc(X.answered(dn,X.q.length)):'' )+'</p>'+sensGuideHTML();
   } else if(!sensResult){
     const done=sensAnswers.filter(a=>a!==null).length+sensMetaDone();
-    h+='<p class="center" id="sensCount" style="font-weight:800">'+esc(X.answered(done,X.q.length+32))+'</p>'
+    h+='<p class="center" style="font-weight:900;font-size:1.1rem">'+esc(sensw().step(sensStep+1,8))+' · '+SENS_ICONS[sensStep]+' '+esc(X.senses[sensStep])+'</p>'
+      +'<div class="bar" aria-hidden="true"><i style="width:'+Math.round((sensStep+1)/8*100)+'%"></i></div>'
+      +'<p class="center" id="sensCount" style="font-weight:800">'+esc(X.answered(done,X.q.length+32))+'</p>'
+      +'<p class="muted center">'+esc(sensw().autosaved)+'</p>'
       +(sensMsg?'<div class="warn" role="alert">💛 '+esc(sensMsg)+'</div>':'');
-    X.senses.forEach((sn,si)=>{
+    [sensStep].forEach(si=>{ const sn=X.senses[si];
       h+='<h3 style="text-align:left;margin:20px 0 4px">'+SENS_ICONS[si]+' '+esc(sn)+'</h3>';
       for(let k=0;k<3;k++){
         const i=si*3+k;
@@ -3230,18 +3551,32 @@ function sensHTML(){
       h+='<p style="font-weight:800;margin:12px 0 4px">'+esc(Y.contexts)+'</p><div class="qopts">'
         +Y.ctx.map((o,v)=>'<button data-sensctx="'+si+':'+v+'" class="'+(mm.ctx.includes(v)?'on':'')+'" aria-pressed="'+mm.ctx.includes(v)+'">'+esc(o)+'</button>').join('')+'</div>';
     });
-    h+='<button class="bigbtn" id="sensFinish">'+esc(X.result)+'</button>';
+    h+='<div class="seg" style="margin-top:16px">'
+      +(sensStep>0?'<button id="sensBack">'+esc(sensw().back)+'</button>':'')
+      +(sensStep<7?'<button id="sensNext" style="font-weight:900">'+esc(sensw().next)+'</button>'
+                  :'<button id="sensFinish" style="font-weight:900">'+esc(sensw().finish)+'</button>')
+      +'</div><button class="bigbtn soft" id="sensPause">'+esc(sensw().pause)+'</button>';
   } else {
     const cnt=k=>sensResult.bySense.filter(c=>sensLabel(c)===k).length;
     h+='<p class="center" style="font-size:1.25rem;font-weight:900">'+esc(X.result)+'</p>'
+      +'<div class="warn">💛 '+esc(X.warn)+'</div>'
       +'<p class="center" style="font-weight:800">🔎 '+esc(X.seek)+': '+cnt('seeker')+' · 🛡️ '+esc(X.avoid)+': '+cnt('avoider')+' · 🌡️ '+esc(X.bothers)+': '+cnt('sensitive')+' · 🌙 '+esc(X.notnotice)+': '+cnt('lowreg')+' · ⚖️ '+esc(X.neutral)+': '+cnt('balanced')+'</p>';
     const Y=sensx();
     h+='<p style="font-weight:900;margin-top:16px">⭐ '+esc(Y.strengths)+'</p><p>'
       +sensResult.bySense.map((c,si)=>SENS_ICONS[si]+' '+esc(X.senses[si])+': '+esc(Y.strength[sensLabel(c)])).join('<br>')+'</p>';
     sensResult.bySense.forEach((c,si)=>{
       const adv=sensAdv(si), m=(sensResult.meta||[])[si]||{intensity:0,freq:0,impact:0,ctx:[]};
-      h+='<details '+(si===0?'open ':'')+'style="margin-top:14px;border-top:1.5px solid var(--line);padding-top:10px">'
-        +'<summary style="font-weight:900;cursor:pointer;padding:8px 0">'+SENS_ICONS[si]+' '+esc(X.senses[si])+' — '+esc(X[sensLabel(c)])+'</summary>'
+      const ctxAdv=m.ctx.includes(1)?adv[3]:(m.ctx.includes(2)?Y.streetAdv[si]:adv[2]);
+      h+='<div style="margin-top:18px;border-top:1.5px solid var(--line);padding-top:12px">'
+        +'<h3 style="text-align:left;margin:4px 0">'+SENS_ICONS[si]+' '+esc(X.senses[si])+' — '+esc(X[sensLabel(c)])+'</h3>'
+        +'<p><b>'+esc(sensw().problem)+':</b> '+esc(adv[1])+'</p>'
+        +'<div style="background:#fff7e0;border:2px solid #e8c96a;border-radius:16px;padding:12px 14px;margin:10px 0">'
+        +'<p style="font-weight:900;margin:2px 0 8px">'+esc(sensw().solution)+'</p>'
+        +'<p style="margin:6px 0"><b>1.</b> '+esc(adv[0])+'</p>'
+        +'<p style="margin:6px 0"><b>2.</b> '+esc(sensp().pat[sensLabel(c)][0])+'</p>'
+        +'<p style="margin:6px 0"><b>3.</b> '+esc(ctxAdv)+'</p>'
+        +'<p class="muted" style="margin:8px 0 2px">'+esc(sensw().tryWeek)+' '+esc(sensw().observe)+'</p></div>'
+        +'<details style="margin-top:6px"><summary style="font-weight:900;cursor:pointer;padding:8px 0">'+esc(Y.strengths)+' · '+esc(X.calms)+' · '+esc(X.home)+' / '+esc(X.school)+'</summary>'
         +'<p>'+esc(X.seek)+' '+c[0]+'/3 · '+esc(X.avoid)+' '+c[1]+'/3 · '+esc(X.bothers)+' '+c[2]+'/3 · '+esc(X.notnotice)+' '+(c[3]||0)+'/3</p>'
         +'<p><b>'+esc(Y.intensity)+':</b> '+esc(Y.levels[m.intensity]||'')+' · <b>'+esc(Y.freq)+':</b> '+esc(Y.freqs[m.freq]||'')+' · <b>'+esc(Y.impact)+':</b> '+esc(Y.impacts[m.impact]||'')+'</p>'
         +'<p><b>'+esc(Y.contexts)+'</b> '+esc(m.ctx.map(v=>Y.ctx[v]).join(' · '))+'</p>'
@@ -3255,9 +3590,10 @@ function sensHTML(){
         +'<p><b>'+esc(X.school)+':</b> '+esc(adv[3])+'</p>'
         +'<p><b>'+esc(Y.street)+':</b> '+esc(Y.streetAdv[si])+'</p>'
         +'<p><b>'+esc(sensp().do)+':</b> '+esc(sensp().pat[sensLabel(c)][0])+'</p>'
-        +'<p><b>'+esc(sensp().dont)+':</b> '+esc(sensp().pat[sensLabel(c)][1])+'</p></details>';
+        +'<p><b>'+esc(sensp().dont)+':</b> '+esc(sensp().pat[sensLabel(c)][1])+'</p></details></div>';
     });
-    h+='<p style="font-weight:900;margin-top:18px">'+esc(Y.diet)+'</p>'
+    h+='<div class="warn" style="margin-top:16px">💛 '+esc(sensw().ifNot)+'</div>'
+      +'<p style="font-weight:900;margin-top:18px">'+esc(Y.diet)+'</p>'
       +Y.dietSteps.map(st=>'<p style="margin:8px 0">'+esc(st)+'</p>').join('')
       +'<p style="font-weight:900;margin-top:18px">'+esc(Y.kit)+'</p><p class="muted">'+esc(Y.kitHint)+'</p><p>'
       +sensKitList().map(k=>esc(k)).join('<br>')+'</p>';
@@ -3266,15 +3602,15 @@ function sensHTML(){
       +'<button data-go="aprender">🧩 '+esc(t('therapies'))+'</button>'
       +'<button data-go="mivoz">🗣️ '+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'</button>'
       +'<button data-go="padres">💛 '+esc(plt().title)+'</button></div>';
-    const prev=S.sensoryProfiles.length?S.sensoryProfiles[S.sensoryProfiles.length-1]:null;
+    const prev=sensResult.prev||null;
     h+='<p style="margin-top:16px">📈 '+esc(X.follow)+'</p>';
     if(prev && Array.isArray(prev.bySense)){
       h+='<p><b>'+esc(X.vsPrev)+' ('+esc(prev.date)+'):</b></p><p class="muted">'
         +sensResult.bySense.map((c,si)=>prev.bySense[si]?SENS_ICONS[si]+' '+esc(X.senses[si])+' '+esc(X[sensLabel(prev.bySense[si])])+' → '+esc(X[sensLabel(c)]):'').filter(Boolean).join('<br>')+'</p>';
     }
-    h+='<button class="bigbtn gold" id="saveSens">'+esc(X.save)+'</button>'
+    h+='<p class="center" style="font-weight:900">💛 '+esc(sensw().savedAuto)+'</p>'
       +'<button class="bigbtn soft" id="copySens">'+esc(X.copy)+'</button>'
-      +'<button class="bigbtn soft" id="redoSens">'+esc(X.start)+'</button>';
+      +'<button class="bigbtn soft" id="redoSens">'+esc(sensw().create)+'</button>';
   }
   const saved=S.sensoryProfiles.slice().reverse().slice(0,3)
     .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(X.title)+'</div>').join('');
@@ -3366,10 +3702,21 @@ function backupCardHTML(){
     + '<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label></div>';
 }
 function accCardHTML(){ return letterCardHTML()+backupCardHTML(); }
-function exportBackup(){
+async function exportBackup(){
   const users={};
   userList().forEach(u=>{ try{ users[u]=JSON.parse(store.get('okapizo:user:'+u)||'null'); }catch(e){} });
-  const data={app:'okapizo-familia-tea', version:1, exportedAt:new Date().toISOString(), current:currentUser, users:users};
+  const recordings={};
+  try{
+    const keys=await recOp('keys');
+    for(const key of keys){
+      if(!userList().some(u=>String(key).startsWith(u+':'))) continue;
+      const blob=await recOp('get',key); if(!blob) continue;
+      const buf=new Uint8Array(await blob.arrayBuffer()); let bin='';
+      for(let i=0;i<buf.length;i+=32768) bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+      recordings[key]={type:blob.type||'audio/webm',data:btoa(bin)};
+    }
+  }catch(e){}
+  const data={app:'okapizo-familia-tea', version:2, exportedAt:new Date().toISOString(), current:currentUser, users:users, recordings:recordings};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
   a.download='okapizo-respaldo-familia.json'; document.body.appendChild(a); a.click(); a.remove();
@@ -3378,7 +3725,7 @@ function exportBackup(){
 }
 function importBackup(file){
   const r=new FileReader();
-  r.onload=()=>{
+  r.onload=async()=>{
     try{
       const data=JSON.parse(r.result);
       if(!data || data.app!=='okapizo-familia-tea' || !data.users || typeof data.users!=='object') throw new Error('bad');
@@ -3389,6 +3736,13 @@ function importBackup(file){
       currentUser = names.includes(data.current) ? data.current : names[0];
       store.set('okapizo:current', currentUser);
       S = loadState(currentUser);
+      if(data.recordings && typeof data.recordings==='object'){
+        for(const key of Object.keys(data.recordings)){
+          try{ const rec=data.recordings[key], bin=atob(rec.data||''), buf=new Uint8Array(bin.length);
+            for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+            await recOp('put',key,new Blob([buf],{type:rec.type||'audio/webm'})); }catch(e){}
+        }
+      }
       toast(acct().imported); render();
     }catch(e){ toast(acct().bad); }
   };
@@ -3612,9 +3966,17 @@ function render(){
 function bindPage(main){
   bindFood(main);
   for(let i=0;i<5;i++){ const el=document.getElementById('parentPath'+i);
-    if(el) el.addEventListener('toggle',()=>{ parentsOpen[i]=el.open; }); }
+    if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) parentsOpen[i]=el.open; }); }
   for(let i=1;i<6;i++){ const el=document.getElementById('learnPath'+i);
-    if(el) el.addEventListener('toggle',()=>{ learnPathsOpen[i]=el.open; }); }
+    if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) learnPathsOpen[i]=el.open; }); }
+  main.querySelectorAll('[data-go-sensory]').forEach(b=>b.addEventListener('click',()=>{
+    parentsOpen=[false,true,false,false,false];
+    try{sessionStorage.setItem('okapizoOpenSensory','1');}catch(e){}
+    if(S.settings.mode==='kid'){ S.settings.mode='parents'; save(); }
+    go('padres');
+    setTimeout(()=>{ const start=document.getElementById('sensStart'), el=start||document.getElementById('sensoryCard');
+      if(el)el.scrollIntoView({block:'center'}); if(start)start.focus({preventScroll:true}); },80);
+  }));
   main.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click', ()=>shareLink(b.dataset.share)));
   main.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', ()=>copyShareLink(b.dataset.copy)));
   const on = (id, ev, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
@@ -3866,7 +4228,7 @@ function bindPage(main){
   on('resetDay','click', ()=>{ S.routineDone={}; save(); toast('🌅 Día nuevo: marcas borradas'); render(); });
 
   /* Aprender */
-  bindClips(main);
+  bindClips(main); bindLearnCustom(main);
   main.querySelectorAll('[data-terlog]').forEach(b=>b.addEventListener('click', ()=>{
     const c=b.dataset.terlog.split(':'); if(!S.terapiaLog) S.terapiaLog={};
     S.terapiaLog[c[0]] = S.terapiaLog[c[0]]===c[1] ? '' : c[1]; save(); render();
@@ -3945,37 +4307,53 @@ function bindPage(main){
     if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(t('copied')));
     else toast(txt);
   });
-  on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensMsg=''; render(); });
+  on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg=''; render(); });
   const sensCountUpdate=()=>{ const el=document.getElementById('sensCount');
     if(el){ const done=sensAnswers.filter(a=>a!==null).length+sensMetaDone();
       el.textContent=senst().answered(done,senst().q.length+32); } };
-  on('sensStart','click', ()=>{ sensAnswers=Array(senst().q.length).fill(null); sensMeta=Array.from({length:8},()=>({intensity:null,freq:null,impact:null,ctx:[]})); sensResult=null; sensMsg=''; parentsOpen[1]=true; render();
-    const el=document.getElementById('sensStart')||document.getElementById('sensCount');
-    if(el) el.scrollIntoView({block:'center'}); });
+  on('sensStart','click', ()=>{ const d=S.sensoryDraft;
+    if(d&&Array.isArray(d.answers)&&d.answers.length===senst().q.length&&Array.isArray(d.meta)&&d.meta.length===8){
+      sensAnswers=d.answers.slice(); sensMeta=JSON.parse(JSON.stringify(d.meta)); sensStep=Math.min(7,Math.max(0,d.step||0));
+    } else { sensAnswers=Array(senst().q.length).fill(null); sensMeta=Array.from({length:8},()=>({intensity:null,freq:null,impact:null,ctx:[]})); sensStep=0; sensDraftSave(); }
+    sensResult=null; sensMsg=''; parentsOpen[1]=true; render();
+    const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'}); });
+  on('sensNext','click', ()=>{ parentsOpen[1]=true;
+    if(!sensStepDone(sensStep)){ sensMsg=sensw().need; render(); return; }
+    sensMsg=''; sensStep=Math.min(7,sensStep+1); sensDraftSave(); render();
+    const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'}); });
+  on('sensBack','click', ()=>{ parentsOpen[1]=true; sensMsg=''; sensStep=Math.max(0,sensStep-1); sensDraftSave(); render();
+    const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'}); });
+  on('sensPause','click', ()=>{ parentsOpen[1]=true; sensDraftSave(); sensAnswers=null; sensMeta=null; sensResult=null; sensMsg=''; render(); toast(sensw().pause+' 💛'); });
   main.querySelectorAll('[data-sensq]').forEach(b=>b.addEventListener('click', ()=>{
     sensAnswers[+b.dataset.sensq]=+b.dataset.sensv; sensMsg='';
     main.querySelectorAll('[data-sensq="'+b.dataset.sensq+'"]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
-    sensCountUpdate();
+    sensDraftSave(); sensCountUpdate();
   }));
   main.querySelectorAll('[data-sensmeta]').forEach(b=>b.addEventListener('click', ()=>{
     const parts=b.dataset.sensmeta.split(':'); sensMeta[+parts[0]][parts[1]]=+parts[2]; sensMsg='';
     main.querySelectorAll('[data-sensmeta]').forEach(x=>{ const q=x.dataset.sensmeta.split(':');
       if(q[0]===parts[0]&&q[1]===parts[1]){ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); } });
-    sensCountUpdate();
+    sensDraftSave(); sensCountUpdate();
   }));
   main.querySelectorAll('[data-sensctx]').forEach(b=>b.addEventListener('click', ()=>{
     const parts=b.dataset.sensctx.split(':'), arr=sensMeta[+parts[0]].ctx, v=+parts[1];
     const ix=arr.indexOf(v); if(ix>=0) arr.splice(ix,1); else arr.push(v);
-    sensMsg=''; const on=ix<0; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); sensCountUpdate();
+    sensMsg=''; const on=ix<0; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); sensDraftSave(); sensCountUpdate();
   }));
   on('sensFinish','click', ()=>{ parentsOpen[1]=true;
     const missing=sensAnswers.filter(a=>a===null).length+(32-sensMetaDone());
-    if(missing){ sensMsg=senst().missing(missing); render(); return; }
+    if(missing){ sensMsg=senst().missing(missing);
+      const bad=[0,1,2,3,4,5,6,7].find(si=>!sensStepDone(si)); if(bad!==undefined) sensStep=bad;
+      sensDraftSave(); render(); return; }
     sensMsg='';
     const bySense=Array.from({length:8},()=>[0,0,0,0]);
     sensAnswers.forEach((v,i)=>{ bySense[Math.floor(i/3)][v]++; });
-    sensResult={bySense:bySense, answers:sensAnswers.slice(), meta:JSON.parse(JSON.stringify(sensMeta))};
+    const prev=S.sensoryProfiles.length?S.sensoryProfiles[S.sensoryProfiles.length-1]:null;
+    sensResult={bySense:bySense, answers:sensAnswers.slice(), meta:JSON.parse(JSON.stringify(sensMeta)), prev:prev};
+    S.sensoryProfiles.push({date:new Date().toLocaleString(), bySense:bySense, answers:sensResult.answers, meta:sensResult.meta});
+    S.sensoryDraft=null; save(); toast(sensw().savedAuto);
     render();
+    const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'});
   });
   on('saveSens','click', ()=>{ parentsOpen[1]=true;
     if(!sensResult) return;
@@ -3991,6 +4369,7 @@ function bindPage(main){
       txt+='\n'+X.senses[si]+': '+X[sensLabel(c)]+' ('+X.seek+' '+c[0]+'/3, '+X.avoid+' '+c[1]+'/3, '+X.bothers+' '+c[2]+'/3, '+X.notnotice+' '+(c[3]||0)+'/3)\n'
         +Y.intensity+': '+(Y.levels[m.intensity]||'')+' · '+Y.freq+': '+(Y.freqs[m.freq]||'')+' · '+Y.impact+': '+(Y.impacts[m.impact]||'')+' · '+Y.contexts+' '+m.ctx.map(v=>Y.ctx[v]).join(', ')+'\n'
         +Y.strengths+': '+Y.strength[sensLabel(c)]+'\n'
+        +sensw().solution+': 1) '+adv[0]+' 2) '+sensp().pat[sensLabel(c)][0]+' 3) '+(m.ctx.includes(1)?adv[3]:(m.ctx.includes(2)?Y.streetAdv[si]:adv[2]))+'\n'+sensw().tryWeek+'\n'
         +X.calms+': '+adv[0]+'\n'+X.saturates+': '+adv[1]+'\n'
         +Y.signsSat+': '+Y.satSigns+'\n'+Y.signsSeek+': '+Y.seekSigns+'\n'
         +X.home+': '+adv[2]+'\n'+X.school+': '+adv[3]+'\n'+Y.street+': '+Y.streetAdv[si]+'\n'
@@ -4011,7 +4390,7 @@ function bindPage(main){
     S.sensoryDiary.push({date:new Date().toLocaleString(), moment:moment.trim(), sense:sense, what:what.trim(), helped:helped.trim()});
     save(); toast(sensg().added); render();
   });
-  on('redoSens','click', ()=>{ parentsOpen[1]=true; sensAnswers=null; sensResult=null; sensMeta=null; sensMsg=''; render(); });
+  on('redoSens','click', ()=>{ parentsOpen[1]=true; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; S.sensoryDraft=null; save(); sensMsg=''; render(); });
 
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
     S.settings.mode = b.dataset.mode; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; render();
@@ -4026,17 +4405,19 @@ function bindPage(main){
     const u = (inp && inp.value.trim()) || (sel && sel.value) || 'familia';
     save();
     currentUser = u; rememberUser(u); S = loadState(u);
-    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensMsg='';
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     render(); toast(t('currentUser')+': '+u);
   });
   on('installBtn','click', async ()=>{
     if(deferredInstall){ deferredInstall.prompt(); deferredInstall = null; }
     else toast(t('installHint'));
   });
-  on('deleteData','click', ()=>{
+  on('deleteData','click', async()=>{
+    try{ const keys=await recOp('keys');
+      for(const key of keys){ if(String(key).startsWith(currentUser+':')) await recOp('del',key); } }catch(e){}
     store.del('okapizo:user:'+currentUser);
     S = defaultState(); save();
-    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensMsg='';
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     toast(t('deleted')); render();
   });
 }
@@ -4302,10 +4683,12 @@ rememberUser(currentUser);
   const h=(location.hash||'').replace('#','');
   const start=PAGES.includes(h)?h:'inicio';
   if(S.settings.mode==='kid'&&start==='padres') page='inicio'; else page=start;
+  try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) parentsOpen=[false,true,false,false,false]; }catch(e){}
   navStack = page==='inicio'?['inicio']:['inicio',page];
   try{ history.replaceState({okapizoPage:'inicio',stack:['inicio']},'','#inicio');
        if(page!=='inicio') history.pushState({okapizoPage:page,stack:navStack.slice()},'','#'+page); }catch(e){}
   render();
+  try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) setTimeout(()=>{ const st=document.getElementById('sensStart'),el=st||document.getElementById('sensoryCard'); if(el)el.scrollIntoView({block:'center'}); },120); }catch(e){}
 })();
 </script>
 </body>
