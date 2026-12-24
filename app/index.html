@@ -9677,6 +9677,14 @@ pt:{myProfile:'O meu perfil',myProfileSub:'Nome visível e quem és',avatarSub:'
 fr:{myProfile:'Mon profil',myProfileSub:'Nom visible et qui tu es',avatarSub:'Photo ou dessin dans tes discussions',saveEmailSub:'Pour ne pas perdre tes discussions',help:'Aide',helpSub:'Contacts → choisis tes proches → envoie l’invitation',privSub:'Comment nous protégeons tes données',termsSub:'Règles d’OKAPIZO Conecta',signOutSub:'Se déconnecter de ce téléphone',delSub:'Supprime ton compte et tes messages',acceptSub:'Colle le code reçu',avaSaved:'Avatar enregistré 💛',avaSave:'Enregistrer l’avatar',avaPick:'Choisir une photo ou l’appareil',avaHint:'Touche Photo, choisis ou prends une photo et enregistre. Recadrée en carré.',avaSaving:'Enregistrement…'},
 it:{myProfile:'Il mio profilo',myProfileSub:'Nome visibile e chi sei',avatarSub:'Foto o disegno nelle tue chat',saveEmailSub:'Per non perdere le tue chat',help:'Aiuto',helpSub:'Contatti → scegli le tue persone → invia l’invito',privSub:'Come curiamo i tuoi dati',termsSub:'Regole di OKAPIZO Conecta',signOutSub:'Esci da questo telefono',delSub:'Elimina account e messaggi',acceptSub:'Incolla il codice ricevuto',avaSaved:'Avatar salvato 💛',avaSave:'Salva avatar',avaPick:'Scegli foto o fotocamera',avaHint:'Tocca Foto, scegli o scatta una foto e salva. Ritagliata quadrata da sola.',avaSaving:'Salvataggio…'}};
 function rcw(){return RC_W[L()]||RC_W.es;}
+const RC_ACCT={
+es:{title:'Cuenta guardada en este móvil',sub:'Tus chats quedan en este teléfono',body:'Tu cuenta de OKAPIZO Conecta ya está guardada en este móvil. No necesitas registrar nada más para hablar con tu gente 💛',note:'Guardar con Google o correo llegará cuando esté listo de verdad. Mientras tanto, si cambias de móvil, pide una invitación nueva a tu familia.'},
+en:{title:'Account saved on this phone',sub:'Your chats stay on this phone',body:'Your OKAPIZO Conecta account is already saved on this phone. You do not need to register anything else to talk with your people 💛',note:'Saving with Google or email will arrive when it truly works. Meanwhile, if you change phones, ask your family for a new invitation.'},
+pt:{title:'Conta guardada neste telemóvel',sub:'Os teus chats ficam neste telefone',body:'A tua conta OKAPIZO Conecta já está guardada neste telemóvel. Não precisas de registar mais nada para falar com a tua gente 💛',note:'Guardar com Google ou e-mail chegará quando funcionar de verdade. Entretanto, se mudares de telemóvel, pede um novo convite à tua família.'},
+fr:{title:'Compte enregistré sur ce téléphone',sub:'Tes discussions restent sur ce téléphone',body:'Ton compte OKAPIZO Conecta est déjà enregistré sur ce téléphone. Tu n’as rien d’autre à enregistrer pour parler avec tes proches 💛',note:'L’enregistrement avec Google ou e-mail arrivera quand il fonctionnera vraiment. En attendant, si tu changes de téléphone, demande une nouvelle invitation à ta famille.'},
+it:{title:'Account salvato su questo telefono',sub:'Le tue chat restano su questo telefono',body:'Il tuo account OKAPIZO Conecta è già salvato su questo telefono. Non devi registrare altro per parlare con la tua gente 💛',note:'Salvare con Google o e-mail arriverà quando funzionerà davvero. Intanto, se cambi telefono, chiedi un nuovo invito alla tua famiglia.'}};
+function rcacct(){return RC_ACCT[L()]||RC_ACCT.es;}
+
 
 const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,codeDraft:'',codeErr:'',codeBusy:false,codeOpen:false,resendBusy:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
 try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else{const sv=String(sessionStorage.getItem('okapizo:chatreal-pending')||'').trim().toUpperCase();RC.pending=/^OK-[A-Z0-9]{8}$/.test(sv)?sv:'';}}catch(e){}
@@ -10394,7 +10402,7 @@ function rcRender(keepScroll){
       const row=(icon,title,sub,attrs,cls)=>'<button type="button" class="rc-set-row '+(cls||'')+'" '+attrs+'><span class="rc-set-ic">'+rcIcon(icon)+'</span><span class="rc-set-txt"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></button>';
       if(RC.setView==='guide'||RC.setView==='pending')RC.setView=null;
       if(RC.setView){
-        const titles={profile:w.myProfile,avatar:t.myAvatar,email:t.saveEmail};
+        const titles={profile:w.myProfile,avatar:t.myAvatar,email:rcacct().title};
         h+='<button type="button" class="rc-set-back" id="rcSetBack">'+rcIcon('back')+'<span>'+esc(rcz().tabSettings)+'</span></button>'
           +'<h3 class="rc-set-detail-title">'+esc(titles[RC.setView]||'')+'</h3>';
         if(RC.setView==='profile'){
@@ -10405,15 +10413,14 @@ function rcRender(keepScroll){
         }else if(RC.setView==='avatar'){
           h+=rcMyAvatarHTML();
         }else if(RC.setView==='email'){
-          if(RC.user&&RC.user.is_anonymous)h+='<div class="rc-set-detail-form"><p class="rc-set-empty">'+esc(t.saveEmailNote)+'</p><label class="rc-field">'+esc(t.email)+'<input id="rcLinkEmail" type="email" autocomplete="email" inputmode="email" placeholder="'+esc(t.emailPh)+'" value="'+esc(rcKnownEmail())+'"></label><button type="button" class="rc-primary" id="rcLinkEmailBtn">'+esc(t.saveEmail)+'</button></div>';
-          else h+='<p class="rc-set-empty">'+esc((RC.user&&RC.user.email)||rcKnownEmail()||'')+'</p>';
+          h+='<div class="rc-set-detail-form"><p class="rc-set-empty">'+esc(rcacct().body)+'</p><p class="rc-small-line">'+esc(rcacct().note)+'</p>'+((RC.user&&RC.user.email)?'<p class="rc-set-empty">'+esc(RC.user.email)+'</p>':'')+'</div>';
         }
       }else{
         h+='<button type="button" class="rc-prof-head" data-rcset="profile">'+rcAvatarHTML(me)+'<span class="rc-set-txt"><b>'+esc(RC.profile.display_name||'')+'</b><small>'+esc(t.roles[RC.profile.role]||'')+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></button>'
           +'<nav class="rc-set-list" aria-label="'+esc(rcz().tabSettings)+'">'
           +row('contacts',w.myProfile,w.myProfileSub,'data-rcset="profile"')
           +row('smile',t.myAvatar,w.avatarSub,'data-rcset="avatar"')
-          +((RC.user&&RC.user.is_anonymous)?row('link',t.saveEmail,w.saveEmailSub,'data-rcset="email"'):'')
+          +row('check',rcacct().title,rcacct().sub,'data-rcset="email"')
           +row('heart',w.help,w.helpSub,'id="rcHelpRow"','small')
           +'<a class="rc-set-row" href="privacidad-app.html" target="_blank" rel="noopener"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span class="rc-set-txt"><b>'+esc(t.priv)+'</b><small>'+esc(w.privSub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></a>'
           +'<a class="rc-set-row" href="terminos-app.html" target="_blank" rel="noopener"><span class="rc-set-ic">'+rcIcon('file')+'</span><span class="rc-set-txt"><b>'+esc(t.terms)+'</b><small>'+esc(w.termsSub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></a>'
@@ -10526,15 +10533,6 @@ function rcBind(){
       RC.profile=rcMust(await c.from('profiles').upsert({id:RC.user.id,display_name:name,role:'familia',lang:L(),is_adult:true},{onConflict:'id'}).select().single());
     }catch(e){RC.err=rcErrText(e);RC.entering=false;}
     RC.busy=false;await rcLoad();
-  });
-  on('rcLinkEmailBtn',async()=>{
-    const email=((document.getElementById('rcLinkEmail')||{}).value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){RC.err=t.needEmail;rcRender();return;}
-    try{localStorage.setItem('okapizo:chatreal-email',email);}catch(e){}
-    RC.busy=true;RC.err='';rcRender();
-    try{const c=await rcClient();rcMust(await c.auth.updateUser({email:email}));RC.notice=t.emailLinkSent;}
-    catch(e){RC.err=rcErrText(e);}
-    RC.busy=false;rcRender(true);
   });
   on('rcMagic',async()=>{
     const name=(document.getElementById('rcName')||{}).value.trim().slice(0,40);
