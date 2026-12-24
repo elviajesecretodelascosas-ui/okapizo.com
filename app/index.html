@@ -1908,6 +1908,29 @@ main#main{max-width:600px;padding:18px 16px 116px!important}
 .talk-actions .asst-strip,.talk-actions .chat-strip{min-height:118px!important}
 @media(max-width:380px){.page-inicio .hero{grid-template-columns:1fr 68px!important}.page-inicio .hero .avatar,.page-inicio .hero .avatar img{width:68px!important;height:68px!important}.prod-head h3{font-size:19px!important}}
 
+/* v139 chapa en la barra inferior: minimalismo y elegancia.
+   La chapa deja de flotar sobre el contenido y vive en el centro de
+   la barra, elevada lo justo, con un hueco reservado entre Calma y
+   Rutinas. Menos ruido: sin pulso grande, mano discreta y letrero
+   corto integrado en la barra. */
+#bottomNav{align-items:flex-end!important}
+#bottomNav .nav-spacer{flex:0 0 84px;min-width:84px;height:58px;pointer-events:none}
+#bottomNav button{min-height:58px!important;font-size:11px!important}
+body.kidmode #bottomNav button[data-page="padres"]{display:flex!important;visibility:hidden;pointer-events:none}
+main#main{padding-bottom:132px!important}
+#asstFab{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:95;width:84px;gap:1px}
+#asstFab .chapa{width:70px;height:70px;border-width:3px;box-shadow:0 10px 24px rgba(11,31,51,.30),inset 0 0 0 2px rgba(255,255,255,.35)}
+#asstFab .chapa img{width:60px;height:60px;animation:none}
+#asstFab .mic{right:-3px;bottom:-1px;width:29px;height:29px;border-width:2.5px;font-size:.92rem;box-shadow:0 5px 12px rgba(11,31,51,.30)}
+#asstFab .hand{left:-9px;bottom:15px;font-size:1.35rem;opacity:.96}
+#asstFabTxt{font-size:12.5px;padding:3px 9px;border-width:2px;max-width:84px;box-shadow:0 6px 16px rgba(11,31,51,.25)}
+#asstFab::after{display:none}
+#asstFab:active{transform:translateX(-50%)}
+#asstFabBubble{left:50%;right:auto;transform:translateX(-50%);bottom:calc(116px + env(safe-area-inset-bottom))!important;text-align:center}
+#asstFabBubble::after{right:auto;left:50%;bottom:-12px;margin-left:-10px;transform:rotate(45deg)}
+.toast{bottom:calc(128px + env(safe-area-inset-bottom))}
+@media(max-width:380px){#bottomNav .nav-spacer{flex-basis:78px;min-width:78px}#asstFab{width:78px}#asstFabTxt{max-width:78px;font-size:11.5px;padding:3px 6px}#asstFab .chapa{width:66px;height:66px}#asstFab .chapa img{width:56px;height:56px}#bottomNav button{font-size:10.5px!important}}
+
 </style>
 <script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script></head>
 <body>
@@ -2335,6 +2358,36 @@ function loadState(user){
   return defaultState();
 }
 function save(){ store.set('okapizo:user:'+currentUser, JSON.stringify(S)); }
+/* Si el perfil se creo en otro usuario local de este mismo movil y el
+   usuario actual quedo vacio, OKAPIZO recupera el nombre para saludar
+   y responder por el. Solo lee perfiles de este dispositivo. */
+function recoverProfileName(){
+  try{
+    const clean=x=>String(x||'').replace(/\s+/g,' ').trim();
+    if(clean(S.profile.name)||clean(S.profile.childName)) return false;
+    let best=null;
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k||!k.startsWith('okapizo:user:')||k==='okapizo:user:'+currentUser) continue;
+      try{
+        const d=JSON.parse(localStorage.getItem(k)||'{}');
+        const prof=d.profile||{};
+        const name=clean(prof.name), child=clean(prof.childName);
+        if(!name&&!child) continue;
+        const when=Date.parse((d.settings||{}).registeredAt||'')||0;
+        if(!best||when>best.when) best={prof:prof,when:when};
+      }catch(e){}
+    }
+    if(!best) return false;
+    S.profile.name=clean(best.prof.name);
+    S.profile.childName=clean(best.prof.childName);
+    if(best.prof.type) S.profile.type=best.prof.type;
+    if(best.prof.age) S.profile.age=best.prof.age;
+    S.settings.registered=true; S.settings.regDismissed=false;
+    save();
+    return true;
+  }catch(e){ return false; }
+}
 function userList(){
   try{ const u = JSON.parse(store.get('okapizo:users')||'[]'); if(Array.isArray(u)&&u.length) return u; }catch(e){}
   return ['familia'];
@@ -3334,26 +3387,29 @@ function pickWarmVoice(v){
     const all=speechSynthesis.getVoices()||[];
     const key=lang+'|'+v+'|'+all.length;
     if(warmVoiceCache[key]&&all.includes(warmVoiceCache[key]))return warmVoiceCache[key];
-    const vs=all.filter(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));
+    const vs=all.filter(x=>x.lang&&x.lang.toLowerCase().replace('_','-').startsWith(lang));
     if(!vs.length) return null;
     const female=/sabina|helena|paulina|m[oó]nica|lucia|lucía|elena|laura|maria|maría|zira|samantha|joana|alice|elsa|female|mujer|femminile|feminina/i;
     const male=/pablo|jorge|diego|carlos|david|joaquim|thomas|luca|male|hombre|masculina|maschile/i;
     const wantMale=(v==='padre'||v==='nino');
     const score=x=>{
       const n=(x.name||'').toLowerCase(); let sc=0;
-      if(/natural|neural|premium|enhanced|wavenet|studio/.test(n)) sc+=60;
-      if(n.includes('google')) sc+=45;
-      if(n.includes('microsoft')) sc+=25;
-      if((x.lang||'').toLowerCase()===locale) sc+=20;
-      if(x.default) sc+=8;
+      if(/natural|neural|premium|enhanced|wavenet|studio/.test(n)) sc+=70;
+      if(n.includes('google')) sc+=50;
+      if(n.includes('microsoft')) sc+=30;
+      if((x.lang||'').toLowerCase().replace('_','-')===locale) sc+=24;
+      if(x.localService===false) sc+=10;
+      if(x.default) sc+=4;
       if(wantMale?male.test(x.name):female.test(x.name)) sc+=30;
       if(wantMale?female.test(x.name):male.test(x.name)) sc-=25;
       if(/espeak|compact|eloquence|robot|synth|festival|pico/.test(n)) sc-=100;
       return sc;
     };
     const best=vs.map(x=>[score(x),x]).sort((a,b)=>b[0]-a[0])[0];
-    /* Si solo hay voz robotica, mejor el clip humano grabado que sonar a maquina. */
-    const chosen=best&&best[0]>-50?best[1]:null;
+    /* Si la unica voz del idioma parece robotica o generica, no se usa
+       para frases dinamicas: suena el clip calido grabado. El nombre
+       solo lo dice una voz natural conocida o la grabacion familiar. */
+    const chosen=best&&best[0]>=18?best[1]:null;
     if(chosen)warmVoiceCache[key]=chosen;
     return chosen;
   }catch(e){ return null; }
@@ -3365,11 +3421,16 @@ function pickWarmVoice(v){
 function speakWarmText(text, v, onDone, onFail){
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return false;
   primeWarmVoices();
-  const voice=pickWarmVoice(v); /* puede ser null: voz por defecto, ya */
+  const voice=pickWarmVoice(v);
+  /* Sin una voz natural del idioma, no hablar con la voz mecanizada
+     por defecto: quien llama pone el clip calido grabado. */
+  if(!voice) return false;
   const cancelled=stopAudio();
   const seq=warmSpeakSeq;
   try{ if(speechSynthesis.paused)speechSynthesis.resume(); }catch(e){}
-  const clean=String(text||'').replace(/[·•|]/g,'. ').replace(/\s+/g,' ').trim();
+  const clean=String(text||'')
+    .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' ')
+    .replace(/[·•|]/g,'. ').replace(/\s+/g,' ').trim();
   if(!clean)return false;
   const lines=(clean.match(/[^.!?…]+[.!?…]*/g)||[clean]).map(x=>x.trim()).filter(Boolean);
   const av=document.querySelector('.avatar');
@@ -3390,8 +3451,10 @@ function speakWarmText(text, v, onDone, onFail){
     lines.forEach((line,i)=>{
       const u=new SpeechSynthesisUtterance(line);
       u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-      if(voice){ try{ u.voice=voice; }catch(e){} }
-      u.rate=1.0; u.pitch=(v==='nina'||v==='nino')?1.06:1.0; u.volume=1;
+      try{ u.voice=voice; }catch(e){}
+      /* Ritmo humano y tranquilo, sin forzar el tono: menos maquina. */
+      u.rate=(v==='nina'||v==='nino')?0.96:0.93;
+      u.pitch=1.0; u.volume=1;
       u.onstart=()=>{ started=true; if(av)av.classList.add('talking'); };
       /* Error en cualquier frase sin haber empezado = fallo ya, para
          que suene el clip grabado y no haya silencio. */
@@ -5600,7 +5663,7 @@ function initAssistant(){
   document.getElementById('asstAgain').addEventListener('click',()=>{ asstUserStopped=false; asstBusy=false; asstRetries=0; asstNetFails=0; stopAsstRec(); startAsstListening(); });
   document.getElementById('asstKeep').addEventListener('change',e=>{
     asstKeep=!!e.target.checked; asstUserStopped=false;
-    if(asstKeep){ asstWakeUntil=Date.now()+12000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().sayWake,true); }
+    if(asstKeep){ asstWakeUntil=Date.now()+86400000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().listening(asstName()),true); }
     else { stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); }
   });
   document.getElementById('asstWrite').addEventListener('submit',e=>{
@@ -5680,7 +5743,7 @@ function openAssistant(){
   /* Automatica: un toque y queda escuchando como Alexa con la app
      abierta; tras cada respuesta vuelve a escuchar sola. Parar o
      Cerrar lo detiene al instante. */
-  asstKeep=true; asstWakeUntil=Date.now()+30000; asstSync();
+  asstKeep=true; asstWakeUntil=Date.now()+86400000; asstSync();
   const ov=document.getElementById('asstOverlay'); if(ov)ov.classList.add('open');
   const fab=document.getElementById('asstFab'); if(fab)fab.style.display='none';
   const bub0=document.getElementById('asstFabBubble'); if(bub0)bub0.hidden=true;
@@ -5750,7 +5813,7 @@ function startAsstListening(){
     startT=setTimeout(()=>{
       if(started||asstRec!==rec)return;
       stopAsstRec();
-      if(asstOpen&&!asstUserStopped&&asstRetries<2){ asstRetries++; scheduleAsstRestart(500); }
+      if(asstOpen&&!asstUserStopped&&asstRetries<4){ asstRetries++; scheduleAsstRestart(500); }
       else if(asstOpen)asstSetStatus(q.nospeech,false);
     },3000);
     rec.onstart=()=>{ started=true; if(startT){clearTimeout(startT);startT=null;}
@@ -5787,7 +5850,7 @@ function startAsstListening(){
            final: si deja de cambiar, se cierra la escucha y onend
            ejecuta ese texto en vez de descartarlo. */
         if(silenceT)clearTimeout(silenceT);
-        silenceT=setTimeout(()=>{ silenceT=null; try{ rec.stop(); }catch(e){} },900);
+        silenceT=setTimeout(()=>{ silenceT=null; try{ rec.stop(); }catch(e){} },1100);
       }
     };
     rec.onerror=e=>{
@@ -5813,6 +5876,14 @@ function startAsstListening(){
         if(!handled&&asstKeep&&asstOpen&&!asstUserStopped)scheduleAsstRestart(250);
         return;
       }
+      if((errorCode==='network'||errorCode==='no-speech'||errorCode==='')&&asstKeep&&asstOpen&&!asstUserStopped){
+        /* En conversacion abierta no rendirse tras dos silencios: seguir
+           escuchando con una pausa breve, como una charla normal. */
+        asstRetries++;
+        asstSetStatus(q.listening(asstName()),true);
+        scheduleAsstRestart(errorCode==='network'?1400:650);
+        return;
+      }
       if((errorCode==='network'||errorCode==='no-speech'||errorCode==='')&&asstRetries<2){
         asstRetries++;
         asstSetStatus(asstKeep&&Date.now()>asstWakeUntil?q.sayWake:q.listening(asstName()),true);
@@ -5828,7 +5899,7 @@ function startAsstListening(){
     rec.start();
   }catch(e){
     asstRec=null;
-    if(asstOpen&&!asstUserStopped&&asstRetries<2){ asstRetries++; scheduleAsstRestart(600); }
+    if(asstOpen&&!asstUserStopped&&asstRetries<4){ asstRetries++; scheduleAsstRestart(600); }
     else asstSetStatus(q.nospeech,false);
   }
 }
@@ -5842,7 +5913,9 @@ function handleAsstFinal(raw,typed){
   const norm=normTxt(clean);
   const hasWake=ASST_WAKE_RE.test(norm);
   if(asstKeep&&!typed&&!hasWake&&Date.now()>asstWakeUntil){
-    /* Ambiente: sin "OKAPIZO" no ejecuta, como Alexa. */
+    /* Solo fuera de conversacion se pide el nombre. Con la ventana
+       abierta tras tocar la chapa, OKAPIZO acepta el pedido directo:
+       no hay que repetir «OKAPIZO» para que responda. */
     asstSetStatus(q.sayWake,true); return false;
   }
   asstShow('asstHeard',q.heard,clean);
@@ -5858,7 +5931,7 @@ function handleAsstFinal(raw,typed){
        suena el saludo grabado de esa misma voz. */
     asstSetEcho(msg);
     if(!speakWarmText(msg,okapizoVoice(),null,()=>speakClip('saludo',0,msg)))speakClip('saludo',0,msg);
-    if(!typed){ stopAsstRec(); scheduleAsstRestart(1200); }
+    if(!typed){ stopAsstRec(); scheduleAsstRestart(1800); }
     return true;
   }
   asstLastFinal=clean; asstLastAt=now; asstBusy=true;
@@ -5884,9 +5957,13 @@ function handleAsstFinal(raw,typed){
     /* Conversacion fluida: tras responder sigue escuchando y acepta
        el siguiente pedido sin repetir OKAPIZO durante 25 s, como
        seguir hablando conmigo; despues pide el nombre, como Alexa. */
-    asstWakeUntil=Date.now()+25000;
+    asstWakeUntil=Date.now()+86400000;
     asstSetStatus(q.listening(asstName()),false);
-    scheduleAsstRestart(800); /* reescucha pronto; el eco no se ejecuta */
+    /* Reescuchar cuando termine de hablar, no encima de su propia voz:
+       oirse a si mismo cortaba la escucha y el siguiente comando se
+       perdia. Se espera segun la longitud de la respuesta. */
+    const waitMs=Math.min(12000,Math.max(1800,900+ans.length*62));
+    scheduleAsstRestart(waitMs);
   }else{
     asstSetStatus(q.answer.replace(/:$/,''),false);
     if(asstCloseT)clearTimeout(asstCloseT);
@@ -6202,17 +6279,24 @@ function chatDictate(){
   try{
     const rec=new SR();
     rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-    rec.interimResults=true; rec.maxAlternatives=5;
+    rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=5;
     if(inp)inp.placeholder=asstt().listening(regName());
+    let best='', sent=false, silenceT=null;
+    const sendOnce=()=>{ if(sent||!best.trim())return; sent=true; if(silenceT)clearTimeout(silenceT); try{rec.stop();}catch(e){} chatSend(best.trim()); };
     rec.onresult=e=>{
-      let best='';
-      for(let i=0;i<e.results.length;i++){ const r=e.results[i]; if(r&&r[0]&&r[0].transcript)best=r[0].transcript; }
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const r=e.results[i]; if(!r||!r[0])continue;
+        let txt=r[0].transcript||'';
+        let bestScore=childAltScore(txt)+((r[0].confidence||0)*.5);
+        for(let a=1;a<r.length;a++){ const alt=r[a].transcript||''; const sc=childAltScore(alt)+((r[a].confidence||0)*.5); if(sc>bestScore){ txt=alt; bestScore=sc; } }
+        if(txt.trim())best=txt.trim();
+        if(r.isFinal&&best){ sendOnce(); return; }
+      }
       if(inp&&best)inp.value=best;
-      const last=e.results[e.results.length-1];
-      if(last&&last.isFinal&&best.trim())chatSend(best.trim());
+      if(best){ if(silenceT)clearTimeout(silenceT); silenceT=setTimeout(sendOnce,1100); }
     };
-    rec.onerror=()=>{ toast(asstt().nospeech); if(inp)inp.placeholder=chatt().ph; };
-    rec.onend=()=>{ if(inp)inp.placeholder=chatt().ph; };
+    rec.onerror=e=>{ if(e&&e.error==='aborted')return; if(!best)toast(asstt().nospeech); if(inp)inp.placeholder=chatt().ph; };
+    rec.onend=()=>{ if(inp)inp.placeholder=chatt().ph; if(best)sendOnce(); };
     rec.start();
   }catch(e){ toast(asstt().nospeech); }
 }
@@ -8874,8 +8958,9 @@ function render(){
   const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'var(--gold-pale)':'#fff';db.style.borderColor=S.settings.bigText?'var(--gold)':'var(--line)';}
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
     '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
-  document.getElementById('bottomNav').innerHTML = NAV.map(n=>
-    '<button data-page="'+n[0]+'" class="'+(page===n[0]?'on':'')+'" aria-label="'+esc(t('nav')[n[0]])+'"'+(page===n[0]?' aria-current="page"':'')+'><span class="emo" aria-hidden="true">'+NAVICONS[n[0]]+'</span>'+esc(t('nav')[n[0]])+'</button>').join('');
+  document.getElementById('bottomNav').innerHTML = NAV.map((n,i)=>
+    '<button data-page="'+n[0]+'" class="'+(page===n[0]?'on':'')+'" aria-label="'+esc(t('nav')[n[0]])+'"'+(page===n[0]?' aria-current="page"':'')+'><span class="emo" aria-hidden="true">'+NAVICONS[n[0]]+'</span>'+esc(t('nav')[n[0]])+'</button>'
+    +(i===2?'<span class="nav-spacer" aria-hidden="true"></span>':'')).join('');
 
   const main = document.getElementById('main');
   if(page==='inicio') main.innerHTML = pageInicio();
@@ -9740,6 +9825,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   }catch(e){}
 }
 rememberUser(currentUser);
+recoverProfileName();
 (function(){
   const h=(location.hash||'').replace('#','');
   const start=PAGES.includes(h)?h:'inicio';
