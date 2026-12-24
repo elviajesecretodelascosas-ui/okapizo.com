@@ -1212,6 +1212,7 @@ main{padding-top:6px}
 .rc-entry .grow,.rc-conv .grow{flex:1;min-width:0}.rc-entry small,.rc-conv small{display:block;color:#5b6b7c;line-height:1.4}
 .rc-ava{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:#eef4fb;font-size:20px}
 .rc-thread-title{margin:4px 0;font-size:20px}
+.rc-code-help{margin:2px 0 8px;color:#5d748c;font-size:15px;line-height:1.4}.rc-code-error{margin:8px 0 0;padding:11px 13px;border-radius:14px;background:#fff1f1;color:#8a2b2b;font-size:16px;line-height:1.4}.rc-code-ok{margin:8px 0 0;color:#2e6b3e;font-size:15px}.rc-primary:disabled{opacity:.55}
 .rc-invite{background:#fff8e6;border:1px solid #e6cf96;border-radius:16px;padding:12px 13px;margin:10px 0}
 .rc-msgs{display:flex;flex-direction:column;gap:8px;margin:14px 0}
 .rc-msg{max-width:84%;padding:9px 12px;border-radius:18px;background:#fff;border:1px solid #e6e2d8;align-self:flex-start}
@@ -9685,8 +9686,34 @@ fr:{myProfile:'Mon profil',myProfileSub:'Nom visible et qui tu es',avatarSub:'Ph
 it:{myProfile:'Il mio profilo',myProfileSub:'Nome visibile e chi sei',avatarSub:'Foto o disegno nelle tue chat',pendingSub:'Chat non ancora accettate',saveEmailSub:'Per non perdere le tue chat',guideSub:'Come invitare le tue persone',privSub:'Come curiamo i tuoi dati',termsSub:'Regole di OKAPIZO Conecta',signOutSub:'Esci da questo telefono',delSub:'Elimina account e messaggi',acceptSub:'Incolla il codice ricevuto',avaSaved:'Avatar salvato 💛',avaSave:'Salva avatar',avaPick:'Scegli foto o fotocamera',avaHint:'Tocca Foto, scegli o scatta una foto e salva. Ritagliata quadrata da sola.',avaSaving:'Salvataggio…',nonePending:'Nessun invito in attesa 💛'}};
 function rcw(){return RC_W[L()]||RC_W.es;}
 
-const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
-try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else RC.pending=sessionStorage.getItem('okapizo:chatreal-pending')||'';}catch(e){}
+const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,codeDraft:'',codeErr:'',codeBusy:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
+try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else{const sv=String(sessionStorage.getItem('okapizo:chatreal-pending')||'').trim().toUpperCase();RC.pending=/^OK-[A-Z0-9]{8}$/.test(sv)?sv:'';}}catch(e){}
+
+const RC_ACCEPT_T={
+ es:{help:'Pega el código OK-… o el enlace completo de la invitación.',need:'Pega primero el código o el enlace de la invitación 💛',bad:'Ese código no parece de OKAPIZO. Revisa que sea OK- seguido de 8 letras o números, o pega el enlace completo.',invalid:'Esa invitación ya no sirve: puede haber caducado, haberse usado o haberse cancelado. Pide una invitación nueva 💛',adult:'Primero entra en OKAPIZO Conecta con tu nombre y acepta entrar. Después pega el código otra vez.',blocked:'No se pudo aceptar esta invitación. Pide a esa persona que te envíe una nueva 💛',checking:'Aceptando…',ready:'Código listo para aceptar ✓'},
+ en:{help:'Paste the OK-… code or the full invitation link.',need:'Paste the invitation code or link first 💛',bad:'That does not look like an OKAPIZO code. Check it is OK- plus 8 letters or numbers, or paste the full link.',invalid:'That invitation no longer works: it may have expired, been used or been cancelled. Ask for a new invitation 💛',adult:'First enter OKAPIZO Conecta with your name and accept. Then paste the code again.',blocked:'This invitation could not be accepted. Ask that person to send a new one 💛',checking:'Accepting…',ready:'Code ready to accept ✓'},
+ pt:{help:'Cola o código OK-… ou o link completo do convite.',need:'Cola primeiro o código ou o link do convite 💛',bad:'Esse código não parece OKAPIZO. Confirma OK- seguido de 8 letras ou números, ou cola o link completo.',invalid:'Esse convite já não serve: pode ter caducado, sido usado ou cancelado. Pede um convite novo 💛',adult:'Primeiro entra no OKAPIZO Conecta com o teu nome e aceita entrar. Depois cola o código outra vez.',blocked:'Não foi possível aceitar este convite. Pede a essa pessoa um novo 💛',checking:'A aceitar…',ready:'Código pronto para aceitar ✓'},
+ fr:{help:'Collez le code OK-… ou le lien complet de l’invitation.',need:'Collez d’abord le code ou le lien de l’invitation 💛',bad:'Ce code ne semble pas venir d’OKAPIZO. Vérifiez OK- suivi de 8 lettres ou chiffres, ou collez le lien complet.',invalid:'Cette invitation ne fonctionne plus : elle a peut-être expiré, été utilisée ou annulée. Demandez une nouvelle invitation 💛',adult:'Entrez d’abord dans OKAPIZO Conecta avec votre nom et acceptez. Puis collez le code à nouveau.',blocked:'Cette invitation n’a pas pu être acceptée. Demandez-en une nouvelle 💛',checking:'Acceptation…',ready:'Code prêt à accepter ✓'},
+ it:{help:'Incolla il codice OK-… o il link completo dell’invito.',need:'Incolla prima il codice o il link dell’invito 💛',bad:'Questo codice non sembra OKAPIZO. Controlla OK- seguito da 8 lettere o numeri, oppure incolla il link completo.',invalid:'Questo invito non funziona più: può essere scaduto, già usato o annullato. Chiedi un nuovo invito 💛',adult:'Prima entra in OKAPIZO Conecta con il tuo nome e accetta. Poi incolla di nuovo il codice.',blocked:'Non è stato possibile accettare questo invito. Chiedi un nuovo invito 💛',checking:'Accettazione…',ready:'Codice pronto da accettare ✓'}};
+function rca(){return RC_ACCEPT_T[L()]||RC_ACCEPT_T.es;}
+function rcExtractInviteCode(raw){
+  let v=String(raw||'').trim();
+  if(!v)return '';
+  try{const u=new URL(v);const q=u.searchParams.get('chatreal')||u.searchParams.get('code')||'';if(q)v=q;}catch(e){}
+  try{v=decodeURIComponent(v);}catch(e){}
+  const m=v.toUpperCase().match(/OK[-\s]?([A-Z0-9]{8})\b/);
+  if(m)return 'OK-'+m[1];
+  const bare=v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(/^[A-Z0-9]{8}$/.test(bare))return 'OK-'+bare;
+  return '';
+}
+function rcInviteErrText(e){
+  const m=String((e&&e.message)||e||'');
+  if(/invite_invalid/i.test(m))return rca().invalid;
+  if(/adult_profile_required/i.test(m))return rca().adult;
+  if(/blocked/i.test(m))return rca().blocked;
+  return rcErrText(e);
+}
 function rcConsent(){try{return localStorage.getItem('okapizo:chatreal-consent')==='1';}catch(e){return false;}}
 function rcSessionHint(){try{if(localStorage.getItem('okapizo:chatreal-session')==='1')return true;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k))return true;}}catch(e){}return false;}
 function rcSetSessionHint(on){try{if(on)localStorage.setItem('okapizo:chatreal-session','1');else localStorage.removeItem('okapizo:chatreal-session');}catch(e){}}
@@ -9710,7 +9737,7 @@ async function rcLoad(){
         try{RC.profile=rcMust(await c.from('profiles').upsert({id:RC.user.id,display_name:rcKnownName().slice(0,40),role:'familia',lang:L(),is_adult:true},{onConflict:'id'}).select().single());}catch(e){}
       }
       if(RC.profile){try{localStorage.setItem('okapizo:chatreal-name',RC.profile.display_name||rcKnownName());}catch(e){}}
-      if(RC.profile&&RC.pending){try{const conv=rcMust(await c.rpc('accept_invite',{code:RC.pending}));RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.current=conv;}catch(e){RC.err=rcErrText(e);}}
+      if(RC.profile&&RC.pending){const pc=rcExtractInviteCode(RC.pending);if(pc){try{const conv=rcMust(await c.rpc('accept_invite',{code:pc}));RC.pending='';RC.codeDraft='';RC.codeErr='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.current=conv;RC.view='chats';RC.setView=null;}catch(e){RC.codeDraft=pc;RC.codeErr=rcInviteErrText(e);RC.err='';RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');}}else{RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');}}
       if(RC.profile){
         RC.convs=rcMust(await c.from('conversations').select('*').order('created_at',{ascending:false}))||[];
         for(const conv of RC.convs){const ms=rcMust(await c.from('conversation_members').select('user_id,member_role,left_at,deleted_at').eq('conversation_id',conv.id))||[];const ids=ms.filter(x=>!x.left_at).map(x=>x.user_id);let names={};if(ids.length){let ps;try{ps=rcMust(await c.from('profiles').select('id,display_name,role,avatar_path,avatar_emoji,avatar_color').in('id',ids))||[];}catch(e){ps=rcMust(await c.from('profiles').select('id,display_name').in('id',ids))||[];}ps.forEach(p=>names[p.id]=p);}RC.members[conv.id]=ms.filter(x=>!x.left_at).map(x=>{const pr=names[x.user_id]||{};return{id:x.user_id,name:pr.display_name||'OKAPIZO 💛',role:x.member_role,avatar_path:pr.avatar_path,avatar_emoji:pr.avatar_emoji,avatar_color:pr.avatar_color,profileRole:pr.role};});}
@@ -9754,7 +9781,7 @@ function rcPendingCount(){return RC.convs.filter(rcIsPending).length;}
 function rcPendingInvitesHTML(){const t=rct();const pend=RC.convs.filter(rcIsPending);const seen={};const rows=[];
   for(const conv of pend){const key=rcConvTitle(conv).toLowerCase();if(seen[key]){seen[key].n++;continue;}seen[key]={conv:conv,n:1};rows.push(seen[key]);}
   return (rows.length?rows.map(r=>rcConvRowHTML(r.conv)).join(''):'<p class="rc-set-empty">'+esc(rcw().nonePending)+'</p>')
-  +'<div class="rc-set-detail-form"><label class="rc-field">'+esc(t.accept)+'<input id="rcCode" class="rc-code" placeholder="'+esc(t.codePh)+'" value="'+esc(RC.pending||'')+'"></label><button type="button" class="rc-primary" id="rcAccept">'+esc(t.accept)+'</button></div>';}
+  +'<div class="rc-set-detail-form"><label class="rc-field">'+esc(t.accept)+'<input id="rcCode" class="rc-code" placeholder="'+esc(t.codePh)+'" value="'+esc(RC.codeDraft||RC.pending||'')+'" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="rcCodeHelp rcCodeMsg"></label><p class="rc-code-help" id="rcCodeHelp">'+esc(rca().help)+'</p><div id="rcCodeMsg">'+(RC.codeErr?'<p class="rc-code-error" role="alert">'+esc(RC.codeErr)+'</p>':(rcExtractInviteCode(RC.codeDraft||RC.pending||'')?'<p class="rc-code-ok">'+esc(rca().ready)+'</p>':''))+'</div><button type="button" class="rc-primary" id="rcAccept"'+(RC.codeBusy?' disabled':'')+'>'+esc(RC.codeBusy?rca().checking:t.accept)+'</button></div>';}
 function rcEnsureOverlay(){let ov=document.getElementById('realChatOverlay');if(ov)return ov;ov=document.createElement('div');ov.id='realChatOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);return ov;}
 function openRealChat(){const ov=rcEnsureOverlay();ov.classList.add('open');rcLoad();}
 function closeRealChat(){rcHangupCall(false);const ov=document.getElementById('realChatOverlay');if(ov)ov.classList.remove('open');if(RC.unsub){RC.unsub();RC.unsub=null;}}
@@ -10564,7 +10591,34 @@ function rcBind(){
   const listSearch=document.getElementById('rcListSearch');
   if(listSearch)listSearch.addEventListener('input',()=>{RC.listSearch=listSearch.value;const q=RC.listSearch.trim().toLowerCase();document.querySelectorAll('.rc-conv').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});});
   document.querySelectorAll('[data-rcchoice]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.rcchoice;if(k==='contacts')rcPickContacts();else rcStartInvite(k);}));
-  on('rcAccept',async()=>{const code=(document.getElementById('rcCode')||{}).value.trim().toUpperCase();if(!code)return;RC.busy=true;rcRender();try{const c=await rcClient();RC.current=rcMust(await c.rpc('accept_invite',{code:code}));RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}RC.busy=false;await rcLoad();});
+  const rcCodeInput=document.getElementById('rcCode');
+  if(rcCodeInput){
+    const rcCodeSync=()=>{RC.codeDraft=rcCodeInput.value;const msg=document.getElementById('rcCodeMsg');if(msg&&!RC.codeErr)msg.innerHTML=rcExtractInviteCode(rcCodeInput.value)?'<p class="rc-code-ok">'+esc(rca().ready)+'</p>':'';};
+    rcCodeInput.addEventListener('input',()=>{RC.codeErr='';rcCodeSync();});
+    rcCodeInput.addEventListener('paste',()=>setTimeout(rcCodeSync,0));
+    rcCodeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=document.getElementById('rcAccept');if(b)b.click();}});
+  }
+  on('rcAccept',async()=>{
+    if(RC.codeBusy)return;
+    const input=document.getElementById('rcCode');
+    const raw=input?input.value:(RC.codeDraft||'');
+    RC.codeDraft=raw;
+    if(!String(raw||'').trim()){RC.codeErr=rca().need;rcRender();const n=document.getElementById('rcCode');if(n)n.focus();return;}
+    const code=rcExtractInviteCode(raw);
+    if(!code){RC.codeErr=rca().bad;rcRender();const n=document.getElementById('rcCode');if(n){n.focus();n.select();}return;}
+    RC.codeDraft=code;RC.codeErr='';RC.codeBusy=true;rcRender();
+    try{
+      const c=await rcClient();
+      const conv=rcMust(await c.rpc('accept_invite',{code:code}));
+      RC.pending='';RC.codeDraft='';RC.codeErr='';sessionStorage.removeItem('okapizo:chatreal-pending');
+      RC.current=conv;RC.view='chats';RC.setView=null;RC.notice=t.done;RC.codeBusy=false;
+      await rcLoad();
+      if(RC.current!==conv||!RC.convs.some(x=>x.id===conv)){RC.current=conv;await rcOpenThread(conv);}
+    }catch(e){
+      RC.codeBusy=false;RC.codeErr=rcInviteErrText(e);rcRender();
+      const n=document.getElementById('rcCode');if(n)n.focus();
+    }
+  });
   document.querySelectorAll('[data-rcconv]').forEach(b=>b.addEventListener('click',()=>rcOpenThread(b.dataset.rcconv)));
   on('rcBack',()=>{RC.current=null;RC.threadMenuOpen=false;RC.view='chats';RC.msgs=[];if(RC.unsub){RC.unsub();RC.unsub=null;}rcLoad();});
   on('rcInvite',async()=>{try{const c=await rcClient();const code=rcMust(await c.rpc('create_invite',{conv:RC.current}));RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());}catch(e){RC.err=rcErrText(e);}rcRender();});
