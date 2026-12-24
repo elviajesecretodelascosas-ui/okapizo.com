@@ -2130,6 +2130,37 @@ const VIS_T={
  it:{guideTitle:'Benvenuti in OKAPIZO',guideSub:'Tre passi ed è pronto, senza fretta.',s1:['La mia voce','Toccate La mia voce e il bambino dice cosa gli serve.'],s2:['Momento difficile','Il pulsante dorato di aiuto e quello verde prima di tutto, a un tocco.'],s3:['Al vostro ritmo','Routine, giochi e Mangiare con calma, quando volete.'],start:'Inizia con La mia voce',know:'Lo conosco già',emptyFav:'Ancora nessun preferito. Toccate un pittogramma e salvate qui la frase.',logro:'Bravo! Ogni passo conta. OKAPIZO è orgoglioso di voi.',proTitle:'Riassunto per professionisti',proSub:'Un tocco, pronto da condividere con scuola, terapia o fondazione.',proBtn:'Crea e condividi riassunto',proCopied:'Riassunto copiato. Incollalo dove vuoi.',proHead:'Riassunto OKAPIZO Famiglia',name:'Nome',age:'Età',comm:'Comunicazione',sensory:'Sensoriale',likes:'Gli piace',calms:'Lo calma',plan:'Piano di crisi familiare',helps:'Cosa aiuta',avoid:'Cosa evitare',phrase:'Frase breve',diary:'Note del diario',crisis:'Momenti difficili registrati',food:'Alimenti registrati',note:'Accompagna e orienta; non sostituisce i professionisti che conoscono ogni bambino.'}
 };
 function vt(){ return VIS_T[L()]||VIS_T.es; }
+
+const OB_T={
+ es:{title:'💛 Personaliza OKAPIZO para tu familia',sub:'Opcional y saltable. Se guarda solo en este dispositivo y la app se adapta: saludo con su nombre, qué le calma en Inicio y Calma, y su frase en crisis.',name:'Nombre del niño, niña o adulto',age:'Edad',voice:'¿Quién le habla?',mother:'Voz de madre',father:'Voz de padre',calms:'Qué le calma (ej.: auriculares, abrazo, ruido rosa)',satur:'Qué le satura (ej.: ruido, luces, esperas)',phrase:'Frase corta de crisis (ej.: Estás a salvo, estoy aquí)',save:'Guardar y personalizar 💛',skip:'Saltar por ahora',done:'¡Listo! OKAPIZO ya es de vuestra familia 💛',calmsCard:'le calma',saturCard:'le satura'},
+ en:{title:'💛 Personalize OKAPIZO for your family',sub:'Optional and skippable. Saved only on this device; the app adapts: greeting by name, what calms them on Home and Calm, and their crisis phrase.',name:'Name of the child or adult',age:'Age',voice:'Who speaks to them?',mother:'Mother voice',father:'Father voice',calms:'What calms them (e.g. headphones, hug, pink noise)',satur:'What overwhelms them (e.g. noise, lights, waiting)',phrase:'Short crisis phrase (e.g. You are safe, I am here)',save:'Save and personalize 💛',skip:'Skip for now',done:'Done! OKAPIZO is now your family app 💛',calmsCard:'is calmed by',saturCard:'is overwhelmed by'},
+ pt:{title:'💛 Personaliza o OKAPIZO para a tua família',sub:'Opcional e saltável. Guardado só neste dispositivo; a app adapta-se: saudação com o nome, o que acalma no Início e na Calma, e a frase de crise.',name:'Nome da criança ou adulto',age:'Idade',voice:'Quem lhe fala?',mother:'Voz de mãe',father:'Voz de pai',calms:'O que acalma (ex.: auscultadores, abraço, ruído rosa)',satur:'O que satura (ex.: ruído, luzes, esperas)',phrase:'Frase curta de crise (ex.: Estás seguro, estou aqui)',save:'Guardar e personalizar 💛',skip:'Saltar por agora',done:'Pronto! O OKAPIZO já é da vossa família 💛',calmsCard:'acalma-se com',saturCard:'satura-se com'},
+ fr:{title:'💛 Personnalise OKAPIZO pour ta famille',sub:'Optionnel et passable. Enregistré seulement sur cet appareil ; l’app s’adapte : salut avec son prénom, ce qui calme sur Accueil et Calme, et sa phrase de crise.',name:'Prénom de l’enfant ou de l’adulte',age:'Âge',voice:'Qui lui parle ?',mother:'Voix de maman',father:'Voix de papa',calms:'Ce qui le calme (ex. : casque, câlin, bruit rose)',satur:'Ce qui le sature (ex. : bruit, lumières, attentes)',phrase:'Phrase courte de crise (ex. : Tu es en sécurité, je suis là)',save:'Enregistrer et personnaliser 💛',skip:'Passer pour le moment',done:'Prêt ! OKAPIZO est l’app de votre famille 💛',calmsCard:'est calmé par',saturCard:'est saturé par'},
+ it:{title:'💛 Personalizza OKAPIZO per la tua famiglia',sub:'Opzionale e saltabile. Salvato solo su questo dispositivo; l’app si adatta: saluto con il nome, cosa lo calma in Home e Calma, e la sua frase di crisi.',name:'Nome del bambino o adulto',age:'Età',voice:'Chi gli parla?',mother:'Voce di mamma',father:'Voce di papà',calms:'Cosa lo calma (es.: cuffie, abbraccio, rumore rosa)',satur:'Cosa lo satura (es.: rumore, luci, attese)',phrase:'Frase breve di crisi (es.: Sei al sicuro, sono qui)',save:'Salva e personalizza 💛',skip:'Salta per ora',done:'Fatto! OKAPIZO è l’app della vostra famiglia 💛',calmsCard:'si calma con',saturCard:'si satura con'}};
+function obt(){ return OB_T[L()]||OB_T.es; }
+function obFormHTML(){
+  const q=obt(); const v=S.settings.voice||'mother';
+  const inp=(id,label,val,ph)=>'<label style="display:block;text-align:left;font-weight:800;color:var(--blue-deep);margin:12px 0 4px">'+esc(label)+'</label><input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:1.15rem;padding:13px 14px;border:2px solid var(--line);border-radius:16px;background:#fff">';
+  return '<div style="margin-top:16px;border-top:2px dashed var(--gold-soft);padding-top:6px"><h3 style="text-align:center">'+esc(q.title)+'</h3><p class="muted center">'+esc(q.sub)+'</p>'
+    + inp('obName',q.name,S.profile.childName,'')
+    + inp('obAge',q.age,S.profile.age,'')
+    + '<label style="display:block;text-align:left;font-weight:800;color:var(--blue-deep);margin:12px 0 4px">'+esc(q.voice)+'</label>'
+    + '<div class="grid2"><button type="button" class="bigbtn '+(v==='mother'?'gold':'soft')+'" id="obVoiceMother" aria-pressed="'+(v==='mother')+'">👩 '+esc(q.mother)+'</button>'
+    + '<button type="button" class="bigbtn '+(v==='father'?'gold':'soft')+'" id="obVoiceFather" aria-pressed="'+(v==='father')+'">👨 '+esc(q.father)+'</button></div>'
+    + inp('obCalms',q.calms,S.profile.calms,'')
+    + inp('obSatur',q.satur,S.profile.sensory,'')
+    + inp('obPhrase',q.phrase,S.crisisPlan&&S.crisisPlan.phrase,'')
+    + '<button class="bigbtn" id="obSave" style="background:linear-gradient(180deg,#7cc79b,#2e9e6b);color:#fff">'+esc(q.save)+'</button>'
+    + '<button class="bigbtn soft" id="obSkip">'+esc(q.skip)+'</button></div>';
+}
+function personalCalmHTML(){
+  const q=obt(); const name=S.profile.childName||S.profile.name||'';
+  if(!S.profile.calms && !S.profile.sensory) return '';
+  let h='<div class="card center" style="border:2.5px solid #bcdcc4;background:linear-gradient(180deg,#edf6ee,#fffefa)">';
+  if(S.profile.calms) h+='<p style="font-size:1.2rem;font-weight:900;color:#2e7d4f;margin:4px 0">💛 '+esc(name?name+' ':'')+esc(q.calmsCard)+': '+esc(S.profile.calms)+'</p>';
+  if(S.profile.sensory) h+='<p class="muted" style="margin:4px 0">'+esc(name?name+' ':'')+esc(q.saturCard)+': '+esc(S.profile.sensory)+'</p>';
+  return h+'</div>';
+}
 function onboardHTML(){
   if(S.settings.onboarded) return '';
   const q=vt();
@@ -2137,6 +2168,7 @@ function onboardHTML(){
   const step=(x,k)=>'<div class="step '+k+'"><span class="stepicon" aria-hidden="true">'+icons[k]+'</span><div><b>'+esc(x[0])+'</b><span class="muted">'+esc(x[1])+'</span></div></div>';
   return '<div class="card onboard"><div class="onboard-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h3>'+esc(q.guideTitle)+'</h3><p class="muted">'+esc(q.guideSub)+'</p></div></div>'
     +'<div class="steps">'+step(q.s1,'voice')+step(q.s2,'calm')+step(q.s3,'pace')+'</div>'
+    + obFormHTML()
     +'<button class="bigbtn gold" id="onboardStart">'+esc(q.start)+'</button>'
     +'<button class="bigbtn soft" id="onboardDone">'+esc(q.know)+'</button></div>';
 }
@@ -2200,6 +2232,7 @@ function pageInicio(){
     + '<button class="bigbtn calmbtn" data-go="calma">'+calmIcon+esc(t('calmNow').replace(/^\S+\s/,''))+'<small>'+esc(h.calmSub)+'</small></button>'
     + '</div>'
     + onboardHTML()
+    + personalCalmHTML()
     + voiceSegHTML()
     + homeTalkHTML()
     + '<div class="phrase"><p class="phlabel">'+esc(t('phraseOfDay').toUpperCase())+'</p>'
@@ -2327,6 +2360,7 @@ function pageCalma(){
   const lastHelp = (lastWorked && lastWorked.worked)
     ? '<div class="card center"><h3>💛 '+esc(t('lastHelped'))+'</h3><p style="font-size:1.15rem;font-weight:700">'+esc(lastWorked.worked)+'</p></div>' : '';
   return '<section class="page on page-calma">'+guardHeadHTML('guard-green',t('calmTitle'),({es:'Respirar y bajar el ruido, paso a paso.',en:'Breathe and lower the noise, step by step.',pt:'Respirar e baixar o ruído, passo a passo.',fr:'Respirer et baisser le bruit, pas à pas.',it:'Respirare e abbassare il rumore, passo passo.'})[L()]||'')
+    + personalCalmHTML()
     + ''
     + '<button class="bigbtn" id="crisisStart" style="background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;min-height:76px;font-size:1.35rem">'+esc(t('crisisBtn'))+'</button>'
     + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
@@ -3472,6 +3506,10 @@ function goBack(){
 }
 window.addEventListener('popstate', e=>{
   const st=e.state||{};
+  /* Atrás dentro de un detalle: vuelve a su lista, no sale de la app */
+  if(page==='sos' && sosSel){ sosSel=null; sosText=''; try{history.pushState({okapizoPage:'sos',stack:navStack.slice()},'','#sos');}catch(_){} render(); window.scrollTo(0,0); return; }
+  if(page==='mivoz' && mivozCat){ mivozCat=null; try{history.pushState({okapizoPage:'mivoz',stack:navStack.slice()},'','#mivoz');}catch(_){} render(); window.scrollTo(0,0); return; }
+  if(page==='calma' && crisisIdx>=0){ crisisIdx=-1; try{history.pushState({okapizoPage:'calma',stack:navStack.slice()},'','#calma');}catch(_){} render(); window.scrollTo(0,0); return; }
   if(document.getElementById('drawer').classList.contains('open') && !st.okapizoPage){ closeDrawer(); return; }
   let target=st.okapizoPage || (location.hash||'').replace('#','') || 'inicio';
   if(Array.isArray(st.stack)&&st.stack.length) navStack=st.stack.slice(); else navStack=['inicio',target].filter((v,i,a)=>a.indexOf(v)===i);
@@ -3543,6 +3581,23 @@ function bindPage(main){
   const on = (id, ev, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
 
   on('onboardDone','click', ()=>{ S.settings.onboarded=true; save(); render(); });
+  on('obSkip','click', ()=>{ S.settings.onboarded=true; save(); render(); });
+  const obVoice=v=>{ S.settings.voice=v; save();
+    const m=document.getElementById('obVoiceMother'), f=document.getElementById('obVoiceFather');
+    if(m){m.className='bigbtn '+(v==='mother'?'gold':'soft'); m.setAttribute('aria-pressed',v==='mother');}
+    if(f){f.className='bigbtn '+(v==='father'?'gold':'soft'); f.setAttribute('aria-pressed',v==='father');} };
+  on('obVoiceMother','click', ()=>obVoice('mother'));
+  on('obVoiceFather','click', ()=>obVoice('father'));
+  on('obSave','click', ()=>{
+    const g=id=>{ const e=document.getElementById(id); return e?e.value.trim():''; };
+    S.profile.childName=g('obName'); S.profile.age=g('obAge');
+    S.profile.calms=g('obCalms'); S.profile.sensory=g('obSatur');
+    if(!S.crisisPlan) S.crisisPlan={signs:'',helps:[],helpsText:'',avoid:'',phrase:''};
+    S.crisisPlan.phrase=g('obPhrase');
+    if(S.profile.calms) S.crisisPlan.helpsText=S.profile.calms;
+    if(S.profile.sensory) S.crisisPlan.signs=S.profile.sensory;
+    S.settings.onboarded=true; save(); toast(obt().done); render();
+  });
   on('onboardStart','click', ()=>{ S.settings.onboarded=true; save(); go('mivoz'); });
   on('proSummaryBtn','click', shareProSummary);
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
@@ -3740,7 +3795,6 @@ function bindPage(main){
     save(); toast(t('saved')); render();
   });
   main.querySelectorAll('[data-reset-routine]').forEach(b=>b.addEventListener('click', ()=>{
-    if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='⚠️ ¿Seguro? Toca otra vez para volver a la original'; setTimeout(()=>{b.dataset.armed='';render();},4000); return; }
     S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDeleted=[]; S.routineDone={};
     routineEdit=false; save(); toast(rt('resetDone')); render();
   }));
@@ -4202,7 +4256,8 @@ rememberUser(currentUser);
   const start=PAGES.includes(h)?h:'inicio';
   if(S.settings.mode==='kid'&&start==='padres') page='inicio'; else page=start;
   navStack = page==='inicio'?['inicio']:['inicio',page];
-  try{ history.replaceState({okapizoPage:page,stack:navStack.slice()},'', '#'+page); }catch(e){}
+  try{ history.replaceState({okapizoPage:'inicio',stack:['inicio']},'','#inicio');
+       if(page!=='inicio') history.pushState({okapizoPage:page,stack:navStack.slice()},'','#'+page); }catch(e){}
   render();
 })();
 </script>
