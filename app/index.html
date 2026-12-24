@@ -8244,6 +8244,36 @@ function chatTime(ts){ try{ return new Date(ts).toLocaleTimeString([], {hour:'2-
 function chatTrustT(){const m={es:'Chat seguro y transparente: todo queda solo en este móvil, sin servidor. Nada se envía ni se publica sin tu toque. Comparte el código solo con quien confíes y revisa antes de compartir fotos o datos.',en:'Safe, transparent chat: everything stays only on this phone, with no server. Nothing is sent or published without your tap. Share the code only with people you trust and check before sharing photos or data.',pt:'Chat seguro e transparente: tudo fica só neste telemóvel, sem servidor. Nada se envia nem publica sem o teu toque. Partilha o código só com quem confias.',fr:'Chat sûr et transparent : tout reste sur ce téléphone, sans serveur. Rien n’est envoyé ni publié sans ton toucher. Partage le code seulement avec des personnes de confiance.',it:'Chat sicura e trasparente: tutto resta solo su questo telefono, senza server. Nulla viene inviato o pubblicato senza il tuo tocco. Condividi il codice solo con chi ti fidi.'};return m[L()]||m.es;}
 function chatTrustLinkT(){const m={es:'Términos',en:'Terms',pt:'Termos',fr:'Conditions',it:'Termini'};return m[L()]||m.es;}
 function chatTrustPrivT(){const m={es:'Privacidad',en:'Privacy',pt:'Privacidade',fr:'Confidentialité',it:'Privacy'};return m[L()]||m.es;}
+
+function chatShotT(){const m={es:{btn:'📸 Guardar captura del chat',saved:'Captura guardada 💛',empty:'Escribe algo primero y luego guarda la captura 💛'},en:{btn:'📸 Save chat screenshot',saved:'Screenshot saved 💛',empty:'Write something first, then save the screenshot 💛'},pt:{btn:'📸 Guardar captura do chat',saved:'Captura guardada 💛',empty:'Escreve algo primeiro e depois guarda a captura 💛'},fr:{btn:'📸 Enregistrer la capture du chat',saved:'Capture enregistrée 💛',empty:'Écris d’abord quelque chose, puis enregistre la capture 💛'},it:{btn:'📸 Salva screenshot della chat',saved:'Screenshot salvato 💛',empty:'Scrivi prima qualcosa, poi salva lo screenshot 💛'}};return m[L()]||m.es;}
+async function chatSaveScreenshot(){
+  const d=chatEnsureCodes(chatLoad()); const contact=d.contacts.find(c=>c.id===chatThread);
+  const msgs=(contact?(contact.msgs||[]):d.msgs).slice(-30);
+  if(!msgs.length){toast(chatShotT().empty);return;}
+  const W=900,pad=36,maxW=620,lh=34;
+  const cv=document.createElement('canvas'); const cx=cv.getContext('2d');
+  const wrap=(txt)=>{cx.font='600 27px Inter,system-ui,sans-serif';const words=String(txt||'').split(/\s+/);const lines=[];let cur='';words.forEach(w=>{const t=cur?cur+' '+w:w;if(cx.measureText(t).width>maxW-44&&cur){lines.push(cur);cur=w;}else cur=t;});if(cur)lines.push(cur);return lines.length?lines:[''];};
+  const items=msgs.map(m=>{const txt=m.text||(m.att?('📎 '+(m.att.name||'')):'');const lines=wrap(txt);const w=Math.min(maxW,Math.max(...lines.map(l=>cx.measureText(l).width))+44);return{m,lines,w,h:lines.length*lh+34};});
+  const H=150+items.reduce((a,i)=>a+i.h+18,0)+90;
+  cv.width=W;cv.height=H;
+  cx.fillStyle='#f7f3ea';cx.fillRect(0,0,W,H);
+  cx.fillStyle='#0b3556';cx.fillRect(0,0,W,118);
+  cx.fillStyle='#fff';cx.font='800 38px Inter,system-ui,sans-serif';cx.fillText('OKAPIZO',pad,58);
+  cx.font='500 25px Inter,system-ui,sans-serif';cx.fillStyle='#cfe3f5';cx.fillText(contact?contact.name:chatt().title,pad,96);
+  let y=142;
+  items.forEach(it=>{const me=it.m.who==='me';const x=me?W-pad-it.w:pad;
+    cx.fillStyle=me?'#dcecfb':'#ffffff';cx.strokeStyle='#e4dccb';cx.lineWidth=2;
+    cx.beginPath();cx.roundRect(x,y,it.w,it.h,22);cx.fill();cx.stroke();
+    cx.fillStyle='#173a56';cx.font='600 27px Inter,system-ui,sans-serif';
+    it.lines.forEach((l,i)=>cx.fillText(l,x+22,y+42+i*lh));
+    y+=it.h+18;});
+  cx.fillStyle='#6b7a89';cx.font='600 24px Inter,system-ui,sans-serif';cx.fillText('okapizo.com/app',pad,H-34);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(!blob)return;
+  const file=new File([blob],'okapizo-captura-chat.png',{type:'image/png'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({title:'OKAPIZO',files:[file]});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  chatAttDownload(blob,'okapizo-captura-chat.png');toast(chatShotT().saved);
+}
 function chatRender(){
   const ov=chatEnsure(), q=chatt(), d=chatEnsureCodes(chatLoad()), name=regName();
   const contact=d.contacts.find(c=>c.id===chatThread);
@@ -8264,6 +8294,7 @@ function chatRender(){
     const chipBtn=c=>'<button type="button" data-chatchip="'+esc(c)+'">'+esc(c)+'</button>';
     h+='<div class="chat-options" id="chatOptionsPanel">';
     h+='<div class="chat-trust" role="note">🛡️ '+esc(chatTrustT())+' <a href="terminos-app.html" target="_blank" rel="noopener">'+esc(chatTrustLinkT())+'</a> · <a href="privacidad-app.html" target="_blank" rel="noopener">'+esc(chatTrustPrivT())+'</a></div>';
+    h+='<button type="button" id="chatShotBtn" style="width:100%;margin:0 0 12px;padding:13px;border:1px solid #c9d9ea;border-radius:16px;background:#e8f0fe;color:#0b3b66;font:700 15px Inter,system-ui,sans-serif">'+esc(chatShotT().btn)+'</button>';
     let comBody=chatListHTML(d);
     if(contact)comBody+='<div class="chat-opt-grid" style="margin-top:10px"><button type="button" id="chatVideoStart">'+esc(videot().start)+'</button>'
       +'<button type="button" id="chatVideoShare">'+esc(videot().share)+'</button>'
@@ -8380,6 +8411,7 @@ function chatRender(){
   if(nameInp)nameInp.addEventListener('input',()=>{ chatInvNameKeep=chatInvName(); chatSyncInvite(); });
   const contactsBtn=document.getElementById('chatContactsBtn');
   if(contactsBtn)contactsBtn.addEventListener('click',chatPickContacts);
+  const shotBtn=document.getElementById('chatShotBtn'); if(shotBtn)shotBtn.addEventListener('click',chatSaveScreenshot);
   const contactsHead=document.getElementById('chatContactsHeadBtn');
   if(contactsHead)contactsHead.addEventListener('click',()=>{ chatOptionsOpen=true; optOpen['chat:com']=true; chatRender(); const p=document.getElementById('chatInvitePanel'); if(p){ p.classList.add('open'); chatSyncInvite(); p.scrollIntoView({block:'start',behavior:'smooth'}); } chatPickContacts(); });
   const openPicked=document.getElementById('chatOpenPickedBtn');
