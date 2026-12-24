@@ -2162,6 +2162,21 @@ body{background:#f6f5f1!important;font-family:Inter,system-ui,sans-serif!importa
 .chat-voice-grid button img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .chat-voice-grid button.on{background:#0b3556;color:#fff;border-color:#0b3556}
 @media(max-width:380px){.chat-bub{max-width:82%!important}.chat-form{gap:6px!important;padding-left:10px!important;padding-right:10px!important}.chat-form button{min-width:50px!important;min-height:52px!important}}
+/* v154: una sola caja Opciones clasificada, fuera botones sueltos */
+.chat-options-btn{background:#dcecfb!important;color:#0b3b66!important;font-weight:800!important}
+.chat-options{flex:0 1 auto;overflow-y:auto;width:100%;max-width:680px;margin:0 auto;padding:6px 14px 14px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+.chat-opt-sec{background:#fff;border:1px solid #ece7dd;border-radius:18px;padding:12px 14px;margin:10px 0}
+.chat-opt-sec>h3{margin:0 0 10px;font-size:15px;letter-spacing:.02em;color:#0b3b66}
+.chat-opt-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chat-opt-grid button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #e3e8ee;background:#fbfcfe;color:#33475c;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.chat-opt-grid button.on{background:#dcecfb;color:#0b3b66;border-color:#c4dcf5}
+.chat-opt-grid button:active{transform:scale(.98)}
+.chat-opt-sec .chat-invite{border:0;padding:12px 0 0;background:transparent}
+.chat-opt-sec .chat-voice-panel{padding:0!important}
+.chat-opt-sec .chat-status-panel{padding:12px 0 0;border:0;max-height:none}
+.chat-opt-sec .chat-attach-menu{padding:0!important;width:100%}
+.chat-opt-sec .chat-clear-btn{border:1px solid #f0d9d6;background:#fff7f6;color:#9c3a32}
+.chat-form{grid-template-columns:1fr auto!important}
 </style>
 </head>
 <body>
@@ -6358,8 +6373,15 @@ const CHAT_T={
  fr:{strip:'💬 Chat avec OKAPIZO',stripSub:'Ta fenêtre de chat individuel : écris-moi ou parle-moi et invite famille ou spécialistes.',title:'Chat avec OKAPIZO',status:n=>n?('Je t’écoute avec amour, '+n+' 💛'):'Je t’écoute avec amour 💛',invite:'👥 Inviter',close:'✕',ph:'Écris…',send:'➤',mic:'🎙️',typing:'OKAPIZO écrit…',hello:n=>n?('Bonjour, '+n+' ! 💛 Je suis OKAPIZO, ton ami et ton gardien. Voici notre chat individuel : écris-moi ou parle-moi à ta façon et je te réponds avec amour. De quoi as-tu besoin aujourd’hui ?'):'Bonjour ! 💛 Je suis OKAPIZO, ton ami et ton gardien. Voici notre chat individuel : écris-moi ou parle-moi à ta façon et je te réponds avec amour. De quoi as-tu besoin aujourd’hui ?',fallback:n=>n?('Je t’écoute avec tout mon amour, '+n+'. Dis-m’en un peu plus ou touche un dessin ci-dessous et je t’aide pas à pas 💛'):'Je t’écoute avec tout mon amour. Dis-m’en un peu plus ou touche un dessin ci-dessous et je t’aide pas à pas 💛',openGuide:'Je t’ouvre le guide pas à pas 💛',chips:['💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','🌿 Je veux du calme','🍎 Recettes pour mon enfant','🆘 Je suis en crise, aide-moi','Phrase du jour'],note:'Ce chat est gardé seulement sur cet appareil. Tu peux l’effacer quand tu veux.',clear:'Effacer la conversation',cleared:'Conversation effacée de cet appareil',clearTitle:'Effacer cette conversation ?',clearBody:'L’historique gardé sur cet appareil sera effacé. C’est irréversible.',clearConfirm:'Effacer',clearCancel:'Annuler',emptyTitle:'Conversation vide',emptySub:'Quand tu écriras ou parleras, cela apparaîtra ici.',invTitle:'Inviter famille ou spécialistes',invSub:'Choisis qui tu invites et partage l’invitation. En ouvrant le lien, cette personne entre dans OKAPIZO sur son téléphone et crée son profil.',family:'👨‍👩‍👧 Famille',specialist:'🩺 Spécialiste',namePh:'Prénom de la personne invitée (optionnel)',share:'📲 Partager l’invitation',copy:'🔗 Copier le lien',whats:'WhatsApp',mail:'✉️ E-mail',copied:'Invitation copiée 💛 Colle-la où tu veux.',invNote:'L’invitation ne contient aucune donnée sur ton enfant ni ton profil : seulement le lien de l’app. Chacun parle à OKAPIZO sur son téléphone ; pour vous parler, partagez par WhatsApp ou e-mail d’ici.',msgFam:n=>('Bonjour'+(n?' '+n:'')+' ! 💛 Je t’invite sur OKAPIZO, l’app gratuite de notre famille TEA : chat avec OKAPIZO, Ma voix avec pictogrammes, SOS, calme, routines et recettes. Ouvre-la ici et crée ton profil : '),msgEsp:n=>('Bonjour'+(n?' '+n:'')+' ! 💛 Je vous invite à découvrir OKAPIZO, l’app gratuite qui accompagne notre famille TEA : chat, Ma voix avec pictogrammes, SOS sensoriel, calme, routines, profil sensorial et recettes. Vous pouvez l’ouvrir ici : '),welcomeFam:'💛 Bienvenue sur OKAPIZO ! Ta famille t’a invité. Crée ton profil et OKAPIZO te saluera par ton prénom.',welcomeEsp:'💛 Bienvenue sur OKAPIZO ! Une famille TEA vous a invité à découvrir l’app. Créez votre profil et explorez Ma voix, SOS, calme et le profil sensorial.',contactNote:'Ce fil est votre espace sur ce téléphone. Écris le message et envoie-le par WhatsApp ou partage-le : OKAPIZO n’envoie rien sans ton toucher.',sendVia:'Envoyer ce message :',added:'Gardé dans tes chats 💛',delContact:'Retirer ce chat',roleFam:'Famille',roleEsp:'Spécialiste'},
  it:{strip:'💬 Chat con OKAPIZO',stripSub:'La tua finestra di chat individuale: scrivimi o parlami e invita familiari o specialisti.',title:'Chat con OKAPIZO',status:n=>n?('Ti ascolto con amore, '+n+' 💛'):'Ti ascolto con amore 💛',invite:'👥 Invita',close:'✕',ph:'Scrivi…',send:'➤',mic:'🎙️',typing:'OKAPIZO sta scrivendo…',hello:n=>n?('Ciao, '+n+'! 💛 Sono OKAPIZO, il tuo amico e guardiano. Questa è la nostra chat individuale: scrivimi o parlami a modo tuo e ti rispondo con amore. Di cosa hai bisogno oggi?'):'Ciao! 💛 Sono OKAPIZO, il tuo amico e guardiano. Questa è la nostra chat individuale: scrivimi o parlami a modo tuo e ti rispondo con amore. Di cosa hai bisogno oggi?',fallback:n=>n?('Ti ascolto con tutto il mio amore, '+n+'. Raccontami un po’ di più o tocca un disegno sotto e ti aiuto passo passo 💛'):'Ti ascolto con tutto il mio amore. Raccontami un po’ di più o tocca un disegno sotto e ti aiuto passo passo 💛',openGuide:'Ti apro la guida passo passo 💛',chips:['💧 Voglio acqua','🚽 Voglio andare in bagno','🌿 Voglio calma','🍎 Ricette per mio figlio','🆘 Sono in crisi, aiuto','Frase del giorno'],note:'Questa chat è salvata solo su questo dispositivo. Puoi cancellarla quando vuoi.',clear:'Cancella conversazione',cleared:'Conversazione cancellata da questo dispositivo',clearTitle:'Cancellare questa conversazione?',clearBody:'La cronologia salvata su questo dispositivo verrà cancellata. Non si può annullare.',clearConfirm:'Cancella',clearCancel:'Annulla',emptyTitle:'Conversazione vuota',emptySub:'Quando scriverai o parlerai, apparirà qui.',invTitle:'Invita familiari o specialisti',invSub:'Scegli chi inviti e condividi l’invito. Aprendo il link, quella persona entra in OKAPIZO sul suo telefono e crea il suo profilo.',family:'👨‍👩‍👧 Familiare',specialist:'🩺 Specialista',namePh:'Nome di chi inviti (opzionale)',share:'📲 Condividi invito',copy:'🔗 Copia link',whats:'WhatsApp',mail:'✉️ E-mail',copied:'Invito copiato 💛 Incollalo dove vuoi.',invNote:'L’invito non porta dati di tuo figlio né del tuo profilo: solo il link dell’app. Ognuno parla con OKAPIZO sul suo telefono; per parlarvi, condividete via WhatsApp o e-mail da qui.',msgFam:n=>('Ciao'+(n?' '+n:'')+'! 💛 Ti invito su OKAPIZO, l’app gratuita della nostra famiglia TEA: chat con OKAPIZO, La mia voce con pittogrammi, SOS, calma, routine e ricette. Aprila qui e crea il tuo profilo: '),msgEsp:n=>('Ciao'+(n?' '+n:'')+'! 💛 La invito a conoscere OKAPIZO, l’app gratuita che accompagna la nostra famiglia TEA: chat, La mia voce con pittogrammi, SOS sensoriale, calma, routine, profilo sensoriale e ricette. Può aprirla qui: '),welcomeFam:'💛 Benvenuto/a in OKAPIZO! La tua famiglia ti ha invitato. Crea il tuo profilo e OKAPIZO ti saluterà per nome.',welcomeEsp:'💛 Benvenuto/a in OKAPIZO! Una famiglia TEA l’ha invitata a conoscere l’app. Crei il suo profilo ed esplori La mia voce, SOS, calma e il profilo sensoriale.',contactNote:'Questo filo è il vostro spazio su questo telefono. Scrivi il messaggio e invialo via WhatsApp o condividilo: OKAPIZO non invia nulla senza il tuo tocco.',sendVia:'Invia questo messaggio:',added:'Salvato nelle tue chat 💛',delContact:'Rimuovi questa chat',roleFam:'Familiare',roleEsp:'Specialista'}
 };
+const CHAT_OPT_T={
+ es:{options:'Opciones',com:'Comunicación',quick:'Respuestas rápidas',sol:'Soluciones de OKAPIZO',voice:'Voz',attach:'Adjuntar',status:'Estados',del:'Borrar'},
+ en:{options:'Options',com:'Communication',quick:'Quick replies',sol:'OKAPIZO solutions',voice:'Voice',attach:'Attach',status:'Status',del:'Delete'},
+ pt:{options:'Opções',com:'Comunicação',quick:'Respostas rápidas',sol:'Soluções do OKAPIZO',voice:'Voz',attach:'Anexar',status:'Estados',del:'Apagar'},
+ fr:{options:'Options',com:'Communication',quick:'Réponses rapides',sol:'Solutions OKAPIZO',voice:'Voix',attach:'Joindre',status:'Statuts',del:'Effacer'},
+ it:{options:'Opzioni',com:'Comunicazione',quick:'Risposte rapide',sol:'Soluzioni OKAPIZO',voice:'Voce',attach:'Allega',status:'Stati',del:'Cancella'}};
+function chatoptt(){ return CHAT_OPT_T[L()]||CHAT_OPT_T.es; }
 function chatt(){ return CHAT_T[L()]||CHAT_T.es; }
-let chatThread='okapizo', chatInvRole='familia', chatOpenFlag=false, chatClearConfirm=false, chatVoiceOpen=false, chatAttachOpen=false;
+let chatThread='okapizo', chatInvRole='familia', chatOpenFlag=false, chatClearConfirm=false, chatVoiceOpen=false, chatAttachOpen=false, chatOptionsOpen=false;
 function chatKey(){ return 'okapizo:chat:'+(typeof currentUser!=='undefined'?currentUser:'familia'); }
 function chatLoad(){
   try{ const d=JSON.parse(store.get(chatKey())||'{}');
@@ -6575,19 +6597,25 @@ function chatRender(){
   const title=contact?contact.name:q.title;
   const status=contact?(chatRoleLabel(contact.role)+' · OKAPIZO 💛'):q.status(name);
   const msgs=contact?(contact.msgs||[]):d.msgs;
+  const ot=chatoptt();
   let h='<div class="chat-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
     +'<div class="who"><b>'+esc(title)+'</b><small>'+esc(status)+'</small></div>'
-    +'<button type="button" id="chatInviteBtn">'+esc(q.invite)+'</button>'
+    +'<button type="button" class="chat-options-btn" id="chatOptionsBtn" aria-expanded="'+chatOptionsOpen+'" aria-haspopup="true">☰ '+esc(ot.options)+'</button>'
     +'<button type="button" id="chatCloseBtn" aria-label="'+esc(q.close)+'">'+esc(q.close)+'</button></div>';
-  h+='<div class="chat-tabs" role="tablist"><button type="button" data-chatthread="okapizo" class="'+(chatThread==='okapizo'?'on':'')+'">💛 OKAPIZO</button>'
-    +d.contacts.map(c=>'<button type="button" data-chatthread="'+esc(c.id)+'" class="'+(chatThread===c.id?'on':'')+'">'+chatRoleIcon(c.role)+esc(c.name)+'</button>').join('')
-    +'<button type="button" id="chatStatusBtn" aria-expanded="'+chatStatusOpen+'">'+esc(statust().btn)+'</button>'
-    +'<button type="button" id="chatAddBtn">＋ '+esc(q.invite.replace('👥 ',''))+'</button></div>';
-  h+='<div class="chat-toolbar"><button type="button" class="chat-voice-btn" id="chatVoiceBtn" aria-expanded="'+chatVoiceOpen+'">🎙 '+esc(voicet().title.replace('OKAPIZO','').trim())+': '+esc(voiceLabel(okapizoVoice()))+'</button><button type="button" class="chat-clear-btn" id="chatClearBtn"'+(msgs.length?'':' disabled')+' aria-label="'+esc(q.clear)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'+esc(q.clear)+'</button></div>';
-  if(chatVoiceOpen)h+='<div class="chat-voice-panel"><h3>'+esc(voicet().title)+'</h3><div class="chat-voice-grid">'
-    +OKAPIZO_VOICES.map(x=>'<button type="button" data-chat-voice="'+x+'" aria-pressed="'+(okapizoVoice()===x)+'" class="'+(okapizoVoice()===x?'on':'')+'">'+avatarImgHTML(x,'')+esc(voiceLabel(x))+(okapizoVoice()===x?' ✓':'')+'</button>').join('')
-    +'</div>'+humanVoiceToggleHTML('humanVoiceAlwaysChat')+responseModeHTML()+voiceExampleBtnHTML()+'</div>';
-  if(chatStatusOpen)h+=statusPanelHTML();
+  if(chatOptionsOpen){
+    const quickIdx=[0,1,2,4,5];
+    const quick=(q.chips||[]).filter((c,ix)=>quickIdx.includes(ix));
+    const sol=(q.chips||[]).filter((c,ix)=>!quickIdx.includes(ix));
+    const chipBtn=c=>'<button type="button" data-chatchip="'+esc(c)+'">'+esc(c)+'</button>';
+    h+='<div class="chat-options" id="chatOptionsPanel">';
+    h+='<section class="chat-opt-sec"><h3>'+esc(ot.com)+'</h3><div class="chat-opt-grid">'
+      +'<button type="button" data-chatthread="okapizo" class="'+(chatThread==='okapizo'?'on':'')+'">💛 OKAPIZO</button>'
+      +d.contacts.map(c=>'<button type="button" data-chatthread="'+esc(c.id)+'" class="'+(chatThread===c.id?'on':'')+'">'+chatRoleIcon(c.role)+esc(c.name)+'</button>').join('')
+      +'<button type="button" id="chatInviteBtn">'+esc(q.invite)+'</button>';
+    if(contact)h+='<button type="button" id="chatVideoStart">'+esc(videot().start)+'</button>'
+      +'<button type="button" id="chatVideoShare">'+esc(videot().share)+'</button>'
+      +'<button type="button" id="chatVideoMeet">'+esc(videot().meet)+'</button>';
+    h+='</div>';
   h+='<div class="chat-invite" id="chatInvitePanel"><h3>'+esc(q.invTitle)+'</h3><p>'+esc(q.invSub)+'</p>'
     +'<div class="chat-role"><button type="button" data-chatrole="familia" class="'+(chatInvRole==='familia'?'on':'')+'">'+esc(q.family)+'</button>'
     +'<button type="button" data-chatrole="especialista" class="'+(chatInvRole==='especialista'?'on':'')+'">'+esc(q.specialist)+'</button>'
@@ -6605,10 +6633,20 @@ function chatRender(){
     +'<button type="button" id="chatInvVideoShare">'+esc(videot().share)+'</button>'
     +'<button type="button" id="chatInvVideoCopy">'+esc(videot().copy)+'</button>'
     +'<button type="button" id="chatInvVideoMeet">'+esc(videot().meet)+'</button></div>'
-    +'<p style="margin:12px 0 0">'+esc(videot().note)+'</p></div></div>';
-  if(contact)h+='<div class="chat-video-bar"><button type="button" class="main" id="chatVideoStart">'+esc(videot().start)+'</button>'
-    +'<button type="button" id="chatVideoShare">'+esc(videot().share)+'</button>'
-    +'<button type="button" id="chatVideoMeet">'+esc(videot().meet)+'</button></div>';
+    +'<p style="margin:12px 0 0">'+esc(videot().note)+'</p></div></div></section>';
+    h+='<section class="chat-opt-sec"><h3>'+esc(ot.quick)+'</h3><div class="chat-opt-grid">'+quick.map(chipBtn).join('')+'</div></section>';
+    if(sol.length)h+='<section class="chat-opt-sec"><h3>'+esc(ot.sol)+'</h3><div class="chat-opt-grid">'+sol.map(chipBtn).join('')+'</div></section>';
+    h+='<section class="chat-opt-sec"><h3>'+esc(ot.voice)+'</h3><div class="chat-voice-panel"><div class="chat-voice-grid">'
+      +OKAPIZO_VOICES.map(x=>'<button type="button" data-chat-voice="'+x+'" aria-pressed="'+(okapizoVoice()===x)+'" class="'+(okapizoVoice()===x?'on':'')+'">'+avatarImgHTML(x,'')+esc(voiceLabel(x))+(okapizoVoice()===x?' ✓':'')+'</button>').join('')
+      +'</div>'+humanVoiceToggleHTML('humanVoiceAlwaysChat')+responseModeHTML()+voiceExampleBtnHTML()+'</div></section>';
+    const at=chatAttT(); const opt=(k,icon,label)=>'<button type="button" data-attach-opt="'+k+'"><span aria-hidden="true">'+icon+'</span> '+esc(label)+'</button>';
+    h+='<section class="chat-opt-sec"><h3>'+esc(ot.attach)+'</h3><div class="chat-attach-menu" id="chatAttachMenu" role="menu" aria-label="'+esc(at.attach)+'">'
+      +opt('camera','📷',at.camera)+opt('gallery','🖼️',at.gallery)+opt('files','📎',at.files)+opt('video','🎥',at.videoOpt)+opt('avatar','🧑‍🎨',at.avatarOpt)+'</div></section>';
+    h+='<section class="chat-opt-sec"><h3>'+esc(ot.status)+'</h3><div class="chat-opt-grid"><button type="button" id="chatStatusBtn" aria-expanded="'+chatStatusOpen+'">'+esc(statust().btn)+'</button></div>'
+      +(chatStatusOpen?statusPanelHTML():'')+'</section>';
+    h+='<section class="chat-opt-sec"><h3>'+esc(ot.del)+'</h3><div class="chat-opt-grid"><button type="button" class="chat-clear-btn" id="chatClearBtn"'+(msgs.length?'':' disabled')+' aria-label="'+esc(q.clear)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'+esc(q.clear)+'</button></div></section>';
+    h+='</div>';
+  }
   h+='<div class="chat-msgs" id="chatMsgs">';
   if(!msgs.length)h+='<div class="chat-empty"><b>'+esc(q.emptyTitle)+'</b><p>'+esc(contact?q.contactNote:q.emptySub)+'</p></div>';
   const meAva=(typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-superheroe.webp';
@@ -6628,11 +6666,8 @@ function chatRender(){
     return '<div class="chat-row '+(m.who==='me'?'me':'ok')+'">'+(m.who==='me'?'':'<img class="chat-ava" src="'+esc(ava)+'" alt="">')+'<div class="chat-bub '+(m.who==='me'?'me':'ok')+'">'+inner+'</div>'+(m.who==='me'?'<img class="chat-ava" src="'+esc(ava)+'" alt="">':'')+'</div>';
   }).join('');
   h+='</div>';
-  if(chatAttachOpen){ const at=chatAttT(); const opt=(k,icon,label)=>'<button type="button" data-attach-opt="'+k+'"><span aria-hidden="true">'+icon+'</span>'+esc(label)+'</button>';
-    h+='<div class="chat-attach-menu" id="chatAttachMenu" role="menu" aria-label="'+esc(at.attach)+'">'
-      +opt('camera','📷',at.camera)+opt('gallery','🖼️',at.gallery)+opt('files','📎',at.files)+opt('video','🎥',at.videoOpt)+opt('avatar','🧑‍🎨',at.avatarOpt)+'</div>'; }
-  h+='<form class="chat-form" id="chatForm"><button type="button" class="attachbtn" id="chatAttachBtn" aria-expanded="'+chatAttachOpen+'" aria-haspopup="menu" aria-label="'+esc(chatAttT().attach)+'" title="'+esc(chatAttT().attach)+'">＋</button><input type="file" id="chatFileInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" hidden aria-label="'+esc(chatAttT().attach)+'">'
-    +'<img class="chat-myava" src="'+esc(avatarSrc(chatRole()))+'" alt="" aria-hidden="true"><div class="chat-inputwrap"><input id="chatInput" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="'+esc(q.ph)+'" aria-label="'+esc(q.ph)+'"><button type="button" class="micbtn" id="chatMicBtn" aria-label="'+esc(q.mic)+'" title="'+esc(q.mic)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button></div>'
+  h+='<form class="chat-form" id="chatForm"><input type="file" id="chatFileInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" hidden aria-label="'+esc(chatAttT().attach)+'">'
+    +'<div class="chat-inputwrap"><input id="chatInput" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="'+esc(q.ph)+'" aria-label="'+esc(q.ph)+'"><button type="button" class="micbtn" id="chatMicBtn" aria-label="'+esc(q.mic)+'" title="'+esc(q.mic)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button></div>'
     +'<button type="submit" aria-label="'+esc(q.send)+'">'+esc(q.send)+'</button></form>';
   h+='<div class="chat-note">'+esc(q.note)+' '+esc(chatAttT().limit)+'</div>';
   h+=sharePanelHTML();
@@ -6642,14 +6677,16 @@ function chatRender(){
   document.getElementById('chatCloseBtn').addEventListener('click',closeChat);
   const invPanel=document.getElementById('chatInvitePanel');
   const toggleInvite=()=>{ invPanel.classList.toggle('open'); chatSyncInvite(); };
-  document.getElementById('chatInviteBtn').addEventListener('click',toggleInvite);
-  document.getElementById('chatAddBtn').addEventListener('click',()=>{ invPanel.classList.add('open'); chatSyncInvite(); const n=document.getElementById('chatInvName'); if(n)n.focus(); });
-  ov.querySelectorAll('[data-chatthread]').forEach(b=>b.addEventListener('click',()=>{ chatThread=b.dataset.chatthread; chatClearConfirm=false; chatRender(); }));
+  const optBtn=document.getElementById('chatOptionsBtn');
+  if(optBtn)optBtn.addEventListener('click',()=>{ chatOptionsOpen=!chatOptionsOpen; if(!chatOptionsOpen){chatStatusOpen=false;} chatRender(); });
+  const invBtn=document.getElementById('chatInviteBtn');
+  if(invBtn)invBtn.addEventListener('click',()=>{ toggleInvite(); const n=document.getElementById('chatInvName'); if(n&&invPanel.classList.contains('open'))n.focus(); });
+  ov.querySelectorAll('[data-chatthread]').forEach(b=>b.addEventListener('click',()=>{ chatThread=b.dataset.chatthread; chatClearConfirm=false; chatOptionsOpen=false; chatStatusOpen=false; chatRender(); }));
   ov.querySelectorAll('[data-chatrole]').forEach(b=>b.addEventListener('click',()=>{ chatInvRole=b.dataset.chatrole; const keep=chatInvName(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); const n=document.getElementById('chatInvName'); if(n)n.value=keep; chatSyncInvite(); }));
   const nameInp=document.getElementById('chatInvName');
   if(nameInp)nameInp.addEventListener('input',chatSyncInvite);
-  document.getElementById('chatInvShare').addEventListener('click',chatShareInvite);
-  document.getElementById('chatInvCopy').addEventListener('click',async()=>{ const ok=await copyShareText(chatInviteText(chatInvRole,chatInvName())); toast(ok?q.copied:chatInviteLink(chatInvRole)); chatRememberContact(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); });
+  const invShare=document.getElementById('chatInvShare'); if(invShare)invShare.addEventListener('click',chatShareInvite);
+  const invCopy=document.getElementById('chatInvCopy'); if(invCopy)invCopy.addEventListener('click',async()=>{ const ok=await copyShareText(chatInviteText(chatInvRole,chatInvName())); toast(ok?q.copied:chatInviteLink(chatInvRole)); chatRememberContact(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); });
   const bindVideo=(id,fn)=>{ const el=document.getElementById(id); if(el)el.addEventListener('click',fn); };
   bindVideo('chatVideoStart',()=>window.open(chatVideoLink(contact),'_blank','noopener'));
   bindVideo('chatVideoShare',()=>chatShareVideo(contact));
@@ -6660,7 +6697,7 @@ function chatRender(){
   bindVideo('chatInvVideoMeet',()=>window.open('https://meet.google.com/new','_blank','noopener'));
   const whats=document.getElementById('chatInvWhats');
   if(whats)whats.addEventListener('click',()=>{ chatRememberContact(); setTimeout(()=>{ chatRender(); },300); });
-  ov.querySelectorAll('[data-chatchip]').forEach(b=>b.addEventListener('click',()=>chatSend(b.dataset.chatchip.replace(/^\S+\s/,''))));
+  ov.querySelectorAll('[data-chatchip]').forEach(b=>b.addEventListener('click',()=>{ chatOptionsOpen=false; chatSend(b.dataset.chatchip.replace(/^[^A-Za-zÀ-ÿ0-9]+\s*/,'')); }));
   const voiceBtn=document.getElementById('chatVoiceBtn');
   if(voiceBtn)voiceBtn.addEventListener('click',()=>{chatVoiceOpen=!chatVoiceOpen;chatRender();});
   ov.querySelectorAll('[data-chat-voice]').forEach(b=>b.addEventListener('click',()=>{setOkapizoVoice(b.dataset.chatVoice,{announce:true});toast(voicet().saved);chatRender();}));
@@ -6691,7 +6728,7 @@ function chatRender(){
     const dd=chatLoad();
     if(contact){ const cc=dd.contacts.find(c=>c.id===contact.id); if(cc){chatDeleteAttachments(cc.msgs);cc.msgs=[];} }
     else {chatDeleteAttachments(dd.msgs);dd.msgs=[];}
-    chatClearConfirm=false; chatSave(dd); toast(q.cleared); chatRender();
+    chatClearConfirm=false; chatOptionsOpen=false; chatSave(dd); toast(q.cleared); chatRender();
   });
   document.getElementById('chatForm').addEventListener('submit',e=>{
     e.preventDefault();
@@ -6700,11 +6737,10 @@ function chatRender(){
     if(v)chatSend(v);
   });
   document.getElementById('chatMicBtn').addEventListener('click',chatDictate);
-  const attBtn=document.getElementById('chatAttachBtn'),attInp=document.getElementById('chatFileInput');
-  if(attBtn)attBtn.addEventListener('click',()=>{chatAttachOpen=!chatAttachOpen;chatRender();});
+  const attInp=document.getElementById('chatFileInput');
   ov.querySelectorAll('[data-attach-opt]').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.attachOpt;
-    if(k==='avatar'){ chatAttachOpen=false; closeChat(); avatarOpen=true; go('inicio');
+    if(k==='avatar'){ chatAttachOpen=false; chatOptionsOpen=false; closeChat(); avatarOpen=true; go('inicio');
       setTimeout(()=>{ const bx=document.getElementById('avatarBox'); if(bx){ bx.open=true; bx.scrollIntoView({block:'center',behavior:'smooth'}); } if(typeof loadCurrentAvatarDraft==='function')loadCurrentAvatarDraft(); },120);
       return; }
     if(!attInp)return;
@@ -6713,9 +6749,8 @@ function chatRender(){
     else if(k==='gallery'){ attInp.accept='image/*'; }
     else if(k==='video'){ attInp.accept='video/*'; }
     else { attInp.accept='.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,application/*,text/*'; }
-    chatAttachOpen=false;
+    chatAttachOpen=false; chatOptionsOpen=false;
     const menu=document.getElementById('chatAttachMenu'); if(menu)menu.remove();
-    if(attBtn)attBtn.setAttribute('aria-expanded','false');
     attInp.click();
   }));
   if(attInp)attInp.addEventListener('change',()=>{const f=attInp.files&&attInp.files[0];attInp.value='';if(f)chatAttachFile(f);});
@@ -6771,7 +6806,7 @@ async function chatShareInvite(){
   chatRender();
 }
 function openChat(thread){
-  chatClearConfirm=false;
+  chatClearConfirm=false; chatOptionsOpen=false; chatStatusOpen=false;
   if(thread)chatThread=thread;
   const d=chatLoad();
   if(!d.msgs.length){
@@ -6791,7 +6826,7 @@ function openChat(thread){
   const inp=document.getElementById('chatInput'); if(inp&&window.innerWidth>700)inp.focus();
 }
 function closeChat(){
-  chatClearConfirm=false;
+  chatClearConfirm=false; chatOptionsOpen=false; chatStatusOpen=false;
   chatOpenFlag=false;
   const ov=document.getElementById('chatOverlay'); if(ov)ov.classList.remove('open');
 }
