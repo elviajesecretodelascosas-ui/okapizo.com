@@ -224,6 +224,13 @@ details.more>summary{background:#fff!important;border:1px solid var(--line)!impo
 footer{background:var(--deep)!important;color:#bcd2e6!important;text-align:left!important;padding:36px 20px!important}
 footer a{color:#fff!important}
 @media(max-width:430px){.shop{grid-template-columns:1fr 1fr!important}.product{padding:12px!important}}
+</style><style id="ok-final">
+button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
+button:active,a:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #e9a820!important;outline-offset:2px}
+::selection{background:#f7d774;color:#0b3556}
+details.more>summary{display:flex;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="screen hero"> <p aria-label="Idiomas"><button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button><button onclick="setLang('pt')">PT</button><button onclick="setLang('fr')">FR</button><button onclick="setLang('it')">IT</button></p>
@@ -320,8 +327,7 @@ document.querySelectorAll('.product h3').forEach(h=>{if(/Taza|Pegatinas|Póster|
 });
 if(location.hash){var t=document.querySelector(location.hash); if(t){var d=t.closest('details.more'); if(d){d.open=true;}}}
 </script>
-</body>
-</body></html>
+
 
 
 
@@ -349,6 +355,7 @@ setTimeout(fix,800);
 </script>
 
 <style>
+#tienda,#tienda .shop,#tienda article{position:static!important}details.more>summary{cursor:pointer;scroll-margin-top:12px}
 #okCartBtn{position:static!important;display:inline-block;margin:6px auto 2px;background:var(--deep,#0b3556);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(11,53,86,.22);cursor:pointer}
 #okCartPanel{position:static!important;width:min(100%,560px);margin:12px auto 4px;background:#fff;color:#223;border:1px solid rgba(11,53,86,.12);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(11,53,86,.10);font-family:Inter,sans-serif;text-align:left}
 #okCartPanel h2{margin:0 0 6px;font-size:22px}
@@ -433,3 +440,23 @@ function init(){var t=document.getElementById('tienda');var shop=t?t.querySelect
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<script>
+/* Link #tienda: abre el acordeon y lleva a su cabecera (nada fijo) */
+(function(){
+function abrirTienda(){
+ var t=document.getElementById('tienda'); if(!t) return;
+ var d=t.closest('details.more'); if(!d) return;
+ d.open=true;
+ var sum=d.querySelector('summary');
+ setTimeout(function(){ (sum||d).scrollIntoView({block:'start'}); },60);
+}
+if(location.hash==='#tienda'){
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',abrirTienda);else abrirTienda();
+ setTimeout(abrirTienda,700);
+}
+window.addEventListener('hashchange',function(){ if(location.hash==='#tienda')abrirTienda(); });
+document.querySelectorAll('a[href="#tienda"]').forEach(function(a){a.addEventListener('click',function(){setTimeout(abrirTienda,0);});});
+})();
+</script>
+</body>
+</html>
