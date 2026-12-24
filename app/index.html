@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --gold:#d9a441; --gold-soft:#f7c948; --gold-pale:#fff3d6; --cream:#fff8e7;
@@ -23,11 +23,11 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  font-family:Inter,sans-serif;
   background:linear-gradient(180deg,#fdf6e0 0%,#fdf1d3 55%,#fdf6e0 100%);
   color:var(--ink); font-size:18px; line-height:1.45; min-height:100vh;
 }
-button{font-family:inherit;cursor:pointer}
+button{font-family:Inter,sans-serif;cursor:pointer}
 h1,h2,h3{text-align:center;color:var(--blue-deep);margin:.4em 0}
 h2{font-size:1.55rem} h3{font-size:1.2rem}
 p{margin:.5em 0}
@@ -207,7 +207,7 @@ section.page.on{display:block}
 .hiddenstep{opacity:.75}
 input,select,textarea{
   width:100%;border:2px solid var(--line);border-radius:14px;padding:13px;font-size:1.05rem;
-  font-family:inherit;background:#fffdf8;color:var(--ink);margin:5px 0 12px;
+  font-family:Inter,sans-serif;background:#fffdf8;color:var(--ink);margin:5px 0 12px;
 }
 label{font-weight:700;color:var(--blue-deep)}
 /* Crisis */
@@ -430,7 +430,7 @@ body.bigtext{font-size:23px;line-height:1.65}
 body.bigtext nav.bottom button{font-size:1rem}
 
 /* Tipografía redondeada, suave y tranquila */
-body{font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:.012em}
+body{font-family:Inter,sans-serif;letter-spacing:.012em}
 h1,h2,h3,.tapme,.phrase .txt{font-weight:800;letter-spacing:.005em}
 button{letter-spacing:.012em}
 .bigbtn,.tile,.pic,.mvbtn{font-weight:800}
@@ -591,24 +591,24 @@ nav.bottom button:nth-child(4).on{background:linear-gradient(180deg,#f4f0fb,#e9e
 .drawer nav button:nth-child(5) svg{color:#b57f14}
 
 /* Tipografía aprobada: sistema, sistema en Letra grande */
-body{font-family:"Segoe UI",system-ui,sans-serif}
-body.bigtext{font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:.02em}
-body.bigtext button,body.bigtext input,body.bigtext select,body.bigtext textarea{font-family:inherit}
-body.bigtext h1,body.bigtext h2,body.bigtext h3{font-family:sans-serif;font-weight:700}
+body{font-family:Inter,sans-serif}
+body.bigtext{font-family:Inter,sans-serif;letter-spacing:.02em}
+body.bigtext button,body.bigtext input,body.bigtext select,body.bigtext textarea{font-family:Inter,sans-serif}
+body.bigtext h1,body.bigtext h2,body.bigtext h3{font-family:Inter,sans-serif;font-weight:700}
 
 /* Títulos: sistema Bold */
-h1,h2,h3,.tapme,.phrase .txt,.mvq2,.grouphead h3,.learn-head{font-family:"Segoe UI",system-ui,sans-serif;font-weight:800}
-body.bigtext h1,body.bigtext h2,body.bigtext h3,body.bigtext .tapme,body.bigtext .learn-head{font-family:sans-serif;font-weight:700}
+h1,h2,h3,.tapme,.phrase .txt,.mvq2,.grouphead h3,.learn-head{font-family:Inter,sans-serif;font-weight:800}
+body.bigtext h1,body.bigtext h2,body.bigtext h3,body.bigtext .tapme,body.bigtext .learn-head{font-family:Inter,sans-serif;font-weight:700}
 
 /* Pictogramas OKAPIZO: acción grande, fondo suave, categoría y palabra clara */
 .pic{color:#123a5c;min-height:150px}
 .pic .emo{background:#ffffff;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(18,58,92,.14);width:80px;height:80px;font-size:2.7rem}
-.picword{font-family:sans-serif;font-weight:800;font-size:1.22rem;line-height:1.25;color:#123a5c;overflow-wrap:break-word}
+.picword{font-family:Inter,sans-serif;font-weight:800;font-size:1.22rem;line-height:1.25;color:#123a5c;overflow-wrap:break-word}
 .piccat{max-width:100%;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#435c73;background:rgba(255,255,255,.78);border-radius:999px;padding:4px 8px}
 #homePicGrid .pic{min-height:118px}
 #homePicGrid .pic .emo{width:62px;height:62px;font-size:2.1rem}
 #homePicGrid .picword{font-size:1.02rem}
-body.bigtext .picword{font-family:sans-serif;font-weight:700}
+body.bigtext .picword{font-family:Inter,sans-serif;font-weight:700}
 /* SOS grande, dorado cálido y con corazón: ayuda sin alarma */
 .sosbtn{background:linear-gradient(135deg,#f7c948,#e0aa35);color:#4a3200;min-height:104px;font-size:1.65rem;box-shadow:0 12px 28px rgba(201,151,47,.34);border:2.5px solid #c9972f}
 .sosbtn span{color:#6b4a00;font-size:1.05rem}
@@ -828,7 +828,7 @@ section.page>h2{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
 .topbar .brand{gap:12px}
 .topbar .brand img{width:60px;height:60px;border:3.5px solid #e9bc55;box-shadow:0 8px 20px rgba(201,151,47,.35)}
 .wordmark{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
-.topbar .brand b{font-family:system-ui,sans-serif;font-weight:800;font-size:1.62rem;line-height:1;letter-spacing:.055em;white-space:nowrap;text-shadow:0 2px 0 rgba(233,188,85,.25)}
+.topbar .brand b{font-family:Inter,sans-serif;font-weight:800;font-size:1.62rem;line-height:1;letter-spacing:.055em;white-space:nowrap;text-shadow:0 2px 0 rgba(233,188,85,.25)}
 .wm-blue{color:#123a5c}
 .wm-gold{background:linear-gradient(180deg,#f0b35c,#c9972f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wm-inf{color:#c9972f;font-size:.62em;font-weight:800;vertical-align:super;margin-left:2px;letter-spacing:0}
@@ -1005,13 +1005,13 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .recipe-steps{margin:8px 0 12px;padding-left:1.5em;display:grid;gap:8px}
 .recipe-steps li{font-size:1.14rem;line-height:1.55;color:#243447}
 .recipe-steps li::marker{color:#c9972f;font-weight:800}
-.food-recipes summary{font-family:system-ui,sans-serif;letter-spacing:.01em}
+.food-recipes summary{font-family:Inter,sans-serif;letter-spacing:.01em}
 .food-recipes,.food-recipe{scroll-margin-top:96px}
 .food-recipe{background:#fffefa;border:1.5px solid #ecd9a8;border-radius:18px;padding:6px 14px 14px;margin:12px 0}
 .food-recipe details{border:0!important;background:transparent!important;padding:0!important;margin:0!important}
 .food-recipe .recipe-listen{width:100%;min-height:60px;font-size:1.18rem;margin-top:10px}
 /* Recetas: letra de sistema grande y tranquila, contraste suave, sin negrita dura */
-.food-recipes{font-family:system-ui,sans-serif;color:#3d4f61}
+.food-recipes{font-family:Inter,sans-serif;color:#3d4f61}
 .food-recipes h3{font-weight:800;color:#33536e;letter-spacing:.01em}
 .food-recipes p,.food-recipes li{font-weight:500;color:#3d4f61;line-height:1.65}
 .food-recipes summary{font-weight:700!important;color:#33536e}
@@ -1041,7 +1041,7 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 @media(max-width:380px){.learn-tools{grid-template-columns:1fr}.learn-tools .bigbtn{min-height:62px}}
 
 /* Evaluación paso a paso + Padres por caminos claros */
-.eval-card{scroll-margin-top:96px;font-family:system-ui,sans-serif}
+.eval-card{scroll-margin-top:96px;font-family:Inter,sans-serif}
 .eval-area{display:inline-block;background:#eef6fd;border:1.5px solid #bcd9ef;color:#24567d;border-radius:999px;padding:5px 14px;font-weight:800}
 .eval-q{background:linear-gradient(160deg,#fff8e8,#fffefa 65%);border:2px solid #ecd9a8;border-left:7px solid #e9bc55;border-radius:24px;padding:20px 18px;margin:14px 0;box-shadow:0 8px 20px rgba(150,110,30,.10)}
 .eval-q p{font-size:1.28rem;line-height:1.5;font-weight:700;color:#2c4257;margin:0 0 16px}
@@ -1174,7 +1174,7 @@ main{padding-top:6px}
 <style id="okapizo-tipografia-meta">
 /* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
    Pesos: texto 400, énfasis 600, títulos y acciones 700 (800 solo marca/SOS). Tracking cerrado en títulos. */
-html,body,button,input,select,textarea,h1,h2,h3,h4,.btn{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important}
+html,body,button,input,select,textarea,h1,h2,h3,h4,.btn{font-family:Inter,sans-serif}
 body{font-weight:400;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto}
 h1,h2{font-weight:700!important;letter-spacing:-.022em!important;line-height:1.15}
 h3,h4{font-weight:700!important;letter-spacing:-.018em!important;line-height:1.25}
@@ -1242,10 +1242,10 @@ nav.bottom button.on{background:#fdf3dc!important;color:var(--ok-deep)!important
 <style id="okapizo-typography-elite">
 /* Tipografia elite: una sola familia, Inter. Escala modular, tracking cerrado. */
 :root{--font-text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-display:"Inter",system-ui,sans-serif}
-html,body,button,input,select,textarea,.btn{font-family:var(--font-text)!important}
+html,body,button,input,select,textarea,.btn{font-family:Inter,sans-serif}
 body{font-size:17px!important;line-height:1.6!important;font-weight:400;letter-spacing:-.011em!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11";font-variant-numeric:tabular-nums}
 p{font-size:1.0625rem;line-height:1.6;letter-spacing:-.011em;text-wrap:pretty}
-h1,h2,h3,h4,.hero .frase,.tapme,.wordmark,.topbar .brand b,.hero h1,.marca,details.more>summary,.learn-head,.grouphead h3{font-family:var(--font-display)!important;text-wrap:balance}
+h1,h2,h3,h4,.hero .frase,.tapme,.wordmark,.topbar .brand b,.hero h1,.marca,details.more>summary,.learn-head,.grouphead h3{font-family:Inter,sans-serif;text-wrap:balance}
 h1{font-size:clamp(2.5rem,9vw,3.5rem)!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-.035em!important}
 h2{font-size:clamp(1.75rem,6vw,2.25rem)!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.028em!important}
 h3{font-size:1.375rem!important;line-height:1.3!important;font-weight:700!important;letter-spacing:-.02em!important}
@@ -1264,7 +1264,7 @@ small,figcaption,footer{font-size:.875rem;line-height:1.55;letter-spacing:-.006e
 .page-inicio .sosbtn span{font-size:.9375rem!important;font-weight:500!important;line-height:1.45!important}
 .page-inicio .primary-actions .bigbtn{font-size:1.25rem!important;font-weight:700!important;letter-spacing:-.018em!important}
 .page-inicio .primary-actions .bigbtn small{font-size:.9375rem!important;font-weight:500!important;line-height:1.4!important}
-.picword{font-family:var(--font-text)!important;font-size:1.125rem!important;font-weight:600!important;letter-spacing:-.015em!important;line-height:1.3!important}
+.picword{font-family:Inter,sans-serif;font-size:1.125rem!important;font-weight:600!important;letter-spacing:-.015em!important;line-height:1.3!important}
 .piccat{font-size:.75rem!important;font-weight:700!important;letter-spacing:.08em!important}
 #bottomNav button{font-size:.8125rem!important;font-weight:600!important;letter-spacing:-.008em!important}
 details.more>summary{font-size:1.125rem!important;font-weight:700!important;letter-spacing:-.018em!important;line-height:1.3!important}
@@ -1275,12 +1275,85 @@ body.bigtext{font-size:19px!important;letter-spacing:0!important}
 body.bigtext p{font-size:1.1875rem;line-height:1.65}
 body.bigtext h1,body.bigtext h2,body.bigtext h3{letter-spacing:-.015em!important}
 </style>
-</head>
+<style id="ok-elite-comercial">@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/inter-400.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/inter-500.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/inter-600.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/inter-700.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url('../fonts/inter-800.woff2') format('woff2')}
+:root{--ink:#0b1f33;--muted:#5b6b7c;--deep:#082f52;--blue:#0b5fff;--gold:#f5b301;--bg:#f6f7f9;--card:#fff;--line:#e2e8f0;--green:#177245;--greenbg:#e8f5ee;--radius:20px}
+*{font-family:Inter,sans-serif!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:17px!important;line-height:1.55!important;letter-spacing:-.011em!important;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{color:var(--ink)!important;letter-spacing:-.03em!important;text-wrap:balance}
+p{color:var(--muted)}
+button,.btn{letter-spacing:-.01em!important;background-image:none!important}
+button:active,.btn:active{transform:scale(.985)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+main#main{max-width:560px;margin:0 auto;padding:20px 20px 112px!important}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px!important;background:rgba(255,255,255,.94)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+.topbar .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.topbar .brand img{width:40px!important;height:40px!important;border-radius:50%!important;object-fit:cover;border:2px solid var(--gold)!important}
+.wordmark b{font-size:19px!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--ink)!important;text-shadow:none!important}
+.wm-blue,.wm-gold{color:var(--ink)!important;background:none!important;-webkit-text-fill-color:var(--ink)!important}
+.wm-inf svg{width:26px;height:14px;vertical-align:2px}
+.wordmark small{display:block;font-size:12px!important;font-weight:600!important;color:var(--muted)!important;letter-spacing:.02em!important;text-transform:none!important}
+.iconbtn,.btn-calm{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important;min-height:42px!important;padding:8px 12px!important;font-weight:600!important;box-shadow:none!important}
+.page-inicio .hero{display:grid!important;grid-template-columns:1fr 88px;column-gap:16px;align-items:center;text-align:left!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 20px!important;margin:0!important;color:var(--ink)!important;overflow:visible!important}
+.page-inicio .avatarwrap{grid-column:2;grid-row:1/3;display:block!important}
+.page-inicio .avatar{width:88px!important;height:88px!important;filter:none!important}
+.page-inicio .avatar img{width:88px;height:88px;object-fit:cover;border-radius:50%!important;border:3px solid var(--gold)!important}
+.avatar .ear,.avatar .lid,.avatar .mouth,.avatar .sparkle,.avatar .paw{display:none!important}
+.page-inicio .tapme{grid-column:1;text-align:left!important;color:var(--ink)!important;font-size:28px!important;font-weight:800!important;line-height:1.15!important;margin:0!important}
+.page-inicio .powerphrase{grid-column:1;text-align:left!important;color:var(--muted)!important;font-size:17px!important;font-weight:500!important;line-height:1.45!important;margin:8px 0 0!important;max-width:none!important}
+.page-inicio .homesub{display:none!important}
+.sosbtn{display:block;width:100%;text-align:left!important;background:var(--gold)!important;color:var(--ink)!important;border:0!important;border-radius:var(--radius)!important;padding:20px!important;min-height:0!important;font-size:24px!important;font-weight:800!important;letter-spacing:-.025em!important;box-shadow:none!important;margin:0 0 12px!important}
+.sosbtn span{display:block;font-size:15px!important;font-weight:500!important;line-height:1.45!important;color:#5c4300!important;margin-top:4px!important}
+.primary-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px!important}
+.primary-actions .bigbtn{min-height:132px!important;border-radius:var(--radius)!important;border:0!important;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-end!important;text-align:left!important;padding:18px!important;font-size:21px!important;font-weight:800!important;letter-spacing:-.025em!important;gap:4px!important;box-shadow:none!important}
+.primary-actions .bigbtn small{font-size:14px!important;font-weight:500!important;line-height:1.4!important;opacity:.85}
+.mivozbtn{background:var(--blue)!important;color:#fff!important}
+.page-inicio .calmbtn,.calmbtn{background:var(--greenbg)!important;color:var(--ink)!important}
+.calmbtn small{color:var(--muted)!important;opacity:1!important}
+.mivozfaces{display:flex;margin-bottom:auto}
+.mivozfaces img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.mivozfaces img+img{margin-left:-12px}
+.calmbtn svg{width:44px;height:44px;margin-bottom:auto}
+.home-voice{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;margin:0 0 12px!important}
+.home-voice button{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent!important;color:var(--muted)!important;border:0!important;border-radius:12px!important;padding:8px!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important;min-height:48px!important}
+.home-voice button.on{background:var(--bg)!important;color:var(--ink)!important}
+.home-voice .parentimg,.voicebtn .parentimg{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.card,.today-card,.voicecard{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:none!important;padding:20px!important;margin:0 0 12px!important;text-align:left!important}
+.card h3,.today-head h3{font-size:19px!important;font-weight:700!important;margin:0 0 8px!important}
+.card p{font-size:16px!important;line-height:1.55!important}
+input,select,textarea{background:#fff!important;border:1px solid var(--line)!important;border-radius:14px!important;color:var(--ink)!important;padding:14px 16px!important;font-size:17px!important;box-shadow:none!important}
+.bigbtn{background:var(--blue)!important;color:#fff!important;border:0!important;border-radius:14px!important;min-height:56px!important;padding:14px 18px!important;font-size:17px!important;font-weight:700!important;box-shadow:none!important}
+.bigbtn.gold{background:var(--gold)!important;color:var(--ink)!important}
+.bigbtn.soft{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.grid2{gap:12px!important}
+.catchips{display:flex!important;flex-wrap:wrap;gap:8px;margin:16px 0!important}
+.catchip{display:inline-flex!important;align-items:center;gap:8px;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:8px 14px 8px 8px!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important;min-height:44px!important}
+.catchip.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.caticon{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center}
+.caticon svg{width:28px;height:28px}
+.pic,.mvbtn{background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:none!important;padding:18px 12px!important;display:flex!important;flex-direction:column;align-items:center;gap:10px!important}
+.pic .emo,.mvbtn .emo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:24px;background:color-mix(in srgb,var(--pc,#0b5fff) 12%,#fff)}
+.pic .emo svg,.mvbtn .emo svg{width:56px;height:56px}
+.pic .parentpic img,.mvbtn .parentpic img{width:72px;height:72px;border-radius:24px;object-fit:cover}
+.picword{font-size:17px!important;font-weight:600!important;color:var(--ink)!important;line-height:1.3!important}
+.piccat{display:none!important}
+.phrase,.built{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important}
+.drawer{background:#fff!important;box-shadow:0 24px 60px rgba(11,31,51,.18)!important}
+.drawer .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+#bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex!important;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(14px);border-top:1px solid var(--line)!important;box-shadow:none!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important}
+#bottomNav button{flex:1 1 0;min-width:0;background:transparent!important;border:0!important;border-radius:12px!important;color:var(--muted)!important;font-size:11px!important;font-weight:600!important;padding:6px 1px!important;display:flex!important;flex-direction:column;align-items:center;gap:3px!important;box-shadow:none!important;min-height:52px!important}
+#bottomNav button .emo svg{width:24px;height:24px}
+#bottomNav button.on,#bottomNav button[aria-current="page"]{color:var(--blue)!important;background:#eaf1ff!important}
+.learn-head,.grouphead,.pagehead{text-align:left!important}
+details,summary{box-shadow:none!important}
+@media(max-width:380px){main#main{padding-left:16px;padding-right:16px}.page-inicio .tapme{font-size:25px!important}}
+</style></head>
 <body>
 <header class="topbar">
   <button class="iconbtn" id="menuBtn" aria-label="Menú">☰</button>
   <div class="brand">
-    <img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">
+    <img src="okapizo-avatar-cara.webp" alt="OKAPIZO">
     <div class="wordmark"><b id="brandTitle" aria-label="OKAPIZO"><span class="wm-blue">OKAPI</span><span class="wm-gold">ZO</span><span class="wm-inf" aria-hidden="true"><svg viewBox="0 0 72 36"><defs><linearGradient id="infg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a441"/><stop offset=".5" stop-color="#f2cd7e"/><stop offset="1" stop-color="#c9972f"/></linearGradient></defs><path d="M20 6c9 0 23 24 32 24 7 0 12-5.4 12-12S59 6 52 6C43 6 29 30 20 30 13 30 8 24.6 8 18S13 6 20 6z" fill="none" stroke="url(#infg)" stroke-width="3.6" stroke-linecap="round"/></svg></span></b><small id="brandSection">Inicio</small></div>
   </div>
   <button class="btn-calm" id="calmQuick" aria-label="Calma">≋ <span data-i18n="calm">Calma</span></button>
@@ -1289,7 +1362,7 @@ body.bigtext h1,body.bigtext h2,body.bigtext h3{letter-spacing:-.015em!important
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menú">
   <div class="who">
-    <img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">
+    <img src="okapizo-avatar-cara.webp" alt="OKAPIZO">
     <h3 id="drawerHello">¡Hola, familia bonita!</h3>
     <p class="muted" id="drawerUser"></p>
   </div>
@@ -1772,7 +1845,7 @@ function musicCardHTML(){
 /* ================= Avatar del borrador, animado ================= */
 function avatarHTML(){
   return '<div class="avatarwrap"><div class="avatar" id="avatar" role="button" tabindex="0" aria-label="OKAPIZO">'
-    + '<img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO, el okapi detective">'
+    + '<img src="okapizo-avatar-cara.webp" alt="OKAPIZO, el okapi detective">'
     + '<span class="ear l"></span><span class="ear r"></span>'
     + '<span class="lid l"></span><span class="lid r"></span><span class="mouth"></span>'
     + '<span class="sparkle" style="left:12%;top:10%">✦</span><span class="sparkle" style="right:10%;top:22%;animation-delay:1.2s">✦</span>'
@@ -1834,7 +1907,7 @@ function mivozQuickHTML(){
 }
 function pageMivoz(){
   const T2=mvt();
-  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
+  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="kidseg"><button data-mvvoice="nina" aria-pressed="'+(S.mivozVoice!=='nino')+'" class="'+(S.mivozVoice!=='nino'?'on':'')+'"><img class="kidimg" src="nina-okapizo.webp" alt="">'+esc(T2.girl)+(S.mivozVoice!=='nino'?' ✓':'')+'</button>'
     +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'"><img class="kidimg" src="nino-okapizo.webp" alt="">'+esc(T2.boy)+(S.mivozVoice==='nino'?' ✓':'')+'</button></div>'
@@ -2418,7 +2491,7 @@ function onboardHTML(){
   return '<div class="card onboard">'+obFormHTML()+'</div>';
 }
 function okEmptyHTML(msg){
-  return '<div class="okempty"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><p>'+esc(msg)+'</p></div>';
+  return '<div class="okempty"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><p>'+esc(msg)+'</p></div>';
 }
 function proSummaryText(){
   const q=vt(), p=S.profile, plan=S.crisisPlan||{};
@@ -2554,7 +2627,7 @@ function pageHablar(){
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : okEmptyHTML(vt().emptyFav);
-  return '<section class="page on page-hablar"><div class="talk-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h2>'+esc(t('talkTitle'))+'</h2><p>'+esc(t('talkSub'))+'</p></div></div>'
+  return '<section class="page on page-hablar"><div class="talk-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(t('talkTitle'))+'</h2><p>'+esc(t('talkSub'))+'</p></div></div>'
     + searchBoxHTML('picSearch') + catChipsHTML()
     + '<div class="built" id="built">'+esc(builtPhrase.join(' '))+'</div>'
     + '<div class="grid2"><button class="bigbtn" id="sayBuilt">'+esc(t('sayPhrase'))+'</button>'
@@ -3324,7 +3397,7 @@ function foodHeroT(){ return FOOD_HERO_T[L()]||FOOD_HERO_T.es; }
 function foodCardHTML(){
   const F=foodt(), H=foodHeroT();
   return '<div class="card food-card food-hero" id="foodCard">'
-    +'<div class="food-hero-head"><span class="food-avatar"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"></span>'
+    +'<div class="food-hero-head"><span class="food-avatar"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"></span>'
     +'<div><h3>'+esc(F.title)+'</h3><p class="food-tag">'+esc(H.tag)+'</p></div></div>'
     +'<div class="food-points">'
     +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'<button class="bigbtn gold food-point-listen" data-clip="comida:1">'+esc(t('listen'))+'</button></p>'
@@ -3994,7 +4067,7 @@ function importBackup(file){
 
 
 function guardHeadHTML(cls,title,sub){
-  return '<div class="guard-head '+cls+'"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h2>'+esc(title)+'</h2>'
+  return '<div class="guard-head '+cls+'"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(title)+'</h2>'
     + (sub?'<p>'+esc(sub)+'</p>':'') + '</div></div>';
 }
 function stageIcon(k){
