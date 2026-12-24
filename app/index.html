@@ -4364,6 +4364,7 @@ function foodCardHTML(){
     +'<summary class="food-open">'+esc(H.open)+'</summary>'
     +'<p>'+esc(F.intro)+'</p><button class="bigbtn gold" data-clip="comida:4">'+esc(t('listen'))+'</button><div class="warn">⚠️ '+esc(F.warn)+'</div>'
     +foodSensHTML()
+    +needsHTML('food')
     +foodSectionHTML(F.why,F.whyItems,6)
     +foodSectionHTML(F.steps,F.stepsItems,7)
     +foodSectionHTML(F.chain,F.chainItems,8)
@@ -4791,15 +4792,184 @@ function sensGuideHTML(){
     + sensp().sit.map(x=>'<p style="margin:8px 0"><b>'+esc(x[0])+'</b> — '+esc(x[1])+'</p>').join('')
     + '</details>';
 }
+
+/* ===== Lo que OKAPIZO ya sabe: aprende de perfil sensorial, observaciones y comida =====
+   Solo lee datos que los padres registraron en este dispositivo. No diagnostica,
+   no envía nada a ningún servidor y cada registro se puede borrar. */
+const NEEDS_T={
+ es:{title:n=>'🧠 Lo que OKAPIZO ya sabe'+(n?' de '+n:''),sub:'Con lo que registráis en casa, OKAPIZO aprende qué necesita y os lo devuelve en claro. Cuanto más registréis, mejor le entiende.',
+  empty:'Todavía estoy conociéndole. Completad su perfil sensorial, registrad una observación al día y anotad sus comidas seguras: aquí aparecerá lo que necesita, lo que le ayuda y su siguiente paso suave.',
+  needs:'💛 Lo que necesita',helps:'🌿 Lo que ya le ha ayudado',moments:'🕐 Momentos que se repiten',safe:'🍎 Comidas seguras',tried:'👀 Ya ha probado',no:'🙈 Hoy rechaza',
+  bestTex:'Textura que mejor acepta',hardTex:'Textura que hoy le cuesta',next:'🌱 Siguiente paso suave',
+  nextProfile:'Completar su perfil sensorial en Padres: 8 sentidos, a vuestro ritmo y con pausa.',
+  nextSafe:'Anotar 3 comidas seguras en «Comer con calma»: su plato seguro siempre presente.',
+  nextBridge:t=>'Probar una receta puente de textura «'+t+'», al lado de su plato seguro y sin obligación.',
+  nextDiary:'Registrar 7 días de observación: momento, qué pasó y qué ayudó. Ahí se ven los patrones.',
+  privacy:'🔒 Todo esto vive solo en este dispositivo, dentro de su perfil local. Nada se envía a ningún servidor; podéis borrar cada alimento u observación cuando queráis, y todo junto en Padres → Datos.',
+  known:(a,b,c)=>'Aprendido de '+a+' perfil(es) sensorial(es), '+b+' observación(es) y '+c+' alimento(s) registrados por la familia.',
+  quickMoment:'Momento rápido:',quickHelped:'Qué ayudó (toca y se escribe):',
+  momentsChips:['Desayuno','Comida','Colegio','Baño','Vestirse','Salir de casa','Dormir','Ruido fuerte'],
+  helpedChips:['Auriculares','Rincón tranquilo','Abrazo fuerte','Pausa de movimiento','Avisar antes con pictograma','Bajar luz y ruido','Su comida segura','Tiempo sin prisa'],
+  delObs:'Borrar observación'},
+ en:{title:n=>'🧠 What OKAPIZO already knows'+(n?' about '+n:''),sub:'From what you log at home, OKAPIZO learns what they need and gives it back clearly. The more you log, the better it understands them.',
+  empty:'I am still getting to know them. Complete their sensory profile, log one observation a day and note their safe foods: what they need, what helps and their next gentle step will appear here.',
+  needs:'💛 What they need',helps:'🌿 What has already helped',moments:'🕐 Repeating moments',safe:'🍎 Safe foods',tried:'👀 Already tasted',no:'🙈 Refuses today',
+  bestTex:'Texture they accept best',hardTex:'Texture that is hard today',next:'🌱 Next gentle step',
+  nextProfile:'Complete their sensory profile in Parents: 8 senses, at your pace, with pause.',
+  nextSafe:'Note 3 safe foods in “Calm Eating”: their safe plate always present.',
+  nextBridge:t=>'Try a bridge recipe with “'+t+'” texture, beside their safe plate and with no obligation.',
+  nextDiary:'Log 7 days of observations: moment, what happened and what helped. Patterns show there.',
+  privacy:'🔒 All of this lives only on this device, inside their local profile. Nothing is sent to any server; you can delete each food or observation whenever you want, and everything together in Parents → Data.',
+  known:(a,b,c)=>'Learned from '+a+' sensory profile(s), '+b+' observation(s) and '+c+' food(s) logged by the family.',
+  quickMoment:'Quick moment:',quickHelped:'What helped (tap to fill):',
+  momentsChips:['Breakfast','Lunch','School','Bath','Getting dressed','Leaving home','Bedtime','Loud noise'],
+  helpedChips:['Headphones','Quiet corner','Tight hug','Movement break','Warn first with a picture','Lower light and noise','Their safe food','Unhurried time'],
+  delObs:'Delete observation'},
+ pt:{title:n=>'🧠 O que o OKAPIZO já sabe'+(n?' sobre '+n:''),sub:'Com o que registam em casa, o OKAPIZO aprende o que ele precisa e devolve em claro. Quanto mais registarem, melhor o entende.',
+  empty:'Ainda estou a conhecê-lo. Completem o perfil sensorial, registem uma observação por dia e anotem as comidas seguras: aqui aparece o que precisa, o que ajuda e o próximo passo suave.',
+  needs:'💛 O que precisa',helps:'🌿 O que já ajudou',moments:'🕐 Momentos que se repetem',safe:'🍎 Comidas seguras',tried:'👀 Já provou',no:'🙈 Hoje recusa',
+  bestTex:'Textura que aceita melhor',hardTex:'Textura que hoje custa',next:'🌱 Próximo passo suave',
+  nextProfile:'Completar o perfil sensorial em Pais: 8 sentidos, ao vosso ritmo e com pausa.',
+  nextSafe:'Anotar 3 comidas seguras em «Comer com calma»: o prato seguro sempre presente.',
+  nextBridge:t=>'Provar uma receita ponte de textura «'+t+'», ao lado do prato seguro e sem obrigação.',
+  nextDiary:'Registar 7 dias de observação: momento, o que aconteceu e o que ajudou. Aí veem-se os padrões.',
+  privacy:'🔒 Tudo isto vive só neste dispositivo, dentro do perfil local. Nada é enviado para servidor nenhum; podem apagar cada alimento ou observação quando quiserem, e tudo junto em Pais → Dados.',
+  known:(a,b,c)=>'Aprendido de '+a+' perfil(is) sensorial(is), '+b+' observação(ões) e '+c+' alimento(s) registados pela família.',
+  quickMoment:'Momento rápido:',quickHelped:'O que ajudou (toca e escreve):',
+  momentsChips:['Pequeno-almoço','Almoço','Escola','Banho','Vestir','Sair de casa','Dormir','Ruído forte'],
+  helpedChips:['Auscultadores','Cantinho tranquilo','Abraço forte','Pausa de movimento','Avisar antes com pictograma','Baixar luz e ruído','A comida segura dele','Tempo sem pressa'],
+  delObs:'Apagar observação'},
+ fr:{title:n=>'🧠 Ce qu’OKAPIZO sait déjà'+(n?' de '+n:''),sub:'Avec ce que vous notez à la maison, OKAPIZO apprend ce dont il a besoin et vous le rend en clair. Plus vous notez, mieux il le comprend.',
+  empty:'Je suis encore en train de le connaître. Complétez son profil sensoriel, notez une observation par jour et ses aliments sûrs : ce dont il a besoin, ce qui aide et son prochain pas doux apparaîtront ici.',
+  needs:'💛 Ce dont il a besoin',helps:'🌿 Ce qui a déjà aidé',moments:'🕐 Moments qui se répètent',safe:'🍎 Aliments sûrs',tried:'👀 Déjà goûté',no:'🙈 Refuse aujourd’hui',
+  bestTex:'Texture qu’il accepte le mieux',hardTex:'Texture difficile aujourd’hui',next:'🌱 Prochain pas doux',
+  nextProfile:'Compléter son profil sensoriel dans Parents : 8 sens, à votre rythme, avec pause.',
+  nextSafe:'Noter 3 aliments sûrs dans « Manger calmement » : son assiette sûre toujours présente.',
+  nextBridge:t=>'Essayer une recette pont de texture « '+t+' », à côté de son assiette sûre et sans obligation.',
+  nextDiary:'Noter 7 jours d’observation : moment, ce qui s’est passé et ce qui a aidé. Les schémas s’y voient.',
+  privacy:'🔒 Tout ceci vit uniquement sur cet appareil, dans son profil local. Rien n’est envoyé à un serveur ; vous pouvez effacer chaque aliment ou observation quand vous voulez, et tout ensemble dans Parents → Données.',
+  known:(a,b,c)=>'Appris de '+a+' profil(s) sensoriel(s), '+b+' observation(s) et '+c+' aliment(s) notés par la famille.',
+  quickMoment:'Moment rapide :',quickHelped:'Ce qui a aidé (touche pour remplir) :',
+  momentsChips:['Petit-déjeuner','Repas','École','Bain','S’habiller','Sortir de la maison','Coucher','Bruit fort'],
+  helpedChips:['Casque','Coin tranquille','Câlin serré','Pause mouvement','Prévenir avec un pictogramme','Baisser lumière et bruit','Son aliment sûr','Temps sans hâte'],
+  delObs:'Effacer l’observation'},
+ it:{title:n=>'🧠 Cosa sa già OKAPIZO'+(n?' di '+n:''),sub:'Con ciò che registrate a casa, OKAPIZO impara cosa gli serve e ve lo restituisce in chiaro. Più registrate, meglio lo capisce.',
+  empty:'Lo sto ancora conoscendo. Completate il profilo sensoriale, registrate un’osservazione al giorno e i suoi cibi sicuri: qui apparirà cosa gli serve, cosa aiuta e il prossimo passo dolce.',
+  needs:'💛 Cosa gli serve',helps:'🌿 Cosa ha già aiutato',moments:'🕐 Momenti che si ripetono',safe:'🍎 Cibi sicuri',tried:'👀 Ha già assaggiato',no:'🙈 Oggi rifiuta',
+  bestTex:'Consistenza che accetta meglio',hardTex:'Consistenza difficile oggi',next:'🌱 Prossimo passo dolce',
+  nextProfile:'Completare il profilo sensoriale in Genitori: 8 sensi, al vostro ritmo e con pausa.',
+  nextSafe:'Annotare 3 cibi sicuri in «Mangiare con calma»: il piatto sicuro sempre presente.',
+  nextBridge:t=>'Provare una ricetta ponte di consistenza «'+t+'», accanto al piatto sicuro e senza obbligo.',
+  nextDiary:'Registrare 7 giorni di osservazione: momento, cosa è successo e cosa ha aiutato. Lì si vedono i pattern.',
+  privacy:'🔒 Tutto questo vive solo su questo dispositivo, nel suo profilo locale. Nulla viene inviato a un server; potete cancellare ogni alimento o osservazione quando volete, e tutto insieme in Genitori → Dati.',
+  known:(a,b,c)=>'Imparato da '+a+' profilo/i sensoriale/i, '+b+' osservazione/i e '+c+' alimento/i registrati dalla famiglia.',
+  quickMoment:'Momento rapido:',quickHelped:'Cosa ha aiutato (tocca e si scrive):',
+  momentsChips:['Colazione','Pranzo','Scuola','Bagno','Vestirsi','Uscire di casa','Dormire','Rumore forte'],
+  helpedChips:['Cuffie','Angolo tranquillo','Abbraccio forte','Pausa di movimento','Avvisare prima con pittogramma','Abbassare luce e rumore','Il suo cibo sicuro','Tempo senza fretta'],
+  delObs:'Cancella osservazione'}};
+function needst(){ return NEEDS_T[L()]||NEEDS_T.es; }
+function needsName(){ return ((S.profile&&S.profile.childName)||(S.profile&&S.profile.name)||'').trim(); }
+function needsData(){
+  const profs=Array.isArray(S.sensoryProfiles)?S.sensoryProfiles:[];
+  const diary=Array.isArray(S.sensoryDiary)?S.sensoryDiary:[];
+  const foods=Array.isArray(S.foodLog)?S.foodLog:[];
+  const prof=profs.length?profs[profs.length-1]:null;
+  const sensory=[];
+  if(prof&&Array.isArray(prof.bySense)){
+    prof.bySense.forEach((c,si)=>{
+      const label=sensLabel(c), m=(prof.meta||[])[si]||{};
+      const impact=(typeof m.impact==='number')?m.impact:0;
+      if(label!=='balanced'||impact>=1) sensory.push({si:si,label:label,impact:impact,need:sensAdv(si)[0]});
+    });
+    sensory.sort((a,b)=>b.impact-a.impact);
+  }
+  const helpedMap={};
+  diary.forEach(e=>{
+    const h=(e.helped||'').trim(); if(!h) return;
+    const k=h.toLowerCase();
+    if(!helpedMap[k]) helpedMap[k]={text:h,sense:e.sense,count:0};
+    helpedMap[k].count++;
+  });
+  const helped=Object.values(helpedMap).sort((a,b)=>b.count-a.count).slice(0,3);
+  const momentMap={};
+  diary.forEach(e=>{ const m=(e.moment||'').trim(); if(m) momentMap[m]=(momentMap[m]||0)+1; });
+  const moments=Object.keys(momentMap).filter(m=>momentMap[m]>=2)
+    .sort((a,b)=>momentMap[b]-momentMap[a]).slice(0,3)
+    .map(m=>({moment:m,count:momentMap[m]}));
+  const latestFood={};
+  foods.forEach(e=>{ const k=(e.name||'').trim().toLowerCase(); if(k) latestFood[k]=e; });
+  const foodList=Object.values(latestFood);
+  const byStatus=st=>foodList.filter(e=>e.status===st).map(e=>e.name);
+  const texStats={};
+  foodList.forEach(e=>{
+    if(!e.texture) return;
+    if(!texStats[e.texture]) texStats[e.texture]={ok:0,tried:0,no:0};
+    if(texStats[e.texture][e.status]!==undefined) texStats[e.texture][e.status]++;
+  });
+  let bestTexture=null,bestScore=0,hardTexture=null,hardScore=0;
+  Object.keys(texStats).forEach(tx=>{
+    const st=texStats[tx], score=st.ok*2+st.tried-st.no;
+    if(st.ok+st.tried>0&&score>bestScore){ bestScore=score; bestTexture=tx; }
+    if(st.no>st.ok&&st.no>hardScore){ hardScore=st.no; hardTexture=tx; }
+  });
+  const safe=byStatus('ok'), tried=byStatus('tried'), no=byStatus('no');
+  let next='diary';
+  if(!prof) next='profile'; else if(safe.length<3) next='safe';
+  else if(bestTexture) next='bridge';
+  return {profiles:profs.length,diary:diary.length,foods:foods.length,
+    sensory:sensory.slice(0,3),helped:helped,moments:moments,
+    safe:safe,tried:tried,no:no,bestTexture:bestTexture,hardTexture:hardTexture,
+    texStats:texStats,next:next,
+    known:profs.length+diary.length+foods.length};
+}
+function needsHTML(mode){
+  const q=needst(), X=senst(), F=foodt(), d=needsData(), name=needsName();
+  let h='<div class="card" id="needsCard" style="scroll-margin-top:96px;border-top:6px solid var(--ok-gold,#d9a441)"><h3>'+esc(q.title(name))+'</h3><p>'+esc(q.sub)+'</p>';
+  if(!d.known){ h+='<p>'+esc(q.empty)+'</p>'; }
+  else{
+    h+='<p class="muted center" style="font-weight:700">'+esc(q.known(d.profiles,d.diary,d.foods))+'</p>';
+    if(mode!=='food'&&d.sensory.length){
+      h+='<p style="font-weight:800;margin:14px 0 4px">'+esc(q.needs)+'</p>'
+        +d.sensory.map(x=>'<div class="logitem">'+SENS_ICONS[x.si]+' <b>'+esc(X.senses[x.si])+':</b> '+esc(X[x.label]||'')
+          +'<br><span class="muted">'+esc(x.need)+'</span></div>').join('');
+    }
+    if(mode!=='food'&&d.helped.length){
+      h+='<p style="font-weight:800;margin:14px 0 4px">'+esc(q.helps)+'</p>'
+        +d.helped.map(x=>'<div class="logitem">'+(SENS_ICONS[x.sense]||'💛')+' '+esc(x.text)+(x.count>1?' <b>×'+x.count+'</b>':'')+'</div>').join('');
+    }
+    if(mode!=='food'&&d.moments.length){
+      h+='<p style="font-weight:800;margin:14px 0 4px">'+esc(q.moments)+'</p><p>'
+        +d.moments.map(x=>esc(x.moment)+' ×'+x.count).join(' · ')+'</p>';
+    }
+    if(d.safe.length||d.tried.length||d.no.length){
+      h+='<p style="font-weight:800;margin:14px 0 4px">'+esc(q.safe)+'</p><p>'+esc(d.safe.join(', ')||'—')+'</p>';
+      if(d.tried.length) h+='<p><b>'+esc(q.tried)+':</b> '+esc(d.tried.join(', '))+'</p>';
+      if(d.no.length) h+='<p><b>'+esc(q.no)+':</b> '+esc(d.no.join(', '))+'</p>';
+      if(d.bestTexture) h+='<p>💛 <b>'+esc(q.bestTex)+':</b> '+esc(F.textures[d.bestTexture]||d.bestTexture)+'</p>';
+      if(d.hardTexture&&d.hardTexture!==d.bestTexture) h+='<p>🌿 <b>'+esc(q.hardTex)+':</b> '+esc(F.textures[d.hardTexture]||d.hardTexture)+'</p>';
+    }
+    const nextTx=d.next==='profile'?q.nextProfile:(d.next==='safe'?q.nextSafe:(d.next==='bridge'?q.nextBridge(F.textures[d.bestTexture]||d.bestTexture):q.nextDiary));
+    h+='<p style="font-weight:800;margin:14px 0 4px">'+esc(q.next)+'</p><p>'+esc(nextTx)+'</p>';
+  }
+  h+='<p class="muted">'+esc(q.privacy)+'</p></div>';
+  return h;
+}
+
 function sensDiaryHTML(){
   const g=sensg(), X=senst();
   const items=S.sensoryDiary.slice().reverse().slice(0,7)
-    .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(e.moment||'')+' · '+esc(X.senses[e.sense]||'')+'<br>'+esc(e.what||'')+(e.helped?'<br>💛 '+esc(e.helped):'')+'</div>').join('');
+    .map(e=>{ const idx=S.sensoryDiary.indexOf(e);
+      return '<div class="logitem"><b>'+esc(e.date)+'</b> · '+esc(e.moment||'')+' · '+esc(X.senses[e.sense]||'')+'<br>'+esc(e.what||'')+(e.helped?'<br>💛 '+esc(e.helped):'')
+      +' <button class="lvlbtn" data-sddel="'+idx+'" aria-label="'+esc(needst().delObs)+'">✕</button></div>'; }).join('');
   return '<details style="margin:12px 0"><summary style="font-weight:800;cursor:pointer;padding:10px 0">'+esc(g.diary)+' ('+S.sensoryDiary.length+')</summary>'
     + '<label>'+esc(g.moment)+'</label><input id="sdMoment" placeholder="'+esc(g.moment)+'">'
+    + '<p class="muted" style="margin:8px 0 4px">'+esc(needst().quickMoment)+'</p><div class="lvlrow">'
+    + needst().momentsChips.map(c=>'<button type="button" class="lvlbtn" data-sdmoment="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
     + '<label>'+esc(X.title)+'</label><select id="sdSense">'+X.senses.map((sn,si)=>'<option value="'+si+'">'+SENS_ICONS[si]+' '+esc(sn)+'</option>').join('')+'</select>'
     + '<label>'+esc(g.what)+'</label><textarea id="sdWhat" rows="2"></textarea>'
     + '<label>'+esc(g.helped)+'</label><textarea id="sdHelped" rows="2"></textarea>'
+    + '<p class="muted" style="margin:8px 0 4px">'+esc(needst().quickHelped)+'</p><div class="lvlrow">'
+    + needst().helpedChips.map(c=>'<button type="button" class="lvlbtn" data-sdhelped="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
     + '<button class="bigbtn gold" id="sdAdd">'+esc(g.add)+'</button>'
     + (items||'<p class="muted">'+esc(g.empty)+'</p>')+'</details>';
 }
@@ -5089,6 +5259,7 @@ function pagePadres(){
     + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>')
     + subPath('acompPath2','eval',acompOpen[2],evalHTML())
     + subPath('acompPath3','sens',acompOpen[3],sensHTML())
+    + needsHTML()
     + subPath('acompPath4','summary',acompOpen[4],proSummaryHTML());
   const idioma = '<div class="card"><h3>'+esc(t('language'))+'</h3><div class="langrow" id="langRow2">'
     + LANGS.map(l=>'<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('')+'</div></div>'
@@ -5126,6 +5297,7 @@ function privacyHTML(){
     + 'Solo si tocas «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto; la frase no se guarda en la app y siempre puedes escribirla.</p>'
     + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>'
     + '<p>Avatares desde fotos: si la familia elige una foto de madre, padre, niña o niño, la app la acomoda y crea el avatar solo en este dispositivo. La foto no se sube a ningún servidor, no se comparte y puedes quitarla cuando quieras en «Avatares de la familia». Solo entrará en un respaldo si tú decides exportarlo.</p>'
+    + '<p>Perfil sensorial y comidas: lo que los padres registran (perfil sensorial, observaciones y alimentos seguros, probados o rechazados) se guarda solo en este dispositivo, dentro del perfil local de cada usuario. OKAPIZO lo resume en «Lo que OKAPIZO ya sabe» para acompañar mejor; no se envía a ningún servidor, no diagnostica y cada alimento u observación se puede borrar. Solo entrará en un respaldo si la familia decide exportarlo.</p>'
     + '<p>OKAPIZO aprende contigo solo en este dispositivo: guarda conteos de páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges, para sugerirte lo que más te gusta. Nada sale del dispositivo, no aprende de SOS, dolor ni ayuda, y puedes pausarlo o borrar lo aprendido en Inicio.</p>';
 }
 
@@ -5726,6 +5898,12 @@ function bindPage(main){
     S.sensoryDiary.push({date:new Date().toLocaleString(), moment:moment.trim(), sense:sense, what:what.trim(), helped:helped.trim()});
     save(); toast(sensg().added); render();
   });
+  main.querySelectorAll('[data-sdmoment]').forEach(b=>b.addEventListener('click', ()=>{
+    const el=document.getElementById('sdMoment'); if(el){ el.value=b.dataset.sdmoment; el.focus(); } }));
+  main.querySelectorAll('[data-sdhelped]').forEach(b=>b.addEventListener('click', ()=>{
+    const el=document.getElementById('sdHelped'); if(el){ el.value=b.dataset.sdhelped; el.focus(); } }));
+  main.querySelectorAll('[data-sddel]').forEach(b=>b.addEventListener('click', ()=>{
+    S.sensoryDiary.splice(+b.dataset.sddel,1); save(); parentsOpen[1]=true; acompOpen[3]=true; render(); }));
   on('redoSens','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; S.sensoryDraft=null; save(); sensMsg=''; render(); });
 
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
