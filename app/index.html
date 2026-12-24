@@ -1535,6 +1535,37 @@ main{padding-top:6px}
 .rc-set-detail-inner{padding:0 4px}
 .rc-set-empty{color:#5d748c;font-size:15px;line-height:1.5;margin:4px 4px 16px}
 @media(max-width:380px){.rc-prof-head b{font-size:18px}.rc-set-txt b{font-size:16px}}
+/* v214 llamada/vídeo dentro de OKAPIZO, sin salir de la app */
+.rc-head-call button{width:44px;height:44px;background:transparent;border:0;color:#0b4f8a;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
+.rc-head-call button:active{background:#eef4fb}
+#rcCallOverlay{position:fixed;inset:0;z-index:600;display:none;flex-direction:column;background:#07263f;color:#fff;font-family:Inter,system-ui,sans-serif}
+#rcCallOverlay.open{display:flex}
+.rc-call-head{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#07263f}
+.rc-call-head img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #e8c96a;flex:0 0 auto}
+.rc-call-brand{min-width:0;flex:1}
+.rc-call-logo{font-size:16px;color:#fff}
+.rc-call-logo .ok-conecta{color:#c9d8e8}
+.rc-call-logo .ok-inf{color:#e9b93c}
+.rc-call-who{display:block;margin-top:3px;font-size:14px;color:#c9d8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-call-status{flex:0 0 auto;font-size:13px;font-weight:650;color:#0b3556;background:#fdf3d8;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.rc-call-stage{flex:1;min-height:0;position:relative;background:#041a2d;overflow:hidden}
+.rc-call-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#041a2d}
+.rc-call-wait{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:28px;text-align:center;background:#07263f}
+.rc-call-wait[hidden]{display:none}
+.rc-call-wait img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #e8c96a;margin:0 auto 18px}
+.rc-call-wait h2{margin:0 0 8px;font-size:25px;line-height:1.2;color:#fff!important;letter-spacing:-.02em}
+.rc-call-wait p{margin:0 auto;max-width:330px;color:#c9d8e8;font-size:16px;line-height:1.5}
+.rc-call-wait .rc-spin{display:block;margin:22px auto 0;border-color:rgba(255,255,255,.25);border-top-color:#e9b93c}
+.rc-call-err{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;background:#fff;color:#7a2d2d;border-radius:18px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.rc-call-err[hidden]{display:none}
+.rc-call-err p{margin:0 0 12px;line-height:1.45;font-size:15.5px}
+.rc-call-err button{width:100%;min-height:52px;border:0;border-radius:14px;background:#0b4f8a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.rc-call-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:#07263f}
+.rc-call-back{min-height:52px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:0 20px;font:inherit;font-weight:650;cursor:pointer}
+.rc-call-hang{width:66px;height:66px;border:0;border-radius:50%;background:#d64545;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(214,69,69,.38)}
+.rc-call-hang .rc-ic{width:30px;height:30px;transform:rotate(135deg)}
+@media(max-width:380px){.rc-call-head{padding-left:12px;padding-right:12px;gap:9px}.rc-call-head img{width:38px;height:38px}.rc-call-logo{font-size:14.5px}.rc-call-status{font-size:12px;padding:6px 9px}.rc-call-wait h2{font-size:22px}}
+
 </style>
 <style id="okapizo-tipografia-meta">
 /* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
@@ -9598,12 +9629,20 @@ Object.assign(RC_T.it,{enterShort:'Entra',consentShort:'Sono adulto/a e accetto 
 
 function rct(){return RC_T[L()]||RC_T.es;}
 const RC_X={
-es:{contacts:'📇 Mis contactos',group:'👥 Grupo',call:'📞 Llamar',vid:'🎥 Vídeo',callNote:'Se abre en tu navegador y pedirá micrófono (y cámara en vídeo). Solo entra quien tenga este chat.',searchChats:'🔎 Buscar un chat…',batchTitle:'Chats creados 💛',moreContacts:'📇 Elegir más contactos',groupTitle:'👥 Grupo OKAPIZO',typeOpt:'Tipo de chat (opcional)',step1:'Abre OKAPIZO Conecta',step2:'Toca la pestaña «Contactos»',step3:'Elige a tu gente y envía la invitación por WhatsApp',openChat:'Abrir'},
-en:{contacts:'📇 My contacts',group:'👥 Group',call:'📞 Call',vid:'🎥 Video',callNote:'It opens in your browser and will ask for microphone (and camera on video). Only people in this chat can join.',searchChats:'🔎 Search a chat…',batchTitle:'Chats created 💛',moreContacts:'📇 Choose more contacts',groupTitle:'👥 OKAPIZO Group',typeOpt:'Chat type (optional)',step1:'Open OKAPIZO Conecta',step2:'Tap the “Contacts” tab',step3:'Choose your people and send the invitation by WhatsApp',openChat:'Open'},
-pt:{contacts:'📇 Meus contatos',group:'👥 Grupo',call:'📞 Ligar',vid:'🎥 Vídeo',callNote:'Abre no navegador e pede microfone (e câmera no vídeo). Só entra quem está neste chat.',searchChats:'🔎 Buscar um chat…',batchTitle:'Chats criados 💛',moreContacts:'📇 Escolher mais contatos',groupTitle:'👥 Grupo OKAPIZO',typeOpt:'Tipo de chat (opcional)',step1:'Abre o OKAPIZO Conecta',step2:'Toca no separador “Contatos”',step3:'Escolhe a tua gente e envia o convite por WhatsApp',openChat:'Abrir'},
-fr:{contacts:'📇 Mes contacts',group:'👥 Groupe',call:'📞 Appeler',vid:'🎥 Vidéo',callNote:'Cela s’ouvre dans ton navigateur et demandera le micro (et la caméra en vidéo). Seules les personnes de ce chat peuvent entrer.',searchChats:'🔎 Rechercher un chat…',batchTitle:'Chats créés 💛',moreContacts:'📇 Choisir plus de contacts',groupTitle:'👥 Groupe OKAPIZO',typeOpt:'Type de chat (optionnel)',step1:'Ouvre OKAPIZO Conecta',step2:'Touche l’onglet « Contacts »',step3:'Choisis tes proches et envoie l’invitation par WhatsApp',openChat:'Ouvrir'},
-it:{contacts:'📇 I miei contatti',group:'👥 Gruppo',call:'📞 Chiama',vid:'🎥 Video',callNote:'Si apre nel browser e chiederà microfono (e fotocamera in video). Entra solo chi è in questa chat.',searchChats:'🔎 Cerca una chat…',batchTitle:'Chat create 💛',moreContacts:'📇 Scegli altri contatti',groupTitle:'👥 Gruppo OKAPIZO',typeOpt:'Tipo di chat (facoltativo)',step1:'Apri OKAPIZO Conecta',step2:'Tocca la scheda «Contatti»',step3:'Scegli le tue persone e invia l’invito su WhatsApp',openChat:'Apri'}};
+es:{contacts:'📇 Mis contactos',group:'👥 Grupo',call:'📞 Llamar',vid:'🎥 Vídeo',callNote:'La llamada se abre dentro de OKAPIZO y pedirá micrófono (y cámara en vídeo). Solo entra quien tenga este chat.',searchChats:'🔎 Buscar un chat…',batchTitle:'Chats creados 💛',moreContacts:'📇 Elegir más contactos',groupTitle:'👥 Grupo OKAPIZO',typeOpt:'Tipo de chat (opcional)',step1:'Abre OKAPIZO Conecta',step2:'Toca la pestaña «Contactos»',step3:'Elige a tu gente y envía la invitación por WhatsApp',openChat:'Abrir'},
+en:{contacts:'📇 My contacts',group:'👥 Group',call:'📞 Call',vid:'🎥 Video',callNote:'The call opens inside OKAPIZO and will ask for microphone (and camera on video). Only people in this chat can join.',searchChats:'🔎 Search a chat…',batchTitle:'Chats created 💛',moreContacts:'📇 Choose more contacts',groupTitle:'👥 OKAPIZO Group',typeOpt:'Chat type (optional)',step1:'Open OKAPIZO Conecta',step2:'Tap the “Contacts” tab',step3:'Choose your people and send the invitation by WhatsApp',openChat:'Open'},
+pt:{contacts:'📇 Meus contatos',group:'👥 Grupo',call:'📞 Ligar',vid:'🎥 Vídeo',callNote:'A chamada abre dentro do OKAPIZO e pede microfone (e câmera no vídeo). Só entra quem está neste chat.',searchChats:'🔎 Buscar um chat…',batchTitle:'Chats criados 💛',moreContacts:'📇 Escolher mais contatos',groupTitle:'👥 Grupo OKAPIZO',typeOpt:'Tipo de chat (opcional)',step1:'Abre o OKAPIZO Conecta',step2:'Toca no separador “Contatos”',step3:'Escolhe a tua gente e envia o convite por WhatsApp',openChat:'Abrir'},
+fr:{contacts:'📇 Mes contacts',group:'👥 Groupe',call:'📞 Appeler',vid:'🎥 Vidéo',callNote:'L’appel s’ouvre dans OKAPIZO et demandera le micro (et la caméra en vidéo). Seules les personnes de ce chat peuvent entrer.',searchChats:'🔎 Rechercher un chat…',batchTitle:'Chats créés 💛',moreContacts:'📇 Choisir plus de contacts',groupTitle:'👥 Groupe OKAPIZO',typeOpt:'Type de chat (optionnel)',step1:'Ouvre OKAPIZO Conecta',step2:'Touche l’onglet « Contacts »',step3:'Choisis tes proches et envoie l’invitation par WhatsApp',openChat:'Ouvrir'},
+it:{contacts:'📇 I miei contatti',group:'👥 Gruppo',call:'📞 Chiama',vid:'🎥 Video',callNote:'La chiamata si apre dentro OKAPIZO e chiederà microfono (e fotocamera in video). Entra solo chi è in questa chat.',searchChats:'🔎 Cerca una chat…',batchTitle:'Chat create 💛',moreContacts:'📇 Scegli altri contatti',groupTitle:'👥 Gruppo OKAPIZO',typeOpt:'Tipo di chat (facoltativo)',step1:'Apri OKAPIZO Conecta',step2:'Tocca la scheda «Contatti»',step3:'Scegli le tue persone e invia l’invito su WhatsApp',openChat:'Apri'}};
 function rcx(){return RC_X[L()]||RC_X.es;}
+const RC_CALL={
+es:{callTitle:'Llamada OKAPIZO',videoTitle:'Videollamada OKAPIZO',connecting:'Conectando…',waiting:'Esperando a tu gente…',inCall:'En llamada',hangup:'Colgar',backChat:'Volver al chat',retry:'Reintentar',loadErr:'No se pudo abrir la llamada dentro de OKAPIZO. Revisa tu conexión y reinténtalo, sin salir de la app.',perm:'Permite el micrófono para hablar.',permCam:'Permite micrófono y cámara para veros.',authWait:'Si la sala te pide identificarte, hazlo una vez y seguirás dentro de OKAPIZO.'},
+en:{callTitle:'OKAPIZO call',videoTitle:'OKAPIZO video call',connecting:'Connecting…',waiting:'Waiting for your people…',inCall:'In call',hangup:'Hang up',backChat:'Back to chat',retry:'Retry',loadErr:'The call could not open inside OKAPIZO. Check your connection and retry, without leaving the app.',perm:'Allow the microphone to talk.',permCam:'Allow microphone and camera to see each other.',authWait:'If the room asks you to identify yourself, do it once and you will stay inside OKAPIZO.'},
+pt:{callTitle:'Chamada OKAPIZO',videoTitle:'Videochamada OKAPIZO',connecting:'A ligar…',waiting:'À espera da tua gente…',inCall:'Em chamada',hangup:'Desligar',backChat:'Voltar ao chat',retry:'Tentar outra vez',loadErr:'Não foi possível abrir a chamada dentro do OKAPIZO. Verifica a ligação e tenta outra vez, sem sair da app.',perm:'Permite o microfone para falar.',permCam:'Permite microfone e câmera para se verem.',authWait:'Se a sala pedir identificação, faz uma vez e continuas dentro do OKAPIZO.'},
+fr:{callTitle:'Appel OKAPIZO',videoTitle:'Appel vidéo OKAPIZO',connecting:'Connexion…',waiting:'En attente de tes proches…',inCall:'En appel',hangup:'Raccrocher',backChat:'Retour au chat',retry:'Réessayer',loadErr:'Impossible d’ouvrir l’appel dans OKAPIZO. Vérifie ta connexion et réessaie, sans quitter l’app.',perm:'Autorise le micro pour parler.',permCam:'Autorise micro et caméra pour vous voir.',authWait:'Si la salle demande de t’identifier, fais-le une fois et tu resteras dans OKAPIZO.'},
+it:{callTitle:'Chiamata OKAPIZO',videoTitle:'Videochiamata OKAPIZO',connecting:'Connessione…',waiting:'In attesa della tua gente…',inCall:'In chiamata',hangup:'Riaggancia',backChat:'Torna alla chat',retry:'Riprova',loadErr:'Non è stato possibile aprire la chiamata dentro OKAPIZO. Controlla la connessione e riprova, senza uscire dall’app.',perm:'Consenti il microfono per parlare.',permCam:'Consenti microfono e fotocamera per vedervi.',authWait:'Se la stanza chiede di identificarti, fallo una volta e resterai dentro OKAPIZO.'}};
+function rccall(){return RC_CALL[L()]||RC_CALL.es;}
+
 const RC_Y={
 es:{settings:'Mi perfil y ajustes',save:'Guardar',contactsSub:'Elige a tu gente y empieza a hablar',newGroup:'Nuevo grupo',newGroupSub:'Familia, amigos o profesionales',newContact:'Nuevo contacto / invitar',newContactSub:'Por WhatsApp, correo o enlace',pickPhone:'📇 Elegir contactos del teléfono',searchContacts:'🔎 Buscar…',emptyHint:'Toca «Contactos» o el botón ＋ para hablar con tu gente 💛',menu:'Menú'},
 en:{settings:'My profile and settings',save:'Save',contactsSub:'Choose your people and start talking',newGroup:'New group',newGroupSub:'Family, friends or professionals',newContact:'New contact / invite',newContactSub:'By WhatsApp, email or link',pickPhone:'📇 Choose phone contacts',searchContacts:'🔎 Search…',emptyHint:'Tap “Contacts” or the ＋ button to talk to your people 💛',menu:'Menu'},
@@ -9626,7 +9665,7 @@ fr:{myProfile:'Mon profil',myProfileSub:'Nom visible et qui tu es',avatarSub:'Ph
 it:{myProfile:'Il mio profilo',myProfileSub:'Nome visibile e chi sei',avatarSub:'Foto o disegno nelle tue chat',pendingSub:'Chat non ancora accettate',saveEmailSub:'Per non perdere le tue chat',guideSub:'Come invitare le tue persone',privSub:'Come curiamo i tuoi dati',termsSub:'Regole di OKAPIZO Conecta',signOutSub:'Esci da questo telefono',delSub:'Elimina account e messaggi',acceptSub:'Incolla il codice ricevuto',nonePending:'Nessun invito in attesa 💛'}};
 function rcw(){return RC_W[L()]||RC_W.es;}
 
-const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false};
+const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
 try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else RC.pending=sessionStorage.getItem('okapizo:chatreal-pending')||'';}catch(e){}
 function rcConsent(){try{return localStorage.getItem('okapizo:chatreal-consent')==='1';}catch(e){return false;}}
 function rcSessionHint(){try{if(localStorage.getItem('okapizo:chatreal-session')==='1')return true;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k))return true;}}catch(e){}return false;}
@@ -9698,7 +9737,7 @@ function rcPendingInvitesHTML(){const t=rct();const pend=RC.convs.filter(rcIsPen
   +'<div class="rc-set-detail-form"><label class="rc-field">'+esc(t.accept)+'<input id="rcCode" class="rc-code" placeholder="'+esc(t.codePh)+'" value="'+esc(RC.pending||'')+'"></label><button type="button" class="rc-primary" id="rcAccept">'+esc(t.accept)+'</button></div>';}
 function rcEnsureOverlay(){let ov=document.getElementById('realChatOverlay');if(ov)return ov;ov=document.createElement('div');ov.id='realChatOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);return ov;}
 function openRealChat(){const ov=rcEnsureOverlay();ov.classList.add('open');rcLoad();}
-function closeRealChat(){const ov=document.getElementById('realChatOverlay');if(ov)ov.classList.remove('open');if(RC.unsub){RC.unsub();RC.unsub=null;}}
+function closeRealChat(){rcHangupCall(false);const ov=document.getElementById('realChatOverlay');if(ov)ov.classList.remove('open');if(RC.unsub){RC.unsub();RC.unsub=null;}}
 function rcTime(iso){try{return new Intl.DateTimeFormat(L(),{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'}).format(new Date(iso));}catch(e){return '';}}
 function rcClock(iso){try{return new Intl.DateTimeFormat(L(),{hour:'2-digit',minute:'2-digit'}).format(new Date(iso));}catch(e){return '';}}
 function rcListTime(iso){try{const d=new Date(iso),now=new Date();const sameDay=d.toDateString()===now.toDateString();if(sameDay)return new Intl.DateTimeFormat(L(),{hour:'2-digit',minute:'2-digit'}).format(d);const y=new Date(now);y.setDate(now.getDate()-1);if(d.toDateString()===y.toDateString())return new Intl.DateTimeFormat(L(),{weekday:'short'}).format(d);return new Intl.DateTimeFormat(L(),{day:'2-digit',month:'2-digit',year:'2-digit'}).format(d);}catch(e){return '';}}
@@ -10000,7 +10039,120 @@ async function rcToggleVoiceNote(){
     rec.start();rcRender(true);
   }catch(e){RC.err=t.micNo;rcRender(true);}
 }
-function rcVideoLink(){return 'https://meet.jit.si/okapizo-familia-'+String(RC.current||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,24);}
+function rcCallRoom(){return 'okapizo-familia-'+String(RC.current||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,24);}
+function rcCallTitle(){const conv=RC.convs.find(x=>x.id===RC.current);return conv?rcConvTitle(conv):'OKAPIZO Conecta';}
+function rcCallSetStatus(txt){const el=document.getElementById('rcCallStatus');if(el)el.textContent=txt;}
+function rcCallShowErr(show){const el=document.getElementById('rcCallErr');if(el)el.hidden=!show;const w=document.getElementById('rcCallWait');if(w&&show)w.hidden=true;}
+let rcJitsiScriptPromise=null;
+function rcLoadJitsiApi(){
+  if(window.JitsiMeetExternalAPI)return Promise.resolve(window.JitsiMeetExternalAPI);
+  if(rcJitsiScriptPromise)return rcJitsiScriptPromise;
+  rcJitsiScriptPromise=new Promise((resolve,reject)=>{
+    const sc=document.createElement('script');
+    sc.src='https://meet.jit.si/external_api.js';sc.async=true;
+    const to=setTimeout(()=>reject(new Error('jitsi-load-timeout')),15000);
+    sc.onload=()=>{clearTimeout(to);if(window.JitsiMeetExternalAPI)resolve(window.JitsiMeetExternalAPI);else reject(new Error('jitsi-api-missing'));};
+    sc.onerror=()=>{clearTimeout(to);rcJitsiScriptPromise=null;reject(new Error('jitsi-load-error'));};
+    document.head.appendChild(sc);
+  });
+  return rcJitsiScriptPromise;
+}
+function rcEnsureCallOverlay(){
+  let ov=document.getElementById('rcCallOverlay');if(ov)return ov;
+  ov=document.createElement('div');ov.id='rcCallOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  document.body.appendChild(ov);return ov;
+}
+async function rcOpenCall(video){
+  if(!RC.current)return;
+  const ct=rccall();const ov=rcEnsureCallOverlay();
+  rcHangupCall(false);
+  RC.callMode=video?'video':'audio';RC.callJoined=false;RC.callPeers=0;
+  const title=video?ct.videoTitle:ct.callTitle;
+  ov.setAttribute('aria-label',title);
+  ov.innerHTML='<div class="rc-call-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
+    +'<div class="rc-call-brand">'+rcLogoHTML('rc-call-logo')+'<span class="rc-call-who">'+esc(rcCallTitle())+'</span></div>'
+    +'<span class="rc-call-status" id="rcCallStatus">'+esc(ct.connecting)+'</span></div>'
+    +'<div class="rc-call-stage" id="rcCallStage">'
+    +'<div class="rc-call-wait" id="rcCallWait"><div><img src="okapizo-avatar-superheroe.webp" alt="">'
+    +'<h2>'+esc(title)+'</h2><p>'+esc(video?ct.permCam:ct.perm)+'</p><span class="rc-spin" aria-hidden="true"></span></div></div>'
+    +'<div class="rc-call-err" id="rcCallErr" hidden><p>'+esc(ct.loadErr)+'</p><button type="button" id="rcCallRetry">'+esc(ct.retry)+'</button></div>'
+    +'</div>'
+    +'<div class="rc-call-foot"><button type="button" class="rc-call-back" id="rcCallBack">'+esc(ct.backChat)+'</button>'
+    +'<button type="button" class="rc-call-hang" id="rcCallHang" aria-label="'+esc(ct.hangup)+'" title="'+esc(ct.hangup)+'">'+rcIcon('phone')+'</button></div>';
+  ov.classList.add('open');
+  document.getElementById('rcCallHang').addEventListener('click',()=>rcHangupCall(true));
+  document.getElementById('rcCallBack').addEventListener('click',()=>rcHangupCall(true));
+  document.getElementById('rcCallRetry').addEventListener('click',()=>rcOpenCall(video));
+  const stage=document.getElementById('rcCallStage');
+  try{
+    const JitsiMeetExternalAPI=await rcLoadJitsiApi();
+    if(!ov.classList.contains('open')||RC.callMode!==(video?'video':'audio'))return;
+    const displayName=((RC.profile&&RC.profile.display_name)||rcKnownName()||'OKAPIZO').slice(0,40);
+    const api=new JitsiMeetExternalAPI('meet.jit.si',{
+      roomName:rcCallRoom(),
+      parentNode:stage,
+      width:'100%',height:'100%',
+      lang:L(),
+      userInfo:{displayName:displayName},
+      configOverwrite:{
+        prejoinConfig:{enabled:false},
+        disableDeepLinking:true,
+        enableWelcomePage:false,
+        enableClosePage:false,
+        disableInviteFunctions:true,
+        doNotStoreRoom:true,
+        startWithAudioMuted:false,
+        startWithVideoMuted:!video,
+        toolbarButtons:['microphone','camera','tileview']
+      },
+      interfaceConfigOverwrite:{
+        APP_NAME:'OKAPIZO Conecta',
+        NATIVE_APP_NAME:'OKAPIZO Conecta',
+        PROVIDER_NAME:'OKAPIZO',
+        MOBILE_APP_PROMO:false,
+        SHOW_JITSI_WATERMARK:false,
+        SHOW_WATERMARK_FOR_GUESTS:false,
+        SHOW_BRAND_WATERMARK:false,
+        HIDE_INVITE_MORE_HEADER:true,
+        DISABLE_JOIN_LEAVE_NOTIFICATIONS:true
+      }
+    });
+    RC.callApi=api;
+    const frame=stage.querySelector('iframe');
+    if(frame){frame.setAttribute('allow','camera; microphone; fullscreen; display-capture; autoplay');frame.setAttribute('title',title);}
+    const on=(ev,fn)=>{try{api.addListener(ev,fn);}catch(e){try{api.addEventListener(ev,fn);}catch(e2){}}};
+    on('videoConferenceJoined',()=>{
+      RC.callJoined=true;
+      const w=document.getElementById('rcCallWait');if(w)w.hidden=true;
+      rcCallSetStatus(RC.callPeers>0?ct.inCall:ct.waiting);
+      try{api.executeCommand('displayName',displayName);}catch(e){}
+      try{api.executeCommand('subject',title);}catch(e){}
+    });
+    on('participantJoined',()=>{RC.callPeers++;if(RC.callJoined)rcCallSetStatus(ct.inCall);});
+    on('participantLeft',()=>{RC.callPeers=Math.max(0,RC.callPeers-1);if(RC.callJoined)rcCallSetStatus(RC.callPeers>0?ct.inCall:ct.waiting);});
+    on('readyToClose',()=>rcHangupCall(true));
+    on('videoConferenceLeft',()=>{if(RC.callJoined)rcHangupCall(true);});
+    on('errorOccurred',()=>{if(!RC.callJoined)rcCallShowErr(true);});
+    RC.callWaitTimer=setTimeout(()=>{
+      const w=document.getElementById('rcCallWait');if(w)w.hidden=true;
+    },3000);
+    RC.callTimer=setTimeout(()=>{
+      if(ov.classList.contains('open')&&!RC.callJoined)rcCallSetStatus(ct.waiting);
+    },12000);
+  }catch(e){
+    rcCallSetStatus(ct.connecting);
+    rcCallShowErr(true);
+  }
+}
+function rcHangupCall(backToChat){
+  if(RC.callTimer){clearTimeout(RC.callTimer);RC.callTimer=null;}
+  if(RC.callWaitTimer){clearTimeout(RC.callWaitTimer);RC.callWaitTimer=null;}
+  const api=RC.callApi;RC.callApi=null;RC.callMode=null;RC.callJoined=false;RC.callPeers=0;
+  if(api){try{api.executeCommand('hangup');}catch(e){}try{api.dispose();}catch(e){}}
+  const ov=document.getElementById('rcCallOverlay');
+  if(ov){ov.classList.remove('open');ov.innerHTML='';}
+  if(backToChat)rcRender(true);
+}
 function rcRender(keepScroll){
   const ov=document.getElementById('realChatOverlay');if(!ov||!ov.classList.contains('open'))return;
   const t=rct();const prevMsgs=document.getElementById('rcMsgs');const scrollTop=prevMsgs?prevMsgs.scrollTop:0;
@@ -10014,12 +10166,11 @@ function rcRender(keepScroll){
     h='<div class="rc-thread-head"><button type="button" class="rc-iconbtn" id="rcBack" aria-label="'+esc(rcPlain(t.back))+'">'+rcIcon('back')+'</button>'
       +rcAvatarHTML(othersH[0]||{name:rcConvTitle(convH)})
       +'<div class="who"><b>'+esc(rcConvTitle(convH))+'</b><small>'+esc(memberNames)+'</small></div>'
-      +'<span class="rc-head-call"><a target="_blank" rel="noopener" aria-label="'+esc(rcx().call)+'" title="'+esc(rcx().call)+'" href="'+esc(rcVideoLink())+'#config.startWithVideoMuted=true">'+rcIcon('phone')+'</a>'
-      +'<a class="vid" target="_blank" rel="noopener" aria-label="'+esc(rcx().vid)+'" title="'+esc(rcx().vid)+'" href="'+esc(rcVideoLink())+'#config.startWithVideoMuted=false">'+rcIcon('video')+'</a></span>'
+      +'<span class="rc-head-call"><button type="button" id="rcCallAudio" aria-label="'+esc(rcPlain(rcx().call))+'" title="'+esc(rcPlain(rcx().call))+'">'+rcIcon('phone')+'</button>'
+      +'<button type="button" class="vid" id="rcCallVideo" aria-label="'+esc(rcPlain(rcx().vid))+'" title="'+esc(rcPlain(rcx().vid))+'">'+rcIcon('video')+'</button></span>'
       +'<button type="button" class="rc-iconbtn" id="rcThreadMenuBtn" aria-label="'+esc(rcy().menu)+'" aria-expanded="'+(!!RC.threadMenuOpen)+'">'+rcIcon('dots')+'</button>'
       +(RC.threadMenuOpen?'<div class="rc-thread-menu" role="menu">'
         +'<button type="button" class="rc-soft" id="rcInvite">'+esc(t.invite)+'</button>'
-        +'<button type="button" class="rc-soft" id="rcShareVideo">'+esc(t.shareVideo)+'</button>'
         +'<input id="rcSearch" class="rc-search" type="search" placeholder="'+esc(rcPlain(t.searchPh))+'" aria-label="'+esc(rcPlain(t.searchPh))+'" value="'+esc(RC.search||'')+'">'
         +'<p class="rc-note">'+esc(rcx().typeOpt)+'</p><div class="rc-typegrid">'+t.chatTypes.map((x,i)=>'<button type="button" data-rctype="'+i+'">'+esc(rcPlain(x))+'</button>').join('')+'</div>'
         +othersH.map(o=>'<button type="button" class="rc-soft" data-rcblock="'+esc(o.id)+'">'+esc(t.block)+' · '+esc(o.name)+'</button><button type="button" class="rc-soft" data-rcreport="'+esc(o.id)+'">'+esc(t.report)+' · '+esc(o.name)+'</button>').join('')
@@ -10233,6 +10384,8 @@ function rcBind(){
   on('rcSaveName',async()=>{const name=(document.getElementById('rcNameEdit')||{}).value.trim().slice(0,40);if(!name)return;const role=(document.getElementById('rcRoleEdit')||{}).value||'familia';try{localStorage.setItem('okapizo:chatreal-role',role);}catch(e){}try{const c=await rcClient();try{RC.profile=rcMust(await c.from('profiles').update({display_name:name,lang:L(),role:role}).eq('id',RC.user.id).select().single());}catch(e2){RC.profile=rcMust(await c.from('profiles').update({display_name:name,lang:L(),role:role==='amigo'?'familia':role}).eq('id',RC.user.id).select().single());}RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcLoad();});
   document.querySelectorAll('[data-rctab]').forEach(b=>b.addEventListener('click',()=>{RC.view=b.dataset.rctab;RC.setView=null;RC.menuOpen=false;rcRender();const bd=document.querySelector('#realChatOverlay .rc-body');if(bd)bd.scrollTop=0;}));
   on('rcThreadMenuBtn',()=>{RC.threadMenuOpen=!RC.threadMenuOpen;rcRender(true);});
+  on('rcCallAudio',()=>rcOpenCall(false));
+  on('rcCallVideo',()=>rcOpenCall(true));
   on('rcPickPhone',()=>rcPickContacts());
   on('rcNewContactBtn',()=>{RC.inviteOpen=!RC.inviteOpen;rcRender();});
   const contactSearch=document.getElementById('rcContactSearch');
@@ -10278,7 +10431,6 @@ function rcBind(){
   on('rcVoiceNote',()=>rcToggleVoiceNote());
   on('rcQuickBtn',()=>{RC.quickOpen=!RC.quickOpen;rcRender(true);});
   on('rcLocationBtn',()=>rcShareLocation());
-  on('rcShareVideo',async()=>{const link=rcVideoLink();if(navigator.share){try{await navigator.share({title:'OKAPIZO',text:t.videoCall,url:link});}catch(e){}}else{try{await navigator.clipboard.writeText(link);toast(t.copied);}catch(e){}}});
   const searchInp=document.getElementById('rcSearch');
   if(searchInp)searchInp.addEventListener('input',()=>{RC.search=searchInp.value;const q=RC.search.trim().toLowerCase();document.querySelectorAll('#rcMsgs .rc-msg').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});});
   document.querySelectorAll('[data-rcmsg]').forEach(el=>{let timer=null,longFired=false;const toggle=()=>{RC.msgMenu=RC.msgMenu===el.dataset.rcmsg?null:el.dataset.rcmsg;rcRender(true);};el.addEventListener('click',e=>{if(longFired){longFired=false;return;}if(e.target.closest('button,a,audio,video'))return;toggle();});el.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;timer=setTimeout(()=>{longFired=true;toggle();},480);});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{if(timer)clearTimeout(timer);}));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});});
