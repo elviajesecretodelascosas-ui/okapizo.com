@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,11 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://okapizo.com/app/"><link rel="alternate" hreflang="es" href="https://okapizo.com/app/?lang=es"><link rel="alternate" hreflang="en" href="https://okapizo.com/app/?lang=en"><link rel="alternate" hreflang="pt" href="https://okapizo.com/app/?lang=pt"><link rel="alternate" hreflang="fr" href="https://okapizo.com/app/?lang=fr"><link rel="alternate" hreflang="it" href="https://okapizo.com/app/?lang=it"><link rel="alternate" hreflang="x-default" href="https://okapizo.com/app/"><meta property="og:type" content="website"><meta property="og:site_name" content="OKAPIZO"><meta property="og:title" content="OKAPIZO Familia TEA — Cuando no hay palabras, ayuda a decirlo"><meta property="og:description" content="App gratuita: Mi voz, SOS, calma y rutinas. Registro sencillo y opcional, 5 idiomas, para todas las edades."><meta property="og:url" content="https://okapizo.com/app/"><meta property="og:image" content="https://okapizo.com/okapizo-logo-perfil.png?v=guardian"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b3556">
+<meta name="google" content="notranslate">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OKAPIZO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png?v=guardian">
 <link rel="apple-touch-icon" href="icons/icon-192.png?v=guardian">
@@ -1170,6 +1175,7 @@ main{padding-top:6px}
 .today-next{padding:10px 14px}
 .today-foot button{min-height:48px}
 
+.install-card{margin:18px 0;background:#fff;border:2px solid #f0d48a;border-radius:24px;padding:20px;box-shadow:0 12px 30px rgba(11,53,86,.12);text-align:left}.install-card h3{margin:0 0 8px;color:#0b3556;font-size:1.35rem}.install-card p{margin:0 0 14px;color:#425b73;line-height:1.5}.install-card .bigbtn{width:100%;min-height:60px}.install-card .install-note{font-size:.95rem;margin:12px 0 0}.install-card.installed{border-color:#9fd3b4;background:#f2fbf5}
 </style>
 <style id="okapizo-tipografia-meta">
 /* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
@@ -1454,7 +1460,7 @@ button:active{transform:scale(.98)}
 .companion-clear{background:none;border:0;width:100%;margin-top:6px;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#5b6b7c;cursor:pointer;min-height:48px}
 @media(max-width:380px){.companion-actions,.companion-answer .row{grid-template-columns:1fr}.companion-answer .reply{font-size:18px}}
 </style>
-<script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var q=new URLSearchParams(location.search).get('lang');if(ok.includes(q)){document.documentElement.lang=q;var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;try{var st=JSON.parse(localStorage.getItem(k)||'{}');st.settings=st.settings||{};st.settings.lang=q;localStorage.setItem(k,JSON.stringify(st));}catch(e){}}}catch(e){}})();</script></head>
+<script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script></head>
 <body>
 <header class="topbar">
   <button class="iconbtn" id="menuBtn" aria-label="Menú">☰</button>
@@ -1480,6 +1486,7 @@ button:active{transform:scale(.98)}
     <button id="drawerLegal"><span data-i18n="legal">Aviso legal y créditos</span></button>
     <button id="drawerSite">okapizo.com</button>
     <button id="drawerShare">Compartir OKAPIZO</button>
+    <button id="drawerInstall">⬇️ Descargar / instalar app</button>
     <button id="drawerBigText" aria-pressed="false">Letra grande</button>
     <button id="drawerKid"><span data-i18n="kidMode">Modo niño</span></button>
   </nav>
@@ -1843,7 +1850,7 @@ function loadState(user){
   try{
     const raw = store.get('okapizo:user:'+user);
     if(raw){ const d = defaultState(); const p = JSON.parse(raw);
-      d.settings = Object.assign(d.settings, p.settings||{});
+      d.settings = Object.assign(d.settings, p.settings||{}); const fixedLang=store.get('okapizo:lang-fixed'); if(['es','en','pt','fr','it'].includes(fixedLang)){d.settings.lang=fixedLang;d.settings.langFixed=true;} if(!['es','en','pt','fr','it'].includes(d.settings.lang))d.settings.lang='es';
       if(d.settings.voice!=='father') d.settings.voice='mother';
       d.profile = Object.assign(d.profile, p.profile||{});
       ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
@@ -3023,6 +3030,38 @@ function homeVoiceHTML(){
     +btn('father',t('fatherVoice'))
     +'</div>';
 }
+
+const INSTALL_T={
+ es:{title:'⬇️ Descarga OKAPIZO en tu móvil',sub:'Instálala como una app de verdad. Se abre desde tu pantalla, funciona mejor sin conexión y conserva fijo el idioma que tú elijas: Google no te lo cambiará.',btn:'Descargar / instalar OKAPIZO',installed:'✅ OKAPIZO ya está instalada',installedSub:'Ya la estás usando como app. Tu idioma elegido queda fijo en este dispositivo.',android:'Si no aparece el instalador: toca ⋮ en Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».',ios:'En iPhone/iPad: toca Compartir y después «Añadir a pantalla de inicio».',drawer:'⬇️ Descargar / instalar app',done:'✅ OKAPIZO instalada. Tu idioma queda fijo.'},
+ en:{title:'⬇️ Download OKAPIZO to your phone',sub:'Install it as a real app. It opens from your home screen, works better offline and keeps the language you choose fixed: Google will not change it.',btn:'Download / install OKAPIZO',installed:'✅ OKAPIZO is already installed',installedSub:'You are already using it as an app. Your chosen language stays fixed on this device.',android:'If the installer does not appear: tap ⋮ in Chrome and choose “Install app” or “Add to home screen”.',ios:'On iPhone/iPad: tap Share, then “Add to Home Screen”.',drawer:'⬇️ Download / install app',done:'✅ OKAPIZO installed. Your language stays fixed.'},
+ pt:{title:'⬇️ Descarrega o OKAPIZO para o telemóvel',sub:'Instala-o como uma app verdadeira. Abre a partir do ecrã principal, funciona melhor sem ligação e mantém fixo o idioma que escolheres: o Google não o muda.',btn:'Descarregar / instalar OKAPIZO',installed:'✅ O OKAPIZO já está instalado',installedSub:'Já o estás a usar como app. O idioma escolhido fica fixo neste dispositivo.',android:'Se o instalador não aparecer: toca em ⋮ no Chrome e escolhe «Instalar app» ou «Adicionar ao ecrã principal».',ios:'No iPhone/iPad: toca em Partilhar e depois «Adicionar ao ecrã principal».',drawer:'⬇️ Descarregar / instalar app',done:'✅ OKAPIZO instalado. O teu idioma fica fixo.'},
+ fr:{title:'⬇️ Télécharge OKAPIZO sur ton téléphone',sub:'Installe-la comme une vraie app. Elle s’ouvre depuis ton écran d’accueil, fonctionne mieux hors ligne et garde fixe la langue que tu choisis : Google ne la changera pas.',btn:'Télécharger / installer OKAPIZO',installed:'✅ OKAPIZO est déjà installée',installedSub:'Tu l’utilises déjà comme une app. Ta langue choisie reste fixe sur cet appareil.',android:'Si l’installateur n’apparaît pas : touche ⋮ dans Chrome et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',ios:'Sur iPhone/iPad : touche Partager, puis « Sur l’écran d’accueil ».',drawer:'⬇️ Télécharger / installer l’app',done:'✅ OKAPIZO installée. Ta langue reste fixe.'},
+ it:{title:'⬇️ Scarica OKAPIZO sul telefono',sub:'Installala come una vera app. Si apre dalla schermata Home, funziona meglio offline e mantiene fissa la lingua che scegli: Google non la cambierà.',btn:'Scarica / installa OKAPIZO',installed:'✅ OKAPIZO è già installata',installedSub:'La stai già usando come app. La lingua scelta resta fissa su questo dispositivo.',android:'Se l’installatore non appare: tocca ⋮ in Chrome e scegli «Installa app» o «Aggiungi a schermata Home».',ios:'Su iPhone/iPad: tocca Condividi, poi «Aggiungi alla schermata Home».',drawer:'⬇️ Scarica / installa app',done:'✅ OKAPIZO installata. La tua lingua resta fissa.'}
+};
+function inst(){ return INSTALL_T[L()]||INSTALL_T.es; }
+function isStandaloneApp(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
+function installCardHTML(){
+  const q=inst(), done=isStandaloneApp();
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+  return '<section class="install-card'+(done?' installed':'')+'" aria-label="'+esc(q.title)+'"><h3>'+esc(done?q.installed:q.title)+'</h3><p>'+esc(done?q.installedSub:q.sub)+'</p>'
+    +(done?'':'<button type="button" class="bigbtn gold" id="installAppBtn">'+esc(q.btn)+'</button><p class="install-note">'+esc(ios?q.ios:q.android)+'</p>')
+    +'</section>';
+}
+async function installOkapizo(){
+  if(isStandaloneApp()){ toast(inst().installed); return; }
+  if(deferredInstall){
+    try{ deferredInstall.prompt(); const choice=await deferredInstall.userChoice; deferredInstall=null;
+      if(choice&&choice.outcome==='accepted') toast(inst().done); render(); return;
+    }catch(e){}
+  }
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+  toast(ios?inst().ios:inst().android);
+  const card=document.querySelector('.install-card'); if(card)card.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function bindInstall(main){
+  const b=document.getElementById('installAppBtn'); if(b)b.addEventListener('click',installOkapizo);
+  const old=document.getElementById('installBtn'); if(old)old.addEventListener('click',installOkapizo);
+}
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
   const h=ht();
@@ -3040,6 +3079,7 @@ function pageInicio(){
     + homeVoiceHTML()
     + registerHTML()
     + companionHTML()
+    + installCardHTML()
     + onboardHTML()
     + homeTodayHTML()
     + '</section>';
@@ -4701,7 +4741,7 @@ function render(){
   document.getElementById('drawerHello').textContent = name ? t('helloName')(name) : t('hello');
   document.getElementById('drawerUser').textContent = isRegistered() ? (regName() + ' · ' + regTypeLabel(S.profile.type)) : (t('currentUser') + ': ' + currentUser);
   const dr=document.getElementById('drawerRegister'); if(dr) dr.textContent = isRegistered() ? regt().edit : regt().create;
-  const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer;
+  const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer; const di=document.getElementById('drawerInstall'); if(di) di.textContent=inst().drawer;
   const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'var(--gold-pale)':'#fff';db.style.borderColor=S.settings.bigText?'var(--gold)':'var(--line)';}
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
     '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
@@ -4733,7 +4773,7 @@ function render(){
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.go)));
   document.querySelectorAll('#bottomNav [data-page]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.page)));
   document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', ()=>{
-    S.settings.lang = b.dataset.lang; save(); render(); speakClip('saludo',0,t('hello'));
+    S.settings.lang = b.dataset.lang; S.settings.langFixed=true; store.set('okapizo:lang-fixed',b.dataset.lang); save(); render(); speakClip('saludo',0,t('hello'));
   }));
   bindAvatar();
   bindVoiceSeg(main);
@@ -4743,6 +4783,7 @@ function render(){
 }
 
 function bindPage(main){
+  bindInstall(main);
   bindFood(main);
   for(let i=0;i<5;i++){ const el=document.getElementById('parentPath'+i);
     if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) parentsOpen[i]=el.open; }); }
@@ -5233,10 +5274,6 @@ function bindPage(main){
     builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; evalStep=0; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     render(); toast(t('currentUser')+': '+u);
   });
-  on('installBtn','click', async ()=>{
-    if(deferredInstall){ deferredInstall.prompt(); deferredInstall = null; }
-    else toast(t('installHint'));
-  });
   on('deleteData','click', async()=>{
     try{ const keys=await recOp('keys');
       for(const key of keys){ if(String(key).startsWith(currentUser+':')) await recOp('del',key); } }catch(e){}
@@ -5490,11 +5527,13 @@ document.getElementById('drawerRegister').addEventListener('click', ()=>{ closeD
 document.getElementById('drawerLegal').addEventListener('click', ()=>go('legal'));
 document.getElementById('drawerSite').addEventListener('click', ()=>window.open('https://okapizo.com','_blank'));
 document.getElementById('drawerShare').addEventListener('click', ()=>shareLink('app'));
+document.getElementById('drawerInstall').addEventListener('click', ()=>{ closeDrawer(); if(page!=='inicio') go('inicio'); setTimeout(installOkapizo,80); });
 document.getElementById('drawerBigText').addEventListener('click', ()=>{ S.settings.bigText=!S.settings.bigText; save(); render(); });
 document.getElementById('drawerKid').addEventListener('click', ()=>{
   S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; closeDrawer(); render();
 });
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; });
+window.addEventListener('appinstalled', ()=>{ deferredInstall=null; toast(inst().done); render(); });
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('#resetDay');
   if(b){ S.routineDone={}; save(); render(); toast('🌅 Día nuevo: marcas borradas'); var nb=document.getElementById('resetDay'); if(nb){nb.textContent='✅ Día reseteado'; setTimeout(render,1600);} }
