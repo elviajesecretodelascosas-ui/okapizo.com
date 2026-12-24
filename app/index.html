@@ -999,6 +999,19 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .food-card details p,.food-card li{font-size:1.12rem;line-height:1.6;color:#243447}
 .food-card summary{font-size:1.18rem;color:#123a5c}
 .food-card .bigbtn{font-size:1.24rem;min-height:68px}
+/* v138 plan elite sensorial-comida */
+.foodplan{border-top:6px solid #2e9e6b;background:linear-gradient(180deg,#f4fbf6,#fff)}
+.foodplan .planrow{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #dcebe1;border-radius:18px;padding:13px 15px;margin:10px 0}
+.foodplan .planrow .planpic{font-size:1.7rem;line-height:1;flex:0 0 44px;width:44px;text-align:center;align-self:flex-start;padding-top:2px}
+.foodplan .planrow p{margin:2px 0}
+.ladder{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ladder span{padding:7px 10px;border-radius:999px;background:#eef3f8;font-weight:700;font-size:.92rem}
+.ladder span.done{background:#dff3e6;color:#14532d}
+.ladder span.next{background:#fff1cf;box-shadow:inset 0 0 0 2px #f5b301}
+.foodattrs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.foodattrs button{min-height:48px;border-radius:999px;border:2px solid #dbe5f0;background:#fff;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
+.foodattrs button.on{background:#eaf1ff;border-color:#0b5fff}
+@media(max-width:380px){.foodplan .planrow{padding:11px}.ladder span{font-size:.85rem;padding:6px 8px}}
 /* Recetas selectividad bonitas letra grande */
 .food-recipes{font-size:1.14rem;line-height:1.55;color:#243447}
 .food-recipes h3{font-size:1.5rem;color:#123a5c}
@@ -6405,11 +6418,11 @@ const RECIPE_AI_T={
  fr:{ask:'🎙️ OKAPIZO, des recettes pour mon enfant',title:'🍎 OKAPIZO te propose une recette',child:'ton enfant',hello:n=>n?('Bien sûr, '+n+'. '):'Bien sûr. ',what:(c,r)=>'Pour '+c+', et si tu faisais '+r+' ?',like:'Je crois que ça peut lui plaire',whyBest:t=>'parce que sa texture est '+t+', celle qu’il accepte le mieux dans votre journal',whySafe:s=>'parce qu’il y a '+s+', déjà parmi ses aliments sûrs',whySens:'parce que c’est prévisible, un seul petit changement, et ça rassure souvent',whyNew:'je commence par une option tranquille car je suis encore en train de le connaître ; dis-moi s’il a aimé et j’apprends pour la prochaine fois',tex:'Texture',level:'Niveau',time:'Temps',nutri:'C’est nourrissant',serve:'Sers-le à côté de son assiette sûre, sans obligation de goûter : regarder, sentir ou toucher est déjà un pas 💛',allergy:'⚠️ Vérifie ingrédients et étiquettes : avec les allergies, son pédiatre décide toujours.',next:'Tu veux une autre idée, une plus facile ou une autre texture ?',another:'🔁 Autre idée',easier:'🌱 Plus facile',otherTex:'🧩 Autre texture',full:'📖 Voir dans Manger calmement',liked:'💛 Il a aimé',tried:'👀 Il a goûté',disliked:'🙈 Il n’a pas aimé',thanksOk:'Quelle joie ! Je le garde parmi ses aliments sûrs et je m’en souviendrai 💛',thanksTried:'Bravo d’avoir goûté ! Je le note et la prochaine fois je chercherai quelque chose de semblable, sans hâte 💛',thanksNo:'Merci de me le dire. Je le note comme refusé aujourd’hui et j’éviterai cette texture la prochaine fois 💛',none:'Je n’ai plus d’autre recette différente avec cette demande. Essaie « autre texture » ou vois-les toutes dans Manger calmement 💛',ing:'Ingrédients',how:'Préparation',swap:'Remplacements',learned:'Suggestion calculée sur cet appareil avec son profil et votre journal. Rien ne sort d’ici.'},
  it:{ask:'🎙️ OKAPIZO, ricette per mio figlio',title:'🍎 OKAPIZO ti suggerisce una ricetta',child:'tuo figlio',hello:n=>n?('Certo, '+n+'. '):'Certo. ',what:(c,r)=>'Per '+c+', che ne dici di fare '+r+'?',like:'Credo che possa piacergli',whyBest:t=>'perché la consistenza è '+t+', quella che accetta meglio nel vostro registro',whySafe:s=>'perché contiene '+s+', già tra i suoi cibi sicuri',whySens:'perché è prevedibile, un solo piccolo cambiamento, e questo di solito dà sicurezza',whyNew:'inizio con un’opzione tranquilla perché lo sto ancora conoscendo; dimmi se gli è piaciuta e imparo per la prossima volta',tex:'Consistenza',level:'Livello',time:'Tempo',nutri:'È nutriente',serve:'Servilo accanto al suo piatto sicuro, senza obbligo di assaggiare: guardare, annusare o toccare è già un passo 💛',allergy:'⚠️ Controlla ingredienti ed etichette: con le allergie decide sempre il pediatra.',next:'Vuoi un’altra idea, una più facile o un’altra consistenza?',another:'🔁 Altra idea',easier:'🌱 Più facile',otherTex:'🧩 Altra consistenza',full:'📖 Vedi in Mangiare con calma',liked:'💛 Gli è piaciuta',tried:'👀 L’ha assaggiata',disliked:'🙈 Non gli è piaciuta',thanksOk:'Che gioia! La salvo tra i suoi cibi sicuri e la ricorderò la prossima volta 💛',thanksTried:'Bravo per aver assaggiato! Lo annoto e la prossima volta cercherò qualcosa di simile, senza fretta 💛',thanksNo:'Grazie per avermelo detto. Lo annoto come rifiutato oggi ed eviterò quella consistenza la prossima volta 💛',none:'Ora non mi resta un’altra ricetta diversa con questa richiesta. Prova «altra consistenza» o vedile tutte in Mangiare con calma 💛',ing:'Ingredienti',how:'Come si fa',swap:'Sostituzioni',learned:'Suggerimento calcolato su questo dispositivo con il suo profilo e il vostro registro. Nulla esce da qui.'}};
 const RECIPE_NUTRI={
- es:['la manzana aporta fibra y vitamina C','la zanahoria aporta fibra y betacaroteno (vitamina A) y el dip suma proteína y calcio si es yogur o queso','el plátano y la avena dan energía y fibra, y el huevo suma proteína','la fruta aporta vitaminas y fibra, y el yogur o la leche suman proteína y calcio','el queso aporta proteína y calcio para huesos y dientes','el pollo aporta proteína para crecer y tener fuerza','el yogur aporta proteína y calcio, y la fruta vitaminas y fibra','mezcla un alimento seguro con mini porciones nuevas para ampliar sin perder nutrientes','la pasta da energía y la salsa suave suma verdura o el calcio del queso'],
- en:['apple brings fiber and vitamin C','carrot brings fiber and beta-carotene (vitamin A), and the dip adds protein and calcium if yogurt or cheese','banana and oats give energy and fiber, and egg adds protein','fruit brings vitamins and fiber, and yogurt or milk add protein and calcium','cheese brings protein and calcium for bones and teeth','chicken brings protein to grow and be strong','yogurt brings protein and calcium, and fruit vitamins and fiber','it mixes a safe food with mini new portions to widen eating without losing nourishment','pasta gives energy and the mild sauce adds vegetables or cheese calcium'],
- pt:['a maçã traz fibra e vitamina C','a cenoura traz fibra e betacaroteno (vitamina A) e o molho soma proteína e cálcio se for iogurte ou queijo','a banana e a aveia dão energia e fibra, e o ovo soma proteína','a fruta traz vitaminas e fibra, e o iogurte ou o leite somam proteína e cálcio','o queijo traz proteína e cálcio para ossos e dentes','o frango traz proteína para crescer e ter força','o iogurte traz proteína e cálcio, e a fruta vitaminas e fibra','mistura um alimento seguro com mini porções novas para alargar sem perder nutrientes','a massa dá energia e o molho suave soma legumes ou o cálcio do queijo'],
- fr:['la pomme apporte fibres et vitamine C','la carotte apporte fibres et bêta-carotène (vitamine A), et la sauce ajoute protéines et calcium si yaourt ou fromage','banane et avoine donnent énergie et fibres, et l’œuf ajoute des protéines','le fruit apporte vitamines et fibres, et yaourt ou lait ajoutent protéines et calcium','le fromage apporte protéines et calcium pour os et dents','le poulet apporte des protéines pour grandir et être fort','le yaourt apporte protéines et calcium, et le fruit vitamines et fibres','il mélange un aliment sûr et des mini-portions nouvelles pour élargir sans perdre de nutriments','les pâtes donnent de l’énergie et la sauce douce ajoute légumes ou calcium du fromage'],
- it:['la mela porta fibra e vitamina C','la carota porta fibra e betacarotene (vitamina A) e la salsa aggiunge proteine e calcio se yogurt o formaggio','banana e avena danno energia e fibra, e l’uovo aggiunge proteine','la frutta porta vitamine e fibra, e yogurt o latte aggiungono proteine e calcio','il formaggio porta proteine e calcio per ossa e denti','il pollo porta proteine per crescere ed essere forte','lo yogurt porta proteine e calcio, e la frutta vitamine e fibra','mescola un cibo sicuro con mini porzioni nuove per allargare senza perdere nutrienti','la pasta dà energia e la salsa delicata aggiunge verdura o il calcio del formaggio']};
+ es:['la manzana aporta fibra y vitamina C','la zanahoria aporta fibra y betacaroteno (vitamina A) y el dip suma proteína y calcio si es yogur o queso','el plátano y la avena dan energía y fibra, y el huevo suma proteína','la fruta aporta vitaminas y fibra, y el yogur o la leche suman proteína y calcio','el queso aporta proteína y calcio para huesos y dientes','el pollo aporta proteína para crecer y tener fuerza','el yogur aporta proteína y calcio, y la fruta vitaminas y fibra','mezcla un alimento seguro con mini porciones nuevas para ampliar sin perder nutrientes','la pasta da energía y la salsa suave suma verdura o el calcio del queso','la patata al horno da energía y potasio, con menos grasa que frita','el arroz da energía tranquila y la zanahoria fibra y vitamina A','la patata aporta energía y potasio; la mantequilla o el aceite suman calorías suaves','el agua hidrata y la fruta suma vitamina C y un sabor conocido','el plátano da energía, fibra y potasio, frío y cremoso sin azúcar añadido','el pollo aporta proteína y la textura suave ayuda a masticar sin prisa'],
+ en:['apple brings fiber and vitamin C','carrot brings fiber and beta-carotene (vitamin A), and the dip adds protein and calcium if yogurt or cheese','banana and oats give energy and fiber, and egg adds protein','fruit brings vitamins and fiber, and yogurt or milk add protein and calcium','cheese brings protein and calcium for bones and teeth','chicken brings protein to grow and be strong','yogurt brings protein and calcium, and fruit vitamins and fiber','it mixes a safe food with mini new portions to widen eating without losing nourishment','pasta gives energy and the mild sauce adds vegetables or cheese calcium','baked potato gives energy and potassium, with less fat than fried','rice gives calm energy and carrot fiber and vitamin A','potato brings energy and potassium; butter or oil add gentle calories','water hydrates and fruit adds vitamin C and a familiar flavor','banana gives energy, fiber and potassium, cold and creamy with no added sugar','chicken brings protein and the soft texture helps chew without hurry'],
+ pt:['a maçã traz fibra e vitamina C','a cenoura traz fibra e betacaroteno (vitamina A) e o molho soma proteína e cálcio se for iogurte ou queijo','a banana e a aveia dão energia e fibra, e o ovo soma proteína','a fruta traz vitaminas e fibra, e o iogurte ou o leite somam proteína e cálcio','o queijo traz proteína e cálcio para ossos e dentes','o frango traz proteína para crescer e ter força','o iogurte traz proteína e cálcio, e a fruta vitaminas e fibra','mistura um alimento seguro com mini porções novas para alargar sem perder nutrientes','a massa dá energia e o molho suave soma legumes ou o cálcio do queijo','a batata no forno dá energia e potássio, com menos gordura que frita','o arroz dá energia tranquila e a cenoura fibra e vitamina A','a batata traz energia e potássio; manteiga ou azeite somam calorias suaves','a água hidrata e a fruta soma vitamina C e um sabor conhecido','a banana dá energia, fibra e potássio, fria e cremosa sem açúcar adicionado','o frango traz proteína e a textura macia ajuda a mastigar sem pressa'],
+ fr:['la pomme apporte fibres et vitamine C','la carotte apporte fibres et bêta-carotène (vitamine A), et la sauce ajoute protéines et calcium si yaourt ou fromage','banane et avoine donnent énergie et fibres, et l’œuf ajoute des protéines','le fruit apporte vitamines et fibres, et yaourt ou lait ajoutent protéines et calcium','le fromage apporte protéines et calcium pour os et dents','le poulet apporte des protéines pour grandir et être fort','le yaourt apporte protéines et calcium, et le fruit vitamines et fibres','il mélange un aliment sûr et des mini-portions nouvelles pour élargir sans perdre de nutriments','les pâtes donnent de l’énergie et la sauce douce ajoute légumes ou calcium du fromage','la pomme de terre au four donne énergie et potassium, moins grasse que frite','le riz donne une énergie calme et la carotte fibres et vitamine A','la pomme de terre apporte énergie et potassium ; beurre ou huile ajoutent des calories douces','l’eau hydrate et le fruit ajoute vitamine C et un goût connu','la banane donne énergie, fibres et potassium, froide et crémeuse sans sucre ajouté','le poulet apporte des protéines et la texture douce aide à mâcher sans hâte'],
+ it:['la mela porta fibra e vitamina C','la carota porta fibra e betacarotene (vitamina A) e la salsa aggiunge proteine e calcio se yogurt o formaggio','banana e avena danno energia e fibra, e l’uovo aggiunge proteine','la frutta porta vitamine e fibra, e yogurt o latte aggiungono proteine e calcio','il formaggio porta proteine e calcio per ossa e denti','il pollo porta proteine per crescere ed essere forte','lo yogurt porta proteine e calcio, e la frutta vitamine e fibra','mescola un cibo sicuro con mini porzioni nuove per allargare senza perdere nutrienti','la pasta dà energia e la salsa delicata aggiunge verdura o il calcio del formaggio','la patata al forno dà energia e potassio, con meno grassi che fritta','il riso dà energia tranquilla e la carota fibra e vitamina A','la patata porta energia e potassio; burro o olio aggiungono calorie delicate','l’acqua idrata e la frutta aggiunge vitamina C e un sapore conosciuto','la banana dà energia, fibra e potassio, fredda e cremosa senza zucchero aggiunto','il pollo porta proteine e la consistenza morbida aiuta a masticare senza fretta']};
 let recipeChat=null;
 function recipet(){ return RECIPE_AI_T[L()]||RECIPE_AI_T.es; }
 function recipeParentName(){ return (regName()||(S.profile&&S.profile.name)||'').trim(); }
@@ -6456,8 +6469,18 @@ function recipeScore(idx,opts){
   return {idx:idx,score:score,safeHit:safeHit};
 }
 function recipePick(opts){
-  const ranked=RECIPES.map((r,i)=>recipeScore(i,opts)).sort((a,b)=>b.score-a.score);
-  return ranked.length&&ranked[0].score>-400?ranked[0]:null;
+  opts=opts||{};
+  /* Filtro duro: un alergeno o ingrediente evitado nunca se sugiere,
+     aunque sea la unica receta que queda. Seguridad antes que idea. */
+  const safeIdx=RECIPES.map((r,i)=>i).filter(i=>{
+    if((opts.exclude||[]).includes(i))return false;
+    if(opts.excludeTexture&&RECIPES[i][1]===opts.excludeTexture)return false;
+    const d=RECIPES[i][4][L()]||RECIPES[i][4].es;
+    const hay=' '+normTxt(d[0]+' '+d[1]+' '+d[3])+' ';
+    return !(opts.avoid||[]).some(w=>w&&hay.includes(' '+w));
+  });
+  const ranked=safeIdx.map(i=>recipeScore(i,opts)).sort((a,b)=>b.score-a.score);
+  return ranked.length?ranked[0]:null;
 }
 function recipeWhy(pick){
   const q=recipet(), r=RECIPES[pick.idx], data=needsData(), sens=recipeSensory();
@@ -6505,6 +6528,15 @@ function chatAddRecipeCard(){
 }
 function recipeCommand(raw){
   const txt=normTxt(raw);
+  if(/\b(plan de comida|plan semanal de comida|que le doy hoy|que le hago hoy|meal plan|food plan|plano de comida|plan repas|piano cibo)\b/.test(txt)){
+    homeAnswer=foodPlanText(); learnEvent('cats','food');
+    foodOpen=true; foodPathOpen=true;
+    if(typeof asstOpen!=='undefined'&&asstOpen){ /* en chat se responde sin salir */ }
+    else { go('aprender'); setTimeout(()=>{ const d=document.getElementById('foodDetails'); if(d)d.open=true;
+      const pl=document.getElementById('foodPlan'); if(pl)pl.scrollIntoView({block:'start',behavior:'smooth'}); },80); }
+    speakDynamic(homeAnswer);
+    return true;
+  }
   const wants=/\b(receta|recetas|recipe|recipes|receita|receitas|recette|recettes|ricetta|ricette)\b/.test(txt)
     ||/\b(merienda|meriendas|snack|snacks|lanche|lanches|gouter|gouters|merenda|merende)\b/.test(txt)
     ||/(que (le )?(hago|cocino|preparo|doy).*(comer|cenar|desayunar)|ideas? (de )?(comida|cena|desayuno)|que puede comer|what (can|should).*(eat|cook|make)|meal ideas|food ideas|o que (faco|cozinho|preparo)|que (faire|cuisiner|preparer).*(manger)|cosa (faccio|cucino|preparo).*(mangiare))/.test(txt);
@@ -7621,7 +7653,13 @@ const RECIPES=[
 ['🍗','crujiente',1,'25 min',{es:['Nuggets caseros crujientes al horno','Pechuga en trozos iguales, pan rallado fino, huevo o leche','Pasa por huevo/leche y pan rallado. Horno 200 °C 15–18 min, dorados y crujientes. Misma forma que los de siempre.','Pavo o tofu firme; pan rallado sin gluten si lo necesita.'],en:['Homemade crunchy oven nuggets','Chicken breast in equal pieces, fine breadcrumbs, egg or milk','Dip in egg/milk then crumbs. Oven 200 °C 15–18 min, golden and crunchy. Same shape as the usual ones.','Turkey or firm tofu; gluten-free crumbs if needed.'],pt:['Nuggets caseiros crocantes no forno','Peito de frango em pedaços iguais, pão ralado fino, ovo ou leite','Passa por ovo/leite e pão ralado. Forno 200 °C 15–18 min, dourados e crocantes. Mesma forma dos de sempre.','Peru ou tofu firme; pão ralado sem glúten se precisar.'],fr:['Nuggets maison croustillants au four','Blanc de poulet en morceaux égaux, chapelure fine, œuf ou lait','Trempe dans œuf/lait puis chapelure. Four 200 °C 15–18 min, dorés et croustillants. Même forme que d’habitude.','Dinde ou tofu ferme ; chapelure sans gluten si besoin.'],it:['Nugget fatti in casa croccanti al forno','Petto di pollo a pezzi uguali, pangrattato fine, uovo o latte','Passa in uovo/latte e pangrattato. Forno 200 °C 15–18 min, dorati e croccanti. Stessa forma di sempre.','Tacchino o tofu sodo; pangrattato senza glutine se serve.']}],
 ['🍦','frio',2,'10 min + frío',{es:['Polos de yogur y fruta','Yogur natural o de su sabor, fruta triturada, moldes o vasitos','Mezcla, rellena moldes y congela 4 h. Empieza con su sabor seguro y solo un toque de fruta nueva.','Solo yogur de su sabor, sin fruta: primer paso aventura.'],en:['Yogurt-fruit ice pops','Plain or their favorite yogurt, blended fruit, molds or cups','Mix, fill molds, freeze 4 h. Start with their safe flavor and just a touch of new fruit.','Only their favorite yogurt, no fruit: first adventure step.'],pt:['Gelados de iogurte e fruta','Iogurte natural ou do sabor dele, fruta triturada, formas ou copinhos','Mistura, enche as formas e congela 4 h. Começa com o sabor seguro e só um toque de fruta nova.','Só iogurte do sabor dele, sem fruta: primeiro passo aventura.'],fr:['Bâtonnets yaourt-fruit','Yaourt nature ou son parfum, fruit mixé, moules ou gobelets','Mélange, remplis les moules, congèle 4 h. Commence par son parfum sûr et une touche de fruit nouveau.','Seulement son yaourt préféré, sans fruit : premier pas aventure.'],it:['Ghiaccioli yogurt e frutta','Yogurt bianco o del suo gusto, frutta frullata, stampi o bicchierini','Mescola, riempi gli stampi, congela 4 h. Inizia col gusto sicuro e solo un tocco di frutta nuova.','Solo yogurt del suo gusto, senza frutta: primo passo avventura.']}],
 ['🍽️','cremoso',2,'10 min',{es:['Plato separado para explorar','Su seguro + 3 mini porciones: queso, uvas cortadas a lo largo, pepino o galleta','Todo separado, sin tocarse. Lo seguro en cantidad normal; lo nuevo, mini. Sin obligación de probar.','Cambia solo un mini cada semana según su registro.'],en:['Separate exploring plate','Their safe food + 3 mini portions: cheese, grapes cut lengthwise, cucumber or cracker','Everything separate, not touching. Safe food in normal amount; new foods mini. No duty to taste.','Change only one mini each week using their log.'],pt:['Prato separado para explorar','O seguro dele + 3 mini porções: queijo, uvas cortadas ao comprido, pepino ou bolacha','Tudo separado, sem tocar. O seguro em quantidade normal; o novo, mini. Sem obrigação de provar.','Muda só um mini por semana segundo o registo.'],fr:['Assiette séparée à explorer','Son aliment sûr + 3 mini-portions : fromage, raisins coupés en longueur, concombre ou cracker','Tout séparé, sans se toucher. Le sûr en quantité normale ; le nouveau en mini. Sans devoir goûter.','Change un seul mini par semaine selon son journal.'],it:['Piatto separato da esplorare','Il suo cibo sicuro + 3 mini porzioni: formaggio, uva tagliata per lungo, cetriolo o cracker','Tutto separato, senza toccarsi. Il sicuro in quantità normale; il nuovo mini. Senza obbligo di assaggiare.','Cambia un solo mini a settimana secondo il registro.']}],
-['🍝','suave',2,'20 min',{es:['Pasta puente con salsa al lado','Su pasta de siempre, salsa suave de tomate o queso en cuenco aparte','Pasta como siempre. La salsa va al lado para mojar un tenedor sí y otro no. Mezclar solo cuando él quiera.','Salsa de calabaza suave, mismo color claro que la pasta.'],en:['Bridge pasta with sauce on the side','Their usual pasta, mild tomato or cheese sauce in a side bowl','Pasta as always. Sauce beside for dipping one forkful yes, next no. Mix only when they want.','Mild pumpkin sauce, pale like the pasta.'],pt:['Massa ponte com molho ao lado','A massa de sempre, molho suave de tomate ou queijo em taça à parte','Massa como sempre. O molho vai ao lado para molhar um garfo sim, outro não. Misturar só quando ele quiser.','Molho suave de abóbora, cor clara como a massa.'],fr:['Pâtes pont, sauce à côté','Ses pâtes habituelles, sauce douce tomate ou fromage en bol à part','Pâtes comme toujours. Sauce à côté pour tremper une fourchette sur deux. Mélanger seulement s’il veut.','Sauce douce au potiron, claire comme les pâtes.'],it:['Pasta ponte con salsa a parte','La sua pasta di sempre, salsa delicata di pomodoro o formaggio in ciotola','Pasta come sempre. Salsa accanto per intingere una forchettata sì e una no. Mescolare solo quando vuole lui.','Salsa delicata di zucca, chiara come la pasta.']}]];
+['🍝','suave',2,'20 min',{es:['Pasta puente con salsa al lado','Su pasta de siempre, salsa suave de tomate o queso en cuenco aparte','Pasta como siempre. La salsa va al lado para mojar un tenedor sí y otro no. Mezclar solo cuando él quiera.','Salsa de calabaza suave, mismo color claro que la pasta.'],en:['Bridge pasta with sauce on the side','Their usual pasta, mild tomato or cheese sauce in a side bowl','Pasta as always. Sauce beside for dipping one forkful yes, next no. Mix only when they want.','Mild pumpkin sauce, pale like the pasta.'],pt:['Massa ponte com molho ao lado','A massa de sempre, molho suave de tomate ou queijo em taça à parte','Massa como sempre. O molho vai ao lado para molhar um garfo sim, outro não. Misturar só quando ele quiser.','Molho suave de abóbora, cor clara como a massa.'],fr:['Pâtes pont, sauce à côté','Ses pâtes habituelles, sauce douce tomate ou fromage en bol à part','Pâtes comme toujours. Sauce à côté pour tremper une fourchette sur deux. Mélanger seulement s’il veut.','Sauce douce au potiron, claire comme les pâtes.'],it:['Pasta ponte con salsa a parte','La sua pasta di sempre, salsa delicata di pomodoro o formaggio in ciotola','Pasta come sempre. Salsa accanto per intingere una forchettata sì e una no. Mescolare solo quando vuole lui.','Salsa delicata di zucca, chiara come la pasta.']}],
+['🍟','crujiente',0,'25 min',{es:['Bastones de patata al horno','Patata en bastones iguales, aceite y sal suave','Bastones iguales, aceite y horno 200 °C 20 min, dorados por fuera y suaves dentro. Misma forma siempre.','Boniato en bastón cuando la patata ya sea segura.'],en:['Baked potato sticks','Potato in equal sticks, oil and mild salt','Equal sticks, oil, oven 200 °C 20 min, golden outside and soft inside. Same shape every time.','Sweet potato sticks once potato is safe.'],pt:['Palitos de batata no forno','Batata em palitos iguais, azeite e sal suave','Palitos iguais, azeite, forno 200 °C 20 min, dourados por fora e macios dentro. Mesma forma sempre.','Batata-doce em palitos quando a batata já for segura.'],fr:['Bâtonnets de pomme de terre au four','Pomme de terre en bâtonnets égaux, huile et sel doux','Bâtonnets égaux, huile, four 200 °C 20 min, dorés dehors et doux dedans. Même forme toujours.','Patate douce en bâtonnets quand la pomme de terre est sûre.'],it:['Bastoncini di patata al forno','Patata a bastoncini uguali, olio e sale delicato','Bastoncini uguali, olio, forno 200 °C 20 min, dorati fuori e morbidi dentro. Stessa forma sempre.','Patata dolce a bastoncini quando la patata è sicura.']}],
+['🍚','suave',1,'20 min',{es:['Arroz blanco con mini zanahoria aparte','Arroz blanco de siempre, 3 mini dados de zanahoria cocida aparte','Arroz como siempre, sin mezclar. La zanahoria va en platito aparte: mirar, oler o tocar ya cuenta.','Mini guisantes o maíz aparte, solo un cambio cada vez.'],en:['White rice with mini carrot on the side','Usual white rice, 3 mini cooked carrot cubes on the side','Rice as always, not mixed. Carrot in a side dish: looking, smelling or touching already counts.','Mini peas or corn on the side, one change at a time.'],pt:['Arroz branco com mini cenoura à parte','Arroz branco de sempre, 3 mini cubos de cenoura cozida à parte','Arroz como sempre, sem misturar. A cenoura em pratinho à parte: olhar, cheirar ou tocar já conta.','Mini ervilhas ou milho à parte, uma mudança de cada vez.'],fr:['Riz blanc, mini-carotte à côté','Riz blanc habituel, 3 mini-dés de carotte cuite à côté','Riz comme toujours, sans mélanger. Carotte en coupelle à part : regarder, sentir ou toucher compte déjà.','Mini-pois ou maïs à côté, un seul changement à la fois.'],it:['Riso bianco con mini carota a parte','Riso bianco di sempre, 3 mini cubetti di carota cotta a parte','Riso come sempre, senza mescolare. Carota in piattino a parte: guardare, annusare o toccare conta già.','Mini piselli o mais a parte, un cambiamento alla volta.']}],
+['🥣','cremoso',0,'20 min',{es:['Puré suave de patata sin grumos','Patata, leche o bebida vegetal, mantequilla o aceite','Cuece y tritura hasta sin grumos. Sirve templado, misma textura cada vez.','Mitad patata y mitad calabaza suave, mismo color claro.'],en:['Smooth lump-free potato mash','Potato, milk or plant drink, butter or oil','Cook and blend until lump-free. Serve warm, same texture every time.','Half potato, half mild pumpkin, same pale color.'],pt:['Puré macio de batata sem grumos','Batata, leite ou bebida vegetal, manteiga ou azeite','Coze e tritura até sem grumos. Serve morno, mesma textura sempre.','Metade batata, metade abóbora suave, mesma cor clara.'],fr:['Purée douce de pomme de terre sans grumeaux','Pomme de terre, lait ou boisson végétale, beurre ou huile','Cuis et mixe sans grumeaux. Sers tiède, même texture toujours.','Moitié pomme de terre, moitié potiron doux, même couleur claire.'],it:['Purè morbido di patata senza grumi','Patata, latte o bevanda vegetale, burro o olio','Cuoci e frulla senza grumi. Servi tiepido, stessa consistenza sempre.','Metà patata, metà zucca delicata, stesso colore chiaro.']}],
+['💧','liquido',0,'3 min',{es:['Agua con fruta para explorar','Su agua de siempre, 2 rodajas de fresa o naranja aparte','Su vaso de siempre con agua. La fruta va aparte primero; si quiere, una rodaja dentro para oler y mirar.','Pepino o manzana aparte; nunca cambiar su agua segura de golpe.'],en:['Water with fruit to explore','Their usual water, 2 strawberry or orange slices on the side','Their usual cup of water. Fruit beside first; if they want, one slice inside to smell and look.','Cucumber or apple on the side; never change their safe water suddenly.'],pt:['Água com fruta para explorar','A água de sempre, 2 rodelas de morango ou laranja à parte','O copo de sempre com água. A fruta ao lado primeiro; se quiser, uma rodela dentro para cheirar e olhar.','Pepino ou maçã à parte; nunca mudar a água segura de repente.'],fr:['Eau avec fruit à explorer','Son eau habituelle, 2 rondelles de fraise ou orange à côté','Son verre habituel d’eau. Fruit à côté d’abord ; s’il veut, une rondelle dedans pour sentir et regarder.','Concombre ou pomme à côté ; ne jamais changer son eau sûre d’un coup.'],it:['Acqua con frutta da esplorare','La sua acqua di sempre, 2 fettine di fragola o arancia a parte','Il suo bicchiere di sempre con acqua. Frutta accanto prima; se vuole, una fettina dentro per annusare e guardare.','Cetriolo o mela a parte; mai cambiare di colpo la sua acqua sicura.']}],
+['🍌','frio',1,'5 min + frío',{es:['Helado cremoso de plátano','1 plátano maduro congelado, yogur opcional','Congela el plátano en rodajas. Tritura hasta cremoso y sirve en su cuenco de siempre.','Plátano con una cucharada de yogur de su sabor seguro.'],en:['Creamy banana ice cream','1 ripe frozen banana, optional yogurt','Freeze banana in slices. Blend until creamy and serve in their usual bowl.','Banana with a spoon of their safe-flavor yogurt.'],pt:['Gelado cremoso de banana','1 banana madura congelada, iogurte opcional','Congela a banana em rodelas. Tritura até cremoso e serve na taça de sempre.','Banana com uma colher de iogurte do sabor seguro.'],fr:['Glace crémeuse à la banane','1 banane mûre congelée, yaourt en option','Congèle la banane en rondelles. Mixe crémeux et sers dans son bol habituel.','Banane avec une cuillère de yaourt à son parfum sûr.'],it:['Gelato cremoso alla banana','1 banana matura congelata, yogurt facoltativo','Congela la banana a fettine. Frulla cremoso e servi nella ciotola di sempre.','Banana con un cucchiaio di yogurt del gusto sicuro.']}],
+['🍗','suave',2,'25 min',{es:['Albóndigas suaves de pollo','Pollo picado, pan rallado fino, huevo o leche','Bolitas iguales, horno 190 °C 15 min, jugosas y suaves. Salsa aparte, nunca mezclada sin aviso.','Pavo picado; sin huevo con leche o bebida vegetal.'],en:['Soft chicken meatballs','Minced chicken, fine breadcrumbs, egg or milk','Equal little balls, oven 190 °C 15 min, juicy and soft. Sauce on the side, never mixed without warning.','Minced turkey; no egg with milk or plant drink.'],pt:['Almôndegas macias de frango','Frango picado, pão ralado fino, ovo ou leite','Bolinhas iguais, forno 190 °C 15 min, suculentas e macias. Molho à parte, nunca misturado sem aviso.','Peru picado; sem ovo com leite ou bebida vegetal.'],fr:['Boulettes douces de poulet','Poulet haché, chapelure fine, œuf ou lait','Petites boules égales, four 190 °C 15 min, juteuses et douces. Sauce à côté, jamais mélangée sans prévenir.','Dinde hachée ; sans œuf avec lait ou boisson végétale.'],it:['Polpettine morbide di pollo','Pollo macinato, pangrattato fine, uovo o latte','Palline uguali, forno 190 °C 15 min, succose e morbide. Salsa a parte, mai mescolata senza avviso.','Tacchino macinato; senza uovo con latte o bevanda vegetale.']}]];
 let foodFilter='all';
 let foodOpen=false;
 let foodPathOpen=false;
@@ -7630,6 +7668,86 @@ let parentsOpen=[true,false,false,false,false];
 let acompOpen=[false,false,false,false,false];
 let familiaOpen=[false,false,false];
 let datosOpen=[false,false,false];
+
+/* ===== Plan elite sensorial-comida: perfil + registro -> semana =====
+   Une perfil sensorial (gusto, olfato, tacto, oido, vista), comidas
+   seguras/probadas/rechazadas, escalera de exposicion y atributos que
+   cuestan (mezclado, caliente, olor...) en un plan semanal tranquilo:
+   plato seguro, receta puente, siguiente escalon y ambiente. Sin
+   forzar, sin promesas medicas, todo calculado en el dispositivo. */
+const FOOD_ELITE_T={
+ es:{plan:'🧭 Plan de comida de esta semana',planSub:'Hecho con su perfil sensorial y vuestro registro. Un solo cambio cada vez, sin forzar.',safePlate:'Su plato seguro, siempre',safeNone:'Anota 3 comidas seguras abajo: serán su base sin hambre ni presión.',bridge:'Receta puente para explorar',ladder:'Escalera tranquila de exposición',steps:['Mirar','Oler','Tocarlo','Labios','Punta de la lengua','Un bocado','Ya lo come'],nextStep:(f,st)=>'Con «'+f+'» el siguiente escalón es: '+st+'. Repetir en porción mini 10–15 veces, sin obligación.',nextStepNone:'Elige un alimento nuevo en porción mini y empieza por mirarlo al lado de su plato seguro.',env:'Ambiente que ayuda a comer',one:'Regla de oro: un solo cambio cada vez. Si hoy no quiere, se retira sin enfado y se repite otro día. Celebrar mirar u oler ya es avanzar 💛',ask:'🎙️ OKAPIZO, plan de comida',listen:'🔊 Escuchar el plan',stepLabel:'Escalón alcanzado',attrLabel:'¿Qué le costó o le gustó? (toca lo que aplique)',attrs:{mixed:'Mezclado',hot:'Caliente',cold:'Frío',smell:'Olor fuerte',color:'Color nuevo',viscous:'Viscoso',lumps:'Con grumos',separate:'Separado ✓'},pattern:(a,n)=>'Patrón aprendido: «'+a+'» apareció en '+n+' rechazos. Lo evitamos por ahora y buscamos puentes sin eso.',progress:(f,st)=>'«'+f+'» va por el escalón: '+st,envNoise:'Menos ruido en la mesa y auriculares a mano: su oído lo nota mucho.',envSmell:'Ventila antes, sirve templado y lo nuevo aparte: su olfato manda.',envTaste:'Todo separado, sin mezclar y misma presentación: su gusto necesita previsibilidad.',envSight:'Mismo plato y sitio, menú anticipado con foto o pictograma.',envTouch:'Cubiertos a mano y tocar solo si quiere: nada de obligar a tocar.',envGeneric:'Mismo sitio y hora, ambiente tranquilo y menú anticipado: la previsibilidad da paz.'},
+ en:{plan:'🧭 This week’s food plan',planSub:'Made from their sensory profile and your log. One change at a time, no forcing.',safePlate:'Their safe plate, always',safeNone:'Log 3 safe foods below: they are the base, no hunger or pressure.',bridge:'Bridge recipe to explore',ladder:'Calm exposure ladder',steps:['Look','Smell','Touch','Lips','Tip of tongue','One bite','Eats it now'],nextStep:(f,st)=>'With “'+f+'” the next step is: '+st+'. Repeat in a mini portion 10–15 times, no obligation.',nextStepNone:'Choose a new food in a mini portion and start by looking at it beside the safe plate.',env:'Mealtime environment that helps',one:'Golden rule: one change at a time. If not today, remove it kindly and repeat another day. Looking or smelling already counts 💛',ask:'🎙️ OKAPIZO, food plan',listen:'🔊 Listen to the plan',stepLabel:'Step reached',attrLabel:'What was hard or liked? (tap all that apply)',attrs:{mixed:'Mixed',hot:'Hot',cold:'Cold',smell:'Strong smell',color:'New color',viscous:'Slimy',lumps:'Lumpy',separate:'Separate ✓'},pattern:(a,n)=>'Learned pattern: “'+a+'” appeared in '+n+' refusals. We avoid it for now and find bridges without it.',progress:(f,st)=>'“'+f+'” is at the step: '+st,envNoise:'Less noise at the table and headphones handy: hearing notices a lot.',envSmell:'Air the room first, serve warm, new food beside: smell leads.',envTaste:'Everything separate, unmixed, same presentation: taste needs predictability.',envSight:'Same plate and seat, menu preview with photo or pictogram.',envTouch:'Cutlery handy and touch only if they want: never force touching.',envGeneric:'Same place and time, calm room and menu preview: predictability brings peace.'},
+ pt:{plan:'🧭 Plano de comida desta semana',planSub:'Feito com o perfil sensorial e o vosso registo. Uma mudança de cada vez, sem forçar.',safePlate:'O prato seguro dele, sempre',safeNone:'Regista 3 comidas seguras abaixo: serão a base, sem fome nem pressão.',bridge:'Receita ponte para explorar',ladder:'Escada tranquila de exposição',steps:['Olhar','Cheirar','Tocar','Lábios','Ponta da língua','Uma dentada','Já come'],nextStep:(f,st)=>'Com «'+f+'» o próximo degrau é: '+st+'. Repetir em mini porção 10–15 vezes, sem obrigação.',nextStepNone:'Escolhe um alimento novo em mini porção e começa por olhar para ele ao lado do prato seguro.',env:'Ambiente que ajuda a comer',one:'Regra de ouro: uma mudança de cada vez. Se hoje não quer, retira-se sem zanga e repete-se outro dia. Olhar ou cheirar já é avançar 💛',ask:'🎙️ OKAPIZO, plano de comida',listen:'🔊 Ouvir o plano',stepLabel:'Degrau alcançado',attrLabel:'O que custou ou gostou? (toca no que se aplica)',attrs:{mixed:'Misturado',hot:'Quente',cold:'Frio',smell:'Cheiro forte',color:'Cor nova',viscous:'Viscoso',lumps:'Com grumos',separate:'Separado ✓'},pattern:(a,n)=>'Padrão aprendido: «'+a+'» apareceu em '+n+' recusas. Evitamos por agora e procuramos pontes sem isso.',progress:(f,st)=>'«'+f+'» vai no degrau: '+st,envNoise:'Menos ruído à mesa e auscultadores à mão: o ouvido nota muito.',envSmell:'Ventila antes, serve morno e o novo à parte: o olfato manda.',envTaste:'Tudo separado, sem misturar e mesma apresentação: o paladar precisa de previsibilidade.',envSight:'Mesmo prato e lugar, menu antecipado com foto ou pictograma.',envTouch:'Talheres à mão e tocar só se quiser: nunca obrigar a tocar.',envGeneric:'Mesmo lugar e hora, ambiente tranquilo e menu antecipado: a previsibilidade dá paz.'},
+ fr:{plan:'🧭 Plan repas de cette semaine',planSub:'Fait avec son profil sensoriel et votre journal. Un seul changement à la fois, sans forcer.',safePlate:'Son assiette sûre, toujours',safeNone:'Note 3 aliments sûrs ci-dessous : la base, sans faim ni pression.',bridge:'Recette pont à explorer',ladder:'Échelle tranquille d’exposition',steps:['Regarder','Sentir','Toucher','Lèvres','Bout de langue','Une bouchée','Il le mange'],nextStep:(f,st)=>'Avec « '+f+' » la prochaine marche : '+st+'. Répéter en mini-portion 10–15 fois, sans obligation.',nextStepNone:'Choisis un nouvel aliment en mini-portion et commence par le regarder à côté de l’assiette sûre.',env:'Ambiance qui aide à manger',one:'Règle d’or : un seul changement à la fois. Si pas aujourd’hui, on retire gentiment et on répète un autre jour. Regarder ou sentir compte déjà 💛',ask:'🎙️ OKAPIZO, plan repas',listen:'🔊 Écouter le plan',stepLabel:'Marche atteinte',attrLabel:'Qu’est-ce qui a coûté ou plu ? (touche ce qui s’applique)',attrs:{mixed:'Mélangé',hot:'Chaud',cold:'Froid',smell:'Odeur forte',color:'Nouvelle couleur',viscous:'Visqueux',lumps:'Avec grumeaux',separate:'Séparé ✓'},pattern:(a,n)=>'Schéma appris : « '+a+' » est apparu dans '+n+' refus. On l’évite pour l’instant et on cherche des ponts sans cela.',progress:(f,st)=>'« '+f+' » est à la marche : '+st,envNoise:'Moins de bruit à table et casque à portée : son ouïe remarque beaucoup.',envSmell:'Aère avant, sers tiède, nouveauté à côté : l’odorat commande.',envTaste:'Tout séparé, sans mélanger, même présentation : le goût a besoin de prévisibilité.',envSight:'Même assiette et place, menu anticipé en photo ou pictogramme.',envTouch:'Couverts à portée et toucher seulement s’il veut : ne jamais forcer.',envGeneric:'Même lieu et heure, ambiance calme et menu anticipé : la prévisibilité apaise.'},
+ it:{plan:'🧭 Piano cibo di questa settimana',planSub:'Fatto con il suo profilo sensoriale e il vostro registro. Un cambiamento alla volta, senza forzare.',safePlate:'Il suo piatto sicuro, sempre',safeNone:'Registra 3 cibi sicuri sotto: saranno la base, senza fame né pressione.',bridge:'Ricetta ponte da esplorare',ladder:'Scala tranquilla di esposizione',steps:['Guardare','Annusare','Toccare','Labbra','Punta della lingua','Un boccone','Lo mangia già'],nextStep:(f,st)=>'Con «'+f+'» il prossimo gradino è: '+st+'. Ripetere in mini porzione 10–15 volte, senza obbligo.',nextStepNone:'Scegli un cibo nuovo in mini porzione e inizia guardandolo accanto al piatto sicuro.',env:'Ambiente che aiuta a mangiare',one:'Regola d’oro: un cambiamento alla volta. Se oggi no, si toglie gentilmente e si ripete un altro giorno. Guardare o annusare conta già 💛',ask:'🎙️ OKAPIZO, piano cibo',listen:'🔊 Ascolta il piano',stepLabel:'Gradino raggiunto',attrLabel:'Cosa è costato o piaciuto? (tocca ciò che vale)',attrs:{mixed:'Mescolato',hot:'Caldo',cold:'Freddo',smell:'Odore forte',color:'Colore nuovo',viscous:'Viscoso',lumps:'Con grumi',separate:'Separato ✓'},pattern:(a,n)=>'Pattern imparato: «'+a+'» è apparso in '+n+' rifiuti. Lo evitiamo per ora e cerchiamo ponti senza.',progress:(f,st)=>'«'+f+'» è al gradino: '+st,envNoise:'Meno rumore a tavola e cuffie a portata: l’udito nota molto.',envSmell:'Arieggia prima, servi tiepido, novità a parte: l’olfatto comanda.',envTaste:'Tutto separato, senza mescolare, stessa presentazione: il gusto vuole prevedibilità.',envSight:'Stesso piatto e posto, menu anticipato con foto o pittogramma.',envTouch:'Posate a portata e toccare solo se vuole: mai forzare.',envGeneric:'Stesso posto e ora, ambiente tranquillo e menu anticipato: la prevedibilità dà pace.'}};
+function foodElitet(){ return FOOD_ELITE_T[L()]||FOOD_ELITE_T.es; }
+const FOOD_ATTRS=['mixed','hot','cold','smell','color','viscous','lumps','separate'];
+let foodStepSel=0, foodAttrSel=[];
+function foodExposure(){
+  const foods=Array.isArray(S.foodLog)?S.foodLog:[];
+  const byName={};
+  foods.forEach(e=>{ const k=(e.name||'').trim().toLowerCase(); if(!k)return;
+    if(!byName[k])byName[k]={name:e.name,step:-1,status:e.status};
+    if(typeof e.step==='number')byName[k].step=Math.max(byName[k].step,e.step);
+    byName[k].status=e.status; });
+  const list=Object.values(byName);
+  const target=list.filter(x=>x.step>=0&&x.step<6).sort((a,b)=>b.step-a.step)[0]||null;
+  const attrNo={};
+  foods.forEach(e=>{ if(e.status==='no'&&Array.isArray(e.attrs))e.attrs.forEach(a=>{ if(a!=='separate')attrNo[a]=(attrNo[a]||0)+1; }); });
+  const topAttr=Object.keys(attrNo).sort((a,b)=>attrNo[b]-attrNo[a])[0]||null;
+  return {list:list,target:target,attrNo:attrNo,topAttr:topAttr,topAttrCount:topAttr?attrNo[topAttr]:0};
+}
+function foodEnvTips(){
+  const q=foodElitet(), sens=recipeSensory(), tips=[];
+  const profs=Array.isArray(S.sensoryProfiles)?S.sensoryProfiles:[];
+  const prof=profs.length?profs[profs.length-1]:null;
+  const lab=si=>(prof&&Array.isArray(prof.bySense)&&prof.bySense[si])?sensLabel(prof.bySense[si]):'balanced';
+  if(['avoider','sensitive'].includes(lab(0)))tips.push(q.envNoise);
+  if(['avoider','sensitive'].includes(sens[4]))tips.push(q.envSmell);
+  if(['avoider','sensitive'].includes(sens[3]))tips.push(q.envTaste);
+  if(['avoider','sensitive'].includes(lab(1)))tips.push(q.envSight);
+  if(['avoider','sensitive'].includes(sens[2]))tips.push(q.envTouch);
+  if(!tips.length)tips.push(q.envGeneric);
+  return tips.slice(0,3);
+}
+function foodPlanData(){
+  const d=needsData(), ex=foodExposure(), pick=recipePick({});
+  return {d:d,ex:ex,pick:pick,env:foodEnvTips()};
+}
+function foodPlanText(){
+  const q=foodElitet(), P=foodPlanData(), name=recipeChildName();
+  const parts=[q.plan+' — '+name+'.'];
+  parts.push(q.safePlate+': '+(P.d.safe.length?P.d.safe.slice(0,5).join(', '):q.safeNone));
+  if(P.pick){ const r=RECIPES[P.pick.idx], rd=r[4][L()]||r[4].es;
+    parts.push(q.bridge+': '+rd[0]+' ('+(foodt().textures[r[1]]||r[1])+', '+foodt().levels[r[2]]+'). '+recipet().like+' '+recipeWhy(P.pick)+'.'); }
+  parts.push(P.ex.target?q.nextStep(P.ex.target.name,q.steps[Math.min(6,P.ex.target.step+1)]):q.nextStepNone);
+  if(P.ex.topAttr&&P.ex.topAttrCount>=2)parts.push(q.pattern(q.attrs[P.ex.topAttr]||P.ex.topAttr,P.ex.topAttrCount));
+  parts.push(q.env+': '+P.env.join(' '));
+  parts.push(q.one);
+  return parts.join(' ');
+}
+function foodPlanHTML(){
+  const q=foodElitet(), P=foodPlanData();
+  const target=P.ex.target, cur=target?target.step:-1;
+  let h='<div class="card foodplan" id="foodPlan"><h3>'+esc(q.plan)+'</h3><p class="muted">'+esc(q.planSub)+'</p>';
+  h+='<div class="planrow"><span class="planpic" aria-hidden="true">🍽️</span><div><p><b>'+esc(q.safePlate)+'</b></p><p>'+esc(P.d.safe.length?P.d.safe.slice(0,6).join(' · '):q.safeNone)+'</p></div></div>';
+  if(P.pick){ const r=RECIPES[P.pick.idx], rd=r[4][L()]||r[4].es;
+    h+='<div class="planrow"><span class="planpic" aria-hidden="true">'+r[0]+'</span><div><p><b>'+esc(q.bridge)+': '+esc(rd[0])+'</b></p>'
+      +'<p>'+esc(foodt().textures[r[1]]||r[1])+' · '+esc(foodt().levels[r[2]])+' · '+esc(r[3])+' — '+esc(recipet().like)+' '+esc(recipeWhy(P.pick))+'.</p></div></div>'; }
+  h+='<div class="planrow"><span class="planpic" aria-hidden="true">🌱</span><div><p><b>'+esc(q.ladder)+'</b></p>'
+    +'<div class="ladder">'+q.steps.map((st,i)=>'<span class="'+(i<=cur?'done':(i===cur+1?'next':''))+'">'+(i<=cur?'✓ ':'')+esc(st)+'</span>').join('')+'</div>'
+    +'<p>'+esc(target?q.nextStep(target.name,q.steps[Math.min(6,cur+1)]):q.nextStepNone)+'</p>'
+    +(P.ex.topAttr&&P.ex.topAttrCount>=2?'<p>🧩 '+esc(q.pattern(q.attrs[P.ex.topAttr]||P.ex.topAttr,P.ex.topAttrCount))+'</p>':'')
+    +'</div></div>';
+  h+='<div class="planrow"><span class="planpic" aria-hidden="true">🌿</span><div><p><b>'+esc(q.env)+'</b></p>'
+    +P.env.map(t=>'<p>💛 '+esc(t)+'</p>').join('')+'</div></div>';
+  h+='<p>💛 '+esc(q.one)+'</p>'
+    +'<div class="row"><button type="button" class="main" data-recipeask>'+esc(recipet().ask)+'</button>'
+    +'<button type="button" data-foodplanlisten>'+esc(q.listen)+'</button></div></div>';
+  return h;
+}
+
 function foodSensHTML(){
   const F=foodt(), X=senst();
   const prof=(S.sensoryProfiles||[]).length ? S.sensoryProfiles[S.sensoryProfiles.length-1] : null;
@@ -7658,7 +7776,8 @@ function foodRecipeListHTML(){
       +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b></p><ol class="recipe-steps">'
       + d[2].split(/\.\s+/).filter(Boolean).map(y=>'<li>'+esc(y.replace(/\.$/,''))+'.</li>').join('') + '</ol>'
       +'<p><b>'+esc(F.swap)+':</b> '+esc(d[3])+'</p></details>'
-      +'<button class="bigbtn gold recipe-listen" data-clip="receta:'+x.ri+'" aria-label="'+esc(t('listen'))+': '+esc(d[0])+'">'+esc(t('listen'))+'</button></div>';
+      +(x.ri<9?'<button class="bigbtn gold recipe-listen" data-clip="receta:'+x.ri+'" aria-label="'+esc(t('listen'))+': '+esc(d[0])+'">'+esc(t('listen'))+'</button>'
+        :'<button class="bigbtn gold recipe-listen" data-recipelisten="'+x.ri+'" aria-label="'+esc(t('listen'))+': '+esc(d[0])+'">'+esc(t('listen'))+'</button>')+'</div>';
   }).join('');
 }
 function foodRecipesHTML(){
@@ -7676,6 +7795,8 @@ function foodLogHTML(){
     const idx=log.indexOf(e);
     return '<div class="logitem"><b>'+esc(e.name)+'</b> — '+esc(F.status[e.status]||e.status)
       +(e.texture?' · '+esc(F.textures[e.texture]||e.texture):'')
+      +(typeof e.step==='number'?' · 🌱 '+esc(foodElitet().steps[e.step]||''):'')
+      +(Array.isArray(e.attrs)&&e.attrs.length?' · '+esc(e.attrs.map(a=>foodElitet().attrs[a]||a).join(', ')):'')
       +(e.note?'<br><span class="muted">'+esc(e.note)+'</span>':'')
       +' <button class="lvlbtn" data-fooddel="'+idx+'" aria-label="'+esc(F.del)+': '+esc(e.name)+'">✕</button></div>';
   }).join('');
@@ -7684,6 +7805,9 @@ function foodLogHTML(){
     +'<input id="foodName" placeholder="'+esc(F.foodName)+'">'
     +'<div class="seg" style="margin:10px 0">'+['ok','tried','no'].map((k,i)=>'<button data-foodstatus="'+k+'" class="'+(i===0?'on':'')+'" aria-pressed="'+(i===0)+'">'+esc(F.status[k])+'</button>').join('')+'</div>'
     +'<select id="foodTexture">'+Object.keys(F.textures).map(k=>'<option value="'+k+'">'+esc(F.textures[k])+'</option>').join('')+'</select>'
+    +'<label>'+esc(foodElitet().stepLabel)+'</label><select id="foodStep">'+foodElitet().steps.map((st,i)=>'<option value="'+i+'"'+(i===foodStepSel?' selected':'')+'>'+esc(st)+'</option>').join('')+'</select>'
+    +'<p class="muted" style="margin:10px 0 4px">'+esc(foodElitet().attrLabel)+'</p><div class="foodattrs">'
+    +FOOD_ATTRS.map(a=>'<button type="button" data-foodattr="'+a+'" class="'+(foodAttrSel.includes(a)?'on':'')+'" aria-pressed="'+foodAttrSel.includes(a)+'">'+esc(foodElitet().attrs[a])+'</button>').join('')+'</div>'
     +'<input id="foodNote" placeholder="'+esc(F.note)+'" style="margin-top:10px">'
     +'<button class="bigbtn gold" id="foodAdd">'+esc(F.add)+'</button>'
     +(items||'<p class="muted">'+esc(F.empty)+'</p>')+'</div>';
@@ -7711,6 +7835,7 @@ function foodCardHTML(){
     +'<p>'+esc(F.intro)+'</p><button class="bigbtn gold" data-clip="comida:4">'+esc(t('listen'))+'</button><div class="warn">⚠️ '+esc(F.warn)+'</div>'
     +foodSensHTML()
     +needsHTML('food')
+    +foodPlanHTML()
     +foodSectionHTML(F.why,F.whyItems,6)
     +foodSectionHTML(F.steps,F.stepsItems,7)
     +foodSectionHTML(F.chain,F.chainItems,8)
@@ -7726,6 +7851,12 @@ function foodCardHTML(){
 let foodStatusSel='ok';
 function bindFoodRecipes(root){
   bindRecipeCard(root);
+  root.querySelectorAll('[data-recipelisten]').forEach(b=>{
+    if(b.dataset.bound)return; b.dataset.bound='1';
+    b.addEventListener('click',()=>{ const r=RECIPES[+b.dataset.recipelisten]; if(!r)return;
+      const d=r[4][L()]||r[4].es;
+      speakDynamic(d[0]+'. '+foodt().ing+': '+d[1]+'. '+foodt().how+': '+d[2]+' '+foodt().swap+': '+d[3]); });
+  });
   root.querySelectorAll('.food-recipe details').forEach(d=>{
     if(d.dataset.bound) return; d.dataset.bound='1';
     d.addEventListener('toggle',()=>{
@@ -7738,6 +7869,12 @@ function bindFoodRecipes(root){
   });
 }
 function bindFood(main){
+  main.querySelectorAll('[data-foodplanlisten]').forEach(b=>{ if(b.dataset.bound)return; b.dataset.bound='1';
+    b.addEventListener('click',()=>speakDynamic(foodPlanText())); });
+  main.querySelectorAll('[data-foodattr]').forEach(b=>{ if(b.dataset.bound)return; b.dataset.bound='1';
+    b.addEventListener('click',()=>{ const a=b.dataset.foodattr;
+      foodAttrSel=foodAttrSel.includes(a)?foodAttrSel.filter(x=>x!==a):foodAttrSel.concat([a]);
+      b.classList.toggle('on',foodAttrSel.includes(a)); b.setAttribute('aria-pressed',foodAttrSel.includes(a)); }); });
   main.querySelectorAll('[data-foodfilter]').forEach(b=>b.addEventListener('click',()=>{
     foodFilter=b.dataset.foodfilter; foodOpen=true; foodPathOpen=true;
     main.querySelectorAll('[data-foodfilter]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
@@ -7753,9 +7890,12 @@ function bindFood(main){
   if(add) add.addEventListener('click',()=>{
     const name=(document.getElementById('foodName').value||'').trim(); if(!name) return;
     if(!Array.isArray(S.foodLog)) S.foodLog=[];
+    const stepEl=document.getElementById('foodStep');
     S.foodLog.push({date:new Date().toLocaleString(),name:name,status:foodStatusSel,
       texture:document.getElementById('foodTexture').value,
+      step:stepEl?+stepEl.value:0,attrs:foodAttrSel.slice(),
       note:(document.getElementById('foodNote').value||'').trim()});
+    foodAttrSel=[];
     save(); toast(foodt().added); foodOpen=true; foodPathOpen=true; render();
     const d=document.getElementById('foodDetails'); if(d){ d.open=true; d.scrollIntoView({block:'start'}); }
   });
@@ -8402,7 +8542,8 @@ function sensHTML(){
       +'<button data-go="calma">🌿 '+esc(t('calm'))+'</button>'
       +'<button data-go="aprender">🧩 '+esc(t('therapies'))+'</button>'
       +'<button data-go="mivoz">🗣️ '+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'</button>'
-      +'<button data-go="padres">💛 '+esc(plt().title)+'</button></div>';
+      +'<button data-go="padres">💛 '+esc(plt().title)+'</button>'
+      +'<button data-openfood>🍎 '+esc(foodElitet().plan)+'</button></div>';
     const prev=sensResult.prev||null;
     h+='<p style="margin-top:16px">📈 '+esc(X.follow)+'</p>';
     if(prev && Array.isArray(prev.bySense)){
