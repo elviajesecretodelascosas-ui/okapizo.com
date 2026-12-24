@@ -5955,7 +5955,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     });
     pill.appendChild(txt); pill.appendChild(btn); document.body.appendChild(pill);
   }
-  navigator.serviceWorker.register('sw.js').then(function(reg){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
     /* Solo se pide el archivo de la app a okapizo.com: ningún dato privado sale del dispositivo. */
     function checkUpdate(){
       if(!navigator.onLine)return;
