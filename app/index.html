@@ -2176,6 +2176,18 @@ body{background:#f6f5f1!important;font-family:Inter,system-ui,sans-serif!importa
 .chat-opt-sec .chat-status-panel{padding:12px 0 0;border:0;max-height:none}
 .chat-opt-sec .chat-attach-menu{padding:0!important;width:100%}
 .chat-opt-sec .chat-clear-btn{border:1px solid #f0d9d6;background:#fff7f6;color:#9c3a32}
+.audio-toggle{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid #e3e9f0;background:#f6f9fc;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-head .who{min-width:0}.chat-head .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:430px){.chat-options-btn,.asst-options-btn{padding:8px 10px!important;font-size:14px}}
+.opt-sec{background:#fff;border:1px solid #ece7dd;border-radius:18px;margin:10px 0;overflow:hidden}
+.opt-sec-head{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border:0;background:transparent;font:inherit;font-size:16px;font-weight:850;color:#0b3b66;cursor:pointer;text-align:left}
+.opt-sec-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#eef4fb}
+.opt-sec-name{flex:1}.opt-sec-count{font-size:13px;font-weight:800;color:#5b7186;background:#f1f4f7;border-radius:999px;padding:2px 9px}
+.opt-sec-chev{font-size:22px;color:#8aa0b4;transition:transform .15s}.opt-sec.open .opt-sec-chev{transform:rotate(90deg)}
+.opt-sec-body{padding:2px 14px 14px}.opt-sec-body .chat-opt-sec,.opt-sec-body .asst-opt-sec{border:0;padding:0;margin:0}
+.cmd-row{display:flex;align-items:center;gap:6px;margin:6px 0}.cmd-main{flex:1;text-align:left}
+.cmd-form{display:flex;flex-direction:column;gap:8px;margin-top:10px}.cmd-form input,.cmd-form select{font:inherit;padding:11px 12px;border:1px solid #ddd6c8;border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
+.cmd-empty{color:#5b7186;margin:8px 0}
 .sol-cats{display:flex;flex-direction:column;gap:8px}
 .sol-cat{border:1px solid #ece7dd;border-radius:14px;background:#fdfcfa;overflow:hidden}
 .sol-cat-head{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:0;background:transparent;font:inherit;font-size:16px;font-weight:800;color:#0b3b66;cursor:pointer;text-align:left}
@@ -2692,9 +2704,9 @@ const store = {
 };
 function defaultState(){
   return {
-    settings:{lang:'es', voice:'mother', okapizoVoice:'madre', greetVoice:'madre', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false, humanVoiceAlways:true, responseMode:'both'},
+    settings:{lang:'es', voice:'mother', okapizoVoice:'madre', greetVoice:'madre', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false, humanVoiceAlways:true, responseMode:'both', audioOn:true},
     profile:{name:'', childName:'', age:'', ageRange:'', interact:'', calmChoice:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], solFavs:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], solFavs:[], customCmds:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
     learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
   };
@@ -2725,12 +2737,13 @@ function loadState(user){
       d.settings = Object.assign(d.settings, p.settings||{}); const fixedLang=store.get('okapizo:lang-fixed'); if(['es','en','pt','fr','it'].includes(fixedLang)){d.settings.lang=fixedLang;d.settings.langFixed=true;} if(!['es','en','pt','fr','it'].includes(d.settings.lang))d.settings.lang='es';
       if(d.settings.voice!=='father') d.settings.voice='mother';
       d.settings.humanVoiceAlways=d.settings.humanVoiceAlways!==false;
+      d.settings.audioOn=d.settings.audioOn!==false;
       if(!['speaking','written','both'].includes(d.settings.responseMode))d.settings.responseMode='both';
       d.profile = Object.assign(d.profile, p.profile||{});
       /* Si el nombre ya esta en el perfil (Padres/Personaliza), cuenta
          como registrado: OKAPIZO saluda y responde por ese nombre. */
       if(String(d.profile.name||'').trim()||String(d.profile.childName||'').trim()) d.settings.registered=true;
-      ['favorites','solFavs','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      ['favorites','solFavs','customCmds','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
@@ -2839,12 +2852,17 @@ function humanVoiceAlways(){ try{ return S.settings.humanVoiceAlways!==false; }c
 function responseMode(){ try{ return ['speaking','written','both'].includes(S.settings.responseMode)?S.settings.responseMode:'both'; }catch(e){ return 'both'; } }
 let explicitSpeechUntil=0;
 function allowExplicitSpeech(ms){ explicitSpeechUntil=Math.max(explicitSpeechUntil,Date.now()+(ms||6000)); }
-function speechAllowed(){ return responseMode()!=='written'||Date.now()<explicitSpeechUntil; }
+function audioOn(){ try{ return S.settings.audioOn!==false; }catch(e){ return true; } }
+function speechAllowed(){ return audioOn()&&(responseMode()!=='written'||Date.now()<explicitSpeechUntil); }
 /* OKAPIZO habla solo cuando se le pide: sin saludos automaticos con
    voz al entrar ni al abrir el chat. La voz automatica solo suena
    si la familia eligio el modo Hablando; en Ambos/Por escrito la
    voz espera un toque, un comando o un boton Escuchar. */
 function autoVoiceAllowed(){ return responseMode()==='speaking'; }
+const AUDIO_T={es:{on:'Audio de OKAPIZO activado',off:'Audio de OKAPIZO desactivado',label:'Activar o desactivar el audio de OKAPIZO'},en:{on:'OKAPIZO audio on',off:'OKAPIZO audio off',label:'Turn OKAPIZO audio on or off'},pt:{on:'Áudio do OKAPIZO ativado',off:'Áudio do OKAPIZO desativado',label:'Ativar ou desativar o áudio do OKAPIZO'},fr:{on:'Audio OKAPIZO activé',off:'Audio OKAPIZO désactivé',label:'Activer ou désactiver l’audio OKAPIZO'},it:{on:'Audio OKAPIZO attivo',off:'Audio OKAPIZO disattivo',label:'Attiva o disattiva l’audio OKAPIZO'}};
+function audiot(){ return AUDIO_T[L()]||AUDIO_T.es; }
+function audioBtnHTML(){ const on=audioOn(); return '<button type="button" class="audio-toggle" data-audio-toggle aria-pressed="'+on+'" aria-label="'+esc(audiot().label)+'" title="'+esc(audiot().label)+'">'+(on?'🔊':'🔇')+'</button>'; }
+function bindAudioToggle(root,rerender){ (root||document).querySelectorAll('[data-audio-toggle]').forEach(b=>{ if(b.dataset.abound)return; b.dataset.abound='1'; b.addEventListener('click',()=>{ S.settings.audioOn=!audioOn(); save(); if(!audioOn()){ try{stopAudio();}catch(e){} try{speechSynthesis.cancel();}catch(e){} } toast(audioOn()?audiot().on:audiot().off); if(rerender)rerender(); }); }); }
 function responseModeHTML(){ const q=voicet(),m=responseMode(); const opt=(v,l)=>'<button type="button" data-response-mode="'+v+'" aria-pressed="'+(m===v)+'" class="'+(m===v?'on':'')+'">'+esc(l)+'</button>';
   return '<div class="respmode"><b>'+esc(q.respTitle)+'</b><div class="respgrid" role="group" aria-label="'+esc(q.respTitle)+'">'+opt('speaking',q.respSpeaking)+opt('written',q.respWritten)+opt('both',q.respBoth)+'</div><small>'+esc(q.respHint)+'</small></div>'; }
 function bindResponseMode(root){ (root||document).querySelectorAll('[data-response-mode]').forEach(b=>{ if(b.dataset.rmbound)return; b.dataset.rmbound='1'; b.addEventListener('click',()=>{ S.settings.responseMode=b.dataset.responseMode; save(); toast(voicet().saved); if(typeof chatOpenFlag!=='undefined'&&chatOpenFlag&&typeof chatRender==='function')chatRender(); else render(); }); }); }
@@ -5119,6 +5137,38 @@ function pickChildChoice(i){
    cosas, responde preguntas sencillas y sigue la conversacion
    («si», «el primero», «no, el otro», «repite»). Todo en el dispositivo. */
 let lastIntent={cmd:'',at:0}, intentRunning=false;
+/* Conversacion fluida con memoria de contexto corto: OKAPIZO recuerda
+   el tema y la ultima respuesta de esta conversacion (solo en
+   memoria, unos minutos) para seguir el hilo: «y manana?», «por
+   que?», «cuentame mas», «eso», «si». No se guarda en disco. */
+let convCtx={topic:'',cmd:'',answer:'',at:0,turns:[]};
+const CONV_TOPICS=[['clima',/clima|tiempo|lluvia|sol|frio|calor|weather|rain|chuva|pluie|pioggia/],['comida',/receta|comer|comida|hambre|recipe|food|receita|comida|recette|ricetta/],['rutina',/rutina|mi dia|routine|rotina|routine|giornata/],['calma',/calma|ruido|respir|calm|barulho|bruit|rumore/],['agua',/agua|sed|water|sede|eau|acqua/],['bano',/bano|toilet|banho|toilettes|bagno/],['jugar',/jugar|juego|play|brincar|jouer|giocare/],['dormir',/dormir|sueno|sleep|sono|sommeil|sonno/],['colegio',/colegio|deberes|escuela|school|homework|escola|ecole|scuola|compiti/],['frase',/frase|phrase/]];
+function convTopicOf(txt){ const t=normTxt(txt); for(const r of CONV_TOPICS){ if(r[1].test(t))return r[0]; } return ''; }
+function convRemember(raw,answer){
+  const topic=convTopicOf(raw)||convTopicOf(answer)||convCtx.topic;
+  convCtx={topic:topic,cmd:String(raw||'').slice(0,160),answer:String(answer||'').slice(0,400),at:Date.now(),
+    turns:convCtx.turns.concat([{u:String(raw||'').slice(0,120),a:String(answer||'').slice(0,200)}]).slice(-6)};
+}
+const CONV_T={
+ es:{more:t=>'Claro, seguimos con '+t+'. Cuéntame qué parte quieres y lo hacemos paso a paso, con calma 💛',why:t=>'Porque te ayuda a estar tranquilo y seguro con '+t+', paso a paso y sin prisa. Si quieres, lo hacemos juntos ahora 💛',yes:t=>'¡Perfecto! Seguimos con '+t+', a tu ritmo 💛',topic:{clima:'el clima',comida:'la comida',rutina:'tu rutina',calma:'la calma',agua:'el agua',bano:'ir al baño',jugar:'jugar',dormir:'dormir',colegio:'el colegio',frase:'la frase del día',otro:'eso'}},
+ en:{more:t=>'Of course, let us keep going with '+t+'. Tell me which part you want and we do it step by step, calmly 💛',why:t=>'Because it helps you feel calm and safe with '+t+', step by step and no hurry. If you like, we do it together now 💛',yes:t=>'Perfect! We keep going with '+t+', at your pace 💛',topic:{clima:'the weather',comida:'food',rutina:'your routine',calma:'calm',agua:'water',bano:'the toilet',jugar:'playing',dormir:'sleep',colegio:'school',frase:'the phrase of the day',otro:'that'}},
+ pt:{more:t=>'Claro, continuamos com '+t+'. Diz-me que parte queres e fazemos passo a passo, com calma 💛',why:t=>'Porque te ajuda a estar tranquilo e seguro com '+t+', passo a passo e sem pressa. Se quiseres, fazemos juntos agora 💛',yes:t=>'Perfeito! Continuamos com '+t+', ao teu ritmo 💛',topic:{clima:'o tempo',comida:'a comida',rutina:'a tua rotina',calma:'a calma',agua:'a água',bano:'ir à casa de banho',jugar:'brincar',dormir:'dormir',colegio:'a escola',frase:'a frase do dia',otro:'isso'}},
+ fr:{more:t=>'Bien sûr, on continue avec '+t+'. Dis-moi quelle partie tu veux et on le fait pas à pas, calmement 💛',why:t=>'Parce que ça t’aide à être tranquille et en sécurité avec '+t+', pas à pas et sans presse. Si tu veux, on le fait ensemble maintenant 💛',yes:t=>'Parfait ! On continue avec '+t+', à ton rythme 💛',topic:{clima:'la météo',comida:'le repas',rutina:'ta routine',calma:'le calme',agua:'l’eau',bano:'les toilettes',jugar:'jouer',dormir:'dormir',colegio:'l’école',frase:'la phrase du jour',otro:'ça'}},
+ it:{more:t=>'Certo, continuiamo con '+t+'. Dimmi quale parte vuoi e lo facciamo passo passo, con calma 💛',why:t=>'Perché ti aiuta a stare tranquillo e sicuro con '+t+', passo passo e senza fretta. Se vuoi, lo facciamo insieme ora 💛',yes:t=>'Perfetto! Continuiamo con '+t+', al tuo ritmo 💛',topic:{clima:'il meteo',comida:'il cibo',rutina:'la tua routine',calma:'la calma',agua:'l’acqua',bano:'il bagno',jugar:'giocare',dormir:'dormire',colegio:'la scuola',frase:'la frase del giorno',otro:'questo'}}};
+function convFollowUp(raw){
+  if(!convCtx.at||Date.now()-convCtx.at>600000)return false;
+  const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|okapi|capiso|ocapi)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(!txt)return false;
+  const q=CONV_T[L()]||CONV_T.es, topic=q.topic[convCtx.topic]||q.topic.otro;
+  if(/^(y )?(manana|tomorrow|amanha|demain|domani)\??$/.test(txt)&&convCtx.topic==='clima'){ runCommand('como esta el clima manana'); return true; }
+  if(/^(y )?(hoy|today|hoje|aujourd hui|oggi)\??$/.test(txt)&&convCtx.topic==='clima'){ runCommand('como esta el clima'); return true; }
+  if(/^(por que|porque|why|pourquoi|perche)\??$/.test(txt)){ homeAnswer=q.why(topic); speakDynamic(homeAnswer); return true; }
+  if(/^(cuentame mas|dime mas|y eso|y luego|y despues|tell me more|and then|conta me mais|e depois|dis m en plus|et ensuite|dimmi di piu|e poi)\??$/.test(txt)){ homeAnswer=q.more(topic); speakDynamic(homeAnswer); return true; }
+  if(/^(si|vale|ok|de acuerdo|yes|sim|oui|certo)\.?$/.test(txt)&&convCtx.topic){ homeAnswer=q.yes(topic); speakDynamic(homeAnswer); return true; }
+  if(/^(eso|lo mismo|igual|that|the same|isso|o mesmo|ca|la meme chose|questo|lo stesso)\.?$/.test(txt)&&convCtx.cmd){ runCommand(convCtx.cmd); return true; }
+  return false;
+}
+
 const INTENT_T={
  es:{homework:'Vamos con los deberes paso a paso, sin prisa: primero miramos qué pide, lo partimos en trocitos pequeños y hacemos uno cada vez, celebrando cada avance. Dime la asignatura o léeme el enunciado y lo resolvemos juntos 💛',how:'Estoy muy bien, gracias por preguntar. Me alegra estar contigo. ¿Qué quieres hacer hoy?',who:'Soy OKAPIZO, tu amigo y tu guardián. Estoy aquí para ayudarte, siempre.',can:'Puedo ayudarte con agua, baño, comida y recetas, calma, rutinas, juegos, cuentos y SOS si estás en crisis. Dime qué necesitas, a tu manera.',noWater:'Vale, sin agua. ¿Qué prefieres?',then:'Después seguimos con',bad:'Te entiendo. ¿Qué te ayudaría ahora?'},
  en:{homework:'Let us do homework step by step, no hurry: first we look at what it asks, split it into small pieces and do one at a time, celebrating each step. Tell me the subject or read me the question and we solve it together 💛',how:'I am very well, thank you for asking. I am happy to be with you. What would you like to do today?',who:'I am OKAPIZO, your friend and your guardian. I am here to help you, always.',can:'I can help with water, toilet, food and recipes, calm, routines, games, stories and SOS in a crisis. Tell me what you need, in your own way.',noWater:'Okay, no water. What would you prefer?',then:'Then we continue with',bad:'I understand you. What would help you now?'},
@@ -5934,6 +5984,8 @@ function netUnknownIdeas(raw){
 let cmdSeq=0;
 function runCommand(raw){
   const mySeq=++cmdSeq;
+  if(!customCmdRunning){ const cc=matchCustomCmd(raw); if(cc){ runCustomCmd(cc); return; } }
+  if(convFollowUp(raw))return;
   /* Red/perfiles claros antes que elegir dibujo: «perfiles de ayuda»
      no debe convertirse en tocar «Necesito ayuda». Crisis manda. */
   if(!/\b(crisis|crise|crisi|panico|panic|socorro|auxilio|salvame|superheroe)\b/.test(normTxt(raw))&&(prodCommand(raw)||netCommand(raw)))return;
@@ -6040,7 +6092,7 @@ function runCommand(raw){
   if(/jugar|juego|play|game|brincar|jouer|giocare|aprender|learn|apprendre|imparare/.test(txt)){ homeSay(q.learn,['extra',3]); setTimeout(()=>{ if(mySeq===cmdSeq)go('aprender'); },900); return; }
   if(/agua|water|comer|eat|bano|toilet|voz|voice|falar|parler|parlare|hablar|talk/.test(txt)){ homeSay(q.voice,['extra',0]); setTimeout(()=>{ if(mySeq===cmdSeq)go('mivoz'); },900); return; }
   if(/gracias|thank|obrigad|merci|grazie/.test(txt)){ homeSay(q.thanks,['frase',1]); return; }
-  if(/hola|hello|ola|bonjour|ciao|buenas/.test(txt)){ if(name&&!(typeof asstBusy!=='undefined'&&asstBusy)){ homeAnswer=(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '); const hb=document.getElementById('cmdAnswer'); if(hb){hb.textContent=homeAnswer;hb.classList.add('show');} allowExplicitSpeech(); playGreeting(); return; } homeSay(name?(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '):q.hello,['saludo',0]); return; }
+  if(/^(hola|hello|ola|bonjour|ciao|buenas|buenos dias|buenas tardes|buenas noches|good morning|good afternoon|bom dia|boa tarde|boa noite|bonsoir|buongiorno|buonasera)( okapizo| okapi)?$/.test(txt)){ if(name&&!(typeof asstBusy!=='undefined'&&asstBusy)){ homeAnswer=(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '); const hb=document.getElementById('cmdAnswer'); if(hb){hb.textContent=homeAnswer;hb.classList.add('show');} allowExplicitSpeech(); playGreeting(); return; } homeSay(name?(GREET_SAY[L()]||GREET_SAY.es)(name).join(' '):q.hello,['saludo',0]); return; }
   homeAnswer=asstAnswerWithName(infot().unknown+' '+netUnknownIdeas(originalRaw));
   showChildChoices(['recetas para mi hijo','como esta el clima','que hora es','quiero agua','quiero calma','necesito ayuda'].map(cmd=>childChoiceOf(childEntryByCmd(cmd),normTxt(raw))),normTxt(raw));
   homeAnswer=asstAnswerWithName(infot().unknown+' '+nett().ideas);
@@ -6168,16 +6220,10 @@ function initAssistant(){
   ov.id='asstOverlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','OKAPIZO');
   ov.innerHTML='<div class="asst-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
     +'<div class="asst-who"><b>OKAPIZO</b><p class="asst-status" id="asstStatus" aria-live="polite"></p></div>'
-    +'<button type="button" class="asst-options-btn" id="asstOptionsBtn" aria-expanded="false"></button>'
+    +'<span id="asstAudioBtn"></span><button type="button" class="asst-options-btn" id="asstOptionsBtn" aria-expanded="false"></button>'
     +'<button type="button" class="asst-close" id="asstClose"></button></div>'
     +'<div class="asst-body" id="asstBody">'
-    +'<div class="asst-options" id="asstOptions">'
-    +'<section class="asst-opt-sec"><h3 id="asstQuickTitle"></h3><div class="asst-opt-grid" id="asstQuick"></div></section>'
-    +'<section class="asst-opt-sec" id="asstSolSec"><h3 id="asstSolTitle"></h3><div id="asstSol"></div></section>'
-    +'<section class="asst-opt-sec"><h3 id="asstListenTitle"></h3>'
-    +'<label class="asst-keep"><input type="checkbox" id="asstKeep"><span><span id="asstKeepTxt"></span><small id="asstKeepHint"></small></span></label>'
-    +'<div class="asst-listen-btns"><button type="button" class="main" id="asstAgain"></button><button type="button" id="asstStop"></button></div></section>'
-    +'</div>'
+    +'<div class="asst-options" id="asstOptions"></div>'
     +'<div class="asst-heard" id="asstHeard" aria-live="polite"></div>'
     +'<div class="asst-answer" id="asstAnswer" aria-live="polite"></div>'
     +'<div class="asst-chat" id="asstChat" aria-live="polite"></div>'
@@ -6192,7 +6238,7 @@ function initAssistant(){
     +msgbarToolsHTML('mensaje')+'</form></div>';
   document.body.appendChild(ov);
   document.getElementById('asstClose').addEventListener('click',closeAssistant);
-  document.getElementById('asstOptionsBtn').addEventListener('click',()=>{ const o=document.getElementById('asstOptions'),b=document.getElementById('asstOptionsBtn'); const open=o.classList.toggle('open'); b.setAttribute('aria-expanded',String(open)); });
+  document.getElementById('asstOptionsBtn').addEventListener('click',()=>{ const o=document.getElementById('asstOptions'),b=document.getElementById('asstOptionsBtn'); const open=o.classList.toggle('open'); if(open){ optCloseAll('asst'); chatPaintHead(); } b.setAttribute('aria-expanded',String(open)); });
   document.getElementById('asstMic').addEventListener('click',()=>{ asstUserStopped=false; asstBusy=false; asstRetries=0; asstNetFails=0; stopAsstRec(); startAsstListening(); });
   document.getElementById('asstPlusBtn').addEventListener('click',()=>{
     const box=document.getElementById('asstAttachBox'),btn=document.getElementById('asstPlusBtn');
@@ -6219,19 +6265,12 @@ function initAssistant(){
     const k=b.dataset.msgtool;
     if(k==='mensaje'){ closeAssistant(); openChat('okapizo'); }
     else if(k==='ayuda'){ const o=document.getElementById('asstOptions'),ob=document.getElementById('asstOptionsBtn');
-      if(o)o.classList.add('open'); if(ob)ob.setAttribute('aria-expanded','true');
+      optCloseAll('asst'); chatPaintHead(); if(o)o.classList.add('open'); if(ob)ob.setAttribute('aria-expanded','true');
       const body=document.getElementById('asstBody'); if(body)body.scrollTop=0; }
     else if(k==='pictos'){ closeAssistant(); go('mivoz'); }
     else if(k==='sos'){ closeAssistant(); go('sos'); }
     else if(k==='calma'){ closeAssistant(); go('calma'); }
   }));
-  document.getElementById('asstStop').addEventListener('click',()=>{ asstUserStopped=true; asstBusy=false; asstKeep=false; const k=document.getElementById('asstKeep'); if(k)k.checked=false; stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); });
-  document.getElementById('asstAgain').addEventListener('click',()=>{ asstUserStopped=false; asstBusy=false; asstRetries=0; asstNetFails=0; stopAsstRec(); startAsstListening(); });
-  document.getElementById('asstKeep').addEventListener('change',e=>{
-    asstKeep=!!e.target.checked; asstUserStopped=false;
-    if(asstKeep){ asstWakeUntil=Date.now()+86400000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().listening(asstName()),true); }
-    else { stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); }
-  });
   document.getElementById('asstWrite').addEventListener('submit',e=>{
     e.preventDefault(); const inp=document.getElementById('asstWriteText');
     const v=inp?inp.value.trim():''; if(v){ asstWakeUntil=Date.now()+60000; handleAsstFinal(v,true); if(inp)inp.value=''; }
@@ -6250,7 +6289,7 @@ function asstSync(){
   set('asstFabTxt',q.fab); const bn=asstName(); set('asstFabBubble',(bn&&q.bubbleHi)?q.bubbleHi(bn):q.bubble); set('asstClose','✕'); set('asstAgain',q.again); set('asstStop',q.stop);
   set('asstKeepTxt',q.keep); set('asstKeepHint',q.keepHint);
   const ot=(typeof chatoptt==='function')?chatoptt():{options:'Opciones',quick:'Respuestas rápidas',sol:'Soluciones de OKAPIZO'};
-  set('asstOptionsBtn','☰ '+ot.options); set('asstQuickTitle',ot.quick); set('asstSolTitle',ot.sol);
+  set('asstOptionsBtn','☰ '+ot.options); const ab2=document.getElementById('asstAudioBtn'); if(ab2){ ab2.innerHTML=audioBtnHTML(); bindAudioToggle(ab2,asstSync); } set('asstQuickTitle',ot.quick); set('asstSolTitle',ot.sol);
   set('asstListenTitle',({es:'Escucha',en:'Listening',pt:'Escuta',fr:'Écoute',it:'Ascolto'}[L()]||'Escucha'));
   const cb=document.getElementById('asstClose'); if(cb)cb.setAttribute('aria-label',q.close);
   const sb=document.getElementById('asstSend'); if(sb)sb.setAttribute('aria-label',q.send);
@@ -6305,10 +6344,30 @@ function chatPaintHead(){
     });
   };
   if(q.quick){
-    paint('asstQuick',q.quick.slice(0,8));
-    const solBox=document.getElementById('asstSol');
-    if(solBox){ solBox.innerHTML=solCatsHTML('asst');
-      bindSolCats(solBox,'asst',cmd=>{ const o=document.getElementById('asstOptions'),ob=document.getElementById('asstOptionsBtn'); if(o)o.classList.remove('open'); if(ob)ob.setAttribute('aria-expanded','false'); asstWakeUntil=Date.now()+60000; handleAsstFinal(cmd,true); },chatPaintHead); }
+    const box=document.getElementById('asstOptions');
+    if(box){
+      const ot=chatoptt(), quick=q.quick.slice(0,8);
+      const listenBody='<label class="asst-keep"><input type="checkbox" id="asstKeep"><span><span id="asstKeepTxt"></span><small id="asstKeepHint"></small></span></label>'
+        +'<div class="asst-listen-btns"><button type="button" class="main" id="asstAgain"></button><button type="button" id="asstStop"></button></div>';
+      box.innerHTML=optSecHTML('asst','quick','⚡',ot.quick,quick.length,quickCatsHTML('asst',quick,'data-asstchip'))
+        +optSecHTML('asst','sol','🧭',ot.sol,SOL_CATS.length,solCatsHTML('asst'))
+        +optSecHTML('asst','cmds','⭐',ot.cmds,customCmds().length,cmdCatsHTML('asst'))
+        +optSecHTML('asst','listen','🎧',ot.listen,null,listenBody);
+      bindOptSecs(box);
+      const closeOpts=()=>{ box.classList.remove('open'); const ob=document.getElementById('asstOptionsBtn'); if(ob)ob.setAttribute('aria-expanded','false'); };
+      box.querySelectorAll('[data-asstchip]').forEach(b=>b.addEventListener('click',()=>{ closeOpts(); asstWakeUntil=Date.now()+60000; handleAsstFinal(b.dataset.asstchip.replace(/^[^A-Za-zÀ-ÿ0-9]+\s*/,''),true); }));
+      bindSolCats(box,'asst',cmd=>{ closeOpts(); asstWakeUntil=Date.now()+60000; handleAsstFinal(cmd,true); },chatPaintHead);
+      bindCmdCats(box,'asst',phrase=>{ closeOpts(); asstWakeUntil=Date.now()+60000; handleAsstFinal(phrase,true); },chatPaintHead);
+      const aq=asstt();
+      const setT=(id,txt)=>{ const el=document.getElementById(id); if(el)el.textContent=txt; };
+      setT('asstAgain',aq.again); setT('asstStop',aq.stop); setT('asstKeepTxt',aq.keep); setT('asstKeepHint',aq.keepHint);
+      const keep=document.getElementById('asstKeep'); if(keep){ keep.checked=!!asstKeep;
+        keep.addEventListener('change',e=>{ asstKeep=!!e.target.checked; asstUserStopped=false;
+          if(asstKeep){ asstWakeUntil=Date.now()+86400000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().listening(asstName()),true); }
+          else { stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); } }); }
+      const ag=document.getElementById('asstAgain'); if(ag)ag.addEventListener('click',()=>{ asstUserStopped=false; asstBusy=false; asstRetries=0; asstNetFails=0; stopAsstRec(); startAsstListening(); });
+      const st=document.getElementById('asstStop'); if(st)st.addEventListener('click',()=>{ asstUserStopped=true; asstBusy=false; asstKeep=false; const k=document.getElementById('asstKeep'); if(k)k.checked=false; stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); });
+    }
   }
 }
 function openAssistant(){
@@ -6329,7 +6388,9 @@ function openAssistant(){
   if(ans){ ans.classList.remove('show'); ans.textContent=''; }
   try{ if(navigator.vibrate)navigator.vibrate(30); }catch(e){}
   const greetName=asstName();
-  if(S.settings.greetOn!==false){
+  let alreadyGreeted=false;
+  try{ alreadyGreeted=!!sessionStorage.getItem('okapizoGreeted'); }catch(e){}
+  if(S.settings.greetOn!==false&&!alreadyGreeted){
     try{ sessionStorage.setItem('okapizoGreeted','1'); }catch(e){}
     /* Saluda por el nombre del perfil; sin perfil tambien saluda,
        nunca se abre mudo. */
@@ -6528,6 +6589,7 @@ function handleAsstFinal(raw,typed){
   setTimeout(()=>{ asstBusy=false; },200);
   ans=asstAnswerWithName(ans);
   homeAnswer=ans;
+  convRemember(clean,ans);
   asstShow('asstAnswer',q.answer,ans);
   chatAdd('ok',ans);
   asstSpeakAnswer(ans,clean);
@@ -6576,11 +6638,11 @@ const CHAT_T={
  it:{strip:'💬 Chat con OKAPIZO',stripSub:'La tua finestra di chat individuale: scrivimi o parlami e invita familiari o specialisti.',title:'Chat con OKAPIZO',status:n=>n?('Ti ascolto con amore, '+n+' 💛'):'Ti ascolto con amore 💛',invite:'👥 Invita',close:'✕',ph:'Scrivi…',send:'➤',mic:'🎙️',typing:'OKAPIZO sta scrivendo…',hello:n=>n?('Ciao, '+n+'! 💛 Sono OKAPIZO, il tuo amico e guardiano. Questa è la nostra chat individuale: scrivimi o parlami a modo tuo e ti rispondo con amore. Di cosa hai bisogno oggi?'):'Ciao! 💛 Sono OKAPIZO, il tuo amico e guardiano. Questa è la nostra chat individuale: scrivimi o parlami a modo tuo e ti rispondo con amore. Di cosa hai bisogno oggi?',fallback:n=>n?('Ti ascolto con tutto il mio amore, '+n+'. Raccontami un po’ di più o tocca un disegno sotto e ti aiuto passo passo 💛'):'Ti ascolto con tutto il mio amore. Raccontami un po’ di più o tocca un disegno sotto e ti aiuto passo passo 💛',openGuide:'Ti apro la guida passo passo 💛',chips:['💧 Voglio acqua','🚽 Voglio andare in bagno','🌿 Voglio calma','🍎 Ricette per mio figlio','🆘 Sono in crisi, aiuto','Frase del giorno'],note:'Questa chat è salvata solo su questo dispositivo. Puoi cancellarla quando vuoi.',clear:'Cancella conversazione',cleared:'Conversazione cancellata da questo dispositivo',clearTitle:'Cancellare questa conversazione?',clearBody:'La cronologia salvata su questo dispositivo verrà cancellata. Non si può annullare.',clearConfirm:'Cancella',clearCancel:'Annulla',emptyTitle:'Conversazione vuota',emptySub:'Quando scriverai o parlerai, apparirà qui.',invTitle:'Invita familiari o specialisti',invSub:'Scegli chi inviti e condividi l’invito. Aprendo il link, quella persona entra in OKAPIZO sul suo telefono e crea il suo profilo.',family:'👨‍👩‍👧 Familiare',specialist:'🩺 Specialista',namePh:'Nome di chi inviti (opzionale)',share:'📲 Condividi invito',copy:'🔗 Copia link',whats:'WhatsApp',mail:'✉️ E-mail',copied:'Invito copiato 💛 Incollalo dove vuoi.',invNote:'L’invito non porta dati di tuo figlio né del tuo profilo: solo il link dell’app. Ognuno parla con OKAPIZO sul suo telefono; per parlarvi, condividete via WhatsApp o e-mail da qui.',msgFam:n=>('Ciao'+(n?' '+n:'')+'! 💛 Ti invito su OKAPIZO, l’app gratuita della nostra famiglia TEA: chat con OKAPIZO, La mia voce con pittogrammi, SOS, calma, routine e ricette. Aprila qui e crea il tuo profilo: '),msgEsp:n=>('Ciao'+(n?' '+n:'')+'! 💛 La invito a conoscere OKAPIZO, l’app gratuita che accompagna la nostra famiglia TEA: chat, La mia voce con pittogrammi, SOS sensoriale, calma, routine, profilo sensoriale e ricette. Può aprirla qui: '),welcomeFam:'💛 Benvenuto/a in OKAPIZO! La tua famiglia ti ha invitato. Crea il tuo profilo e OKAPIZO ti saluterà per nome.',welcomeEsp:'💛 Benvenuto/a in OKAPIZO! Una famiglia TEA l’ha invitata a conoscere l’app. Crei il suo profilo ed esplori La mia voce, SOS, calma e il profilo sensoriale.',contactNote:'Questo filo è il vostro spazio su questo telefono. Scrivi il messaggio e invialo via WhatsApp o condividilo: OKAPIZO non invia nulla senza il tuo tocco.',sendVia:'Invia questo messaggio:',added:'Salvato nelle tue chat 💛',delContact:'Rimuovi questa chat',roleFam:'Familiare',roleEsp:'Specialista'}
 };
 const CHAT_OPT_T={
- es:{options:'Opciones',com:'Comunicación',quick:'Respuestas rápidas',sol:'Soluciones de OKAPIZO',voice:'Voz',attach:'Adjuntar',status:'Estados',del:'Borrar'},
- en:{options:'Options',com:'Communication',quick:'Quick replies',sol:'OKAPIZO solutions',voice:'Voice',attach:'Attach',status:'Status',del:'Delete'},
- pt:{options:'Opções',com:'Comunicação',quick:'Respostas rápidas',sol:'Soluções do OKAPIZO',voice:'Voz',attach:'Anexar',status:'Estados',del:'Apagar'},
- fr:{options:'Options',com:'Communication',quick:'Réponses rapides',sol:'Solutions OKAPIZO',voice:'Voix',attach:'Joindre',status:'Statuts',del:'Effacer'},
- it:{options:'Opzioni',com:'Comunicazione',quick:'Risposte rapide',sol:'Soluzioni OKAPIZO',voice:'Voce',attach:'Allega',status:'Stati',del:'Cancella'}};
+ es:{options:'Opciones',com:'Comunicación',quick:'Respuestas rápidas',sol:'Soluciones de OKAPIZO',voice:'Voz',attach:'Adjuntar',status:'Estados',del:'Borrar',cmds:'Mis comandos',listen:'Escucha'},
+ en:{options:'Options',com:'Communication',quick:'Quick replies',sol:'OKAPIZO solutions',voice:'Voice',attach:'Attach',status:'Status',del:'Delete',cmds:'My commands',listen:'Listening'},
+ pt:{options:'Opções',com:'Comunicação',quick:'Respostas rápidas',sol:'Soluções do OKAPIZO',voice:'Voz',attach:'Anexar',status:'Estados',del:'Apagar',cmds:'Os meus comandos',listen:'Escuta'},
+ fr:{options:'Options',com:'Communication',quick:'Réponses rapides',sol:'Solutions OKAPIZO',voice:'Voix',attach:'Joindre',status:'Statuts',del:'Effacer',cmds:'Mes commandes',listen:'Écoute'},
+ it:{options:'Opzioni',com:'Comunicazione',quick:'Risposte rapide',sol:'Soluzioni OKAPIZO',voice:'Voce',attach:'Allega',status:'Stati',del:'Cancella',cmds:'I miei comandi',listen:'Ascolto'}};
 function chatoptt(){ return CHAT_OPT_T[L()]||CHAT_OPT_T.es; }
 const CHAT_LIST_T={
  es:{my:'Mis chats',newChat:'＋ Nuevo chat con otro usuario OKAPIZO',note:'Sin servidor: los mensajes no viajan solos entre móviles. La invitación abre OKAPIZO en el otro móvil y el código une vuestra sala de videollamada; para escribirle, comparte el mensaje por WhatsApp o el menú del móvil desde su chat.',code:'Código de este chat',codeSub:'Compártelo solo con esa persona: con él crea el mismo chat y entra en vuestra videollamada.',create:'Crear chat e invitar',needName:'Escribe su nombre para crear el chat 💛',avatar:'Elige su avatar',haveCode:'¿Te dieron un código?',codePh:'Escribe el código (ej. OK-AB12CD34)',addCode:'Añadir chat con código',badCode:'Ese código no parece de OKAPIZO 🥺 Revisa las letras.',delChat:'Eliminar este chat',delTitle:n=>'¿Eliminar el chat con '+n+'?',delBody:'Se borrará este chat y su historial de este móvil. No se puede deshacer.',deleted:'Chat eliminado de este móvil',empty:'Sin mensajes todavía',video:'Videollamada',joined:'💛 Chat creado con tu código. Aquí preparas tus mensajes y compartes la videollamada; sin servidor, los mensajes no llegan solos al otro móvil: envíalos por WhatsApp o el menú de compartir.'},
@@ -6661,7 +6723,7 @@ function msgbarAttachHTML(){
     +opt('camera','📷',at.camera)+opt('gallery','🖼️',at.gallery)+opt('files','📎',at.files)+opt('video','🎥',at.videoOpt)+opt('avatar','🧑‍🎨',at.avatarOpt)+'</div>';
 }
 function chatOpenFamily(){
-  chatOptionsOpen=true; chatAttachOpen=false; chatRender();
+  chatOptionsOpen=true; chatAttachOpen=false; optOpen['chat:com']=true; chatRender();
   const p=document.getElementById('chatInvitePanel');
   if(p){ p.classList.add('open'); chatSyncInvite(); p.scrollIntoView({block:'start',behavior:'smooth'}); }
 }
@@ -6670,7 +6732,7 @@ let chatThread='okapizo', chatInvRole='familia', chatOpenFlag=false, chatClearCo
 function chatKey(){ return 'okapizo:chat:'+(typeof currentUser!=='undefined'?currentUser:'familia'); }
 function chatLoad(){
   try{ const d=JSON.parse(store.get(chatKey())||'{}');
-    return {msgs:Array.isArray(d.msgs)?d.msgs.slice(-200):[],contacts:Array.isArray(d.contacts)?d.contacts.slice(0,20):[]};
+    return {msgs:Array.isArray(d.msgs)?d.msgs.slice(-200):[],contacts:Array.isArray(d.contacts)?d.contacts.slice(0,20):[],greeted:!!d.greeted};
   }catch(e){ return {msgs:[],contacts:[]}; }
 }
 function chatSave(d){ d.msgs=d.msgs.slice(-200); d.contacts.forEach(c=>{c.msgs=(c.msgs||[]).slice(-100);}); store.set(chatKey(),JSON.stringify(d)); }
@@ -6950,6 +7012,155 @@ function bindSolCats(root,prefix,onPick,rerender){
   }));
 }
 
+/* Opciones todo clasificado y cerrado (menos es mas): cada seccion
+   es una categoria cerrada que se abre al tocarla. Respuestas
+   rapidas y Soluciones tambien van por categorias, y Escucha vive
+   dentro de su categoria. La familia crea sus propios comandos:
+   frase que dice, que hace OKAPIZO, categoria, editar/borrar y
+   ejecutar por voz o texto. Solo en este dispositivo. */
+let optOpen={};
+function optSecHTML(prefix,key,icon,title,count,body){
+  const open=!!optOpen[prefix+':'+key];
+  return '<section class="opt-sec'+(open?' open':'')+'" data-optsec="'+key+'">'
+    +'<button type="button" class="opt-sec-head" data-opthead="'+prefix+':'+key+'" aria-expanded="'+open+'"><span class="opt-sec-ic" aria-hidden="true">'+icon+'</span><span class="opt-sec-name">'+esc(title)+'</span>'
+    +(count!=null?'<span class="opt-sec-count">'+count+'</span>':'')
+    +'<span class="opt-sec-chev" aria-hidden="true">›</span></button>'
+    +'<div class="opt-sec-body"'+(open?'':' hidden')+'>'+body+'</div></section>';
+}
+function bindOptSecs(root){
+  if(!root)return;
+  root.querySelectorAll('[data-opthead]').forEach(b=>{
+    if(b.dataset.optbound)return; b.dataset.optbound='1';
+    b.addEventListener('click',()=>{
+      const key=b.dataset.opthead; optOpen[key]=!optOpen[key];
+      const wrap=b.closest('.opt-sec'), body=wrap?wrap.querySelector(':scope > .opt-sec-body'):null;
+      if(wrap)wrap.classList.toggle('open',!!optOpen[key]);
+      if(body)body.hidden=!optOpen[key];
+      b.setAttribute('aria-expanded',String(!!optOpen[key]));
+    });
+  });
+}
+function optCloseAll(prefix){ Object.keys(optOpen).forEach(k=>{ if(k.indexOf(prefix+':')===0)delete optOpen[k]; }); }
+const QUICK_CATS=['urgente','siento','necesito'];
+const QUICK_ICONS={urgente:'🆘',siento:'💛',necesito:'🌿'};
+const QUICKCAT_T={
+ es:{urgente:'Ayuda urgente',siento:'Cómo me siento',necesito:'Necesito ahora'},
+ en:{urgente:'Urgent help',siento:'How I feel',necesito:'I need now'},
+ pt:{urgente:'Ajuda urgente',siento:'Como me sinto',necesito:'Preciso agora'},
+ fr:{urgente:'Aide urgente',siento:'Comment je me sens',necesito:'J’ai besoin maintenant'},
+ it:{urgente:'Aiuto urgente',siento:'Come mi sento',necesito:'Mi serve ora'}};
+function quickCatOf(chip){
+  const t=normTxt(chip);
+  if(/crisis|crise|crisi|socorro|auxilio|superheroe|super heroe|superhero|secours|soccorso|help, superhero/.test(t))return 'urgente';
+  if(/ruido|miedo|duele|dolor|loud|scared|hurts|barulho|medo|doi|bruit|peur|mal|rumore|paura|fa male/.test(t))return 'siento';
+  return 'necesito';
+}
+function quickCatsHTML(prefix,chips,attr){
+  const t=QUICKCAT_T[L()]||QUICKCAT_T.es;
+  let h='<div class="sol-cats" data-quickcats="'+prefix+'">';
+  QUICK_CATS.forEach(cat=>{
+    const mine=(chips||[]).filter(c=>quickCatOf(c)===cat);
+    if(!mine.length)return;
+    const open=!!optOpen[prefix+':quick:'+cat];
+    h+='<div class="sol-cat'+(open?' open':'')+'"><button type="button" class="sol-cat-head" data-opthead="'+prefix+':quick:'+cat+'" aria-expanded="'+open+'"><span class="sol-cat-ic" aria-hidden="true">'+QUICK_ICONS[cat]+'</span><span class="sol-cat-name">'+esc(t[cat])+'</span><span class="sol-count">'+mine.length+'</span><span class="sol-chev" aria-hidden="true">›</span></button>'
+      +'<div class="sol-cat-body"'+(open?'':' hidden')+'><div class="chat-opt-grid">'
+      +mine.map(c=>'<button type="button" '+attr+'="'+esc(c)+'">'+esc(c)+'</button>').join('')
+      +'</div></div></div>';
+  });
+  return h+'</div>';
+}
+const CMD_T={
+ es:{add:'＋ Crear mi comando',phrase:'Frase que digo',phrasePh:'Ej.: modo abuela',action:'Qué hace OKAPIZO',actionPh:'Ej.: Vamos a llamar a la abuela con calma 💛',type:'Tipo',respond:'Responder con este texto',docmd:'Hacer este comando',cat:'Categoría',save:'Guardar',cancel:'Cancelar',edit:'Editar',del:'Borrar',added:'Comando guardado ⭐',deleted:'Comando borrado',empty:'Todavía no creaste comandos. Toca «Crear mi comando»: di tu frase y OKAPIZO hará lo que tú le enseñes 💛',need:'Escribe la frase y qué hace OKAPIZO 💛',hint:'Di o escribe tu frase en el chat y OKAPIZO lo hace. Solo se guarda en este dispositivo.'},
+ en:{add:'＋ Create my command',phrase:'Phrase I say',phrasePh:'E.g.: grandma mode',action:'What OKAPIZO does',actionPh:'E.g.: Let us call grandma calmly 💛',type:'Type',respond:'Reply with this text',docmd:'Run this command',cat:'Category',save:'Save',cancel:'Cancel',edit:'Edit',del:'Delete',added:'Command saved ⭐',deleted:'Command deleted',empty:'You have not created commands yet. Tap “Create my command”: say your phrase and OKAPIZO does what you teach it 💛',need:'Type the phrase and what OKAPIZO does 💛',hint:'Say or type your phrase in the chat and OKAPIZO does it. Saved only on this device.'},
+ pt:{add:'＋ Criar o meu comando',phrase:'Frase que digo',phrasePh:'Ex.: modo avó',action:'O que o OKAPIZO faz',actionPh:'Ex.: Vamos ligar à avó com calma 💛',type:'Tipo',respond:'Responder com este texto',docmd:'Fazer este comando',cat:'Categoria',save:'Guardar',cancel:'Cancelar',edit:'Editar',del:'Apagar',added:'Comando guardado ⭐',deleted:'Comando apagado',empty:'Ainda não criaste comandos. Toca «Criar o meu comando»: diz a tua frase e o OKAPIZO faz o que lhe ensinares 💛',need:'Escreve a frase e o que o OKAPIZO faz 💛',hint:'Diz ou escreve a tua frase no chat e o OKAPIZO faz. Só fica neste dispositivo.'},
+ fr:{add:'＋ Créer ma commande',phrase:'Phrase que je dis',phrasePh:'Ex. : mode mamie',action:'Ce que fait OKAPIZO',actionPh:'Ex. : Appelons mamie calmement 💛',type:'Type',respond:'Répondre avec ce texte',docmd:'Faire cette commande',cat:'Catégorie',save:'Enregistrer',cancel:'Annuler',edit:'Modifier',del:'Effacer',added:'Commande enregistrée ⭐',deleted:'Commande effacée',empty:'Tu n’as pas encore créé de commandes. Touche « Créer ma commande » : dis ta phrase et OKAPIZO fait ce que tu lui apprends 💛',need:'Écris la phrase et ce que fait OKAPIZO 💛',hint:'Dis ou écris ta phrase dans le chat et OKAPIZO le fait. Gardé seulement sur cet appareil.'},
+ it:{add:'＋ Crea il mio comando',phrase:'Frase che dico',phrasePh:'Es.: modo nonna',action:'Cosa fa OKAPIZO',actionPh:'Es.: Chiamiamo la nonna con calma 💛',type:'Tipo',respond:'Rispondere con questo testo',docmd:'Fare questo comando',cat:'Categoria',save:'Salva',cancel:'Annulla',edit:'Modifica',del:'Cancella',added:'Comando salvato ⭐',deleted:'Comando cancellato',empty:'Non hai ancora creato comandi. Tocca «Crea il mio comando»: di’ la tua frase e OKAPIZO fa ciò che gli insegni 💛',need:'Scrivi la frase e cosa fa OKAPIZO 💛',hint:'Di’ o scrivi la tua frase nella chat e OKAPIZO lo fa. Salvato solo su questo dispositivo.'}};
+function cmdt(){ return CMD_T[L()]||CMD_T.es; }
+function customCmds(){ if(!Array.isArray(S.customCmds))S.customCmds=[]; return S.customCmds; }
+let cmdEditId='', cmdAddOpen=false, customCmdRunning=false;
+function cmdFormHTML(prefix,c){
+  const t=cmdt(), st=solt();
+  const id=c?c.id:'new';
+  return '<div class="cmd-form" data-cmdform="'+esc(id)+'">'
+    +'<label>'+esc(t.phrase)+'<input data-cmdphrase maxlength="80" placeholder="'+esc(t.phrasePh)+'" value="'+esc(c?c.phrase:'')+'"></label>'
+    +'<label>'+esc(t.action)+'<input data-cmdaction maxlength="200" placeholder="'+esc(t.actionPh)+'" value="'+esc(c?c.action:'')+'"></label>'
+    +'<label>'+esc(t.type)+'<select data-cmdtype><option value="respond"'+(!c||c.type!=='cmd'?' selected':'')+'>'+esc(t.respond)+'</option><option value="cmd"'+(c&&c.type==='cmd'?' selected':'')+'>'+esc(t.docmd)+'</option></select></label>'
+    +'<label>'+esc(t.cat)+'<select data-cmdcat>'+SOL_CATS.map(x=>'<option value="'+x+'"'+((c?c.cat:'fav')===x?' selected':'')+'>'+SOL_ICONS[x]+' '+esc(st.cats[x])+'</option>').join('')+'</select></label>'
+    +'<div class="sol-form-row"><button type="button" class="sol-save" data-cmdsave="'+esc(id)+'">'+esc(t.save)+'</button><button type="button" class="sol-cancel" data-cmdcancel="1">'+esc(t.cancel)+'</button></div></div>';
+}
+function cmdCatsHTML(prefix){
+  const t=cmdt(), st=solt(), cmds=customCmds();
+  let h='<div class="sol-cats" data-cmdcats="'+prefix+'"><p class="cmd-empty">'+esc(t.hint)+'</p>';
+  if(!cmds.length&&!cmdAddOpen)h+='<p class="cmd-empty">'+esc(t.empty)+'</p>';
+  SOL_CATS.forEach(cat=>{
+    const mine=cmds.filter(c=>c.cat===cat);
+    if(!mine.length)return;
+    const open=!!optOpen[prefix+':cmd:'+cat];
+    h+='<div class="sol-cat'+(open?' open':'')+'"><button type="button" class="sol-cat-head" data-opthead="'+prefix+':cmd:'+cat+'" aria-expanded="'+open+'"><span class="sol-cat-ic sol-c-'+cat+'" aria-hidden="true">'+SOL_ICONS[cat]+'</span><span class="sol-cat-name">'+esc(st.cats[cat])+'</span><span class="sol-count">'+mine.length+'</span><span class="sol-chev" aria-hidden="true">›</span></button>'
+      +'<div class="sol-cat-body"'+(open?'':' hidden')+'>'
+      +mine.map(c=> cmdEditId===c.id ? cmdFormHTML(prefix,c)
+        : '<div class="cmd-row"><button type="button" class="cmd-main" data-cmdrun="'+esc(c.id)+'">⭐ «'+esc(c.phrase)+'» → '+esc(c.action)+'</button><button type="button" class="sol-fav-btn" data-cmdedit="'+esc(c.id)+'" aria-label="'+esc(t.edit)+': '+esc(c.phrase)+'">✏️</button><button type="button" class="sol-fav-btn" data-cmddel="'+esc(c.id)+'" aria-label="'+esc(t.del)+': '+esc(c.phrase)+'">🗑️</button></div>').join('')
+      +'</div></div>';
+  });
+  if(cmdAddOpen)h+=cmdFormHTML(prefix,null);
+  h+='<button type="button" class="sol-add-btn" data-cmdaddopen="1">'+esc(t.add)+'</button></div>';
+  return h;
+}
+function bindCmdCats(root,prefix,onRun,rerender){
+  const box=root?root.querySelector('[data-cmdcats="'+prefix+'"]'):null; if(!box)return;
+  bindOptSecs(box);
+  box.querySelectorAll('[data-cmdrun]').forEach(b=>b.addEventListener('click',()=>{
+    const c=customCmds().find(x=>x.id===b.dataset.cmdrun); if(c)onRun(c.phrase);
+  }));
+  const addOpen=box.querySelector('[data-cmdaddopen]');
+  if(addOpen)addOpen.addEventListener('click',()=>{ cmdAddOpen=true; cmdEditId=''; rerender(); const i=document.querySelector('[data-cmdcats="'+prefix+'"] [data-cmdphrase]'); if(i)i.focus(); });
+  box.querySelectorAll('[data-cmdcancel]').forEach(b=>b.addEventListener('click',()=>{ cmdAddOpen=false; cmdEditId=''; rerender(); }));
+  box.querySelectorAll('[data-cmdedit]').forEach(b=>b.addEventListener('click',()=>{ cmdEditId=b.dataset.cmdedit; cmdAddOpen=false; rerender(); const i=document.querySelector('[data-cmdcats="'+prefix+'"] [data-cmdphrase]'); if(i){i.focus();i.select();} }));
+  box.querySelectorAll('[data-cmddel]').forEach(b=>b.addEventListener('click',()=>{
+    S.customCmds=customCmds().filter(x=>x.id!==b.dataset.cmddel); save(); toast(cmdt().deleted); rerender();
+  }));
+  box.querySelectorAll('[data-cmdsave]').forEach(b=>b.addEventListener('click',()=>{
+    const form=b.closest('[data-cmdform]'); if(!form)return;
+    const phrase=String(form.querySelector('[data-cmdphrase]').value||'').trim().slice(0,80);
+    const action=String(form.querySelector('[data-cmdaction]').value||'').trim().slice(0,200);
+    const type=form.querySelector('[data-cmdtype]').value==='cmd'?'cmd':'respond';
+    const cat=SOL_CATS.includes(form.querySelector('[data-cmdcat]').value)?form.querySelector('[data-cmdcat]').value:'fav';
+    if(!phrase||!action){ toast(cmdt().need); return; }
+    if(b.dataset.cmdsave==='new'){
+      customCmds().push({id:'cc'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),phrase:phrase,action:action,type:type,cat:cat});
+    }else{
+      const c=customCmds().find(x=>x.id===b.dataset.cmdsave); if(!c)return;
+      c.phrase=phrase; c.action=action; c.type=type; c.cat=cat;
+    }
+    save(); cmdAddOpen=false; cmdEditId=''; optOpen[prefix+':cmd:'+cat]=true; toast(cmdt().added); rerender();
+  }));
+}
+function matchCustomCmd(raw){
+  const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|ocapiso|okapizzo|okapi|capiso|ocapi|apiso)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(!txt)return null;
+  const crisis=/\b(crisis|crise|crisi|panico|panic|socorro|auxilio|salvame|superheroe)\b/.test(txt);
+  let best=null;
+  customCmds().forEach(c=>{
+    const ph=normTxt(c.phrase).replace(/\b(okapizo|ocapizo|okapiso|okapi|capiso|ocapi)\b/g,' ').replace(/\s+/g,' ').trim();
+    if(!ph)return;
+    if(txt===ph||(' '+txt+' ').includes(' '+ph+' ')){
+      if(crisis&&txt!==ph)return;
+      if(!best||ph.length>normTxt(best.phrase).length)best=c;
+    }
+  });
+  return best;
+}
+function runCustomCmd(c){
+  if(c.type==='cmd'){
+    customCmdRunning=true;
+    try{ runCommand(c.action); }finally{ customCmdRunning=false; }
+    if(!String(homeAnswer||'').trim()){ homeAnswer=c.action; speakDynamic(homeAnswer); }
+    return;
+  }
+  homeAnswer=c.action;
+  speakDynamic(homeAnswer);
+}
+
 
 /* Contactos del telefono con permiso del navegador (Contact Picker,
    Chrome Android): la familia elige a quien invitar y OKAPIZO solo
@@ -7030,6 +7241,7 @@ function chatRender(){
   const ot=chatoptt();
   let h='<div class="chat-head">'+(contact?'<span class="head-ava" aria-hidden="true">'+esc(contact.avatar||'💛')+'</span>':'<img src="okapizo-avatar-superheroe.webp" alt="">')
     +'<div class="who"><b>'+esc(title)+'</b><small>'+esc(status)+'</small></div>'
+    +audioBtnHTML()
     +'<button type="button" class="chat-options-btn" id="chatOptionsBtn" aria-expanded="'+chatOptionsOpen+'" aria-haspopup="true">☰ '+esc(ot.options)+'</button>'
     +'<button type="button" id="chatCloseBtn" aria-label="'+esc(q.close)+'">'+esc(q.close)+'</button></div>';
   if(chatOptionsOpen){
@@ -7037,13 +7249,12 @@ function chatRender(){
     const quick=(q.chips||[]).filter((c,ix)=>quickIdx.includes(ix));
     const chipBtn=c=>'<button type="button" data-chatchip="'+esc(c)+'">'+esc(c)+'</button>';
     h+='<div class="chat-options" id="chatOptionsPanel">';
-    h+='<section class="chat-opt-sec"><h3>'+esc(chatlistt().my)+'</h3>'+chatListHTML(d);
-    if(contact)h+='<div class="chat-opt-grid" style="margin-top:10px"><button type="button" id="chatVideoStart">'+esc(videot().start)+'</button>'
+    let comBody=chatListHTML(d);
+    if(contact)comBody+='<div class="chat-opt-grid" style="margin-top:10px"><button type="button" id="chatVideoStart">'+esc(videot().start)+'</button>'
       +'<button type="button" id="chatVideoShare">'+esc(videot().share)+'</button>'
       +'<button type="button" id="chatVideoMeet">'+esc(videot().meet)+'</button></div>'
       +'<div class="chat-code-box" style="margin-top:10px"><small>'+esc(chatlistt().code)+'</small><b>'+esc(contact.code||'')+'</b><small>'+esc(chatlistt().codeSub)+'</small></div>';
-    h+='';
-  h+='<div class="chat-invite" id="chatInvitePanel"><h3>'+esc(q.invTitle)+'</h3><p>'+esc(q.invSub)+'</p>'
+  comBody+='<div class="chat-invite" id="chatInvitePanel"><h3>'+esc(q.invTitle)+'</h3><p>'+esc(q.invSub)+'</p>'
     +'<div class="chat-role"><button type="button" data-chatrole="familia" class="'+(chatInvRole==='familia'?'on':'')+'">'+esc(q.family)+'</button>'
     +'<button type="button" data-chatrole="especialista" class="'+(chatInvRole==='especialista'?'on':'')+'">'+esc(q.specialist)+'</button>'
     +'<button type="button" data-chatrole="cuidador" class="'+(chatInvRole==='cuidador'?'on':'')+'">'+esc(videot().caregiver)+'</button>'
@@ -7069,18 +7280,20 @@ function chatRender(){
     +'<button type="button" id="chatInvVideoShare">'+esc(videot().share)+'</button>'
     +'<button type="button" id="chatInvVideoCopy">'+esc(videot().copy)+'</button>'
     +'<button type="button" id="chatInvVideoMeet">'+esc(videot().meet)+'</button></div>'
-    +'<p style="margin:12px 0 0">'+esc(videot().note)+'</p></div></div></section>';
-    h+='<section class="chat-opt-sec"><h3>'+esc(ot.quick)+'</h3><div class="chat-opt-grid">'+quick.map(chipBtn).join('')+'</div></section>';
-    h+='<section class="chat-opt-sec"><h3>'+esc(ot.sol)+'</h3>'+solCatsHTML('chat')+'</section>';
-    h+='<section class="chat-opt-sec"><h3>'+esc(ot.voice)+'</h3><div class="chat-voice-panel"><div class="chat-voice-grid">'
+    +'<p style="margin:12px 0 0">'+esc(videot().note)+'</p></div></div>';
+    h+=optSecHTML('chat','com','💬',chatlistt().my,1+d.contacts.length,comBody);
+    h+=optSecHTML('chat','quick','⚡',ot.quick,quick.length,quickCatsHTML('chat',quick,'data-chatchip'));
+    h+=optSecHTML('chat','sol','🧭',ot.sol,SOL_CATS.length,solCatsHTML('chat'));
+    h+=optSecHTML('chat','cmds','⭐',ot.cmds,customCmds().length,cmdCatsHTML('chat'));
+    h+=optSecHTML('chat','voice','🎙️',ot.voice,null,'<div class="chat-voice-panel"><div class="chat-voice-grid">'
       +OKAPIZO_VOICES.map(x=>'<button type="button" data-chat-voice="'+x+'" aria-pressed="'+(okapizoVoice()===x)+'" class="'+(okapizoVoice()===x?'on':'')+'">'+avatarImgHTML(x,'')+esc(voiceLabel(x))+(okapizoVoice()===x?' ✓':'')+'</button>').join('')
-      +'</div>'+humanVoiceToggleHTML('humanVoiceAlwaysChat')+responseModeHTML()+voiceExampleBtnHTML()+'</div></section>';
+      +'</div>'+humanVoiceToggleHTML('humanVoiceAlwaysChat')+responseModeHTML()+voiceExampleBtnHTML()+'</div>');
     const at=chatAttT(); const opt=(k,icon,label)=>'<button type="button" data-attach-opt="'+k+'"><span aria-hidden="true">'+icon+'</span> '+esc(label)+'</button>';
-    h+='<section class="chat-opt-sec"><h3>'+esc(ot.attach)+'</h3><div class="chat-attach-menu" id="chatAttachMenu" role="menu" aria-label="'+esc(at.attach)+'">'
-      +opt('camera','📷',at.camera)+opt('gallery','🖼️',at.gallery)+opt('files','📎',at.files)+opt('video','🎥',at.videoOpt)+opt('avatar','🧑‍🎨',at.avatarOpt)+'</div></section>';
-    h+='<section class="chat-opt-sec"><h3>'+esc(ot.status)+'</h3><div class="chat-opt-grid"><button type="button" id="chatStatusBtn" aria-expanded="'+chatStatusOpen+'">'+esc(statust().btn)+'</button></div>'
-      +(chatStatusOpen?statusPanelHTML():'')+'</section>';
-    h+='<section class="chat-opt-sec"><h3>'+esc(ot.del)+'</h3><div class="chat-opt-grid"><button type="button" class="chat-clear-btn" id="chatClearBtn"'+(msgs.length?'':' disabled')+' aria-label="'+esc(q.clear)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'+esc(q.clear)+'</button>'+(contact?'<button type="button" class="chat-clear-btn" id="chatDeleteChatBtn">🗑️ '+esc(chatlistt().delChat)+'</button>':'')+'</div></section>';
+    h+=optSecHTML('chat','attach','📎',ot.attach,null,'<div class="chat-attach-menu" id="chatAttachMenu" role="menu" aria-label="'+esc(at.attach)+'">'
+      +opt('camera','📷',at.camera)+opt('gallery','🖼️',at.gallery)+opt('files','📎',at.files)+opt('video','🎥',at.videoOpt)+opt('avatar','🧑‍🎨',at.avatarOpt)+'</div>');
+    h+=optSecHTML('chat','status','●',ot.status,null,'<div class="chat-opt-grid"><button type="button" id="chatStatusBtn" aria-expanded="'+chatStatusOpen+'">'+esc(statust().btn)+'</button></div>'
+      +(chatStatusOpen?statusPanelHTML():'')+'');
+    h+=optSecHTML('chat','del','🗑️',ot.del,null,'<div class="chat-opt-grid"><button type="button" class="chat-clear-btn" id="chatClearBtn"'+(msgs.length?'':' disabled')+' aria-label="'+esc(q.clear)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'+esc(q.clear)+'</button>'+(contact?'<button type="button" class="chat-clear-btn" id="chatDeleteChatBtn">🗑️ '+esc(chatlistt().delChat)+'</button>':'')+'</div>');
     h+='</div>';
   }
   h+='<div class="chat-msgs" id="chatMsgs">';
@@ -7119,9 +7332,9 @@ function chatRender(){
   const invPanel=document.getElementById('chatInvitePanel');
   const toggleInvite=()=>{ invPanel.classList.toggle('open'); chatSyncInvite(); };
   const optBtn=document.getElementById('chatOptionsBtn');
-  if(optBtn)optBtn.addEventListener('click',()=>{ chatOptionsOpen=!chatOptionsOpen; if(!chatOptionsOpen){chatStatusOpen=false;} chatRender(); });
+  if(optBtn)optBtn.addEventListener('click',()=>{ chatOptionsOpen=!chatOptionsOpen; if(chatOptionsOpen)optCloseAll('chat'); if(!chatOptionsOpen){chatStatusOpen=false;} chatRender(); });
   const newBtn=document.getElementById('chatNewBtn');
-  if(newBtn)newBtn.addEventListener('click',()=>{ invPanel.classList.add('open'); chatSyncInvite(); invPanel.scrollIntoView({block:'start',behavior:'smooth'}); const n=document.getElementById('chatInvName'); if(n)n.focus(); });
+  if(newBtn)newBtn.addEventListener('click',()=>{ optOpen['chat:com']=true; chatRender(); const ip2=document.getElementById('chatInvitePanel'); if(ip2)ip2.classList.add('open'); chatSyncInvite(); const pp=document.getElementById('chatInvitePanel'); if(pp)pp.scrollIntoView({block:'start',behavior:'smooth'}); const nn=document.getElementById('chatInvName'); if(nn)nn.focus(); return; invPanel.classList.add('open'); chatSyncInvite(); invPanel.scrollIntoView({block:'start',behavior:'smooth'}); const n=document.getElementById('chatInvName'); if(n)n.focus(); });
   ov.querySelectorAll('[data-chatava]').forEach(b=>b.addEventListener('click',()=>{ chatInvAvatar=b.dataset.chatava; const keep=chatInvName(); const codeKeep=(document.getElementById('chatCodeInp')||{}).value||''; chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); const n=document.getElementById('chatInvName'); if(n)n.value=keep; const ci=document.getElementById('chatCodeInp'); if(ci)ci.value=codeKeep; chatSyncInvite(); }));
   const createBtn=document.getElementById('chatCreateBtn');
   if(createBtn)createBtn.addEventListener('click',()=>{
@@ -7175,7 +7388,10 @@ function chatRender(){
   const whats=document.getElementById('chatInvWhats');
   if(whats)whats.addEventListener('click',()=>{ chatRememberContact(); setTimeout(()=>{ chatRender(); },300); });
   ov.querySelectorAll('[data-chatchip]').forEach(b=>b.addEventListener('click',()=>{ chatOptionsOpen=false; chatSend(b.dataset.chatchip.replace(/^[^A-Za-zÀ-ÿ0-9]+\s*/,'')); }));
+  bindOptSecs(ov);
+  bindAudioToggle(ov,chatRender);
   bindSolCats(ov,'chat',cmd=>{ chatOptionsOpen=false; chatSend(cmd); },chatRender);
+  bindCmdCats(ov,'chat',phrase=>{ chatOptionsOpen=false; chatSend(phrase); },chatRender);
   const voiceBtn=document.getElementById('chatVoiceBtn');
   if(voiceBtn)voiceBtn.addEventListener('click',()=>{chatVoiceOpen=!chatVoiceOpen;chatRender();});
   ov.querySelectorAll('[data-chat-voice]').forEach(b=>b.addEventListener('click',()=>{setOkapizoVoice(b.dataset.chatVoice,{announce:true});toast(voicet().saved);chatRender();}));
@@ -7228,7 +7444,7 @@ function chatRender(){
   ov.querySelectorAll('[data-msgtool]').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.msgtool;
     if(k==='mensaje'){ chatAttachOpen=false; chatOptionsOpen=false; chatStatusOpen=false; chatRender(); const i=document.getElementById('chatInput'); if(i)i.focus(); }
-    else if(k==='ayuda'){ chatAttachOpen=false; chatOptionsOpen=true; chatRender(); const p=document.getElementById('chatOptionsPanel'); if(p)p.scrollTop=0; }
+    else if(k==='ayuda'){ chatAttachOpen=false; chatOptionsOpen=true; optCloseAll('chat'); chatRender(); const p=document.getElementById('chatOptionsPanel'); if(p)p.scrollTop=0; }
     else if(k==='pictos'){ closeChat(); go('mivoz'); }
     else if(k==='sos'){ closeChat(); go('sos'); }
     else if(k==='calma'){ closeChat(); go('calma'); }
@@ -7320,7 +7536,7 @@ function openChat(thread){
       if(!thread)chatThread=c.id;
     }
   }catch(e){}
-  if(!d.msgs.length){
+  if(!d.msgs.length&&!d.greeted){ d.greeted=true;
     let welcome='';
     try{ const inv=new URLSearchParams(location.search).get('invite');
       if(inv==='familia')welcome=chatt().welcomeFam;
@@ -7384,6 +7600,7 @@ function chatSend(text){
     const choices=(typeof childChoices!=='undefined'&&Array.isArray(childChoices))?childChoices.slice():[];
     let ans=String(homeAnswer||'').trim();
     if(!ans)ans=q.fallback(regName());
+    convRemember(text,ans);
     chatPush('ok',ans);
     chatRender();
     if(choices.length){
@@ -8098,7 +8315,7 @@ function bindCommunity(main){
   on('communityCreate',openCommunityPanel);
   on('communityJoin',()=>{ openCommunityPanel(); const i=document.getElementById('chatCodeInp'); if(i)i.focus(); });
   on('communityChat',()=>{ const c=communityContact(); openChat(c.id); });
-  on('communityVideo',()=>{ const c=communityContact(); openChat(c.id); chatOptionsOpen=true; chatRender(); });
+  on('communityVideo',()=>{ const c=communityContact(); openChat(c.id); chatOptionsOpen=true; optOpen['chat:com']=true; chatRender(); });
   on('communityShare',async()=>{
     const q=communityt(), st=communityStats(), txt=q.shareText(st.visits,st.topics,st.contacts);
     if(navigator.share){ try{ await navigator.share({title:q.title,text:txt,url:'https://okapizo.com/app/'}); return; }
