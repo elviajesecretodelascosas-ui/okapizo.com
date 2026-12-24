@@ -9841,5 +9841,312 @@ recoverProfileName();
   try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) setTimeout(()=>{ const st=document.getElementById('sensStart'),el=st||document.getElementById('sensoryCard'); if(el)el.scrollIntoView({block:'center'}); },120); }catch(e){}
 })();
 </script>
+<!-- OKAPIZO sesión segura v140: clave/patrón locales; Google y SMS solo con configuración real -->
+<style id="ok-auth-css">
+#okAuthOverlay,#okLockOverlay{position:fixed;inset:0;z-index:320;display:none;overflow-y:auto;background:rgba(8,28,48,.55);backdrop-filter:blur(10px);padding:calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+#okAuthOverlay.open,#okLockOverlay.open{display:block}
+.ok-auth-card{max-width:520px;margin:0 auto;background:#fffefa;border:1px solid #e8dfcf;border-radius:28px;padding:22px;box-shadow:0 24px 70px rgba(8,28,48,.28);color:#0b1f33;font-family:Inter,system-ui,sans-serif}
+.ok-auth-head{display:flex;gap:14px;align-items:center;margin-bottom:8px}.ok-auth-head img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #f5b301;background:#fdf3dc}
+.ok-auth-head h2{margin:0;font-size:1.55rem;line-height:1.15;color:#0b3556}.ok-auth-head p{margin:4px 0 0;color:#66788c;line-height:1.4}
+.ok-auth-status{background:#eef6ee;border:1px solid #b9d8c0;color:#14532d;border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.4;margin:14px 0}
+.ok-auth-status.warn{background:#fff8e6;border-color:#f0d48a;color:#6b4e00}.ok-auth-status.err{background:#fff1f1;border-color:#f3b8b8;color:#7a1f1f}
+.ok-auth-list{display:grid;gap:10px;margin:16px 0}.ok-auth-row{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#fff;border:1px solid #e8dfcf;border-radius:18px;padding:14px 15px;font:inherit;color:#0b1f33;cursor:pointer;min-height:68px}
+.ok-auth-row:hover{border-color:#d9a441}.ok-auth-row .ico{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:#fdf3dc;font-size:1.35rem;font-weight:900;color:#0b3556}
+.ok-auth-row b{display:block;font-size:1.05rem}.ok-auth-row small{display:block;color:#66788c;line-height:1.35;margin-top:2px}.ok-auth-row .go{margin-left:auto;color:#0b5fff;font-size:1.35rem;font-weight:900}
+.ok-auth-badge{display:inline-block;background:#eaf1ff;color:#0b4ea8;border-radius:999px;padding:3px 9px;font-size:.82rem;font-weight:850;margin-left:6px;vertical-align:middle}
+.ok-auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.ok-auth-btn{min-height:56px;border-radius:16px;border:1px solid #d9c9a8;background:#fff;font:inherit;font-weight:850;color:#0b3556;padding:11px 14px;cursor:pointer}
+.ok-auth-btn.primary{background:#0b5fff;border-color:#0b5fff;color:#fff}.ok-auth-btn.gold{background:linear-gradient(180deg,#f7d98a,#e9bc55);border-color:#c9972f;color:#4a3200}.ok-auth-btn.danger{color:#8a1f1f;border-color:#e5b4b4}.ok-auth-btn:disabled{opacity:.55;cursor:not-allowed}
+.ok-auth-field{display:block;margin:14px 0}.ok-auth-field span{display:block;font-weight:850;color:#0b3556;margin-bottom:7px}.ok-auth-field input{width:100%;box-sizing:border-box;min-height:58px;border:1.5px solid #cbd8e6;border-radius:16px;padding:12px 14px;font:inherit;font-size:1.25rem;letter-spacing:.12em;text-align:center;background:#fff;color:#0b1f33}
+.ok-auth-field input.tel{letter-spacing:.02em;text-align:left;font-size:1.1rem}.ok-auth-note{color:#66788c;line-height:1.5;font-size:.98rem}.ok-auth-generated{font-size:2.2rem;letter-spacing:.28em;text-align:center;font-weight:950;color:#0b3556;background:#fdf3dc;border:2px dashed #d9a441;border-radius:20px;padding:18px 8px;margin:16px 0}
+.ok-pattern{display:grid;grid-template-columns:repeat(3,76px);gap:16px;justify-content:center;margin:20px auto}.ok-pattern button{width:76px;height:76px;border-radius:50%;border:2px solid #cbd8e6;background:#fff;cursor:pointer;display:grid;place-items:center}.ok-pattern button i{width:22px;height:22px;border-radius:50%;background:#b9c9da;display:block}.ok-pattern button.on{border-color:#c9972f;background:#fdf3dc}.ok-pattern button.on i{background:#0b5fff;box-shadow:0 0 0 7px #eaf1ff}
+.ok-role-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.ok-role-row button{flex:1 1 30%;font-size:.95rem;padding:8px 6px;min-height:52px;border-radius:999px;border:1.5px solid #cbd8e6;background:#fff;font:inherit;font-weight:850;color:#425b73;cursor:pointer}.ok-role-row button.on{background:#0b3556;border-color:#0b3556;color:#fff}
+.ok-lock-emergency{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.ok-lock-emergency button{min-height:62px;border-radius:18px;font:inherit;font-size:1.08rem;font-weight:950;cursor:pointer}.ok-lock-emergency .sos{background:#fff1f1;border:2px solid #e5a3a3;color:#7a1f1f}.ok-lock-emergency .calm{background:#eef6ee;border:2px solid #a9cdb0;color:#14532d}
+#okEmergencyReturn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:310;display:none;background:#0b3556;color:#fff;border:2px solid #f5b301;border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;box-shadow:0 14px 34px rgba(8,28,48,.35);cursor:pointer}#okEmergencyReturn.open{display:block}
+.ok-auth-toggle{display:flex;gap:12px;align-items:center;background:#f7f9fc;border:1px solid #e3ebf4;border-radius:16px;padding:13px 14px;margin:12px 0}.ok-auth-toggle input{width:26px;height:26px;accent-color:#0b5fff}.ok-auth-toggle b{display:block}.ok-auth-toggle small{color:#66788c;line-height:1.35}
+@media(max-width:420px){.ok-auth-card{padding:18px}.ok-auth-actions{grid-template-columns:1fr}.ok-pattern{grid-template-columns:repeat(3,68px);gap:12px}.ok-pattern button{width:68px;height:68px}}
+</style>
+<div id="okAuthOverlay" role="dialog" aria-modal="true" aria-label="OKAPIZO sesión y seguridad"></div>
+<div id="okLockOverlay" role="dialog" aria-modal="true" aria-label="OKAPIZO sesión cerrada"></div>
+<button id="okEmergencyReturn" type="button">🔒 Volver a la sesión</button>
+<script id="ok-auth-js">
+(function(){
+'use strict';
+/* Configuración real opcional. Sin estos datos OKAPIZO no finge Google ni SMS:
+   - googleClientId: Client ID web de Google Cloud para okapizo.com.
+   - phoneAuthEndpoint: servidor seguro propio que envía/verifica códigos SMS. */
+window.OKAPIZO_AUTH_CONFIG=window.OKAPIZO_AUTH_CONFIG||{googleClientId:'',phoneAuthEndpoint:''};
+var KEY='okapizo:auth:v1', SESSION='okapizo:auth-unlocked', ROLE='okapizo:auth-role';
+var T={
+ es:{title:'Sesión y seguridad',sub:'Padres, niños y cuidadores protegidos en este dispositivo.',open:'Sesión abierta',closed:'Sesión cerrada',google:'Entrar con Google',googleSub:'Con tu cuenta de Google',phone:'Código por teléfono',phoneSub:'Mensaje de seguridad al número asociado',pin:'Clave PIN',pinSub:'Crear, generar o cambiar tu clave',pattern:'Patrón',patternSub:'Dibujar un patrón de 4 a 9 puntos',close:'Cerrar sesión',closeSub:'Bloquear OKAPIZO ahora',openSession:'Abrir sesión',createSession:'Crear sesión',back:'Volver',save:'Guardar',cancel:'Cancelar',createFirst:'Primero crea una clave o un patrón. Así nadie se queda fuera y SOS/Calma siguen disponibles.',googleMissing:'Google aún no está conectado en OKAPIZO: falta el Client ID de la cuenta de OKAPIZO. No se ha enviado nada. Mientras tanto usa clave o patrón.',phoneMissing:'El código SMS aún no está activado: necesita un servidor seguro de mensajes. No se enviará ningún código falso. Puedes guardar el número asociado y usar clave o patrón.',saved:'Guardado con amor y seguridad 💛',wrong:'Esa clave o patrón no coincide. Inténtalo otra vez, con calma.',lockedWait:'Demasiados intentos. Espera unos segundos.',role:'¿Quién entra?',parent:'Padre / madre',child:'Niño / niña',caregiver:'Cuidador / a',lockOnOpen:'Pedir clave o patrón al abrir',lockOnOpenSub:'Protege perfiles, estudios, rutinas y datos de la familia.',remove:'Quitar seguridad',removeSub:'Borrar clave, patrón y accesos guardados',protected:'Perfiles y estudios protegidos solo en este móvil. La clave y el patrón nunca se guardan escritos: solo una huella segura.',emergency:'En una crisis, SOS y Calma nunca se bloquean.'},
+ en:{title:'Session and security',sub:'Parents, children and caregivers protected on this device.',open:'Session open',closed:'Session closed',google:'Continue with Google',googleSub:'With your Google account',phone:'Phone code',phoneSub:'Security message to the linked number',pin:'PIN key',pinSub:'Create, generate or change your key',pattern:'Pattern',patternSub:'Draw a 4 to 9 dot pattern',close:'Close session',closeSub:'Lock OKAPIZO now',openSession:'Open session',createSession:'Create session',back:'Back',save:'Save',cancel:'Cancel',createFirst:'First create a key or pattern, so nobody is locked out and SOS/Calm stay available.',googleMissing:'Google is not connected in OKAPIZO yet: the OKAPIZO account Client ID is missing. Nothing was sent. Use a key or pattern meanwhile.',phoneMissing:'SMS codes are not active yet: they need a secure messaging server. No fake code will be sent. You can save the linked number and use a key or pattern.',saved:'Saved safely 💛',wrong:'That key or pattern does not match. Try again calmly.',lockedWait:'Too many tries. Wait a few seconds.',role:'Who is entering?',parent:'Parent',child:'Child',caregiver:'Caregiver',lockOnOpen:'Ask for key or pattern on open',lockOnOpenSub:'Protects profiles, studies, routines and family data.',remove:'Remove security',removeSub:'Delete saved key, pattern and access',protected:'Profiles and studies are protected only on this phone. The key and pattern are never stored written down: only a secure fingerprint.',emergency:'In a crisis, SOS and Calm are never blocked.'},
+ pt:{title:'Sessão e segurança',sub:'Pais, crianças e cuidadores protegidos neste dispositivo.',open:'Sessão aberta',closed:'Sessão fechada',google:'Entrar com Google',googleSub:'Com a tua conta Google',phone:'Código por telefone',phoneSub:'Mensagem de segurança para o número associado',pin:'Chave PIN',pinSub:'Criar, gerar ou mudar a chave',pattern:'Padrão',patternSub:'Desenhar um padrão de 4 a 9 pontos',close:'Fechar sessão',closeSub:'Bloquear OKAPIZO agora',openSession:'Abrir sessão',createSession:'Criar sessão',back:'Voltar',save:'Guardar',cancel:'Cancelar',createFirst:'Primeiro cria uma chave ou padrão. Assim ninguém fica de fora e SOS/Calma continuam disponíveis.',googleMissing:'O Google ainda não está ligado no OKAPIZO: falta o Client ID da conta OKAPIZO. Nada foi enviado. Usa chave ou padrão entretanto.',phoneMissing:'O código SMS ainda não está ativo: precisa de um servidor seguro de mensagens. Nenhum código falso será enviado. Podes guardar o número e usar chave ou padrão.',saved:'Guardado com segurança 💛',wrong:'Essa chave ou padrão não coincide. Tenta outra vez, com calma.',lockedWait:'Demasiadas tentativas. Espera alguns segundos.',role:'Quem entra?',parent:'Pai / mãe',child:'Criança',caregiver:'Cuidador / a',lockOnOpen:'Pedir chave ou padrão ao abrir',lockOnOpenSub:'Protege perfis, estudos, rotinas e dados da família.',remove:'Remover segurança',removeSub:'Apagar chave, padrão e acessos guardados',protected:'Perfis e estudos protegidos só neste telemóvel. A chave e o padrão nunca ficam escritos: só uma impressão segura.',emergency:'Numa crise, SOS e Calma nunca são bloqueados.'},
+ fr:{title:'Session et sécurité',sub:'Parents, enfants et aidants protégés sur cet appareil.',open:'Session ouverte',closed:'Session fermée',google:'Continuer avec Google',googleSub:'Avec ton compte Google',phone:'Code par téléphone',phoneSub:'Message de sécurité au numéro associé',pin:'Clé PIN',pinSub:'Créer, générer ou changer ta clé',pattern:'Schéma',patternSub:'Dessiner un schéma de 4 à 9 points',close:'Fermer la session',closeSub:'Verrouiller OKAPIZO maintenant',openSession:'Ouvrir la session',createSession:'Créer la session',back:'Retour',save:'Garder',cancel:'Annuler',createFirst:'Crée d’abord une clé ou un schéma. Ainsi personne ne reste dehors et SOS/Calme restent disponibles.',googleMissing:'Google n’est pas encore connecté dans OKAPIZO : il manque le Client ID du compte OKAPIZO. Rien n’a été envoyé. Utilise une clé ou un schéma en attendant.',phoneMissing:'Le code SMS n’est pas encore actif : il faut un serveur de messages sécurisé. Aucun faux code ne sera envoyé. Tu peux garder le numéro et utiliser une clé ou un schéma.',saved:'Gardé en sécurité 💛',wrong:'Cette clé ou ce schéma ne correspond pas. Réessaie calmement.',lockedWait:'Trop d’essais. Attends quelques secondes.',role:'Qui entre ?',parent:'Parent',child:'Enfant',caregiver:'Aidant / e',lockOnOpen:'Demander clé ou schéma à l’ouverture',lockOnOpenSub:'Protège profils, études, routines et données de la famille.',remove:'Retirer la sécurité',removeSub:'Effacer clé, schéma et accès gardés',protected:'Profils et études protégés seulement sur ce téléphone. La clé et le schéma ne sont jamais écrits : seulement une empreinte sécurisée.',emergency:'En crise, SOS et Calme ne sont jamais bloqués.'},
+ it:{title:'Sessione e sicurezza',sub:'Genitori, bambini e caregiver protetti su questo dispositivo.',open:'Sessione aperta',closed:'Sessione chiusa',google:'Continua con Google',googleSub:'Con il tuo account Google',phone:'Codice per telefono',phoneSub:'Messaggio di sicurezza al numero associato',pin:'Chiave PIN',pinSub:'Creare, generare o cambiare la chiave',pattern:'Sequenza',patternSub:'Disegnare una sequenza da 4 a 9 punti',close:'Chiudi sessione',closeSub:'Blocca OKAPIZO ora',openSession:'Apri sessione',createSession:'Crea sessione',back:'Indietro',save:'Salva',cancel:'Annulla',createFirst:'Prima crea una chiave o una sequenza. Così nessuno resta fuori e SOS/Calma restano disponibili.',googleMissing:'Google non è ancora collegato in OKAPIZO: manca il Client ID dell’account OKAPIZO. Non è stato inviato nulla. Intanto usa chiave o sequenza.',phoneMissing:'Il codice SMS non è ancora attivo: serve un server messaggi sicuro. Nessun codice falso sarà inviato. Puoi salvare il numero e usare chiave o sequenza.',saved:'Salvato in sicurezza 💛',wrong:'Chiave o sequenza non corrispondono. Riprova con calma.',lockedWait:'Troppi tentativi. Aspetta qualche secondo.',role:'Chi entra?',parent:'Genitore',child:'Bambino / a',caregiver:'Caregiver',lockOnOpen:'Chiedere chiave o sequenza all’apertura',lockOnOpenSub:'Protegge profili, studi, routine e dati della famiglia.',remove:'Rimuovi sicurezza',removeSub:'Cancella chiave, sequenza e accessi salvati',protected:'Profili e studi protetti solo su questo telefono. Chiave e sequenza non sono mai scritte: solo un’impronta sicura.',emergency:'In crisi, SOS e Calma non sono mai bloccati.'}
+};
+function lang(){var l=(document.documentElement.lang||'es').slice(0,2);return T[l]?l:'es';}
+function t(k){return (T[lang()]&&T[lang()][k])||T.es[k]||k;}
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} refreshDrawer();}
+function hasCred(a){a=a||load();return !!(a.pin||a.pattern);}
+function unlocked(){try{return sessionStorage.getItem(SESSION)==='1';}catch(e){return false;}}
+function setUnlocked(v){try{v?sessionStorage.setItem(SESSION,'1'):sessionStorage.removeItem(SESSION);}catch(e){}}
+function role(){try{return localStorage.getItem(ROLE)||'parent';}catch(e){return 'parent';}}
+function setRole(r){try{localStorage.setItem(ROLE,r);}catch(e){}}
+function b64(bytes){var s='';bytes.forEach(function(b){s+=String.fromCharCode(b);});return btoa(s);}
+function unb64(s){var bin=atob(s),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+async function hashSecret(secret,saltB64){
+  var enc=new TextEncoder();
+  if(window.crypto&&crypto.subtle&&crypto.subtle.importKey){
+    var key=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveBits']);
+    var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(saltB64),iterations:120000,hash:'SHA-256'},key,256);
+    return b64(new Uint8Array(bits));
+  }
+  var h=2166136261,str=saltB64+':'+secret;
+  for(var r=0;r<5000;r++)for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+  return 'fallback-'+(h>>>0).toString(16);
+}
+async function makeCred(secret,displayLen){
+  var salt=new Uint8Array(16);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(salt);else for(var i=0;i<salt.length;i++)salt[i]=Math.floor(Math.random()*256);
+  var saltB64=b64(salt);
+  return {salt:saltB64,hash:await hashSecret(secret,saltB64),len:displayLen||String(secret).length,createdAt:new Date().toISOString()};
+}
+async function verify(kind,secret){
+  var a=load(),cred=a[kind];if(!cred)return false;
+  if(a.lockedUntil&&Date.now()<a.lockedUntil)throw new Error('wait');
+  var ok=(await hashSecret(secret,cred.salt))===cred.hash;
+  if(ok){a.fails=0;a.lockedUntil=0;}else{a.fails=(a.fails||0)+1;if(a.fails>=5){a.lockedUntil=Date.now()+30000;a.fails=0;}}
+  save(a);return ok;
+}
+var overlay=document.getElementById('okAuthOverlay'),lock=document.getElementById('okLockOverlay'),ret=document.getElementById('okEmergencyReturn');
+var pendingAfterVerify=null,emergencyOnly=false;
+function head(sub){return '<div class="ok-auth-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(t('title'))+'</h2><p>'+esc(sub||t('sub'))+'</p></div></div>';}
+function status(msg,kind){return msg?'<div class="ok-auth-status '+(kind||'')+'" role="status">'+esc(msg)+'</div>':'';}
+function roleRow(){var r=role();return '<p class="ok-auth-note"><b>'+esc(t('role'))+'</b></p><div class="ok-role-row">'+[['parent',t('parent')],['child',t('child')],['caregiver',t('caregiver')]].map(function(x){return '<button type="button" data-ok-role="'+x[0]+'" class="'+(r===x[0]?'on':'')+'">'+esc(x[1])+'</button>';}).join('')+'</div>';}
+function bindRoles(root){root.querySelectorAll('[data-ok-role]').forEach(function(b){b.addEventListener('click',function(){setRole(b.dataset.okRole);root.querySelectorAll('[data-ok-role]').forEach(function(x){x.classList.toggle('on',x===b);});});});}
+function row(id,ico,title,sub,badge){return '<button type="button" class="ok-auth-row" id="'+id+'"><span class="ico">'+ico+'</span><span><b>'+esc(title)+(badge?'<span class="ok-auth-badge">'+esc(badge)+'</span>':'')+'</b><small>'+esc(sub)+'</small></span><span class="go">›</span></button>';}
+function openPanel(msg,kind){
+  var a=load();overlay.classList.add('open');
+  var firstRows=row('okAuthPin','🔢',t('pin'),t('pinSub'),a.pin?'✓':'')+row('okAuthPattern','⠿',t('pattern'),t('patternSub'),a.pattern?'✓':'');
+  var accountRows=row('okAuthGoogle','G',t('google'),a.google&&a.google.email?a.google.email:t('googleSub'),a.google?'✓':'')+row('okAuthPhone','✉️',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'),a.phoneHint?'✓':'');
+  overlay.innerHTML='<div class="ok-auth-card">'+head(hasCred(a)?t('sub'):t('createFirst'))+
+    status(msg||(!hasCred(a)?t('createSession'):unlocked()?t('open'):t('closed')),kind)+roleRow()+
+    '<div class="ok-auth-list">'+(hasCred(a)?accountRows+firstRows:firstRows+accountRows)+
+    row('okAuthClose','🔒',t('close'),t('closeSub'))+
+    (hasCred(a)?row('okAuthRemove','🛡️',t('remove'),t('removeSub')):'')+
+    '</div>'+
+    '<label class="ok-auth-toggle"><input type="checkbox" id="okLockOnOpen" '+(a.lockOnOpen!==false&&hasCred(a)?'checked':'')+' '+(hasCred(a)?'':'disabled')+'><span><b>'+esc(t('lockOnOpen'))+'</b><small>'+esc(t('lockOnOpenSub'))+'</small></span></label>'+
+    '<p class="ok-auth-note">'+esc(t('protected'))+'<br>'+esc(t('emergency'))+'</p>'+
+    '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okAuthBack">'+esc(t('back'))+'</button><button type="button" class="ok-auth-btn primary" id="okAuthDone">'+esc(t('openSession'))+'</button></div></div>';
+  bindRoles(overlay);
+  document.getElementById('okAuthBack').onclick=closePanel;
+  document.getElementById('okAuthDone').onclick=function(){if(hasCred(a)&&!unlocked()){closePanel();showLock();}else closePanel();};
+  document.getElementById('okAuthGoogle').onclick=googleFlow;
+  document.getElementById('okAuthPhone').onclick=phoneFlow;
+  document.getElementById('okAuthPin').onclick=function(){guardChange('pin',pinFlow);};
+  document.getElementById('okAuthPattern').onclick=function(){guardChange('pattern',patternFlow);};
+  document.getElementById('okAuthClose').onclick=closeSession;
+  var rm=document.getElementById('okAuthRemove');if(rm)rm.onclick=function(){guardChange('remove',function(){save({});setUnlocked(true);openPanel(t('saved'));});};
+  var tg=document.getElementById('okLockOnOpen');if(tg)tg.onchange=function(){var x=load();x.lockOnOpen=tg.checked;save(x);};
+  overlay.scrollTop=0;
+}
+function closePanel(){overlay.classList.remove('open');overlay.innerHTML='';}
+function guardChange(kind,next){
+  var a=load();
+  if(!hasCred(a)){next();return;}
+  pendingAfterVerify=next;verifyFlow();
+}
+function verifyFlow(msg){
+  var a=load();
+  overlay.classList.add('open');
+  overlay.innerHTML='<div class="ok-auth-card">'+head(t('protected'))+status(msg,'warn')+unlockHTML('verify')+
+  '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okVerifyBack">'+esc(t('back'))+'</button></div></div>';
+  bindUnlock(overlay,'verify',function(){var n=pendingAfterVerify;pendingAfterVerify=null;if(n)n();else openPanel();});
+  document.getElementById('okVerifyBack').onclick=function(){pendingAfterVerify=null;openPanel();};
+}
+function unlockHTML(prefix){
+  var a=load(),h='';
+  if(a.pin)h+='<label class="ok-auth-field"><span>'+esc(t('pin'))+'</span><input id="'+prefix+'Pin" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••"></label><button type="button" class="ok-auth-btn primary" id="'+prefix+'PinBtn" style="width:100%">'+esc(t('openSession'))+'</button>';
+  if(a.pattern)h+='<p class="ok-auth-note" style="text-align:center"><b>'+esc(t('pattern'))+'</b></p><div class="ok-pattern" id="'+prefix+'Pattern">'+[0,1,2,3,4,5,6,7,8].map(function(i){return '<button type="button" data-dot="'+i+'" aria-label="'+(i+1)+'"><i></i></button>';}).join('')+'</div><div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="'+prefix+'PatternClear">'+esc(t('cancel'))+'</button><button type="button" class="ok-auth-btn primary" id="'+prefix+'PatternBtn">'+esc(t('openSession'))+'</button></div>';
+  return h;
+}
+function bindUnlock(root,prefix,onOk){
+  var a=load();
+  var pinBtn=document.getElementById(prefix+'PinBtn');
+  if(pinBtn)pinBtn.onclick=async function(){
+    var v=document.getElementById(prefix+'Pin').value.trim();
+    try{if(await verify('pin',v))onOk();else showUnlockError(root,prefix,onOk,t('wrong'));}
+    catch(e){showUnlockError(root,prefix,onOk,t('lockedWait'));}
+  };
+  var grid=document.getElementById(prefix+'Pattern');
+  if(grid){
+    var seq=[];
+    grid.querySelectorAll('[data-dot]').forEach(function(b){b.onclick=async function(){
+      var d=b.dataset.dot;if(seq.indexOf(d)>=0)return;seq.push(d);b.classList.add('on');
+      if(a.pattern&&a.pattern.len<=9&&seq.length===a.pattern.len){
+        try{if(await verify('pattern',seq.join('-')))onOk();else showUnlockError(root,prefix,onOk,t('wrong'));}
+        catch(e){showUnlockError(root,prefix,onOk,t('lockedWait'));}
+      }
+    };});
+    var clear=document.getElementById(prefix+'PatternClear');if(clear)clear.onclick=function(){seq=[];grid.querySelectorAll('button').forEach(function(b){b.classList.remove('on');});};
+    var btn=document.getElementById(prefix+'PatternBtn');if(btn)btn.onclick=async function(){
+      try{if(seq.length>=4&&await verify('pattern',seq.join('-')))onOk();else showUnlockError(root,prefix,onOk,t('wrong'));}
+      catch(e){showUnlockError(root,prefix,onOk,t('lockedWait'));}
+    };
+  }
+}
+function showUnlockError(root,prefix,onOk,msg){
+  var card=root.querySelector('.ok-auth-card');if(!card)return;
+  var old=card.querySelector('.ok-auth-status');if(old)old.remove();
+  var div=document.createElement('div');div.className='ok-auth-status err';div.textContent=msg;
+  card.insertBefore(div,card.children[1]||null);
+  root.querySelectorAll('.ok-pattern button').forEach(function(b){b.classList.remove('on');});
+  var inp=document.getElementById(prefix+'Pin');if(inp){inp.value='';inp.focus();}
+}
+function pinFlow(msg){
+  overlay.classList.add('open');
+  overlay.innerHTML='<div class="ok-auth-card">'+head(t('pinSub'))+status(msg,'warn')+
+  '<label class="ok-auth-field"><span>'+esc(t('pin'))+' (4–8)</span><input id="okNewPin" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="••••"></label>'+
+  '<label class="ok-auth-field"><span>'+esc(t('pin'))+' ✓</span><input id="okNewPin2" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="••••"></label>'+
+  '<div class="ok-auth-list">'+row('okGeneratePin','✨','Generar clave','OKAPIZO crea una clave segura de 6 números')+'</div>'+
+  '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okPinBack">'+esc(t('back'))+'</button><button type="button" class="ok-auth-btn primary" id="okPinSave">'+esc(t('save'))+'</button></div></div>';
+  document.getElementById('okPinBack').onclick=function(){openPanel();};
+  document.getElementById('okPinSave').onclick=async function(){
+    var v=document.getElementById('okNewPin').value.trim(),v2=document.getElementById('okNewPin2').value.trim();
+    if(!/^\d{4,8}$/.test(v)||v!==v2){pinFlow(t('wrong'));return;}
+    var a=load();a.pin=await makeCred(v);a.lockOnOpen=true;save(a);setUnlocked(true);openPanel(t('saved'));
+  };
+  document.getElementById('okGeneratePin').onclick=function(){
+    var n='';var arr=new Uint32Array(6);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(arr);else for(var i=0;i<6;i++)arr[i]=Math.floor(Math.random()*10);
+    for(var j=0;j<6;j++)n+=String(arr[j]%10);
+    overlay.innerHTML='<div class="ok-auth-card">'+head('Guárdala en un lugar seguro. Solo se muestra ahora.')+
+    '<div class="ok-auth-generated" aria-label="Clave generada">'+esc(n)+'</div>'+
+    '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okCopyPin">Copiar</button><button type="button" class="ok-auth-btn gold" id="okSaveGenPin">Ya la guardé</button></div>'+
+    '<button type="button" class="ok-auth-btn" id="okGenBack" style="width:100%;margin-top:10px">'+esc(t('back'))+'</button></div>';
+    document.getElementById('okGenBack').onclick=function(){pinFlow();};
+    document.getElementById('okCopyPin').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(n).catch(function(){});};
+    document.getElementById('okSaveGenPin').onclick=async function(){var a=load();a.pin=await makeCred(n);a.lockOnOpen=true;save(a);setUnlocked(true);openPanel(t('saved'));};
+  };
+}
+function patternFlow(msg,first){
+  overlay.classList.add('open');
+  overlay.innerHTML='<div class="ok-auth-card">'+head(first?'Repite el mismo patrón':'Toca de 4 a 9 puntos en orden')+status(msg,'warn')+
+  '<div class="ok-pattern" id="okNewPattern">'+[0,1,2,3,4,5,6,7,8].map(function(i){return '<button type="button" data-dot="'+i+'" aria-label="'+(i+1)+'"><i></i></button>';}).join('')+'</div>'+
+  '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okPatBack">'+esc(t('back'))+'</button><button type="button" class="ok-auth-btn primary" id="okPatNext">'+esc(first?t('save'):'Continuar')+'</button></div></div>';
+  var seq=[],grid=document.getElementById('okNewPattern');
+  grid.querySelectorAll('[data-dot]').forEach(function(b){b.onclick=function(){var d=b.dataset.dot;if(seq.indexOf(d)>=0)return;seq.push(d);b.classList.add('on');};});
+  document.getElementById('okPatBack').onclick=function(){openPanel();};
+  document.getElementById('okPatNext').onclick=async function(){
+    if(seq.length<4){patternFlow(t('wrong'),first);return;}
+    var value=seq.join('-');
+    if(!first){patternFlow('',value);return;}
+    if(value!==first){patternFlow(t('wrong'));return;}
+    var a=load();a.pattern=await makeCred(value,seq.length);a.lockOnOpen=true;save(a);setUnlocked(true);openPanel(t('saved'));
+  };
+}
+function maskPhone(p){var d=String(p||'').replace(/\D/g,'');return d.length>3?'••• '+d.slice(-3):'';}
+function phoneFlow(msg,kind){
+  var a=load(),cfg=window.OKAPIZO_AUTH_CONFIG||{};
+  overlay.classList.add('open');
+  overlay.innerHTML='<div class="ok-auth-card">'+head(t('phoneSub'))+status(msg,kind||'warn')+
+  '<label class="ok-auth-field"><span>'+esc(t('phone'))+'</span><input class="tel" id="okPhone" type="tel" autocomplete="tel" placeholder="+34 600 000 000" value="'+esc(a.phone||'')+'"></label>'+
+  (cfg.phoneAuthEndpoint?'<label class="ok-auth-field"><span>Código de seguridad</span><input id="okPhoneCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••"></label>':'')+
+  '<p class="ok-auth-note">'+esc(cfg.phoneAuthEndpoint?'Te enviaremos un código al número asociado.':'El número se guarda solo en este móvil hasta activar el servidor seguro de SMS.')+'</p>'+
+  '<div class="ok-auth-actions"><button type="button" class="ok-auth-btn" id="okPhoneBack">'+esc(t('back'))+'</button><button type="button" class="ok-auth-btn primary" id="okPhoneSend">'+esc(cfg.phoneAuthEndpoint?'Enviar código':t('save'))+'</button></div>'+
+  (cfg.phoneAuthEndpoint?'<button type="button" class="ok-auth-btn gold" id="okPhoneVerify" style="width:100%;margin-top:10px">'+esc(t('openSession'))+'</button>':'')+'</div>';
+  document.getElementById('okPhoneBack').onclick=function(){openPanel();};
+  document.getElementById('okPhoneSend').onclick=async function(){
+    var phone=document.getElementById('okPhone').value.trim();
+    if(phone.replace(/\D/g,'').length<7){phoneFlow(t('wrong'),'err');return;}
+    var x=load();x.phone=phone;x.phoneHint=maskPhone(phone);save(x);
+    if(!cfg.phoneAuthEndpoint){phoneFlow(t('phoneMissing'),'warn');return;}
+    try{
+      var r=await fetch(cfg.phoneAuthEndpoint.replace(/\/$/,'')+'/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone})});
+      phoneFlow(r.ok?'Código enviado. Revisa tu teléfono.':t('wrong'),r.ok?'':'err');
+    }catch(e){phoneFlow(t('wrong'),'err');}
+  };
+  var vb=document.getElementById('okPhoneVerify');
+  if(vb)vb.onclick=async function(){
+    var phone=document.getElementById('okPhone').value.trim(),code=document.getElementById('okPhoneCode').value.trim();
+    try{
+      var r=await fetch(cfg.phoneAuthEndpoint.replace(/\/$/,'')+'/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,code:code})});
+      if(!r.ok)throw new Error('bad');
+      var x=load();x.phone=phone;x.phoneHint=maskPhone(phone);x.phoneVerifiedAt=new Date().toISOString();save(x);setUnlocked(true);openPanel(t('saved'));
+    }catch(e){phoneFlow(t('wrong'),'err');}
+  };
+}
+function googleFlow(){
+  var cfg=window.OKAPIZO_AUTH_CONFIG||{};
+  if(!cfg.googleClientId){openPanel(t('googleMissing'),'warn');return;}
+  overlay.classList.add('open');
+  overlay.innerHTML='<div class="ok-auth-card">'+head(t('googleSub'))+'<div id="okGoogleBtn" style="display:grid;place-items:center;min-height:56px;margin:18px 0"></div><button type="button" class="ok-auth-btn" id="okGoogleBack" style="width:100%">'+esc(t('back'))+'</button></div>';
+  document.getElementById('okGoogleBack').onclick=function(){openPanel();};
+  function renderBtn(){
+    if(!window.google||!google.accounts||!google.accounts.id){openPanel(t('googleMissing'),'warn');return;}
+    google.accounts.id.initialize({client_id:cfg.googleClientId,callback:function(resp){
+      try{
+        var payload=JSON.parse(decodeURIComponent(escape(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
+        var a=load();a.google={name:payload.name||'',email:payload.email||'',sub:payload.sub||''};save(a);setUnlocked(true);openPanel(t('saved'));
+      }catch(e){openPanel(t('wrong'),'err');}
+    }});
+    google.accounts.id.renderButton(document.getElementById('okGoogleBtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:300});
+  }
+  if(window.google&&google.accounts)renderBtn();
+  else{var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=renderBtn;s.onerror=function(){openPanel(t('googleMissing'),'warn');};document.head.appendChild(s);}
+}
+function closeSession(){
+  var a=load();
+  if(!hasCred(a)){openPanel(t('createFirst'),'warn');return;}
+  setUnlocked(false);closePanel();showLock();
+  try{var d=document.getElementById('drawer'),sc=document.getElementById('scrim');if(d)d.classList.remove('open');if(sc)sc.classList.remove('open');}catch(e){}
+}
+function showLock(){
+  var a=load();if(!hasCred(a))return;
+  emergencyOnly=false;ret.classList.remove('open');lock.classList.add('open');
+  lock.innerHTML='<div class="ok-auth-card">'+head(t('closed'))+roleRow()+unlockHTML('lock')+
+  '<div class="ok-auth-list">'+row('okLockGoogle','G',t('google'),t('googleSub'))+row('okLockPhone','✉️',t('phone'),a.phoneHint?t('phoneSub')+' · '+a.phoneHint:t('phoneSub'))+'</div>'+
+  '<p class="ok-auth-note" style="text-align:center">'+esc(t('emergency'))+'</p>'+
+  '<div class="ok-lock-emergency"><button type="button" class="sos" id="okLockSos">🆘 SOS</button><button type="button" class="calm" id="okLockCalm">🌿 Calma</button></div></div>';
+  bindRoles(lock);
+  bindUnlock(lock,'lock',function(){setUnlocked(true);lock.classList.remove('open');lock.innerHTML='';refreshDrawer();});
+  document.getElementById('okLockGoogle').onclick=function(){lock.classList.remove('open');googleFlow();};
+  document.getElementById('okLockPhone').onclick=function(){lock.classList.remove('open');phoneFlow();};
+  document.getElementById('okLockSos').onclick=function(){emergency('sos');};
+  document.getElementById('okLockCalm').onclick=function(){emergency('calma');};
+  lock.scrollTop=0;
+}
+function emergency(pageName){
+  emergencyOnly=true;lock.classList.remove('open');ret.classList.add('open');
+  try{if(typeof go==='function')go(pageName);}catch(e){location.hash='#'+pageName;}
+}
+ret.addEventListener('click',function(){emergencyOnly=false;ret.classList.remove('open');showLock();});
+document.addEventListener('click',function(e){
+  if(!emergencyOnly)return;
+  var blocked=e.target.closest&&e.target.closest('#menuBtn,#asstFab,#drawerRegister,#bottomNav [data-page="inicio"],#bottomNav [data-page="hablar"],#bottomNav [data-page="rutinas"],#bottomNav [data-page="aprender"],#bottomNav [data-page="padres"]');
+  if(blocked){e.preventDefault();e.stopPropagation();}
+},true);
+function refreshDrawer(){
+  var b=document.getElementById('drawerAuth');if(!b)return;
+  b.textContent=hasCred()?'🔐 '+t('title')+' · '+t('close'):'🔐 '+t('createSession');
+}
+function addDrawerButton(){
+  if(document.getElementById('drawerAuth')){refreshDrawer();return;}
+  var reg=document.getElementById('drawerRegister');if(!reg||!reg.parentNode)return;
+  var b=document.createElement('button');b.type='button';b.id='drawerAuth';
+  b.addEventListener('click',function(){
+    try{document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');}catch(e){}
+    openPanel();
+  });
+  reg.parentNode.insertBefore(b,reg.nextSibling);refreshDrawer();
+}
+window.OKAPIZO_AUTH={open:openPanel,closeSession:closeSession,showLock:showLock,isUnlocked:unlocked,hasCredential:function(){return hasCred();}};
+addDrawerButton();
+var menu=document.getElementById('menuBtn');if(menu)menu.addEventListener('click',function(){setTimeout(addDrawerButton,0);});
+var a0=load();
+if(hasCred(a0)&&a0.lockOnOpen!==false&&!unlocked())showLock();
+})();
+</script>
+
 </body>
 </html>
