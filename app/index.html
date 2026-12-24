@@ -2826,6 +2826,98 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 #updatePill{border:1px solid #ecd9a8!important;box-shadow:0 8px 24px rgba(11,53,86,.16)!important;font-weight:650!important}#updatePill button{background:#e8f0fe!important;color:#173a56!important;border:1px solid #cfdef5!important;font-weight:700!important}
 @media(max-width:380px){.bigbtn{font-size:15.5px!important;min-height:52px!important}.page-mivoz .mvq{font-size:14.5px!important}}
 </style>
+<style id="ok-v171-menu">
+/* v171 menu lateral organizado por funcionalidad: filas finas, categorias cerradas */
+.drawer{width:min(330px,88vw)!important;padding:18px 16px calc(18px + env(safe-area-inset-bottom))!important;background:#fbfaf7!important}
+.drawer .who{margin:2px 0 14px!important}
+.drawer .who img{width:56px!important;height:56px!important}
+.drawer .who h3{font-size:18px!important;line-height:1.3!important;margin:8px 0 2px!important;color:#173a56!important}
+.drawer .who .muted{font-size:13.5px!important;margin:0!important;color:#71808f!important}
+.drawer nav{display:block}
+.drawer details.dcat{background:#fff;border:1px solid #e6e2d8;border-radius:16px;margin:0 0 8px;overflow:hidden}
+.drawer details.dcat>summary{list-style:none;display:flex;align-items:center;gap:11px;min-height:56px;padding:10px 14px;cursor:pointer;font-size:15.5px;font-weight:650;color:#173a56}
+.drawer details.dcat>summary::-webkit-details-marker{display:none}
+.drawer .dicon{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.drawer .dcat[data-cat="account"] .dicon{background:#e8f0fe;color:#1d5fa8}
+.drawer .dcat[data-cat="share"] .dicon{background:#fdf6e3;color:#8a6d1f}
+.drawer .dcat[data-cat="access"] .dicon{background:#eef5ef;color:#35604a;font-size:14px}
+.drawer .dcat[data-cat="legal"] .dicon{background:#f1eef8;color:#5f5490}
+.drawer .dchev{margin-left:auto;color:#93a2b1;font-size:20px;line-height:1;transition:transform .2s}
+.drawer details.dcat[open] .dchev{transform:rotate(90deg)}
+.drawer .dcat-body{padding:2px 10px 10px;border-top:1px solid #f0ece1}
+.drawer .dcat-body button{display:flex!important;align-items:center;gap:10px;width:100%;min-height:48px!important;margin:0!important;padding:10px 8px!important;background:#fff!important;border:0!important;border-bottom:1px solid #f3f0e7!important;border-radius:0!important;box-shadow:none!important;font-size:15px!important;font-weight:600!important;color:#2c4356!important;text-align:left}
+.drawer .dcat-body button:last-child{border-bottom:0!important}
+.drawer .dcat-body button svg{width:20px;height:20px;flex:0 0 20px}
+.drawer #drawerCloseSession{color:#8a3a3a!important}
+.drawer .dlang-label{font-size:13px;font-weight:650;color:#71808f;margin:10px 8px 6px}
+.drawer #langRow{display:flex;flex-wrap:nowrap;gap:6px;padding:0 2px 8px}
+.drawer #langRow button{flex:1 1 0;min-width:0;width:auto;min-height:42px!important;justify-content:center;padding:8px 2px!important;border:1px solid #e6e2d8!important;border-radius:10px!important;font-size:14px!important;font-weight:650!important;color:#52677c!important}
+.drawer #langRow button.on{background:#e8f0fe!important;border-color:#b9d2f2!important;color:#173a56!important}
+.drawer .dcredits{margin-top:14px!important;font-size:12.5px!important;line-height:1.55!important;color:#93a2b1!important}
+@media(max-width:380px){.drawer{padding-left:14px!important;padding-right:14px!important}.drawer details.dcat>summary{font-size:15px;padding:9px 12px}.drawer .dicon{flex-basis:34px;width:34px;height:34px}}
+</style>
+<style id="ok-v172-inicio-talk">
+/* v172 Inicio: Hablar/Chat/voz en un solo bloque compacto, voz desplegable */
+.page-inicio .home-talk{background:#fff;border:1px solid #e6e2d8;border-radius:18px;padding:12px;margin:0 0 12px}
+.page-inicio .home-talk-head{padding:2px 4px 10px}
+.page-inicio .home-talk-head h2{font-size:17px!important;font-weight:700!important;color:#173a56!important;margin:0!important;line-height:1.25}
+.page-inicio .home-talk-head p{font-size:13.5px;line-height:1.4;color:#71808f;margin:2px 0 0}
+.page-inicio .home-talk .asst-strip,.page-inicio .home-talk .chat-strip{margin:0 0 8px!important;min-height:56px!important;border-radius:14px!important}
+.page-inicio details.home-voice-details{border-top:1px solid #f0ece1}
+.page-inicio details.home-voice-details>summary{list-style:none;display:flex;align-items:center;gap:11px;min-height:54px;padding:8px 4px 2px;cursor:pointer}
+.page-inicio details.home-voice-details>summary::-webkit-details-marker{display:none}
+.page-inicio .hv-icon{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#f1eef8;color:#5f5490;display:flex;align-items:center;justify-content:center;font-size:16px}
+.page-inicio .hv-icon svg{width:20px;height:20px}
+.page-inicio .hv-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.page-inicio .hv-text b{font-size:15.5px;font-weight:650;color:#173a56;line-height:1.25}
+.page-inicio .hv-text small{font-size:13px;color:#71808f}
+.page-inicio .hv-chev{margin-left:auto;color:#93a2b1;font-size:20px;line-height:1;transition:transform .2s}
+.page-inicio details.home-voice-details[open] .hv-chev{transform:rotate(90deg)}
+.page-inicio .home-voice-body{padding:8px 2px 2px}
+.page-inicio .home-voice-body .home-voice{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.page-inicio .home-voice-body .home-voice button{flex-direction:column;min-height:62px!important;padding:7px 2px 6px!important;gap:4px!important;border:1px solid #e6e2d8!important;border-radius:14px!important;background:#fff!important;font-size:12.5px!important;font-weight:650!important;color:#2c4356!important}
+.page-inicio .home-voice-body .home-voice button.on{background:#e8f0fe!important;border-color:#b9d2f2!important;color:#173a56!important}
+.page-inicio .home-voice-body .voice-example-btn{width:100%;margin-top:8px!important;min-height:42px!important;border-radius:12px!important;font-size:14px!important}
+@media(max-width:380px){.page-inicio .home-talk{padding:10px}.page-inicio .home-voice-body .home-voice button{font-size:12px!important}}
+</style>
+<style id="ok-v173-inicio-elite">
+/* v173 Inicio presentacion excelente: tarjeta serena, guardian protagonista,
+   acciones comodas y compactas, gusto explorar sin saturar */
+.page-inicio .hero{display:grid!important;grid-template-columns:1fr 104px!important;grid-template-areas:"title avatar" "sub avatar"!important;column-gap:14px!important;align-items:center!important;background:linear-gradient(135deg,#eef4fb 0%,#fdf8ec 100%)!important;border:1px solid #e3d9bd!important;border-radius:24px!important;padding:18px!important;margin:4px 0 12px!important;box-shadow:none!important}
+.page-inicio .hero .avatarwrap{grid-area:avatar;width:104px!important;height:104px!important;justify-self:end!important}
+.page-inicio .hero .avatar,.page-inicio .hero .avatar img{width:104px!important;height:104px!important;border-radius:50%!important;object-fit:cover!important;border:2.5px solid #d9a441!important;box-shadow:0 10px 24px rgba(23,58,86,.16)!important;background:#fdf3dc}
+.page-inicio .tapme{grid-area:title;font-size:24px!important;line-height:1.22!important;letter-spacing:-.02em!important;color:#142f47!important;margin:0!important;text-align:left!important}
+.page-inicio .powerphrase{grid-area:sub;font-size:14.5px!important;line-height:1.45!important;color:#5b7186!important;margin:6px 0 0!important;text-align:left!important;max-width:none!important}
+.page-inicio .sosbtn{min-height:72px!important;padding:14px 18px!important;border-radius:18px!important;margin:0 0 10px!important}
+.page-inicio .primary-actions{gap:10px!important;margin:0 0 14px!important}
+.page-inicio .primary-actions .bigbtn{min-height:96px!important;border-radius:18px!important;padding:14px!important}
+.page-inicio .home-section{margin:2px 2px 10px!important}
+.page-inicio .home-section h2{font-size:18px!important;color:#173a56!important;margin:0!important}
+.page-inicio .home-section p{font-size:13.5px!important;color:#71808f!important;margin:2px 0 0!important}
+.page-inicio .herocard{border-radius:20px!important;border:1px solid #e6e2d8!important;box-shadow:none!important;padding:14px!important;margin:0 0 12px!important}
+.page-inicio .herotile{min-height:92px!important;border-radius:16px!important}
+/* filas Hablar/Chat finas dentro del bloque unico */
+.page-inicio .home-talk .asst-strip,.page-inicio .home-talk .chat-strip{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;min-height:56px!important;padding:8px 12px!important;text-align:left!important;box-shadow:none!important}
+.page-inicio .home-talk .asst-strip{background:#e8f0fe!important;border:1px solid #cfdef5!important;color:#173a56!important}
+.page-inicio .home-talk .chat-strip{background:#fff!important;border:1px solid #e6e2d8!important;color:#173a56!important}
+.page-inicio .home-talk .asst-strip img,.page-inicio .home-talk .chat-strip img{width:38px!important;height:38px!important;flex:0 0 38px!important;border:2px solid #d9a441!important;margin:0!important}
+.page-inicio .home-talk .asst-strip b,.page-inicio .home-talk .chat-strip b{display:block;font-size:16px!important;line-height:1.25!important;color:#173a56!important}
+.page-inicio .home-talk .asst-strip>span:not(.mic)>span,.page-inicio .home-talk .chat-strip>span:not(.mic)>span{display:none!important}
+.page-inicio .home-talk .mic{margin-left:auto!important;font-size:1.2rem!important;color:#7a8ca0!important}
+@media(max-width:380px){.page-inicio .hero{grid-template-columns:1fr 88px!important;padding:16px!important}.page-inicio .hero .avatarwrap,.page-inicio .hero .avatar,.page-inicio .hero .avatar img{width:88px!important;height:88px!important}.page-inicio .tapme{font-size:22px!important}.page-inicio .primary-actions .bigbtn{min-height:90px!important}}
+</style>
+<style id="ok-v174-frase-dia">
+/* v174 frase del dia corta y calida en Inicio */
+.page-inicio .home-phrase{background:#fdf8ec;border:1px solid #f0e2bc;border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.page-inicio .home-phrase small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6d1f}
+.page-inicio .home-phrase p{font-size:16.5px;font-weight:600;line-height:1.45;color:#173a56;margin:5px 0 10px}
+.page-inicio .home-phrase .hp-row{display:flex;gap:8px}
+.page-inicio .home-phrase button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #ecd9a8;background:#fff;color:#173a56;font-size:14px;font-weight:650;box-shadow:none}
+.page-inicio .home-phrase button svg{width:16px;height:16px;vertical-align:-3px}
+.page-inicio .home-talk .asst-strip b>span,.page-inicio .home-talk .chat-strip b>span{color:#173a56!important}
+.page-inicio .home-talk .asst-strip b svg,.page-inicio .home-talk .chat-strip b svg{width:18px!important;height:18px!important;vertical-align:-3px}
+@media(max-width:380px){.page-inicio .home-phrase button{flex:1;white-space:nowrap;font-size:13.5px;padding:8px 10px}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -2844,19 +2936,38 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
     <h3 id="drawerHello">¡Hola, familia bonita!</h3>
     <p class="muted" id="drawerUser"></p>
   </div>
-  <h4 data-i18n="language">Idioma</h4>
-  <div class="langrow" id="langRow"></div>
-  <h4 data-i18n="more">Más</h4>
-  <nav>
-    <button id="drawerRegister">Crear mi perfil</button>
-    <button id="drawerLegal"><span data-i18n="legal">Aviso legal y créditos</span></button>
-    <button id="drawerSite">okapizo.com</button>
-    <button id="drawerShare">Compartir OKAPIZO</button>
-    <button id="drawerInstall">⬇️ Descargar / instalar app</button>
-    <button id="drawerBigText" aria-pressed="false">Letra grande</button>
-    <button id="drawerKid"><span data-i18n="kidMode">Modo niño</span></button>
+  <nav aria-label="OKAPIZO">
+    <details class="dcat" data-cat="account">
+      <summary><span class="dicon" aria-hidden="true">👤</span><span data-i18n="drawerAccount">Mi cuenta</span><span class="dchev" aria-hidden="true">›</span></summary>
+      <div class="dcat-body">
+        <button id="drawerRegister">Crear mi perfil</button>
+      </div>
+    </details>
+    <details class="dcat" data-cat="share">
+      <summary><span class="dicon" aria-hidden="true">💛</span><span data-i18n="drawerShareInstall">Compartir e instalar</span><span class="dchev" aria-hidden="true">›</span></summary>
+      <div class="dcat-body">
+        <button id="drawerShare">Compartir OKAPIZO</button>
+        <button id="drawerInstall">⬇️ Descargar / instalar app</button>
+      </div>
+    </details>
+    <details class="dcat" data-cat="access">
+      <summary><span class="dicon" aria-hidden="true">Aa</span><span data-i18n="drawerAccess">Accesibilidad</span><span class="dchev" aria-hidden="true">›</span></summary>
+      <div class="dcat-body">
+        <p class="dlang-label" data-i18n="language">Idioma</p>
+        <div class="langrow" id="langRow"></div>
+        <button id="drawerBigText" aria-pressed="false">Letra grande</button>
+        <button id="drawerKid"><span data-i18n="kidMode">Modo niño</span></button>
+      </div>
+    </details>
+    <details class="dcat" data-cat="legal">
+      <summary><span class="dicon" aria-hidden="true">§</span><span data-i18n="drawerLegalInfo">Información legal</span><span class="dchev" aria-hidden="true">›</span></summary>
+      <div class="dcat-body">
+        <button id="drawerLegal"><span data-i18n="legal">Aviso legal y créditos</span></button>
+        <button id="drawerSite">okapizo.com</button>
+      </div>
+    </details>
   </nav>
-  <p class="muted center" style="margin-top:16px">Fundador y CEO: Maikel Duran<br>Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</p>
+  <p class="muted center dcredits">Fundador y CEO: Maikel Duran<br>Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</p>
 </aside>
 
 <main id="main" aria-live="off"></main>
@@ -2890,7 +3001,7 @@ const AUDIOBOOK_FATHER = {
 function audiobookSrc(){ return S.settings.voice==='father' ? AUDIOBOOK_FATHER[L()] : AUDIOBOOK[L()]; }
 
 const T = {
-es:{brandSub:'Familia TEA',calm:'Calma',sections:'Secciones',language:'Idioma',more:'Más',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
+es:{brandSub:'Familia TEA',calm:'Calma',sections:'Secciones',language:'Idioma',more:'Más',drawerAccount:'Mi cuenta',drawerShareInstall:'Compartir e instalar',drawerAccess:'Accesibilidad',drawerLegalInfo:'Información legal',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
 nav:{inicio:'Inicio',hablar:'Hablar',calma:'Calma',rutinas:'Rutinas',aprender:'Aprender',padres:'Padres'},
 hello:'¡Hola, familia bonita!',helloName:n=>'¡Hola, '+n+'! ¡Hola, familia bonita! ¿Qué quieres hacer hoy?',tapMe:'Te saludo con cariño 💛',homeSub:'Sabemos que hay días difíciles. Estamos contigo, paso a paso, sin juzgar y sin prisa.',phraseSub:'Nueva frase cada 12 horas, con amor para padres y niños.',
 phraseOfDay:'Frase del día',listenPhrase:'🔊 Escuchar la frase',whoTalks:'¿Quién te habla?',motherVoice:'Voz de madre',fatherVoice:'Voz de padre',
@@ -2912,7 +3023,7 @@ evalStart:'Empezar la evaluación',evalResult:'Resultado orientativo',whereHelp:
 never:'Nunca',sometimes:'A veces',often:'A menudo',
 legalTitle:'Aviso legal, privacidad y créditos',install:'Instalar la app en el móvil',installHint:'En el menú del navegador elige «Añadir a pantalla de inicio».',
 saved:'Guardado 💛',routineDone:'¡Muy bien! Paso hecho ⭐',allDone:'¡Día completado! Estoy orgulloso de ti 💛'},
-en:{brandSub:'ASD Family',calm:'Calm',sections:'Sections',language:'Language',more:'More',legal:'Legal notice & credits',kidMode:'Kid mode',parentMode:'Parent mode',
+en:{brandSub:'ASD Family',calm:'Calm',sections:'Sections',language:'Language',more:'More',drawerAccount:'My account',drawerShareInstall:'Share & install',drawerAccess:'Accessibility',drawerLegalInfo:'Legal information',legal:'Legal notice & credits',kidMode:'Kid mode',parentMode:'Parent mode',
 nav:{inicio:'Home',hablar:'Talk',calma:'Calm',rutinas:'Routines',aprender:'Learn',padres:'Parents'},
 hello:'Hello, beautiful family!',helloName:n=>'Hello, '+n+'! Hello, beautiful family! What would you like to do today?',tapMe:'A warm hello for you 💛',homeSub:'We know there are hard days. We are with you, step by step, without judging and without rushing.',phraseSub:'A new phrase every 12 hours, with love for parents and children.',
 phraseOfDay:'Phrase of the day',listenPhrase:'🔊 Listen to the phrase',whoTalks:'Who talks to you?',motherVoice:'Mother voice',fatherVoice:'Father voice',
@@ -2934,7 +3045,7 @@ evalStart:'Start the assessment',evalResult:'Guidance result',whereHelp:'Where t
 never:'Never',sometimes:'Sometimes',often:'Often',
 legalTitle:'Legal notice, privacy & credits',install:'Install the app on your phone',installHint:'In your browser menu choose “Add to home screen”.',
 saved:'Saved 💛',routineDone:'Great! Step done ⭐',allDone:'Day completed! I am proud of you 💛'},
-pt:{brandSub:'Família TEA',calm:'Calma',sections:'Secções',language:'Idioma',more:'Mais',legal:'Aviso legal e créditos',kidMode:'Modo criança',parentMode:'Modo pais',
+pt:{brandSub:'Família TEA',calm:'Calma',sections:'Secções',language:'Idioma',more:'Mais',drawerAccount:'A minha conta',drawerShareInstall:'Partilhar e instalar',drawerAccess:'Acessibilidade',drawerLegalInfo:'Informação legal',legal:'Aviso legal e créditos',kidMode:'Modo criança',parentMode:'Modo pais',
 nav:{inicio:'Início',hablar:'Falar',calma:'Calma',rutinas:'Rotinas',aprender:'Aprender',padres:'Pais'},
 hello:'Olá, família bonita!',helloName:n=>'Olá, '+n+'! Olá, família bonita! O que queres fazer hoje?',tapMe:'Um olá com carinho 💛',homeSub:'Sabemos que há dias difíceis. Estamos contigo, passo a passo, sem julgar e sem pressa.',phraseSub:'Nova frase a cada 12 horas, com amor para pais e crianças.',
 phraseOfDay:'Frase do dia',listenPhrase:'🔊 Ouvir a frase',whoTalks:'Quem fala contigo?',motherVoice:'Voz de mãe',fatherVoice:'Voz de pai',
@@ -2956,7 +3067,7 @@ evalStart:'Começar a avaliação',evalResult:'Resultado orientativo',whereHelp:
 never:'Nunca',sometimes:'Às vezes',often:'Muitas vezes',
 legalTitle:'Aviso legal, privacidade e créditos',install:'Instalar a app no telemóvel',installHint:'No menu do navegador escolhe «Adicionar ao ecrã principal».',
 saved:'Guardado 💛',routineDone:'Muito bem! Passo feito ⭐',allDone:'Dia completo! Estou orgulhoso de ti 💛'},
-fr:{brandSub:'Famille TSA',calm:'Calme',sections:'Sections',language:'Langue',more:'Plus',legal:'Mentions légales et crédits',kidMode:'Mode enfant',parentMode:'Mode parents',
+fr:{brandSub:'Famille TSA',calm:'Calme',sections:'Sections',language:'Langue',more:'Plus',drawerAccount:'Mon compte',drawerShareInstall:'Partager et installer',drawerAccess:'Accessibilité',drawerLegalInfo:'Informations légales',legal:'Mentions légales et crédits',kidMode:'Mode enfant',parentMode:'Mode parents',
 nav:{inicio:'Accueil',hablar:'Parler',calma:'Calme',rutinas:'Routines',aprender:'Apprendre',padres:'Parents'},
 hello:'Bonjour, belle famille !',helloName:n=>'Bonjour, '+n+' ! Bonjour, belle famille ! Que veux-tu faire aujourd’hui ?',tapMe:'Un bonjour tout doux 💛',homeSub:'Nous savons qu’il y a des jours difficiles. Nous sommes avec toi, pas à pas, sans juger et sans presse.',phraseSub:'Nouvelle phrase toutes les 12 heures, avec amour pour les parents et les enfants.',
 phraseOfDay:'Phrase du jour',listenPhrase:'🔊 Écouter la phrase',whoTalks:'Qui te parle ?',motherVoice:'Voix de maman',fatherVoice:'Voix de papa',
@@ -2978,7 +3089,7 @@ evalStart:'Commencer l’évaluation',evalResult:'Résultat d’orientation',whe
 never:'Jamais',sometimes:'Parfois',often:'Souvent',
 legalTitle:'Mentions légales, confidentialité et crédits',install:'Installer l’app sur le téléphone',installHint:'Dans le menu du navigateur, choisis « Ajouter à l’écran d’accueil ».',
 saved:'Gardé 💛',routineDone:'Bravo ! Étape faite ⭐',allDone:'Journée terminée ! Je suis fier de toi 💛'},
-it:{brandSub:'Famiglia TEA',calm:'Calma',sections:'Sezioni',language:'Lingua',more:'Altro',legal:'Avviso legale e crediti',kidMode:'Modo bambino',parentMode:'Modo genitori',
+it:{brandSub:'Famiglia TEA',calm:'Calma',sections:'Sezioni',language:'Lingua',more:'Altro',drawerAccount:'Il mio account',drawerShareInstall:'Condividi e installa',drawerAccess:'Accessibilità',drawerLegalInfo:'Informazioni legali',legal:'Avviso legale e crediti',kidMode:'Modo bambino',parentMode:'Modo genitori',
 nav:{inicio:'Inizio',hablar:'Parlare',calma:'Calma',rutinas:'Routine',aprender:'Imparare',padres:'Genitori'},
 hello:'Ciao, bella famiglia!',helloName:n=>'Ciao, '+n+'! Ciao, bella famiglia! Cosa vuoi fare oggi?',tapMe:'Un saluto con affetto 💛',homeSub:'Sappiamo che ci sono giorni difficili. Siamo con te, passo dopo passo, senza giudicare e senza fretta.',phraseSub:'Nuova frase ogni 12 ore, con amore per genitori e bambini.',
 phraseOfDay:'Frase del giorno',listenPhrase:'🔊 Ascolta la frase',whoTalks:'Chi ti parla?',motherVoice:'Voce di mamma',fatherVoice:'Voce di papà',
@@ -5235,14 +5346,34 @@ function homeTodayHTML(){
   return h+'</div></div>';
 }
 
+function homePhraseHTML(){
+  return '<section class="home-phrase" aria-label="'+esc(t('phraseOfDay'))+'"><small>💛 '+esc(t('phraseOfDay'))+'</small>'
+    +'<p>'+esc(phraseOfDay())+'</p>'
+    +'<div class="hp-row"><button type="button" id="homePhraseListenBtn">'+esc(t('listenPhrase'))+'</button>'
+    +'<button type="button" id="homePhraseShareBtn">💛 '+esc(sht().share)+'</button></div></section>';
+}
+async function sharePhraseOfDay(){
+  const txt='💛 '+phraseOfDay()+'\n— OKAPIZO';
+  if(navigator.share){ try{ await navigator.share({title:t('phraseOfDay'),text:txt,url:'https://okapizo.com/app/'}); return; }catch(e){ if(e&&e.name==='AbortError')return; } }
+  const ok=await copyShareText(txt+'\nhttps://okapizo.com/app/');
+  toast(ok?sht().copied:'https://okapizo.com/app/');
+}
+function bindHomePhrase(main){
+  const l=document.getElementById('homePhraseListenBtn');
+  if(l)l.addEventListener('click',()=>speakClip('frase',phraseIndex(),phraseOfDay()));
+  const sh=document.getElementById('homePhraseShareBtn');
+  if(sh)sh.addEventListener('click',sharePhraseOfDay);
+}
 function homeVoiceHTML(){
   const v=okapizoVoice();
   const btn=x=>'<button data-voice="'+x+'" aria-pressed="'+(v===x)+'" aria-label="'+esc(t('whoTalks'))+' '+esc(voiceLabel(x))+'" class="'+(v===x?'on':'')+'">'
     +avatarImgHTML(x,'parentimg')+esc(voiceLabel(x))+(v===x?'<span class="voicecheck" aria-hidden="true">✓</span>':'')+'</button>';
-  return '<section class="home-voice-wrap" aria-label="'+esc(voicet().title)+'"><h3>'+esc(voicet().title)+'</h3><p>'+esc(voicet().hint)+'</p>'
-    +'<div class="home-voice" role="group" aria-label="'+esc(t('whoTalks'))+'">'
+  return '<details class="home-voice-details"'+(window.__hvOpen?' open':'')+' ontoggle="window.__hvOpen=this.open"><summary><span class="hv-icon" aria-hidden="true">🎙️</span>'
+    +'<span class="hv-text"><b>'+esc(voicet().title)+'</b><small>'+esc(voiceLabel(v))+' ✓</small></span>'
+    +'<span class="hv-chev" aria-hidden="true">›</span></summary>'
+    +'<div class="home-voice-body"><div class="home-voice" role="group" aria-label="'+esc(t('whoTalks'))+'">'
     +OKAPIZO_VOICES.map(btn).join('')
-    +'</div>'+voiceExampleBtnHTML()+'</section>';
+    +'</div>'+voiceExampleBtnHTML()+'</div></details>';
 }
 
 const INSTALL_T={
@@ -5408,9 +5539,7 @@ function homeHelpHTML(){
   const liked=homeState().phraseLiked===new Date().toISOString().slice(0,10)+':'+phraseIndex();
   let h='<section class="homecard" aria-label="'+esc(q.title)+'">'
     +'<div class="home-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>🏠 '+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
-    +'<div class="phrasebox"><small>💛 '+esc(q.phrase)+'</small><p>'+esc(phraseOfDay())+'</p>'
-    +'<div class="row"><button type="button" id="homePhraseListen">'+esc(q.listen)+'</button>'
-    +'<button type="button" class="soft'+(liked?' on':'')+'" id="homePhraseLike" aria-pressed="'+liked+'">'+esc(liked?q.liked:q.like)+'</button></div></div>'
+
      +'<form class="cmdrow" id="cmdForm"><div class="chat-inputwrap"><input id="cmdText" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="'+esc(q.cmdPh)+'" aria-label="'+esc(q.cmdPh)+'"><button type="button" class="micbtn" id="cmdMic" aria-pressed="false" aria-label="'+esc(q.mic)+'" title="'+esc(q.mic)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button></div><button type="submit">'+esc(q.send)+'</button></form>'
     +'<div class="cmdchips">'+q.chips.concat([voicet().example]).map(c=>'<button type="button" data-cmd="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
     +'<div class="cmdanswer'+(homeAnswer?' show':'')+'" id="cmdAnswer" aria-live="polite">'+esc(homeAnswer)+'</div>'+childChoicesHTML()
@@ -8990,11 +9119,11 @@ function bindCommunity(main){
   });
 }
 const HOME_SIMPLE_T={
- es:{need:'¿Qué necesitas ahora?',needSub:'Toca un dibujo. OKAPIZO lo dice y te ayuda paso a paso.',talk:'Hablar con OKAPIZO',talkSub:'Habla, escribe o invita a tu familia y especialistas.',family:'Mi familia y mi voz',familySub:'Perfil, avatares y letra grande.',help:'Más ayuda',helpSub:'En casa, consejos y aprendizaje.',app:'La app en tu móvil',appSub:'Instalar y usar sin internet.',community:'Comunidad OKAPIZO',communitySub:'Crecer y aprender con otras familias.'},
- en:{need:'What do you need now?',needSub:'Tap a picture. OKAPIZO says it and helps step by step.',talk:'Talk to OKAPIZO',talkSub:'Talk, write or invite your family and specialists.',family:'My family and my voice',familySub:'Profile, avatars and large text.',help:'More help',helpSub:'At home, tips and learning.',app:'The app on your phone',appSub:'Install and use without internet.',community:'OKAPIZO Community',communitySub:'Grow and learn with other families.'},
- pt:{need:'O que precisas agora?',needSub:'Toca num desenho. O OKAPIZO diz e ajuda passo a passo.',talk:'Falar com o OKAPIZO',talkSub:'Fala, escreve ou convida a família e especialistas.',family:'A minha família e a minha voz',familySub:'Perfil, avatares e letra grande.',help:'Mais ajuda',helpSub:'Em casa, conselhos e aprendizagem.',app:'A app no telemóvel',appSub:'Instalar e usar sem internet.',community:'Comunidade OKAPIZO',communitySub:'Crescer e aprender com outras famílias.'},
- fr:{need:'De quoi as-tu besoin ?',needSub:'Touche un dessin. OKAPIZO le dit et t’aide pas à pas.',talk:'Parler à OKAPIZO',talkSub:'Parle, écris ou invite ta famille et les spécialistes.',family:'Ma famille et ma voix',familySub:'Profil, avatars et grandes lettres.',help:'Plus d’aide',helpSub:'À la maison, conseils et apprentissage.',app:'L’app sur ton téléphone',appSub:'Installer et utiliser sans internet.',community:'Communauté OKAPIZO',communitySub:'Grandir et apprendre avec d’autres familles.'},
- it:{need:'Di cosa hai bisogno ora?',needSub:'Tocca un disegno. OKAPIZO lo dice e ti aiuta passo dopo passo.',talk:'Parla con OKAPIZO',talkSub:'Parla, scrivi o invita famiglia e specialisti.',family:'La mia famiglia e la mia voce',familySub:'Profilo, avatar e lettere grandi.',help:'Altro aiuto',helpSub:'A casa, consigli e apprendimento.',app:'L’app sul telefono',appSub:'Installare e usare senza internet.',community:'Comunità OKAPIZO',communitySub:'Crescere e imparare con altre famiglie.'}
+ es:{need:'¿Qué necesitas ahora?',needSub:'Toca un dibujo. OKAPIZO lo dice y te ayuda paso a paso.',talk:'Hablar con OKAPIZO',talkSub:'Habla, escribe o invita a tu familia y especialistas.',family:'Mi familia',familySub:'Perfil, avatares y letra grande.',help:'Más ayuda',helpSub:'En casa, consejos y aprendizaje.',app:'La app en tu móvil',appSub:'Instalar y usar sin internet.',community:'Comunidad OKAPIZO',communitySub:'Crecer y aprender con otras familias.'},
+ en:{need:'What do you need now?',needSub:'Tap a picture. OKAPIZO says it and helps step by step.',talk:'Talk to OKAPIZO',talkSub:'Talk, write or invite your family and specialists.',family:'My family',familySub:'Profile, avatars and large text.',help:'More help',helpSub:'At home, tips and learning.',app:'The app on your phone',appSub:'Install and use without internet.',community:'OKAPIZO Community',communitySub:'Grow and learn with other families.'},
+ pt:{need:'O que precisas agora?',needSub:'Toca num desenho. O OKAPIZO diz e ajuda passo a passo.',talk:'Falar com o OKAPIZO',talkSub:'Fala, escreve ou convida a família e especialistas.',family:'A minha família',familySub:'Perfil, avatares e letra grande.',help:'Mais ajuda',helpSub:'Em casa, conselhos e aprendizagem.',app:'A app no telemóvel',appSub:'Instalar e usar sem internet.',community:'Comunidade OKAPIZO',communitySub:'Crescer e aprender com outras famílias.'},
+ fr:{need:'De quoi as-tu besoin ?',needSub:'Touche un dessin. OKAPIZO le dit et t’aide pas à pas.',talk:'Parler à OKAPIZO',talkSub:'Parle, écris ou invite ta famille et les spécialistes.',family:'Ma famille',familySub:'Profil, avatars et grandes lettres.',help:'Plus d’aide',helpSub:'À la maison, conseils et apprentissage.',app:'L’app sur ton téléphone',appSub:'Installer et utiliser sans internet.',community:'Communauté OKAPIZO',communitySub:'Grandir et apprendre avec d’autres familles.'},
+ it:{need:'Di cosa hai bisogno ora?',needSub:'Tocca un disegno. OKAPIZO lo dice e ti aiuta passo dopo passo.',talk:'Parla con OKAPIZO',talkSub:'Parla, scrivi o invita famiglia e specialisti.',family:'La mia famiglia',familySub:'Profilo, avatar e lettere grandi.',help:'Altro aiuto',helpSub:'A casa, consigli e apprendimento.',app:'L’app sul telefono',appSub:'Installare e usare senza internet.',community:'Comunità OKAPIZO',communitySub:'Crescere e imparare con altre famiglie.'}
 };
 function hst(){ return HOME_SIMPLE_T[L()]||HOME_SIMPLE_T.es; }
 function homeSectionHTML(title,sub){
@@ -9028,12 +9157,12 @@ function pageInicio(){
     + '<button class="bigbtn mivozbtn" data-go="mivoz">'+voiceIcon+esc(mvt().name)+'<small>'+esc(h.voiceSub)+'</small></button>'
     + '<button class="bigbtn calmbtn" data-go="calma">'+calmIcon+esc(t('calmNow').replace(/^\S+\s/,''))+'<small>'+esc(h.calmSub)+'</small></button>'
     + '</div>'
+    + homePhraseHTML()
     + homeSectionHTML(q.need,q.needSub)
     + heroHTML()
-    + homeSectionHTML(q.talk,q.talkSub)
-    + '<section class="talk-card" aria-label="'+esc(q.talk)+'"><div class="talk-actions">'
-    + asstStripHTML() + chatStripHTML() + '</div></section>'
-    + homeVoiceHTML()
+    + '<section class="home-talk" aria-label="'+esc(q.talk)+'">'
+    + '<div class="home-talk-head"><h2>'+esc(q.talk)+'</h2><p>'+esc(q.talkSub)+'</p></div>'
+    + asstStripHTML() + chatStripHTML() + homeVoiceHTML() + '</section>'
     + (registerVisible?registerHTML():'')
     + homeGroupHTML('',q.family,q.familySub,familyBody)
     + homeGroupHTML('',q.help,q.helpSub,(kid?'':onboardHTML()+homeTodayHTML())+prodHTML()+companionHTML()+homeHelpHTML()+learnHTML()+(kid?'':communityHTML()+installCardHTML()))
@@ -11105,9 +11234,10 @@ function render(){
   document.getElementById('drawerUser').textContent = isRegistered() ? (regName() + ' · ' + regTypeLabel(S.profile.type)) : (t('currentUser') + ': ' + currentUser);
   const dr=document.getElementById('drawerRegister'); if(dr) dr.textContent = isRegistered() ? regt().edit : regt().create;
   const ds=document.getElementById('drawerShare'); if(ds) ds.textContent=sht().drawer; const di=document.getElementById('drawerInstall'); if(di) di.textContent=inst().drawer;
-  const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'var(--gold-pale)':'#fff';db.style.borderColor=S.settings.bigText?'var(--gold)':'var(--line)';}
+  const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'#e8f0fe':'#fff';db.style.borderColor=S.settings.bigText?'#b9d2f2':'#f3f0e7';}
+  const dk=document.querySelector('#drawerKid span'); if(dk) dk.textContent = S.settings.mode==='kid' ? t('parentMode') : t('kidMode');
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
-    '<button data-lang="'+l+'" class="'+(L()===l?'on':'')+'">⭐ '+LANG_NAMES[l]+'</button>').join('');
+    '<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('');
   document.getElementById('bottomNav').innerHTML = NAV.map((n,i)=>
     '<button data-page="'+n[0]+'" class="'+(page===n[0]?'on':'')+'" aria-label="'+esc(t('nav')[n[0]])+'"'+(page===n[0]?' aria-current="page"':'')+'><span class="emo" aria-hidden="true">'+NAVICONS[n[0]]+'</span>'+esc(t('nav')[n[0]])+'</button>'
     +(i===2?'<span class="nav-spacer" aria-hidden="true"></span>':'')).join('');
@@ -11148,6 +11278,7 @@ function render(){
 
 function bindPage(main){
   bindHero(main);
+  bindHomePhrase(main);
   bindAssistantStrip(main);
   bindChatStrip(main);
   bindCommunity(main);
@@ -11961,6 +12092,7 @@ function startTaller(){
 
 /* ================= Arranque ================= */
 document.getElementById('menuBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('#drawer details.dcat').forEach(d=>{d.open=false;});
   document.getElementById('drawer').classList.add('open');
   document.getElementById('scrim').classList.add('open');
 });
