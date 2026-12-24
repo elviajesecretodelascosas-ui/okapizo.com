@@ -3604,6 +3604,12 @@ body:not([data-page="legal"]) .credits{display:none!important}
 #musicStop[hidden]{display:none!important}
 .page-hablar label[for="picSearch"],.page-mivoz label[for="mvSearch"]{display:none!important}
 </style>
+<style id="ok-v228-final">/* v228 frase fina bajo saludo, sin competir con SOS/Calma */
+.page-inicio .home-phrase{padding:10px 14px!important;border-radius:16px!important;margin:0 0 12px!important}
+.page-inicio .home-phrase small{font-size:11px!important}
+.page-inicio .home-phrase p{font-size:15.5px!important;line-height:1.4!important;margin:3px 0 8px!important}
+.page-inicio .home-phrase button{min-height:44px!important}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -4331,7 +4337,7 @@ let clipGapTimer=null;
 let clipCtx=null; const clipGraph=new WeakMap();
 function clipGainFor(src){
   src=src||'';
-  if(/audiolibro-(nina|nino)-/.test(src)) return 1.15;
+  if(/audiolibro-(nina|nino)-/.test(src)) return 1.0; /* v228: voces nuevas ya a nivel, sin ganancia extra */
   if(/\/nina-/.test(src)) return 2.3;
   if(/\/nino-/.test(src)) return 2.5;
   if(/audiolibro|audio-comercial/.test(src)) return 1.9;
@@ -4647,7 +4653,7 @@ function bindMivoz(main){
     setOkapizoVoice(b.dataset.mvvoice,{announce:true});
   }));
   const back=document.getElementById('mivozBack');
-  if(back) back.addEventListener('click',()=>{ mivozCat=(mivozCat==='dolor'?0:null); render(); });
+  if(back) back.addEventListener('click',()=>{ if(history.state&&history.state.detail){history.back();return;} mivozCat=(mivozCat==='dolor'?0:null); render(); });
   const again=document.getElementById('mivozAgain');
   if(again) again.addEventListener('click',()=>{ if(mivozLast) mivozSay(mivozLast); });
   const exit=document.getElementById('mivozExit');
@@ -6091,11 +6097,11 @@ let fbStars=0, fbCat=0;
 /* ===== Que es un okapi (v194): mucha gente no lo conoce; se explica
    visible en Inicio, breve y con corazon, en 5 idiomas. ===== */
 const OKAPI_T={
- es:{access:'💛 ¿Por qué un okapi?',accessSub:'Mi historia',close:'Cerrar',alt:'Familia completa de okapis en la selva: madre, cría y otro adulto, sin marca de agua',title:'💛 La historia del okapi que nos enamoró',body:'En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.',body2:'Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.',dream:'Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️'},
- en:{access:'💛 Why an okapi?',accessSub:'My story',close:'Close',alt:'A complete okapi family in the rainforest: mother, calf and another adult, with no watermark',title:'💛 The story of the okapi we fell in love with',body:'In the Congo rainforest lives the okapi: shy, endangered, big listening ears, striped legs and giraffe family.',body2:'Our family saw in it someone who feels the world in their own way and deserves to be understood while being unique.',dream:'We dream OKAPIZO becomes a beloved symbol of autism and its families. Different is not less. Different is unique. ♾️'},
- pt:{access:'💛 Porquê um okapi?',accessSub:'A minha história',close:'Fechar',alt:'Família completa de okapis na floresta: mãe, cria e outro adulto, sem marca de água',title:'💛 A história do okapi que nos apaixonou',body:'Na floresta do Congo vive o okapi: tímido, em perigo, grandes orelhas que escutam, riscas nas patas e família girafa.',body2:'A nossa família viu nele quem sente o mundo à sua maneira e merece ser compreendido sendo único.',dream:'Sonhamos que o OKAPIZO seja um símbolo querido do autismo e das suas famílias. Diferente não é menos. Diferente é único. ♾️'},
- fr:{access:'💛 Pourquoi un okapi ?',accessSub:'Mon histoire',close:'Fermer',alt:'Une famille complète d’okapis dans la forêt : mère, petit et un autre adulte, sans filigrane',title:'💛 L’histoire de l’okapi qui nous a fait fondre',body:'Dans la forêt du Congo vit l’okapi : timide, en danger, grandes oreilles qui écoutent, pattes rayées et famille girafe.',body2:'Notre famille a vu en lui quelqu’un qui ressent le monde à sa manière et mérite d’être compris en restant unique.',dream:'Nous rêvons qu’OKAPIZO devienne un symbole attachant de l’autisme et de ses familles. Différent n’est pas moins. Différent est unique. ♾️'},
- it:{access:'💛 Perché un okapi?',accessSub:'La mia storia',close:'Chiudi',alt:'Una famiglia completa di okapi nella foresta: madre, piccolo e un altro adulto, senza filigrana',title:'💛 La storia dell’okapi che ci ha fatto innamorare',body:'Nella foresta del Congo vive l’okapi: timido, in pericolo, grandi orecchie che ascoltano, zampe a strisce e famiglia giraffa.',body2:'La nostra famiglia ha visto in lui chi sente il mondo a modo suo e merita di essere capito restando unico.',dream:'Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico. ♾️'},};
+ es:{access:'💛 ¿Por qué un okapi?',accessSub:'Conoce mi historia',close:'Cerrar',alt:'Familia completa de okapis en la selva: madre, cría y otro adulto, sin marca de agua',title:'El okapi que nos enamoró',body:'En lo profundo de la selva del Congo vive un animal casi secreto: el okapi. Está en peligro de extinción, es tímido y raro, con orejas enormes que escuchan el mundo, patas con rayas como de cebra y familia de jirafa. Casi nadie lo ha visto. Casi nadie lo conoce.',body2:'Nos enamoró porque se parece a nuestros niños: siente el mundo a su manera, escucha lo que otros no oyen, necesita calma y espacio, y es hermoso precisamente por ser diferente. No hay otro animal igual en la Tierra. Como ellos: único.',dream:'Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único.'},
+ en:{access:'💛 Why an okapi?',accessSub:'Know my story',close:'Close',alt:'A complete okapi family in the rainforest: mother, calf and another adult, with no watermark',title:'The okapi we fell in love with',body:'Deep in the Congo rainforest lives an almost secret animal: the okapi. It is endangered, shy and rare, with huge ears that listen to the world, zebra-striped legs and giraffe family. Almost no one has seen it. Almost no one knows it.',body2:'We fell in love because it resembles our children: it feels the world in its own way, hears what others do not, needs calm and space, and is beautiful precisely because it is different. There is no other animal like it on Earth. Like them: unique.',dream:'We dream OKAPIZO becomes a beloved symbol of autism and its families. Different is not less. Different is unique.'},
+ pt:{access:'💛 Porquê um okapi?',accessSub:'Conhece a minha história',close:'Fechar',alt:'Família completa de okapis na floresta: mãe, cria e outro adulto, sem marca de água',title:'O okapi que nos apaixonou',body:'No fundo da floresta do Congo vive um animal quase secreto: o okapi. Está em perigo de extinção, é tímido e raro, com orelhas enormes que escutam o mundo, patas com riscas de zebra e família girafa. Quase ninguém o viu. Quase ninguém o conhece.',body2:'Apaixonámo-nos porque se parece com as nossas crianças: sente o mundo à sua maneira, ouve o que os outros não ouvem, precisa de calma e espaço, e é bonito precisamente por ser diferente. Não há outro animal igual na Terra. Como elas: único.',dream:'Sonhamos que o OKAPIZO seja um símbolo querido do autismo e das suas famílias. Diferente não é menos. Diferente é único.'},
+ fr:{access:'💛 Pourquoi un okapi ?',accessSub:'Découvre mon histoire',close:'Fermer',alt:'Une famille complète d’okapis dans la forêt : mère, petit et un autre adulte, sans filigrane',title:'L’okapi qui nous a fait fondre',body:'Au fond de la forêt du Congo vit un animal presque secret : l’okapi. Il est en danger d’extinction, timide et rare, avec de grandes oreilles qui écoutent le monde, des pattes rayées comme un zèbre et une famille girafe. Presque personne ne l’a vu. Presque personne ne le connaît.',body2:'Nous sommes tombés amoureux parce qu’il ressemble à nos enfants : il ressent le monde à sa manière, entend ce que les autres n’entendent pas, a besoin de calme et d’espace, et il est beau précisément parce qu’il est différent. Il n’y a aucun autre animal comme lui sur Terre. Comme eux : unique.',dream:'Nous rêvons qu’OKAPIZO devienne un symbole attachant de l’autisme et de ses familles. Différent n’est pas moins. Différent est unique.'},
+ it:{access:'💛 Perché un okapi?',accessSub:'Conosci la mia storia',close:'Chiudi',alt:'Una famiglia completa di okapi nella foresta: madre, piccolo e un altro adulto, senza filigrana',title:'L’okapi che ci ha fatto innamorare',body:'Nel profondo della foresta del Congo vive un animale quasi segreto: l’okapi. È in pericolo di estinzione, timido e raro, con orecchie enormi che ascoltano il mondo, zampe a strisce come una zebra e famiglia giraffa. Quasi nessuno lo ha visto. Quasi nessuno lo conosce.',body2:'Ci siamo innamorati perché somiglia ai nostri bambini: sente il mondo a modo suo, ascolta ciò che gli altri non sentono, ha bisogno di calma e spazio, ed è bello proprio perché è diverso. Non c’è nessun altro animale così sulla Terra. Come loro: unico.',dream:'Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico.'},};
 function okapiQueHTML(){
   const q=OKAPI_T[L()]||OKAPI_T.es;
   return '<button type="button" class="okapistory-access" onclick="openOkapiStory()" aria-haspopup="dialog" aria-label="'+esc(q.access+' · '+q.accessSub)+'"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true"><span>'+esc(q.access)+' <span class="okstory-sub">'+esc(q.accessSub)+'</span></span><span class="okstory-chev" aria-hidden="true">›</span></button>';
@@ -6103,6 +6109,7 @@ function okapiQueHTML(){
 function closeOkapiStory(){
   const m=document.getElementById('okapiStoryModal');
   if(m)m.remove();
+  if(typeof navLayerClosed==='function')navLayerClosed('story');
   document.body.style.overflow='';
   document.removeEventListener('keydown',okapiStoryKey);
 }
@@ -6115,6 +6122,7 @@ function openOkapiStory(){
   m.innerHTML='<div class="okstory-dialog" role="dialog" aria-modal="true" aria-label="'+esc(q.title)+'"><button type="button" class="okstory-close" onclick="closeOkapiStory()" aria-label="'+esc(q.close||'Cerrar')+'">×</button><section class="okapique"><figure><img src="okapi-familia.webp" alt="'+esc(q.alt||q.title)+'" width="720" height="1271"></figure><h3>'+esc(q.title)+'</h3><p>'+esc(q.body)+'</p><p>'+esc(q.body2)+'</p><p class="okapidream">'+esc(q.dream)+'</p></section></div>';
   m.addEventListener('click',function(e){ if(e.target===m)closeOkapiStory(); });
   document.body.appendChild(m);
+  if(typeof navLayerOpened==='function')navLayerOpened('story');
   document.body.style.overflow='hidden';
   document.addEventListener('keydown',okapiStoryKey);
   const b=m.querySelector('.okstory-close'); if(b)b.focus();
@@ -8558,7 +8566,7 @@ function initAssistant(){
     +'<button type="submit" class="msgbar-send" id="asstSend">'+MSGBAR_ICONS.send+'</button></div>'
     +msgbarToolsHTML('mensaje')+'</form></div>';
   document.body.appendChild(ov);
-  document.getElementById('asstClose').addEventListener('click',closeAssistant);
+  document.getElementById('asstClose').addEventListener('click',()=>navCloseLayer('asst',closeAssistant));
   const asstClearBtn0=document.getElementById('asstClearBtn'); if(asstClearBtn0)asstClearBtn0.addEventListener('click',()=>{
     const q=(typeof chatt==='function')?chatt():{clearTitle:'¿Borrar esta conversación?',clearBody:'Se borrará el historial guardado en este dispositivo. No se puede deshacer.',clearCancel:'Cancelar',clearConfirm:'Borrar',cleared:'Conversación borrada'};
     let back=document.getElementById('asstConfirmBack'); if(back)back.remove();
@@ -8615,7 +8623,7 @@ function initAssistant(){
     const v=inp?inp.value.trim():''; if(v){ asstWakeUntil=Date.now()+60000; handleAsstFinal(v,true); if(inp)inp.value=''; }
   });
   ov.addEventListener('pointerdown',()=>{ if(asstCloseT){ clearTimeout(asstCloseT); asstCloseT=null; } });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&asstOpen)closeAssistant(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&asstOpen)navCloseLayer('asst',closeAssistant); });
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&asstRec)stopAsstRec();
     else if(!document.hidden&&asstOpen&&asstKeep&&!asstUserStopped&&!asstRec)scheduleAsstRestart(600);
@@ -8731,6 +8739,7 @@ function openAssistant(){
   if(heard){ heard.classList.remove('show'); heard.textContent=''; }
   if(ans){ ans.classList.remove('show'); ans.textContent=''; }
   asstSetStatus(friendSilentText(),false);
+  if(typeof navLayerOpened==='function')navLayerOpened('asst');
 }
 function closeAssistant(){
   asstOpen=false; asstUserStopped=true; asstBusy=false;
@@ -8742,6 +8751,7 @@ function closeAssistant(){
   const pb=document.getElementById('asstPlusBtn'); if(pb)pb.setAttribute('aria-expanded','false');
   const fab=document.getElementById('asstFab'); if(fab)fab.style.display='';
   document.body.style.overflow='';
+  if(typeof navLayerClosed==='function')navLayerClosed('asst');
 }
 function stopAsstRec(){
   if(asstRec){ const r=asstRec; asstRec=null; try{ r.onend=null; r.onerror=null; r.onresult=null; r.abort(); }catch(e){ try{ r.stop(); }catch(e2){} } }
@@ -8936,7 +8946,8 @@ function handleAsstFinal(raw,typed){
 function asstStripHTML(){
   const q=asstt();
   return '<button type="button" class="asst-strip" id="asstStrip"><img src="okapizo-avatar-superheroe.webp" alt="">'
-    +'<span><b>'+esc(q.strip)+'</b><span>'+esc(q.stripSub)+'</span></span><span class="mic" aria-hidden="true">🎙️</span></button>';
+    +'<span class="grow"><b>'+esc(q.strip)+'</b><span>'+esc(q.stripSub)+'</span></span>'
+    +'<span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></span></button>';
 }
 function bindAssistantStrip(main){
   const b=main?main.querySelector('#asstStrip'):document.getElementById('asstStrip');
@@ -9796,14 +9807,21 @@ async function rcLoad(){
       if(RC.profile&&RC.pending){const pc=rcExtractInviteCode(RC.pending);if(pc){try{const conv=rcMust(await c.rpc('accept_invite',{code:pc}));RC.pending='';RC.codeDraft='';RC.codeErr='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.current=conv;RC.view='chats';RC.setView=null;}catch(e){RC.codeDraft=pc;RC.codeErr=rcInviteErrText(e);RC.err='';RC.pending='';RC.view='contacts';RC.codeOpen=true;sessionStorage.removeItem('okapizo:chatreal-pending');}}else{RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');}}
       if(RC.profile){
         RC.convs=rcMust(await c.from('conversations').select('*').order('created_at',{ascending:false}))||[];
-        for(const conv of RC.convs){const ms=rcMust(await c.from('conversation_members').select('user_id,member_role,left_at,deleted_at').eq('conversation_id',conv.id))||[];const ids=ms.filter(x=>!x.left_at).map(x=>x.user_id);let names={};if(ids.length){let ps;try{ps=rcMust(await c.from('profiles').select('id,display_name,role,avatar_path,avatar_emoji,avatar_color').in('id',ids))||[];}catch(e){ps=rcMust(await c.from('profiles').select('id,display_name').in('id',ids))||[];}ps.forEach(p=>names[p.id]=p);}RC.members[conv.id]=ms.filter(x=>!x.left_at).map(x=>{const pr=names[x.user_id]||{};return{id:x.user_id,name:pr.display_name||'OKAPIZO 💛',role:x.member_role,avatar_path:pr.avatar_path,avatar_emoji:pr.avatar_emoji,avatar_color:pr.avatar_color,profileRole:pr.role};});}
         RC.last={};RC.unread={};
-        for(const conv of RC.convs){try{
-          const lm=rcMust(await c.from('messages').select('body,kind,attachment_name,created_at,sender_id').eq('conversation_id',conv.id).is('deleted_at',null).order('created_at',{ascending:false}).limit(1))||[];
-          if(lm.length)RC.last[conv.id]=lm[0];
-          const un=await c.from('messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',RC.user.id).is('read_at',null).is('deleted_at',null);
-          RC.unread[conv.id]=(un&&un.count)||0;
-        }catch(e){}}
+        await Promise.all(RC.convs.map(async conv=>{
+          try{
+            const ms=rcMust(await c.from('conversation_members').select('user_id,member_role,left_at,deleted_at').eq('conversation_id',conv.id))||[];
+            const ids=ms.filter(x=>!x.left_at).map(x=>x.user_id);let names={};
+            if(ids.length){let ps;try{ps=rcMust(await c.from('profiles').select('id,display_name,role,avatar_path,avatar_emoji,avatar_color').in('id',ids))||[];}catch(e){ps=rcMust(await c.from('profiles').select('id,display_name').in('id',ids))||[];}ps.forEach(pr=>names[pr.id]=pr);}
+            RC.members[conv.id]=ms.filter(x=>!x.left_at).map(x=>{const pr=names[x.user_id]||{};return{id:x.user_id,name:pr.display_name||'OKAPIZO 💛',role:x.member_role,avatar_path:pr.avatar_path,avatar_emoji:pr.avatar_emoji,avatar_color:pr.avatar_color,profileRole:pr.role};});
+          }catch(e){}
+          try{
+            const lm=rcMust(await c.from('messages').select('body,kind,attachment_name,created_at,sender_id').eq('conversation_id',conv.id).is('deleted_at',null).order('created_at',{ascending:false}).limit(1))||[];
+            if(lm.length)RC.last[conv.id]=lm[0];
+            const un=await c.from('messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',RC.user.id).is('read_at',null).is('deleted_at',null);
+            RC.unread[conv.id]=(un&&un.count)||0;
+          }catch(e){}
+        }));
         if(RC.current&&RC.convs.some(x=>x.id===RC.current))await rcOpenThread(RC.current,true);
       }
     }
@@ -9811,7 +9829,9 @@ async function rcLoad(){
   RC.busy=false;RC.loaded=true;RC.entering=false;rcRender();rcSignAvatars();rcCallListenAll();
 }
 async function rcOpenThread(id,skipRender){
+  if(RC.current!==id)RC.msgs=[];
   RC.current=id;RC.inviteLink='';rcCallChan(id);
+  if(!skipRender)rcRender();
   try{
     const c=await rcClient();
     RC.msgs=rcMust(await c.from('messages').select('*').eq('conversation_id',id).is('deleted_at',null).order('created_at',{ascending:true}).limit(200))||[];
@@ -9838,8 +9858,8 @@ function rcConvRowHTML(conv){const other=rcOthers(conv)[0];const lm=RC.last[conv
 function rcAcceptCodeHTML(){const t=rct();
   return '<div class="rc-set-detail-form"><label class="rc-field">'+esc(t.accept)+'<input id="rcCode" class="rc-code" placeholder="'+esc(t.codePh)+'" value="'+esc(RC.codeDraft||RC.pending||'')+'" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="rcCodeHelp rcCodeMsg"></label><p class="rc-code-help" id="rcCodeHelp">'+esc(rca().help)+'</p><div id="rcCodeMsg">'+(RC.codeErr?'<p class="rc-code-error" role="alert">'+esc(RC.codeErr)+'</p>':(rcExtractInviteCode(RC.codeDraft||RC.pending||'')?'<p class="rc-code-ok">'+esc(rca().ready)+'</p>':''))+'</div><button type="button" class="rc-primary" id="rcAccept"'+(RC.codeBusy?' disabled':'')+'>'+esc(RC.codeBusy?rca().checking:t.accept)+'</button></div>';}
 function rcEnsureOverlay(){let ov=document.getElementById('realChatOverlay');if(ov)return ov;ov=document.createElement('div');ov.id='realChatOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);return ov;}
-function openRealChat(){const ov=rcEnsureOverlay();ov.classList.add('open');rcLoad();}
-function closeRealChat(){rcHangupCall(false);const ov=document.getElementById('realChatOverlay');if(ov)ov.classList.remove('open');if(RC.unsub){RC.unsub();RC.unsub=null;}}
+function openRealChat(){const ov=rcEnsureOverlay();ov.classList.add('open');if(typeof navLayerOpened==='function')navLayerOpened('realchat');rcLoad();}
+function closeRealChat(){rcHangupCall(false);const ov=document.getElementById('realChatOverlay');if(ov)ov.classList.remove('open');if(RC.unsub){RC.unsub();RC.unsub=null;}if(typeof navLayerClosed==='function')navLayerClosed('realchat');}
 function rcClock(iso){try{return new Intl.DateTimeFormat(L(),{hour:'2-digit',minute:'2-digit'}).format(new Date(iso));}catch(e){return '';}}
 function rcListTime(iso){try{const d=new Date(iso),now=new Date();const sameDay=d.toDateString()===now.toDateString();if(sameDay)return new Intl.DateTimeFormat(L(),{hour:'2-digit',minute:'2-digit'}).format(d);const y=new Date(now);y.setDate(now.getDate()-1);if(d.toDateString()===y.toDateString())return new Intl.DateTimeFormat(L(),{weekday:'short'}).format(d);return new Intl.DateTimeFormat(L(),{day:'2-digit',month:'2-digit',year:'2-digit'}).format(d);}catch(e){return '';}}
 function rcKnownName(){try{const a=(typeof load==='function')?load():{};return (localStorage.getItem('okapizo:chatreal-name')||(a.google&&a.google.name)||S.profile.name||regName()||'').trim();}catch(e){return regName()||'';}}
@@ -10018,6 +10038,7 @@ function rcBatchHTML(){
       return '<div class="rc-batch-row"><b>'+esc(b.name||rcz().inviteChat)+'</b>'
       +(digits?'<a class="rc-soft link" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'?text='+encodeURIComponent(txt)+'">'+esc(t.whats)+'</a>':'')
       +(b.mail?'<a class="rc-soft link" href="mailto:'+esc(b.mail)+'?subject='+encodeURIComponent('OKAPIZO Conecta')+'&body='+encodeURIComponent(txt)+'">'+esc(t.mail)+'</a>':'')
+      +'<button type="button" class="rc-soft" data-rcbatchshare="'+i+'">'+esc(t.share)+'</button>'
       +'<button type="button" class="rc-soft" data-rcbatchcopy="'+i+'">'+esc(rcz().copyShort)+'</button>'
       +'<button type="button" class="rc-soft" data-rcbatchopen="'+esc(b.id)+'">'+esc(x.openChat)+' ›</button></div>';}).join('')
     +'<button type="button" class="rc-pick-big" id="rcMoreContacts">'+rcIcon('contacts')+esc(rcPlain(x.moreContacts))+'</button></section>';
@@ -10312,19 +10333,21 @@ async function rcRefreshMembers(convId){
 async function rcOpenCall(video){
   if(!RC.current||!RC.user)return;
   const ct=rccall();const convId=RC.current;
-  await rcRefreshMembers(convId);rcCallChan(convId);
-  const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
+  rcCallChan(convId);
   const ov=rcEnsureCallOverlay();
   rcHangupCall(false,true);
   const call=rcCallState();
   call.convId=convId;call.video=!!video;call.role='caller';call.state='calling';
   call.callId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
-  call.peerId=others[0]?others[0].id:null;call.peerName=others[0]?others[0].name:rcCallTitle();
+  const cachedOthers=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
+  call.peerId=cachedOthers[0]?cachedOthers[0].id:null;call.peerName=cachedOthers[0]?cachedOthers[0].name:rcCallTitle();
   call.micOn=true;call.camOn=true;call.iceQueue=[];
   ov.setAttribute('aria-label',video?ct.videoTitle:ct.callTitle);
   ov.innerHTML=rcCallOverlayHTML(video,call.peerName,false);
   ov.classList.add('open');
   rcCallBindControls();
+  await rcRefreshMembers(convId);
+  const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
   if(others.length>1){rcCallShowErr(ct.groupSoon);return;}
   if(!others.length){rcCallShowErr(ct.noPeer);return;}
   try{
@@ -10445,7 +10468,12 @@ function rcHangupCall(backToChat,silent){
 }
 function rcRender(keepScroll){
   const ov=document.getElementById('realChatOverlay');if(!ov||!ov.classList.contains('open'))return;
+  if(typeof navRcSync==='function')navRcSync();
   const t=rct();const prevMsgs=document.getElementById('rcMsgs');const scrollTop=prevMsgs?prevMsgs.scrollTop:0;
+  const nearBottom=!prevMsgs||(prevMsgs.scrollHeight-prevMsgs.scrollTop-prevMsgs.clientHeight<140);
+  const prevTa=document.getElementById('rcText');
+  const draft=prevTa?prevTa.value:'';const draftFocus=!!(prevTa&&document.activeElement===prevTa);
+  const draftSel=prevTa?[prevTa.selectionStart,prevTa.selectionEnd]:null;
   const inApp=!!(RC.user&&RC.profile&&!RC.current);
   const inThread=!!(RC.user&&RC.profile&&RC.current);
   let h;
@@ -10550,7 +10578,8 @@ function rcRender(keepScroll){
       const txt=rcInviteText();
       const digits=RC.inviteTel&&typeof chatWaDigits==='function'?chatWaDigits(RC.inviteTel):'';
       h+='<div class="rc-invite-brief"><div class="rc-invite-top"><span class="rc-invite-ic">'+rcIcon('userPlus')+'</span><span><b>'+esc(rcPlain(rcz().inviteReadyShort))+'</b><span class="rc-invite-sub">'+esc(rcConvTitle(curConv||{id:RC.current}))+'</span></span></div><div class="rc-row">'
-        +'<a class="rc-soft link wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'?text='+encodeURIComponent(txt)+'">'+esc(t.whats)+'</a>'
+        +'<a class="rc-soft link wa" target="_blank" rel="noopener" href="'+(digits?'https://wa.me/'+esc(digits)+'?text=':'https://api.whatsapp.com/send?text=')+encodeURIComponent(txt)+'">'+esc(t.whats)+'</a>'
+        +'<button type="button" class="rc-soft" id="rcShare">'+esc(t.share)+'</button>'
         +'<button type="button" class="rc-soft" id="rcCopy">'+esc(rcz().copyShort)+'</button>'
         +'<a class="rc-soft link" target="_blank" rel="noopener" href="'+esc(RC.inviteLink)+'">'+esc(rcz().openLink)+' ›</a></div></div>';
     }
@@ -10575,7 +10604,7 @@ function rcRender(keepScroll){
     h+='</div>'
       +(RC.replyTo?'<div class="rc-replying">'+esc(t.replying)+' '+esc(String(RC.replyTo.body||RC.replyTo.attachment_name||'').slice(0,120))+' <button type="button" class="rc-soft" id="rcCancelReply">'+esc(t.cancel)+'</button></div>':'')
       +rcAttachMenuHTML()+rcEmoHTML()+rcPreviewHTML()
-      +'<div class="rc-composer"><div class="rc-composer-pill"><button type="button" class="rc-plus" id="rcEmo" aria-label="'+esc(t.react)+'" aria-expanded="'+(!!RC.emoOpen)+'">'+rcIcon('smile')+'</button><textarea id="rcText" rows="1" maxlength="1000" placeholder="'+esc(t.msgPh)+'"></textarea><button type="button" class="rc-plus" id="rcPlus" aria-label="'+esc(t.attach)+'" aria-expanded="'+(!!RC.attachOpen)+'">'+rcIcon('clip')+'</button></div><button type="button" id="rcMic" aria-label="'+esc(rcPlain(t.voiceNote))+'">'+rcIcon('mic')+'</button><button type="button" id="rcSend" aria-label="'+esc(t.send)+'" hidden>'+rcIcon('send')+'</button></div>';
+      +'<div class="rc-composer"><div class="rc-composer-pill"><button type="button" class="rc-plus" id="rcEmo" aria-label="'+esc(t.react)+'" aria-expanded="'+(!!RC.emoOpen)+'">'+rcIcon('smile')+'</button><textarea id="rcText" rows="1" maxlength="1000" placeholder="'+esc(t.msgPh)+'"></textarea><button type="button" class="rc-plus" id="rcPlus" aria-label="'+esc(t.attach)+'" aria-expanded="'+(!!RC.attachOpen)+'">'+rcIcon('clip')+'</button></div><button type="button" id="rcMic" class="'+(RC.rec?'rec':'')+'" aria-label="'+esc(rcPlain(RC.rec?t.stopRecord:t.voiceNote))+'" aria-pressed="'+(!!RC.rec)+'">'+rcIcon('mic')+'</button><button type="button" id="rcSend" aria-label="'+esc(t.send)+'" hidden>'+rcIcon('send')+'</button></div>';
   }
   h+='</div>';
   if(inApp){
@@ -10583,7 +10612,20 @@ function rcRender(keepScroll){
     h+='<nav class="rc-tabs" aria-label="OKAPIZO Conecta">'+tabs.map(x=>'<button type="button" class="rc-tab'+(RC.view===x[0]?' on':'')+'" data-rctab="'+x[0]+'" aria-current="'+(RC.view===x[0]?'page':'false')+'"><span class="ic" aria-hidden="true">'+rcIcon(x[1])+'</span><span>'+esc(x[2])+'</span></button>').join('')+'</nav>';
   }
   ov.innerHTML=h;
-  const msgsEl=document.getElementById('rcMsgs');if(msgsEl)msgsEl.scrollTop=keepScroll?scrollTop:msgsEl.scrollHeight;
+  const msgsEl=document.getElementById('rcMsgs');
+  if(msgsEl)msgsEl.scrollTop=(keepScroll&&!nearBottom)?scrollTop:msgsEl.scrollHeight;
+  /* v228: nunca perder lo escrito ni el teclado al re-renderizar
+     (adjuntar, emoticones, mensaje entrante, reacciones). */
+  const newTa=document.getElementById('rcText');
+  if(newTa&&draft){newTa.value=draft;}
+  if(newTa){
+    const has=!!newTa.value.trim()||!!RC.attach;
+    const mic=document.getElementById('rcMic'),snd=document.getElementById('rcSend');
+    if(mic)mic.hidden=has&&!RC.rec; if(snd)snd.hidden=!has;
+    newTa.style.height='auto';newTa.style.height=Math.min(120,newTa.scrollHeight)+'px';
+    if(draftFocus){newTa.focus({preventScroll:true});
+      try{newTa.setSelectionRange(draftSel[0],draftSel[1]);}catch(e){}}
+  }
   rcBind();
 }
 async function rcSendBody(body){
@@ -10619,7 +10661,7 @@ function rcShareLocation(){
 }
 function rcBind(){
   const t=rct();const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener('click',fn);};
-  on('rcClose',closeRealChat);
+  on('rcClose',()=>navCloseLayer('realchat',closeRealChat));
   on('rcEnterNow',async()=>{
     const name=((document.getElementById('rcName')||{}).value||'').trim().slice(0,40);
     if(!(document.getElementById('rcConsent')||{}).checked){RC.err=t.needConsent;rcRender();return;}
@@ -10674,6 +10716,7 @@ function rcBind(){
   on('rcCreatePickedInvites',()=>rcCreatePickedInvites());
   document.querySelectorAll('[data-rcpickedremove]').forEach(b=>b.addEventListener('click',()=>{RC.pickedContacts.splice(+b.dataset.rcpickedremove,1);rcRender();}));
   on('rcGroupBtn',()=>rcStartGroup());
+  document.querySelectorAll('[data-rcbatchshare]').forEach(b=>b.addEventListener('click',async()=>{const it=RC.batch[+b.dataset.rcbatchshare];if(!it)return;const txt=t.inviteText.replace('{name}',it.name?' '+it.name:'').replace('{link}',it.link);if(navigator.share){try{await navigator.share({title:'OKAPIZO',text:txt,url:it.link});return;}catch(e){if(e&&e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(it.link);toast(t.copied);}catch(e){}}));
   document.querySelectorAll('[data-rcbatchcopy]').forEach(b=>b.addEventListener('click',async()=>{const it=RC.batch[+b.dataset.rcbatchcopy];if(!it)return;try{await navigator.clipboard.writeText(it.link);toast(t.copied);}catch(e){}}));
   document.querySelectorAll('[data-rcbatchopen]').forEach(b=>b.addEventListener('click',()=>rcOpenThread(b.dataset.rcbatchopen)));
   const listSearch=document.getElementById('rcListSearch');
@@ -10708,7 +10751,7 @@ function rcBind(){
     }
   });
   document.querySelectorAll('[data-rcconv]').forEach(b=>b.addEventListener('click',()=>rcOpenThread(b.dataset.rcconv)));
-  on('rcBack',()=>{RC.current=null;RC.threadMenuOpen=false;RC.view='chats';RC.msgs=[];if(RC.unsub){RC.unsub();RC.unsub=null;}rcLoad();});
+  on('rcBack',()=>navRcBack());
   on('rcInvite',async()=>{try{const c=await rcClient();const code=rcMust(await c.rpc('create_invite',{conv:RC.current}));RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());}catch(e){RC.err=rcErrText(e);}rcRender();});
   on('rcResendInvite',async()=>{if(RC.resendBusy||!RC.current)return;RC.resendBusy=true;RC.err='';rcRender(true);try{const conv=RC.convs.find(x=>x.id===RC.current);const title=conv?rcConvTitle(conv):'';if(title&&title!==rcz().inviteChat)RC.inviteName=title;const b=RC.batch.find(x=>x.id===RC.current);if(b){RC.inviteTel=b.tel||'';RC.inviteMail=b.mail||'';}const c=await rcClient();let code;try{code=rcMust(await c.rpc('create_invite',{conv:RC.current,ttl_days:7,uses_max:(title===rcx().groupTitle?20:1)}));}catch(e){code=rcMust(await c.rpc('create_invite',{conv:RC.current}));}RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());}catch(e){RC.err=rcErrText(e);}RC.resendBusy=false;rcRender(true);});
   on('rcCopy',async()=>{try{await navigator.clipboard.writeText(RC.inviteLink);toast(t.copied);}catch(e){const i=document.createElement('textarea');i.value=RC.inviteLink;document.body.appendChild(i);i.select();try{document.execCommand('copy');toast(t.copied);}catch(e2){}i.remove();}});
@@ -10716,7 +10759,7 @@ function rcBind(){
   const send=async()=>{const ta=document.getElementById('rcText');const body=ta?ta.value.trim().slice(0,1000):'';if(!body&&!RC.attach)return;const ok=await rcSendBody(body);if(!ok){const n=document.getElementById('rcText');if(n)n.value=body;}};
   on('rcSend',send);
   const ta=document.getElementById('rcText');if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-    ta.addEventListener('input',()=>{const has=!!ta.value.trim()||!!RC.attach;const mic=document.getElementById('rcMic'),snd=document.getElementById('rcSend');if(mic)mic.hidden=has;if(snd)snd.hidden=!has;});}
+    ta.addEventListener('input',()=>{const has=!!ta.value.trim()||!!RC.attach;const mic=document.getElementById('rcMic'),snd=document.getElementById('rcSend');if(mic)mic.hidden=has&&!RC.rec;if(snd)snd.hidden=!has;ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';});}
   on('rcMic',()=>rcToggleVoiceNote());
   on('rcFab',()=>{RC.view='contacts';RC.menuOpen=false;rcRender();const b=document.querySelector('#realChatOverlay .rc-body');if(b)b.scrollTop=0;});
   document.querySelectorAll('[data-rcdelmsg]').forEach(b=>b.addEventListener('click',async()=>{try{const c=await rcClient();const dm=RC.msgs.find(x=>x.id===b.dataset.rcdelmsg);rcMust(await c.from('messages').update({deleted_at:new Date().toISOString()}).eq('id',b.dataset.rcdelmsg));if(dm&&dm.attachment_path){try{await c.storage.from('chat-attachments').remove([dm.attachment_path]);}catch(e2){}}RC.msgs=RC.msgs.filter(x=>x.id!==b.dataset.rcdelmsg);}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
@@ -10732,7 +10775,7 @@ function rcBind(){
     const inp=document.getElementById({camera:'rcFileCamera',gallery:'rcFileGallery',video:'rcFileVideo',file:'rcFileAny'}[k]);if(inp)inp.click();}));
   ['camera','gallery','video','file'].forEach(k=>{const inp=document.getElementById({camera:'rcFileCamera',gallery:'rcFileGallery',video:'rcFileVideo',file:'rcFileAny'}[k]);if(inp)inp.addEventListener('change',()=>{if(inp.files&&inp.files[0])rcChooseAttach(inp.files[0]);inp.value='';});});
   on('rcRemoveAttach',()=>{if(RC.attach&&RC.attach.url)URL.revokeObjectURL(RC.attach.url);RC.attach=null;rcRender(true);});
-  document.querySelectorAll('[data-rcquick]').forEach(b=>b.addEventListener('click',()=>{const ta=document.getElementById('rcText');if(ta){ta.value=b.dataset.rcquick;ta.focus();}RC.quickOpen=false;RC.attachOpen=false;const m=document.querySelector('.rc-attach-menu');if(m)m.remove();}));
+  document.querySelectorAll('[data-rcquick]').forEach(b=>b.addEventListener('click',()=>{RC.quickOpen=false;RC.attachOpen=false;rcRender(true);const ta=document.getElementById('rcText');if(ta){ta.value=b.dataset.rcquick;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();}}));
   on('rcVoiceNote',()=>rcToggleVoiceNote());
   on('rcQuickBtn',()=>{RC.quickOpen=!RC.quickOpen;rcRender(true);});
   on('rcLocationBtn',()=>rcShareLocation());
@@ -10779,7 +10822,7 @@ function rcBind(){
   on('rcSignOut',async()=>{try{const c=await rcClient();await c.auth.signOut();}catch(e){}rcSetSessionHint(false);RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.setView=null;RC.menuOpen=false;rcRender();});
   on('rcDelAccount',async()=>{if(!confirm(t.delAccountQ))return;try{const c=await rcClient();rcMust(await c.rpc('delete_my_account'));await c.auth.signOut();rcSetSessionHint(false);RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.setView=null;RC.menuOpen=false;RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender();});
 }
-function chatRealEntryHTML(id){const t=rct();return '<button type="button" class="rc-entry" data-realchat-open id="'+esc(id||'realChatEntry')+'"><span class="rc-ava ok-ava-inf" aria-hidden="true">'+rcInfinitySVG()+'</span><span class="grow">'+rcLogoHTML('rc-logo-entry')+'<small>'+esc(t.discoverSub)+'</small></span><span aria-hidden="true">›</span></button>';}
+function chatRealEntryHTML(id){const t=rct();return '<button type="button" class="rc-entry" data-realchat-open id="'+esc(id||'realChatEntry')+'"><span class="rc-ava ok-ava-inf" aria-hidden="true">'+rcInfinitySVG()+'</span><span class="grow">'+rcLogoHTML('rc-logo-entry')+'<small>'+esc(t.discoverSub)+'</small></span><span class="rc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>';}
 function chatLocalBannerHTML(contact){
   if(!contact)return '';
   const t=rct();
@@ -10921,7 +10964,7 @@ function chatRender(){
   ov.querySelectorAll('[data-realchat-open]').forEach(b=>b.addEventListener('click',openRealChat));
   const rcOpen=document.getElementById('chatRealOpenBtn');if(rcOpen)rcOpen.addEventListener('click',openRealChat);
   const box=document.getElementById('chatMsgs'); if(box)box.scrollTop=box.scrollHeight;
-  document.getElementById('chatCloseBtn').addEventListener('click',closeChat);
+  document.getElementById('chatCloseBtn').addEventListener('click',()=>navCloseLayer('chat',closeChat));
   const invPanel=document.getElementById('chatInvitePanel');
   const toggleInvite=()=>{ invPanel.classList.toggle('open'); chatSyncInvite(); };
   const optBtn=document.getElementById('chatOptionsBtn');
@@ -11167,12 +11210,14 @@ function openChat(thread){
   chatOpenFlag=true;
   chatRender();
   chatEnsure().classList.add('open');
+  if(typeof navLayerOpened==='function')navLayerOpened('chat');
   const inp=document.getElementById('chatInput'); if(inp&&window.innerWidth>700)inp.focus();
 }
 function closeChat(){
   chatClearConfirm=false; chatOptionsOpen=false; chatStatusOpen=false; chatAttachOpen=false;
   chatOpenFlag=false;
   const ov=document.getElementById('chatOverlay'); if(ov)ov.classList.remove('open');
+  if(typeof navLayerClosed==='function')navLayerClosed('chat');
 }
 function chatPush(who,text){
   const d=chatLoad();
@@ -11995,16 +12040,22 @@ function pageInicio(){
   return '<section class="page on page-inicio">'
     + '<div class="home-clean-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
     + '<div><h1>'+esc(greetName ? ({es:'¡Hola, ',en:'Hello, ',pt:'Olá, ',fr:'Bonjour, ',it:'Ciao, '}[L()]||'¡Hola, ')+greetName+'!' : t('hello'))+'</h1>'
-    + '<p>'+esc(ht().power)+'</p></div></div>'
+    + '<p>'+esc(ht().power)+'</p>'+okapiQueHTML()+'</div></div>'
+    + homePhraseHTML()
+    /* v228: SOS y Calma primero, grandes y claros para crisis:
+       se ven de un vistazo, sin colores de alarma. */
+    + '<div class="home-clean-actions">'
+    + '<button type="button" class="home-sos" data-go="sos" aria-label="'+esc(sost().home)+'">'
+    + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.6 4 10.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.2c0 5.4-8 10.3-8 10.3z"/></svg></span>'
+    + '<b>'+esc(sost().home)+'</b><small>'+esc({es:'Te guiamos paso a paso',en:'We guide you step by step',pt:'Guiamos-te passo a passo',fr:'On te guide pas à pas',it:'Ti guidiamo passo passo'}[L()]||'Te guiamos paso a paso')+'</small></button>'
+    + '<button type="button" class="home-calma" data-go="calma" aria-label="'+esc(t('calmNow').replace(/^\S+\s/,''))+'">'
+    + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 10 5.5 19 4.5c.8 8.5-4 14-11.5 14.5"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg></span>'
+    + '<b>'+esc(t('calmNow').replace(/^\S+\s/,''))+'</b><small>'+esc(ht().calmSub)+'</small></button>'
+    + '</div>'
     + '<div class="home-clean-doors">'
     + asstStripHTML()
     + chatRealEntryHTML('realChatHomeEntry')
     + '</div>'
-    + '<div class="home-clean-actions">'
-    + '<button type="button" class="home-sos" data-go="sos">'+esc(sost().home)+'<small>'+esc(sost().homeSub)+'</small></button>'
-    + '<button type="button" class="home-calma" data-go="calma">'+esc(t('calmNow').replace(/^\S+\s/,''))+'<small>'+esc(ht().calmSub)+'</small></button>'
-    + '</div>'
-    + homePhraseHTML()
     + '</section>';
 }
 const SEARCH_T={
@@ -14457,6 +14508,80 @@ const BACK_LABEL={es:'Volver',en:'Back',pt:'Voltar',fr:'Retour',it:'Indietro'};
 const BIGTEXT_LABEL={es:'Letra grande',en:'Large text',pt:'Letra grande',fr:'Grandes lettres',it:'Lettere grandi'};
 const PAGES=['inicio','hablar','calma','rutinas','aprender','padres','legal','mivoz','sos'];
 let navStack=['inicio'];
+/* v228: historial interno completo. Cada paso (sección, capa Mi amigo/
+   Conecta/chat/menú, detalle SOS/Mi voz/Calma y vista de Conecta) crea
+   su entrada: el botón atrás del móvil y la flecha vuelven al paso
+   anterior dentro de la app, nunca salen de golpe. */
+let navLastDetail=null, navLastRc=null, navPopping=false, navDepth=0;
+const navLayerBase={};
+function navDetailKey(){
+  if(page==='sos'&&sosSel)return 'sos:'+sosSel;
+  if(page==='mivoz'&&mivozCat!==null&&mivozCat!==undefined)return 'mivoz:'+mivozCat;
+  if(page==='calma'&&crisisIdx>=0)return 'calma:'+crisisIdx;
+  return null;
+}
+function navRcKey(){
+  if(typeof RC==='undefined')return 'chats';
+  if(RC.current)return 'thread';
+  if(RC.setView)return 'set:'+RC.setView;
+  return RC.view||'chats';
+}
+function navState(layer,detail,rc){
+  return {okapizoPage:page,layer:layer||null,detail:detail||null,rc:rc||null,stack:navStack.slice(),d:navDepth,base:layer?navLayerBase[layer]:null};
+}
+function navPush(layer,detail,rc){
+  navDepth++;
+  try{ history.pushState(navState(layer,detail,rc),'','#'+page); }catch(e){}
+}
+function navLayerOpened(layer){
+  const st=history.state||{};
+  if(st.layer===layer&&st.okapizoPage===page)return;
+  if(layer==='realchat')navLastRc=navRcKey();
+  navLayerBase[layer]=navDepth+1;
+  navPush(layer,null,layer==='realchat'?navLastRc:null);
+}
+function navLayerClosed(layer){
+  /* Cierre programático (p. ej. navegar desde la capa): la entrada
+     actual deja de ser la capa para que atrás no la resucite. */
+  const st=history.state||{};
+  if(st.layer===layer&&!navPopping){
+    try{ history.replaceState(navState(null,null,null),'','#'+page); }catch(e){}
+  }
+}
+function navCloseLayer(layer,closeFn){
+  const st=history.state||{};
+  if(st.layer===layer){
+    /* Cerrar la capa entera aunque haya pasos dentro (Conecta). */
+    const steps=(typeof st.d==='number'&&typeof st.base==='number')?(st.d-st.base+1):1;
+    try{ history.go(-Math.max(1,steps)); return; }catch(e){}
+  }
+  closeFn();
+}
+function navDetailSync(){
+  const key=navDetailKey();
+  if(key&&key!==navLastDetail&&!navPopping){
+    const st=history.state||{};
+    if(st.detail!==key)navPush(st.layer||null,key,st.rc||null);
+  }
+  navLastDetail=key;
+}
+function navRcSync(){
+  const ov=document.getElementById('realChatOverlay');
+  if(!ov||!ov.classList.contains('open'))return;
+  const key=navRcKey();
+  if(navLastRc===null){ navLastRc=key; return; }
+  if(key!==navLastRc&&!navPopping){
+    navLastRc=key;
+    navPush('realchat',null,key);
+  }
+}
+function navRcBack(){
+  const st=history.state||{};
+  if(st.layer==='realchat'&&st.rc&&st.rc!=='chats'){ try{ history.back(); return; }catch(e){} }
+  RC.current=null;RC.threadMenuOpen=false;RC.view='chats';RC.setView=null;RC.msgs=[];
+  if(RC.unsub){RC.unsub();RC.unsub=null;}
+  navLastRc='chats'; rcLoad();
+}
 function go(p,opts){
   opts=opts||{};
   if(!PAGES.includes(p)) p='inicio';
@@ -14469,29 +14594,77 @@ function go(p,opts){
   closeDrawer(); render(); window.scrollTo(0,0);
   if(!opts.fromPop && p!==prev){
     navStack.push(p);
-    try{ history.pushState({okapizoPage:p,stack:navStack.slice()},'', '#'+p); }catch(e){}
+    navPush(null,navDetailKey(),null);
   }
   if(p==='mivoz'&&!opts.fromPop) speakMivozClip(37);
 }
 function goBack(){
-  if(document.getElementById('drawer').classList.contains('open')){ closeDrawer(); return; }
-  if(navStack.length>1){ try{ history.back(); return; }catch(e){} }
+  if(document.getElementById('drawer').classList.contains('open')){ navCloseLayer('drawer',closeDrawer); return; }
+  const st=history.state||{};
+  if(st.okapizoPage||navStack.length>1){ try{ history.back(); return; }catch(e){} }
   if(page!=='inicio') go('inicio');
 }
 window.addEventListener('popstate', e=>{
   const st=e.state||{};
-  /* Atrás dentro de un detalle: vuelve a su lista, no sale de la app */
-  if(page==='sos' && sosSel){ sosSel=null; sosText=''; try{history.pushState({okapizoPage:'sos',stack:navStack.slice()},'','#sos');}catch(_){} render(); window.scrollTo(0,0); return; }
-  if(page==='mivoz' && mivozCat){ mivozCat=null; try{history.pushState({okapizoPage:'mivoz',stack:navStack.slice()},'','#mivoz');}catch(_){} render(); window.scrollTo(0,0); return; }
-  if(page==='calma' && crisisIdx>=0){ crisisIdx=-1; try{history.pushState({okapizoPage:'calma',stack:navStack.slice()},'','#calma');}catch(_){} render(); window.scrollTo(0,0); return; }
-  if(document.getElementById('drawer').classList.contains('open') && !st.okapizoPage){ closeDrawer(); return; }
-  let target=st.okapizoPage || (location.hash||'').replace('#','') || 'inicio';
-  if(Array.isArray(st.stack)&&st.stack.length) navStack=st.stack.slice(); else navStack=['inicio',target].filter((v,i,a)=>a.indexOf(v)===i);
-  go(target,{fromPop:true});
+  navDepth=(typeof st.d==='number')?st.d:0;
+  navPopping=true;
+  try{
+    /* 1) Detalle abierto (SOS/Mi voz/Calma): atrás vuelve a su lista. */
+    const det=navDetailKey();
+    if(det&&st.detail!==det){
+      if(page==='sos'){ sosSel=null; sosText=''; }
+      if(page==='mivoz'){ mivozCat=null; }
+      if(page==='calma'){ crisisIdx=-1; }
+      navLastDetail=null;
+      render(); window.scrollTo(0,0);
+      return;
+    }
+    /* 2) Conecta abierto: atrás retrocede dentro de Conecta
+       (hilo/ajuste/pestaña -> lista) y solo al final lo cierra. */
+    const rcOv=document.getElementById('realChatOverlay');
+    const rcOpen=!!(rcOv&&rcOv.classList.contains('open'));
+    if(rcOpen&&st.layer==='realchat'){
+      const target=st.rc||'chats';
+      navLastRc=target;
+      if(target==='chats'){
+        RC.current=null;RC.threadMenuOpen=false;RC.view='chats';RC.setView=null;RC.msgs=[];
+        if(RC.unsub){RC.unsub();RC.unsub=null;}
+        rcLoad();
+      }else if(target.indexOf('set:')===0){
+        RC.current=null;RC.view='settings';RC.setView=target.slice(4);rcRender();
+      }else if(target==='contacts'||target==='settings'){
+        RC.current=null;RC.view=target;RC.setView=null;rcRender();
+      }
+      /* target 'thread' solo llega con botón adelante: se queda. */
+      return;
+    }
+    /* 3) Capas: cerrar las que el paso anterior no tenía. */
+    if(rcOpen&&st.layer!=='realchat'){ closeRealChat(); navLastRc=null; }
+    if(document.getElementById('okapiStoryModal')&&st.layer!=='story'&&typeof closeOkapiStory==='function')closeOkapiStory();
+    if(typeof chatOpenFlag!=='undefined'&&chatOpenFlag&&st.layer!=='chat')closeChat();
+    if(typeof asstOpen!=='undefined'&&asstOpen&&st.layer!=='asst')closeAssistant();
+    if(document.getElementById('drawer').classList.contains('open')&&st.layer!=='drawer')closeDrawer();
+    /* 4) Sección anterior. */
+    let target=st.okapizoPage || (location.hash||'').replace('#','') || 'inicio';
+    if(!PAGES.includes(target))target='inicio';
+    if(Array.isArray(st.stack)&&st.stack.length) navStack=st.stack.slice();
+    else navStack=['inicio',target].filter((v,i,a)=>a.indexOf(v)===i);
+    if(target!==page)go(target,{fromPop:true});
+    else { render(); window.scrollTo(0,0); }
+    /* 5) Botón adelante hacia una capa: reabrirla sin empujar. */
+    if(st.layer==='asst'&&typeof asstOpen!=='undefined'&&!asstOpen)openAssistant();
+    if(st.layer==='chat'&&typeof chatOpenFlag!=='undefined'&&!chatOpenFlag)openChat();
+    if(st.layer==='realchat'&&!rcOpen){ navLastRc=st.rc||'chats'; openRealChat(); }
+    if(st.layer==='drawer'&&!document.getElementById('drawer').classList.contains('open')){
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('scrim').classList.add('open');
+    }
+  }finally{ navPopping=false; }
 });
 function closeDrawer(){
   document.getElementById('drawer').classList.remove('open');
   document.getElementById('scrim').classList.remove('open');
+  if(typeof navLayerClosed==='function')navLayerClosed('drawer');
 }
 function render(){
   document.documentElement.lang = L();
@@ -14548,6 +14721,7 @@ function render(){
   if(page==='mivoz') bindMivoz(main);
   if(page==='sos') bindSos(main);
   bindPage(main);
+  if(typeof navDetailSync==='function')navDetailSync();
 }
 
 function bindPage(main){
@@ -15399,8 +15573,9 @@ document.getElementById('menuBtn').addEventListener('click', ()=>{
   document.querySelectorAll('#drawer details.dcat').forEach(d=>{d.open=false;});
   document.getElementById('drawer').classList.add('open');
   document.getElementById('scrim').classList.add('open');
+  navLayerOpened('drawer');
 });
-document.getElementById('scrim').addEventListener('click', closeDrawer);
+document.getElementById('scrim').addEventListener('click', ()=>navCloseLayer('drawer',closeDrawer));
 document.getElementById('calmQuick').addEventListener('click', ()=>go('calma'));
 document.getElementById('drawerRegister').addEventListener('click', ()=>{ closeDrawer(); if(page!=='inicio') go('inicio'); openRegister(); });
 document.getElementById('drawerLegal').addEventListener('click', ()=>go('legal'));
@@ -15494,8 +15669,8 @@ recoverProfileName();
   if(S.settings.mode==='kid'&&start==='padres') page='inicio'; else page=start;
   try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')){ parentsOpen=[false,true,false,false,false,false]; acompOpen=[false,false,false,true,false,false]; } }catch(e){}
   navStack = page==='inicio'?['inicio']:['inicio',page];
-  try{ history.replaceState({okapizoPage:'inicio',stack:['inicio']},'','#inicio');
-       if(page!=='inicio') history.pushState({okapizoPage:page,stack:navStack.slice()},'','#'+page); }catch(e){}
+  try{ history.replaceState({okapizoPage:'inicio',stack:['inicio'],d:0},'','#inicio');
+       if(page!=='inicio'){ navDepth=1; history.pushState({okapizoPage:page,stack:navStack.slice(),d:1},'','#'+page); } }catch(e){}
   render();
   initAssistant();
   startAdultAlarms();
@@ -16432,5 +16607,175 @@ details[open]>.ok-accord-summary .ok-accord-chev,details.home-group[open]>summar
   window.OKAPIZO_LISTEN_DEDUPE=dedupe;
 })();
 </script>
+<style id="ok-v228-head-icons">
+/* v228: iconos propios premium de cabecera, centrados perfectos.
+   SVG lineal azul profundo con acento dorado, sin glifos de fuente
+   (☰/✕ se descentraban según la tipografía del móvil). */
+.asst-head .asst-options-btn,.asst-head .asst-close,
+.chat-head .chat-options-btn,.chat-head #chatCloseBtn{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  padding:0!important;border-radius:50%!important;flex:0 0 44px!important;
+  display:grid!important;place-items:center!important;
+  background:linear-gradient(180deg,#ffffff,#f6f1e7)!important;
+  border:1px solid #e3d9c6!important;color:#0b3556!important;
+  box-shadow:0 4px 14px rgba(11,53,86,.10),inset 0 1px 0 #fff!important;
+  font-size:0!important;line-height:0!important;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
+.asst-head .asst-options-btn::before,.chat-head .chat-options-btn::before{content:none!important}
+.asst-head .asst-options-btn:active,.asst-head .asst-close:active,
+.chat-head .chat-options-btn:active,.chat-head #chatCloseBtn:active{transform:scale(.94)}
+.asst-head .asst-options-btn:focus-visible,.asst-head .asst-close:focus-visible,
+.chat-head .chat-options-btn:focus-visible,.chat-head #chatCloseBtn:focus-visible{
+  outline:3px solid rgba(217,164,65,.55)!important;outline-offset:2px}
+.ok-head-ic{width:20px;height:20px;display:block;margin:auto;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.asst-head .asst-options-btn,.asst-head .asst-close,.chat-head .chat-options-btn,.chat-head #chatCloseBtn{transition:none}}
+</style>
+<script id="ok-v228-head-icons-js">
+(function(){
+  var MENU='<svg class="ok-head-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M4.5 12h10.5" stroke="#c9972f"/><path d="M4.5 17h15"/></svg>';
+  var CLOSE='<svg class="ok-head-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/><circle cx="12" cy="12" r="1.15" fill="#c9972f" stroke="none"/></svg>';
+  function paint(){
+    [['asstOptionsBtn',MENU],['chatOptionsBtn',MENU],['asstClose',CLOSE],['chatCloseBtn',CLOSE]].forEach(function(pair){
+      var b=document.getElementById(pair[0]);
+      if(b&&b.dataset.okIc!==pair[0]){ b.innerHTML=pair[1]; b.dataset.okIc=pair[0]; }
+      else if(b&&!b.querySelector('svg.ok-head-ic')){ b.innerHTML=pair[1]; }
+    });
+  }
+  paint();
+  if(window.MutationObserver)new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="ok-v228-sos-calma">
+/* v228: SOS y Calma grandes y visibles en Inicio, sin ansiedad visual.
+   Color cálido y salvia, letra grande, icono claro, tacto amplio. */
+.home-clean-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0 0 14px!important}
+.home-clean-actions button{min-height:132px!important;border-radius:24px!important;padding:16px 12px 14px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  cursor:pointer!important;text-align:center!important;font:inherit!important;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.home-clean-actions button:active{transform:scale(.97)}
+.home-clean-actions button:focus-visible{outline:3px solid rgba(217,164,65,.6)!important;outline-offset:2px}
+.home-clean-actions .ha-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:2px}
+.home-clean-actions .ha-ic svg{width:27px;height:27px;display:block}
+.home-clean-actions button b{font-size:21px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.01em!important}
+.home-clean-actions button small{font-size:13.5px!important;line-height:1.35!important;font-weight:550!important}
+.home-clean-actions .home-sos{background:linear-gradient(180deg,#fdeeda,#fbe3c2)!important;border:2px solid #eec27a!important;color:#7a4a00!important;box-shadow:0 10px 26px rgba(201,151,47,.22)!important}
+.home-clean-actions .home-sos .ha-ic{background:#fff7e8;color:#b97a08;border:1.5px solid #eec27a}
+.home-clean-actions .home-sos small{color:#8a6420!important}
+.home-clean-actions .home-calma{background:linear-gradient(180deg,#eaf5ec,#d9ecdd)!important;border:2px solid #a9cdb0!important;color:#1e5c3a!important;box-shadow:0 10px 26px rgba(70,130,90,.16)!important}
+.home-clean-actions .home-calma .ha-ic{background:#f4faf5;color:#2e7d4f;border:1.5px solid #a9cdb0}
+.home-clean-actions .home-calma small{color:#3d7050!important}
+@media(max-width:380px){.home-clean-actions button{min-height:122px!important;padding:14px 8px 12px!important}.home-clean-actions button b{font-size:19px!important}.home-clean-actions .ha-ic{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.home-clean-actions button{transition:none}}
+</style>
+<style id="ok-v228-doors">
+/* v228: tarjetas Mi amigo / Conecta premium, par con identidad propia.
+   Mi amigo = azul guardián profundo; Conecta = marfil con medallón
+   infinito. Limpio, sin saturar, tacto amplio. */
+.page-inicio .home-clean-doors{display:grid!important;gap:12px!important;margin:0 0 14px!important}
+.page-inicio .home-clean-doors .asst-strip,
+.page-inicio .home-clean-doors .rc-entry{
+  position:relative!important;overflow:hidden!important;width:100%!important;min-height:92px!important;
+  display:flex!important;align-items:center!important;gap:14px!important;margin:0!important;
+  padding:16px 18px!important;border-radius:24px!important;text-align:left!important;
+  font:inherit!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease}
+.page-inicio .home-clean-doors .asst-strip:active,
+.page-inicio .home-clean-doors .rc-entry:active{transform:scale(.985)}
+.page-inicio .home-clean-doors .asst-strip:focus-visible,
+.page-inicio .home-clean-doors .rc-entry:focus-visible{outline:3px solid rgba(217,164,65,.6)!important;outline-offset:2px}
+/* Mi amigo OKAPIZO */
+.page-inicio .home-clean-doors .asst-strip{
+  background:linear-gradient(120deg,#082f52 0%,#0b3f6e 58%,#14507e 100%)!important;
+  border:1px solid #1d5a8a!important;color:#fff!important;
+  box-shadow:0 14px 32px rgba(8,47,82,.28),inset 0 1px 0 rgba(255,255,255,.16)!important}
+.page-inicio .home-clean-doors .asst-strip::after{
+  content:'';position:absolute;right:-34px;top:-44px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,188,85,.30),rgba(233,188,85,0) 68%);pointer-events:none}
+.page-inicio .home-clean-doors .asst-strip img{
+  width:56px!important;height:56px!important;flex:0 0 56px!important;border-radius:50%!important;
+  object-fit:cover!important;border:2.5px solid #e9bc55!important;background:#fdf3dc!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.25)!important;position:relative;z-index:1}
+.page-inicio .home-clean-doors .asst-strip .grow{flex:1;min-width:0;position:relative;z-index:1}
+.page-inicio .home-clean-doors .asst-strip b{display:block;font-size:18.5px!important;line-height:1.2!important;font-weight:750!important;letter-spacing:-.01em!important;color:#fff!important}
+.page-inicio .home-clean-doors .asst-strip .grow span{display:block;margin-top:3px;font-size:13.5px!important;line-height:1.35!important;color:#c9dcee!important}
+.page-inicio .home-clean-doors .asst-strip .mic{
+  position:relative;z-index:1;flex:0 0 46px;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(180deg,#f7d98a,#e9bc55);
+  color:#5c4300;box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 0 #fff8}
+.page-inicio .home-clean-doors .asst-strip .mic svg{width:22px;height:22px;display:block}
+/* OKAPIZO Conecta */
+.page-inicio .home-clean-doors .rc-entry{
+  background:linear-gradient(180deg,#ffffff,#fdf9ef)!important;
+  border:1px solid #eadfc4!important;color:#173a56!important;
+  box-shadow:0 12px 28px rgba(23,58,86,.10),inset 0 1px 0 #fff!important}
+.page-inicio .home-clean-doors .rc-entry .ok-ava-inf{
+  width:56px!important;height:56px!important;flex:0 0 56px!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;
+  background:linear-gradient(150deg,#0b3f6e,#082f52)!important;color:#e9bc55!important;
+  border:2.5px solid #e9bc55!important;box-shadow:0 8px 18px rgba(8,47,82,.25)!important}
+.page-inicio .home-clean-doors .rc-entry .ok-ava-inf svg{width:30px!important;height:19px!important;display:block}
+.page-inicio .home-clean-doors .rc-entry .grow{flex:1;min-width:0}
+.page-inicio .home-clean-doors .rc-entry .rc-logo-entry{font-size:18.5px!important}
+.page-inicio .home-clean-doors .rc-entry small{display:block;margin-top:3px;font-size:13.5px!important;line-height:1.35!important;color:#718096!important}
+.page-inicio .home-clean-doors .rc-entry .rc-go{
+  flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:#fdf6e0;border:1px solid #ecd9a8;color:#8a6a00}
+.page-inicio .home-clean-doors .rc-entry .rc-go svg{width:18px;height:18px;display:block}
+@media(max-width:380px){
+  .page-inicio .home-clean-doors .asst-strip,.page-inicio .home-clean-doors .rc-entry{min-height:86px!important;padding:14px!important;gap:12px!important}
+  .page-inicio .home-clean-doors .asst-strip img,.page-inicio .home-clean-doors .rc-entry .ok-ava-inf{width:50px!important;height:50px!important;flex-basis:50px!important}
+  .page-inicio .home-clean-doors .asst-strip b{font-size:17px!important}
+  .page-inicio .home-clean-doors .rc-entry .rc-logo-entry{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.page-inicio .home-clean-doors .asst-strip,.page-inicio .home-clean-doors .rc-entry{transition:none}}
+</style>
+<style id="ok-v228-phrase">
+/* v228: frase del día discreta bajo el saludo, tarjeta fina que no
+   compite con SOS/Calma. */
+.page-inicio .home-phrase{margin:0 0 14px!important;padding:13px 16px 12px!important;border-radius:18px!important;
+  border:1px solid #f0e2bc!important;background:#fdf8ec!important;box-shadow:none!important;text-align:left!important}
+.page-inicio .home-phrase small{font-size:11px!important;font-weight:750!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:#8a6d1f!important}
+.page-inicio .home-phrase p{margin:4px 0 8px!important;font-size:15.5px!important;line-height:1.45!important;font-weight:600!important;color:#33536e!important}
+.page-inicio .home-phrase .hp-row{display:flex!important;gap:8px!important;justify-content:flex-end!important}
+.page-inicio .home-phrase .hp-row button{min-height:38px!important;padding:7px 14px!important;border-radius:999px!important;
+  border:1px solid #e6e2d8!important;background:#fff!important;color:#33536e!important;font:600 13px Inter,system-ui,sans-serif!important;cursor:pointer!important}
+</style>
+<style id="ok-v228-story">
+/* v228: historia del okapi junto al logotipo, acceso fino y ventana
+   emotiva premium. No compite con SOS/Calma. */
+.home-clean-head .okapistory-access{display:inline-flex!important;width:auto!important;min-height:38px!important;
+  margin:9px 0 0!important;padding:5px 13px 5px 6px!important;gap:8px!important;border-radius:999px!important;
+  background:#fdf6e0!important;border:1px solid #ecd9a8!important;color:#0b3556!important;
+  font-size:13.5px!important;font-weight:750!important;box-shadow:none!important}
+.home-clean-head .okapistory-access img{width:27px!important;height:27px!important;flex:0 0 27px!important}
+.home-clean-head .okapistory-access .okstory-sub{color:#8a6a00!important;font-weight:650!important}
+.home-clean-head .okapistory-access:active{transform:scale(.97)}
+.okstory-dialog{padding:14px 18px 20px!important;border-radius:28px!important}
+.okstory-dialog figure{margin:0 0 14px!important}
+.okstory-dialog figure img{width:100%!important;height:auto!important;max-height:46dvh!important;object-fit:cover!important;border-radius:20px!important;display:block}
+.okstory-dialog h3{font-size:21px!important;line-height:1.25!important;color:#0b3556!important;margin:0 0 10px!important;letter-spacing:-.01em}
+.okstory-dialog p{font-size:16.5px!important;line-height:1.6!important;color:#33536e!important;margin:0 0 12px!important}
+.okstory-dialog .okapidream{background:#fdf6e0;border:1px solid #ecd9a8;border-radius:16px;padding:14px 16px!important;
+  color:#7a5a00!important;font-weight:650!important;margin:16px 0 0!important}
+.okstory-close{display:grid!important;place-items:center!important;line-height:1!important}
+</style>
+<style id="ok-v228-home-polish">
+/* v228 pulido Inicio: historia en una línea, frase fina, mic visible */
+.home-clean-head{align-items:flex-start!important}
+.home-clean-head .okapistory-access{white-space:nowrap!important;max-width:100%}
+.home-clean-head .okapistory-access .okstory-chev{margin-left:2px!important}
+body .page-inicio .home-phrase{padding:11px 15px 10px!important;margin-bottom:12px!important}
+body .page-inicio .home-phrase p{font-size:15px!important;margin:3px 0 7px!important}
+body .page-inicio .home-phrase .hp-row button{min-height:34px!important;padding:6px 12px!important;font-size:12.5px!important}
+.page-inicio .home-clean-doors .asst-strip .mic{display:grid!important;place-items:center!important;opacity:1!important;flex:0 0 46px!important}
+@media(max-width:430px){.home-clean-head .okapistory-access{font-size:13px!important;padding-right:11px!important}.home-clean-head .okapistory-access .okstory-sub{display:none!important}}
+</style>
+<style id="ok-v228-conecta">
+/* v228 Conecta fácil: grabando visible, compositor cómodo */
+#rcMic.rec{background:#c0392b!important;animation:rcRecPulse 1.2s ease-in-out infinite}
+@keyframes rcRecPulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.45)}50%{box-shadow:0 0 0 9px rgba(192,57,43,0)}}
+#rcText{max-height:120px!important;overflow-y:auto!important}
+@media(prefers-reduced-motion:reduce){#rcMic.rec{animation:none}}
+</style>
 </body>
 </html>
