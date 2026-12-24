@@ -1080,6 +1080,25 @@ button,.btn{border-radius:999px}
 .page-inicio .sosbtn{margin-top:18px}
 .page-inicio .primary-actions{margin-top:14px;gap:14px}
 .page-inicio .bigbtn{min-height:118px;font-size:1.35rem;border-radius:28px}
+
+/* Verdadero estilo Meta v93: limpio, una idea por pantalla, sin repetir avatar ni títulos */
+.topbar{padding:8px 14px!important;gap:10px}
+.topbar .iconbtn{width:44px;height:44px;min-height:44px;border-radius:14px}
+.topbar .brand img{width:46px!important;height:46px!important;border-width:2.5px!important}
+.wordmark b{font-size:1.45rem!important}
+.wordmark small{display:none!important}
+.wm-inf svg{width:44px;height:auto}
+.backbtn{min-height:44px!important;padding:8px 16px!important;font-size:1rem!important;margin:4px 0 6px!important;background:transparent!important;border:none!important;box-shadow:none!important;color:#1668dc!important}
+.guard-head,.talk-head,.routine-head,.page-mivoz .mvhead{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:10px 4px 4px!important;margin-bottom:12px!important;color:var(--ink)!important}
+.guard-head::after{display:none!important}
+.guard-head img,.talk-head img,.routine-head img,.page-mivoz .mvhead img{flex-basis:58px!important;width:58px!important;height:58px!important;border-width:2.5px!important}
+.guard-head h2,.talk-head h2,.routine-head h2,.page-mivoz .mvhead h2{color:var(--blue-deep)!important;text-shadow:none!important;font-size:1.65rem!important;line-height:1.15}
+.guard-head p,.talk-head p,.routine-head p,.page-mivoz .mvhead .mvq2{color:var(--muted)!important;text-shadow:none!important;font-weight:600!important;font-size:1rem!important}
+.path>summary{padding:16px!important}
+.card{padding:18px}
+.bottomnav button,nav.bottom button{font-size:.72rem!important;padding:6px 2px!important}
+nav.bottom svg,.bottomnav svg{width:23px!important;height:23px!important}
+main{padding-top:6px}
 </style>
 </head>
 <body>
@@ -1868,26 +1887,6 @@ const QUICK_T={
  fr:{title:'Parler vite',hint:'Touche et OKAPIZO le dit pour toi, sans quitter l’Accueil.',open:'Ouvrir Parler en entier ➜'},
  it:{title:'Parlare veloce',hint:'Tocca e OKAPIZO lo dice per te, senza lasciare la Home.',open:'Apri Parlare completo ➜'}
 };
-function homeTalkHTML(){
-  const q=QUICK_T[L()]||QUICK_T.es;
-  const freq=PICTOGRAMS.map((_,i)=>i).sort((a,b)=>picRank(a)-picRank(b)).slice(0,8);
-  const pics=PICTOGRAMS.map((pic,i)=>{
-    const isFreq=freq.includes(i);
-    const order=picRank(i);
-    return '<button class="pic" data-pic="'+i+'" data-homepic="1" data-freq="'+(isFreq?1:0)+'" data-words="'+esc(normTxt(pic.w[L()]))+'" aria-label="'+esc(pic.w[L()])+'" style="order:'+order+';min-height:88px;padding:10px 4px 8px;font-size:.98rem;'+(isFreq?'':'display:none;')+picSoft(pic.color)+'"><span class="emo" style="font-size:1.9rem">'+emoHTML(pic.emo)+'</span><span class="picword">'+esc(pic.w[L()])+'</span></button>';
-  }).join('');
-  return '<div class="card" id="homeTalk" style="border:1px solid var(--line)">'
-    + '<h3 style="margin-top:0">'+esc(q.title)+'</h3>'
-    + '<p class="center muted" style="margin-top:0">'+esc(q.hint)+'</p>'
-    + searchBoxHTML('homePicSearch')
-    + '<div class="picgrid" id="homePicGrid" style="margin-top:12px;grid-template-columns:repeat(4,1fr);gap:8px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
-    + '<div class="built" id="builtHome" style="min-height:52px;margin-top:14px">'+esc(builtPhrase.join(' '))+'</div>'
-    + '<div class="grid2" style="margin-top:10px"><button class="bigbtn" id="sayBuiltHome">'+esc(t('sayPhrase'))+'</button>'
-    + '<button class="bigbtn soft" id="clearBuiltHome">'+esc(t('clear'))+'</button></div>'
-    + '<p class="noresults" id="homePicNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
-    + '<button class="bigbtn gold" data-go="hablar" style="margin-top:12px">'+esc(q.open)+'</button></div>';
-}
-
 /* ===== SOS sensorial: auxilio inmediato por conducta ===== */
 const SOS_T={
 es:{home:'SOS · Ayuda ahora',homeSub:'¿Qué está pasando? Toca una conducta y te guiamos paso a paso.',title:'💛 SOS sensorial',sub:'Elige qué está pasando o escríbelo. Auxilio tranquilo, paso a paso, sin saturar.',write:'✍️ Escribe qué está pasando',writePh:'Ej.: tiene ansiedad, está alterado por el ruido…',helpNow:'Ayúdame ahora 💛',choose:'Toca una conducta:',why:'Qué puede estar pasando',now:'Qué hacer ahora, paso a paso',dont:'Qué no hacer',say:'Di con calma, pocas palabras:',noises:'Sonidos de calma, solo si le gustan',goCalm:'🌿 Ir a Calma y crisis',goMivoz:'🗣️ Abrir Mi voz',goPlan:'💛 Mi plan de crisis familiar',goSensory:'🌈 Perfil sensorial completo',safety:'Si hay peligro, lesión o no puedes mantenerle a salvo, busca ayuda profesional o emergencias de tu país. Esto orienta y acompaña: no diagnostica ni promete detener una crisis.',regTitle:'📝 ¿Qué ayudó esta vez?',workedPh:'Ej.: auriculares y rincón tranquilo',saveLog:'Guardar qué ayudó 💛',saved:'Guardado 💛 La próxima vez lo verás aquí.',last:'Últimas veces y qué ayudó',other:'← Elegir otra conducta',none:'No encontramos esa conducta 💛 Toca “Ayúdame ahora” y te damos auxilio general, o elige una de la lista.',generic:'Auxilio general',yourText:'Lo que escribiste'},
@@ -2175,16 +2174,6 @@ const SHARE_T={
    gofundme:['💛 Aiuta una famiglia TEA','💛 Perché nessun bambino autistico resti senza terapia. Se puoi, condividi o sostieni questa campagna della Famiglia OKAPIZO.']}
 };
 function sht(){ return SHARE_T[L()]||SHARE_T.es; }
-function shareCardHTML(){
-  const q=sht();
-  const row=k=>'<div style="margin:12px 0"><p style="margin:0 0 6px"><b>'+esc(q[k][0])+'</b><br><span class="muted" style="word-break:break-all">'+esc(SHARE_LINKS[k])+'</span></p>'
-    +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-    +'<button class="bigbtn gold" data-share="'+k+'" style="flex:1 1 140px;margin:0;padding:13px">💛 '+esc(q.share)+'</button>'
-    +'<button class="bigbtn soft" data-copy="'+k+'" style="flex:1 1 140px;margin:0;padding:13px">🔗 '+esc(q.copy)+'</button>'
-    +'</div></div>';
-  return '<details class="card sharecard" id="shareCard"><summary>'+esc(q.title)+'</summary><div class="sharebody"><p class="muted">'+esc(q.sub)+'</p>'
-    + row('app') + row('site') + row('book') + row('gofundme') + '</div></details>';
-}
 async function copyShareText(txt){
   try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); return true; } }catch(e){}
   try{
@@ -2255,11 +2244,6 @@ function onboardHTML(){
 }
 function okEmptyHTML(msg){
   return '<div class="okempty"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><p>'+esc(msg)+'</p></div>';
-}
-function logroHTML(){
-  const done=Object.keys(S.routineDone||{}).length;
-  if(!done && !S.favorites.length && !S.diary.length) return '';
-  return '<div class="card logro"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><p>'+esc(vt().logro)+'</p></div>';
 }
 function proSummaryText(){
   const q=vt(), p=S.profile, plan=S.crisisPlan||{};
@@ -2673,12 +2657,6 @@ function terapiasHTML(){
   });
   return h;
 }
-
-function learnCards(cat, items){
-  return items.map((it,i)=>'<div class="card learn-card accent-'+((i+(cat==='consejo'?3:0))%6)+'"><h3 style="text-align:left">'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p>'
-    + '<button class="bigbtn soft" data-clip="'+cat+':'+i+'">'+esc(t('listen'))+'</button></div>').join('');
-}
-
 
 /* ===== Historias sociales y Consejos con amor propios de cada familia ===== */
 const CUSTOM_T={
@@ -3723,18 +3701,6 @@ function stageCardHTML(){
     + (sel ? esc(g.forYou)+': '+esc(sel[3]) : esc(g.choose))+'</p>'
     + rows + '</div>';
 }
-function stageHomeHTML(){
-  const g=stg(); const sel=stageOpt();
-  const btn = S.settings.mode!=='kid'
-    ? '<button class="bigbtn soft" data-go="padres">'+esc(sel?g.change:g.choose)+'</button>' : '';
-  if(sel){
-    return '<div class="card center"><h3 style="margin-top:0">'+esc(g.title)+' · '+esc(sel[1])+'</h3>'
-      + '<p class="muted" style="margin-top:0">'+esc(g.forYou)+': '+esc(sel[3])+'</p>'+btn+'</div>';
-  }
-  return '<div class="card center"><h3 style="margin-top:0">'+esc(g.title)+'</h3>'
-    + '<p class="muted" style="margin-top:0">'+esc(g.intro)+'</p>'+btn+'</div>';
-}
-
 /* ===== Accesibilidad y respaldo familiar ===== */
 const ACC_T={
  es:{title:'Accesibilidad',big:'🔠 Letra grande',contrast:'◐ Alto contraste',backup:'Respaldo de la familia',backupHint:'Guarda una copia de perfiles, diario, plan de crisis y evaluación. Si cambias de móvil, restaura aquí.',exp:'⬇️ Exportar respaldo',imp:'⬆️ Importar respaldo',exported:'Respaldo descargado 💛',imported:'Respaldo restaurado 💛',bad:'Ese archivo no es un respaldo OKAPIZO',talkLine:'Hablar: arma tu frase · Mi voz: toca y di qué necesitas'},
@@ -3757,7 +3723,6 @@ function backupCardHTML(){
     + '<label class="bigbtn soft" style="text-align:center;cursor:pointer">'+esc(a.imp.replace(/^\S+\s/,''))
     + '<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label></div>';
 }
-function accCardHTML(){ return letterCardHTML()+backupCardHTML(); }
 async function exportBackup(){
   const users={};
   userList().forEach(u=>{ try{ users[u]=JSON.parse(store.get('okapizo:user:'+u)||'null'); }catch(e){} });
@@ -3828,7 +3793,6 @@ const PARENT_GROUPS={
  fr:[['Ma famille','Voix, profil et étape de ton enfant.'],['Accompagnement et suivi','Plan de crise, journal, évaluation et profil sensoriel.'],['Langue et lettres','Langue, grandes lettres et contraste, à votre rythme.'],['Mode','Mode parents ou mode enfant, simple et clair.'],['Données et réglages','Utilisateurs, sauvegarde, partage et confidentialité. Tout sur cet appareil.']],
  it:[['La mia famiglia','Voce, profilo e tappa di tuo figlio.'],['Accompagnamento e registro','Piano di crisi, diario, valutazione e profilo sensoriale.'],['Lingua e lettere','Lingua, lettere grandi e contrasto, al vostro ritmo.'],['Modalità','Modalità genitori o bambino, semplice e chiara.'],['Dati e impostazioni','Utenti, backup, condivisione e privacy. Tutto su questo dispositivo.']]
 };
-function parentGroup(i){const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];return '<div class="grouphead"><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}
 const PARENTS_SUB={es:'Todo lo de tu familia, ordenado y a un toque.',en:'Everything for your family, tidy and one touch away.',pt:'Tudo da tua família, ordenado e a um toque.',fr:'Tout pour ta famille, rangé et à un toucher.',it:'Tutto per la tua famiglia, in ordine e a un tocco.'};
 const PARENT_ICONS={
  family:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="17" cy="15" r="6"/><path d="M6 40c1.5-7 6-10 11-10s9.5 3 11 10"/><circle cx="34" cy="18" r="5"/><path d="M29 31c5.5-.5 10 2.5 11.5 9"/></svg>',
