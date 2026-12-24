@@ -1564,6 +1564,26 @@ main{padding-top:6px}
 .rc-call-back{min-height:52px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:0 20px;font:inherit;font-weight:650;cursor:pointer}
 .rc-call-hang{width:66px;height:66px;border:0;border-radius:50%;background:#d64545;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(214,69,69,.38)}
 .rc-call-hang .rc-ic{width:30px;height:30px;transform:rotate(135deg)}
+.rc-call-stage video#rcCallRemote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#041a2d}
+.rc-call-stage video#rcCallLocal{position:absolute;right:14px;bottom:14px;width:104px;height:140px;object-fit:cover;border-radius:16px;border:2px solid rgba(255,255,255,.65);z-index:4;background:#000}
+.rc-call-ava{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;margin:0 auto 18px;background:#0b4f8a;color:#fff;font-size:44px;font-weight:700;border:3px solid #e8c96a}
+.rc-call-ctl{width:58px;height:58px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}
+.rc-call-ctl .rc-ic{width:26px;height:26px}
+.rc-call-ctl.off{background:#fff;color:#b03a3a}
+.rc-call-ctl.on{background:#e9b93c;color:#07263f}
+.rc-call-accept{width:66px;height:66px;border:0;border-radius:50%;background:#2e9e5b;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(46,158,91,.4)}
+.rc-call-accept .rc-ic{width:30px;height:30px}
+.rc-ava-page{text-align:center}
+.rc-ava-big{display:block;width:132px;height:132px;margin:6px auto 10px;border-radius:50%;overflow:hidden;border:3px solid #e8c96a}
+.rc-ava-big img{width:100%;height:100%;object-fit:cover;display:block}
+.rc-ava-big-wrap{display:grid;place-items:center;margin:6px auto 10px}
+.rc-ava-big-wrap .rc-pava{width:132px;height:132px;font-size:56px;border:3px solid #e8c96a}
+.rc-ava-pick,.rc-ava-save{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;margin:10px 0;font-size:17px}
+.rc-ava-save{background:#2e9e5b!important}
+.rc-ava-page .rc-avaedit{justify-content:center}
+.rc-avaedit button.on{outline:3px solid #e9b93c;outline-offset:2px}
+
+
 @media(max-width:380px){.rc-call-head{padding-left:12px;padding-right:12px;gap:9px}.rc-call-head img{width:38px;height:38px}.rc-call-logo{font-size:14.5px}.rc-call-status{font-size:12px;padding:6px 9px}.rc-call-wait h2{font-size:22px}}
 
 </style>
@@ -9636,11 +9656,11 @@ fr:{contacts:'📇 Mes contacts',group:'👥 Groupe',call:'📞 Appeler',vid:'�
 it:{contacts:'📇 I miei contatti',group:'👥 Gruppo',call:'📞 Chiama',vid:'🎥 Video',callNote:'La chiamata si apre dentro OKAPIZO e chiederà microfono (e fotocamera in video). Entra solo chi è in questa chat.',searchChats:'🔎 Cerca una chat…',batchTitle:'Chat create 💛',moreContacts:'📇 Scegli altri contatti',groupTitle:'👥 Gruppo OKAPIZO',typeOpt:'Tipo di chat (facoltativo)',step1:'Apri OKAPIZO Conecta',step2:'Tocca la scheda «Contatti»',step3:'Scegli le tue persone e invia l’invito su WhatsApp',openChat:'Apri'}};
 function rcx(){return RC_X[L()]||RC_X.es;}
 const RC_CALL={
-es:{callTitle:'Llamada OKAPIZO',videoTitle:'Videollamada OKAPIZO',connecting:'Conectando…',waiting:'Esperando a tu gente…',inCall:'En llamada',hangup:'Colgar',backChat:'Volver al chat',retry:'Reintentar',loadErr:'No se pudo abrir la llamada dentro de OKAPIZO. Revisa tu conexión y reinténtalo, sin salir de la app.',perm:'Permite el micrófono para hablar.',permCam:'Permite micrófono y cámara para veros.',authWait:'Si la sala te pide identificarte, hazlo una vez y seguirás dentro de OKAPIZO.'},
-en:{callTitle:'OKAPIZO call',videoTitle:'OKAPIZO video call',connecting:'Connecting…',waiting:'Waiting for your people…',inCall:'In call',hangup:'Hang up',backChat:'Back to chat',retry:'Retry',loadErr:'The call could not open inside OKAPIZO. Check your connection and retry, without leaving the app.',perm:'Allow the microphone to talk.',permCam:'Allow microphone and camera to see each other.',authWait:'If the room asks you to identify yourself, do it once and you will stay inside OKAPIZO.'},
-pt:{callTitle:'Chamada OKAPIZO',videoTitle:'Videochamada OKAPIZO',connecting:'A ligar…',waiting:'À espera da tua gente…',inCall:'Em chamada',hangup:'Desligar',backChat:'Voltar ao chat',retry:'Tentar outra vez',loadErr:'Não foi possível abrir a chamada dentro do OKAPIZO. Verifica a ligação e tenta outra vez, sem sair da app.',perm:'Permite o microfone para falar.',permCam:'Permite microfone e câmera para se verem.',authWait:'Se a sala pedir identificação, faz uma vez e continuas dentro do OKAPIZO.'},
-fr:{callTitle:'Appel OKAPIZO',videoTitle:'Appel vidéo OKAPIZO',connecting:'Connexion…',waiting:'En attente de tes proches…',inCall:'En appel',hangup:'Raccrocher',backChat:'Retour au chat',retry:'Réessayer',loadErr:'Impossible d’ouvrir l’appel dans OKAPIZO. Vérifie ta connexion et réessaie, sans quitter l’app.',perm:'Autorise le micro pour parler.',permCam:'Autorise micro et caméra pour vous voir.',authWait:'Si la salle demande de t’identifier, fais-le une fois et tu resteras dans OKAPIZO.'},
-it:{callTitle:'Chiamata OKAPIZO',videoTitle:'Videochiamata OKAPIZO',connecting:'Connessione…',waiting:'In attesa della tua gente…',inCall:'In chiamata',hangup:'Riaggancia',backChat:'Torna alla chat',retry:'Riprova',loadErr:'Non è stato possibile aprire la chiamata dentro OKAPIZO. Controlla la connessione e riprova, senza uscire dall’app.',perm:'Consenti il microfono per parlare.',permCam:'Consenti microfono e fotocamera per vedervi.',authWait:'Se la stanza chiede di identificarti, fallo una volta e resterai dentro OKAPIZO.'}};
+es:{callTitle:'Llamada OKAPIZO',videoTitle:'Videollamada OKAPIZO',connecting:'Conectando…',waiting:'Esperando a tu gente…',inCall:'En llamada',hangup:'Colgar',backChat:'Volver al chat',retry:'Reintentar',loadErr:'No se pudo abrir la llamada dentro de OKAPIZO. Revisa tu conexión y reinténtalo, sin salir de la app.',perm:'Permite el micrófono para hablar.',permCam:'Permite micrófono y cámara para veros.',calling:'Llamando…',incoming:'Llamada entrante',incomingAudio:'Te llama por OKAPIZO Conecta',incomingVideo:'Te llama por vídeo en OKAPIZO Conecta',accept:'Aceptar',decline:'Rechazar',mic:'Micrófono',cam:'Cámara',speaker:'Altavoz',ended:'Llamada terminada',rejected:'No aceptó la llamada',busy:'Está en otra llamada',noAnswer:'No contestó. Inténtalo de nuevo en un momento 💛',noPeer:'Aún no hay nadie en este chat. Invita a tu persona y luego llámala 💛',groupSoon:'La llamada de grupo llega pronto 💛 Por ahora llama a una persona en su chat.',permErr:'Permite el micrófono para hablar 💛',permCamErr:'Permite micrófono y cámara para veros 💛',connErr:'La llamada se cortó. Revisa tu conexión y reinténtalo 💛',authWait:'Si la sala te pide identificarte, hazlo una vez y seguirás dentro de OKAPIZO.'},
+en:{callTitle:'OKAPIZO call',videoTitle:'OKAPIZO video call',connecting:'Connecting…',waiting:'Waiting for your people…',inCall:'In call',hangup:'Hang up',backChat:'Back to chat',retry:'Retry',loadErr:'The call could not open inside OKAPIZO. Check your connection and retry, without leaving the app.',perm:'Allow the microphone to talk.',permCam:'Allow microphone and camera to see each other.',calling:'Calling…',incoming:'Incoming call',incomingAudio:'Calling you on OKAPIZO Conecta',incomingVideo:'Video calling you on OKAPIZO Conecta',accept:'Accept',decline:'Decline',mic:'Microphone',cam:'Camera',speaker:'Speaker',ended:'Call ended',rejected:'They did not accept the call',busy:'They are on another call',noAnswer:'No answer. Try again in a moment 💛',noPeer:'Nobody is in this chat yet. Invite your person, then call them 💛',groupSoon:'Group calls are coming soon 💛 For now, call one person in their chat.',permErr:'Allow the microphone to talk 💛',permCamErr:'Allow microphone and camera to see each other 💛',connErr:'The call dropped. Check your connection and retry 💛',authWait:'If the room asks you to identify yourself, do it once and you will stay inside OKAPIZO.'},
+pt:{callTitle:'Chamada OKAPIZO',videoTitle:'Videochamada OKAPIZO',connecting:'A ligar…',waiting:'À espera da tua gente…',inCall:'Em chamada',hangup:'Desligar',backChat:'Voltar ao chat',retry:'Tentar outra vez',loadErr:'Não foi possível abrir a chamada dentro do OKAPIZO. Verifica a ligação e tenta outra vez, sem sair da app.',perm:'Permite o microfone para falar.',permCam:'Permite microfone e câmera para se verem.',calling:'A ligar…',incoming:'Chamada recebida',incomingAudio:'Está a ligar-te no OKAPIZO Conecta',incomingVideo:'Chamada de vídeo no OKAPIZO Conecta',accept:'Aceitar',decline:'Recusar',mic:'Microfone',cam:'Câmera',speaker:'Altifalante',ended:'Chamada terminada',rejected:'Não aceitou a chamada',busy:'Está noutra chamada',noAnswer:'Não atendeu. Tenta outra vez daqui a pouco 💛',noPeer:'Ainda não há ninguém neste chat. Convida a tua pessoa e depois liga-lhe 💛',groupSoon:'A chamada de grupo chega em breve 💛 Por agora liga a uma pessoa no chat dela.',permErr:'Permite o microfone para falar 💛',permCamErr:'Permite microfone e câmera para se verem 💛',connErr:'A chamada caiu. Verifica a ligação e tenta outra vez 💛',authWait:'Se a sala pedir identificação, faz uma vez e continuas dentro do OKAPIZO.'},
+fr:{callTitle:'Appel OKAPIZO',videoTitle:'Appel vidéo OKAPIZO',connecting:'Connexion…',waiting:'En attente de tes proches…',inCall:'En appel',hangup:'Raccrocher',backChat:'Retour au chat',retry:'Réessayer',loadErr:'Impossible d’ouvrir l’appel dans OKAPIZO. Vérifie ta connexion et réessaie, sans quitter l’app.',perm:'Autorise le micro pour parler.',permCam:'Autorise micro et caméra pour vous voir.',calling:'Appel…',incoming:'Appel entrant',incomingAudio:'T’appelle sur OKAPIZO Conecta',incomingVideo:'Appel vidéo sur OKAPIZO Conecta',accept:'Accepter',decline:'Refuser',mic:'Micro',cam:'Caméra',speaker:'Haut-parleur',ended:'Appel terminé',rejected:'Appel refusé',busy:'Déjà en appel',noAnswer:'Pas de réponse. Réessaie dans un moment 💛',noPeer:'Personne dans cette discussion pour le moment. Invite ta personne, puis appelle-la 💛',groupSoon:'L’appel de groupe arrive bientôt 💛 Pour l’instant, appelle une personne dans sa discussion.',permErr:'Autorise le micro pour parler 💛',permCamErr:'Autorise micro et caméra pour vous voir 💛',connErr:'L’appel a été coupé. Vérifie ta connexion et réessaie 💛',authWait:'Si la salle demande de t’identifier, fais-le une fois et tu resteras dans OKAPIZO.'},
+it:{callTitle:'Chiamata OKAPIZO',videoTitle:'Videochiamata OKAPIZO',connecting:'Connessione…',waiting:'In attesa della tua gente…',inCall:'In chiamata',hangup:'Riaggancia',backChat:'Torna alla chat',retry:'Riprova',loadErr:'Non è stato possibile aprire la chiamata dentro OKAPIZO. Controlla la connessione e riprova, senza uscire dall’app.',perm:'Consenti il microfono per parlare.',permCam:'Consenti microfono e fotocamera per vedervi.',calling:'Chiamata…',incoming:'Chiamata in arrivo',incomingAudio:'Ti chiama su OKAPIZO Conecta',incomingVideo:'Videochiamata su OKAPIZO Conecta',accept:'Accetta',decline:'Rifiuta',mic:'Microfono',cam:'Fotocamera',speaker:'Altoparlante',ended:'Chiamata terminata',rejected:'Non ha accettato la chiamata',busy:'È in un’altra chiamata',noAnswer:'Nessuna risposta. Riprova tra un momento 💛',noPeer:'Non c’è ancora nessuno in questa chat. Invita la tua persona e poi chiamala 💛',groupSoon:'La chiamata di gruppo arriva presto 💛 Per ora chiama una persona nella sua chat.',permErr:'Consenti il microfono per parlare 💛',permCamErr:'Consenti microfono e fotocamera per vedervi 💛',connErr:'La chiamata è caduta. Controlla la connessione e riprova 💛',authWait:'Se la stanza chiede di identificarti, fallo una volta e resterai dentro OKAPIZO.'}};
 function rccall(){return RC_CALL[L()]||RC_CALL.es;}
 
 const RC_Y={
@@ -9658,11 +9678,11 @@ fr:{tabChats:'Discussions',tabContacts:'Contacts',tabSettings:'Réglages',privac
 it:{tabChats:'Chat',tabContacts:'Contatti',tabSettings:'Impostazioni',privacyLine:'Solo persone invitate · il contatto scelto non viene caricato né salvato',inviteReadyShort:'💛 Invito pronto. Invialo solo a quella persona:',openLink:'Apri',copyShort:'Copia',membersCount:'{n} persone',inviteSent:'Invito inviato',pendingInvites:'Inviti in attesa',pendingHint:'Chat non ancora accettate. Non vengono eliminate: aprile qui quando vuoi.',inviteChat:'Chat invitata'}};
 function rcz(){return RC_Z[L()]||RC_Z.es;}
 const RC_W={
-es:{myProfile:'Mi perfil',myProfileSub:'Nombre visible y quién eres',avatarSub:'Foto o dibujo en tus chats',pendingSub:'Chats aún sin aceptar',saveEmailSub:'Para no perder tus chats',guideSub:'Cómo invitar a tu gente',privSub:'Cómo cuidamos tus datos',termsSub:'Reglas de OKAPIZO Conecta',signOutSub:'Salir de este móvil',delSub:'Borra tu cuenta y tus mensajes',acceptSub:'Pega el código que te enviaron',nonePending:'No tienes invitaciones pendientes 💛'},
-en:{myProfile:'My profile',myProfileSub:'Display name and who you are',avatarSub:'Photo or picture in your chats',pendingSub:'Chats not accepted yet',saveEmailSub:'So you never lose your chats',guideSub:'How to invite your people',privSub:'How we care for your data',termsSub:'OKAPIZO Conecta rules',signOutSub:'Sign out on this phone',delSub:'Deletes your account and messages',acceptSub:'Paste the code you were sent',nonePending:'No pending invitations 💛'},
-pt:{myProfile:'O meu perfil',myProfileSub:'Nome visível e quem és',avatarSub:'Foto ou desenho nos teus chats',pendingSub:'Chats ainda não aceites',saveEmailSub:'Para não perderes os teus chats',guideSub:'Como convidar a tua gente',privSub:'Como cuidamos dos teus dados',termsSub:'Regras do OKAPIZO Conecta',signOutSub:'Sair deste telemóvel',delSub:'Apaga a tua conta e mensagens',acceptSub:'Cola o código que te enviaram',nonePending:'Sem convites pendentes 💛'},
-fr:{myProfile:'Mon profil',myProfileSub:'Nom visible et qui tu es',avatarSub:'Photo ou dessin dans tes discussions',pendingSub:'Discussions pas encore acceptées',saveEmailSub:'Pour ne pas perdre tes discussions',guideSub:'Comment inviter tes proches',privSub:'Comment nous protégeons tes données',termsSub:'Règles d’OKAPIZO Conecta',signOutSub:'Se déconnecter de ce téléphone',delSub:'Supprime ton compte et tes messages',acceptSub:'Colle le code reçu',nonePending:'Aucune invitation en attente 💛'},
-it:{myProfile:'Il mio profilo',myProfileSub:'Nome visibile e chi sei',avatarSub:'Foto o disegno nelle tue chat',pendingSub:'Chat non ancora accettate',saveEmailSub:'Per non perdere le tue chat',guideSub:'Come invitare le tue persone',privSub:'Come curiamo i tuoi dati',termsSub:'Regole di OKAPIZO Conecta',signOutSub:'Esci da questo telefono',delSub:'Elimina account e messaggi',acceptSub:'Incolla il codice ricevuto',nonePending:'Nessun invito in attesa 💛'}};
+es:{myProfile:'Mi perfil',myProfileSub:'Nombre visible y quién eres',avatarSub:'Foto o dibujo en tus chats',pendingSub:'Chats aún sin aceptar',saveEmailSub:'Para no perder tus chats',guideSub:'Cómo invitar a tu gente',privSub:'Cómo cuidamos tus datos',termsSub:'Reglas de OKAPIZO Conecta',signOutSub:'Salir de este móvil',delSub:'Borra tu cuenta y tus mensajes',acceptSub:'Pega el código que te enviaron',avaSaved:'Avatar guardado 💛',avaSave:'Guardar avatar',avaPick:'Elegir foto o cámara',avaHint:'Toca Foto, elige o haz una foto y guarda. Se recorta en cuadrado solo.',avaSaving:'Guardando…',nonePending:'No tienes invitaciones pendientes 💛'},
+en:{myProfile:'My profile',myProfileSub:'Display name and who you are',avatarSub:'Photo or picture in your chats',pendingSub:'Chats not accepted yet',saveEmailSub:'So you never lose your chats',guideSub:'How to invite your people',privSub:'How we care for your data',termsSub:'OKAPIZO Conecta rules',signOutSub:'Sign out on this phone',delSub:'Deletes your account and messages',acceptSub:'Paste the code you were sent',avaSaved:'Avatar saved 💛',avaSave:'Save avatar',avaPick:'Choose photo or camera',avaHint:'Tap Photo, choose or take a picture and save. It is cropped square for you.',avaSaving:'Saving…',nonePending:'No pending invitations 💛'},
+pt:{myProfile:'O meu perfil',myProfileSub:'Nome visível e quem és',avatarSub:'Foto ou desenho nos teus chats',pendingSub:'Chats ainda não aceites',saveEmailSub:'Para não perderes os teus chats',guideSub:'Como convidar a tua gente',privSub:'Como cuidamos dos teus dados',termsSub:'Regras do OKAPIZO Conecta',signOutSub:'Sair deste telemóvel',delSub:'Apaga a tua conta e mensagens',acceptSub:'Cola o código que te enviaram',avaSaved:'Avatar guardado 💛',avaSave:'Guardar avatar',avaPick:'Escolher foto ou câmera',avaHint:'Toca em Foto, escolhe ou tira uma foto e guarda. Recorta em quadrado sozinho.',avaSaving:'A guardar…',nonePending:'Sem convites pendentes 💛'},
+fr:{myProfile:'Mon profil',myProfileSub:'Nom visible et qui tu es',avatarSub:'Photo ou dessin dans tes discussions',pendingSub:'Discussions pas encore acceptées',saveEmailSub:'Pour ne pas perdre tes discussions',guideSub:'Comment inviter tes proches',privSub:'Comment nous protégeons tes données',termsSub:'Règles d’OKAPIZO Conecta',signOutSub:'Se déconnecter de ce téléphone',delSub:'Supprime ton compte et tes messages',acceptSub:'Colle le code reçu',avaSaved:'Avatar enregistré 💛',avaSave:'Enregistrer l’avatar',avaPick:'Choisir une photo ou l’appareil',avaHint:'Touche Photo, choisis ou prends une photo et enregistre. Recadrée en carré.',avaSaving:'Enregistrement…',nonePending:'Aucune invitation en attente 💛'},
+it:{myProfile:'Il mio profilo',myProfileSub:'Nome visibile e chi sei',avatarSub:'Foto o disegno nelle tue chat',pendingSub:'Chat non ancora accettate',saveEmailSub:'Per non perdere le tue chat',guideSub:'Come invitare le tue persone',privSub:'Come curiamo i tuoi dati',termsSub:'Regole di OKAPIZO Conecta',signOutSub:'Esci da questo telefono',delSub:'Elimina account e messaggi',acceptSub:'Incolla il codice ricevuto',avaSaved:'Avatar salvato 💛',avaSave:'Salva avatar',avaPick:'Scegli foto o fotocamera',avaHint:'Tocca Foto, scegli o scatta una foto e salva. Ritagliata quadrata da sola.',avaSaving:'Salvataggio…',nonePending:'Nessun invito in attesa 💛'}};
 function rcw(){return RC_W[L()]||RC_W.es;}
 
 const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
@@ -9705,7 +9725,7 @@ async function rcLoad(){
       }
     }
   }catch(e){RC.err=rcErrText(e);}
-  RC.busy=false;RC.loaded=true;RC.entering=false;rcRender();rcSignAvatars();
+  RC.busy=false;RC.loaded=true;RC.entering=false;rcRender();rcSignAvatars();rcCallListenAll();
 }
 async function rcOpenThread(id,skipRender){
   RC.current=id;RC.inviteLink='';
@@ -9759,13 +9779,36 @@ async function rcSignAvatars(){
   if(paths.length&&RC.open)rcRender(true);}catch(e){}
 }
 function rcMyAvatarHTML(){
-  const t=rct();const me={id:RC.user.id,name:RC.profile.display_name,avatar_path:RC.profile.avatar_path,avatar_emoji:RC.profile.avatar_emoji,avatar_color:RC.profile.avatar_color};
-  return '<div class="rc-set-detail-inner"><div class="rc-avaedit">'
-    +'<label class="rc-soft">'+rcIcon('camera','sm')+esc(t.avatarPhoto)+'<input id="rcAvaFile" type="file" accept="image/*" hidden></label>'
-    +['😊','💛','🌿','🦸','🌸','⭐'].map(e=>'<button type="button" data-rcavaemo="'+e+'" aria-label="'+e+'">'+e+'</button>').join('')
-    +'<button type="button" data-rcavaemo="guardian" aria-label="OKAPIZO"><img alt="" src="okapizo-avatar-cara.webp" style="width:30px;height:30px;border-radius:50%;object-fit:cover"></button>'
-    +['#0b4f8a','#2e7d6b','#b7791f','#7a5aa6','#c25e7e'].map(c=>'<button type="button" data-rcavacol="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>').join('')
+  const t=rct();const w=rcw();
+  const me={id:RC.user.id,name:RC.profile.display_name,avatar_path:RC.profile.avatar_path,avatar_emoji:RC.profile.avatar_emoji,avatar_color:RC.profile.avatar_color};
+  const draft=RC.avaDraft;
+  const preview=draft&&draft.url?'<span class="rc-ava-big"><img alt="" src="'+esc(draft.url)+'"></span>':'<span class="rc-ava-big-wrap">'+rcAvatarHTML(me)+'</span>';
+  return '<div class="rc-set-detail-inner rc-ava-page">'+preview
+    +'<p class="rc-set-empty">'+esc(w.avaHint)+'</p>'
+    +'<input id="rcAvaFile" type="file" accept="image/*" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0">'
+    +'<button type="button" class="rc-primary rc-ava-pick" id="rcAvaPick">'+rcIcon('camera','sm')+esc(w.avaPick)+'</button>'
+    +(draft?'<button type="button" class="rc-primary rc-ava-save" id="rcAvaSave" '+(RC.avaSaving?'disabled':'')+'>'+esc(RC.avaSaving?w.avaSaving:w.avaSave)+'</button>':'')
+    +'<div class="rc-avaedit">'
+    +['😊','💛','🌿','🦸','🌸','⭐'].map(e=>'<button type="button" data-rcavaemo="'+e+'" aria-label="'+e+'" class="'+(RC.profile.avatar_emoji===e?'on':'')+'">'+e+'</button>').join('')
+    +'<button type="button" data-rcavaemo="guardian" aria-label="OKAPIZO" class="'+(RC.profile.avatar_emoji==='guardian'?'on':'')+'"><img alt="" src="okapizo-avatar-cara.webp" style="width:30px;height:30px;border-radius:50%;object-fit:cover"></button>'
+    +['#0b4f8a','#2e7d6b','#b7791f','#7a5aa6','#c25e7e'].map(c=>'<button type="button" data-rcavacol="'+c+'" style="background:'+c+'" aria-label="'+c+'" class="'+(RC.profile.avatar_color===c?'on':'')+'"></button>').join('')
     +'</div><p class="rc-set-empty">'+esc(t.avatarNote)+'</p></div>';
+}
+async function rcAvaCropSquare(file){
+  const bmp=await createImageBitmap(file);
+  const side=Math.min(bmp.width,bmp.height);
+  const sx=(bmp.width-side)/2, sy=(bmp.height-side)/2;
+  const out=Math.min(512,side);
+  const cv=document.createElement('canvas');cv.width=out;cv.height=out;
+  cv.getContext('2d').drawImage(bmp,sx,sy,side,side,0,0,out,out);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.88));
+  if(!blob)throw new Error('crop');
+  return new File([blob],'avatar.jpg',{type:'image/jpeg'});
+}
+function rcAvaSyncSelf(){
+  Object.values(RC.members||{}).forEach(ms=>ms.forEach(m=>{
+    if(RC.user&&m.id===RC.user.id){m.avatar_path=RC.profile.avatar_path;m.avatar_emoji=RC.profile.avatar_emoji;m.avatar_color=RC.profile.avatar_color;}
+  }));
 }
 
 const RC_ICONS={
@@ -10039,116 +10082,240 @@ async function rcToggleVoiceNote(){
     rec.start();rcRender(true);
   }catch(e){RC.err=t.micNo;rcRender(true);}
 }
-function rcCallRoom(){return 'okapizo-familia-'+String(RC.current||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,24);}
 function rcCallTitle(){const conv=RC.convs.find(x=>x.id===RC.current);return conv?rcConvTitle(conv):'OKAPIZO Conecta';}
 function rcCallSetStatus(txt){const el=document.getElementById('rcCallStatus');if(el)el.textContent=txt;}
-function rcCallShowErr(show){const el=document.getElementById('rcCallErr');if(el)el.hidden=!show;const w=document.getElementById('rcCallWait');if(w&&show)w.hidden=true;}
-let rcJitsiScriptPromise=null;
-function rcLoadJitsiApi(){
-  if(window.JitsiMeetExternalAPI)return Promise.resolve(window.JitsiMeetExternalAPI);
-  if(rcJitsiScriptPromise)return rcJitsiScriptPromise;
-  rcJitsiScriptPromise=new Promise((resolve,reject)=>{
-    const sc=document.createElement('script');
-    sc.src='https://meet.jit.si/external_api.js';sc.async=true;
-    const to=setTimeout(()=>reject(new Error('jitsi-load-timeout')),15000);
-    sc.onload=()=>{clearTimeout(to);if(window.JitsiMeetExternalAPI)resolve(window.JitsiMeetExternalAPI);else reject(new Error('jitsi-api-missing'));};
-    sc.onerror=()=>{clearTimeout(to);rcJitsiScriptPromise=null;reject(new Error('jitsi-load-error'));};
-    document.head.appendChild(sc);
-  });
-  return rcJitsiScriptPromise;
-}
 function rcEnsureCallOverlay(){
   let ov=document.getElementById('rcCallOverlay');if(ov)return ov;
   ov=document.createElement('div');ov.id='rcCallOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
   document.body.appendChild(ov);return ov;
 }
-async function rcOpenCall(video){
-  if(!RC.current)return;
-  const ct=rccall();const ov=rcEnsureCallOverlay();
-  rcHangupCall(false);
-  RC.callMode=video?'video':'audio';RC.callJoined=false;RC.callPeers=0;
-  const title=video?ct.videoTitle:ct.callTitle;
-  ov.setAttribute('aria-label',title);
-  ov.innerHTML='<div class="rc-call-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
-    +'<div class="rc-call-brand">'+rcLogoHTML('rc-call-logo')+'<span class="rc-call-who">'+esc(rcCallTitle())+'</span></div>'
-    +'<span class="rc-call-status" id="rcCallStatus">'+esc(ct.connecting)+'</span></div>'
-    +'<div class="rc-call-stage" id="rcCallStage">'
-    +'<div class="rc-call-wait" id="rcCallWait"><div><img src="okapizo-avatar-superheroe.webp" alt="">'
-    +'<h2>'+esc(title)+'</h2><p>'+esc(video?ct.permCam:ct.perm)+'</p><span class="rc-spin" aria-hidden="true"></span></div></div>'
-    +'<div class="rc-call-err" id="rcCallErr" hidden><p>'+esc(ct.loadErr)+'</p><button type="button" id="rcCallRetry">'+esc(ct.retry)+'</button></div>'
-    +'</div>'
-    +'<div class="rc-call-foot"><button type="button" class="rc-call-back" id="rcCallBack">'+esc(ct.backChat)+'</button>'
-    +'<button type="button" class="rc-call-hang" id="rcCallHang" aria-label="'+esc(ct.hangup)+'" title="'+esc(ct.hangup)+'">'+rcIcon('phone')+'</button></div>';
-  ov.classList.add('open');
-  document.getElementById('rcCallHang').addEventListener('click',()=>rcHangupCall(true));
-  document.getElementById('rcCallBack').addEventListener('click',()=>rcHangupCall(true));
-  document.getElementById('rcCallRetry').addEventListener('click',()=>rcOpenCall(video));
-  const stage=document.getElementById('rcCallStage');
+/* Llamada 1 a 1 propia OKAPIZO: WebRTC + señalización Supabase Realtime
+   broadcast en canal privado por conversación. Sin servicios externos de
+   reunión, sin PIN y sin iniciar sesión en ningún sitio. */
+const RC_STUN=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}];
+function rcCallState(){if(!RC.call)RC.call={pc:null,stream:null,convId:null,callId:null,peerId:null,peerName:'',video:false,role:null,state:'idle',iceQueue:[],timer:null,micOn:true,camOn:true,speaker:false,pendingOffer:null};return RC.call;}
+function rcCallChan(convId){
+  if(!RC.callChans)RC.callChans={};
+  if(RC.callChans[convId])return RC.callChans[convId].ready;
+  const entry={ch:null,ready:null};RC.callChans[convId]=entry;
+  entry.ready=(async()=>{
+    const c=await rcClient();
+    try{const sr=await c.auth.getSession();const tok=sr&&sr.data&&sr.data.session&&sr.data.session.access_token;if(tok&&c.realtime&&c.realtime.setAuth)c.realtime.setAuth(tok);}catch(e){}
+    const join=priv=>new Promise(resolve=>{
+      const ch=c.channel('call-'+convId,{config:{private:priv,broadcast:{self:false}}});
+      let done=false;const fin=ok=>{if(done)return;done=true;resolve(ok?ch:null);};
+      ch.on('broadcast',{event:'call'},msg=>{try{rcCallSignal(convId,(msg&&msg.payload)||{});}catch(e){}});
+      ch.subscribe(status=>{
+        if(status==='SUBSCRIBED')fin(true);
+        else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')fin(false);
+      });
+      setTimeout(()=>fin(false),4000);
+    });
+    let ch=await join(true);
+    if(!ch){try{const c2=await rcClient();}catch(e){}ch=await join(false);}
+    entry.ch=ch;return ch;
+  })();
+  return entry.ready;
+}
+async function rcCallSend(convId,payload){
   try{
-    const JitsiMeetExternalAPI=await rcLoadJitsiApi();
-    if(!ov.classList.contains('open')||RC.callMode!==(video?'video':'audio'))return;
-    const displayName=((RC.profile&&RC.profile.display_name)||rcKnownName()||'OKAPIZO').slice(0,40);
-    const api=new JitsiMeetExternalAPI('meet.jit.si',{
-      roomName:rcCallRoom(),
-      parentNode:stage,
-      width:'100%',height:'100%',
-      lang:L(),
-      userInfo:{displayName:displayName},
-      configOverwrite:{
-        prejoinConfig:{enabled:false},
-        disableDeepLinking:true,
-        enableWelcomePage:false,
-        enableClosePage:false,
-        disableInviteFunctions:true,
-        doNotStoreRoom:true,
-        startWithAudioMuted:false,
-        startWithVideoMuted:!video,
-        toolbarButtons:['microphone','camera','tileview']
-      },
-      interfaceConfigOverwrite:{
-        APP_NAME:'OKAPIZO Conecta',
-        NATIVE_APP_NAME:'OKAPIZO Conecta',
-        PROVIDER_NAME:'OKAPIZO',
-        MOBILE_APP_PROMO:false,
-        SHOW_JITSI_WATERMARK:false,
-        SHOW_WATERMARK_FOR_GUESTS:false,
-        SHOW_BRAND_WATERMARK:false,
-        HIDE_INVITE_MORE_HEADER:true,
-        DISABLE_JOIN_LEAVE_NOTIFICATIONS:true
-      }
-    });
-    RC.callApi=api;
-    const frame=stage.querySelector('iframe');
-    if(frame){frame.setAttribute('allow','camera; microphone; fullscreen; display-capture; autoplay');frame.setAttribute('title',title);}
-    const on=(ev,fn)=>{try{api.addListener(ev,fn);}catch(e){try{api.addEventListener(ev,fn);}catch(e2){}}};
-    on('videoConferenceJoined',()=>{
-      RC.callJoined=true;
-      const w=document.getElementById('rcCallWait');if(w)w.hidden=true;
-      rcCallSetStatus(RC.callPeers>0?ct.inCall:ct.waiting);
-      try{api.executeCommand('displayName',displayName);}catch(e){}
-      try{api.executeCommand('subject',title);}catch(e){}
-    });
-    on('participantJoined',()=>{RC.callPeers++;if(RC.callJoined)rcCallSetStatus(ct.inCall);});
-    on('participantLeft',()=>{RC.callPeers=Math.max(0,RC.callPeers-1);if(RC.callJoined)rcCallSetStatus(RC.callPeers>0?ct.inCall:ct.waiting);});
-    on('readyToClose',()=>rcHangupCall(true));
-    on('videoConferenceLeft',()=>{if(RC.callJoined)rcHangupCall(true);});
-    on('errorOccurred',()=>{if(!RC.callJoined)rcCallShowErr(true);});
-    RC.callWaitTimer=setTimeout(()=>{
-      const w=document.getElementById('rcCallWait');if(w)w.hidden=true;
-    },3000);
-    RC.callTimer=setTimeout(()=>{
-      if(ov.classList.contains('open')&&!RC.callJoined)rcCallSetStatus(ct.waiting);
-    },12000);
-  }catch(e){
-    rcCallSetStatus(ct.connecting);
-    rcCallShowErr(true);
+    const ch=await rcCallChan(convId);if(!ch)return false;
+    const r=await ch.send({type:'broadcast',event:'call',payload:Object.assign({from:RC.user?RC.user.id:'',name:(RC.profile&&RC.profile.display_name)||'OKAPIZO'},payload)});
+    return r==='ok'||r===undefined;
+  }catch(e){return false;}
+}
+function rcCallListenAll(){
+  if(!RC.user||!RC.profile)return;
+  (RC.convs||[]).forEach(conv=>{if(rcOthers(conv).length===1)rcCallChan(conv.id);});
+}
+function rcCallPeer(convId){
+  const others=(RC.members[convId]||[]).filter(x=>!RC.user||x.id!==RC.user.id);
+  return others[0]||null;
+}
+function rcCallOverlayHTML(video,peerName,incoming){
+  const ct=rccall();const title=video?ct.videoTitle:ct.callTitle;
+  const initial=String(peerName||'O').trim().charAt(0).toUpperCase()||'O';
+  return '<div class="rc-call-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
+    +'<div class="rc-call-brand">'+rcLogoHTML('rc-call-logo')+'<span class="rc-call-who">'+esc(peerName||title)+'</span></div>'
+    +'<span class="rc-call-status" id="rcCallStatus">'+esc(incoming?ct.incoming:ct.calling)+'</span></div>'
+    +'<div class="rc-call-stage" id="rcCallStage">'
+    +'<video id="rcCallRemote" autoplay playsinline></video>'
+    +'<div class="rc-call-wait" id="rcCallWait"><div><span class="rc-call-ava" aria-hidden="true">'+esc(initial)+'</span>'
+    +'<h2>'+esc(peerName||title)+'</h2><p id="rcCallWaitTxt">'+esc(incoming?(video?ct.incomingVideo:ct.incomingAudio):(video?ct.permCam:ct.perm))+'</p>'
+    +(incoming?'':'<span class="rc-spin" aria-hidden="true"></span>')+'</div></div>'
+    +'<video id="rcCallLocal" autoplay playsinline muted hidden></video>'
+    +'<div class="rc-call-err" id="rcCallErr" hidden><p id="rcCallErrTxt"></p><button type="button" id="rcCallErrBack">'+esc(ct.backChat)+'</button></div>'
+    +'</div>'
+    +'<div class="rc-call-foot" id="rcCallFoot">'
+    +(incoming
+      ?'<button type="button" class="rc-call-hang" id="rcCallDecline" aria-label="'+esc(ct.decline)+'" title="'+esc(ct.decline)+'">'+rcIcon('phone')+'</button>'
+       +'<button type="button" class="rc-call-accept" id="rcCallAccept" aria-label="'+esc(ct.accept)+'" title="'+esc(ct.accept)+'">'+rcIcon(video?'video':'phone')+'</button>'
+      :'<button type="button" class="rc-call-ctl" id="rcCallMic" aria-label="'+esc(ct.mic)+'" title="'+esc(ct.mic)+'">'+rcIcon('mic')+'</button>'
+       +(video?'<button type="button" class="rc-call-ctl" id="rcCallCam" aria-label="'+esc(ct.cam)+'" title="'+esc(ct.cam)+'">'+rcIcon('video')+'</button>':'')
+       +'<button type="button" class="rc-call-ctl" id="rcCallSpeaker" aria-label="'+esc(ct.speaker)+'" title="'+esc(ct.speaker)+'">'+rcIcon('speaker')+'</button>'
+       +'<button type="button" class="rc-call-hang" id="rcCallHang" aria-label="'+esc(ct.hangup)+'" title="'+esc(ct.hangup)+'">'+rcIcon('phone')+'</button>')
+    +'</div>';
+}
+function rcCallShowErr(txt){
+  const ct=rccall();const el=document.getElementById('rcCallErr');const w=document.getElementById('rcCallWait');
+  if(w)w.hidden=true;
+  if(el){el.hidden=false;const p=document.getElementById('rcCallErrTxt');if(p)p.textContent=txt||ct.loadErr;
+    const b=document.getElementById('rcCallErrBack');if(b)b.addEventListener('click',()=>rcHangupCall(true));}
+  rcCallSetStatus(ct.ended);
+}
+async function rcCallMedia(video){
+  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:'user'}:false});
+}
+function rcCallAttachLocal(stream,video){
+  const lv=document.getElementById('rcCallLocal');
+  if(lv&&video){lv.srcObject=stream;lv.hidden=false;lv.play().catch(()=>{});}
+}
+function rcCallNewPc(call){
+  const pc=new RTCPeerConnection({iceServers:RC_STUN});
+  call.pc=pc;
+  pc.onicecandidate=e=>{
+    if(e.candidate)rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:e.candidate.toJSON?e.candidate.toJSON():e.candidate});
+  };
+  pc.ontrack=e=>{
+    const rv=document.getElementById('rcCallRemote');
+    if(rv&&e.streams&&e.streams[0]){rv.srcObject=e.streams[0];rv.play().catch(()=>{});}
+    if(call.video){const w=document.getElementById('rcCallWait');if(w)w.hidden=true;}
+  };
+  pc.onconnectionstatechange=()=>{
+    const ct=rccall();
+    if(pc.connectionState==='connected'){call.state='connected';rcCallSetStatus(ct.inCall);if(call.timer){clearTimeout(call.timer);call.timer=null;}
+      if(!call.video){const p=document.getElementById('rcCallWaitTxt');if(p)p.textContent=ct.inCall;}}
+    else if(pc.connectionState==='disconnected'||pc.connectionState==='failed'){
+      if(call.state==='connected')rcCallShowErr(ct.connErr);
+    }
+  };
+  return pc;
+}
+async function rcCallFlushIce(call){
+  const q=call.iceQueue.splice(0);
+  for(const cand of q){try{await call.pc.addIceCandidate(cand);}catch(e){}}
+}
+async function rcOpenCall(video){
+  if(!RC.current||!RC.user)return;
+  const ct=rccall();const convId=RC.current;
+  const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
+  const ov=rcEnsureCallOverlay();
+  rcHangupCall(false,true);
+  const call=rcCallState();
+  call.convId=convId;call.video=!!video;call.role='caller';call.state='calling';
+  call.callId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+  call.peerId=others[0]?others[0].id:null;call.peerName=others[0]?others[0].name:rcCallTitle();
+  call.micOn=true;call.camOn=true;call.iceQueue=[];
+  ov.setAttribute('aria-label',video?ct.videoTitle:ct.callTitle);
+  ov.innerHTML=rcCallOverlayHTML(video,call.peerName,false);
+  ov.classList.add('open');
+  rcCallBindControls();
+  if(others.length>1){rcCallShowErr(ct.groupSoon);return;}
+  if(!others.length){rcCallShowErr(ct.noPeer);return;}
+  try{
+    call.stream=await rcCallMedia(video);
+  }catch(e){rcCallShowErr(video?ct.permCamErr:ct.permErr);return;}
+  rcCallAttachLocal(call.stream,video);
+  const pc=rcCallNewPc(call);
+  call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
+  try{
+    const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+    const ok=await rcCallSend(convId,{type:'offer',callId:call.callId,video:!!video,sdp:pc.localDescription});
+    if(!ok){rcCallShowErr(ct.connErr);return;}
+  }catch(e){rcCallShowErr(ct.connErr);return;}
+  rcCallSetStatus(ct.calling);
+  call.timer=setTimeout(()=>{if(call.state==='calling'){rcCallSend(convId,{type:'cancel',callId:call.callId});rcCallShowErr(ct.noAnswer);}},45000);
+}
+async function rcCallAccept(){
+  const call=rcCallState();const ct=rccall();const offer=call.pendingOffer;
+  if(!offer)return;
+  call.state='connecting';call.role='callee';
+  const ov=rcEnsureCallOverlay();
+  ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,false);
+  ov.classList.add('open');rcCallBindControls();rcCallSetStatus(ct.connecting);
+  try{
+    call.stream=await rcCallMedia(call.video);
+  }catch(e){rcCallSend(call.convId,{type:'decline',callId:call.callId});rcCallShowErr(call.video?ct.permCamErr:ct.permErr);return;}
+  rcCallAttachLocal(call.stream,call.video);
+  const pc=rcCallNewPc(call);
+  call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
+  try{
+    await pc.setRemoteDescription(offer.sdp);
+    await rcCallFlushIce(call);
+    const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+    await rcCallSend(call.convId,{type:'answer',callId:call.callId,sdp:pc.localDescription});
+    call.pendingOffer=null;
+  }catch(e){rcCallShowErr(ct.connErr);}
+}
+function rcCallBindControls(){
+  const call=rcCallState();
+  const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener('click',fn);};
+  on('rcCallHang',()=>rcHangupCall(true));
+  on('rcCallDecline',()=>{rcCallSend(call.convId,{type:'decline',callId:call.callId});rcHangupCall(true,true);});
+  on('rcCallAccept',()=>rcCallAccept());
+  on('rcCallMic',e=>{
+    call.micOn=!call.micOn;
+    if(call.stream)call.stream.getAudioTracks().forEach(tr=>tr.enabled=call.micOn);
+    e.currentTarget.classList.toggle('off',!call.micOn);
+  });
+  on('rcCallCam',e=>{
+    call.camOn=!call.camOn;
+    if(call.stream)call.stream.getVideoTracks().forEach(tr=>tr.enabled=call.camOn);
+    const lv=document.getElementById('rcCallLocal');if(lv)lv.hidden=!call.camOn;
+    e.currentTarget.classList.toggle('off',!call.camOn);
+  });
+  on('rcCallSpeaker',async e=>{
+    const rv=document.getElementById('rcCallRemote');call.speaker=!call.speaker;
+    e.currentTarget.classList.toggle('on',call.speaker);
+    if(rv){rv.volume=call.speaker?1:0.85;
+      if(typeof rv.setSinkId==='function'){try{await rv.setSinkId('');}catch(err){}}}
+  });
+}
+async function rcCallSignal(convId,p){
+  if(!p||!RC.user||p.from===RC.user.id)return;
+  const call=rcCallState();const ct=rccall();
+  if(p.type==='offer'){
+    if(call.state!=='idle'&&call.state!=='ended'){rcCallSend(convId,{type:'busy',callId:p.callId});return;}
+    call.convId=convId;call.callId=p.callId;call.peerId=p.from;call.peerName=p.name||rcCallTitle();
+    call.video=!!p.video;call.role='callee';call.state='incoming';call.pendingOffer=p;call.iceQueue=[];
+    const ov=rcEnsureCallOverlay();
+    ov.setAttribute('aria-label',call.video?ct.videoTitle:ct.callTitle);
+    ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,true);
+    ov.classList.add('open');rcCallBindControls();
+    try{if(navigator.vibrate)navigator.vibrate([200,120,200]);}catch(e){}
+    call.timer=setTimeout(()=>{if(call.state==='incoming')rcHangupCall(true,true);},45000);
+    return;
+  }
+  if(!call.callId||p.callId!==call.callId)return;
+  if(p.type==='answer'&&call.pc){
+    try{await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);call.state='connecting';rcCallSetStatus(ct.connecting);}catch(e){}
+  }else if(p.type==='ice'&&p.candidate){
+    if(call.pc&&call.pc.remoteDescription){try{await call.pc.addIceCandidate(p.candidate);}catch(e){}}
+    else call.iceQueue.push(p.candidate);
+  }else if(p.type==='decline'||p.type==='busy'){
+    if(call.timer){clearTimeout(call.timer);call.timer=null;}
+    rcCallShowErr(p.type==='busy'?ct.busy:ct.rejected);
+    call.state='ended';
+  }else if(p.type==='hangup'||p.type==='cancel'){
+    if(call.state==='incoming'||call.state==='connected'||call.state==='connecting'||call.state==='calling'){
+      const wasConnected=call.state==='connected';
+      rcHangupCall(false,true);
+      if(wasConnected)rcRender(true);
+    }
   }
 }
-function rcHangupCall(backToChat){
-  if(RC.callTimer){clearTimeout(RC.callTimer);RC.callTimer=null;}
-  if(RC.callWaitTimer){clearTimeout(RC.callWaitTimer);RC.callWaitTimer=null;}
-  const api=RC.callApi;RC.callApi=null;RC.callMode=null;RC.callJoined=false;RC.callPeers=0;
-  if(api){try{api.executeCommand('hangup');}catch(e){}try{api.dispose();}catch(e){}}
+function rcHangupCall(backToChat,silent){
+  const call=RC.call;
+  if(call){
+    if(!silent&&call.convId&&call.callId&&(call.state==='calling'||call.state==='connecting'||call.state==='connected')){
+      rcCallSend(call.convId,{type:'hangup',callId:call.callId});
+    }
+    if(call.timer){clearTimeout(call.timer);call.timer=null;}
+    if(call.pc){try{call.pc.close();}catch(e){}call.pc=null;}
+    if(call.stream){call.stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});call.stream=null;}
+    call.state='idle';call.pendingOffer=null;call.iceQueue=[];call.callId=null;call.role=null;
+  }
+  RC.callMode=null;RC.callJoined=false;RC.callPeers=0;
   const ov=document.getElementById('rcCallOverlay');
   if(ov){ov.classList.remove('open');ov.innerHTML='';}
   if(backToChat)rcRender(true);
@@ -10442,15 +10609,33 @@ function rcBind(){
       else rcMust(await c.from('message_reactions').insert({message_id:mid,user_id:RC.user.id,emoji:emo}));
       await rcLoadReactions();}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   const avaFile=document.getElementById('rcAvaFile');
-  if(avaFile)avaFile.addEventListener('change',async()=>{const f=avaFile.files&&avaFile.files[0];if(!f)return;
-    try{const img=await rcCompressPhoto(f);const c=await rcClient();const ext=(img.type||'image/jpeg').split('/')[1]||'jpg';const path=RC.user.id+'/avatar-'+Date.now()+'.'+ext;
-      const up=await c.storage.from('avatars').upload(path,img,{contentType:img.type||'image/jpeg',upsert:true});if(up.error)throw up.error;
+  on('rcAvaPick',()=>{if(avaFile)avaFile.click();});
+  if(avaFile)avaFile.addEventListener('change',async()=>{
+    const f=avaFile.files&&avaFile.files[0];avaFile.value='';if(!f)return;
+    try{
+      const img=await rcAvaCropSquare(f);
+      if(RC.avaDraft&&RC.avaDraft.url)URL.revokeObjectURL(RC.avaDraft.url);
+      RC.avaDraft={file:img,url:URL.createObjectURL(img)};RC.err='';
+    }catch(e){RC.err=rcErrText(e);}
+    rcRender(true);});
+  on('rcAvaSave',async()=>{
+    if(!RC.avaDraft||RC.avaSaving)return;
+    RC.avaSaving=true;rcRender(true);
+    try{
+      const c=await rcClient();const path=RC.user.id+'/avatar-'+Date.now()+'.jpg';
+      const up=await c.storage.from('avatars').upload(path,RC.avaDraft.file,{contentType:'image/jpeg',upsert:true});
+      if(up.error)throw up.error;
       RC.profile=rcMust(await c.from('profiles').update({avatar_path:path,avatar_emoji:null}).eq('id',RC.user.id).select().single());
-      delete RC.avaSignedBad[path];RC.notice=t.done;await rcSignAvatars();}catch(e){RC.err=rcErrText(e);}rcRender(true);});
+      delete RC.avaSignedBad[path];delete RC.avaSigned[path];
+      RC.avaDraft=null;RC.notice=rcw().avaSaved;rcAvaSyncSelf();await rcSignAvatars();
+    }catch(e){RC.err=rcErrText(e);}
+    RC.avaSaving=false;rcRender(true);});
   document.querySelectorAll('[data-rcavaemo]').forEach(b=>b.addEventListener('click',async()=>{
-    try{const c=await rcClient();RC.profile=rcMust(await c.from('profiles').update({avatar_emoji:b.dataset.rcavaemo,avatar_path:null}).eq('id',RC.user.id).select().single());RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
+    try{const c=await rcClient();RC.profile=rcMust(await c.from('profiles').update({avatar_emoji:b.dataset.rcavaemo,avatar_path:null}).eq('id',RC.user.id).select().single());
+      RC.avaDraft=null;RC.notice=rcw().avaSaved;rcAvaSyncSelf();}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   document.querySelectorAll('[data-rcavacol]').forEach(b=>b.addEventListener('click',async()=>{
-    try{const c=await rcClient();RC.profile=rcMust(await c.from('profiles').update({avatar_color:b.dataset.rcavacol}).eq('id',RC.user.id).select().single());RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
+    try{const c=await rcClient();RC.profile=rcMust(await c.from('profiles').update({avatar_color:b.dataset.rcavacol}).eq('id',RC.user.id).select().single());
+      RC.notice=rcw().avaSaved;rcAvaSyncSelf();}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   on('rcLeave',async()=>{try{const c=await rcClient();rcMust(await c.from('conversation_members').update({left_at:new Date().toISOString()}).eq('conversation_id',RC.current).eq('user_id',RC.user.id));RC.current=null;RC.threadMenuOpen=false;}catch(e){RC.err=rcErrText(e);}rcLoad();});
   on('rcDelForMe',async()=>{try{const c=await rcClient();const now=new Date().toISOString();rcMust(await c.from('conversation_members').update({deleted_at:now,left_at:now}).eq('conversation_id',RC.current).eq('user_id',RC.user.id));RC.current=null;RC.threadMenuOpen=false;}catch(e){RC.err=rcErrText(e);}rcLoad();});
   on('rcSignOut',async()=>{try{const c=await rcClient();await c.auth.signOut();}catch(e){}rcSetSessionHint(false);RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.setView=null;RC.menuOpen=false;rcRender();});
