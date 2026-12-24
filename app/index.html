@@ -1509,6 +1509,32 @@ main{padding-top:6px}
 .rc-msg-menu .rc-menu-react{font-size:21px;padding:0 8px}
 .rc-msg-menu-sep{width:1px;height:24px;background:#e9e4d8;flex:0 0 auto}
 @media(max-width:380px){.rc-emo-grid{gap:5px}.rc-emo-grid button{font-size:22px}.rc-attach-menu{grid-template-columns:repeat(4,1fr);padding:14px 6px 10px}.rc-att-ic{width:50px;height:50px}.rc-composer textarea{padding:13px 14px}}
+
+/* v213 Ajustes plano estilo WhatsApp, elegante OKAPIZO */
+.rc-prof-head{border-radius:0!important;box-shadow:none!important;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #ece7db;background:transparent;font:inherit;text-align:left;padding:10px 4px 18px;cursor:pointer;color:#0b3556}
+.rc-prof-head .rc-pava{width:60px;height:60px;font-size:26px;flex:0 0 auto}
+.rc-prof-head b{display:block;font-size:20px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.rc-prof-head small{display:block;color:#5d748c;font-size:14.5px;margin-top:2px}
+.rc-set-list{display:block}
+.rc-set-row{border-radius:0!important;box-shadow:none!important;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #ece7db;background:transparent;font:inherit;text-align:left;padding:13px 4px;cursor:pointer;color:#0b3556;text-decoration:none}
+.rc-set-row:active{background:#fff}
+.rc-set-ic{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:#e8f1fb;color:#0b4f8a}
+.rc-set-ic .rc-ic{width:21px;height:21px}
+.rc-set-row.gold .rc-set-ic{background:#fdf3d8;color:#b7791f}
+.rc-set-row.danger{color:#b23a3a}
+.rc-set-row.danger .rc-set-ic{background:#fbecec;color:#b23a3a}
+.rc-set-txt{flex:1;min-width:0}
+.rc-set-txt b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
+.rc-set-txt small{display:block;color:#6b7d8f;font-size:13.5px;line-height:1.35;margin-top:1px}
+.rc-set-chev{flex:0 0 auto;color:#a7b4c2;font-size:22px;line-height:1;padding-right:2px}
+.rc-set-back{border-radius:0!important;box-shadow:none!important;display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:650;color:#0b4f8a;padding:2px 4px 8px;cursor:pointer}
+.rc-set-back .rc-ic{width:20px;height:20px}
+.rc-set-detail-title{margin:0 4px 16px;font-size:20px;font-weight:650;color:#0b3556}
+.rc-set-detail-form{padding:0 4px}
+.rc-set-detail-form .rc-primary{width:100%}
+.rc-set-detail-inner{padding:0 4px}
+.rc-set-empty{color:#5d748c;font-size:15px;line-height:1.5;margin:4px 4px 16px}
+@media(max-width:380px){.rc-prof-head b{font-size:18px}.rc-set-txt b{font-size:16px}}
 </style>
 <style id="okapizo-tipografia-meta">
 /* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
@@ -9592,8 +9618,15 @@ pt:{tabChats:'Chats',tabContacts:'Contatos',tabSettings:'Ajustes',privacyLine:'S
 fr:{tabChats:'Discussions',tabContacts:'Contacts',tabSettings:'Réglages',privacyLine:'Personnes invitées uniquement · le contact choisi n’est ni envoyé ni enregistré',inviteReadyShort:'💛 Invitation prête. Envoie-la uniquement à cette personne :',openLink:'Ouvrir',copyShort:'Copier',membersCount:'{n} personnes',inviteSent:'Invitation envoyée',pendingInvites:'Invitations en attente',pendingHint:'Discussions pas encore acceptées. Elles ne sont pas supprimées : ouvre-les ici quand tu veux.',inviteChat:'Discussion invitée'},
 it:{tabChats:'Chat',tabContacts:'Contatti',tabSettings:'Impostazioni',privacyLine:'Solo persone invitate · il contatto scelto non viene caricato né salvato',inviteReadyShort:'💛 Invito pronto. Invialo solo a quella persona:',openLink:'Apri',copyShort:'Copia',membersCount:'{n} persone',inviteSent:'Invito inviato',pendingInvites:'Inviti in attesa',pendingHint:'Chat non ancora accettate. Non vengono eliminate: aprile qui quando vuoi.',inviteChat:'Chat invitata'}};
 function rcz(){return RC_Z[L()]||RC_Z.es;}
+const RC_W={
+es:{myProfile:'Mi perfil',myProfileSub:'Nombre visible y quién eres',avatarSub:'Foto o dibujo en tus chats',pendingSub:'Chats aún sin aceptar',saveEmailSub:'Para no perder tus chats',guideSub:'Cómo invitar a tu gente',privSub:'Cómo cuidamos tus datos',termsSub:'Reglas de OKAPIZO Conecta',signOutSub:'Salir de este móvil',delSub:'Borra tu cuenta y tus mensajes',acceptSub:'Pega el código que te enviaron',nonePending:'No tienes invitaciones pendientes 💛'},
+en:{myProfile:'My profile',myProfileSub:'Display name and who you are',avatarSub:'Photo or picture in your chats',pendingSub:'Chats not accepted yet',saveEmailSub:'So you never lose your chats',guideSub:'How to invite your people',privSub:'How we care for your data',termsSub:'OKAPIZO Conecta rules',signOutSub:'Sign out on this phone',delSub:'Deletes your account and messages',acceptSub:'Paste the code you were sent',nonePending:'No pending invitations 💛'},
+pt:{myProfile:'O meu perfil',myProfileSub:'Nome visível e quem és',avatarSub:'Foto ou desenho nos teus chats',pendingSub:'Chats ainda não aceites',saveEmailSub:'Para não perderes os teus chats',guideSub:'Como convidar a tua gente',privSub:'Como cuidamos dos teus dados',termsSub:'Regras do OKAPIZO Conecta',signOutSub:'Sair deste telemóvel',delSub:'Apaga a tua conta e mensagens',acceptSub:'Cola o código que te enviaram',nonePending:'Sem convites pendentes 💛'},
+fr:{myProfile:'Mon profil',myProfileSub:'Nom visible et qui tu es',avatarSub:'Photo ou dessin dans tes discussions',pendingSub:'Discussions pas encore acceptées',saveEmailSub:'Pour ne pas perdre tes discussions',guideSub:'Comment inviter tes proches',privSub:'Comment nous protégeons tes données',termsSub:'Règles d’OKAPIZO Conecta',signOutSub:'Se déconnecter de ce téléphone',delSub:'Supprime ton compte et tes messages',acceptSub:'Colle le code reçu',nonePending:'Aucune invitation en attente 💛'},
+it:{myProfile:'Il mio profilo',myProfileSub:'Nome visibile e chi sei',avatarSub:'Foto o disegno nelle tue chat',pendingSub:'Chat non ancora accettate',saveEmailSub:'Per non perdere le tue chat',guideSub:'Come invitare le tue persone',privSub:'Come curiamo i tuoi dati',termsSub:'Regole di OKAPIZO Conecta',signOutSub:'Esci da questo telefono',delSub:'Elimina account e messaggi',acceptSub:'Incolla il codice ricevuto',nonePending:'Nessun invito in attesa 💛'}};
+function rcw(){return RC_W[L()]||RC_W.es;}
 
-const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false};
+const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false};
 try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else RC.pending=sessionStorage.getItem('okapizo:chatreal-pending')||'';}catch(e){}
 function rcConsent(){try{return localStorage.getItem('okapizo:chatreal-consent')==='1';}catch(e){return false;}}
 function rcSessionHint(){try{if(localStorage.getItem('okapizo:chatreal-session')==='1')return true;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k))return true;}}catch(e){}return false;}
@@ -9658,10 +9691,11 @@ function rcConvRowHTML(conv){const other=rcOthers(conv)[0];const lm=RC.last[conv
   const when=lm?lm.created_at:conv.created_at;
   return '<button type="button" class="rc-conv" data-rcconv="'+esc(conv.id)+'">'+rcAvatarHTML(other||{name:title})
   +'<span class="grow"><span class="rc-conv-top"><b>'+esc(title)+'</b>'+(when?'<small class="rc-when'+(un?' on':'')+'">'+esc(rcListTime(when))+'</small>':'')+'</span><span class="rc-last-row"><span class="rc-last">'+esc(preview)+'</span>'+(un?'<span class="rc-unread">'+un+'</span>':'')+'</span></span></button>';}
-function rcPendingInvitesHTML(){const pend=RC.convs.filter(rcIsPending);if(!pend.length)return '';const seen={};const rows=[];
+function rcPendingCount(){return RC.convs.filter(rcIsPending).length;}
+function rcPendingInvitesHTML(){const t=rct();const pend=RC.convs.filter(rcIsPending);const seen={};const rows=[];
   for(const conv of pend){const key=rcConvTitle(conv).toLowerCase();if(seen[key]){seen[key].n++;continue;}seen[key]={conv:conv,n:1};rows.push(seen[key]);}
-  return '<section class="rc-set-block rc-pending-block"><h3>'+rcIcon('mail')+esc(rcz().pendingInvites)+' ('+pend.length+')</h3><p class="rc-note">'+esc(rcz().pendingHint)+'</p>'
-  +rows.map(r=>rcConvRowHTML(r.conv)).join('')+'</section>';}
+  return (rows.length?rows.map(r=>rcConvRowHTML(r.conv)).join(''):'<p class="rc-set-empty">'+esc(rcw().nonePending)+'</p>')
+  +'<div class="rc-set-detail-form"><label class="rc-field">'+esc(t.accept)+'<input id="rcCode" class="rc-code" placeholder="'+esc(t.codePh)+'" value="'+esc(RC.pending||'')+'"></label><button type="button" class="rc-primary" id="rcAccept">'+esc(t.accept)+'</button></div>';}
 function rcEnsureOverlay(){let ov=document.getElementById('realChatOverlay');if(ov)return ov;ov=document.createElement('div');ov.id='realChatOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);return ov;}
 function openRealChat(){const ov=rcEnsureOverlay();ov.classList.add('open');rcLoad();}
 function closeRealChat(){const ov=document.getElementById('realChatOverlay');if(ov)ov.classList.remove('open');if(RC.unsub){RC.unsub();RC.unsub=null;}}
@@ -9687,12 +9721,12 @@ async function rcSignAvatars(){
 }
 function rcMyAvatarHTML(){
   const t=rct();const me={id:RC.user.id,name:RC.profile.display_name,avatar_path:RC.profile.avatar_path,avatar_emoji:RC.profile.avatar_emoji,avatar_color:RC.profile.avatar_color};
-  return '<section class="rc-set-block"><h3>'+rcIcon('smile')+esc(t.myAvatar)+'</h3><div class="rc-avaedit">'
+  return '<div class="rc-set-detail-inner"><div class="rc-avaedit">'
     +'<label class="rc-soft">'+rcIcon('camera','sm')+esc(t.avatarPhoto)+'<input id="rcAvaFile" type="file" accept="image/*" hidden></label>'
     +['😊','💛','🌿','🦸','🌸','⭐'].map(e=>'<button type="button" data-rcavaemo="'+e+'" aria-label="'+e+'">'+e+'</button>').join('')
     +'<button type="button" data-rcavaemo="guardian" aria-label="OKAPIZO"><img alt="" src="okapizo-avatar-cara.webp" style="width:30px;height:30px;border-radius:50%;object-fit:cover"></button>'
     +['#0b4f8a','#2e7d6b','#b7791f','#7a5aa6','#c25e7e'].map(c=>'<button type="button" data-rcavacol="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>').join('')
-    +'</div><p class="rc-note">'+esc(t.avatarNote)+'</p></section>';
+    +'</div><p class="rc-set-empty">'+esc(t.avatarNote)+'</p></div>';
 }
 
 const RC_ICONS={
@@ -9745,12 +9779,11 @@ function rcEmoHTML(){
 }
 function rcGuideHTML(){
   const t=rct();
-  if(rcGuideHidden())return '<button type="button" class="rc-soft rc-show-guide" id="rcShowGuide">'+esc(rcPlain(t.showGuide))+'</button>';
-  return '<section class="rc-guide" aria-label="'+esc(t.guide)+'"><div class="rc-guide-head"><h3>'+rcIcon('heart')+esc(t.guide)+'</h3><button type="button" class="rc-guide-close" id="rcHideGuide" aria-label="'+esc(t.hideGuide)+'">'+rcIcon('close','sm')+'</button></div><ol class="rc-steps">'
+  return '<div class="rc-set-detail-inner" aria-label="'+esc(t.guide)+'"><ol class="rc-steps">'
     +'<li><span class="rc-num">1</span><span>'+esc(rcx().step1)+'</span></li>'
     +'<li><span class="rc-num">2</span><span>'+esc(rcx().step2)+'</span></li>'
     +'<li><span class="rc-num">3</span><span>'+esc(rcx().step3)+'</span></li></ol>'
-    +'<button type="button" class="rc-soft rc-listen" id="rcListenGuide">'+rcIcon('speaker','sm')+' '+esc(rcPlain(t.listen))+'</button></section>';
+    +'<button type="button" class="rc-soft rc-listen" id="rcListenGuide">'+rcIcon('speaker','sm')+' '+esc(rcPlain(t.listen))+'</button></div>';
 }
 function rcPendingHTML(){const t=rct();return RC.pending?'<div class="rc-pending" role="note">'+esc(t.pendingExplain)+'</div>':'';}
 function rcChoicesHTML(){
@@ -10027,16 +10060,41 @@ function rcRender(keepScroll){
         +rcBatchHTML();
     }else if(RC.view==='settings'){
       const me={id:RC.user.id,name:RC.profile.display_name,avatar_path:RC.profile.avatar_path,avatar_emoji:RC.profile.avatar_emoji,avatar_color:RC.profile.avatar_color};
-      h+='<div class="rc-profile-card">'+rcAvatarHTML(me)+'<span><b>'+esc(RC.profile.display_name||'')+'</b><small>'+esc(t.roles[RC.profile.role]||'')+'</small></span></div>'
-        +'<section class="rc-set-block">'
-        +'<label class="rc-field">'+esc(t.name)+'<input id="rcNameEdit" maxlength="40" autocomplete="name" value="'+esc(RC.profile.display_name||'')+'"></label>'
-        +'<label class="rc-field">'+esc(t.myRole)+'<select id="rcRoleEdit">'+Object.keys(t.roles).map(k=>'<option value="'+k+'"'+(((RC.profile.role===k)||(k==='amigo'&&localStorage.getItem('okapizo:chatreal-role')==='amigo'))?' selected':'')+'>'+esc(t.roles[k])+'</option>').join('')+'</select></label>'
-        +'<button type="button" class="rc-primary" id="rcSaveName">'+rcIcon('check')+esc(rcy().save)+'</button></section>'
-        +rcMyAvatarHTML()
-        +'<section class="rc-set-block"><h3>'+rcIcon('mail')+esc(t.accept)+'</h3><div class="rc-row"><input id="rcCode" class="rc-code grow" placeholder="'+esc(t.codePh)+'" value="'+esc(RC.pending||'')+'"><button type="button" class="rc-soft" id="rcAccept">'+esc(t.accept)+'</button></div></section>';
-      if(RC.user&&RC.user.is_anonymous)h+='<section class="rc-set-block"><h3>'+rcIcon('mail')+esc(t.saveEmail)+'</h3><p class="rc-note">'+esc(t.saveEmailNote)+'</p><label class="rc-field">'+esc(t.email)+'<input id="rcLinkEmail" type="email" autocomplete="email" inputmode="email" placeholder="'+esc(t.emailPh)+'" value="'+esc(rcKnownEmail())+'"></label><button type="button" class="rc-soft" id="rcLinkEmailBtn">'+esc(t.saveEmail)+'</button></section>';
-      h+=rcPendingInvitesHTML()+rcGuideHTML()+'<p class="rc-note">'+esc(t.adult)+'</p>'
-        +'<div class="rc-set-actions"><button type="button" class="rc-soft" id="rcSignOut">'+esc(t.signOut)+'</button><button type="button" class="rc-danger" id="rcDelAccount">'+esc(t.delAccount)+'</button></div>';
+      const w=rcw();const pendN=rcPendingCount();
+      const row=(icon,title,sub,attrs,cls)=>'<button type="button" class="rc-set-row '+(cls||'')+'" '+attrs+'><span class="rc-set-ic">'+rcIcon(icon)+'</span><span class="rc-set-txt"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></button>';
+      if(RC.setView){
+        const titles={profile:w.myProfile,avatar:t.myAvatar,pending:rcz().pendingInvites,email:t.saveEmail,guide:t.guide};
+        h+='<button type="button" class="rc-set-back" id="rcSetBack">'+rcIcon('back')+'<span>'+esc(rcz().tabSettings)+'</span></button>'
+          +'<h3 class="rc-set-detail-title">'+esc(titles[RC.setView]||'')+'</h3>';
+        if(RC.setView==='profile'){
+          h+='<div class="rc-set-detail-form">'
+            +'<label class="rc-field">'+esc(t.name)+'<input id="rcNameEdit" maxlength="40" autocomplete="name" value="'+esc(RC.profile.display_name||'')+'"></label>'
+            +'<label class="rc-field">'+esc(t.myRole)+'<select id="rcRoleEdit">'+Object.keys(t.roles).map(k=>'<option value="'+k+'"'+(((RC.profile.role===k)||(k==='amigo'&&localStorage.getItem('okapizo:chatreal-role')==='amigo'))?' selected':'')+'>'+esc(t.roles[k])+'</option>').join('')+'</select></label>'
+            +'<button type="button" class="rc-primary" id="rcSaveName">'+rcIcon('check')+esc(rcy().save)+'</button></div>';
+        }else if(RC.setView==='avatar'){
+          h+=rcMyAvatarHTML();
+        }else if(RC.setView==='pending'){
+          h+=rcPendingInvitesHTML();
+        }else if(RC.setView==='email'){
+          if(RC.user&&RC.user.is_anonymous)h+='<div class="rc-set-detail-form"><p class="rc-set-empty">'+esc(t.saveEmailNote)+'</p><label class="rc-field">'+esc(t.email)+'<input id="rcLinkEmail" type="email" autocomplete="email" inputmode="email" placeholder="'+esc(t.emailPh)+'" value="'+esc(rcKnownEmail())+'"></label><button type="button" class="rc-primary" id="rcLinkEmailBtn">'+esc(t.saveEmail)+'</button></div>';
+          else h+='<p class="rc-set-empty">'+esc((RC.user&&RC.user.email)||rcKnownEmail()||'')+'</p>';
+        }else if(RC.setView==='guide'){
+          h+=rcGuideHTML();
+        }
+      }else{
+        h+='<button type="button" class="rc-prof-head" data-rcset="profile">'+rcAvatarHTML(me)+'<span class="rc-set-txt"><b>'+esc(RC.profile.display_name||'')+'</b><small>'+esc(t.roles[RC.profile.role]||'')+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></button>'
+          +'<nav class="rc-set-list" aria-label="'+esc(rcz().tabSettings)+'">'
+          +row('contacts',w.myProfile,w.myProfileSub,'data-rcset="profile"')
+          +row('smile',t.myAvatar,w.avatarSub,'data-rcset="avatar"')
+          +row('mail',rcz().pendingInvites+(pendN?' ('+pendN+')':''),w.pendingSub,'data-rcset="pending"')
+          +((RC.user&&RC.user.is_anonymous)?row('link',t.saveEmail,w.saveEmailSub,'data-rcset="email"'):'')
+          +row('heart',t.guide,w.guideSub,'data-rcset="guide"','gold')
+          +'<a class="rc-set-row" href="privacidad-app.html" target="_blank" rel="noopener"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span class="rc-set-txt"><b>'+esc(t.priv)+'</b><small>'+esc(w.privSub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></a>'
+          +'<a class="rc-set-row" href="terminos-app.html" target="_blank" rel="noopener"><span class="rc-set-ic">'+rcIcon('file')+'</span><span class="rc-set-txt"><b>'+esc(t.terms)+'</b><small>'+esc(w.termsSub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></a>'
+          +row('back',rcPlain(t.signOut),w.signOutSub,'id="rcSignOut"')
+          +row('trash',rcPlain(t.delAccount),w.delSub,'id="rcDelAccount"','danger')
+          +'</nav><p class="rc-small-line">'+esc(t.adult)+'</p>';
+      }
     }else{
       h+='<div class="rc-searchwrap">'+rcIcon('search')+'<input id="rcListSearch" class="rc-search" type="search" placeholder="'+esc(rcPlain(rcx().searchChats))+'" aria-label="'+esc(rcPlain(rcx().searchChats))+'" value="'+esc(RC.listSearch||'')+'"></div>';
       const visibleConvs=RC.convs.filter(c=>!rcIsPending(c)).sort((a,b)=>String((RC.last[b.id]&&RC.last[b.id].created_at)||b.created_at||'').localeCompare(String((RC.last[a.id]&&RC.last[a.id].created_at)||a.created_at||'')));
@@ -10170,8 +10228,10 @@ function rcBind(){
     catch(e){RC.err=rcErrText(e);RC.entering=false;}
     RC.busy=false;await rcLoad();
   });
+  document.querySelectorAll('[data-rcset]').forEach(b=>b.addEventListener('click',()=>{RC.setView=b.dataset.rcset;RC.err='';RC.notice='';rcRender();const bd=document.querySelector('#realChatOverlay .rc-body');if(bd)bd.scrollTop=0;}));
+  on('rcSetBack',()=>{RC.setView=null;rcRender();});
   on('rcSaveName',async()=>{const name=(document.getElementById('rcNameEdit')||{}).value.trim().slice(0,40);if(!name)return;const role=(document.getElementById('rcRoleEdit')||{}).value||'familia';try{localStorage.setItem('okapizo:chatreal-role',role);}catch(e){}try{const c=await rcClient();try{RC.profile=rcMust(await c.from('profiles').update({display_name:name,lang:L(),role:role}).eq('id',RC.user.id).select().single());}catch(e2){RC.profile=rcMust(await c.from('profiles').update({display_name:name,lang:L(),role:role==='amigo'?'familia':role}).eq('id',RC.user.id).select().single());}RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcLoad();});
-  document.querySelectorAll('[data-rctab]').forEach(b=>b.addEventListener('click',()=>{RC.view=b.dataset.rctab;RC.menuOpen=false;rcRender();const bd=document.querySelector('#realChatOverlay .rc-body');if(bd)bd.scrollTop=0;}));
+  document.querySelectorAll('[data-rctab]').forEach(b=>b.addEventListener('click',()=>{RC.view=b.dataset.rctab;RC.setView=null;RC.menuOpen=false;rcRender();const bd=document.querySelector('#realChatOverlay .rc-body');if(bd)bd.scrollTop=0;}));
   on('rcThreadMenuBtn',()=>{RC.threadMenuOpen=!RC.threadMenuOpen;rcRender(true);});
   on('rcPickPhone',()=>rcPickContacts());
   on('rcNewContactBtn',()=>{RC.inviteOpen=!RC.inviteOpen;rcRender();});
@@ -10241,8 +10301,8 @@ function rcBind(){
     try{const c=await rcClient();RC.profile=rcMust(await c.from('profiles').update({avatar_color:b.dataset.rcavacol}).eq('id',RC.user.id).select().single());RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   on('rcLeave',async()=>{try{const c=await rcClient();rcMust(await c.from('conversation_members').update({left_at:new Date().toISOString()}).eq('conversation_id',RC.current).eq('user_id',RC.user.id));RC.current=null;RC.threadMenuOpen=false;}catch(e){RC.err=rcErrText(e);}rcLoad();});
   on('rcDelForMe',async()=>{try{const c=await rcClient();const now=new Date().toISOString();rcMust(await c.from('conversation_members').update({deleted_at:now,left_at:now}).eq('conversation_id',RC.current).eq('user_id',RC.user.id));RC.current=null;RC.threadMenuOpen=false;}catch(e){RC.err=rcErrText(e);}rcLoad();});
-  on('rcSignOut',async()=>{try{const c=await rcClient();await c.auth.signOut();}catch(e){}rcSetSessionHint(false);RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.menuOpen=false;rcRender();});
-  on('rcDelAccount',async()=>{if(!confirm(t.delAccountQ))return;try{const c=await rcClient();rcMust(await c.rpc('delete_my_account'));await c.auth.signOut();rcSetSessionHint(false);RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.menuOpen=false;RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender();});
+  on('rcSignOut',async()=>{try{const c=await rcClient();await c.auth.signOut();}catch(e){}rcSetSessionHint(false);RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.setView=null;RC.menuOpen=false;rcRender();});
+  on('rcDelAccount',async()=>{if(!confirm(t.delAccountQ))return;try{const c=await rcClient();rcMust(await c.rpc('delete_my_account'));await c.auth.signOut();rcSetSessionHint(false);RC.user=null;RC.profile=null;RC.current=null;RC.view='chats';RC.setView=null;RC.menuOpen=false;RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender();});
 }
 function chatRealEntryHTML(id){const t=rct();return '<button type="button" class="rc-entry" data-realchat-open id="'+esc(id||'realChatEntry')+'"><span class="rc-ava ok-ava-inf" aria-hidden="true">'+rcInfinitySVG()+'</span><span class="grow">'+rcLogoHTML('rc-logo-entry')+'<small>'+esc(t.discoverSub)+'</small></span><span aria-hidden="true">›</span></button>';}
 function chatLocalBannerHTML(contact){
