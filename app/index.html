@@ -1558,7 +1558,7 @@ button:active{transform:scale(.98)}
 .taskbox button.main{background:#0b5fff;color:#fff}
 .homenote{font-size:13.5px;color:#5b6b7c;line-height:1.45;margin:10px 0 0}
 @media(max-width:380px){.phrasebox .row,.taskbox .row{grid-template-columns:1fr}.cmdrow{grid-template-columns:1fr}}
-</style><style id="ok-solve">.solvebox:empty{display:none}.solvecard{background:#fff;border:2px solid #d9a441;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(11,31,51,.10)}.solvehead{display:flex;gap:14px;align-items:center}.solveemo{font-size:3.4rem;line-height:1;background:#fdf3d8;border-radius:18px;padding:12px}.solvecard h3{margin:0;color:#0b1f33}.solvesay{font-size:1.35rem;font-weight:800;color:#0b5fff;margin:4px 0}.solvesteps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.solvesteps li{display:flex;gap:12px;align-items:flex-start;font-size:1.12rem;line-height:1.35}.solvesteps b{background:#0b5fff;color:#fff;border-radius:50%;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}.solvecard .row{display:flex;flex-wrap:wrap;gap:10px}.solvecard .row button{min-height:56px;border-radius:16px;padding:10px 16px;font-size:1.05rem;font-weight:800;border:2px solid #d9a441;background:#fdf3d8;color:#0b1f33;cursor:pointer}.solvecard .row button.main{background:#0b5fff;border-color:#0b5fff;color:#fff}.solvenote{color:#44566b;margin:12px 0 0}</style>
+</style><style id="ok-solve">.solvebox:empty{display:none}.solvecard{background:#fff;border:2px solid #d9a441;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(11,31,51,.10)}.solvehead{display:flex;gap:14px;align-items:center}.solveemo{font-size:3.4rem;line-height:1;background:#fdf3d8;border-radius:18px;padding:12px}.solvecard h3{margin:0;color:#0b1f33}.solvesay{font-size:1.35rem;font-weight:800;color:#0b5fff;margin:4px 0}.solvesteps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.solvesteps li{display:flex;gap:12px;align-items:flex-start;font-size:1.12rem;line-height:1.35}.solvesteps b{background:#0b5fff;color:#fff;border-radius:50%;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}.solvecard .row{display:flex;flex-wrap:wrap;gap:10px}.solvecard .row button{min-height:56px;border-radius:16px;padding:10px 16px;font-size:1.05rem;font-weight:800;border:2px solid #d9a441;background:#fdf3d8;color:#0b1f33;cursor:pointer}.solvecard .row button.main{background:#0b5fff;border-color:#0b5fff;color:#fff}.solvenote{color:#44566b;margin:12px 0 0}.recipecard{background:linear-gradient(180deg,#fff7e8,#fffefa 60%);border:2px solid #d9a441;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(11,31,51,.10);text-align:left}.recipehead{display:flex;gap:14px;align-items:center}.recipeemo{font-size:3.4rem;line-height:1;background:#fdf3d8;border-radius:18px;padding:12px}.recipecard h3{margin:0;color:#0b1f33}.recipename{font-size:1.35rem;font-weight:800;color:#0b5fff;margin:4px 0}.recipemeta{margin:0;color:#44566b}.recipecard p{font-size:1.1rem;line-height:1.5}.recipecard .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.recipecard .row button{min-height:56px;border-radius:16px;padding:10px 16px;font-size:1.05rem;font-weight:800;border:2px solid #d9a441;background:#fdf3d8;color:#0b1f33;cursor:pointer}.recipecard .row button.main{background:#0b5fff;border-color:#0b5fff;color:#fff}.recipenote{color:#44566b;font-size:1rem!important}</style>
 <style id="ok-asistente">
 #asstFab{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:9px;min-height:62px;padding:8px 18px 8px 10px;border:2px solid #f7c948;border-radius:999px;background:linear-gradient(160deg,#0b3556,#123f66);color:#fff;font:inherit;font-size:16.5px;font-weight:850;cursor:pointer;box-shadow:0 12px 30px rgba(11,31,51,.35)}
 #asstFab img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2.5px solid #f7c948;background:#fdf3dc}
@@ -2067,7 +2067,7 @@ function playClipQueue(){
   const item = clipQueue.shift();
   const av = document.querySelector('.avatar');
   const a = new Audio(item.src); clipAudio = a;
-  try{ a.playbackRate=item.rate||0.94; a.preservesPitch=true; }catch(e){}
+  try{ a.playbackRate=item.rate||1; a.preservesPitch=true; }catch(e){}
   a.onplay = ()=>{ if(av) av.classList.add('talking'); };
   const next=()=>{ if(av) av.classList.remove('talking');
     /* Pausa real entre frases: las voces no suenan pegadas. */
@@ -2863,49 +2863,71 @@ function greetHTML(){
    dispositivo, despacio y frase a frase con pausas (nada pegado).
    Con grabacion familiar, manda esa voz real. */
 const GREET_SAY={
- es:n=>['¡Hola, '+n+'!','¡Hola, familia bonita!','¿Qué quieres hacer hoy?','Estoy aquí contigo, con mucho cariño.'],
- en:n=>['Hello, '+n+'!','Hello, beautiful family!','What would you like to do today?','I am here with you, with lots of love.'],
- pt:n=>['Olá, '+n+'!','Olá, família bonita!','O que queres fazer hoje?','Estou aqui contigo, com muito carinho.'],
- fr:n=>['Bonjour, '+n+' !','Bonjour, belle famille !','Que veux-tu faire aujourd’hui ?','Je suis là avec toi, avec beaucoup d’amour.'],
- it:n=>['Ciao, '+n+'!','Ciao, bella famiglia!','Che cosa vuoi fare oggi?','Sono qui con te, con tanto affetto.']};
+ es:n=>['¡Hola, '+n+'!','¡Hola, familia bonita!','¿Qué quieres hacer hoy?','Estoy aquí contigo, con mucho cariño, a tu ritmo.'],
+ en:n=>['Hello, '+n+'!','Hello, beautiful family!','What would you like to do today?','I am here with you, with lots of love, at your pace.'],
+ pt:n=>['Olá, '+n+'!','Olá, família bonita!','O que queres fazer hoje?','Estou aqui contigo, com muito carinho, ao teu ritmo.'],
+ fr:n=>['Bonjour, '+n+' !','Bonjour, belle famille !','Que veux-tu faire aujourd’hui ?','Je suis là avec toi, avec beaucoup d’amour, à ton rythme.'],
+ it:n=>['Ciao, '+n+'!','Ciao, bella famiglia!','Che cosa vuoi fare oggi?','Sono qui con te, con tanto affetto, con i tuoi tempi.']};
 function pickWarmVoice(v){
   try{
     const lang={es:'es',en:'en',pt:'pt',fr:'fr',it:'it'}[L()]||'es';
+    const locale={es:'es-es',en:'en-us',pt:'pt-pt',fr:'fr-fr',it:'it-it'}[L()]||'es-es';
     const vs=(speechSynthesis.getVoices()||[]).filter(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));
     if(!vs.length) return null;
-    const female=/sabina|helena|paulina|lucia|lucía|elena|laura|maria|maría|zira|samantha|google.*(español|espanol|female)|female|mujer/i;
-    const male=/pablo|jorge|diego|carlos|david|male|hombre/i;
+    const female=/sabina|helena|paulina|m[oó]nica|lucia|lucía|elena|laura|maria|maría|zira|samantha|joana|alice|elsa|female|mujer|femminile|feminina/i;
+    const male=/pablo|jorge|diego|carlos|david|joaquim|thomas|luca|male|hombre|masculina|maschile/i;
     const wantMale=(v==='padre'||v==='nino');
-    return vs.find(x=>wantMale?male.test(x.name):female.test(x.name))||vs[0];
+    const score=x=>{
+      const n=(x.name||'').toLowerCase(); let sc=0;
+      if(/natural|neural|premium|enhanced|wavenet|studio/.test(n)) sc+=60;
+      if(n.includes('google')) sc+=45;
+      if(n.includes('microsoft')) sc+=25;
+      if((x.lang||'').toLowerCase()===locale) sc+=20;
+      if(x.default) sc+=8;
+      if(wantMale?male.test(x.name):female.test(x.name)) sc+=30;
+      if(wantMale?female.test(x.name):male.test(x.name)) sc-=25;
+      if(/espeak|compact|eloquence|robot|synth|festival|pico/.test(n)) sc-=100;
+      return sc;
+    };
+    const best=vs.map(x=>[score(x),x]).sort((a,b)=>b[0]-a[0])[0];
+    /* Si solo hay voz robotica, mejor el clip humano grabado que sonar a maquina. */
+    return best&&best[0]>-50?best[1]:null;
   }catch(e){ return null; }
 }
-function speakGreetingByName(v, thenClip){
-  const name=regName();
-  if(!name||!window.speechSynthesis||!window.SpeechSynthesisUtterance) return false;
-  stopAudio();
-  const lines=(GREET_SAY[L()]||GREET_SAY.es)(name);
+/* Voz calida, humana y respetuosa para textos con nombre/receta:
+   mejor voz natural del dispositivo, ritmo natural (nada lento ni
+   arrastrado), tono sin forzar y respiro entre frases. */
+function speakWarmText(text, v, onDone){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return false;
   const voice=pickWarmVoice(v);
+  if(!voice) return false;
+  stopAudio();
+  const clean=String(text||'').replace(/[·•|]/g,'. ').replace(/\s+/g,' ').trim();
+  const lines=(clean.match(/[^.!?…]+[.!?…]*/g)||[clean]).map(x=>x.trim()).filter(Boolean);
   const av=document.querySelector('.avatar');
   let i=0;
   const sayNext=()=>{
-    if(i>=lines.length){ if(av)av.classList.remove('talking');
-      if(thenClip) setTimeout(()=>speakClip(thenClip[0],thenClip[1],thenClip[2]||''),650);
-      return; }
+    if(i>=lines.length){ if(av)av.classList.remove('talking'); if(onDone)onDone(); return; }
     const u=new SpeechSynthesisUtterance(lines[i++]);
     u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-    if(voice)u.voice=voice;
-    u.rate=0.82; u.pitch=(v==='nina'||v==='nino')?1.25:1.02; u.volume=1;
+    u.voice=voice;
+    u.rate=0.95; u.pitch=(v==='nina'||v==='nino')?1.06:1.0; u.volume=1;
     u.onstart=()=>{ if(av)av.classList.add('talking'); };
-    u.onend=()=>setTimeout(sayNext,600);
-    u.onerror=()=>setTimeout(sayNext,600);
+    u.onend=()=>setTimeout(sayNext,420);
+    u.onerror=()=>setTimeout(sayNext,420);
     speechSynthesis.speak(u);
   };
-  /* Las voces pueden tardar en cargar la primera vez. */
   if(speechSynthesis.getVoices && !speechSynthesis.getVoices().length){
     let started=false; const go=()=>{ if(!started){started=true; sayNext();} };
     speechSynthesis.onvoiceschanged=go; setTimeout(go,700);
   } else sayNext();
   return true;
+}
+function speakGreetingByName(v, thenClip){
+  const name=regName();
+  if(!name) return false;
+  const lines=(GREET_SAY[L()]||GREET_SAY.es)(name);
+  return speakWarmText(lines.join(' '), v, thenClip?()=>setTimeout(()=>speakClip(thenClip[0],thenClip[1],thenClip[2]||''),500):null);
 }
 
 async function playGreeting(voice, thenClip){
@@ -2925,7 +2947,7 @@ async function playGreeting(voice, thenClip){
   }catch(e){}
   if(speakGreetingByName(v, thenClip)) return true;
   stopAudio();
-  clipQueue=[{src:'audio/'+L()+'/'+v+'-saludo-01.mp3',text:'',rate:0.92,gapAfter:700}];
+  clipQueue=[{src:'audio/'+L()+'/'+v+'-saludo-01.mp3',text:'',rate:1,gapAfter:550}];
   if(thenClip)clipQueue.push({src:clipPath(thenClip[0],thenClip[1]),text:thenClip[2]||''});
   playClipQueue();
   return false;
@@ -3332,7 +3354,7 @@ async function playCompanionVoice(){
   }catch(e){}
   if(speakGreetingByName(greetVoice(), clip)) return;
   stopAudio();
-  clipQueue=[{src:'audio/'+L()+'/'+greetVoice()+'-saludo-01.mp3',text:'',rate:0.92,gapAfter:700},{src:clipPath(clip[0],clip[1]),text:''}];
+  clipQueue=[{src:'audio/'+L()+'/'+greetVoice()+'-saludo-01.mp3',text:'',rate:1,gapAfter:550},{src:clipPath(clip[0],clip[1]),text:''}];
   playClipQueue();
 }
 function submitCompanion(phrase){
@@ -3682,11 +3704,11 @@ function bindHero(main){
    responde con voz humana grabada y hace la accion. Las tareas de casa se
    guardan solo en este dispositivo, por dia. Sin voz mecanizada. */
 const HOMEHELP_T={
- es:{title:'OKAPIZO en casa',sub:n=>n?('Pídeme algo, '+n+': te escucho, te respondo con voz y te ayudo paso a paso.'):'Pídeme algo: te escucho, te respondo con voz y te ayudo paso a paso.',phrase:'Frase del día',listen:'🔊 Escuchar',like:'💛 Me gusta',liked:'💛 Guardada en tu corazón',cmdPh:'Di o escribe: OKAPIZO, ayúdame a lavarme las manos',send:'Pedir',mic:'🎙️ Hablar con OKAPIZO',listening:'🔴 Te escucho… di: OKAPIZO, …',noMic:'Este navegador no puede escuchar. Escríbeme el comando, estoy aquí igual 💛',micError:'No pude escucharte. Toca el micrófono otra vez o escribe el comando 💛',note:'Solo escucho cuando tocas el micrófono. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto.',tasks:'Ayuda en casa, paso a paso',done:'✅ ¡Hecho! Siguiente',back:'← Atrás',finish:'🎉 ¡Lo hiciste! Estoy orgulloso de ti',again:'↻ Repetir tarea',step:(a,b)=>'Paso '+a+' de '+b,unknown:'Te escucho. Prueba: «OKAPIZO, frase del día», «quiero calma», «mi rutina» o «ayúdame a recoger».',hello:'¡Hola! Soy OKAPIZO, tu amigo. ¿Qué quieres hacer hoy?',phraseAns:'Esta es tu frase del día. Te la leo con cariño.',calm:'Vamos a Calma, paso a paso. Respira conmigo.',sos:'Te llevo a pedir ayuda ahora. Estoy contigo.',crisis:n=>n?('Estoy aquí, '+n+'. Estás a salvo. Vamos a SOS y Calma, paso a paso. Respira conmigo 💛'):'Estoy aquí. Estás a salvo. Vamos a SOS y Calma, paso a paso. Respira conmigo 💛',voice:'Abro Mi voz para que puedas decir lo que necesitas.',routine:'Miramos tu día paso a paso.',learn:'Vamos a aprender jugando, sin prisa.',talk:'Hablemos con pictogramas.',task:n=>'Vamos juntos: '+n+'. Un paso cada vez, sin prisa.',thanks:'De nada, con todo mi cariño. Estoy aquí para ti.',chips:['🆘 OKAPIZO, estoy en crisis, ayuda','💧 Quiero agua','🚽 Quiero ir al baño','OKAPIZO, frase del día','Quiero calma','Mi rutina','Ayúdame a lavarme las manos','Recoger juguetes','Quiero jugar']},
- en:{title:'OKAPIZO at home',sub:n=>n?('Ask me something, '+n+': I listen, answer with my voice and help step by step.'):'Ask me something: I listen, answer with my voice and help step by step.',phrase:'Phrase of the day',listen:'🔊 Listen',like:'💛 I like it',liked:'💛 Saved in your heart',cmdPh:'Say or type: OKAPIZO, help me wash my hands',send:'Ask',mic:'🎙️ Talk to OKAPIZO',listening:'🔴 Listening… say: OKAPIZO, …',noMic:'This browser cannot listen. Type your command, I am here anyway 💛',micError:'I could not hear you. Tap the microphone again or type it 💛',note:'I only listen when you tap the microphone. Your voice is not saved in OKAPIZO; your browser may process it into text.',tasks:'Help at home, step by step',done:'✅ Done! Next',back:'← Back',finish:'🎉 You did it! I am proud of you',again:'↻ Repeat task',step:(a,b)=>'Step '+a+' of '+b,unknown:'I hear you. Try: “OKAPIZO, phrase of the day”, “I want calm”, “my routine” or “help me tidy up”.',hello:'Hello! I am OKAPIZO, your friend. What would you like to do today?',phraseAns:'This is your phrase of the day. I will read it with love.',calm:'Let us go to Calm, step by step. Breathe with me.',sos:'I will take you to ask for help now. I am with you.',crisis:n=>n?('I am here, '+n+'. You are safe. Let us go to SOS and Calm, step by step. Breathe with me 💛'):'I am here. You are safe. Let us go to SOS and Calm, step by step. Breathe with me 💛',voice:'Opening My voice so you can say what you need.',routine:'Let us look at your day step by step.',learn:'Let us learn by playing, no rush.',talk:'Let us talk with pictograms.',task:n=>'Together: '+n+'. One step at a time, no rush.',thanks:'You are welcome, with all my love. I am here for you.',chips:['🆘 OKAPIZO, I am in crisis, help','💧 I want water','🚽 I need the toilet','OKAPIZO, phrase of the day','I want calm','My routine','Help me wash my hands','Tidy up toys','I want to play']},
- pt:{title:'OKAPIZO em casa',sub:n=>n?('Pede-me algo, '+n+': escuto, respondo com voz e ajudo passo a passo.'):'Pede-me algo: escuto, respondo com voz e ajudo passo a passo.',phrase:'Frase do dia',listen:'🔊 Ouvir',like:'💛 Gosto',liked:'💛 Guardada no teu coração',cmdPh:'Diz ou escreve: OKAPIZO, ajuda-me a lavar as mãos',send:'Pedir',mic:'🎙️ Falar com o OKAPIZO',listening:'🔴 A escutar… diz: OKAPIZO, …',noMic:'Este navegador não consegue escutar. Escreve o comando 💛',micError:'Não consegui ouvir. Toca outra vez ou escreve 💛',note:'Só escuto quando tocas no microfone. A tua voz não fica guardada no OKAPIZO.',tasks:'Ajuda em casa, passo a passo',done:'✅ Feito! Seguinte',back:'← Voltar',finish:'🎉 Conseguiste! Estou orgulhoso de ti',again:'↻ Repetir tarefa',step:(a,b)=>'Passo '+a+' de '+b,unknown:'Escuto-te. Tenta: «OKAPIZO, frase do dia», «quero calma» ou «ajuda-me a arrumar».',hello:'Olá! Sou o OKAPIZO, o teu amigo. O que queres fazer hoje?',phraseAns:'Esta é a tua frase do dia.',calm:'Vamos à Calma, passo a passo.',sos:'Levo-te a pedir ajuda agora.',crisis:n=>n?('Estou aqui, '+n+'. Estás a salvo. Vamos ao SOS e à Calma, passo a passo. Respira comigo 💛'):'Estou aqui. Estás a salvo. Vamos ao SOS e à Calma, passo a passo. Respira comigo 💛',voice:'Abro A minha voz.',routine:'Vemos o teu dia passo a passo.',learn:'Vamos aprender a brincar.',talk:'Falemos com pictogramas.',task:n=>'Juntos: '+n+'. Um passo de cada vez.',thanks:'De nada, com carinho.',chips:['🆘 OKAPIZO, estou em crise, ajuda','💧 Quero água','🚽 Quero ir à casa de banho','OKAPIZO, frase do dia','Quero calma','A minha rotina','Ajuda-me a lavar as mãos','Arrumar brinquedos','Quero brincar']},
- fr:{title:'OKAPIZO à la maison',sub:n=>n?('Demande-moi quelque chose, '+n+' : j’écoute, je réponds avec ma voix et j’aide pas à pas.'):'Demande-moi quelque chose : j’écoute et j’aide pas à pas.',phrase:'Phrase du jour',listen:'🔊 Écouter',like:'💛 J’aime',liked:'💛 Gardée dans ton cœur',cmdPh:'Dis ou écris : OKAPIZO, aide-moi à me laver les mains',send:'Demander',mic:'🎙️ Parler à OKAPIZO',listening:'🔴 J’écoute… dis : OKAPIZO, …',noMic:'Ce navigateur ne peut pas écouter. Écris ta demande 💛',micError:'Je n’ai pas entendu. Réessaie ou écris 💛',note:'J’écoute seulement quand tu touches le micro. Ta voix n’est pas gardée dans OKAPIZO.',tasks:'Aide à la maison, pas à pas',done:'✅ Fait ! Suivant',back:'← Retour',finish:'🎉 Tu as réussi ! Je suis fier de toi',again:'↻ Refaire',step:(a,b)=>'Étape '+a+' sur '+b,unknown:'Je t’écoute. Essaie : « OKAPIZO, phrase du jour », « je veux du calme » ou « aide-moi à ranger ».',hello:'Bonjour ! Je suis OKAPIZO, ton ami. Que veux-tu faire aujourd’hui ?',phraseAns:'Voici ta phrase du jour.',calm:'Allons au Calme, pas à pas.',sos:'Je t’emmène demander de l’aide.',crisis:n=>n?('Je suis là, '+n+'. Tu es en sécurité. Allons au SOS et au Calme, pas à pas. Respire avec moi 💛'):'Je suis là. Tu es en sécurité. Allons au SOS et au Calme, pas à pas. Respire avec moi 💛',voice:'J’ouvre Ma voix.',routine:'Regardons ta journée pas à pas.',learn:'Apprenons en jouant.',talk:'Parlons avec des pictogrammes.',task:n=>'Ensemble : '+n+'. Une étape à la fois.',thanks:'Avec plaisir, de tout cœur.',chips:['🆘 OKAPIZO, je suis en crise, aide-moi','💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','OKAPIZO, phrase du jour','Je veux du calme','Ma routine','Aide-moi à me laver les mains','Ranger les jouets','Je veux jouer']},
- it:{title:'OKAPIZO a casa',sub:n=>n?('Chiedimi qualcosa, '+n+': ascolto, rispondo con la voce e aiuto passo dopo passo.'):'Chiedimi qualcosa: ascolto e aiuto passo dopo passo.',phrase:'Frase del giorno',listen:'🔊 Ascolta',like:'💛 Mi piace',liked:'💛 Salvata nel tuo cuore',cmdPh:'Di’ o scrivi: OKAPIZO, aiutami a lavarmi le mani',send:'Chiedi',mic:'🎙️ Parla con OKAPIZO',listening:'🔴 Ti ascolto… di’: OKAPIZO, …',noMic:'Questo browser non può ascoltare. Scrivi il comando 💛',micError:'Non ti ho sentito. Riprova o scrivi 💛',note:'Ascolto solo quando tocchi il microfono. La tua voce non viene salvata in OKAPIZO.',tasks:'Aiuto a casa, passo dopo passo',done:'✅ Fatto! Avanti',back:'← Indietro',finish:'🎉 Ce l’hai fatta! Sono orgoglioso di te',again:'↻ Ripeti',step:(a,b)=>'Passo '+a+' di '+b,unknown:'Ti ascolto. Prova: «OKAPIZO, frase del giorno», «voglio calma» o «aiutami a riordinare».',hello:'Ciao! Sono OKAPIZO, il tuo amico. Cosa vuoi fare oggi?',phraseAns:'Questa è la tua frase del giorno.',calm:'Andiamo in Calma, passo dopo passo.',sos:'Ti porto a chiedere aiuto ora.',crisis:n=>n?('Sono qui, '+n+'. Sei al sicuro. Andiamo a SOS e Calma, passo dopo passo. Respira con me 💛'):'Sono qui. Sei al sicuro. Andiamo a SOS e Calma, passo dopo passo. Respira con me 💛',voice:'Apro La mia voce.',routine:'Guardiamo la tua giornata passo dopo passo.',learn:'Impariamo giocando.',talk:'Parliamo con i pittogrammi.',task:n=>'Insieme: '+n+'. Un passo alla volta.',thanks:'Prego, con affetto.',chips:['🆘 OKAPIZO, sono in crisi, aiuto','💧 Voglio acqua','🚽 Voglio andare in bagno','OKAPIZO, frase del giorno','Voglio calma','La mia routine','Aiutami a lavarmi le mani','Riordinare i giochi','Voglio giocare']}
+ es:{title:'OKAPIZO en casa',sub:n=>n?('Pídeme algo, '+n+': te escucho, te respondo con voz y te ayudo paso a paso.'):'Pídeme algo: te escucho, te respondo con voz y te ayudo paso a paso.',phrase:'Frase del día',listen:'🔊 Escuchar',like:'💛 Me gusta',liked:'💛 Guardada en tu corazón',cmdPh:'Di o escribe: OKAPIZO, ayúdame a lavarme las manos',send:'Pedir',mic:'🎙️ Hablar con OKAPIZO',listening:'🔴 Te escucho… di: OKAPIZO, …',noMic:'Este navegador no puede escuchar. Escríbeme el comando, estoy aquí igual 💛',micError:'No pude escucharte. Toca el micrófono otra vez o escribe el comando 💛',note:'Solo escucho cuando tocas el micrófono. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto.',tasks:'Ayuda en casa, paso a paso',done:'✅ ¡Hecho! Siguiente',back:'← Atrás',finish:'🎉 ¡Lo hiciste! Estoy orgulloso de ti',again:'↻ Repetir tarea',step:(a,b)=>'Paso '+a+' de '+b,unknown:'Te escucho. Prueba: «OKAPIZO, frase del día», «quiero calma», «mi rutina» o «ayúdame a recoger».',hello:'¡Hola! Soy OKAPIZO, tu amigo. ¿Qué quieres hacer hoy?',phraseAns:'Esta es tu frase del día. Te la leo con cariño.',calm:'Vamos a Calma, paso a paso. Respira conmigo.',sos:'Te llevo a pedir ayuda ahora. Estoy contigo.',crisis:n=>n?('Estoy aquí, '+n+'. Estás a salvo. Vamos a SOS y Calma, paso a paso. Respira conmigo 💛'):'Estoy aquí. Estás a salvo. Vamos a SOS y Calma, paso a paso. Respira conmigo 💛',voice:'Abro Mi voz para que puedas decir lo que necesitas.',routine:'Miramos tu día paso a paso.',learn:'Vamos a aprender jugando, sin prisa.',talk:'Hablemos con pictogramas.',task:n=>'Vamos juntos: '+n+'. Un paso cada vez, sin prisa.',thanks:'De nada, con todo mi cariño. Estoy aquí para ti.',chips:['🆘 OKAPIZO, estoy en crisis, ayuda','💧 Quiero agua','🚽 Quiero ir al baño','OKAPIZO, frase del día','Quiero calma','Mi rutina','Ayúdame a lavarme las manos','Recoger juguetes','Quiero jugar','🍎 OKAPIZO, recetas para mi hijo']},
+ en:{title:'OKAPIZO at home',sub:n=>n?('Ask me something, '+n+': I listen, answer with my voice and help step by step.'):'Ask me something: I listen, answer with my voice and help step by step.',phrase:'Phrase of the day',listen:'🔊 Listen',like:'💛 I like it',liked:'💛 Saved in your heart',cmdPh:'Say or type: OKAPIZO, help me wash my hands',send:'Ask',mic:'🎙️ Talk to OKAPIZO',listening:'🔴 Listening… say: OKAPIZO, …',noMic:'This browser cannot listen. Type your command, I am here anyway 💛',micError:'I could not hear you. Tap the microphone again or type it 💛',note:'I only listen when you tap the microphone. Your voice is not saved in OKAPIZO; your browser may process it into text.',tasks:'Help at home, step by step',done:'✅ Done! Next',back:'← Back',finish:'🎉 You did it! I am proud of you',again:'↻ Repeat task',step:(a,b)=>'Step '+a+' of '+b,unknown:'I hear you. Try: “OKAPIZO, phrase of the day”, “I want calm”, “my routine” or “help me tidy up”.',hello:'Hello! I am OKAPIZO, your friend. What would you like to do today?',phraseAns:'This is your phrase of the day. I will read it with love.',calm:'Let us go to Calm, step by step. Breathe with me.',sos:'I will take you to ask for help now. I am with you.',crisis:n=>n?('I am here, '+n+'. You are safe. Let us go to SOS and Calm, step by step. Breathe with me 💛'):'I am here. You are safe. Let us go to SOS and Calm, step by step. Breathe with me 💛',voice:'Opening My voice so you can say what you need.',routine:'Let us look at your day step by step.',learn:'Let us learn by playing, no rush.',talk:'Let us talk with pictograms.',task:n=>'Together: '+n+'. One step at a time, no rush.',thanks:'You are welcome, with all my love. I am here for you.',chips:['🆘 OKAPIZO, I am in crisis, help','💧 I want water','🚽 I need the toilet','OKAPIZO, phrase of the day','I want calm','My routine','Help me wash my hands','Tidy up toys','I want to play','🍎 OKAPIZO, recipes for my child']},
+ pt:{title:'OKAPIZO em casa',sub:n=>n?('Pede-me algo, '+n+': escuto, respondo com voz e ajudo passo a passo.'):'Pede-me algo: escuto, respondo com voz e ajudo passo a passo.',phrase:'Frase do dia',listen:'🔊 Ouvir',like:'💛 Gosto',liked:'💛 Guardada no teu coração',cmdPh:'Diz ou escreve: OKAPIZO, ajuda-me a lavar as mãos',send:'Pedir',mic:'🎙️ Falar com o OKAPIZO',listening:'🔴 A escutar… diz: OKAPIZO, …',noMic:'Este navegador não consegue escutar. Escreve o comando 💛',micError:'Não consegui ouvir. Toca outra vez ou escreve 💛',note:'Só escuto quando tocas no microfone. A tua voz não fica guardada no OKAPIZO.',tasks:'Ajuda em casa, passo a passo',done:'✅ Feito! Seguinte',back:'← Voltar',finish:'🎉 Conseguiste! Estou orgulhoso de ti',again:'↻ Repetir tarefa',step:(a,b)=>'Passo '+a+' de '+b,unknown:'Escuto-te. Tenta: «OKAPIZO, frase do dia», «quero calma» ou «ajuda-me a arrumar».',hello:'Olá! Sou o OKAPIZO, o teu amigo. O que queres fazer hoje?',phraseAns:'Esta é a tua frase do dia.',calm:'Vamos à Calma, passo a passo.',sos:'Levo-te a pedir ajuda agora.',crisis:n=>n?('Estou aqui, '+n+'. Estás a salvo. Vamos ao SOS e à Calma, passo a passo. Respira comigo 💛'):'Estou aqui. Estás a salvo. Vamos ao SOS e à Calma, passo a passo. Respira comigo 💛',voice:'Abro A minha voz.',routine:'Vemos o teu dia passo a passo.',learn:'Vamos aprender a brincar.',talk:'Falemos com pictogramas.',task:n=>'Juntos: '+n+'. Um passo de cada vez.',thanks:'De nada, com carinho.',chips:['🆘 OKAPIZO, estou em crise, ajuda','💧 Quero água','🚽 Quero ir à casa de banho','OKAPIZO, frase do dia','Quero calma','A minha rotina','Ajuda-me a lavar as mãos','Arrumar brinquedos','Quero brincar','🍎 OKAPIZO, receitas para o meu filho']},
+ fr:{title:'OKAPIZO à la maison',sub:n=>n?('Demande-moi quelque chose, '+n+' : j’écoute, je réponds avec ma voix et j’aide pas à pas.'):'Demande-moi quelque chose : j’écoute et j’aide pas à pas.',phrase:'Phrase du jour',listen:'🔊 Écouter',like:'💛 J’aime',liked:'💛 Gardée dans ton cœur',cmdPh:'Dis ou écris : OKAPIZO, aide-moi à me laver les mains',send:'Demander',mic:'🎙️ Parler à OKAPIZO',listening:'🔴 J’écoute… dis : OKAPIZO, …',noMic:'Ce navigateur ne peut pas écouter. Écris ta demande 💛',micError:'Je n’ai pas entendu. Réessaie ou écris 💛',note:'J’écoute seulement quand tu touches le micro. Ta voix n’est pas gardée dans OKAPIZO.',tasks:'Aide à la maison, pas à pas',done:'✅ Fait ! Suivant',back:'← Retour',finish:'🎉 Tu as réussi ! Je suis fier de toi',again:'↻ Refaire',step:(a,b)=>'Étape '+a+' sur '+b,unknown:'Je t’écoute. Essaie : « OKAPIZO, phrase du jour », « je veux du calme » ou « aide-moi à ranger ».',hello:'Bonjour ! Je suis OKAPIZO, ton ami. Que veux-tu faire aujourd’hui ?',phraseAns:'Voici ta phrase du jour.',calm:'Allons au Calme, pas à pas.',sos:'Je t’emmène demander de l’aide.',crisis:n=>n?('Je suis là, '+n+'. Tu es en sécurité. Allons au SOS et au Calme, pas à pas. Respire avec moi 💛'):'Je suis là. Tu es en sécurité. Allons au SOS et au Calme, pas à pas. Respire avec moi 💛',voice:'J’ouvre Ma voix.',routine:'Regardons ta journée pas à pas.',learn:'Apprenons en jouant.',talk:'Parlons avec des pictogrammes.',task:n=>'Ensemble : '+n+'. Une étape à la fois.',thanks:'Avec plaisir, de tout cœur.',chips:['🆘 OKAPIZO, je suis en crise, aide-moi','💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','OKAPIZO, phrase du jour','Je veux du calme','Ma routine','Aide-moi à me laver les mains','Ranger les jouets','Je veux jouer','🍎 OKAPIZO, des recettes pour mon enfant']},
+ it:{title:'OKAPIZO a casa',sub:n=>n?('Chiedimi qualcosa, '+n+': ascolto, rispondo con la voce e aiuto passo dopo passo.'):'Chiedimi qualcosa: ascolto e aiuto passo dopo passo.',phrase:'Frase del giorno',listen:'🔊 Ascolta',like:'💛 Mi piace',liked:'💛 Salvata nel tuo cuore',cmdPh:'Di’ o scrivi: OKAPIZO, aiutami a lavarmi le mani',send:'Chiedi',mic:'🎙️ Parla con OKAPIZO',listening:'🔴 Ti ascolto… di’: OKAPIZO, …',noMic:'Questo browser non può ascoltare. Scrivi il comando 💛',micError:'Non ti ho sentito. Riprova o scrivi 💛',note:'Ascolto solo quando tocchi il microfono. La tua voce non viene salvata in OKAPIZO.',tasks:'Aiuto a casa, passo dopo passo',done:'✅ Fatto! Avanti',back:'← Indietro',finish:'🎉 Ce l’hai fatta! Sono orgoglioso di te',again:'↻ Ripeti',step:(a,b)=>'Passo '+a+' di '+b,unknown:'Ti ascolto. Prova: «OKAPIZO, frase del giorno», «voglio calma» o «aiutami a riordinare».',hello:'Ciao! Sono OKAPIZO, il tuo amico. Cosa vuoi fare oggi?',phraseAns:'Questa è la tua frase del giorno.',calm:'Andiamo in Calma, passo dopo passo.',sos:'Ti porto a chiedere aiuto ora.',crisis:n=>n?('Sono qui, '+n+'. Sei al sicuro. Andiamo a SOS e Calma, passo dopo passo. Respira con me 💛'):'Sono qui. Sei al sicuro. Andiamo a SOS e Calma, passo dopo passo. Respira con me 💛',voice:'Apro La mia voce.',routine:'Guardiamo la tua giornata passo dopo passo.',learn:'Impariamo giocando.',talk:'Parliamo con i pittogrammi.',task:n=>'Insieme: '+n+'. Un passo alla volta.',thanks:'Prego, con affetto.',chips:['🆘 OKAPIZO, sono in crisi, aiuto','💧 Voglio acqua','🚽 Voglio andare in bagno','OKAPIZO, frase del giorno','Voglio calma','La mia routine','Aiutami a lavarmi le mani','Riordinare i giochi','Voglio giocare','🍎 OKAPIZO, ricette per mio figlio']}
 };
 const HOME_TASKS=[
  {id:'agua',emo:'💧',say:6,keys:['agua','water','sed','thirsty','sede','soif','sete','beber','drink','eau','acqua','bere','boire'],name:{es:'Quiero agua',en:'I want water',pt:'Quero água',fr:'Je veux de l’eau',it:'Voglio acqua'},steps:{es:['Vamos a por agua 💧','Elige tu vaso 🥛','Sirve despacio, con ayuda si la necesitas','Bebe a sorbitos, sin prisa 🌿'],en:['Let us get water 💧','Choose your cup 🥛','Pour slowly, with help if you need it','Drink in small sips, no rush 🌿'],pt:['Vamos buscar água 💧','Escolhe o teu copo 🥛','Serve devagar, com ajuda se precisares','Bebe aos golinhos, sem pressa 🌿'],fr:['Allons chercher de l’eau 💧','Choisis ton verre 🥛','Verse doucement, avec aide si besoin','Bois à petites gorgées, sans hâte 🌿'],it:['Andiamo a prendere l’acqua 💧','Scegli il tuo bicchiere 🥛','Versa piano, con aiuto se serve','Bevi a piccoli sorsi, senza fretta 🌿']}},
@@ -3717,6 +3739,7 @@ function homeHelpHTML(){
     +'<button type="button" class="cmdmic" id="cmdMic" aria-pressed="false">'+esc(q.mic)+'</button>'
     +'<div class="cmdchips">'+q.chips.map(c=>'<button type="button" data-cmd="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
     +'<div class="cmdanswer'+(homeAnswer?' show':'')+'" id="cmdAnswer" aria-live="polite">'+esc(homeAnswer)+'</div>'
+    +recipeCardHTML()
     +solveHTML()
     +'<p class="homenote">'+esc(q.note)+'</p>'
     +'<h3 style="margin:16px 0 0;color:#0b1f33">🧸 '+esc(q.tasks)+'</h3>'
@@ -3753,6 +3776,8 @@ function runCommand(raw){
     playGreeting(null,['calma',0,homeAnswer]);
     return;
   }
+  if(recipeFollowCommand(raw)) return;
+  if(recipeCommand(raw)) return;
   const task=HOME_TASKS.find(x=>x.keys.some(k=>txt.includes(normTxt(k))));
   if(task){ homeTask=task.id; homeAnswer=q.task(task.name[L()]||task.name.es); learnEvent('cats','routine'); render();
     setTimeout(()=>{ const b=document.getElementById('taskBox'); if(b)b.scrollIntoView({block:'center',behavior:'smooth'}); if(task.say!=null)speakMivozClip(task.say); else speakClip('extra',5,homeAnswer); },60); return; }
@@ -3769,6 +3794,7 @@ function runCommand(raw){
 }
 function bindHomeHelp(main){
   bindSolve(main);
+  bindRecipeCard(main);
   const q=hht();
   const listen=document.getElementById('homePhraseListen');
   if(listen)listen.addEventListener('click',()=>speakClip('frase',phraseIndex(),phraseOfDay()));
@@ -3816,8 +3842,8 @@ function bindHomeHelp(main){
    con la app cerrada o en segundo plano: eso se dice en pantalla, sin
    prometerlo. Nada de lo oido se guarda. */
 const ASST_T={
- es:{fab:'Habla con OKAPIZO',strip:'🎙️ Habla con OKAPIZO',stripSub:'Tócame y dime: «OKAPIZO, quiero agua», «quiero calma» o «estoy en crisis, ayuda».',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, quiero agua» · «quiero ir al baño» · «frase del día» · «estoy en crisis, ayuda»',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'O escribe: OKAPIZO, quiero agua',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
- en:{fab:'Talk to OKAPIZO',strip:'🎙️ Talk to OKAPIZO',stripSub:'Tap me and say: “OKAPIZO, I want water”, “I want calm” or “I am in crisis, help”.',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, I want water” · “I need the toilet” · “phrase of the day” · “I am in crisis, help”',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
+ es:{fab:'Habla con OKAPIZO',strip:'🎙️ Habla con OKAPIZO',stripSub:'Tócame y dime: «OKAPIZO, quiero agua», «quiero calma» o «estoy en crisis, ayuda».',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, recetas para mi hijo» · «quiero agua» · «quiero ir al baño» · «estoy en crisis, ayuda»',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'O escribe: OKAPIZO, quiero agua',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
+ en:{fab:'Talk to OKAPIZO',strip:'🎙️ Talk to OKAPIZO',stripSub:'Tap me and say: “OKAPIZO, I want water”, “I want calm” or “I am in crisis, help”.',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, recipes for my child” · “I want water” · “I need the toilet” · “I am in crisis, help”',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
  pt:{fab:'Fala com o OKAPIZO',strip:'🎙️ Fala com o OKAPIZO',stripSub:'Toca em mim e diz: «OKAPIZO, quero água», «quero calma» ou «estou em crise, ajuda».',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia»',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
  fr:{fab:'Parle à OKAPIZO',strip:'🎙️ Parle à OKAPIZO',stripSub:'Touche-moi et dis : « OKAPIZO, je veux de l’eau », « je veux du calme » ou « je suis en crise, aide-moi ».',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour »',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
  it:{fab:'Parla con OKAPIZO',strip:'🎙️ Parla con OKAPIZO',stripSub:'Toccami e di’: «OKAPIZO, voglio acqua», «voglio calma» o «sono in crisi, aiuto».',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno»',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
@@ -4200,6 +4226,186 @@ function solveCommand(raw){
   return true;
 }
 
+
+/* ===== OKAPIZO recetas para mi hijo: IA familiar en el dispositivo =====
+   El padre llama a OKAPIZO y pide recetas; OKAPIZO responde por su nombre,
+   sugiere una receta de Comer con calma segun el perfil sensorial, las
+   comidas seguras/probadas/rechazadas y la textura que mejor acepta, explica
+   por que puede encajar, su textura y su aporte nutritivo, y sigue la
+   conversacion (otra idea, mas facil, otra textura, le gusto / lo probo /
+   no le gusto, y aprende en el registro). Todo se calcula en este
+   dispositivo: ningun dato sale a ningun servidor. Sin promesas medicas:
+   plato seguro siempre presente, sin obligar, y alergias segun su pediatra. */
+const RECIPE_AI_T={
+ es:{ask:'🎙️ OKAPIZO, recetas para mi hijo',title:'🍎 OKAPIZO te sugiere una receta',child:'tu hijo',hello:n=>n?('Claro, '+n+'. '):'Claro. ',what:(c,r)=>'Para '+c+', ¿qué tal si haces '+r+'?',like:'Creo que puede gustarle',whyBest:t=>'porque su textura es '+t+', la que mejor acepta según vuestro registro',whySafe:s=>'porque lleva '+s+', que ya tiene entre sus comidas seguras',whySens:'porque es una opción previsible, de un solo cambio pequeño, y eso suele dar seguridad',whyNew:'empiezo por una opción tranquila porque aún estoy conociéndole; si me dices si le gustó, aprendo para la próxima',tex:'Textura',level:'Nivel',time:'Tiempo',nutri:'Es nutritivo',serve:'Sírvelo al lado de su plato seguro, sin obligar a probarlo: mirar, oler o tocar ya es un paso 💛',allergy:'⚠️ Revisa los ingredientes y etiquetas: con alergias manda siempre su pediatra.',next:'¿Quieres otra idea, una más fácil o de otra textura?',another:'🔁 Otra idea',easier:'🌱 Más fácil',otherTex:'🧩 Otra textura',full:'📖 Ver en Comer con calma',liked:'💛 Le gustó',tried:'👀 Lo probó',disliked:'🙈 No le gustó',thanksOk:'¡Qué alegría! Lo guardo entre sus comidas seguras y lo tendré en cuenta la próxima vez 💛',thanksTried:'¡Bravo por probarlo! Lo anoto y la próxima vez buscaré algo parecido, sin prisa 💛',thanksNo:'Gracias por decírmelo. Lo anoto como rechazado hoy y la próxima vez evitaré esa textura 💛',none:'Ahora mismo no me queda otra receta distinta con lo que me pides. Prueba «otra textura» o mira todas en Comer con calma 💛',ing:'Ingredientes',how:'Cómo se hace',swap:'Sustituciones',learned:'Sugerencia calculada en este dispositivo con su perfil y vuestro registro. Nada sale de aquí.'},
+ en:{ask:'🎙️ OKAPIZO, recipes for my child',title:'🍎 OKAPIZO suggests a recipe',child:'your child',hello:n=>n?('Of course, '+n+'. '):'Of course. ',what:(c,r)=>'For '+c+', how about making '+r+'?',like:'I think they may like it',whyBest:t=>'because its texture is '+t+', the one they accept best in your log',whySafe:s=>'because it includes '+s+', already among their safe foods',whySens:'because it is predictable, one small change, and that usually feels safe',whyNew:'I start with a calm option because I am still getting to know them; tell me if they liked it and I learn for next time',tex:'Texture',level:'Level',time:'Time',nutri:'It is nourishing',serve:'Serve it beside their safe plate, with no obligation to taste: looking, smelling or touching is already a step 💛',allergy:'⚠️ Check ingredients and labels: with allergies, their pediatrician always comes first.',next:'Would you like another idea, an easier one, or a different texture?',another:'🔁 Another idea',easier:'🌱 Easier',otherTex:'🧩 Different texture',full:'📖 See in Calm Eating',liked:'💛 They liked it',tried:'👀 They tried it',disliked:'🙈 They did not like it',thanksOk:'How lovely! I save it among their safe foods and will remember next time 💛',thanksTried:'Well done for trying! I note it and next time I will look for something similar, no hurry 💛',thanksNo:'Thank you for telling me. I note it as refused today and will avoid that texture next time 💛',none:'I have no different recipe left with those wishes right now. Try “different texture” or see them all in Calm Eating 💛',ing:'Ingredients',how:'How to make it',swap:'Swaps',learned:'Suggestion worked out on this device from their profile and your log. Nothing leaves here.'},
+ pt:{ask:'🎙️ OKAPIZO, receitas para o meu filho',title:'🍎 O OKAPIZO sugere uma receita',child:'o teu filho',hello:n=>n?('Claro, '+n+'. '):'Claro. ',what:(c,r)=>'Para '+c+', que tal fazeres '+r+'?',like:'Acho que pode gostar',whyBest:t=>'porque a textura é '+t+', a que melhor aceita no vosso registo',whySafe:s=>'porque leva '+s+', que já está nas comidas seguras dele',whySens:'porque é previsível, uma só mudança pequena, e isso costuma dar segurança',whyNew:'começo por uma opção tranquila porque ainda estou a conhecê-lo; diz-me se gostou e aprendo para a próxima',tex:'Textura',level:'Nível',time:'Tempo',nutri:'É nutritivo',serve:'Serve ao lado do prato seguro, sem obrigação de provar: olhar, cheirar ou tocar já é um passo 💛',allergy:'⚠️ Verifica ingredientes e rótulos: com alergias manda sempre o pediatra.',next:'Queres outra ideia, uma mais fácil ou de outra textura?',another:'🔁 Outra ideia',easier:'🌱 Mais fácil',otherTex:'🧩 Outra textura',full:'📖 Ver em Comer com calma',liked:'💛 Gostou',tried:'👀 Provou',disliked:'🙈 Não gostou',thanksOk:'Que alegria! Guardo nas comidas seguras e lembro-me na próxima vez 💛',thanksTried:'Bravo por provar! Anoto e da próxima procuro algo parecido, sem pressa 💛',thanksNo:'Obrigado por dizeres. Anoto como recusado hoje e evito essa textura da próxima 💛',none:'Agora não me resta outra receita diferente com esse pedido. Tenta «outra textura» ou vê todas em Comer com calma 💛',ing:'Ingredientes',how:'Como se faz',swap:'Substituições',learned:'Sugestão calculada neste dispositivo com o perfil e o vosso registo. Nada sai daqui.'},
+ fr:{ask:'🎙️ OKAPIZO, des recettes pour mon enfant',title:'🍎 OKAPIZO te propose une recette',child:'ton enfant',hello:n=>n?('Bien sûr, '+n+'. '):'Bien sûr. ',what:(c,r)=>'Pour '+c+', et si tu faisais '+r+' ?',like:'Je crois que ça peut lui plaire',whyBest:t=>'parce que sa texture est '+t+', celle qu’il accepte le mieux dans votre journal',whySafe:s=>'parce qu’il y a '+s+', déjà parmi ses aliments sûrs',whySens:'parce que c’est prévisible, un seul petit changement, et ça rassure souvent',whyNew:'je commence par une option tranquille car je suis encore en train de le connaître ; dis-moi s’il a aimé et j’apprends pour la prochaine fois',tex:'Texture',level:'Niveau',time:'Temps',nutri:'C’est nourrissant',serve:'Sers-le à côté de son assiette sûre, sans obligation de goûter : regarder, sentir ou toucher est déjà un pas 💛',allergy:'⚠️ Vérifie ingrédients et étiquettes : avec les allergies, son pédiatre décide toujours.',next:'Tu veux une autre idée, une plus facile ou une autre texture ?',another:'🔁 Autre idée',easier:'🌱 Plus facile',otherTex:'🧩 Autre texture',full:'📖 Voir dans Manger calmement',liked:'💛 Il a aimé',tried:'👀 Il a goûté',disliked:'🙈 Il n’a pas aimé',thanksOk:'Quelle joie ! Je le garde parmi ses aliments sûrs et je m’en souviendrai 💛',thanksTried:'Bravo d’avoir goûté ! Je le note et la prochaine fois je chercherai quelque chose de semblable, sans hâte 💛',thanksNo:'Merci de me le dire. Je le note comme refusé aujourd’hui et j’éviterai cette texture la prochaine fois 💛',none:'Je n’ai plus d’autre recette différente avec cette demande. Essaie « autre texture » ou vois-les toutes dans Manger calmement 💛',ing:'Ingrédients',how:'Préparation',swap:'Remplacements',learned:'Suggestion calculée sur cet appareil avec son profil et votre journal. Rien ne sort d’ici.'},
+ it:{ask:'🎙️ OKAPIZO, ricette per mio figlio',title:'🍎 OKAPIZO ti suggerisce una ricetta',child:'tuo figlio',hello:n=>n?('Certo, '+n+'. '):'Certo. ',what:(c,r)=>'Per '+c+', che ne dici di fare '+r+'?',like:'Credo che possa piacergli',whyBest:t=>'perché la consistenza è '+t+', quella che accetta meglio nel vostro registro',whySafe:s=>'perché contiene '+s+', già tra i suoi cibi sicuri',whySens:'perché è prevedibile, un solo piccolo cambiamento, e questo di solito dà sicurezza',whyNew:'inizio con un’opzione tranquilla perché lo sto ancora conoscendo; dimmi se gli è piaciuta e imparo per la prossima volta',tex:'Consistenza',level:'Livello',time:'Tempo',nutri:'È nutriente',serve:'Servilo accanto al suo piatto sicuro, senza obbligo di assaggiare: guardare, annusare o toccare è già un passo 💛',allergy:'⚠️ Controlla ingredienti ed etichette: con le allergie decide sempre il pediatra.',next:'Vuoi un’altra idea, una più facile o un’altra consistenza?',another:'🔁 Altra idea',easier:'🌱 Più facile',otherTex:'🧩 Altra consistenza',full:'📖 Vedi in Mangiare con calma',liked:'💛 Gli è piaciuta',tried:'👀 L’ha assaggiata',disliked:'🙈 Non gli è piaciuta',thanksOk:'Che gioia! La salvo tra i suoi cibi sicuri e la ricorderò la prossima volta 💛',thanksTried:'Bravo per aver assaggiato! Lo annoto e la prossima volta cercherò qualcosa di simile, senza fretta 💛',thanksNo:'Grazie per avermelo detto. Lo annoto come rifiutato oggi ed eviterò quella consistenza la prossima volta 💛',none:'Ora non mi resta un’altra ricetta diversa con questa richiesta. Prova «altra consistenza» o vedile tutte in Mangiare con calma 💛',ing:'Ingredienti',how:'Come si fa',swap:'Sostituzioni',learned:'Suggerimento calcolato su questo dispositivo con il suo profilo e il vostro registro. Nulla esce da qui.'}};
+const RECIPE_NUTRI={
+ es:['la manzana aporta fibra y vitamina C','la zanahoria aporta fibra y betacaroteno (vitamina A) y el dip suma proteína y calcio si es yogur o queso','el plátano y la avena dan energía y fibra, y el huevo suma proteína','la fruta aporta vitaminas y fibra, y el yogur o la leche suman proteína y calcio','el queso aporta proteína y calcio para huesos y dientes','el pollo aporta proteína para crecer y tener fuerza','el yogur aporta proteína y calcio, y la fruta vitaminas y fibra','mezcla un alimento seguro con mini porciones nuevas para ampliar sin perder nutrientes','la pasta da energía y la salsa suave suma verdura o el calcio del queso'],
+ en:['apple brings fiber and vitamin C','carrot brings fiber and beta-carotene (vitamin A), and the dip adds protein and calcium if yogurt or cheese','banana and oats give energy and fiber, and egg adds protein','fruit brings vitamins and fiber, and yogurt or milk add protein and calcium','cheese brings protein and calcium for bones and teeth','chicken brings protein to grow and be strong','yogurt brings protein and calcium, and fruit vitamins and fiber','it mixes a safe food with mini new portions to widen eating without losing nourishment','pasta gives energy and the mild sauce adds vegetables or cheese calcium'],
+ pt:['a maçã traz fibra e vitamina C','a cenoura traz fibra e betacaroteno (vitamina A) e o molho soma proteína e cálcio se for iogurte ou queijo','a banana e a aveia dão energia e fibra, e o ovo soma proteína','a fruta traz vitaminas e fibra, e o iogurte ou o leite somam proteína e cálcio','o queijo traz proteína e cálcio para ossos e dentes','o frango traz proteína para crescer e ter força','o iogurte traz proteína e cálcio, e a fruta vitaminas e fibra','mistura um alimento seguro com mini porções novas para alargar sem perder nutrientes','a massa dá energia e o molho suave soma legumes ou o cálcio do queijo'],
+ fr:['la pomme apporte fibres et vitamine C','la carotte apporte fibres et bêta-carotène (vitamine A), et la sauce ajoute protéines et calcium si yaourt ou fromage','banane et avoine donnent énergie et fibres, et l’œuf ajoute des protéines','le fruit apporte vitamines et fibres, et yaourt ou lait ajoutent protéines et calcium','le fromage apporte protéines et calcium pour os et dents','le poulet apporte des protéines pour grandir et être fort','le yaourt apporte protéines et calcium, et le fruit vitamines et fibres','il mélange un aliment sûr et des mini-portions nouvelles pour élargir sans perdre de nutriments','les pâtes donnent de l’énergie et la sauce douce ajoute légumes ou calcium du fromage'],
+ it:['la mela porta fibra e vitamina C','la carota porta fibra e betacarotene (vitamina A) e la salsa aggiunge proteine e calcio se yogurt o formaggio','banana e avena danno energia e fibra, e l’uovo aggiunge proteine','la frutta porta vitamine e fibra, e yogurt o latte aggiungono proteine e calcio','il formaggio porta proteine e calcio per ossa e denti','il pollo porta proteine per crescere ed essere forte','lo yogurt porta proteine e calcio, e la frutta vitamine e fibra','mescola un cibo sicuro con mini porzioni nuove per allargare senza perdere nutrienti','la pasta dà energia e la salsa delicata aggiunge verdura o il calcio del formaggio']};
+let recipeChat=null;
+function recipet(){ return RECIPE_AI_T[L()]||RECIPE_AI_T.es; }
+function recipeParentName(){ return (regName()||(S.profile&&S.profile.name)||'').trim(); }
+function recipeChildName(){ return ((S.profile&&S.profile.childName)||'').trim()||recipet().child; }
+function recipeTokens(s){ return normTxt(s).split(' ').filter(w=>w.length>3&&!SOLVE_STOP[w]); }
+function recipeSensory(){
+  const profs=Array.isArray(S.sensoryProfiles)?S.sensoryProfiles:[];
+  const prof=profs.length?profs[profs.length-1]:null;
+  if(!prof||!Array.isArray(prof.bySense)) return {};
+  const out={};
+  [2,3,4].forEach(si=>{ if(prof.bySense[si]) out[si]=sensLabel(prof.bySense[si]); });
+  return out;
+}
+function recipeAvoidTokens(txt){
+  const out=[];
+  const m=txt.match(/\b(?:sin|no|without|sem|sans|senza)\s+([a-z ]{3,30})/);
+  if(m) recipeTokens(m[1]).forEach(w=>out.push(w));
+  const allergens={huevo:['huevo','egg','ovo','oeuf','uovo'],leche:['leche','milk','leite','lait','latte','yogur','yogurt','iogurte','yaourt','queso','cheese','queijo','fromage','formaggio'],gluten:['gluten','pan','bread','pao','pain','pane','pasta','avena','oats','aveia','avoine','avena'],frutos:['nueces','nuts','nozes','noix','noci','cacahuete','peanut','amendoim','arachide','arachidi']};
+  Object.keys(allergens).forEach(k=>{ if(allergens[k].some(w=>txt.includes(' '+w))&&/\b(sin|without|sem|sans|senza|alerg)/.test(txt)) allergens[k].forEach(w=>out.push(w)); });
+  return out;
+}
+function recipeScore(idx,opts){
+  opts=opts||{};
+  const r=RECIPES[idx], d=r[4][L()]||r[4].es, data=needsData(), sens=recipeSensory();
+  const hay=' '+normTxt(d[0]+' '+d[1]+' '+d[3])+' ';
+  let score=[34,24,10][r[2]]||10;
+  const st=(data.texStats||{})[r[1]]||{ok:0,tried:0,no:0};
+  score+=st.ok*14+st.tried*6-st.no*22;
+  if(data.bestTexture&&r[1]===data.bestTexture)score+=46;
+  if(data.hardTexture&&r[1]===data.hardTexture)score-=64;
+  let safeHit='';
+  (data.safe||[]).forEach(name=>{ recipeTokens(name).forEach(w=>{ if(hay.includes(' '+w)){ score+=16; if(!safeHit)safeHit=name; } }); });
+  (data.no||[]).forEach(name=>{ recipeTokens(name).forEach(w=>{ if(hay.includes(' '+w))score-=42; }); });
+  const taste=sens[3], smell=sens[4], touch=sens[2];
+  if(taste==='avoider'||taste==='sensitive'||smell==='avoider'||smell==='sensitive'){ score+=(r[2]===0?18:(r[2]===1?10:-16)); if(r[1]==='crujiente'||r[1]==='suave')score+=8; }
+  if(taste==='seeker'){ score+=(r[2]===2?14:4); if(r[1]==='crujiente')score+=8; }
+  if(touch==='avoider'||touch==='sensitive'){ if(r[1]==='cremoso')score-=10; if(r[1]==='crujiente')score+=6; }
+  if(opts.easier)score+=(r[2]===0?34:(r[2]===1?12:-24));
+  if(opts.texture)score+=(r[1]===opts.texture?60:-30);
+  if(opts.query){ recipeTokens(opts.query).forEach(w=>{ if(hay.includes(' '+w))score+=18; }); }
+  (opts.avoid||[]).forEach(w=>{ if(hay.includes(' '+w))score-=200; });
+  if((opts.exclude||[]).includes(idx))score-=500;
+  if(opts.excludeTexture&&r[1]===opts.excludeTexture)score-=500;
+  return {idx:idx,score:score,safeHit:safeHit};
+}
+function recipePick(opts){
+  const ranked=RECIPES.map((r,i)=>recipeScore(i,opts)).sort((a,b)=>b.score-a.score);
+  return ranked.length&&ranked[0].score>-400?ranked[0]:null;
+}
+function recipeWhy(pick){
+  const q=recipet(), r=RECIPES[pick.idx], data=needsData(), sens=recipeSensory();
+  if(data.bestTexture&&r[1]===data.bestTexture)return q.whyBest(foodt().textures[r[1]]||r[1]);
+  if(pick.safeHit)return q.whySafe(pick.safeHit);
+  if(['avoider','sensitive'].includes(sens[3])||['avoider','sensitive'].includes(sens[4]))return q.whySens;
+  return q.whyNew;
+}
+function recipeAnswer(pick){
+  const q=recipet(), r=RECIPES[pick.idx], d=r[4][L()]||r[4].es;
+  const tex=foodt().textures[r[1]]||r[1], level=foodt().levels[r[2]];
+  return q.hello(recipeParentName())+q.what(recipeChildName(),d[0].toLowerCase())+' '+q.like+' '+recipeWhy(pick)+'. '
+    +q.tex+': '+tex+' · '+q.level+': '+level+' · '+q.time+': '+r[3]+'. '
+    +q.nutri+': '+(RECIPE_NUTRI[L()]||RECIPE_NUTRI.es)[pick.idx]+'. '+q.serve+' '+q.next;
+}
+function speakDynamic(text){
+  const clean=String(text||'').replace(/\s+/g,' ').trim();
+  if(!clean)return;
+  if(!speakWarmText(clean, greetVoice())) speakClip('comida',14,clean);
+}
+function recipeShow(opts){
+  opts=opts||{};
+  const pick=recipePick(opts);
+  if(!pick){ homeAnswer=recipet().none; render(); speakDynamic(homeAnswer); return true; }
+  recipeChat={idx:pick.idx,exclude:(opts.exclude||[]).slice(),avoid:(opts.avoid||[]).slice()};
+  homeAnswer=recipeAnswer(pick);
+  learnEvent('cats','food');
+  if(typeof page!=='undefined'&&page!=='inicio')go('inicio'); else render();
+  setTimeout(()=>{ const box=document.getElementById('recipeCard'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); },80);
+  speakDynamic(homeAnswer);
+  return true;
+}
+function recipeCommand(raw){
+  const txt=normTxt(raw);
+  const wants=/\b(receta|recetas|recipe|recipes|receita|receitas|recette|recettes|ricetta|ricette)\b/.test(txt)
+    ||/\b(merienda|meriendas|snack|snacks|lanche|lanches|gouter|gouters|merenda|merende)\b/.test(txt)
+    ||/(que (le )?(hago|cocino|preparo|doy).*(comer|cenar|desayunar)|ideas? (de )?(comida|cena|desayuno)|que puede comer|what (can|should).*(eat|cook|make)|meal ideas|food ideas|o que (faco|cozinho|preparo)|que (faire|cuisiner|preparer).*(manger)|cosa (faccio|cucino|preparo).*(mangiare))/.test(txt);
+  if(!wants)return false;
+  const texMap={crujiente:['crujiente','crunchy','crocante','croquant','croccante'],suave:['suave','blando','soft','mole','mou','morbido'],cremoso:['cremoso','creamy','cremoso','cremeux','cremoso'],liquido:['liquido','batido','smoothie','para beber','a boire','da bere'],frio:['frio','helado','cold','gelado','froid','freddo','ghiacciolo']};
+  let texture=null;
+  Object.keys(texMap).forEach(k=>{ if(texMap[k].some(w=>txt.includes(w)))texture=k; });
+  return recipeShow({texture:texture,avoid:recipeAvoidTokens(txt),query:txt});
+}
+function recipeFeedback(status){
+  if(!recipeChat)return false;
+  const q=recipet(), r=RECIPES[recipeChat.idx], d=r[4][L()]||r[4].es;
+  if(!Array.isArray(S.foodLog))S.foodLog=[];
+  S.foodLog.push({date:new Date().toLocaleString(),name:d[0],status:status,texture:r[1],note:'OKAPIZO recetas'});
+  save();
+  homeAnswer=status==='ok'?q.thanksOk:(status==='tried'?q.thanksTried:q.thanksNo);
+  render();
+  setTimeout(()=>{ const box=document.getElementById('recipeCard'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); },80);
+  speakDynamic(homeAnswer);
+  return true;
+}
+function recipeFollowCommand(raw){
+  if(!recipeChat)return false;
+  const txt=normTxt(raw).replace(/\bokapizo\b/g,' ').trim();
+  if(/(no le gusto|no le ha gustado|lo rechazo|did not like|didnt like|nao gostou|recusou|n a pas aime|a refuse|non gli e piaciuta|ha rifiutato)/.test(txt))return recipeFeedback('no');
+  if(/(le gusto|le ha gustado|le encanto|liked it|loved it|gostou|adorou|a aime|a adore|gli e piaciuta|adorata)/.test(txt))return recipeFeedback('ok');
+  if(/(lo probo|la probo|lo ha probado|tried it|provou|a goute|assaggiata|assaggiato)/.test(txt))return recipeFeedback('tried');
+  const exclude=(recipeChat.exclude||[]).concat([recipeChat.idx]);
+  const avoid=recipeChat.avoid||[];
+  if(/(mas facil|mas suave|easier|simpler|mais facil|plus facile|piu facile)/.test(txt))return recipeShow({exclude:exclude,avoid:avoid,easier:true});
+  if(/(otra textura|different texture|outra textura|autre texture|altra consistenza)/.test(txt))return recipeShow({exclude:exclude,avoid:avoid,excludeTexture:RECIPES[recipeChat.idx][1]});
+  if(/^(otra|otro|otra idea|otra receta|another|another idea|another recipe|outra|outra ideia|autre|autre idee|altra|altra idea)$/.test(txt))return recipeShow({exclude:exclude,avoid:avoid});
+  return false;
+}
+function recipeCardHTML(){
+  if(!recipeChat)return '';
+  const q=recipet(), r=RECIPES[recipeChat.idx], d=r[4][L()]||r[4].es;
+  const tex=foodt().textures[r[1]]||r[1], level=foodt().levels[r[2]];
+  return '<div class="recipecard" id="recipeCard"><div class="recipehead"><span class="recipeemo" aria-hidden="true">'+r[0]+'</span>'
+    +'<div><h3>'+esc(q.title)+'</h3><p class="recipename">'+esc(d[0])+'</p>'
+    +'<p class="recipemeta">'+esc(q.tex)+': <b>'+esc(tex)+'</b> · '+esc(q.level)+': <b>'+esc(level)+'</b> · '+esc(q.time)+': <b>'+esc(r[3])+'</b></p></div></div>'
+    +'<p>💛 '+esc(q.like)+' '+esc(recipeWhy(recipeScore(recipeChat.idx,{})))+'.</p>'
+    +'<p>🌱 <b>'+esc(q.nutri)+':</b> '+esc((RECIPE_NUTRI[L()]||RECIPE_NUTRI.es)[recipeChat.idx])+'.</p>'
+    +'<p><b>'+esc(q.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(q.how)+':</b></p><ol class="recipe-steps">'
+    +d[2].split(/\.\s+/).filter(Boolean).map(y=>'<li>'+esc(y.replace(/\.$/,''))+'.</li>').join('')+'</ol>'
+    +'<p><b>'+esc(q.swap)+':</b> '+esc(d[3])+'</p><p>'+esc(q.serve)+'</p><p class="recipenote">'+esc(q.allergy)+'</p>'
+    +'<div class="row"><button type="button" class="main" data-recipeact="another">'+esc(q.another)+'</button>'
+    +'<button type="button" data-recipeact="easier">'+esc(q.easier)+'</button>'
+    +'<button type="button" data-recipeact="texture">'+esc(q.otherTex)+'</button>'
+    +'<button type="button" data-recipeact="full">'+esc(q.full)+'</button></div>'
+    +'<div class="row"><button type="button" data-recipeact="ok">'+esc(q.liked)+'</button>'
+    +'<button type="button" data-recipeact="tried">'+esc(q.tried)+'</button>'
+    +'<button type="button" data-recipeact="no">'+esc(q.disliked)+'</button></div>'
+    +'<p class="recipenote">🔒 '+esc(q.learned)+'</p></div>';
+}
+function bindRecipeCard(root){
+  (root||document).querySelectorAll('[data-recipeact]').forEach(b=>{
+    if(b.dataset.recipebound)return; b.dataset.recipebound='1';
+    b.addEventListener('click',()=>{
+      if(!recipeChat)return;
+      const a=b.dataset.recipeact;
+      if(a==='ok'||a==='tried'||a==='no'){ recipeFeedback(a); return; }
+      if(a==='full'){ foodOpen=true; foodPathOpen=true; foodFilter=RECIPES[recipeChat.idx][1]; go('aprender');
+        setTimeout(()=>{ const d=document.getElementById('foodDetails'); if(d){d.open=true;} const list=document.getElementById('foodRecipes'); if(list)list.scrollIntoView({block:'start',behavior:'smooth'}); },80); return; }
+      const exclude=(recipeChat.exclude||[]).concat([recipeChat.idx]), avoid=recipeChat.avoid||[];
+      if(a==='easier')recipeShow({exclude:exclude,avoid:avoid,easier:true});
+      else if(a==='texture')recipeShow({exclude:exclude,avoid:avoid,excludeTexture:RECIPES[recipeChat.idx][1]});
+      else recipeShow({exclude:exclude,avoid:avoid});
+    });
+  });
+  (root||document).querySelectorAll('[data-recipeask]').forEach(b=>{
+    if(b.dataset.recipebound)return; b.dataset.recipebound='1';
+    b.addEventListener('click',()=>recipeShow({}));
+  });
+}
+/* ===== Fin OKAPIZO recetas ===== */
 
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
@@ -4996,7 +5202,7 @@ function foodRecipesHTML(){
   const F=foodt();
   const chips=[['all',F.all]].concat(Object.keys(F.textures).map(k=>[k,F.textures[k]]))
     .map(c=>'<button class="lvlbtn'+(foodFilter===c[0]?' on':'')+'" data-foodfilter="'+c[0]+'" aria-pressed="'+(foodFilter===c[0])+'">'+esc(c[1])+'</button>').join('');
-  return '<div class="card food-recipes" id="foodRecipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-clip="comida:14">'+esc(t('listen'))+'</button>'
+  return '<div class="card food-recipes" id="foodRecipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-recipeask>'+esc(recipet().ask)+'</button><button class="bigbtn gold" data-clip="comida:14">'+esc(t('listen'))+'</button>'
     +'<div class="lvlrow" role="group">'+chips+'</div><div id="foodRecipeList">'+foodRecipeListHTML()+'</div></div>';
 }
 function foodLogHTML(){
@@ -5056,6 +5262,7 @@ function foodCardHTML(){
 }
 let foodStatusSel='ok';
 function bindFoodRecipes(root){
+  bindRecipeCard(root);
   root.querySelectorAll('.food-recipe details').forEach(d=>{
     if(d.dataset.bound) return; d.dataset.bound='1';
     d.addEventListener('toggle',()=>{
