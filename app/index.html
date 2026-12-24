@@ -2487,6 +2487,175 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .page-hablar .mivoz-soft{font-family:Inter,sans-serif!important;font-size:17px!important;font-weight:650!important;letter-spacing:-.01em!important}
 @media(max-width:380px){.page-mivoz .mvbtn{font-size:15px!important}.page-mivoz .mvcat{font-size:16px!important}.page-mivoz .kidseg button{font-size:14.5px!important}}
 </style>
+<style id="ok-v167-rutinas">
+/* v167 Rutinas minimalista elegante compacta: menos es mas */
+.page-rutinas{max-width:560px!important;margin:0 auto!important;padding:14px 18px 24px!important;font-family:Inter,sans-serif!important}
+.page-rutinas .guard-head{gap:12px!important;padding:6px 2px 12px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.page-rutinas .guard-head img{width:46px!important;height:46px!important;flex-basis:46px!important}
+.page-rutinas .guard-head h2{font-size:23px!important;font-weight:700!important;letter-spacing:-.02em!important;color:#173a56!important}
+.page-rutinas .guard-head h2::after{display:none!important}
+.page-rutinas .guard-head p{font-size:14.5px!important;font-weight:500!important;color:#68798c!important;margin-top:2px!important}
+/* Barra de acciones: 3 botones suaves finos */
+.page-rutinas .routine-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:2px 0 10px}
+.page-rutinas .routine-tools button{min-height:48px;border-radius:14px;border:1px solid #e6e2d8;background:#fff;font:inherit;font-size:14.5px;font-weight:650;letter-spacing:-.01em;color:#173a56;cursor:pointer;padding:6px 4px;box-shadow:none;line-height:1.2}
+.page-rutinas .routine-tools #editRoutine{background:#fdf6e3;border-color:#ecd9a8;color:#6b5310}
+.page-rutinas .routine-tools #editRoutine[aria-pressed="true"]{background:#f7e8bd;border-color:#d9b95c}
+.page-rutinas .routine-tools #goCreateStep{background:#eef3fd;border-color:#cfdef5;color:#1d5fa8}
+.page-rutinas .routine-tools #resetDay{background:#eaf4ee;border-color:#c8dfcc;color:#2e6b4f}
+.page-rutinas .routine-reset{display:block;margin:0 auto 12px;background:none;border:0;font:inherit;font-size:13.5px;font-weight:600;color:#8a99a8;cursor:pointer;padding:6px 10px}
+.page-rutinas .routine-hint{font-size:13.5px;font-weight:500;color:#8a99a8;text-align:center;margin:0 6px 12px;line-height:1.5}
+/* Pasos compactos tranquilos */
+.page-rutinas .step{min-height:64px!important;border-radius:16px!important;padding:10px 14px!important;gap:12px!important;margin:0 0 8px!important;background:#fff!important;border:1px solid #e6e2d8!important;border-left:1px solid #e6e2d8!important;box-shadow:none!important;font-family:Inter,sans-serif!important}
+.page-rutinas .step::before{display:none!important}
+.page-rutinas .routine-emo{flex:0 0 44px!important;width:44px!important;height:44px!important;border-radius:14px!important;background:#f4f6f9!important;box-shadow:none!important;font-size:1.6rem!important}
+.page-rutinas .routine-emo .picicon{width:34px!important;height:34px!important;filter:none!important}
+.page-rutinas .step .lbl{font-size:16.5px!important;font-weight:650!important;letter-spacing:-.01em!important;color:#173a56!important;text-align:left}
+.page-rutinas .step .box{width:28px!important;height:28px!important;flex:0 0 28px!important;border-radius:50%!important;border:2px solid #cfd8e3!important;background:#fff!important;font-size:15px!important;color:#fff}
+.page-rutinas .step.done{background:#f2f8f3!important;border-color:#c8dfcc!important}
+.page-rutinas .step.done .box{background:#5da87c!important;border-color:#5da87c!important}
+.page-rutinas .step.done .lbl{color:#5b7a68!important}
+.page-rutinas .stepwrap{margin:0 0 8px!important}
+.page-rutinas .stepctl{gap:6px!important;margin-top:6px!important}
+.page-rutinas .stepctl button{min-height:40px!important;border-radius:12px!important;border:1px solid #e6e2d8!important;background:#fff!important;box-shadow:none!important;font-size:13.5px!important;font-weight:600!important;color:#52677c!important;padding:6px 8px!important}
+/* Crear ficha: cerrada y clasificada */
+.page-rutinas details.create-step{background:#fff;border:1px solid #e6e2d8;border-radius:18px;margin:12px 0;padding:4px 16px}
+.page-rutinas details.create-step>summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;letter-spacing:-.01em;color:#173a56}
+.page-rutinas details.create-step>summary::-webkit-details-marker{display:none}
+.page-rutinas details.create-step>summary::after{content:"›";margin-left:auto;font-size:22px;line-height:1;color:#b3bfcc;font-weight:400;transition:transform .15s}
+.page-rutinas details.create-step[open]>summary::after{transform:rotate(90deg)}
+.page-rutinas .create-body{padding:2px 0 16px}
+.page-rutinas .create-body input{width:100%;box-sizing:border-box;border:1px solid #e6e2d8!important;border-radius:14px!important;padding:13px 16px!important;font-size:16px!important;font-weight:500!important;box-shadow:none!important;background:#fbfaf7!important;margin:4px 0 12px!important}
+.page-rutinas .icon-cat{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#93a2b1;margin:12px 2px 6px}
+.page-rutinas .iconpick{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:8px!important;margin:0!important}
+.page-rutinas .iconpick button{min-height:52px!important;border-radius:14px!important;border:1px solid #eee9dc!important;background:#fbfaf7!important;box-shadow:none!important;font-size:1.5rem!important;padding:6px!important}
+.page-rutinas .iconpick button.on{border-color:#d9b95c!important;background:#fdf6e3!important;box-shadow:inset 0 0 0 1px #d9b95c!important}
+.page-rutinas #addStepBtn{width:100%;min-height:52px;border-radius:16px;border:1px solid #cfdef5;background:#e8f0fe;color:#173a56;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;box-shadow:none}
+.page-rutinas .card{border:1px solid #e6e2d8!important;border-top:1px solid #e6e2d8!important;background:#fff!important;box-shadow:none!important;border-radius:18px!important;padding:14px 16px!important;margin:12px 0!important}
+.page-rutinas .card h3{font-size:16px!important;font-weight:700!important;color:#173a56!important}
+.page-rutinas .card p{font-size:14px!important;color:#68798c!important}
+@media(max-width:380px){.page-rutinas{padding-left:14px!important;padding-right:14px!important}.page-rutinas .routine-tools button{font-size:13.5px}.page-rutinas .step .lbl{font-size:15.5px!important}}
+</style>
+<style id="ok-v168-aprender">
+/* v168 Aprender/Comer minimalista elegante: acordeones finos clasificados, Inter */
+.page-aprender{max-width:560px!important;margin:0 auto!important;padding:14px 18px 24px!important;font-family:Inter,sans-serif!important;color:#3d4f63}
+.page-aprender .guard-head{gap:12px!important;padding:6px 2px 12px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.page-aprender .guard-head img{width:46px!important;height:46px!important;flex-basis:46px!important}
+.page-aprender .guard-head h2{font-size:23px!important;font-weight:700!important;letter-spacing:-.02em!important;color:#173a56!important}
+.page-aprender .guard-head h2::after{display:none!important}
+.page-aprender .guard-head p{font-size:14.5px!important;font-weight:500!important;color:#68798c!important;margin-top:2px!important;text-shadow:none!important}
+/* Acordeones principales finos */
+.page-aprender details.path{background:#fff!important;border:1px solid #e6e2d8!important;border-radius:18px!important;box-shadow:none!important;margin:0 0 10px!important;overflow:hidden}
+.page-aprender details.path>summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px!important;cursor:pointer;list-style:none;font-size:16.5px!important;font-weight:700!important;letter-spacing:-.01em;color:#173a56!important;text-align:left}
+.page-aprender details.path>summary::-webkit-details-marker{display:none}
+.page-aprender details.path>summary .picon{flex:0 0 44px!important;width:44px!important;height:44px!important;border-radius:14px!important;display:grid;place-items:center;color:#fff;opacity:.88}
+.page-aprender details.path>summary .picon svg{width:26px!important;height:26px!important}
+.page-aprender details.path>summary small{display:block;font-size:13.5px!important;font-weight:500!important;color:#68798c!important;margin-top:2px;line-height:1.35}
+.page-aprender details.path>summary .chev{margin-left:auto;font-size:22px!important;line-height:1;color:#b3bfcc!important;font-weight:400;transition:transform .15s}
+.page-aprender details.path[open]>summary .chev{transform:rotate(90deg)}
+.page-aprender .pathbody{padding:2px 16px 16px!important}
+/* Tarjetas planas, sin degradados dorados */
+.page-aprender .card,.page-aprender .food-card,.page-aprender .story-card,.page-aprender .therapy-intro,.page-aprender .learn-card,.page-aprender .game-card{background:#fff!important;border:1px solid #e6e2d8!important;border-top:1px solid #e6e2d8!important;border-radius:18px!important;box-shadow:none!important;padding:16px!important;margin:10px 0!important}
+.page-aprender .card h3,.page-aprender .food-card h3{font-size:17px!important;font-weight:700!important;letter-spacing:-.01em;color:#173a56!important;text-align:left;margin:0 0 6px!important;line-height:1.3}
+.page-aprender p,.page-aprender li{font-size:15px!important;line-height:1.65!important;color:#3d4f63!important;font-weight:400}
+.page-aprender .muted{color:#68798c!important;font-size:14.5px!important}
+/* Botones suaves finos */
+.page-aprender .bigbtn{min-height:48px!important;border-radius:14px!important;padding:10px 16px!important;margin:8px 0!important;font-size:15.5px!important;font-weight:650!important;letter-spacing:-.01em;box-shadow:none!important;width:100%}
+.page-aprender .bigbtn.gold{background:#fdf6e3!important;border:1px solid #ecd9a8!important;color:#6b5310!important}
+.page-aprender .bigbtn.soft{background:#eef3fd!important;border:1px solid #cfdef5!important;color:#1d5fa8!important}
+.page-aprender .bigbtn:not(.gold):not(.soft){background:#e8f0fe!important;border:1px solid #cfdef5!important;color:#173a56!important}
+.page-aprender .learn-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.page-aprender .learn-tools .bigbtn{min-height:48px!important;margin:0!important;padding:8px 6px!important;font-size:14px!important;line-height:1.25}
+/* Comer con calma: cabecera compacta y puntos como lista tranquila */
+.page-aprender .food-hero-head{gap:12px!important;align-items:center}
+.page-aprender .food-avatar{flex:0 0 52px!important;width:52px!important;height:52px!important}
+.page-aprender .food-avatar img{width:52px!important;height:52px!important;border:2.5px solid #ecd9a8!important;box-shadow:none!important}
+.page-aprender .food-tag{font-size:14px!important;font-weight:500!important;color:#68798c!important;margin:0!important}
+.page-aprender .food-points{display:block!important;margin:8px 0 2px!important}
+.page-aprender .food-points p{background:transparent!important;border:0!important;border-top:1px solid #f0ece1!important;border-radius:0!important;padding:12px 2px!important;margin:0!important}
+.page-aprender .food-points b{font-size:15px;font-weight:700;color:#173a56}
+.page-aprender .food-points .food-point-listen{display:inline-flex;width:auto!important;min-height:40px!important;margin:8px 0 0!important;padding:7px 16px!important;border-radius:999px!important;font-size:14px!important}
+.page-aprender .food-open{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 16px!important;font-size:15.5px!important;font-weight:700!important;color:#173a56!important;background:#fdf6e3!important;border:1px solid #ecd9a8!important;border-radius:14px!important;margin-top:12px;cursor:pointer;list-style:none}
+.page-aprender .food-open::-webkit-details-marker{display:none}
+.page-aprender .warn{background:#fdf8ec!important;border:1px solid #f0e2bc!important;border-radius:14px!important;padding:12px 14px!important;font-size:14px!important;line-height:1.6!important;color:#5c4a1a!important;margin:10px 0!important}
+/* Categorias y acordeones finos clasificados */
+.page-aprender .food-cat{font-size:13px!important;font-weight:700!important;letter-spacing:.04em;text-transform:uppercase;color:#93a2b1!important;margin:20px 2px 4px!important}
+.page-aprender details.food-acc{border-top:1px solid #f0ece1;margin:0!important}
+.page-aprender details.food-acc>summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 2px;cursor:pointer;list-style:none;font-size:15.5px!important;font-weight:650!important;letter-spacing:-.01em;color:#173a56!important;line-height:1.4;text-align:left}
+.page-aprender details.food-acc>summary::-webkit-details-marker{display:none}
+.page-aprender details.food-acc>summary::after{content:"›";margin-left:auto;flex:0 0 auto;font-size:22px;line-height:1;color:#b3bfcc;font-weight:400;transition:transform .15s}
+.page-aprender details.food-acc[open]>summary::after{transform:rotate(90deg)}
+.page-aprender details.food-acc>p{margin:4px 2px 10px!important}
+.page-aprender details.food-acc .bigbtn{display:inline-flex;width:auto!important;min-height:40px!important;margin:2px 0 10px!important;padding:7px 16px!important;border-radius:999px!important;font-size:14px!important}
+/* Subacordeones (terapias) finos */
+.page-aprender details.subpath{background:#fff!important;border:1px solid #e6e2d8!important;border-radius:16px!important;box-shadow:none!important;margin:0 0 10px!important;overflow:hidden}
+.page-aprender details.subpath>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px!important;cursor:pointer;list-style:none;font-size:15.5px!important;font-weight:700!important;letter-spacing:-.01em;color:#173a56!important;text-align:left}
+.page-aprender details.subpath>summary::-webkit-details-marker{display:none}
+.page-aprender details.subpath>summary small{display:block;font-size:13.5px!important;font-weight:500!important;color:#68798c!important;margin-top:2px;line-height:1.35}
+.page-aprender details.subpath>summary .chev{margin-left:auto;font-size:22px!important;line-height:1;color:#b3bfcc!important;font-weight:400;transition:transform .15s}
+.page-aprender details.subpath[open]>summary .chev{transform:rotate(90deg)}
+.page-aprender .subbody{padding:2px 14px 14px!important}
+/* Recetas: tarjetas finas, Escuchar suave pequeno */
+.page-aprender .food-recipes .lvlrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.page-aprender .lvlbtn{min-height:42px!important;border-radius:999px!important;border:1px solid #e6e2d8!important;background:#fff!important;color:#52677c!important;font-size:14px!important;font-weight:600!important;padding:8px 14px!important;box-shadow:none!important;cursor:pointer}
+.page-aprender .lvlbtn.on{background:#e8f0fe!important;border-color:#b9d2f2!important;color:#173a56!important}
+.page-aprender .food-recipe{border-top:1px solid #f0ece1;padding:2px 0 10px}
+.page-aprender .food-recipe details{margin:0!important}
+.page-aprender .food-recipe summary.recipe-sum{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 2px;cursor:pointer;list-style:none;font-size:15.5px!important;font-weight:650!important;letter-spacing:-.01em;color:#173a56!important;line-height:1.4;text-align:left}
+.page-aprender .food-recipe summary.recipe-sum::-webkit-details-marker{display:none}
+.page-aprender .food-recipe summary.recipe-sum::after{content:"›";margin-left:auto;flex:0 0 auto;font-size:22px;line-height:1;color:#b3bfcc;font-weight:400;transition:transform .15s}
+.page-aprender .food-recipe details[open] summary.recipe-sum::after{transform:rotate(90deg)}
+.page-aprender .food-recipe p{margin:4px 2px 8px!important}
+.page-aprender .food-recipe .recipe-steps{margin:4px 0 10px!important;padding-left:22px}
+.page-aprender .food-recipe .recipe-steps li{margin:0 0 6px}
+.page-aprender .food-recipe .recipe-listen{display:inline-flex;width:auto!important;min-height:40px!important;margin:2px 0 4px!important;padding:7px 16px!important;border-radius:999px!important;font-size:14px!important}
+/* Registro y formularios finos */
+.page-aprender input,.page-aprender select,.page-aprender textarea{width:100%;box-sizing:border-box;border:1px solid #e6e2d8!important;border-radius:14px!important;padding:12px 14px!important;font-size:16px!important;font-weight:500!important;box-shadow:none!important;background:#fbfaf7!important;margin:6px 0!important;color:#173a56}
+.page-aprender label{font-size:14px;font-weight:600;color:#52677c}
+.page-aprender .seg{display:flex;gap:8px}
+.page-aprender .seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid #e6e2d8;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#52677c;cursor:pointer;padding:8px 6px;box-shadow:none}
+.page-aprender .seg button.on{background:#e8f0fe;border-color:#b9d2f2;color:#173a56}
+.page-aprender .foodattrs{display:flex;flex-wrap:wrap;gap:8px}
+.page-aprender .foodattrs button{min-height:42px;border-radius:999px;border:1px solid #e6e2d8;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#52677c;padding:8px 14px;cursor:pointer;box-shadow:none}
+.page-aprender .foodattrs button.on{background:#fdf6e3;border-color:#ecd9a8;color:#6b5310}
+.page-aprender .logitem{border:0!important;border-top:1px solid #f0ece1!important;border-radius:0!important;background:transparent!important;padding:10px 2px!important;font-size:14.5px!important;line-height:1.55;color:#3d4f63}
+.page-aprender .planrow{gap:12px!important;padding:10px 2px!important;border-top:1px solid #f0ece1}
+.page-aprender .planpic{font-size:1.4rem!important}
+.page-aprender .ladder{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.page-aprender .ladder span{font-size:13px;font-weight:600;color:#68798c;background:#f4f6f9;border:1px solid #e6e2d8;border-radius:999px;padding:5px 11px}
+.page-aprender .ladder span.done{background:#eaf4ee;border-color:#c8dfcc;color:#2e6b4f}
+.page-aprender .ladder span.next{background:#fdf6e3;border-color:#ecd9a8;color:#6b5310}
+.page-aprender audio{width:100%;margin:8px 0}
+.page-aprender .pathbody>.card{border:0!important;border-radius:0!important;padding:10px 2px!important;margin:0!important;background:transparent!important}
+.page-aprender .pathbody>.card+.card{border-top:1px solid #f0ece1!important}
+.page-aprender .food-card .bigbtn.gold:not(#foodAdd):not(.recipe-listen):not(.food-point-listen),.page-aprender .food-recipes>.bigbtn{display:inline-flex;width:auto!important;min-height:44px!important;margin:6px 8px 6px 0!important;padding:9px 18px!important;border-radius:999px!important;font-size:14.5px!important}
+.page-aprender .food-recipe summary .recipe-tx{flex:1;min-width:0}
+.page-aprender .food-recipe summary small{display:block;font-size:13px;font-weight:500;color:#68798c;margin-top:2px;line-height:1.35}
+.page-aprender .puzgrid{gap:4px!important;max-width:340px!important;margin:12px auto!important;width:100%}
+.page-aprender .puz{aspect-ratio:1;background-image:url('okapizo-avatar-superheroe.webp')!important;background-repeat:no-repeat!important;background-color:#f7ecd4!important;border:2px solid #fff!important;border-radius:12px!important;box-shadow:none!important;min-height:0!important;padding:0!important;cursor:pointer}
+.page-aprender .puz.sel{outline:3px solid #d9b95c!important;outline-offset:-3px!important}
+.page-aprender .puz-preview{display:block;width:76px;height:76px;object-fit:cover;border-radius:18px;border:2px solid #ecd9a8;margin:10px auto 2px}
+.page-aprender .lvlrow{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important;margin:10px 0!important;justify-content:stretch!important}
+.page-aprender .lvlrow .lvlbtn{min-height:42px!important;padding:7px 2px!important;font-size:13.5px!important;white-space:nowrap}
+.page-aprender .game-card{text-align:left}
+.page-aprender .game-card .muted{margin:0 0 4px!important}
+.page-aprender #memGrid{max-width:340px;margin:12px auto!important;gap:8px!important}
+.page-aprender #memGrid .memcard{aspect-ratio:.92!important;border-radius:14px!important;padding:6px 2px!important;font-size:11px!important;gap:4px!important;box-shadow:none!important}
+.page-aprender #memGrid .memcard .emo{width:34px!important;height:34px!important;font-size:1.45rem!important}
+.page-aprender .wsgrid{width:min(340px,100%)!important;max-width:340px!important;aspect-ratio:1;margin:12px auto!important;gap:3px!important}
+.page-aprender .wscell{min-width:0!important;min-height:0!important;padding:0!important;border:1px solid #eee3c8!important;border-radius:7px!important;background:#fffdf6!important;color:#52677c!important;font-weight:700!important;display:grid;place-items:center;box-shadow:none!important}
+.page-aprender .wscell.sel{background:#f7e8bd!important;border-color:#d9b95c!important;color:#6b5310!important}
+.page-aprender .wscell.found{background:#eaf4ee!important;border-color:#a9cdb0!important;color:#2e6b4f!important}
+.page-aprender .wordchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 2px}
+.page-aprender .wordchip{background:#eef3fd!important;border:1px solid #cfdef5!important;color:#173a56!important;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700}
+.page-aprender .wordchip.done{background:#eaf4ee!important;border-color:#a9cdb0!important;color:#2e6b4f!important;text-decoration:line-through}
+.page-aprender .patseq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px auto;max-width:340px}
+.page-aprender .patcell{min-width:46px!important;width:46px;height:46px!important;border-radius:12px!important;border:1px solid #e6e2d8!important;background:#fbfaf7!important;color:#173a56!important;font-size:1.35rem!important;padding:0!important}
+.page-aprender .patcell.q{background:#fdf6e3!important;border:1.5px dashed #d9b95c!important}
+.page-aprender .patopts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.page-aprender .patopt{min-width:54px!important;width:54px;height:54px!important;border-radius:14px!important;border:1px solid #e6e2d8!important;background:#fff!important;font-size:1.45rem!important;padding:0!important;box-shadow:none!important}
+.page-aprender .patopt.good{background:#eaf4ee!important;border-color:#a9cdb0!important}
+@media(max-width:380px){.page-aprender{padding-left:14px!important;padding-right:14px!important}.page-aprender details.path>summary{font-size:15.5px!important}.page-aprender details.food-acc>summary,.page-aprender .food-recipe summary.recipe-sum{font-size:15px!important}.page-aprender .learn-tools{grid-template-columns:1fr 1fr 1fr}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -8835,11 +9004,11 @@ function pageCalma(){
 }
 
 const ROUT_T={
-es:{edit:'✏️ Editar / Acomodar',doneEdit:'✅ Terminar de editar',editHint:'Arrastra cada tarea o usa las flechas, oculta las que hoy no tocan, añade las tuyas y borra las que sobren. Se guarda por perfil y edad en este dispositivo.',up:'Subir paso',down:'Bajar paso',hide:'Ocultar por ahora',hiddenTitle:'🙈 Pasos ocultos por ahora',hiddenHint:'No se han borrado: puedes restaurarlos cuando quieras.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Volver a la rutina original',resetConfirm:'¿Volver a la rutina original? Se quitan el orden cambiado, los pasos ocultos y los pasos añadidos por ti.',resetDone:'Rutina original restaurada 💛'},
-en:{edit:'✏️ Edit my routine for my child',doneEdit:'✅ Done editing',editHint:'Move each step up or down with the arrows, hide the ones that do not apply today and add your own. Everything saves on this device.',up:'Move step up',down:'Move step down',hide:'Hide for now',hiddenTitle:'🙈 Steps hidden for now',hiddenHint:'They are not deleted: you can restore them anytime.',restore:'Restore',restoreAll:'Restore all',resetOriginal:'↩️ Back to the original routine',resetConfirm:'Go back to the original routine? Your order, hidden steps and added steps will be removed.',resetDone:'Original routine restored 💛'},
-pt:{edit:'✏️ Editar a minha rotina para o meu filho',doneEdit:'✅ Terminar de editar',editHint:'Sobe ou desce cada passo com as setas, esconde por agora os que hoje não tocam e adiciona os teus. Tudo fica guardado neste dispositivo.',up:'Subir passo',down:'Descer passo',hide:'Esconder por agora',hiddenTitle:'🙈 Passos escondidos por agora',hiddenHint:'Não foram apagados: podes restaurá-los quando quiseres.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Voltar à rotina original',resetConfirm:'Voltar à rotina original? Saem a ordem mudada, os passos escondidos e os passos adicionados por ti.',resetDone:'Rotina original restaurada 💛'},
-fr:{edit:'✏️ Modifier ma routine pour mon enfant',doneEdit:'✅ Terminer',editHint:'Monte ou descends chaque étape avec les flèches, masque pour le moment celles qui ne servent pas aujourd’hui et ajoute les tiennes. Tout est gardé sur cet appareil.',up:'Monter l’étape',down:'Descendre l’étape',hide:'Masquer pour le moment',hiddenTitle:'🙈 Étapes masquées pour le moment',hiddenHint:'Elles ne sont pas effacées : tu peux les restaurer quand tu veux.',restore:'Restaurer',restoreAll:'Tout restaurer',resetOriginal:'↩️ Revenir à la routine d’origine',resetConfirm:'Revenir à la routine d’origine ? L’ordre changé, les étapes masquées et tes étapes ajoutées seront retirés.',resetDone:'Routine d’origine restaurée 💛'},
-it:{edit:'✏️ Modifica la routine per mio figlio',doneEdit:'✅ Finisci di modificare',editHint:'Sposta ogni passo su o giù con le frecce, nascondi per ora quelli che oggi non servono e aggiungi i tuoi. Tutto si salva su questo dispositivo.',up:'Sposta su',down:'Sposta giù',hide:'Nascondi per ora',hiddenTitle:'🙈 Passi nascosti per ora',hiddenHint:'Non sono cancellati: puoi ripristinarli quando vuoi.',restore:'Ripristina',restoreAll:'Ripristina tutti',resetOriginal:'↩️ Torna alla routine originale',resetConfirm:'Tornare alla routine originale? Ordine cambiato, passi nascosti e passi aggiunti da te saranno rimossi.',resetDone:'Routine originale ripristinata 💛'}};
+es:{edit:'✏️ Editar',doneEdit:'✅ Terminar',editHint:'Arrastra cada tarea o usa las flechas, oculta las que hoy no tocan, añade las tuyas y borra las que sobren. Se guarda por perfil y edad en este dispositivo.',up:'Subir paso',down:'Bajar paso',hide:'Ocultar por ahora',hiddenTitle:'🙈 Pasos ocultos por ahora',hiddenHint:'No se han borrado: puedes restaurarlos cuando quieras.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Volver a la rutina original',resetConfirm:'¿Volver a la rutina original? Se quitan el orden cambiado, los pasos ocultos y los pasos añadidos por ti.',resetDone:'Rutina original restaurada 💛'},
+en:{edit:'✏️ Edit',doneEdit:'✅ Done',editHint:'Move each step up or down with the arrows, hide the ones that do not apply today and add your own. Everything saves on this device.',up:'Move step up',down:'Move step down',hide:'Hide for now',hiddenTitle:'🙈 Steps hidden for now',hiddenHint:'They are not deleted: you can restore them anytime.',restore:'Restore',restoreAll:'Restore all',resetOriginal:'↩️ Back to the original routine',resetConfirm:'Go back to the original routine? Your order, hidden steps and added steps will be removed.',resetDone:'Original routine restored 💛'},
+pt:{edit:'✏️ Editar',doneEdit:'✅ Terminar',editHint:'Sobe ou desce cada passo com as setas, esconde por agora os que hoje não tocam e adiciona os teus. Tudo fica guardado neste dispositivo.',up:'Subir passo',down:'Descer passo',hide:'Esconder por agora',hiddenTitle:'🙈 Passos escondidos por agora',hiddenHint:'Não foram apagados: podes restaurá-los quando quiseres.',restore:'Restaurar',restoreAll:'Restaurar todos',resetOriginal:'↩️ Voltar à rotina original',resetConfirm:'Voltar à rotina original? Saem a ordem mudada, os passos escondidos e os passos adicionados por ti.',resetDone:'Rotina original restaurada 💛'},
+fr:{edit:'✏️ Modifier',doneEdit:'✅ Terminer',editHint:'Monte ou descends chaque étape avec les flèches, masque pour le moment celles qui ne servent pas aujourd’hui et ajoute les tiennes. Tout est gardé sur cet appareil.',up:'Monter l’étape',down:'Descendre l’étape',hide:'Masquer pour le moment',hiddenTitle:'🙈 Étapes masquées pour le moment',hiddenHint:'Elles ne sont pas effacées : tu peux les restaurer quand tu veux.',restore:'Restaurer',restoreAll:'Tout restaurer',resetOriginal:'↩️ Revenir à la routine d’origine',resetConfirm:'Revenir à la routine d’origine ? L’ordre changé, les étapes masquées et tes étapes ajoutées seront retirés.',resetDone:'Routine d’origine restaurée 💛'},
+it:{edit:'✏️ Modifica',doneEdit:'✅ Finisci',editHint:'Sposta ogni passo su o giù con le frecce, nascondi per ora quelli che oggi non servono e aggiungi i tuoi. Tutto si salva su questo dispositivo.',up:'Sposta su',down:'Sposta giù',hide:'Nascondi per ora',hiddenTitle:'🙈 Passi nascosti per ora',hiddenHint:'Non sono cancellati: puoi ripristinarli quando vuoi.',restore:'Ripristina',restoreAll:'Ripristina tutti',resetOriginal:'↩️ Torna alla routine originale',resetConfirm:'Tornare alla routine originale? Ordine cambiato, passi nascosti e passi aggiunti da te saranno rimossi.',resetDone:'Routine originale ripristinata 💛'}};
 function rt(k){ return (ROUT_T[L()] && ROUT_T[L()][k]) || ROUT_T.es[k]; }
 let routineEdit=false;
 function routineAllSteps(){
@@ -8878,14 +9047,15 @@ function pageRutinas(){
   }).join('');
   let editHTML=''; let editBottom='';
   if(canEdit){
-    editHTML = '<div class="card" style="border:2.5px solid #c9972f;background:linear-gradient(180deg,#fdf3dc,#fff8e8)"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px"><button class="bigbtn gold" id="editRoutine" aria-pressed="'+editing+'" style="font-size:1.05rem;min-height:84px;margin:0;padding:10px 6px">'+esc(editing?rt('doneEdit'):rt('edit'))+'</button><button class="bigbtn soft" id="goCreateStep" style="font-size:1.05rem;min-height:84px;margin:0;padding:10px 6px">➕ Agregar ficha</button><button class="bigbtn" id="resetDay" style="font-size:1.05rem;min-height:84px;margin:0;padding:10px 6px;background:linear-gradient(180deg,#7cc79b,#2e9e6b);color:#fff">'+esc(t('resetDay'))+'</button></div>'
-      + '<button class="bigbtn soft" data-reset-routine style="margin-top:10px">'+esc(rt('resetOriginal'))+'</button>'
-      + '<p style="text-align:center;font-weight:700;color:var(--blue-deep);margin:10px 0 0">'+esc(rt('editHint'))+'</p></div>';
-    editHTML += '<div class="card" id="createStepCard"><h3>'+esc(t('addStep'))+'</h3>'
+    const addLbl=({es:'➕ Agregar ficha',en:'➕ Add card',pt:'➕ Adicionar ficha',fr:'➕ Ajouter une fiche',it:'➕ Aggiungi scheda'})[L()]||'➕ Agregar ficha';
+    const iconCats=({es:[['Mi día',['⭐','💛','🌿']],['Comer y cuerpo',['🍎','💧','🚿']],['Vestirse y salir',['👕','🎒','🚗']],['Casa y aprender',['🏠','📚','🎵']]],en:[['My day',['⭐','💛','🌿']],['Eat & body',['🍎','💧','🚿']],['Dress & go out',['👕','🎒','🚗']],['Home & learn',['🏠','📚','🎵']]],pt:[['O meu dia',['⭐','💛','🌿']],['Comer e corpo',['🍎','💧','🚿']],['Vestir e sair',['👕','🎒','🚗']],['Casa e aprender',['🏠','📚','🎵']]],fr:[['Ma journée',['⭐','💛','🌿']],['Manger et corps',['🍎','💧','🚿']],['S’habiller et sortir',['👕','🎒','🚗']],['Maison et apprendre',['🏠','📚','🎵']]],it:[['La mia giornata',['⭐','💛','🌿']],['Mangiare e corpo',['🍎','💧','🚿']],['Vestirsi e uscire',['👕','🎒','🚗']],['Casa e imparare',['🏠','📚','🎵']]]})[L()]||[];
+    editHTML = '<div class="routine-tools"><button id="editRoutine" aria-pressed="'+editing+'">'+esc(editing?rt('doneEdit'):rt('edit'))+'</button><button id="goCreateStep">'+esc(addLbl)+'</button><button id="resetDay">'+esc(t('resetDay'))+'</button></div>'
+      + (editing?'<p class="routine-hint">'+esc(rt('editHint'))+'</p><button class="routine-reset" data-reset-routine>'+esc(rt('resetOriginal'))+'</button>':'');
+    editHTML += '<details class="create-step" id="createStepCard"><summary>'+esc(t('addStep'))+'</summary><div class="create-body">'
         + '<input id="newStep" placeholder="'+esc(t('stepPlaceholder'))+'">'
-        + '<div class="iconpick" role="group" aria-label="Icono del paso">'+['⭐','🍎','💧','🚿','👕','🎒','📚','🎵','🌿','💛','🏠','🚗'].map((e,i)=>'<button data-stepicon="'+e+'" aria-label="Icono de la tarea" aria-pressed="'+(i===0)+'" class="'+(i===0?'on':'')+'">'+emoHTML(e)+'</button>').join('')+'</div>'
-        + '<button class="bigbtn gold" id="addStepBtn">'+esc(t('add'))+'</button>'
-        + '</div>';
+        + iconCats.map(cat=>'<p class="icon-cat">'+esc(cat[0])+'</p><div class="iconpick" role="group" aria-label="'+esc(cat[0])+'">'+cat[1].map(e=>'<button data-stepicon="'+e+'" aria-label="Icono de la tarea" aria-pressed="'+(e==='⭐')+'" class="'+(e==='⭐'?'on':'')+'">'+emoHTML(e)+'</button>').join('')+'</div>').join('')
+        + '<button id="addStepBtn">'+esc(t('add'))+'</button>'
+        + '</div></details>';
     if(editing){
       if(hiddenSteps.length){
         editBottom += '<div class="card"><h3>'+esc(rt('hiddenTitle'))+'</h3><p>'+esc(rt('hiddenHint'))+'</p>'
@@ -9537,7 +9707,7 @@ function foodSensHTML(){
   return h;
 }
 function foodSectionHTML(title,items,clipIdx){
-  return '<details style="margin:12px 0"><summary style="font-weight:800;cursor:pointer;padding:10px 0">'+esc(title)+'</summary>'
+  return '<details class="food-acc"><summary>'+esc(title)+'</summary>'
     + '<button class="bigbtn gold" data-clip="comida:'+clipIdx+'" aria-label="'+esc(t('listen'))+': '+esc(title)+'">'+esc(t('listen'))+'</button>'
     + items.map(x=>'<p>💛 '+esc(x)+'</p>').join('') + '</details>';
 }
@@ -9546,7 +9716,7 @@ function foodRecipeListHTML(){
   return RECIPES.map((r,ri)=>({r,ri})).filter(x=>foodFilter==='all'||x.r[1]===foodFilter).map(x=>{
     const r=x.r, d=r[4][L()]||r[4].es;
     return '<div class="food-recipe"><details>'
-      +'<summary style="cursor:pointer;padding:8px 0">'+r[0]+' '+esc(d[0])+' · '+esc(F.textures[r[1]])+' · '+esc(F.levels[r[2]])+' · '+esc(r[3])+'</summary>'
+      +'<summary class="recipe-sum"><span class="recipe-tx">'+r[0]+' '+esc(d[0])+'<small>'+esc(F.textures[r[1]])+' · '+esc(F.levels[r[2]])+' · '+esc(r[3])+'</small></span></summary>'
       +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b></p><ol class="recipe-steps">'
       + d[2].split(/\.\s+/).filter(Boolean).map(y=>'<li>'+esc(y.replace(/\.$/,''))+'.</li>').join('') + '</ol>'
       +'<p><b>'+esc(F.swap)+':</b> '+esc(d[3])+'</p></details>'
@@ -9594,6 +9764,8 @@ const FOOD_HERO_T={
  fr:{tag:'Sélectivité alimentaire, pas à pas et sans forcer',what:'🍎 Ce que c’est',whatTx:'Un guide tranquille pour élargir l’alimentation quand la texture, la couleur, l’odeur ou le mélange se ressentent très fort.',who:'💛 Pour qui',whoTx:'Pour les familles, écoles et fondations qui accompagnent enfants, adolescents et adultes autistes au moment des repas.',how:'🌱 Comment ça aide',howTx:'Assiette sûre toujours présente, exposition graduelle regarder → sentir → toucher → goûter, recettes ponts et suivi bienveillant. Sans forcer, sans tromper et sans promesses médicales : cela accompagne, sans remplacer les professionnels.',open:'Voir le guide complet Manger calmement',routines:'🍎 Manger calmement · sélectivité alimentaire sans forcer'},
  it:{tag:'Selettività alimentare, passo passo e senza forzare',what:'🍎 Cos’è',whatTx:'Una guida tranquilla per ampliare il cibo quando consistenza, colore, odore o miscela si sentono molto forte.',who:'💛 Per chi',whoTx:'Per famiglie, scuole e fondazioni che accompagnano bambini, adolescenti e adulti autistici a tavola.',how:'🌱 Come aiuta',howTx:'Piatto sicuro sempre presente, esposizione graduale guardare → annusare → toccare → assaggiare, ricette ponte e registro gentile. Senza forzare, senza ingannare e senza promesse mediche: accompagna, non sostituisce i professionisti.',open:'Vedi la guida completa Mangiare con calma',routines:'🍎 Mangiare con calma · selettività alimentare senza forzare'}};
 function foodHeroT(){ return FOOD_HERO_T[L()]||FOOD_HERO_T.es; }
+const FOOD_CAT_T={es:['Entender','Avanzar sin forzar','En casa, con calma','Seguridad y ayuda profesional'],en:['Understanding','Moving forward without forcing','At home, calmly','Safety and professional help'],pt:['Entender','Avançar sem forçar','Em casa, com calma','Segurança e ajuda profissional'],fr:['Comprendre','Avancer sans forcer','À la maison, en douceur','Sécurité et aide professionnelle'],it:['Capire','Andare avanti senza forzare','A casa, con calma','Sicurezza e aiuto professionale']};
+function foodCatHTML(i){ const c=FOOD_CAT_T[L()]||FOOD_CAT_T.es; return '<p class="food-cat">'+esc(c[i])+'</p>'; }
 function foodCardHTML(){
   const F=foodt(), H=foodHeroT();
   return '<div class="card food-card food-hero" id="foodCard">'
@@ -9610,11 +9782,15 @@ function foodCardHTML(){
     +foodSensHTML()
     +needsHTML('food')
     +foodPlanHTML()
+    +foodCatHTML(0)
     +foodSectionHTML(F.why,F.whyItems,6)
+    +foodCatHTML(1)
     +foodSectionHTML(F.steps,F.stepsItems,7)
     +foodSectionHTML(F.chain,F.chainItems,8)
+    +foodCatHTML(2)
     +foodSectionHTML(F.routine,F.routineItems,9)
     +foodSectionHTML(F.kitchen,F.kitchenItems,10)
+    +foodCatHTML(3)
     +foodSectionHTML(F.safety,F.safetyItems,11)
     +foodSectionHTML(F.red,F.redItems,12)
     +foodSectionHTML(medt().med,medt().medItems,13)
@@ -9706,7 +9882,7 @@ function pageAprender(){
     + levelRowHTML('mem') + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
     + '<button class="bigbtn gold" id="memStart">'+esc(t('start'))+'</button></div>'
     + '<div class="card center game-card accent-green"><h3>'+esc(gt('puzzle'))+'</h3><p class="muted">'+esc(gt('puzzleHint'))+'</p>'
-    + levelRowHTML('puz') + '<div class="puzgrid" id="puzGrid"></div>'
+    + levelRowHTML('puz') + '<img class="puz-preview" src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">' + '<div class="puzgrid" id="puzGrid"></div>'
     + '<button class="bigbtn gold" id="puzShuffle">'+esc(gt('shuffle'))+'</button></div>'
     + '<div class="card center game-card accent-gold"><h3>'+esc(gt('word'))+'</h3><p class="muted">'+esc(gt('wordHint'))+'</p>'
     + levelRowHTML('ws') + '<div class="wordchips" id="wsWords"></div><div class="wsgrid" id="wsGrid"></div>'
@@ -11078,7 +11254,7 @@ function bindPage(main){
     const steps = routineVisibleSteps().map(st=>st.key);
     if(steps.length && steps.every(k=>S.routineDone[k])){ toast(t('allDone')); speakClip('extra',2,t('allDone')); }
   }));
-  on('goCreateStep','click', ()=>{ const c=document.getElementById('createStepCard'); if(c)c.scrollIntoView({behavior:'smooth',block:'center'}); const i=document.getElementById('newStep'); if(i)setTimeout(()=>i.focus(),450); });
+  on('goCreateStep','click', ()=>{ const c=document.getElementById('createStepCard'); if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'center'});} const i=document.getElementById('newStep'); if(i)setTimeout(()=>i.focus(),450); });
   on('editRoutine','click', ()=>{ routineEdit=!routineEdit; render(); });
   main.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click', ()=>{
     const parts=b.dataset.move.split(':'); const key=parts[0], dir=parts[1];
@@ -11399,8 +11575,9 @@ function startWordSearch(){
   if(!grid||!chips) return;
   const lvl=gameLevel.ws, all=gt('words');
   const count=[3,5,7,9][lvl];
-  const words=(lvl===0 ? all.slice().sort((x,y)=>x.length-y.length).slice(0,3) : all.slice(0,count));
-  const cols=Math.max.apply(null,words.map(w=>w.length)), rows=[5,8,10,12][lvl];
+  const words=(lvl<3 ? all.slice().sort((x,y)=>x.length-y.length).slice(0,count) : all.slice(0,count));
+  let cols=Math.max.apply(null,words.map(w=>w.length)), rows=[5,8,10,12][lvl];
+  const boardSize=Math.max(rows,cols); rows=boardSize; cols=boardSize;
   const dirs=lvl<2 ? [[0,1]] : lvl===2 ? [[0,1],[1,0],[1,1],[0,-1]] : [[0,1],[1,0],[1,1],[0,-1],[1,-1],[-1,1],[-1,0],[-1,-1]];
   const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   let cells=Array.from({length:rows*cols},()=>null);
@@ -11428,6 +11605,7 @@ function startWordSearch(){
   cells=cells.map(ch=>ch||letters[Math.floor(Math.random()*letters.length)]);
   let selected=new Set();
   grid.style.gridTemplateColumns='repeat('+cols+',1fr)';
+  grid.style.gridTemplateRows='repeat('+rows+',1fr)';
   function draw(){
     chips.innerHTML=placed.map(p=>'<span class="wordchip'+(p.done?' done':'')+'">'+esc(p.word)+'</span>').join('');
     grid.innerHTML=cells.map((ch,i)=>{
