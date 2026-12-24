@@ -1007,6 +1007,14 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .food-recipe{background:#fffefa;border:1.5px solid #ecd9a8;border-radius:18px;padding:6px 14px 14px;margin:12px 0}
 .food-recipe details{border:0!important;background:transparent!important;padding:0!important;margin:0!important}
 .food-recipe .recipe-listen{width:100%;min-height:60px;font-size:1.18rem;margin-top:10px}
+/* Recetas: letra Nunito grande y tranquila, contraste suave, sin negrita dura */
+.food-recipes{font-family:'Nunito',system-ui,sans-serif;color:#3d4f61}
+.food-recipes h3{font-weight:800;color:#33536e;letter-spacing:.01em}
+.food-recipes p,.food-recipes li{font-weight:500;color:#3d4f61;line-height:1.65}
+.food-recipes summary{font-weight:700!important;color:#33536e}
+.food-recipes .lvlbtn{font-weight:700;color:#33536e}
+.food-recipes .recipe-steps li::marker{color:#b98a3e;font-weight:700}
+.food-card summary{font-weight:700;color:#33536e}
 </style>
 </head>
 <body>
@@ -2703,6 +2711,8 @@ const RECIPES=[
 let foodFilter='all';
 let foodOpen=false;
 let foodPathOpen=false;
+let learnPathsOpen=[false,false,false,false,false,false];
+let parentsOpen=[true,false,false,false,false];
 function foodSensHTML(){
   const F=foodt(), X=senst();
   const prof=(S.sensoryProfiles||[]).length ? S.sensoryProfiles[S.sensoryProfiles.length-1] : null;
@@ -2726,7 +2736,7 @@ function foodRecipeListHTML(){
   return RECIPES.map((r,ri)=>({r,ri})).filter(x=>foodFilter==='all'||x.r[1]===foodFilter).map(x=>{
     const r=x.r, d=r[4][L()]||r[4].es;
     return '<div class="food-recipe"><details>'
-      +'<summary style="font-weight:900;cursor:pointer;padding:8px 0">'+r[0]+' '+esc(d[0])+' · '+esc(F.textures[r[1]])+' · '+esc(F.levels[r[2]])+' · '+esc(r[3])+'</summary>'
+      +'<summary style="cursor:pointer;padding:8px 0">'+r[0]+' '+esc(d[0])+' · '+esc(F.textures[r[1]])+' · '+esc(F.levels[r[2]])+' · '+esc(r[3])+'</summary>'
       +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b></p><ol class="recipe-steps">'
       + d[2].split(/\.\s+/).filter(Boolean).map(y=>'<li>'+esc(y.replace(/\.$/,''))+'.</li>').join('') + '</ol>'
       +'<p><b>'+esc(F.swap)+':</b> '+esc(d[3])+'</p></details>'
@@ -2877,11 +2887,11 @@ function pageAprender(){
     + '<button class="bigbtn gold" id="talNext">'+esc(gt('next'))+'</button></div>';
   return '<section class="page on page-aprender">'+guardHeadHTML('guard-gold',t('learnTitle'),q.games)
     + pathHTML(PATH_ICONS.food,'#d97b2f',foodHeroT().routines.replace(/^\S+\s/,'').split(' · ')[0],q.food,foodCardHTML(),foodPathOpen,'foodPath')
-    + pathHTML(PATH_ICONS.ther,'#4c8a5f',t('therapies'),q.ther,terapiasHTML(),false)
-    + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnCards('historia', LEARN.stories[L()]),false)
-    + pathHTML(PATH_ICONS.games,'#c9972f',t('games'),q.games,games,false)
-    + pathHTML(PATH_ICONS.story,'#7a68b8',t('storybook'),q.story,'<div class="card center story-card"><p class="muted">'+esc(t('audiobookBy'))+'</p><audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>',false)
-    + pathHTML(PATH_ICONS.tips,'#e58aa5',t('tips'),q.tips,learnCards('consejo', LEARN.tips[L()]),false)
+    + pathHTML(PATH_ICONS.ther,'#4c8a5f',t('therapies'),q.ther,terapiasHTML(),learnPathsOpen[1],'learnPath1')
+    + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnCards('historia', LEARN.stories[L()]),learnPathsOpen[2],'learnPath2')
+    + pathHTML(PATH_ICONS.games,'#c9972f',t('games'),q.games,games,learnPathsOpen[3],'learnPath3')
+    + pathHTML(PATH_ICONS.story,'#7a68b8',t('storybook'),q.story,'<div class="card center story-card"><p class="muted">'+esc(t('audiobookBy'))+'</p><audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>',learnPathsOpen[4],'learnPath4')
+    + pathHTML(PATH_ICONS.tips,'#e58aa5',t('tips'),q.tips,learnCards('consejo', LEARN.tips[L()]),learnPathsOpen[5],'learnPath5')
     + creditsHTML() + '</section>';
 }
 
@@ -3202,7 +3212,7 @@ function sensHTML(){
     h+='<button class="bigbtn gold" id="sensStart">'+esc(X.start)+'</button>';
   } else if(!sensResult){
     const done=sensAnswers.filter(a=>a!==null).length+sensMetaDone();
-    h+='<p class="center" style="font-weight:800">'+esc(X.answered(done,X.q.length+32))+'</p>'
+    h+='<p class="center" id="sensCount" style="font-weight:800">'+esc(X.answered(done,X.q.length+32))+'</p>'
       +(sensMsg?'<div class="warn" role="alert">💛 '+esc(sensMsg)+'</div>':'');
     X.senses.forEach((sn,si)=>{
       h+='<h3 style="text-align:left;margin:20px 0 4px">'+SENS_ICONS[si]+' '+esc(sn)+'</h3>';
@@ -3416,9 +3426,9 @@ const PARENT_ICONS={
  lang:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7.5 10.5 7.5 17S29 36 24 41c-5-5-7.5-10.5-7.5-17S19 12 24 7z"/></svg>',
  mode:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="6" y="15" width="36" height="18" rx="9"/><circle cx="17" cy="24" r="5" fill="currentColor" stroke="none"/></svg>',
  data:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10" stroke-linecap="round"/></svg>'};
-function parentPath(i,icon,color,body,open){
+function parentPath(i,icon,color,body){
   const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];
-  return pathHTML(icon,color,g[0],g[1],body,open);
+  return pathHTML(icon,color,g[0],g[1],body,parentsOpen[i],'parentPath'+i);
 }
 function pagePadres(){
   const p = S.profile;
@@ -3466,11 +3476,11 @@ function pagePadres(){
     + creditsHTML();
   return '<section class="page on page-padres">'
     + guardHeadHTML('guard-deep',t('parentsTitle'),PARENTS_SUB[L()]||PARENTS_SUB.es)
-    + parentPath(0,PARENT_ICONS.family,'#c05a7d',familia,true)
-    + parentPath(1,PARENT_ICONS.support,'#4c8a5f',acomp,false)
-    + parentPath(2,PARENT_ICONS.lang,'#2f7fc4',idioma,false)
-    + parentPath(3,PARENT_ICONS.mode,'#7a68b8',modo,false)
-    + parentPath(4,PARENT_ICONS.data,'#b57f14',datos,false)
+    + parentPath(0,PARENT_ICONS.family,'#c05a7d',familia)
+    + parentPath(1,PARENT_ICONS.support,'#4c8a5f',acomp)
+    + parentPath(2,PARENT_ICONS.lang,'#2f7fc4',idioma)
+    + parentPath(3,PARENT_ICONS.mode,'#7a68b8',modo)
+    + parentPath(4,PARENT_ICONS.data,'#b57f14',datos)
     + '</section>';
 }
 function privacyHTML(){
@@ -3601,6 +3611,10 @@ function render(){
 
 function bindPage(main){
   bindFood(main);
+  for(let i=0;i<5;i++){ const el=document.getElementById('parentPath'+i);
+    if(el) el.addEventListener('toggle',()=>{ parentsOpen[i]=el.open; }); }
+  for(let i=1;i<6;i++){ const el=document.getElementById('learnPath'+i);
+    if(el) el.addEventListener('toggle',()=>{ learnPathsOpen[i]=el.open; }); }
   main.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click', ()=>shareLink(b.dataset.share)));
   main.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', ()=>copyShareLink(b.dataset.copy)));
   const on = (id, ev, fn)=>{ const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
@@ -3932,19 +3946,29 @@ function bindPage(main){
     else toast(txt);
   });
   on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensMsg=''; render(); });
-  on('sensStart','click', ()=>{ sensAnswers=Array(senst().q.length).fill(null); sensMeta=Array.from({length:8},()=>({intensity:null,freq:null,impact:null,ctx:[]})); sensResult=null; sensMsg=''; render(); });
+  const sensCountUpdate=()=>{ const el=document.getElementById('sensCount');
+    if(el){ const done=sensAnswers.filter(a=>a!==null).length+sensMetaDone();
+      el.textContent=senst().answered(done,senst().q.length+32); } };
+  on('sensStart','click', ()=>{ sensAnswers=Array(senst().q.length).fill(null); sensMeta=Array.from({length:8},()=>({intensity:null,freq:null,impact:null,ctx:[]})); sensResult=null; sensMsg=''; parentsOpen[1]=true; render();
+    const el=document.getElementById('sensStart')||document.getElementById('sensCount');
+    if(el) el.scrollIntoView({block:'center'}); });
   main.querySelectorAll('[data-sensq]').forEach(b=>b.addEventListener('click', ()=>{
-    sensAnswers[+b.dataset.sensq]=+b.dataset.sensv; sensMsg=''; render();
+    sensAnswers[+b.dataset.sensq]=+b.dataset.sensv; sensMsg='';
+    main.querySelectorAll('[data-sensq="'+b.dataset.sensq+'"]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+    sensCountUpdate();
   }));
   main.querySelectorAll('[data-sensmeta]').forEach(b=>b.addEventListener('click', ()=>{
-    const parts=b.dataset.sensmeta.split(':'); sensMeta[+parts[0]][parts[1]]=+parts[2]; sensMsg=''; render();
+    const parts=b.dataset.sensmeta.split(':'); sensMeta[+parts[0]][parts[1]]=+parts[2]; sensMsg='';
+    main.querySelectorAll('[data-sensmeta]').forEach(x=>{ const q=x.dataset.sensmeta.split(':');
+      if(q[0]===parts[0]&&q[1]===parts[1]){ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); } });
+    sensCountUpdate();
   }));
   main.querySelectorAll('[data-sensctx]').forEach(b=>b.addEventListener('click', ()=>{
     const parts=b.dataset.sensctx.split(':'), arr=sensMeta[+parts[0]].ctx, v=+parts[1];
     const ix=arr.indexOf(v); if(ix>=0) arr.splice(ix,1); else arr.push(v);
-    sensMsg=''; render();
+    sensMsg=''; const on=ix<0; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); sensCountUpdate();
   }));
-  on('sensFinish','click', ()=>{
+  on('sensFinish','click', ()=>{ parentsOpen[1]=true;
     const missing=sensAnswers.filter(a=>a===null).length+(32-sensMetaDone());
     if(missing){ sensMsg=senst().missing(missing); render(); return; }
     sensMsg='';
@@ -3953,7 +3977,7 @@ function bindPage(main){
     sensResult={bySense:bySense, answers:sensAnswers.slice(), meta:JSON.parse(JSON.stringify(sensMeta))};
     render();
   });
-  on('saveSens','click', ()=>{
+  on('saveSens','click', ()=>{ parentsOpen[1]=true;
     if(!sensResult) return;
     S.sensoryProfiles.push({date:new Date().toLocaleString(), bySense:sensResult.bySense, answers:sensResult.answers, meta:sensResult.meta});
     save(); toast(senst().saved); render();
@@ -3987,7 +4011,7 @@ function bindPage(main){
     S.sensoryDiary.push({date:new Date().toLocaleString(), moment:moment.trim(), sense:sense, what:what.trim(), helped:helped.trim()});
     save(); toast(sensg().added); render();
   });
-  on('redoSens','click', ()=>{ sensAnswers=null; sensResult=null; sensMeta=null; sensMsg=''; render(); });
+  on('redoSens','click', ()=>{ parentsOpen[1]=true; sensAnswers=null; sensResult=null; sensMeta=null; sensMsg=''; render(); });
 
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
     S.settings.mode = b.dataset.mode; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; render();
