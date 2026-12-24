@@ -12042,15 +12042,19 @@ function pageInicio(){
     + '<div><h1>'+esc(greetName ? ({es:'¡Hola, ',en:'Hello, ',pt:'Olá, ',fr:'Bonjour, ',it:'Ciao, '}[L()]||'¡Hola, ')+greetName+'!' : t('hello'))+'</h1>'
     + '<p>'+esc(ht().power)+'</p>'+okapiQueHTML()+'</div></div>'
     + homePhraseHTML()
-    /* v228: SOS y Calma primero, grandes y claros para crisis:
-       se ven de un vistazo, sin colores de alarma. */
+    /* v229: SOS, Mi voz y Calma juntos al principio, los tres grandes.
+       Mi voz es herramienta fundamental de ayuda: en el centro, con
+       la misma presencia que SOS y Calma, sin colores de alarma. */
     + '<div class="home-clean-actions">'
     + '<button type="button" class="home-sos" data-go="sos" aria-label="'+esc(sost().home)+'">'
     + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.6 4 10.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.2c0 5.4-8 10.3-8 10.3z"/></svg></span>'
-    + '<b>'+esc(sost().home)+'</b><small>'+esc({es:'Te guiamos paso a paso',en:'We guide you step by step',pt:'Guiamos-te passo a passo',fr:'On te guide pas à pas',it:'Ti guidiamo passo passo'}[L()]||'Te guiamos paso a paso')+'</small></button>'
+    + '<b>SOS</b><small>'+esc({es:'Ayuda ahora',en:'Help now',pt:'Ajuda agora',fr:'Aide maintenant',it:'Aiuto ora'}[L()]||'Ayuda ahora')+'</small></button>'
+    + '<button type="button" class="home-mivoz" data-go="mivoz" aria-label="'+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'">'
+    + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10v3M12 8.5v6M15.5 10v3"/></svg></span>'
+    + '<b>'+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'</b><small>'+esc({es:'Toca y habla',en:'Tap and speak',pt:'Toca e fala',fr:'Touche et parle',it:'Tocca e parla'}[L()]||'Toca y habla')+'</small></button>'
     + '<button type="button" class="home-calma" data-go="calma" aria-label="'+esc(t('calmNow').replace(/^\S+\s/,''))+'">'
     + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 10 5.5 19 4.5c.8 8.5-4 14-11.5 14.5"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg></span>'
-    + '<b>'+esc(t('calmNow').replace(/^\S+\s/,''))+'</b><small>'+esc(ht().calmSub)+'</small></button>'
+    + '<b>'+esc({es:'Calma',en:'Calm',pt:'Calma',fr:'Calme',it:'Calma'}[L()]||'Calma')+'</b><small>'+esc({es:'Respira tranquilo',en:'Breathe easy',pt:'Respira tranquilo',fr:'Respire doucement',it:'Respira piano'}[L()]||'Respira tranquilo')+'</small></button>'
     + '</div>'
     + '<div class="home-clean-doors">'
     + asstStripHTML()
@@ -16776,6 +16780,41 @@ body .page-inicio .home-phrase .hp-row button{min-height:34px!important;padding:
 @keyframes rcRecPulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.45)}50%{box-shadow:0 0 0 9px rgba(192,57,43,0)}}
 #rcText{max-height:120px!important;overflow-y:auto!important}
 @media(prefers-reduced-motion:reduce){#rcMic.rec{animation:none}}
+</style>
+<style id="ok-v229-trio">
+/* v229: SOS · Mi voz · Calma, los tres juntos al principio de Inicio.
+   Compacto, minimalista, elegante, estilo Meta: una sola fila, tres
+   botones grandes iguales, icono en círculo, letra clara, sin ruido.
+   Mi voz en el centro con azul guardián: herramienta fundamental. */
+.home-clean-actions{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:10px!important;margin:0 0 14px!important}
+.home-clean-actions button{min-height:138px!important;border-radius:24px!important;padding:16px 6px 14px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  cursor:pointer!important;text-align:center!important;font:inherit!important;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.home-clean-actions button:active{transform:scale(.97)}
+.home-clean-actions button:focus-visible{outline:3px solid rgba(217,164,65,.65)!important;outline-offset:2px}
+.home-clean-actions .ha-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-bottom:3px}
+.home-clean-actions .ha-ic svg{width:28px;height:28px;display:block}
+.home-clean-actions button b{font-size:20px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.01em!important}
+.home-clean-actions button small{font-size:13px!important;line-height:1.3!important;font-weight:550!important}
+.home-clean-actions .home-sos{background:linear-gradient(180deg,#fdeeda,#fbe3c2)!important;border:2px solid #eec27a!important;color:#7a4a00!important;box-shadow:0 10px 26px rgba(201,151,47,.22)!important}
+.home-clean-actions .home-sos .ha-ic{background:#fff7e8;color:#b97a08;border:1.5px solid #eec27a}
+.home-clean-actions .home-sos small{color:#8a6420!important}
+.home-clean-actions .home-mivoz{background:linear-gradient(180deg,#1d5f9e,#144a7d)!important;border:2px solid #144a7d!important;color:#fff!important;box-shadow:0 12px 28px rgba(20,74,125,.30)!important}
+.home-clean-actions .home-mivoz .ha-ic{background:rgba(255,255,255,.16);color:#f7c948;border:1.5px solid rgba(247,201,72,.75)}
+.home-clean-actions .home-mivoz small{color:#d7e8f7!important}
+.home-clean-actions .home-calma{background:linear-gradient(180deg,#eaf5ec,#d9ecdd)!important;border:2px solid #a9cdb0!important;color:#1e5c3a!important;box-shadow:0 10px 26px rgba(70,130,90,.16)!important}
+.home-clean-actions .home-calma .ha-ic{background:#f4faf5;color:#2e7d4f;border:1.5px solid #a9cdb0}
+.home-clean-actions .home-calma small{color:#3d7050!important}
+@media(max-width:380px){
+  .home-clean-actions{gap:8px!important}
+  .home-clean-actions button{min-height:128px!important;padding:14px 4px 12px!important;border-radius:22px!important}
+  .home-clean-actions .ha-ic{width:48px;height:48px}
+  .home-clean-actions .ha-ic svg{width:25px;height:25px}
+  .home-clean-actions button b{font-size:18px!important}
+  .home-clean-actions button small{font-size:12.5px!important}
+}
+@media(prefers-reduced-motion:reduce){.home-clean-actions button{transition:none}}
 </style>
 </body>
 </html>
