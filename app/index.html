@@ -1339,7 +1339,7 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], mivozFavs:[], calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{}
   };
 }
@@ -1367,7 +1367,7 @@ function loadState(user){
       d.settings = Object.assign(d.settings, p.settings||{});
       if(d.settings.voice!=='father') d.settings.voice='mother';
       d.profile = Object.assign(d.profile, p.profile||{});
-      ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','evaluations','sensoryProfiles','sensoryDiary','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
@@ -2337,8 +2337,8 @@ function routineOrderedSteps(){
   return order.map(k=>byKey[k]);
 }
 function routineVisibleSteps(){
-  const hidden = S.routineHidden||[];
-  return routineOrderedSteps().filter(st=>!hidden.includes(st.key));
+  const hidden = S.routineHidden||[]; const deleted = S.routineDeleted||[];
+  return routineOrderedSteps().filter(st=>!hidden.includes(st.key)&&!deleted.includes(st.key));
 }
 function pageRutinas(){
   const canEdit = true; /* Rutinas siempre acomodables por la familia, también en modo niño */
@@ -2355,7 +2355,7 @@ function pageRutinas(){
       + '<button data-move="'+st.key+':up" aria-label="'+esc(rt('up'))+': '+esc(st.label)+'" '+(idx===0?'disabled':'')+'>↑ '+esc(rt('up'))+'</button>'
       + '<button data-move="'+st.key+':down" aria-label="'+esc(rt('down'))+': '+esc(st.label)+'" '+(idx===visible.length-1?'disabled':'')+'>↓ '+esc(rt('down'))+'</button>'
       + '<button data-hide="'+st.key+'" aria-label="'+esc(rt('hide'))+': '+esc(st.label)+'">🙈 '+esc(rt('hide'))+'</button>'
-      + (st.baseIdx<0?'<button data-delcustom="'+st.key+'" aria-label="Borrar paso propio: '+esc(st.label)+'">🗑️</button>':'')
+      + '<button data-deltask="'+st.key+'" aria-label="Borrar tarea: '+esc(st.label)+'">🗑️ Borrar</button>'
       + '</div></div>';
   }).join('');
   let editHTML=''; let editBottom='';
@@ -3711,7 +3711,7 @@ function bindPage(main){
   });
   main.querySelectorAll('[data-reset-routine]').forEach(b=>b.addEventListener('click', ()=>{
     if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='⚠️ ¿Seguro? Toca otra vez para volver a la original'; setTimeout(()=>{b.dataset.armed='';render();},4000); return; }
-    S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDone={};
+    S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDeleted=[]; S.routineDone={};
     routineEdit=false; save(); toast(rt('resetDone')); render();
   }));
   let dragKey=null;
@@ -3727,10 +3727,20 @@ function bindPage(main){
   });
   on('resetOriginal','click', ()=>{
     if(!window.confirm(rt('resetConfirm'))) return;
-    S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDone={};
+    S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDeleted=[]; S.routineDone={};
     routineEdit=false; save(); toast(rt('resetDone')); render();
   });
-  on('resetDay','click', ()=>{ S.routineDone={}; save(); render(); });
+  main.querySelectorAll('[data-deltask]').forEach(b=>b.addEventListener('click', ()=>{
+    const key=b.dataset.deltask;
+    if(key.startsWith('custom')){ const idx=+key.replace('custom',''); S.customSteps.splice(idx,1);
+      const remap=k=>{ if(!k.startsWith('custom')) return k; const i=+k.replace('custom',''); return i===idx?null:(i>idx?'custom'+(i-1):k); };
+      S.routineOrder=(S.routineOrder||[]).map(remap).filter(Boolean);
+      S.routineHidden=(S.routineHidden||[]).map(remap).filter(Boolean);
+      S.routineDeleted=(S.routineDeleted||[]).map(remap).filter(Boolean);
+    } else { if(!S.routineDeleted) S.routineDeleted=[]; if(!S.routineDeleted.includes(key)) S.routineDeleted.push(key); }
+    delete S.routineDone[key]; save(); toast('Tarea borrada 🗑️'); render();
+  }));
+  on('resetDay','click', ()=>{ S.routineDone={}; save(); toast('🌅 Día nuevo: marcas borradas'); render(); });
 
   /* Aprender */
   main.querySelectorAll('[data-clip]').forEach(b=>b.addEventListener('click', ()=>{
