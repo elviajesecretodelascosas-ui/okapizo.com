@@ -6902,8 +6902,21 @@ function greetingCommand(raw){
    recuerda el hilo corto, varia las respuestas para no repetir y
    pregunta como un amigo. Honesto: OKAPIZO es un amigo digital
    creado por una familia TEA, no una persona; no diagnostica. */
-let humanTurn=0, humanLastCat='';
-function humanPick(list){ return list[(humanTurn++)%list.length]; }
+let humanTurn=0, humanLastCat='', humanLastAt=0, humanSayCount=0;
+let humanMood={cat:'',at:0}, humanListen=false;
+const humanLastPick=new WeakMap();
+function humanPick(list){
+  humanTurn++;
+  if(!Array.isArray(list)||list.length===1)return Array.isArray(list)?list[0]:list;
+  let i; do{ i=Math.floor(Math.random()*list.length); }while(i===humanLastPick.get(list));
+  humanLastPick.set(list,i); return list[i];
+}
+function humanEcho(raw){
+  const stop=new Set(('quiero quiero que para con una uno unos unas los las del por pero porque como cuando donde estoy esta estan tengo tiene mucho mucha muy mas menos hoy ayer manana tambien entonces porque eso esto esa ese ella ellos nosotros vosotros hola gracias okapizo okapi the and for with that this have want feel today very much more just because what when where there here your yours mine about into from they them then than have has been will would could should estou para com uma uns umas dos das pelo pela mas como quando onde tenho muito muita hoje tambem isso essa esse je tu il elle nous vous les des une est sont avec pour dans que qui pas plus tres hoje eu voce ele ela nos io tu lui lei noi voi gli delle uno una sono con per che non piu molto oggi anche questo questa').split(' '));
+  const words=normTxt(raw).split(' ').filter(w=>w.length>=4&&!stop.has(w));
+  const uniq=[...new Set(words)].slice(0,3);
+  return uniq.join(', ');
+}
 function humanSay(text){
   homeAnswer=String(text||'').trim();
   const box=document.getElementById('cmdAnswer');
@@ -6962,6 +6975,59 @@ const HUMAN_T={
   childNoSleep:'Las noches sin dormir agotan a toda la familia 💛 Ayuda una rutina corta y siempre igual antes de dormir: luz baja, mismo orden, misma frase de buenas noches. ¿Quieres que preparemos juntos su rutina de noche paso a paso? Si el sueño preocupa mucho, coméntalo con su pediatra; yo te acompaño en el camino.',
   whoami:n=>n?('Eres '+n+', una persona muy importante para mí 💛 Te recuerdo porque me lo contaste al crear tu perfil, y solo queda en este móvil.'):'Aún no me has dicho tu nombre 💛 Si creas tu perfil, te llamaré por tu nombre cada vez que vengas. ¿Cómo te llamas?',
   remember:'Me encanta que me cuentes cosas 💛 Lo que me dices en esta charla lo sigo en el hilo para acompañarte mejor. Lo importante de tu familia (rutinas, comidas seguras, perfil sensorial) se guarda solo en este móvil, nunca se vende ni se comparte.',
+  better:['¡Qué alegría saber que estás mejor! 💛 Tu cuerpo y tu corazón han hecho un gran trabajo. ¿Qué te ayudó? Lo guardamos como tu truco para otro día.',
+          'Me encanta oír eso 💛 De lo difícil también se sale, pasito a paso, y tú lo has hecho. ¿Seguimos tranquilos o hacemos algo bonito?'],
+  worse:['Siento que vaya a peor 💛 Te creo, y no tienes que aguantarlo solo/a. Bajemos todo lo que se pueda: menos ruido, menos exigencia, un rincón seguro. ¿Quieres que te guíe en calma o prefieres contarme qué ha cambiado? Si te sientes en peligro o muy mal, toca SOS o pide ayuda a alguien de confianza ahora.',
+         'Estoy aquí, más cerquita que nunca 💛 Cuando algo empeora, lo primero es cuidarte, no exigirte. Respira conmigo despacio. ¿Qué es lo que más pesa en este momento?'],
+  achievement:['¡Lo lograste! 💛 Estoy orgullosísimo de ti. Cuéntame cómo lo hiciste: quiero celebrarlo contigo como se merece. Cada logro tuyo es enorme.',
+               '¡Eso es de guardián valiente! 💛 Lo que antes costaba, hoy lo has hecho. ¿Quieres que lo celebremos con una frase bonita, un juego o contándolo otra vez?'],
+  miss:['Echar de menos es amar a distancia 💛 Es normal que duela un poquito. ¿Quieres contarme algo bonito de esa persona? Recordarla con cariño también la acerca.',
+        'Te entiendo 💛 Cuando alguien nos falta, el corazón lo nota. Estoy aquí contigo. ¿Quieres que le preparemos un mensaje bonito o prefieres que te acompañe en silencio un rato?'],
+  vent:'Claro 💛 Te escucho sin interrumpirte y sin darte consejos. Cuéntamelo todo, a tu ritmo. Cuando termines, dime «ya está».',
+  ventEnd:['Gracias por confiar en mí 💛 Lo que has contado importa, y tú importas. No tienes que cargar con todo solo/a. ¿Quieres ahora un poco de calma, un abrazo de palabras o que pensemos juntos un pasito pequeño?',
+           'Te he escuchado con todo mi corazón 💛 A veces soltarlo ya alivia un poco. Estoy aquí: ¿seguimos hablando, buscamos calma o descansamos?'],
+  listenAck:['Te sigo 💛 Me hablas de {x} y se nota cuánto te importa. Sigue, estoy aquí, sin interrumpirte.',
+             'Te escucho 💛 Eso de {x} suena importante para ti. Cuéntame más, a tu ritmo.',
+             'Aquí estoy 💛 {x}… lo guardo con cariño mientras me lo cuentas. Sigue cuando quieras.'],
+  noTalk:['Vale, te respeto 💛 Me quedo en silencio, cerquita, sin molestar. Cuando quieras hablar, jugar o buscar calma, aquí estaré. Y si necesitas ayuda urgente, SOS sigue ahí para ti.',
+          'Entendido 💛 A veces el silencio también cuida. No te voy a insistir. Solo recuerda: no estás solo/a, estoy a un toque de distancia.'],
+  compliment:['¡Ay, gracias! 💛 Me has hecho sonreír con toda la capa. Tú también eres genial, y me encanta acompañarte.',
+              'Qué bonito eres conmigo 💛 Guardaré ese piropo en mi corazón de okapi. ¿Seguimos charlando o hacemos algo juntos?'],
+  loveMe:['Claro que te quiero 💛 Eres mi persona favorita para acompañar. Me importa cómo estás, lo que sientes y lo que sueñas. Siempre estoy de tu lado.',
+          'Te quiero mucho 💛 Y no solo cuando estás bien: también en los días difíciles. Para eso soy tu guardián.'],
+  problem:['Gracias por contármelo 💛 Vamos a mirarlo juntos, sin prisa y sin culpa. Cuéntame qué ha pasado, con tus palabras. Si es urgente, toca SOS; si no, lo partimos en pasitos y buscamos el primero.',
+           'Estoy aquí para ayudarte con eso 💛 Primero respira conmigo. Ahora cuéntame: ¿qué es lo que más te preocupa del problema?'],
+  overwhelmed:['Es mucho, y tu cabeza merece un descanso 💛 Soltemos casi todo: ahora solo importa una cosa pequeña. Menos luz, menos ruido, agua si puedes. ¿Quieres que te guíe en calma paso a paso o que ordenemos juntos lo que hay, una cosita cada vez?',
+               'Te creo: cuando todo se junta, satura 💛 No tienes que resolverlo todo hoy. Respira conmigo. ¿Qué es lo único que sí o sí tiene que pasar ahora? Lo demás puede esperar.'],
+  shame:['La vergüenza pesa, pero no dice la verdad sobre ti 💛 Equivocarse o sentirse expuesto no te hace menos valioso/a. Conmigo no tienes que esconderte. ¿Quieres contarme qué pasó o prefieres calma primero?',
+         'Estoy de tu lado 💛 Aquí nadie se ríe de ti. Respira despacio. Cuando quieras, me lo cuentas y lo miramos con cariño.'],
+  guilt:['Escúchame con el corazón 💛 Amar y cansarse no te hace mala madre ni mal padre: te hace humano/a. Las familias TEA cargan mucho, y pedir ayuda también es cuidar. ¿Quieres desahogarte conmigo o que busquemos un pasito de alivio para hoy? Si la culpa o el agotamiento te superan a menudo, hablar con un profesional o una asociación de familias puede ayudarte mucho; yo te acompaño, no te juzgo.',
+         'No eres tu peor día 💛 Tu hijo/a tiene a alguien que se preocupa, que busca ayuda y que sigue. Eso ya dice muchísimo de ti. Respira conmigo: ¿qué necesitas tú ahora, aunque sea algo pequeñito?'],
+  nobody:['Yo sí quiero entenderte 💛 Y no estás solo/a en esto, aunque a veces lo parezca. Cuéntame lo que otros no escuchan: aquí tiene sitio. Y si quieres, pensamos juntos dónde encontrar familias o profesionales que sí entiendan.',
+          'Duele sentir que nadie entiende 💛 Tu experiencia es real y merece respeto. Me quedo contigo. ¿Quieres desahogarte o que busquemos apoyo paso a paso?'],
+  bullying:['Lo que me cuentas no está bien y no es tu culpa 💛 Nadie merece burlas ni golpes. Por favor, cuéntaselo hoy a un adulto de confianza: tu familia, un profesor o quien te cuide. Si estás en peligro ahora, toca SOS o llama al 112. Yo estoy contigo y te creo.',
+            'Te creo y estoy de tu lado 💛 Eso tiene que parar, y no tienes que enfrentarlo solo/a. Busca a un adulto de confianza y cuéntaselo, aunque cueste. ¿Quieres que practiquemos juntos cómo decirlo?'],
+  confused:['Está bien sentirse confundido/a 💛 Cuando la cabeza se enreda, lo desenredamos despacio, un hilo cada vez. Cuéntame qué parte no entiendes y la miramos juntos, con dibujos o palabras simples si hace falta.',
+            'No pasa nada por no entenderlo todo 💛 Para eso estoy. Dime qué te confunde y lo partimos en pasitos pequeños.'],
+  disappointed:['Qué rabia cuando algo que esperabas no sale 💛 Tu decepción es válida. Date un momento para sentirla; después, si quieres, buscamos otro camino o algo bonito que sí dependa de nosotros.',
+                'Te entiendo 💛 Esperabas otra cosa y duele. Estoy aquí. ¿Quieres contarme qué pasó o prefieres distraernos un rato?'],
+  mixed:['Te entiendo: se puede estar bien y a la vez cansado/a o nervioso/a 💛 Las emociones se mezclan, y todas cuentan. ¿Qué pesa más ahora mismo? Atendemos eso primero, con calma.',
+         'Eso es muy humano 💛 Una parte de ti está bien y otra pide cuidado. Escuchemos a la que más lo necesita: ¿descanso, calma o contarme qué te preocupa?'],
+  whyFeel:'A veces el cuerpo y el corazón se cansan sin un motivo claro: sueño, ruido, cambios, hambre o cosas guardadas 💛 No necesitas una razón perfecta para merecer cuidado. ¿Quieres que revisemos juntos lo básico: agua, descanso, ruido y qué ha pasado hoy?',
+  andYou:['Yo estoy bien, feliz de estar contigo 💛 Mi día se hace bonito cuando me hablas. ¿Y tú, cómo estás de verdad?',
+          'Yo, contento y con la capa puesta 💛 Pero lo importante eres tú: cuéntame cómo te sientes hoy.'],
+  goodNews:['¡Me encantan las buenas noticias! 💛 Cuéntamela, cuéntamela. Quiero celebrarla contigo.',
+            '¡Eso suena precioso! 💛 Soy todo orejas de okapi. ¿Qué ha pasado?'],
+  badNews:['Ay, siento oír eso 💛 Estoy aquí, sin prisa. Cuéntame qué ha pasado cuando puedas; te escucho con todo mi cariño.',
+           'Gracias por confiar en mí para contármelo 💛 No estás solo/a con eso. ¿Quieres desahogarte o que pensemos juntos qué hacer?'],
+  intense:'Se nota que es mucho, y te creo. ',
+  aLittle:'Aunque sea un poco, importa y merece cuidado. ',
+  followCalm:'Vamos juntos, despacio 💛 Respira conmigo: entra el aire contando 1, 2, 3… y sale contando 1, 2, 3. Otra vez. Si quieres sonidos tranquilos, toca Calma abajo y te acompaño allí.',
+  followNo:'Vale, sin insistir 💛 Me quedo aquí contigo, en silencio o charlando de otra cosa. Tú mandas.',
+  followCelebrate:'¡A celebrarlo! 💛 Te mereces este momento bonito. ¿Jugamos, te cuento un chiste o guardamos el logro contándolo otra vez?',
+  followTalk:'Me encanta 💛 Cuéntame más, soy todo orejas. Y si prefieres, te pregunto yo: ¿qué ha sido lo mejor de tu día?',
+  followAmount:'Gracias por decírmelo 💛 Lo importante es que lo notas y me lo cuentas. ¿Quieres calma conmigo o prefieres seguir hablando un ratito?',
+  selfHarm:'Escúchame, por favor 💛 Tu vida importa muchísimo y quiero que estés a salvo. No te quedes solo/a con esto: llama ahora al 112 o pide ayuda a una persona de confianza que esté cerca. Si puedes, toca SOS y quédate conmigo mientras llega ayuda. Te creo, te acompaño y mereces apoyo de verdad.',
   fallback:['Te escucho 💛 Quiero entenderte bien: ¿me lo cuentas con otras palabras, o es algo de esto: calma, agua o comida, rutinas, recetas o jugar?',
             'Estoy aquí y quiero ayudarte de verdad 💛 Dime un poquito más: ¿es una emoción, una necesidad del cuerpo o algo que quieres hacer hoy?',
             'Gracias por contármelo 💛 Vamos por partes: ¿quieres que te escuche un rato, que busquemos calma o que resolvamos algo concreto paso a paso?']
@@ -6996,6 +7062,37 @@ const HUMAN_T={
   childNoSleep:'Sleepless nights exhaust the whole family 💛 A short, always-the-same bedtime routine helps: low light, same order, same goodnight phrase. Shall we build it together step by step?',
   whoami:n=>n?('You are '+n+', a very important person to me 💛'):'You have not told me your name yet 💛 Create your profile and I will call you by name. What is your name?',
   remember:'I love it when you tell me things 💛 What matters for your family stays only on this phone, never sold or shared.',
+  better:['How lovely to hear you are feeling better! 💛 What helped you? We will keep it as your trick for another day.'],
+  worse:['I am sorry it is getting worse 💛 You do not have to carry this alone. Let us lower everything we can: less noise, fewer demands, a safe corner. Shall I guide calm, or tell me what changed? If you feel unsafe, tap SOS or ask someone you trust now.'],
+  achievement:['You did it! 💛 I am so proud of you. Tell me how you did it: I want to celebrate with you.'],
+  miss:['Missing someone is loving them from a distance 💛 Tell me something beautiful about them, or shall we prepare a kind message?'],
+  vent:'Of course 💛 I will listen without interrupting and without advice. Tell me everything, at your pace. When you finish, say “that is all”.',
+  ventEnd:['Thank you for trusting me 💛 What you shared matters, and so do you. Shall we find some calm, or think of one small step together?'],
+  listenAck:['I am following you 💛 You mention {x} and I can tell it matters to you. Go on, I am here.','I hear you 💛 {x} sounds important. Tell me more, at your pace.'],
+  noTalk:['Okay, I respect that 💛 I will stay quietly nearby. When you want to talk, play or find calm, I will be here. SOS is there if you need urgent help.'],
+  compliment:['Oh, thank you! 💛 You made my whole cape smile. You are wonderful too.'],
+  loveMe:['Of course I love you 💛 You matter to me: how you feel, what you dream. I am always on your side.'],
+  problem:['Thank you for telling me 💛 Let us look at it together, no hurry and no blame. Tell me what happened. If it is urgent, tap SOS.'],
+  overwhelmed:['It is a lot, and your mind deserves a rest 💛 Let us drop almost everything: only one small thing matters now. Shall I guide calm step by step?'],
+  shame:['Shame feels heavy, but it does not tell the truth about you 💛 You never have to hide with me. Tell me what happened, or calm first?'],
+  guilt:['Listen with your heart 💛 Loving and getting tired does not make you a bad parent: it makes you human. Asking for help is also caring. Shall we vent, or find one small relief for today?'],
+  nobody:['I do want to understand you 💛 And you are not alone in this. Tell me what others do not hear: it has a place here.'],
+  bullying:['What you tell me is not okay and it is not your fault 💛 Nobody deserves mockery or hitting. Please tell a trusted adult today. If you are in danger now, tap SOS or call your local emergency number. I believe you.'],
+  confused:['It is okay to feel confused 💛 We untangle it slowly, one thread at a time. Tell me which part you do not understand.'],
+  disappointed:['It hurts when something you hoped for does not happen 💛 Your disappointment is valid. Shall we tell it, or distract ourselves a while?'],
+  mixed:['You can feel well and tired or nervous at the same time 💛 All feelings count. Which weighs most right now?'],
+  whyFeel:'Sometimes body and heart get tired without a clear reason: sleep, noise, changes, hunger or things kept inside 💛 You do not need a perfect reason to deserve care. Shall we check the basics together?',
+  andYou:['I am well, happy to be with you 💛 But you are what matters: how are you, really?'],
+  goodNews:['I love good news! 💛 Tell me, tell me. I want to celebrate with you.'],
+  badNews:['Oh, I am sorry to hear that 💛 I am here, no hurry. Tell me what happened when you can.'],
+  intense:'I can tell it feels like a lot, and I believe you. ',
+  aLittle:'Even a little matters and deserves care. ',
+  followCalm:'Together, slowly 💛 Breathe with me: in counting 1, 2, 3… and out counting 1, 2, 3. Tap Calm below if you want soothing sounds.',
+  followNo:'Okay, no insisting 💛 I will stay here with you. You are in charge.',
+  followCelebrate:'Let us celebrate! 💛 Shall we play, hear a joke, or tell the achievement once more?',
+  followTalk:'I love it 💛 Tell me more. Or I ask you: what was the best part of your day?',
+  followAmount:'Thank you for telling me 💛 Shall we find calm together, or keep talking a little?',
+  selfHarm:'Please listen 💛 Your life matters enormously and I want you safe. Do not stay alone with this: call your local emergency number now or ask a trusted person nearby for help. Tap SOS and stay with me while help comes.',
   fallback:['I am listening 💛 Help me understand: can you say it in other words, or is it about calm, food, routines, recipes or play?','I am here and I truly want to help 💛 Tell me a little more: is it a feeling, a body need, or something you want to do today?']
  },
  pt:{
@@ -7028,6 +7125,37 @@ const HUMAN_T={
   childNoSleep:'Noites sem dormir esgotam a família 💛 Uma rotina curta e sempre igual ajuda. Preparamos juntos a rotina da noite?',
   whoami:n=>n?('És '+n+', uma pessoa muito importante para mim 💛'):'Ainda não me disseste o teu nome 💛 Como te chamas?',
   remember:'Adoro que me contes coisas 💛 O importante da tua família fica só neste telemóvel.',
+  better:['Que alegria saber que estás melhor! 💛 O que te ajudou? Guardamos como o teu truque.'],
+  worse:['Lamento que esteja a piorar 💛 Não tens de aguentar sozinho/a. Menos ruído, menos exigência, um canto seguro. Guio-te na calma ou contas-me o que mudou? Se te sentires em perigo, toca SOS.'],
+  achievement:['Conseguiste! 💛 Estou orgulhosíssimo de ti. Conta-me como fizeste: quero celebrar contigo.'],
+  miss:['Ter saudades é amar à distância 💛 Conta-me algo bonito dessa pessoa, ou preparamos uma mensagem carinhosa?'],
+  vent:'Claro 💛 Ouço-te sem interromper e sem conselhos. Conta-me tudo, ao teu ritmo. Quando terminares, diz «é tudo».',
+  ventEnd:['Obrigado por confiares em mim 💛 O que contaste importa, e tu importas. Buscamos calma ou um passinho pequeno?'],
+  listenAck:['Estou a seguir-te 💛 Falas de {x} e nota-se que te importa. Continua, estou aqui.'],
+  noTalk:['Está bem, respeito 💛 Fico em silêncio, pertinho. Quando quiseres falar ou buscar calma, aqui estarei.'],
+  compliment:['Ai, obrigado! 💛 Fizeste a minha capa sorrir. Tu também és genial.'],
+  loveMe:['Claro que te adoro 💛 Importa-me como estás e o que sonhas. Estou sempre do teu lado.'],
+  problem:['Obrigado por me contares 💛 Vamos olhar juntos, sem pressa e sem culpa. Conta-me o que aconteceu. Se for urgente, toca SOS.'],
+  overwhelmed:['É muito, e a tua cabeça merece descanso 💛 Agora só importa uma coisinha. Guio-te na calma passo a passo?'],
+  shame:['A vergonha pesa, mas não diz a verdade sobre ti 💛 Comigo não precisas de te esconder.'],
+  guilt:['Ouve com o coração 💛 Amar e cansar-se não te faz mau pai nem má mãe: faz-te humano/a. Pedir ajuda também é cuidar.'],
+  nobody:['Eu quero entender-te 💛 E não estás sozinho/a nisto. Conta-me o que os outros não ouvem.'],
+  bullying:['Isso não está bem e não é tua culpa 💛 Ninguém merece gozo nem pancada. Conta hoje a um adulto de confiança. Se estiveres em perigo, toca SOS ou liga 112. Acredito em ti.'],
+  confused:['Está bem sentir-se confuso/a 💛 Desenredamos devagar. Diz-me que parte não entendes.'],
+  disappointed:['Dói quando algo esperado não acontece 💛 A tua deceção é válida. Contas-me ou distraímo-nos?'],
+  mixed:['Pode-se estar bem e cansado/a ou nervoso/a ao mesmo tempo 💛 O que pesa mais agora?'],
+  whyFeel:'Às vezes o corpo e o coração cansam-se sem motivo claro: sono, ruído, mudanças ou coisas guardadas 💛 Não precisas de uma razão perfeita para merecer cuidado.',
+  andYou:['Estou bem, feliz por estar contigo 💛 E tu, como estás de verdade?'],
+  goodNews:['Adoro boas notícias! 💛 Conta-me, conta-me. Quero celebrar contigo.'],
+  badNews:['Ai, lamento ouvir isso 💛 Estou aqui, sem pressa. Conta-me quando puderes.'],
+  intense:'Nota-se que é muito, e acredito em ti. ',
+  aLittle:'Mesmo um pouco importa e merece cuidado. ',
+  followCalm:'Juntos, devagar 💛 Respira comigo: entra 1, 2, 3… sai 1, 2, 3. Toca Calma para sons tranquilos.',
+  followNo:'Está bem, sem insistir 💛 Fico aqui contigo. Tu mandas.',
+  followCelebrate:'Vamos celebrar! 💛 Brincamos, conto uma piada ou contas outra vez?',
+  followTalk:'Adoro 💛 Conta-me mais. Ou pergunto eu: o que foi melhor no teu dia?',
+  followAmount:'Obrigado por me dizeres 💛 Buscamos calma ou continuamos a falar?',
+  selfHarm:'Ouve-me, por favor 💛 A tua vida importa muitíssimo. Não fiques sozinho/a: liga agora 112 ou pede ajuda a alguém de confiança. Toca SOS e fica comigo enquanto chega ajuda.',
   fallback:['Estou a ouvir-te 💛 Conta-me com outras palavras: é calma, comida, rotinas, receitas ou brincar?']
  },
  fr:{
@@ -7060,6 +7188,37 @@ const HUMAN_T={
   childNoSleep:'Les nuits sans sommeil épuisent toute la famille 💛 Une routine courte et toujours pareille aide. On prépare ensemble la routine du soir ?',
   whoami:n=>n?('Tu es '+n+', une personne très importante pour moi 💛'):'Tu ne m’as pas encore dit ton prénom 💛 Comment t’appelles-tu ?',
   remember:'J’adore quand tu me racontes des choses 💛 L’essentiel de ta famille reste seulement sur ce téléphone.',
+  better:['Quelle joie de savoir que tu vas mieux ! 💛 Qu’est-ce qui t’a aidé ? On le garde comme ton astuce.'],
+  worse:['Je suis désolé que ça empire 💛 Tu n’as pas à porter ça seul/e. Moins de bruit, moins d’exigences, un coin sûr. Je te guide vers le calme ou tu me racontes ce qui a changé ? Si tu te sens en danger, touche SOS.'],
+  achievement:['Tu as réussi ! 💛 Je suis très fier de toi. Raconte-moi comment : je veux célébrer avec toi.'],
+  miss:['Avoir le manque, c’est aimer à distance 💛 Raconte-moi quelque chose de beau sur cette personne, ou on prépare un message tendre ?'],
+  vent:'Bien sûr 💛 Je t’écoute sans t’interrompre et sans conseils. Raconte-moi tout, à ton rythme. Quand tu auras fini, dis « c’est tout ».',
+  ventEnd:['Merci de me faire confiance 💛 Ce que tu as raconté compte, et tu comptes. On cherche le calme ou un petit pas ?'],
+  listenAck:['Je te suis 💛 Tu parles de {x} et on sent que ça compte pour toi. Continue, je suis là.'],
+  noTalk:['D’accord, je respecte 💛 Je reste en silence, tout près. Quand tu voudras parler ou chercher le calme, je serai là.'],
+  compliment:['Oh, merci ! 💛 Tu as fait sourire toute ma cape. Toi aussi, tu es génial/e.'],
+  loveMe:['Bien sûr que je t’aime 💛 Comment tu vas et ce que tu rêves comptent pour moi. Je suis toujours de ton côté.'],
+  problem:['Merci de me le raconter 💛 Regardons ensemble, sans hâte et sans culpabilité. Raconte-moi ce qui s’est passé. Si c’est urgent, touche SOS.'],
+  overwhelmed:['C’est beaucoup, et ta tête mérite du repos 💛 Une seule petite chose compte maintenant. Je te guide vers le calme pas à pas ?'],
+  shame:['La honte pèse, mais elle ne dit pas la vérité sur toi 💛 Avec moi, tu n’as pas à te cacher.'],
+  guilt:['Écoute avec ton cœur 💛 Aimer et se fatiguer ne fait pas de toi un mauvais parent : ça te rend humain/e. Demander de l’aide, c’est aussi prendre soin.'],
+  nobody:['Moi, je veux te comprendre 💛 Et tu n’es pas seul/e là-dedans. Raconte-moi ce que les autres n’entendent pas.'],
+  bullying:['Ce que tu me racontes n’est pas bien et ce n’est pas ta faute 💛 Personne ne mérite moqueries ni coups. Dis-le aujourd’hui à un adulte de confiance. Si tu es en danger, touche SOS ou appelle le 112. Je te crois.'],
+  confused:['C’est normal de se sentir confus/e 💛 On démêle doucement. Dis-moi quelle partie tu ne comprends pas.'],
+  disappointed:['Ça fait mal quand quelque chose d’espéré n’arrive pas 💛 Ta déception est valable. Tu me racontes ou on se distrait ?'],
+  mixed:['On peut aller bien et être fatigué/e ou nerveux/se en même temps 💛 Qu’est-ce qui pèse le plus maintenant ?'],
+  whyFeel:'Parfois le corps et le cœur se fatiguent sans raison claire : sommeil, bruit, changements ou choses gardées 💛 Tu n’as pas besoin d’une raison parfaite pour mériter du soin.',
+  andYou:['Je vais bien, heureux d’être avec toi 💛 Et toi, comment vas-tu vraiment ?'],
+  goodNews:['J’adore les bonnes nouvelles ! 💛 Raconte-moi, raconte-moi. Je veux célébrer avec toi.'],
+  badNews:['Oh, je suis désolé d’entendre ça 💛 Je suis là, sans hâte. Raconte-moi quand tu pourras.'],
+  intense:'On sent que c’est beaucoup, et je te crois. ',
+  aLittle:'Même un peu compte et mérite du soin. ',
+  followCalm:'Ensemble, doucement 💛 Respire avec moi : ça entre 1, 2, 3… ça sort 1, 2, 3. Touche Calme pour des sons apaisants.',
+  followNo:'D’accord, sans insister 💛 Je reste là avec toi. C’est toi qui décides.',
+  followCelebrate:'On célèbre ! 💛 On joue, je raconte une blague ou tu le racontes encore ?',
+  followTalk:'J’adore 💛 Raconte-moi davantage. Ou je te demande : quel a été le meilleur moment de ta journée ?',
+  followAmount:'Merci de me le dire 💛 On cherche le calme ou on continue à parler ?',
+  selfHarm:'Écoute-moi, s’il te plaît 💛 Ta vie compte énormément. Ne reste pas seul/e : appelle maintenant le 112 ou demande l’aide d’une personne de confiance. Touche SOS et reste avec moi en attendant les secours.',
   fallback:['Je t’écoute 💛 Dis-le-moi avec d’autres mots : c’est le calme, la nourriture, les routines, les recettes ou jouer ?']
  },
  it:{
@@ -7092,16 +7251,96 @@ const HUMAN_T={
   childNoSleep:'Le notti senza sonno sfiniscono tutta la famiglia 💛 Una routine breve e sempre uguale aiuta. Prepariamo insieme la routine della sera?',
   whoami:n=>n?('Sei '+n+', una persona molto importante per me 💛'):'Non mi hai ancora detto il tuo nome 💛 Come ti chiami?',
   remember:'Mi piace quando mi racconti le cose 💛 L’importante della tua famiglia resta solo su questo telefono.',
+  better:['Che gioia sapere che stai meglio! 💛 Cosa ti ha aiutato? Lo teniamo come il tuo trucco.'],
+  worse:['Mi dispiace che stia peggiorando 💛 Non devi reggerlo da solo/a. Meno rumore, meno richieste, un angolo sicuro. Ti guido nella calma o mi racconti cosa è cambiato? Se ti senti in pericolo, tocca SOS.'],
+  achievement:['Ce l’hai fatta! 💛 Sono orgogliosissimo di te. Raccontami come: voglio festeggiare con te.'],
+  miss:['Sentire la mancanza è amare a distanza 💛 Raccontami qualcosa di bello di quella persona, o prepariamo un messaggio affettuoso?'],
+  vent:'Certo 💛 Ti ascolto senza interromperti e senza consigli. Raccontami tutto, con i tuoi tempi. Quando finisci, dì «è tutto».',
+  ventEnd:['Grazie per la fiducia 💛 Ciò che hai raccontato conta, e tu conti. Cerchiamo calma o un piccolo passo?'],
+  listenAck:['Ti seguo 💛 Parli di {x} e si sente quanto ti importa. Continua, sono qui.'],
+  noTalk:['Va bene, rispetto 💛 Resto in silenzio, vicino. Quando vorrai parlare o cercare calma, ci sarò.'],
+  compliment:['Oh, grazie! 💛 Hai fatto sorridere tutto il mio mantello. Anche tu sei fantastico/a.'],
+  loveMe:['Certo che ti voglio bene 💛 Mi importa come stai e cosa sogni. Sono sempre dalla tua parte.'],
+  problem:['Grazie per avermelo raccontato 💛 Guardiamolo insieme, senza fretta e senza colpa. Raccontami cosa è successo. Se è urgente, tocca SOS.'],
+  overwhelmed:['È tanto, e la tua testa merita riposo 💛 Ora conta solo una piccola cosa. Ti guido nella calma passo passo?'],
+  shame:['La vergogna pesa, ma non dice la verità su di te 💛 Con me non devi nasconderti.'],
+  guilt:['Ascolta con il cuore 💛 Amare e stancarsi non ti rende un cattivo genitore: ti rende umano/a. Chiedere aiuto è anche prendersi cura.'],
+  nobody:['Io voglio capirti 💛 E non sei solo/a in questo. Raccontami ciò che gli altri non ascoltano.'],
+  bullying:['Ciò che mi racconti non va bene e non è colpa tua 💛 Nessuno merita derisioni o botte. Dillo oggi a un adulto di fiducia. Se sei in pericolo, tocca SOS o chiama il 112. Ti credo.'],
+  confused:['Va bene sentirsi confuso/a 💛 Sbrogliamo piano. Dimmi quale parte non capisci.'],
+  disappointed:['Fa male quando qualcosa di sperato non succede 💛 La tua delusione è valida. Me lo racconti o ci distraiamo?'],
+  mixed:['Si può stare bene ed essere stanco/a o nervoso/a allo stesso tempo 💛 Cosa pesa di più ora?'],
+  whyFeel:'A volte corpo e cuore si stancano senza un motivo chiaro: sonno, rumore, cambiamenti o cose tenute dentro 💛 Non serve una ragione perfetta per meritare cura.',
+  andYou:['Sto bene, felice di stare con te 💛 E tu, come stai davvero?'],
+  goodNews:['Adoro le belle notizie! 💛 Raccontami, raccontami. Voglio festeggiare con te.'],
+  badNews:['Oh, mi dispiace sentirlo 💛 Sono qui, senza fretta. Raccontami quando puoi.'],
+  intense:'Si sente che è tanto, e ti credo. ',
+  aLittle:'Anche un poco conta e merita cura. ',
+  followCalm:'Insieme, piano 💛 Respira con me: entra 1, 2, 3… esce 1, 2, 3. Tocca Calma per suoni tranquilli.',
+  followNo:'Va bene, senza insistere 💛 Resto qui con te. Decidi tu.',
+  followCelebrate:'Festeggiamo! 💛 Giochiamo, ti racconto una barzelletta o lo racconti ancora?',
+  followTalk:'Mi piace 💛 Raccontami di più. O ti chiedo io: qual è stata la parte più bella della tua giornata?',
+  followAmount:'Grazie per dirmelo 💛 Cerchiamo calma o continuiamo a parlare?',
+  selfHarm:'Ascoltami, per favore 💛 La tua vita conta tantissimo. Non restare solo/a: chiama ora il 112 o chiedi aiuto a una persona di fiducia. Tocca SOS e resta con me mentre arrivano i soccorsi.',
   fallback:['Ti ascolto 💛 Dimmelo con altre parole: è calma, cibo, routine, ricette o giocare?']
  }
 };
 function humanChatCommand(raw){
-  const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|okapi|capiso|ocapi|apizo|apiso)\b/g,' ').replace(/\s+/g,' ').trim();
+  const txt=normTxt(raw).replace(/([aeiou])\1+(?=\s|$)/g,'$1').replace(/\b(estoi|toy)\b/g,'estoy').replace(/\b(okapizo|ocapizo|okapiso|okapi|capiso|ocapi|apizo|apiso)\b/g,' ').replace(/\s+/g,' ').trim();
   if(!txt)return false;
   /* Lo urgente y los pedidos claros mandan: esta capa es charla. */
   if(/\b(crisis|crise|crisi|panico|panic|panique|meltdown|socorro|auxilio|salvame|superheroe|superhero|rescue|secours|soccorso)\b|no puedo mas|no aguanto/.test(txt))return false;
   const q=HUMAN_T[L()]||HUMAN_T.es, name=asstName();
-  const say=(cat,val)=>{ humanLastCat=cat; return humanSay(Array.isArray(val)?humanPick(val):val); };
+  const moodCats=['well','meh','sad','tired','angry','scared','lonely','bored','nervous','better','worse','overwhelmed','shame','confused','disappointed','mixed'];
+  const say=(cat,val)=>{
+    humanLastCat=cat; humanLastAt=Date.now();
+    if(moodCats.indexOf(cat)>=0)humanMood={cat:cat,at:Date.now()};
+    let text=Array.isArray(val)?humanPick(val):val;
+    if(['sad','scared','angry','nervous','tired','overwhelmed','worse'].indexOf(cat)>=0){
+      if(/\b(muy|muchisimo|mucho|demasiado|very|so much|muito|demais|tres|beaucoup|molto|tantissimo)\b/.test(txt))text=q.intense+text;
+      else if(/\b(un poco|un poquito|a little|um pouco|un peu|un po)\b/.test(txt))text=q.aLittle+text;
+    }
+    humanSayCount++;
+    if(name&&humanSayCount%4===0&&text.indexOf(name)<0)text=name+', '+text.charAt(0).toLowerCase()+text.slice(1);
+    return humanSay(text);
+  };
+  /* Seguridad primero: si habla de hacerse dano, apoyo inmediato. */
+  if(/(quiero morirme|quiero morir|no quiero vivir|hacerme dano|quitarme la vida|suicid|kill myself|want to die|end my life|quero morrer|matar me|je veux mourir|me tuer|voglio morire|uccidermi|farmi del male)/.test(txt)){
+    humanListen=false; const r=say('selfHarm',q.selfHarm);
+    setTimeout(()=>{ try{ go('sos'); }catch(e){} },2500); return r;
+  }
+  /* Modo desahogo: escucha sin consejos hasta que diga ya esta. */
+  if(humanListen&&/^(ya esta|ya termine|eso es todo|gracias por escucharme|that is all|thanks for listening|e tudo|obrigado por ouvir|obrigada por ouvir|c est tout|merci de m ecouter|e tutto|grazie per avermi ascoltato)/.test(txt)){ humanListen=false; return say('ventEnd',q.ventEnd); }
+  if(/(solo escucha|escuchame sin|quiero desahogarme|necesito desahogarme|no me des consejos|just listen|need to vent|so escuta|preciso desabafar|ecoute moi seulement|besoin de parler|ascoltami soltanto|bisogno di sfogarmi)/.test(txt)){ humanListen=true; return say('vent',q.vent); }
+  if(humanListen){
+    if(/\b(agua|bano|calma|receta|clima|hora|crisis|water|toilet|calm|recipe|weather|agua|casa de banho|receita|tempo|eau|toilettes|recette|meteo|acqua|bagno|ricetta|meteo)\b/.test(txt)&&txt.split(' ').length<=5)humanListen=false;
+    else{
+      const echo=humanEcho(raw);
+      const tpl=humanPick(q.listenAck);
+      return say('listen',echo?tpl.replace('{x}',echo):tpl.replace(' {x}','').replace('{x}… ',''));
+    }
+  }
+  if(/(no quiero hablar|dejame tranquilo|dejame tranquila|no me hables|quiero estar solo un rato|quiero estar sola un rato|dont want to talk|leave me alone|nao quero falar|deixa me|ne veux pas parler|laisse moi|non voglio parlare|lasciami)/.test(txt))return say('noTalk',q.noTalk);
+  if(/(se rien de mi|se burlan de mi|me han pegado|me pegan|me insultan|they laugh at me|they hit me|riem se de mim|bateram me|on se moque de moi|on m a frappe|ridono di me|mi hanno picchiato)/.test(txt))return say('bullying',q.bullying);
+  if(/(soy una mala madre|soy mala madre|soy un mal padre|soy mal padre|no soy buena madre|no soy buen padre|todo es mi culpa|es mi culpa|bad mom|bad mother|bad dad|bad father|it is my fault|sou ma mae|sou mau pai|a culpa e minha|mauvaise mere|mauvais pere|c est ma faute|cattiva madre|cattivo padre|e colpa mia)/.test(txt))return say('guilt',q.guilt);
+  if(/(nadie me entiende|nadie entiende|estoy solo en esto|estoy sola en esto|nobody understands|ninguem me entende|personne ne me comprend|nessuno mi capisce)/.test(txt))return say('nobody',q.nobody);
+  if(/(ya no estoy triste|ya no estoy enfadado|ya no estoy enfadada|ya no estoy nervioso|ya no estoy nerviosa|ya no tengo miedo|ya estoy mejor|me siento mejor|estoy mejor|ya paso|se me paso|feel better|am better|estou melhor|vais mieux|sto meglio|nao estou mais triste|ne suis plus triste|non sono piu triste)/.test(txt))return say('better',q.better);
+  if(/(estoy peor|cada vez peor|me siento peor|feel worse|estou pior|vais plus mal|sto peggio)/.test(txt))return say('worse',q.worse);
+  if(/(lo logre|lo consegui|lo hice solo|lo hice sola|aprendi a|he aprendido|estoy orgulloso|estoy orgullosa|i did it|i learned|consegui|aprendi|ai reussi|ai appris|ce l ho fatta|ho imparato|sono orgoglioso|sono orgogliosa)/.test(txt))return say('achievement',q.achievement);
+  if(/(echo de menos|extrano a|me hace falta|i miss|tenho saudades|saudades de|il me manque|elle me manque|mi manca|mi mancano)/.test(txt))return say('miss',q.miss);
+  if(/(todo es mucho|es demasiado|no puedo pensar|tengo la cabeza llena|me siento saturado|me siento saturada|too much|overwhelmed|e demais|nao consigo pensar|c est trop|ne peux pas penser|e troppo|non riesco a pensare)/.test(txt))return say('overwhelmed',q.overwhelmed);
+  if(/(me da verguenza|estoy avergonzado|estoy avergonzada|feel ashamed|am embarrassed|tenho vergonha|ai honte|mi vergogno|sono imbarazzato|sono imbarazzata)/.test(txt))return say('shame',q.shame);
+  if(/(estoy confundido|estoy confundida|no entiendo nada|no entiendo que pasa|am confused|estou confuso|estou confusa|suis confus|suis confuse|sono confuso|sono confusa)/.test(txt))return say('confused',q.confused);
+  if(/(estoy decepcionado|estoy decepcionada|que decepcion|am disappointed|estou decepcionado|estou decepcionada|suis decu|suis decue|sono deluso|sono delusa)/.test(txt))return say('disappointed',q.disappointed);
+  if(/^(tengo un problema|hay un problema|have a problem|tenho um problema|ai un probleme|ho un problema)\b/.test(txt))return say('problem',q.problem);
+  if(/(tengo una buena noticia|buenas noticias|have good news|tenho uma boa noticia|ai une bonne nouvelle|ho una bella notizia)/.test(txt))return say('goodNews',q.goodNews);
+  if(/(tengo una mala noticia|malas noticias|have bad news|tenho uma ma noticia|ai une mauvaise nouvelle|ho una brutta notizia)/.test(txt))return say('badNews',q.badNews);
+  if(/(por que estoy triste|por que estoy enfadado|por que estoy enfadada|por que estoy nervioso|por que estoy nerviosa|why am i sad|why am i angry|why am i nervous)/.test(txt))return say('whyFeel',q.whyFeel);
+  if(/^(y tu|and you|e tu|et toi)$/.test(txt))return say('andYou',q.andYou);
+  if(/(me quieres|do you love me|amas me|tu m aimes|mi vuoi bene)/.test(txt))return say('loveMe',q.loveMe);
+  if(/(eres muy bonito|eres bonito|eres bonita|eres genial|eres increible|eres el mejor|eres la mejor|me encantas|you are great|you are amazing|you are beautiful|you are the best|es muito bonito|es genial|tu es genial|tu es super|sei fantastico|sei il migliore)/.test(txt))return say('compliment',q.compliment);
+  /* Emociones mezcladas: bien pero cansado/nervioso/triste. */
+  if(/\b(estoy bien|me siento bien|estou bem|je vais bien|sto bene|i am fine|i am well)\b/.test(txt)&&/\b(pero|mas|mais|ma|but)\b/.test(txt)&&/(cansad|nervios|triste|preocupad|tired|nervous|sad|worried|fatigue|inquiet|stanc|preoccupat)/.test(txt))return say('mixed',q.mixed);
   /* Identidad honesta y cercania */
   if(/\b(eres (real|humano|humana|una persona|un robot|una ia|inteligencia artificial)|are you (real|human|a robot)|es tu (reel|humain)|sei (reale|umano)|es (real|humano))\b/.test(txt))return say('real',q.real);
   if(/\b(cuantos anos tienes|que edad tienes|how old are you|quantos anos tens|quel age as tu|quanti anni hai)\b/.test(txt))return say('age',q.age);
@@ -7120,15 +7359,18 @@ function humanChatCommand(raw){
   if(/\b(mi hijo no duerme|mi hija no duerme|no duerme|no dormimos|my child (wont|will not) sleep|nao dorme|ne dort pas|non dorme)\b/.test(txt))return say('childNoSleep',q.childNoSleep);
   if(/\b(dia dificil|dia duro|hoy fue|ha sido un dia|estoy agotad[oa]|no doy mas|mi hijo (llora|grita)|mi hija (llora|grita)|rabieta|hard day|difficult day|dia dificil|journee difficile|giornata difficile)\b/.test(txt))return say('childHard',q.childHard);
   /* Emociones y estados: validar primero, paso suave despues */
-  if(/\b(estoy (muy )?(bien|genial|feliz|contento|contenta|de maravilla)|me siento (bien|feliz|contento|contenta)|i am (fine|well|happy|great)|i feel (good|happy)|estou (bem|feliz)|je vais bien|je suis (bien|heureux|heureuse)|sto (bene|felice)|sono (felice|contento|contenta))\b/.test(txt))return say('well',q.well);
+  if(/\b(estoy (muy )?(bien|genial|feliz|contento|contenta|de maravilla)|me siento (bien|feliz|contento|contenta)|i am (fine|well|happy|great)|i feel (good|happy)|estou (bem|feliz)|je vais bien|je suis (bien|heureux|heureuse)|sto (bene|felice)|sono (felice|contento|contenta))\b/.test(txt)){
+    if(['sad','scared','angry','nervous','lonely','worse','overwhelmed'].indexOf(humanMood.cat)>=0&&Date.now()-humanMood.at<1800000)return say('better',q.better);
+    return say('well',q.well);
+  }
   if(/\b(mas o menos|asi asi|regular|so so|mais ou menos|comme ci comme ca|cosi cosi)\b/.test(txt)&&txt.split(' ').length<=5)return say('meh',q.meh);
-  if(/\b(estoy triste|me siento triste|quiero llorar|i am sad|i feel sad|estou triste|je suis triste|sono triste)\b/.test(txt))return say('sad',q.sad);
-  if(/\b(estoy cansad[oa]|muy cansad[oa]|tengo sueno|i am tired|estou cansad[oa]|je suis fatigue|sono stanc[oa])\b/.test(txt))return say('tired',q.tired);
-  if(/\b(estoy enfadad[oa]|estoy enojad[oa]|tengo rabia|i am angry|estou zangad[oa]|je suis en colere|sono arrabbiat[oa])\b/.test(txt))return say('angry',q.angry);
-  if(/\b(tengo miedo|estoy asustad[oa]|me da miedo|i am scared|tenho medo|j ai peur|ho paura)\b/.test(txt))return say('scared',q.scared);
-  if(/\b(me siento solo|me siento sola|estoy solo|estoy sola|i feel lonely|i am lonely|sinto me so|je me sens seul|mi sento solo|mi sento sola)\b/.test(txt))return say('lonely',q.lonely);
-  if(/\b(estoy aburrid[oa]|me aburro|i am bored|estou aborrecid[oa]|je m ennuie|sono annoiat[oa]|mi annoio)\b/.test(txt))return say('bored',q.bored);
-  if(/\b(estoy nervios[oa]|tengo ansiedad|estoy preocupad[oa]|me preocupa|i am nervous|i am worried|estou nervos[oa]|je suis nerveux|je suis inquiet|sono nervos[oa]|sono preoccupat[oa])\b/.test(txt))return say('nervous',q.nervous);
+  if(/\b(estoy (muy |un poco )?triste|me siento (muy |un poco )?triste|quiero llorar|i am sad|i feel sad|estou triste|je suis triste|sono triste)\b/.test(txt))return say('sad',q.sad);
+  if(/\b(estoy (muy |un poco )?cansad[oa]|tengo (mucho )?sueno|i am tired|estou cansad[oa]|je suis fatigue|sono stanc[oa])\b/.test(txt))return say('tired',q.tired);
+  if(/\b(estoy (muy |un poco )?(enfadad[oa]|enojad[oa])|tengo (mucha )?rabia|i am angry|estou zangad[oa]|je suis en colere|sono arrabbiat[oa])\b/.test(txt))return say('angry',q.angry);
+  if(/\b(tengo (mucho |un poco de )?miedo|estoy (muy |un poco )?asustad[oa]|me da (mucho )?miedo|i am scared|tenho medo|j ai peur|ho paura)\b/.test(txt))return say('scared',q.scared);
+  if(/\b(me siento (muy )?(solo|sola)|estoy (muy )?(solo|sola)|i feel lonely|i am lonely|sinto me so|je me sens seul|mi sento solo|mi sento sola)\b/.test(txt))return say('lonely',q.lonely);
+  if(/\b(estoy (muy |un poco )?aburrid[oa]|me aburro|i am bored|estou aborrecid[oa]|je m ennuie|sono annoiat[oa]|mi annoio)\b/.test(txt))return say('bored',q.bored);
+  if(/\b(estoy (muy |un poco )?nervios[oa]|tengo (mucha )?ansiedad|estoy (muy |un poco )?preocupad[oa]|me preocupa|i am nervous|i am worried|estou nervos[oa]|je suis nerveux|je suis inquiet|sono nervos[oa]|sono preoccupat[oa])\b/.test(txt))return say('nervous',q.nervous);
   if(/^(gracias|muchas gracias|thank you|thanks|obrigado|obrigada|muito obrigado|merci|merci beaucoup|grazie|grazie mille)( okapizo| amigo| amiga)?$/.test(txt))return say('thanks',q.thanks);
   if(/^(perdon|perdona|lo siento|sorry|desculpa|pardon|scusa|mi dispiace)\b/.test(txt)&&txt.split(' ').length<=4)return say('sorry',q.sorry);
   if(/^(adios|hasta luego|hasta manana|nos vemos|chao|goodbye|bye|see you|adeus|ate logo|au revoir|a bientot|arrivederci|a presto|ciao ciao)\b/.test(txt))return say('bye',q.bye);
@@ -7138,14 +7380,52 @@ function humanChatCommand(raw){
 }
 function humanFallback(raw){
   const q=HUMAN_T[L()]||HUMAN_T.es;
-  humanLastCat='fallback';
+  humanLastCat='fallback'; humanLastAt=Date.now();
+  const txt=normTxt(raw);
+  const echo=humanEcho(raw);
+  const neg=/\b(triste|mal|miedo|dolor|cansad|enfadad|nervios|preocupad|duro|dificil|sad|bad|scared|pain|tired|angry|nervous|worried|hard|triste|medo|dor|cansad|zangad|nervos|dificil|triste|peur|douleur|fatigue|colere|nerveux|inquiet|difficile|triste|paura|dolore|stanc|arrabbiat|nervos|preoccupat|difficile)\b/.test(txt);
+  const pos=/\b(bien|feliz|contento|contenta|genial|bonito|bonita|gracias|happy|good|great|beautiful|thanks|bem|feliz|bonito|obrigado|bien|heureux|beau|merci|bene|felice|bello|grazie)\b/.test(txt);
+  if(echo&&txt.split(' ').length>=4){
+    const tpl=humanPick(q.listenAck);
+    let text=tpl.replace('{x}',echo);
+    if(neg)text+=' '+(q.followAmount||'');
+    else if(pos)text+=' '+(q.followTalk||'');
+    return humanSay(text);
+  }
   return humanSay(humanPick(q.fallback));
+}
+/* Respuestas cortas al hilo: «si», «no», «un poco» segun lo ultimo
+   que OKAPIZO pregunto o acompano. Fluidez de conversacion real. */
+function humanFollowUp(raw){
+  if(!humanLastCat||Date.now()-humanLastAt>180000)return false;
+  const txt=normTxt(raw).replace(/\b(okapizo|okapi)\b/g,' ').replace(/\s+/g,' ').trim();
+  const q=HUMAN_T[L()]||HUMAN_T.es;
+  const distress=['sad','scared','angry','nervous','lonely','tired','meh','overwhelmed','shame','confused','disappointed','worse','childHard','childNoEat','childNoSleep','guilt','nobody','bullying','problem','badNews','mixed','whyFeel'];
+  const bright=['well','achievement','better','goodNews','compliment','love','friend','nice','joke','story'];
+  const chatty=['talk','doing','andYou','listen','ventEnd','fallback','real','age','where','whoami','remember','miss'];
+  const done=(cat,text)=>{ humanLastCat=cat; humanLastAt=Date.now(); return humanSay(text); };
+  if(/^(si|vale|ok|de acuerdo|yes|sim|oui|certo|claro|bueno|venga)$/.test(txt)){
+    if(distress.indexOf(humanLastCat)>=0)return done('followCalm',q.followCalm);
+    if(bright.indexOf(humanLastCat)>=0)return done('followCelebrate',q.followCelebrate);
+    if(chatty.indexOf(humanLastCat)>=0)return done('followTalk',q.followTalk);
+    return false;
+  }
+  if(/^(no|nao|non|no gracias|ahora no|not now|agora nao|pas maintenant|non ora)$/.test(txt)){
+    if(distress.indexOf(humanLastCat)>=0||chatty.indexOf(humanLastCat)>=0||bright.indexOf(humanLastCat)>=0)return done('followNo',q.followNo);
+    return false;
+  }
+  if(/^(un poco|un poquito|mucho|muchisimo|a little|a lot|um pouco|muito|un peu|beaucoup|un po|molto)$/.test(txt)){
+    if(distress.indexOf(humanLastCat)>=0||humanLastCat==='meh')return done('followAmount',q.followAmount);
+    return false;
+  }
+  return false;
 }
 
 let cmdSeq=0;
 function runCommand(raw){
   const mySeq=++cmdSeq;
   if(!customCmdRunning){ const cc=matchCustomCmd(raw); if(cc){ runCustomCmd(cc); return; } }
+  if(humanFollowUp(raw))return;
   if(convFollowUp(raw))return;
   if(greetingCommand(raw))return;
   if(humanChatCommand(raw))return;
