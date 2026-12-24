@@ -1555,6 +1555,10 @@ button:active{transform:scale(.98)}
 .fbmore>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#173a5e;cursor:pointer;list-style:none}
 .fbmore>summary::-webkit-details-marker{display:none}
 .fbmore>summary .fbchev{margin-left:auto;color:#5b6b7c;font-size:20px}
+/* v194 que es un okapi, visible en Inicio */
+.okapique{background:#fff;border:1px solid #e2e8f0;border-left:6px solid #2e9e6b;border-radius:20px;padding:14px 18px;margin:0 0 12px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
+.okapique h3{margin:0 0 4px;font-size:18px;font-weight:800;color:#0b1f33}
+.okapique p{margin:0;font-size:15.5px;line-height:1.5;color:#41566b}
 </style>
 <style id="ok-heroe">
 /* Heroe amigo para ninos que no leen: guardian grande que saluda por el
@@ -5525,6 +5529,18 @@ const FEEDBACK_T={
  it:{title:'💬 Cosa pensi di questa app?',sub:'La tua opinione ci aiuta a migliorare e a risolvere ciò che non funziona. Arriva direttamente alla email di OKAPIZO.',stars:'Classificaci con le stelle',star:n=>n+(n===1?' stella':' stelle'),cats:['💛 La adoro','💡 Suggerimento','🛠️ Qualcosa non funziona','🙋 Ho bisogno di aiuto'],comment:'Il tuo commento',ph:'Raccontaci cosa ti è piaciuto, cosa manca o cosa non ha funzionato…',reply:'La tua email per risponderti (facoltativo)',replyPh:'nome@email.com',send:'✉️ Invia la mia opinione via email',copy:'📋 Copia la mia opinione',copied:'Opinione copiata 💛 Incollala dove vuoi.',need:'Tocca le stelle o scrivi il tuo commento 💛',note:'Toccando invia, la tua email si apre già scritta per okapizoss@gmail.com: devi solo toccare Invia. Non scrivere dati sensibili di salute di tuo figlio.',subject:'Opinione OKAPIZO',rating:'Classificazione',kind:'Tipo',text:'Commento',from:'Rispondere a',lang:'Lingua',thanks:'Grazie per la tua opinione 💛'}};
 function fbt(){ return FEEDBACK_T[L()]||FEEDBACK_T.es; }
 let fbStars=0, fbCat=0;
+/* ===== Que es un okapi (v194): mucha gente no lo conoce; se explica
+   visible en Inicio, breve y con corazon, en 5 idiomas. ===== */
+const OKAPI_T={
+ es:{title:'🌿 ¿Qué es un okapi?',body:'Un animal real, tímido y en peligro de extinción, de la selva del Congo: cuerpo marrón, patas con rayas como una cebra y pariente de la jirafa. Diferente y único, como cada persona 💛 Por eso OKAPIZO es tu guardián.'},
+ en:{title:'🌿 What is an okapi?',body:'A real, shy and endangered animal from the Congo rainforest: brown body, zebra-like striped legs and a relative of the giraffe. Different and unique, like every person 💛 That is why OKAPIZO is your guardian.'},
+ pt:{title:'🌿 O que é um okapi?',body:'Um animal real, tímido e em perigo de extinção, da floresta do Congo: corpo castanho, patas com riscas como uma zebra e parente da girafa. Diferente e único, como cada pessoa 💛 Por isso o OKAPIZO é o teu guardião.'},
+ fr:{title:'🌿 Qu’est-ce qu’un okapi ?',body:'Un animal réel, timide et en danger d’extinction, de la forêt du Congo : corps brun, pattes rayées comme un zèbre et cousin de la girafe. Différent et unique, comme chaque personne 💛 C’est pour cela qu’OKAPIZO est ton gardien.'},
+ it:{title:'🌿 Cos’è un okapi?',body:'Un animale vero, timido e in pericolo di estinzione, della foresta del Congo: corpo marrone, zampe a strisce come una zebra e parente della giraffa. Diverso e unico, come ogni persona 💛 Per questo OKAPIZO è il tuo guardiano.'}};
+function okapiQueHTML(){
+  const q=OKAPI_T[L()]||OKAPI_T.es;
+  return '<section class="okapique" aria-label="'+esc(q.title)+'"><h3>'+esc(q.title)+'</h3><p>'+esc(q.body)+'</p></section>';
+}
 function feedbackHTML(){
   const q=fbt();
   return '<section class="fbcard fbvisible" id="fbCard" aria-label="'+esc(q.title)+'"><h3>⭐ '+esc(q.title.replace(/^\S+\s/,''))+'</h3>'
@@ -10277,6 +10293,7 @@ function pageInicio(){
     + '<button class="bigbtn mivozbtn" data-go="mivoz">'+voiceIcon+esc(mvt().name)+'<small>'+esc(h.voiceSub)+'</small></button>'
     + '<button class="bigbtn calmbtn" data-go="calma">'+calmIcon+esc(t('calmNow').replace(/^\S+\s/,''))+'<small>'+esc(h.calmSub)+'</small></button>'
     + '</div>'
+    + okapiQueHTML()
     + homePhraseHTML()
     + homeSectionHTML(q.need,q.needSub)
     + heroHTML()
@@ -14328,6 +14345,7 @@ var INTRO={
 function introT(k){return (INTRO[lang()]&&INTRO[lang()][k])||INTRO.es[k]||k;}
 function introHTML(){
   return '<div class="ok-intro">'
+    +(typeof okapiQueHTML==='function'?okapiQueHTML():'')
     +'<section><h3>'+esc(introT('whatT'))+'</h3><p>'+esc(introT('what'))+'</p></section>'
     +'<section><h3>'+esc(introT('whyT'))+'</h3><p>'+esc(introT('why'))+'</p></section>'
     +'<section class="mission"><h3>'+esc(introT('missionT'))+'</h3><p>'+esc(introT('mission'))+'</p></section>'
