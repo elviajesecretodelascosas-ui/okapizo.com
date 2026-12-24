@@ -2176,6 +2176,38 @@ body{background:#f6f5f1!important;font-family:Inter,system-ui,sans-serif!importa
 .chat-opt-sec .chat-status-panel{padding:12px 0 0;border:0;max-height:none}
 .chat-opt-sec .chat-attach-menu{padding:0!important;width:100%}
 .chat-opt-sec .chat-clear-btn{border:1px solid #f0d9d6;background:#fff7f6;color:#9c3a32}
+.sol-cats{display:flex;flex-direction:column;gap:8px}
+.sol-cat{border:1px solid #ece7dd;border-radius:14px;background:#fdfcfa;overflow:hidden}
+.sol-cat-head{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:0;background:transparent;font:inherit;font-size:16px;font-weight:800;color:#0b3b66;cursor:pointer;text-align:left}
+.sol-cat-ic{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.sol-c-comida{background:#fdeee2}.sol-c-dia{background:#e3f0fb}.sol-c-aprender{background:#efeafd}.sol-c-ayuda{background:#fdf3d8}.sol-c-org{background:#e8f3ec}.sol-c-fav{background:#fdeef4}
+.sol-cat-name{flex:1}
+.sol-count{font-size:13px;font-weight:800;color:#7a8a99;background:#f1f4f7;border-radius:999px;padding:2px 9px}
+.sol-chev{font-size:22px;color:#9db2c4;transition:transform .2s}
+.sol-cat.open .sol-chev{transform:rotate(90deg)}
+.sol-cat-body{padding:2px 12px 12px}
+.sol-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sol-chips>button,.sol-fav-main{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #e3e8ee;background:#fff;color:#33475c;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.sol-fav-row{display:flex;align-items:center;gap:6px}
+.sol-fav-btn{flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid #e3e8ee;background:#fff;font-size:16px;cursor:pointer}
+.sol-add-btn{width:100%;min-height:48px;border-radius:14px;border:1.5px dashed #c4dcf5;background:#f4f9fe;color:#0b3b66;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.sol-form{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sol-form input,.sol-form select{min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid #d8e2ec;background:#fff;font:inherit;font-size:16px;color:#22384d;width:100%;box-sizing:border-box}
+.sol-form-row{display:flex;gap:8px}
+.sol-form-row button{flex:1;min-height:48px;border-radius:12px;border:0;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.sol-save{background:#1d5fa8;color:#fff}.sol-cancel{background:#eef2f6;color:#33475c}
+.sol-empty{margin:0;color:#7a8a99;font-size:14px}
+.chat-contacts{margin:10px 0}
+.chat-contacts-btn{width:100%;min-height:52px;border-radius:14px;border:1px solid #c4dcf5;background:#eef6fe;color:#0b3b66;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.chat-contacts-note{margin:6px 2px 0;color:#7a8a99;font-size:13px;line-height:1.45}
+.chat-contact-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.chat-contact-row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border-radius:14px;border:1px solid #e3e8ee;background:#fff;font:inherit;text-align:left;cursor:pointer;box-sizing:border-box}
+.chat-contact-row.on{border-color:#9fc6ee;background:#eef6fe}
+.chat-contact-row b{display:block;color:#22384d;font-size:16px}
+.chat-contact-row small{display:block;color:#7a8a99;font-size:13px}
+.chat-manual{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.chat-manual input{min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid #d8e2ec;background:#fff;font:inherit;font-size:16px;color:#22384d;width:100%;box-sizing:border-box}
+@media(max-width:380px){.chat-manual{grid-template-columns:1fr}}
 .chat-form{grid-template-columns:1fr auto!important}
 </style>
 
@@ -2662,7 +2694,7 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', okapizoVoice:'madre', greetVoice:'madre', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false, humanVoiceAlways:true, responseMode:'both'},
     profile:{name:'', childName:'', age:'', ageRange:'', interact:'', calmChoice:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], solFavs:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
     learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
   };
@@ -2698,7 +2730,7 @@ function loadState(user){
       /* Si el nombre ya esta en el perfil (Padres/Personaliza), cuenta
          como registrado: OKAPIZO saluda y responde por ese nombre. */
       if(String(d.profile.name||'').trim()||String(d.profile.childName||'').trim()) d.settings.registered=true;
-      ['favorites','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
+      ['favorites','solFavs','foodLog','diary','crisisLog','sosLog','customSteps','routineOrder','routineHidden','routineDeleted','evaluations','sensoryProfiles','sensoryDiary','mivozFavs','customStories','customTips'].forEach(k=>{ if(Array.isArray(p[k])) d[k]=p[k]; });
       if(p.routineDone && typeof p.routineDone==='object') d.routineDone = p.routineDone;
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
@@ -6141,7 +6173,7 @@ function initAssistant(){
     +'<div class="asst-body" id="asstBody">'
     +'<div class="asst-options" id="asstOptions">'
     +'<section class="asst-opt-sec"><h3 id="asstQuickTitle"></h3><div class="asst-opt-grid" id="asstQuick"></div></section>'
-    +'<section class="asst-opt-sec" id="asstSolSec"><h3 id="asstSolTitle"></h3><div class="asst-opt-grid" id="asstSol"></div></section>'
+    +'<section class="asst-opt-sec" id="asstSolSec"><h3 id="asstSolTitle"></h3><div id="asstSol"></div></section>'
     +'<section class="asst-opt-sec"><h3 id="asstListenTitle"></h3>'
     +'<label class="asst-keep"><input type="checkbox" id="asstKeep"><span><span id="asstKeepTxt"></span><small id="asstKeepHint"></small></span></label>'
     +'<div class="asst-listen-btns"><button type="button" class="main" id="asstAgain"></button><button type="button" id="asstStop"></button></div></section>'
@@ -6274,8 +6306,9 @@ function chatPaintHead(){
   };
   if(q.quick){
     paint('asstQuick',q.quick.slice(0,8));
-    paint('asstSol',q.quick.slice(8));
-    const sec=document.getElementById('asstSolSec'); if(sec)sec.style.display=q.quick.length>8?'':'none';
+    const solBox=document.getElementById('asstSol');
+    if(solBox){ solBox.innerHTML=solCatsHTML('asst');
+      bindSolCats(solBox,'asst',cmd=>{ const o=document.getElementById('asstOptions'),ob=document.getElementById('asstOptionsBtn'); if(o)o.classList.remove('open'); if(ob)ob.setAttribute('aria-expanded','false'); asstWakeUntil=Date.now()+60000; handleAsstFinal(cmd,true); },chatPaintHead); }
   }
 }
 function openAssistant(){
@@ -6831,6 +6864,145 @@ async function shareTargetFile(){
     return (blob instanceof File)?blob:new File([blob],t.att.name||'okapizo',{type:t.att.type||blob.type||'application/octet-stream'});}catch(e){return null;}
 }
 
+
+/* Soluciones de OKAPIZO clasificadas en categorias cerradas (menos
+   es mas): Comida, Dia a dia, Aprender, Ayuda profesional y
+   Organizacion, mas las interacciones/busquedas que la familia
+   agrega como favoritas (editar/borrar, solo en este dispositivo). */
+const SOL_CATS=['comida','dia','aprender','ayuda','org','fav'];
+const SOL_ICONS={comida:'🍎',dia:'🌤️',aprender:'🧮',ayuda:'💛',org:'🧭',fav:'⭐'};
+const SOL_T={
+ es:{cats:{comida:'Comida',dia:'Día a día',aprender:'Aprender',ayuda:'Ayuda profesional',org:'Organización',fav:'Mis favoritas'},add:'＋ Agregar mi interacción o búsqueda',ph:'Escribe tu interacción o búsqueda…',save:'Guardar',cancel:'Cancelar',edit:'Editar',del:'Borrar',added:'Guardada en tus soluciones ⭐',deleted:'Eliminada de tus soluciones',empty:'Todavía no agregaste ninguna. Toca «Agregar» y crea la tuya 💛',need:'Escribe primero tu interacción 💛'},
+ en:{cats:{comida:'Food',dia:'Everyday',aprender:'Learn',ayuda:'Professional help',org:'Organising',fav:'My favourites'},add:'＋ Add my interaction or search',ph:'Type your interaction or search…',save:'Save',cancel:'Cancel',edit:'Edit',del:'Delete',added:'Saved to your solutions ⭐',deleted:'Removed from your solutions',empty:'You have not added any yet. Tap “Add” and create yours 💛',need:'Type your interaction first 💛'},
+ pt:{cats:{comida:'Comida',dia:'Dia a dia',aprender:'Aprender',ayuda:'Ajuda profissional',org:'Organização',fav:'As minhas favoritas'},add:'＋ Adicionar a minha interação ou pesquisa',ph:'Escreve a tua interação ou pesquisa…',save:'Guardar',cancel:'Cancelar',edit:'Editar',del:'Apagar',added:'Guardada nas tuas soluções ⭐',deleted:'Removida das tuas soluções',empty:'Ainda não adicionaste nenhuma. Toca «Adicionar» e cria a tua 💛',need:'Escreve primeiro a tua interação 💛'},
+ fr:{cats:{comida:'Repas',dia:'Au quotidien',aprender:'Apprendre',ayuda:'Aide professionnelle',org:'Organisation',fav:'Mes favorites'},add:'＋ Ajouter mon interaction ou ma recherche',ph:'Écris ton interaction ou ta recherche…',save:'Enregistrer',cancel:'Annuler',edit:'Modifier',del:'Effacer',added:'Enregistrée dans tes solutions ⭐',deleted:'Retirée de tes solutions',empty:'Tu n’en as pas encore ajouté. Touche « Ajouter » et crée la tienne 💛',need:'Écris d’abord ton interaction 💛'},
+ it:{cats:{comida:'Cibo',dia:'Ogni giorno',aprender:'Imparare',ayuda:'Aiuto professionale',org:'Organizzazione',fav:'Le mie preferite'},add:'＋ Aggiungi la mia interazione o ricerca',ph:'Scrivi la tua interazione o ricerca…',save:'Salva',cancel:'Annulla',edit:'Modifica',del:'Cancella',added:'Salvata nelle tue soluzioni ⭐',deleted:'Rimossa dalle tue soluzioni',empty:'Non ne hai ancora aggiunta nessuna. Tocca «Aggiungi» e crea la tua 💛',need:'Scrivi prima la tua interazione 💛'}};
+const SOL_ITEMS={
+ es:{comida:['🍎 Recetas para mi hijo'],dia:['🌤️ ¿Cómo está el clima?','🕐 ¿Qué hora es?','📅 ¿Qué fecha es hoy?'],aprender:['🧮 ¿Cuánto es 12 por 7?','🌐 Busca en internet: qué es un okapi','🤖 Pregunta a otra IA'],ayuda:['💛 Consejo para cuidadores','🧑‍🏫 Perfiles de ayuda'],org:['🧭 Organiza mi día','📋 Resumen profesional']},
+ en:{comida:['🍎 Recipes for my child'],dia:['🌤️ How is the weather?','🕐 What time is it?','📅 What date is it today?'],aprender:['🧮 What is 12 times 7?','🌐 Search the internet: what is an okapi','🤖 Ask another AI'],ayuda:['💛 Caregiver tip','🧑‍🏫 Help profiles'],org:['🧭 Organise my day','📋 Professional summary']},
+ pt:{comida:['🍎 Receitas para o meu filho'],dia:['🌤️ Como está o tempo?','🕐 Que horas são?','📅 Que dia é hoje?'],aprender:['🧮 Quanto é 12 vezes 7?','🌐 Pesquisa na internet: o que é um okapi','🤖 Pergunta a outra IA'],ayuda:['💛 Conselho para cuidadores','🧑‍🏫 Perfis de ajuda'],org:['🧭 Organiza o meu dia','📋 Resumo profissional']},
+ fr:{comida:['🍎 Recettes pour mon enfant'],dia:['🌤️ Quel temps fait-il ?','🕐 Quelle heure est-il ?','📅 Quelle est la date ?'],aprender:['🧮 Combien font 12 fois 7 ?','🌐 Cherche sur internet : qu’est-ce qu’un okapi','🤖 Demande à une autre IA'],ayuda:['💛 Conseil pour les aidants','🧑‍🏫 Profils d’aide'],org:['🧭 Organise ma journée','📋 Résumé professionnel']},
+ it:{comida:['🍎 Ricette per mio figlio'],dia:['🌤️ Com’è il tempo?','🕐 Che ore sono?','📅 Che data è oggi?'],aprender:['🧮 Quanto fa 12 per 7?','🌐 Cerca su internet: cos’è un okapi','🤖 Chiedi a un’altra IA'],ayuda:['💛 Consiglio per chi si prende cura','🧑‍🏫 Profili di aiuto'],org:['🧭 Organizza la mia giornata','📋 Riassunto professionale']}};
+function solt(){ return SOL_T[L()]||SOL_T.es; }
+let solOpenCats={}, solEditId='', solAddOpen=false;
+function solFavs(){ if(!Array.isArray(S.solFavs))S.solFavs=[]; return S.solFavs; }
+function solCatOptions(sel){ const t=solt(); return SOL_CATS.map(c=>'<option value="'+c+'"'+(c===sel?' selected':'')+'>'+SOL_ICONS[c]+' '+esc(t.cats[c])+'</option>').join(''); }
+function solCatsHTML(prefix){
+  const t=solt(), items=SOL_ITEMS[L()]||SOL_ITEMS.es, favs=solFavs();
+  let h='<div class="sol-cats" data-solcats="'+prefix+'">';
+  SOL_CATS.forEach(cat=>{
+    const base=items[cat]||[], mine=favs.filter(f=>f.cat===cat);
+    const open=!!solOpenCats[prefix+':'+cat];
+    h+='<div class="sol-cat'+(open?' open':'')+'" data-solcat="'+cat+'">'
+      +'<button type="button" class="sol-cat-head" data-solhead="'+cat+'" aria-expanded="'+open+'"><span class="sol-cat-ic sol-c-'+cat+'" aria-hidden="true">'+SOL_ICONS[cat]+'</span><span class="sol-cat-name">'+esc(t.cats[cat])+'</span><span class="sol-count">'+(base.length+mine.length)+'</span><span class="sol-chev" aria-hidden="true">›</span></button>'
+      +'<div class="sol-cat-body"'+(open?'':' hidden')+'><div class="sol-chips">'
+      +base.map(c=>'<button type="button" data-solchip="'+esc(c)+'">'+esc(c)+'</button>').join('')
+      +mine.map(f=> solEditId===f.id
+        ? '<div class="sol-form" data-soleditform="'+esc(f.id)+'"><input data-soledittext maxlength="120" value="'+esc(f.text)+'" aria-label="'+esc(t.edit)+'"><select data-soleditcat aria-label="'+esc(t.cats[cat])+'">'+solCatOptions(f.cat)+'</select><div class="sol-form-row"><button type="button" class="sol-save" data-soleditsave="'+esc(f.id)+'">'+esc(t.save)+'</button><button type="button" class="sol-cancel" data-soleditcancel="1">'+esc(t.cancel)+'</button></div></div>'
+        : '<span class="sol-fav-row"><button type="button" class="sol-fav-main" data-solchip="'+esc(f.text)+'">⭐ '+esc(f.text)+'</button><button type="button" class="sol-fav-btn" data-soledit="'+esc(f.id)+'" aria-label="'+esc(t.edit)+': '+esc(f.text)+'">✏️</button><button type="button" class="sol-fav-btn" data-soldel="'+esc(f.id)+'" aria-label="'+esc(t.del)+': '+esc(f.text)+'">🗑️</button></span>').join('')
+      +'</div>';
+    if(cat==='fav'){
+      if(!mine.length&&!solAddOpen)h+='<p class="sol-empty" style="margin:8px 0">'+esc(t.empty)+'</p>';
+      if(solAddOpen)h+='<div class="sol-form"><input data-soladdtext maxlength="120" placeholder="'+esc(t.ph)+'" aria-label="'+esc(t.ph)+'"><select data-soladdcat aria-label="'+esc(t.cats.fav)+'">'+solCatOptions('fav')+'</select><div class="sol-form-row"><button type="button" class="sol-save" data-soladdsave="1">'+esc(t.save)+'</button><button type="button" class="sol-cancel" data-soladdcancel="1">'+esc(t.cancel)+'</button></div></div>';
+    }
+    h+='</div></div>';
+  });
+  h+='<button type="button" class="sol-add-btn" data-soladdopen="1">'+esc(t.add)+'</button></div>';
+  return h;
+}
+function bindSolCats(root,prefix,onPick,rerender){
+  const box=root?root.querySelector('[data-solcats="'+prefix+'"]'):null; if(!box)return;
+  box.querySelectorAll('[data-solhead]').forEach(b=>b.addEventListener('click',()=>{
+    const cat=b.dataset.solhead, key=prefix+':'+cat;
+    solOpenCats[key]=!solOpenCats[key];
+    const wrap=b.closest('.sol-cat'), body=wrap?wrap.querySelector('.sol-cat-body'):null;
+    if(wrap)wrap.classList.toggle('open',!!solOpenCats[key]);
+    if(body)body.hidden=!solOpenCats[key];
+    b.setAttribute('aria-expanded',String(!!solOpenCats[key]));
+  }));
+  box.querySelectorAll('[data-solchip]').forEach(b=>b.addEventListener('click',()=>onPick(b.dataset.solchip.replace(/^[^A-Za-zÀ-ÿ0-9]+\\s*/,''))));
+  const addOpen=box.querySelector('[data-soladdopen]');
+  if(addOpen)addOpen.addEventListener('click',()=>{ solAddOpen=true; solOpenCats[prefix+':fav']=true; rerender(); const i=document.querySelector('[data-solcats="'+prefix+'"] [data-soladdtext]'); if(i)i.focus(); });
+  const addSave=box.querySelector('[data-soladdsave]');
+  if(addSave)addSave.addEventListener('click',()=>{
+    const inp=box.querySelector('[data-soladdtext]'), sel=box.querySelector('[data-soladdcat]');
+    const text=String(inp?inp.value:'').trim().slice(0,120);
+    if(!text){ toast(solt().need); if(inp)inp.focus(); return; }
+    const cat=SOL_CATS.includes(sel?sel.value:'')?sel.value:'fav';
+    solFavs().push({id:'sf'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:text,cat:cat});
+    save(); solAddOpen=false; solOpenCats[prefix+':'+cat]=true; toast(solt().added); rerender();
+  });
+  const addCancel=box.querySelector('[data-soladdcancel]');
+  if(addCancel)addCancel.addEventListener('click',()=>{ solAddOpen=false; rerender(); });
+  box.querySelectorAll('[data-soledit]').forEach(b=>b.addEventListener('click',()=>{ solEditId=b.dataset.soledit; rerender(); const i=document.querySelector('[data-solcats="'+prefix+'"] [data-soledittext]'); if(i){i.focus();i.select();} }));
+  box.querySelectorAll('[data-soleditcancel]').forEach(b=>b.addEventListener('click',()=>{ solEditId=''; rerender(); }));
+  box.querySelectorAll('[data-soleditsave]').forEach(b=>b.addEventListener('click',()=>{
+    const form=b.closest('[data-soleditform]'); if(!form)return;
+    const inp=form.querySelector('[data-soledittext]'), sel=form.querySelector('[data-soleditcat]');
+    const text=String(inp?inp.value:'').trim().slice(0,120);
+    if(!text){ toast(solt().need); if(inp)inp.focus(); return; }
+    const f=solFavs().find(x=>x.id===b.dataset.soleditsave); if(!f)return;
+    f.text=text; f.cat=SOL_CATS.includes(sel?sel.value:'')?sel.value:'fav';
+    save(); solEditId=''; solOpenCats[prefix+':'+f.cat]=true; toast(solt().added); rerender();
+  }));
+  box.querySelectorAll('[data-soldel]').forEach(b=>b.addEventListener('click',()=>{
+    S.solFavs=solFavs().filter(x=>x.id!==b.dataset.soldel); save(); toast(solt().deleted); rerender();
+  }));
+}
+
+
+/* Contactos del telefono con permiso del navegador (Contact Picker,
+   Chrome Android): la familia elige a quien invitar y OKAPIZO solo
+   abre WhatsApp/llamada/SMS/correo con la invitacion y el codigo del
+   chat privado. Los contactos NO se suben ni se guardan: nombre,
+   telefono y correo viven solo en memoria mientras la ventana esta
+   abierta; en el chat guardado queda solo nombre, rol y codigo. */
+const CONTACT_T={
+ es:{btn:'📇 Buscar en mis contactos',note:'Con tu permiso, el navegador te deja elegir un contacto. No se sube ni se guarda su teléfono o correo: solo se usa para abrir WhatsApp, llamada, SMS o correo con tu invitación.',unavailable:'Este navegador no deja buscar contactos. Escribe el teléfono o correo abajo y te preparo la invitación 💛',call:'📞 Llamar',sms:'💬 SMS',telPh:'Teléfono (opcional)',mailPh:'Correo (opcional)',picked:'Contacto elegido 💛 Revisa la invitación y envíala por donde quieras.'},
+ en:{btn:'📇 Search my contacts',note:'With your permission, the browser lets you pick a contact. Their phone or email is never uploaded or saved: it is only used to open WhatsApp, call, SMS or email with your invitation.',unavailable:'This browser cannot search contacts. Type the phone or email below and I prepare the invitation 💛',call:'📞 Call',sms:'💬 SMS',telPh:'Phone (optional)',mailPh:'Email (optional)',picked:'Contact chosen 💛 Check the invitation and send it however you like.'},
+ pt:{btn:'📇 Procurar nos meus contactos',note:'Com a tua permissão, o navegador deixa-te escolher um contacto. O telefone ou e-mail não é enviado nem guardado: só serve para abrir WhatsApp, chamada, SMS ou e-mail com o teu convite.',unavailable:'Este navegador não deixa procurar contactos. Escreve o telefone ou e-mail abaixo e preparo o convite 💛',call:'📞 Ligar',sms:'💬 SMS',telPh:'Telefone (opcional)',mailPh:'E-mail (opcional)',picked:'Contacto escolhido 💛 Revê o convite e envia como quiseres.'},
+ fr:{btn:'📇 Chercher dans mes contacts',note:'Avec ton autorisation, le navigateur te laisse choisir un contact. Son téléphone ou e-mail n’est ni envoyé ni gardé : il sert seulement à ouvrir WhatsApp, appel, SMS ou e-mail avec ton invitation.',unavailable:'Ce navigateur ne peut pas chercher de contacts. Écris le téléphone ou l’e-mail ci-dessous et je prépare l’invitation 💛',call:'📞 Appeler',sms:'💬 SMS',telPh:'Téléphone (optionnel)',mailPh:'E-mail (optionnel)',picked:'Contact choisi 💛 Vérifie l’invitation et envoie-la comme tu veux.'},
+ it:{btn:'📇 Cerca nei miei contatti',note:'Con il tuo permesso, il browser ti lascia scegliere un contatto. Telefono o e-mail non vengono caricati né salvati: servono solo ad aprire WhatsApp, chiamata, SMS o e-mail con il tuo invito.',unavailable:'Questo browser non può cercare contatti. Scrivi telefono o e-mail sotto e preparo l’invito 💛',call:'📞 Chiama',sms:'💬 SMS',telPh:'Telefono (facoltativo)',mailPh:'E-mail (facoltativa)',picked:'Contatto scelto 💛 Controlla l’invito e invialo come vuoi.'}};
+function contactt(){ return CONTACT_T[L()]||CONTACT_T.es; }
+let chatPickedContacts=[], chatPickedSel=-1, chatManualTel='', chatManualMail='', chatInvNameKeep='';
+function chatPicked(){ return chatPickedSel>=0?chatPickedContacts[chatPickedSel]:null; }
+function chatTargetTel(){ const c=chatPicked(); return String((c&&c.tel)||chatManualTel||'').replace(/[^\d+]/g,''); }
+function chatTargetMail(){ const c=chatPicked(); return String((c&&c.email)||chatManualMail||'').trim(); }
+function chatContactsHTML(){
+  const t=contactt();
+  let h='<div class="chat-contacts"><button type="button" class="chat-contacts-btn" id="chatContactsBtn">'+esc(t.btn)+'</button>'
+    +'<p class="chat-contacts-note">'+esc(t.note)+'</p>';
+  if(chatPickedContacts.length)h+='<div class="chat-contact-list">'+chatPickedContacts.map((c,i)=>
+    '<button type="button" class="chat-contact-row'+(i===chatPickedSel?' on':'')+'" data-pickedcontact="'+i+'" aria-pressed="'+(i===chatPickedSel)+'"><span aria-hidden="true">👤</span><span><b>'+esc(c.name||'OKAPIZO')+'</b><small>'+esc([c.tel,c.email].filter(Boolean).join(' · '))+'</small></span></button>').join('')+'</div>';
+  h+='<div class="chat-manual"><input id="chatManualTel" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="'+esc(t.telPh)+'" aria-label="'+esc(t.telPh)+'" value="'+esc(chatManualTel)+'">'
+    +'<input id="chatManualMail" type="email" autocomplete="off" maxlength="80" placeholder="'+esc(t.mailPh)+'" aria-label="'+esc(t.mailPh)+'" value="'+esc(chatManualMail)+'"></div></div>';
+  return h;
+}
+async function chatPickContacts(){
+  const t=contactt();
+  if(!(navigator.contacts&&typeof navigator.contacts.select==='function')){
+    toast(t.unavailable);
+    const inp=document.getElementById('chatManualTel'); if(inp)inp.focus();
+    return;
+  }
+  try{
+    const picked=await navigator.contacts.select(['name','tel','email'],{multiple:true});
+    if(!picked||!picked.length)return;
+    chatPickedContacts=picked.slice(0,20).map(c=>({
+      name:String((c.name&&c.name[0])||'').replace(/\s+/g,' ').trim().slice(0,40),
+      tel:String((c.tel&&c.tel[0])||'').trim().slice(0,24),
+      email:String((c.email&&c.email[0])||'').trim().slice(0,80)}));
+    chatPickedSel=0;
+    const first=chatPickedContacts[0];
+    if(first&&first.name)chatInvNameKeep=first.name;
+    chatRender();
+    const p=document.getElementById('chatInvitePanel'); if(p)p.classList.add('open');
+    const n=document.getElementById('chatInvName'); if(n&&first)n.value=first.name;
+    chatRememberContact(); chatSyncInvite();
+    toast(t.picked);
+  }catch(e){ if(e&&e.name!=='AbortError')toast(t.unavailable); }
+}
+
 function chatStripHTML(){
   const q=chatt();
   return '<button type="button" class="chat-strip" id="chatStrip"><img src="okapizo-avatar-superheroe.webp" alt="">'
@@ -6863,7 +7035,6 @@ function chatRender(){
   if(chatOptionsOpen){
     const quickIdx=[0,1,2,4,5];
     const quick=(q.chips||[]).filter((c,ix)=>quickIdx.includes(ix));
-    const sol=(q.chips||[]).filter((c,ix)=>!quickIdx.includes(ix));
     const chipBtn=c=>'<button type="button" data-chatchip="'+esc(c)+'">'+esc(c)+'</button>';
     h+='<div class="chat-options" id="chatOptionsPanel">';
     h+='<section class="chat-opt-sec"><h3>'+esc(chatlistt().my)+'</h3>'+chatListHTML(d);
@@ -6877,7 +7048,8 @@ function chatRender(){
     +'<button type="button" data-chatrole="especialista" class="'+(chatInvRole==='especialista'?'on':'')+'">'+esc(q.specialist)+'</button>'
     +'<button type="button" data-chatrole="cuidador" class="'+(chatInvRole==='cuidador'?'on':'')+'">'+esc(videot().caregiver)+'</button>'
     +'<button type="button" data-chatrole="comunidad" class="'+(chatInvRole==='comunidad'?'on':'')+'">'+esc(communityt().inviteRole)+'</button></div>'
-    +'<input id="chatInvName" maxlength="40" autocomplete="off" placeholder="'+esc(q.namePh)+'" aria-label="'+esc(q.namePh)+'">'
+    +'<input id="chatInvName" maxlength="40" autocomplete="off" placeholder="'+esc(q.namePh)+'" aria-label="'+esc(q.namePh)+'" value="'+esc(chatInvNameKeep)+'">'
+    +chatContactsHTML()
     +'<p style="margin:0 0 8px"><b>'+esc(chatlistt().avatar)+'</b></p><div class="chat-ava-pick" role="group" aria-label="'+esc(chatlistt().avatar)+'">'
     +CHAT_AVATARS.map(a=>'<button type="button" data-chatava="'+a+'" class="'+(chatInvAvatar===a?'on':'')+'" aria-pressed="'+(chatInvAvatar===a)+'" aria-label="'+a+'">'+a+'</button>').join('')+'</div>'
     +'<div class="chat-invbtns" style="margin-bottom:10px"><button type="button" class="gold" id="chatCreateBtn">'+esc(chatlistt().create)+'</button></div>'
@@ -6888,6 +7060,8 @@ function chatRender(){
     +'<div class="chat-invbtns"><button type="button" class="gold" id="chatInvShare">'+esc(q.share)+'</button>'
     +'<button type="button" class="soft" id="chatInvCopy">'+esc(q.copy)+'</button>'
     +'<a id="chatInvWhats" target="_blank" rel="noopener" href="#">'+esc(q.whats)+'</a>'
+    +'<a id="chatInvCall" class="soft" href="#">'+esc(contactt().call)+'</a>'
+    +'<a id="chatInvSms" class="soft" href="#">'+esc(contactt().sms)+'</a>'
     +'<a id="chatInvMail" class="soft" href="#">'+esc(q.mail)+'</a></div>'
     +'<p style="margin-top:10px">'+esc(q.invNote)+'</p>'
     +'<div class="chat-video-box"><h4>'+esc(videot().title)+'</h4><p>'+esc(videot().sub)+'</p>'
@@ -6897,7 +7071,7 @@ function chatRender(){
     +'<button type="button" id="chatInvVideoMeet">'+esc(videot().meet)+'</button></div>'
     +'<p style="margin:12px 0 0">'+esc(videot().note)+'</p></div></div></section>';
     h+='<section class="chat-opt-sec"><h3>'+esc(ot.quick)+'</h3><div class="chat-opt-grid">'+quick.map(chipBtn).join('')+'</div></section>';
-    if(sol.length)h+='<section class="chat-opt-sec"><h3>'+esc(ot.sol)+'</h3><div class="chat-opt-grid">'+sol.map(chipBtn).join('')+'</div></section>';
+    h+='<section class="chat-opt-sec"><h3>'+esc(ot.sol)+'</h3>'+solCatsHTML('chat')+'</section>';
     h+='<section class="chat-opt-sec"><h3>'+esc(ot.voice)+'</h3><div class="chat-voice-panel"><div class="chat-voice-grid">'
       +OKAPIZO_VOICES.map(x=>'<button type="button" data-chat-voice="'+x+'" aria-pressed="'+(okapizoVoice()===x)+'" class="'+(okapizoVoice()===x?'on':'')+'">'+avatarImgHTML(x,'')+esc(voiceLabel(x))+(okapizoVoice()===x?' ✓':'')+'</button>').join('')
       +'</div>'+humanVoiceToggleHTML('humanVoiceAlwaysChat')+responseModeHTML()+voiceExampleBtnHTML()+'</div></section>';
@@ -6974,7 +7148,20 @@ function chatRender(){
   ov.querySelectorAll('[data-chatthread]').forEach(b=>b.addEventListener('click',()=>{ chatThread=b.dataset.chatthread; chatClearConfirm=false; chatOptionsOpen=false; chatStatusOpen=false; chatRender(); }));
   ov.querySelectorAll('[data-chatrole]').forEach(b=>b.addEventListener('click',()=>{ chatInvRole=b.dataset.chatrole; const keep=chatInvName(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); const n=document.getElementById('chatInvName'); if(n)n.value=keep; chatSyncInvite(); }));
   const nameInp=document.getElementById('chatInvName');
-  if(nameInp)nameInp.addEventListener('input',chatSyncInvite);
+  if(nameInp)nameInp.addEventListener('input',()=>{ chatInvNameKeep=chatInvName(); chatSyncInvite(); });
+  const contactsBtn=document.getElementById('chatContactsBtn');
+  if(contactsBtn)contactsBtn.addEventListener('click',chatPickContacts);
+  ov.querySelectorAll('[data-pickedcontact]').forEach(b=>b.addEventListener('click',()=>{
+    chatPickedSel=+b.dataset.pickedcontact;
+    const c=chatPicked(); if(c&&c.name)chatInvNameKeep=c.name;
+    chatRender(); const p=document.getElementById('chatInvitePanel'); if(p)p.classList.add('open');
+    const n=document.getElementById('chatInvName'); if(n&&c)n.value=c.name;
+    chatRememberContact(); chatSyncInvite();
+  }));
+  const manTel=document.getElementById('chatManualTel');
+  if(manTel)manTel.addEventListener('input',()=>{ chatManualTel=manTel.value; chatSyncInvite(); });
+  const manMail=document.getElementById('chatManualMail');
+  if(manMail)manMail.addEventListener('input',()=>{ chatManualMail=manMail.value; chatSyncInvite(); });
   const invShare=document.getElementById('chatInvShare'); if(invShare)invShare.addEventListener('click',chatShareInvite);
   const invCopy=document.getElementById('chatInvCopy'); if(invCopy)invCopy.addEventListener('click',async()=>{ const ok=await copyShareText(chatInviteText(chatInvRole,chatInvName())); toast(ok?q.copied:chatInviteLink(chatInvRole)); chatRememberContact(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); });
   const bindVideo=(id,fn)=>{ const el=document.getElementById(id); if(el)el.addEventListener('click',fn); };
@@ -6988,6 +7175,7 @@ function chatRender(){
   const whats=document.getElementById('chatInvWhats');
   if(whats)whats.addEventListener('click',()=>{ chatRememberContact(); setTimeout(()=>{ chatRender(); },300); });
   ov.querySelectorAll('[data-chatchip]').forEach(b=>b.addEventListener('click',()=>{ chatOptionsOpen=false; chatSend(b.dataset.chatchip.replace(/^[^A-Za-zÀ-ÿ0-9]+\s*/,'')); }));
+  bindSolCats(ov,'chat',cmd=>{ chatOptionsOpen=false; chatSend(cmd); },chatRender);
   const voiceBtn=document.getElementById('chatVoiceBtn');
   if(voiceBtn)voiceBtn.addEventListener('click',()=>{chatVoiceOpen=!chatVoiceOpen;chatRender();});
   ov.querySelectorAll('[data-chat-voice]').forEach(b=>b.addEventListener('click',()=>{setOkapizoVoice(b.dataset.chatVoice,{announce:true});toast(voicet().saved);chatRender();}));
@@ -7092,8 +7280,11 @@ function chatInvName(){ const n=document.getElementById('chatInvName'); return n
 function chatSyncInvite(){
   const txt=chatInviteText(chatInvRole,chatInvName());
   const ta=document.getElementById('chatInvText'); if(ta)ta.value=txt;
-  const w=document.getElementById('chatInvWhats'); if(w)w.href='https://wa.me/?text='+encodeURIComponent(txt);
-  const m=document.getElementById('chatInvMail'); if(m)m.href='mailto:?subject='+encodeURIComponent(chatt().invTitle+' · OKAPIZO')+'&body='+encodeURIComponent(txt);
+  const tel=chatTargetTel(), digits=tel.replace(/\D/g,''), mail=chatTargetMail();
+  const w=document.getElementById('chatInvWhats'); if(w)w.href='https://wa.me/'+digits+'?text='+encodeURIComponent(txt);
+  const call=document.getElementById('chatInvCall'); if(call){ call.href=tel?'tel:'+tel:'#'; call.style.opacity=tel?'1':'.55'; }
+  const sms=document.getElementById('chatInvSms'); if(sms){ sms.href='sms:'+tel+'?&body='+encodeURIComponent(txt); sms.style.opacity=tel?'1':'.55'; }
+  const m=document.getElementById('chatInvMail'); if(m)m.href='mailto:'+encodeURIComponent(mail)+'?subject='+encodeURIComponent(chatt().invTitle+' · OKAPIZO')+'&body='+encodeURIComponent(txt);
 }
 function chatRememberContact(){
   const name=chatInvName(); if(!name)return null;
