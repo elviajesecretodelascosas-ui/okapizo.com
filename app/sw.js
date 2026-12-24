@@ -1,54 +1,182 @@
-/* OKAPIZO Familia TEA — service worker.
-   Precarga solo lo esencial: app, crisis (calma/extra madre y padre, 5 idiomas)
-   y Mi voz en español (niña y niño). El resto se cachea bajo demanda al usarlo. */
-const CACHE = 'okapizo-app-v109';
+/* OKAPIZO Familia TEA — service worker: usable sin internet.
+   Precarga lo esencial (app, fuentes, avatar, saludos, calma/extra de
+   madre y padre en 5 idiomas, Mi voz niña/niño en español y ruidos de calma).
+   El paquete completo de voces + audiolibro del idioma elegido se guarda
+   solo cuando la familia toca «Descargar todo para usar sin internet»,
+   en una caché aparte que no se borra al actualizar la app. */
+const CACHE = 'okapizo-app-v110';
+const PACK_CACHE = 'okapizo-offline-pack-v1';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
-  './okapizo-avatar-superheroe.webp', './okapizo-avatar-cara.webp', '../fonts/inter-400.woff2','../fonts/inter-500.woff2','../fonts/inter-600.woff2','../fonts/inter-700.woff2','../fonts/inter-800.woff2', './nina-okapizo.webp', './nino-okapizo.webp', './madre-okapizo.webp', './padre-okapizo.webp',
-  './icons/icon-192.png', './icons/icon-512.png',
+  './okapizo-avatar-superheroe.webp', './okapizo-avatar-cara.webp',
+  '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
+  '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
+  './nina-okapizo.webp', './nino-okapizo.webp', './madre-okapizo.webp', './padre-okapizo.webp',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
-for (const lang of ['es','en','pt','fr','it']) {
-  for (const who of ['madre','padre']) {
-    for (let i=1;i<=6;i++) {
-      const n=String(i).padStart(2,'0');
-      ASSETS.push('./audio/'+lang+'/'+who+'-calma-'+n+'.mp3');
-      ASSETS.push('./audio/'+lang+'/'+who+'-extra-'+n+'.mp3');
+for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
+  for (const who of ['madre', 'padre', 'nina', 'nino']) {
+    ASSETS.push('./audio/' + lang + '/' + who + '-saludo-01.mp3');
+  }
+  for (const who of ['madre', 'padre']) {
+    for (let i = 1; i <= 6; i++) {
+      const n = String(i).padStart(2, '0');
+      ASSETS.push('./audio/' + lang + '/' + who + '-calma-' + n + '.mp3');
+      ASSETS.push('./audio/' + lang + '/' + who + '-extra-' + n + '.mp3');
     }
   }
 }
-for (const who of ['nina','nino']) {
-  for (let i=1;i<=38;i++) ASSETS.push('./audio/es/'+who+'-mando-'+String(i).padStart(2,'0')+'.mp3');
+for (const who of ['nina', 'nino']) {
+  for (let i = 1; i <= 38; i++) ASSETS.push('./audio/es/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
+}
+
+/* Todas las voces de un idioma + audiolibros (madre y padre). */
+function packAssets(lang) {
+  const list = [];
+  const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 30, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 };
+  for (const who of ['madre', 'padre']) {
+    for (const cat of Object.keys(cats)) {
+      for (let i = 1; i <= cats[cat]; i++) {
+        list.push('./audio/' + lang + '/' + who + '-' + cat + '-' + String(i).padStart(2, '0') + '.mp3');
+      }
+    }
+  }
+  for (const who of ['nina', 'nino']) {
+    for (let i = 1; i <= 38; i++) list.push('./audio/' + lang + '/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
+    list.push('./audio/' + lang + '/' + who + '-saludo-01.mp3');
+  }
+  const book = { es: '../okapizo-audio-comercial-final-emocionante.mp3', en: '../okapizo-audiolibro-completo-en.mp3', pt: '../okapizo-audiolibro-completo-pt.mp3', fr: '../okapizo-audiolibro-completo-fr.mp3', it: '../okapizo-audiolibro-completo-it.mp3' };
+  if (book[lang]) list.push(book[lang]);
+  list.push('./audiolibro-padre-' + lang + '.mp3');
+  return list;
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
-      .catch(() => {})
-      .then(() => self.skipWaiting())
+      .catch(() => {}) /* sin skipWaiting: la versión nueva espera el toque de la familia */
   );
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys
+        .filter((k) => k !== CACHE && k !== PACK_CACHE)
+        .map((k) => caches.delete(k))))
       .catch(() => {})
       .then(() => self.clients.claim())
   );
 });
+
+/* Descarga del paquete sin internet pedida por la familia, con progreso. */
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type === 'OKAPIZO_SKIP_WAITING') { self.skipWaiting(); return; }
+  if (data.type !== 'OKAPIZO_OFFLINE_PACK') return;
+  const lang = ['es', 'en', 'pt', 'fr', 'it'].includes(data.lang) ? data.lang : 'es';
+  const client = event.source;
+  const list = packAssets(lang);
+  let done = 0, failed = 0;
+  const report = (finished) => {
+    if (client) client.postMessage({ type: 'OKAPIZO_OFFLINE_PROGRESS', lang, done, total: list.length, failed, finished: !!finished });
+  };
+  event.waitUntil((async () => {
+    const cache = await caches.open(PACK_CACHE);
+    const queue = list.slice();
+    async function worker() {
+      while (queue.length) {
+        const url = queue.shift();
+        try {
+          if (!(await cache.match(url))) await cache.add(url);
+        } catch (e) { failed++; }
+        done++;
+        if (done % 8 === 0 || done === list.length) report(false);
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+    report(true);
+  })().catch(() => report(true)));
+});
+
+async function rangeResponse(req, cached) {
+  const range = req.headers.get('range');
+  if (!range) return cached;
+  const match = /bytes=(\d*)-(\d*)/.exec(range);
+  if (!match) return cached;
+  const buf = await cached.clone().arrayBuffer();
+  const total = buf.byteLength;
+  let start = match[1] === '' ? 0 : parseInt(match[1], 10);
+  let end = match[2] === '' ? total - 1 : Math.min(parseInt(match[2], 10), total - 1);
+  if (match[1] === '' && match[2] !== '') { start = Math.max(total - parseInt(match[2], 10), 0); end = total - 1; }
+  if (start > end || start >= total) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + total } });
+  }
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': cached.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + total,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).catch(() => caches.match('./index.html',{ignoreSearch:true})));
+    /* Con internet, la versión nueva; sin internet o con red lenta, la guardada. */
+    event.respondWith((async () => {
+      try {
+        const net = await Promise.race([
+          fetch(req),
+          new Promise((_, reject) => setTimeout(reject, 3500))
+        ]);
+        if (net && net.ok) {
+          const copy = net.clone();
+          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+          return net;
+        }
+        throw new Error('bad response');
+      } catch (e) {
+        const cached = await caches.match('./index.html', { ignoreSearch: true });
+        return cached || fetch(req);
+      }
+    })());
     return;
   }
-  event.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+
+  event.respondWith((async () => {
+    const cached = await caches.match(req, { ignoreSearch: true });
+    if (cached) {
+      /* Refresca en segundo plano solo piezas pequeñas; el audio guardado no se vuelve a descargar. */
+      if (['document', 'manifest', 'style', 'script', 'font', 'image'].includes(req.destination)) {
+        event.waitUntil(fetch(req).then((res) => {
+          if (res && res.ok) return caches.open(CACHE).then((c) => c.put(req, res));
+        }).catch(() => {}));
+      }
+      return rangeResponse(req, cached);
+    }
+    try {
+      const res = await fetch(req);
+      if (res && res.ok && res.status === 200) {
+        const copy = res.clone();
+        event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}));
+      } else if (res && res.status === 206 && url.pathname.includes('/audio/')) {
+        /* Guarda el archivo completo para que suene sin internet la próxima vez. */
+        event.waitUntil(fetch(url.href).then((full) => {
+          if (full && full.ok) return caches.open(CACHE).then((c) => c.put(url.href, full));
+        }).catch(() => {}));
+      }
       return res;
-    }).catch(() => hit))
-  );
+    } catch (e) {
+      return new Response('', { status: 504, statusText: 'Sin conexión' });
+    }
+  })());
 });
