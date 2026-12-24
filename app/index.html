@@ -1459,6 +1459,19 @@ button:active{transform:scale(.98)}
 .companion-next{background:#fff;border:2px solid #0b5fff;color:#0b5fff}
 .companion-clear{background:none;border:0;width:100%;margin-top:6px;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#5b6b7c;cursor:pointer;min-height:48px}
 @media(max-width:380px){.companion-actions,.companion-answer .row{grid-template-columns:1fr}.companion-answer .reply{font-size:18px}}
+/* OKAPIZO aprende contigo: solo en este dispositivo */
+.learncard{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px;margin:0 0 12px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
+.learn-head{display:flex;align-items:center;gap:14px}
+.learn-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #f5b301;flex:0 0 56px}
+.learn-head h3{margin:0;font-size:20px;line-height:1.2;color:#0b1f33}
+.learn-head p{margin:3px 0 0;font-size:15px;line-height:1.45;color:#5b6b7c}
+.learncard .bigbtn{width:100%;margin:14px 0 0}
+.learn-why{font-size:14.5px;line-height:1.5;color:#5b6b7c;margin:10px 0 0}
+.learn-controls{margin-top:12px;border-top:1px solid #eef2f7;padding-top:6px}
+.learn-controls summary{min-height:48px;display:flex;align-items:center;font-size:15px;font-weight:800;color:#173a5e;cursor:pointer}
+.learn-toggle{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#0b1f33;min-height:48px;cursor:pointer}
+.learn-toggle input{width:26px;height:26px;accent-color:#0b5fff}
+.learn-del{background:none;border:0;width:100%;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#b3261e;cursor:pointer;min-height:48px}
 </style>
 <script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script></head>
 <body>
@@ -1824,7 +1837,8 @@ function defaultState(){
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false},
     profile:{name:'', childName:'', age:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
-    crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{}
+    crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
+    learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, visits:0}
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -1861,6 +1875,9 @@ function loadState(user){
       if(p.terapiaLog && typeof p.terapiaLog==='object') d.terapiaLog = p.terapiaLog;
       if(p.picUse && typeof p.picUse==='object') d.picUse = p.picUse;
       if(p.mvUse && typeof p.mvUse==='object') d.mvUse = p.mvUse;
+      if(p.learn && typeof p.learn==='object'){ d.learn.on=p.learn.on!==false;
+        ['pages','cats','voices','music'].forEach(k=>{ if(p.learn[k]&&typeof p.learn[k]==='object'){ Object.keys(p.learn[k]).slice(0,40).forEach(key=>{ const v=+p.learn[k][key]; if(/^[a-z0-9_-]{1,30}$/.test(key)&&isFinite(v)&&v>0) d.learn[k][key]=Math.min(999,v); }); } });
+        d.learn.visits=Math.min(99999,Math.max(0,+p.learn.visits||0)); }
       ['learnOrder','learnHidden','learnDeleted'].forEach(k=>{ if(p[k] && typeof p[k]==='object'){ ['historia','consejo'].forEach(c=>{ if(Array.isArray(p[k][c])) d[k][c]=p[k][c].filter(x=>typeof x==='string'); }); } });
       if(p.sensoryDraft&&typeof p.sensoryDraft==='object') d.sensoryDraft=p.sensoryDraft;
       if(p.evalDraft&&typeof p.evalDraft==='object') d.evalDraft=p.evalDraft;
@@ -2229,7 +2246,7 @@ function voiceSegHTML(){
 }
 function bindVoiceSeg(root){
   root.querySelectorAll('[data-voice]').forEach(b=>b.addEventListener('click', ()=>{
-    S.settings.voice = b.dataset.voice; save(); render();
+    S.settings.voice = b.dataset.voice; save(); learnEvent('voices',b.dataset.voice); render();
     speakClip('extra', S.settings.voice==='father'?4:3, '');
   }));
 }
@@ -2753,7 +2770,7 @@ function bindGreet(main){
   const box=document.getElementById('greetBox'); if(!box) return;
   box.addEventListener('toggle',()=>{ greetOpen=box.open; if(box.open) refreshGreetHas(); });
   main.querySelectorAll('[data-greet-voice]').forEach(b=>b.addEventListener('click',()=>{
-    S.settings.greetVoice=b.dataset.greetVoice; save(); greetOpen=true; render();
+    S.settings.greetVoice=b.dataset.greetVoice; save(); learnEvent('voices',b.dataset.greetVoice); greetOpen=true; render();
     setTimeout(()=>{ const bx=document.getElementById('greetBox'); if(bx)bx.scrollIntoView({block:'center'}); refreshGreetHas(); },40);
   }));
   const on=(id,fn)=>{ const el=document.getElementById(id); if(el)el.addEventListener('click',fn); };
@@ -2882,7 +2899,7 @@ async function playCompanionVoice(){
 function submitCompanion(phrase){
   const clean=String(phrase||'').trim().slice(0,240);
   if(!clean){ toast(cpt().need); const ta=document.getElementById('companionText'); if(ta)ta.focus(); return; }
-  companionLast=companionReply(clean);
+  companionLast=companionReply(clean); learnEvent('cats',companionLast.cat);
   render();
   setTimeout(()=>{ const box=document.querySelector('.companion-answer'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); playCompanionVoice(); },60);
 }
@@ -2927,6 +2944,76 @@ function bindCompanion(main){
       };
       rec.start();
     }catch(e){ companionRec=null; if(status)status.textContent=cpt().micError; toast(cpt().micError); }
+  });
+}
+
+/* ===== OKAPIZO aprende contigo (IA amiga, solo local) =====
+   Aprende de preferencias de uso con conteos simples guardados SOLO en
+   este dispositivo: paginas que visitas, temas de tus frases (nunca la
+   frase), voz y musica que eliges. Nada sale del dispositivo, no hay
+   servidor ni analitica. Se puede pausar y borrar cuando quieras.
+   No aprende de SOS ni de dolor/ayuda, y no diagnostica nada. */
+const LEARN_T={
+ es:{title:'OKAPIZO aprende contigo',sub:n=>n?('Como una amiga, '+n+': recuerdo lo que te gusta usar para acompañarte mejor. Solo en este dispositivo.'):'Como una amiga: recuerdo lo que te gusta usar para acompañarte mejor. Solo en este dispositivo.',forYou:'💛 Para ti hoy: ',whyUsed:'Te lo sugiero porque es lo que más usas conmigo. Tú mandas: tócalo solo si te apetece.',whyNew:'Aún te estoy conociendo. Usa la app a tu ritmo y aprenderé qué te gusta, sin prisa.',controls:'Tu control y privacidad',on:'Aprender de mi uso (solo en este dispositivo)',note:'Guardo solo conteos: páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges. Nada sale de tu dispositivo y no aprendo de SOS, dolor ni ayuda.',del:'🗑️ Borrar lo aprendido',delAsk:'¿Borrar todo lo que OKAPIZO ha aprendido de tu uso en este dispositivo?',deleted:'Lo aprendido se borró 💛 Empezamos de cero.',paused:'Aprendizaje en pausa. No guardaré nada nuevo.',resumed:'Aprendizaje activado 💛 Solo en este dispositivo.'},
+ en:{title:'OKAPIZO learns with you',sub:n=>n?('Like a friend, '+n+': I remember what you like to use so I can stay with you better. Only on this device.'):'Like a friend: I remember what you like to use so I can stay with you better. Only on this device.',forYou:'💛 For you today: ',whyUsed:'I suggest it because it is what you use most with me. You are in charge: tap it only if you feel like it.',whyNew:'I am still getting to know you. Use the app at your pace and I will learn what you like, with no rush.',controls:'Your control and privacy',on:'Learn from my use (only on this device)',note:'I only keep counts: pages you visit, topics of your sentences (never the sentence), voice and music you choose. Nothing leaves your device and I do not learn from SOS, pain or help.',del:'🗑️ Delete what was learned',delAsk:'Delete everything OKAPIZO has learned from your use on this device?',deleted:'What was learned is deleted 💛 We start from zero.',paused:'Learning paused. I will not save anything new.',resumed:'Learning on 💛 Only on this device.'},
+ pt:{title:'O OKAPIZO aprende contigo',sub:n=>n?('Como uma amiga, '+n+': lembro-me do que gostas de usar para te acompanhar melhor. Só neste dispositivo.'):'Como uma amiga: lembro-me do que gostas de usar para te acompanhar melhor. Só neste dispositivo.',forYou:'💛 Para ti hoje: ',whyUsed:'Sugiro isto porque é o que mais usas comigo. Tu decides: toca só se te apetecer.',whyNew:'Ainda estou a conhecer-te. Usa a app ao teu ritmo e aprendo o que gostas, sem pressa.',controls:'O teu controlo e privacidade',on:'Aprender com o meu uso (só neste dispositivo)',note:'Guardo só contagens: páginas que visitas, temas das tuas frases (nunca a frase), voz e música que escolhes. Nada sai do teu dispositivo e não aprendo com SOS, dor nem ajuda.',del:'🗑️ Apagar o que foi aprendido',delAsk:'Apagar tudo o que o OKAPIZO aprendeu com o teu uso neste dispositivo?',deleted:'O que foi aprendido foi apagado 💛 Começamos do zero.',paused:'Aprendizagem em pausa. Não guardo nada novo.',resumed:'Aprendizagem ativa 💛 Só neste dispositivo.'},
+ fr:{title:'OKAPIZO apprend avec toi',sub:n=>n?('Comme une amie, '+n+' : je retiens ce que tu aimes utiliser pour mieux t’accompagner. Seulement sur cet appareil.'):'Comme une amie : je retiens ce que tu aimes utiliser pour mieux t’accompagner. Seulement sur cet appareil.',forYou:'💛 Pour toi aujourd’hui : ',whyUsed:'Je te le propose parce que c’est ce que tu utilises le plus avec moi. C’est toi qui décides : touche-le seulement si tu en as envie.',whyNew:'Je suis encore en train de te connaître. Utilise l’app à ton rythme et j’apprendrai ce que tu aimes, sans hâte.',controls:'Ton contrôle et ta vie privée',on:'Apprendre de mon usage (seulement sur cet appareil)',note:'Je garde seulement des compteurs : pages visitées, thèmes de tes phrases (jamais la phrase), voix et musique choisies. Rien ne quitte ton appareil et je n’apprends pas du SOS, de la douleur ni de l’aide.',del:'🗑️ Effacer ce qui a été appris',delAsk:'Effacer tout ce qu’OKAPIZO a appris de ton usage sur cet appareil ?',deleted:'Ce qui a été appris est effacé 💛 On repart de zéro.',paused:'Apprentissage en pause. Je ne garderai rien de nouveau.',resumed:'Apprentissage activé 💛 Seulement sur cet appareil.'},
+ it:{title:'OKAPIZO impara con te',sub:n=>n?('Come un’amica, '+n+': ricordo cosa ti piace usare per accompagnarti meglio. Solo su questo dispositivo.'):'Come un’amica: ricordo cosa ti piace usare per accompagnarti meglio. Solo su questo dispositivo.',forYou:'💛 Per te oggi: ',whyUsed:'Te lo suggerisco perché è ciò che usi di più con me. Decidi tu: toccalo solo se ti va.',whyNew:'Sto ancora imparando a conoscerti. Usa l’app al tuo ritmo e imparerò cosa ti piace, senza fretta.',controls:'Il tuo controllo e la privacy',on:'Imparare dal mio uso (solo su questo dispositivo)',note:'Conservo solo conteggi: pagine visitate, temi delle tue frasi (mai la frase), voce e musica scelte. Niente lascia il tuo dispositivo e non imparo da SOS, dolore o aiuto.',del:'🗑️ Cancella ciò che è stato imparato',delAsk:'Cancellare tutto ciò che OKAPIZO ha imparato dal tuo uso su questo dispositivo?',deleted:'Ciò che era stato imparato è cancellato 💛 Ripartiamo da zero.',paused:'Apprendimento in pausa. Non salverò niente di nuovo.',resumed:'Apprendimento attivo 💛 Solo su questo dispositivo.'}};
+function lnt(){ return LEARN_T[L()]||LEARN_T.es; }
+const LEARN_PAGES=['calma','aprender','rutinas','mivoz','hablar'];
+function learnState(){ if(!S.learn||typeof S.learn!=='object') S.learn={on:true,pages:{},cats:{},voices:{},music:{},visits:0}; return S.learn; }
+function learnEvent(kind,key){
+  try{
+    const lr=learnState();
+    if(lr.on===false) return;
+    if(!['pages','cats','voices','music'].includes(kind)) return;
+    if(kind==='cats'&&['pain','help'].includes(key)) return;
+    if(!/^[a-z0-9_-]{1,30}$/.test(String(key||''))) return;
+    lr[kind]=lr[kind]||{};
+    lr[kind][key]=Math.min(999,(+lr[kind][key]||0)+1);
+    lr.visits=(+lr.visits||0)+1;
+    /* Olvido suave: lo reciente pesa mas que lo antiguo */
+    if(lr.visits%60===0){ ['pages','cats','voices','music'].forEach(k=>{ Object.keys(lr[k]||{}).forEach(key2=>{ lr[k][key2]=Math.floor(lr[k][key2]/2); if(lr[k][key2]<=0) delete lr[k][key2]; }); }); }
+    save();
+  }catch(e){}
+}
+function learnSuggestion(){
+  const lr=learnState(), score={};
+  LEARN_PAGES.forEach(p=>{ score[p]=(+((lr.pages||{})[p])||0); });
+  Object.keys(lr.cats||{}).forEach(cat=>{
+    const action=COMPANION_ACTION[cat];
+    if(action&&LEARN_PAGES.includes(action)) score[action]+=(+lr.cats[cat]||0)*1.5;
+  });
+  let best=null,bestScore=0;
+  LEARN_PAGES.forEach(p=>{ if(score[p]>bestScore){ best=p; bestScore=score[p]; } });
+  return {page:best||'aprender', known:bestScore>=3, score:bestScore};
+}
+function learnPageLabel(p){ return p==='mivoz' ? mvt().name : (t('nav')[p]||p); }
+function learnHTML(){
+  const q=lnt(), lr=learnState(), sug=learnSuggestion();
+  const name=regName()||S.profile.childName||S.profile.name||'';
+  return '<section class="learncard" aria-label="'+esc(q.title)+'">'
+    + '<div class="learn-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
+    + '<button type="button" class="bigbtn gold" data-go="'+sug.page+'">'+esc(q.forYou+learnPageLabel(sug.page))+'</button>'
+    + '<p class="learn-why">'+esc(sug.known?q.whyUsed:q.whyNew)+'</p>'
+    + '<details class="learn-controls"><summary>'+esc(q.controls)+'</summary>'
+    + '<label class="learn-toggle"><input type="checkbox" id="learnOn"'+(lr.on===false?'':' checked')+'>'+esc(q.on)+'</label>'
+    + '<p class="learn-why">'+esc(q.note)+'</p>'
+    + '<button type="button" class="learn-del" id="learnDel">'+esc(q.del)+'</button>'
+    + '</details></section>';
+}
+function bindLearn(main){
+  const tg=document.getElementById('learnOn');
+  if(tg) tg.addEventListener('change',()=>{
+    learnState().on=tg.checked; save();
+    toast(tg.checked?lnt().resumed:lnt().paused);
+  });
+  const del=document.getElementById('learnDel');
+  if(del) del.addEventListener('click',()=>{
+    if(!window.confirm(lnt().delAsk)) return;
+    const wasOn=learnState().on;
+    S.learn={on:wasOn,pages:{},cats:{},voices:{},music:{},visits:0};
+    save(); toast(lnt().deleted); render();
   });
 }
 
@@ -3079,6 +3166,7 @@ function pageInicio(){
     + homeVoiceHTML()
     + registerHTML()
     + companionHTML()
+    + learnHTML()
     + installCardHTML()
     + onboardHTML()
     + homeTodayHTML()
@@ -4660,7 +4748,8 @@ function privacyHTML(){
     + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
     + 'No se envían a ningún servidor y puedes borrarlos cuando quieras. '
     + 'Solo si tocas «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto; la frase no se guarda en la app y siempre puedes escribirla.</p>'
-    + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>';
+    + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>'
+    + '<p>OKAPIZO aprende contigo solo en este dispositivo: guarda conteos de páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges, para sugerirte lo que más te gusta. Nada sale del dispositivo, no aprende de SOS, dolor ni ayuda, y puedes pausarlo o borrar lo aprendido en Inicio.</p>';
 }
 
 function legalHTML(){
@@ -4701,6 +4790,7 @@ function go(p,opts){
   page=p;
   if(p==='mivoz'&&!opts.keepMivoz) mivozCat=null;
   if(p==='sos'&&prev!=='sos'&&!opts.fromPop){ sosSel=null; sosText=''; }
+  if(p!==prev && !['inicio','sos','legal'].includes(p)) learnEvent('pages',p);
   closeDrawer(); render(); window.scrollTo(0,0);
   if(!opts.fromPop && p!==prev){
     navStack.push(p);
@@ -4784,6 +4874,7 @@ function render(){
 
 function bindPage(main){
   bindInstall(main);
+  bindLearn(main);
   bindFood(main);
   for(let i=0;i<5;i++){ const el=document.getElementById('parentPath'+i);
     if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) parentsOpen[i]=el.open; }); }
@@ -4859,7 +4950,7 @@ function bindPage(main){
   });
   on('proSummaryBtn','click', shareProSummary);
   on('listenPhrase','click', ()=>speakClip('frase', phraseIndex(), phraseOfDay()));
-  main.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click', ()=>toggleCalmMusic(b.dataset.music)));
+  main.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click', ()=>{ learnEvent('music',String(b.dataset.music).split('/').pop().replace(/[^a-z0-9_-]/gi,'').slice(0,30)); toggleCalmMusic(b.dataset.music); }));
   on('musicStop','click', stopCalmMusic);
   main.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click', ()=>{
     const k=b.dataset.acc; S.settings[k]=!S.settings[k]; save(); render();
