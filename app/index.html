@@ -3189,7 +3189,41 @@ const AUDIOBOOK_FATHER = {
   es:'audiolibro-padre-es.mp3', en:'audiolibro-padre-en.mp3', pt:'audiolibro-padre-pt.mp3',
   fr:'audiolibro-padre-fr.mp3', it:'audiolibro-padre-it.mp3'
 };
-function audiobookSrc(){ return S.settings.voice==='father' ? AUDIOBOOK_FATHER[L()] : AUDIOBOOK[L()]; }
+/* Audiolibro narrado tambien con voz de nina y de nino: tierna,
+   tranquila y fluida, al mismo volumen claro que madre/padre. */
+const AUDIOBOOK_GIRL = {
+  es:'audiolibro-nina-es.mp3', en:'audiolibro-nina-en.mp3', pt:'audiolibro-nina-pt.mp3',
+  fr:'audiolibro-nina-fr.mp3', it:'audiolibro-nina-it.mp3'
+};
+const AUDIOBOOK_BOY = {
+  es:'audiolibro-nino-es.mp3', en:'audiolibro-nino-en.mp3', pt:'audiolibro-nino-pt.mp3',
+  fr:'audiolibro-nino-fr.mp3', it:'audiolibro-nino-it.mp3'
+};
+function audiobookSrc(){
+  const v=(typeof okapizoVoice==='function')?okapizoVoice():'madre';
+  if(v==='padre') return AUDIOBOOK_FATHER[L()];
+  if(v==='nina') return AUDIOBOOK_GIRL[L()];
+  if(v==='nino') return AUDIOBOOK_BOY[L()];
+  return AUDIOBOOK[L()];
+}
+const BOOK_NARRATOR_T={es:'🎧 Narrado con voz de:',en:'🎧 Narrated in the voice of:',pt:'🎧 Narrado com voz de:',fr:'🎧 Raconté avec la voix de :',it:'🎧 Narrato con voce di:'};
+function audiobookCardHTML(){
+  const v=okapizoVoice();
+  return '<div class="card center story-card"><p class="muted">'+esc(t('audiobookBy'))+'</p>'
+    +'<p class="muted" style="margin:6px 0 2px;font-weight:800">'+esc(BOOK_NARRATOR_T[L()]||BOOK_NARRATOR_T.es)+'</p>'
+    +'<div class="kidseg" role="group" aria-label="'+esc(BOOK_NARRATOR_T[L()]||BOOK_NARRATOR_T.es)+'">'
+    + OKAPIZO_VOICES.map(x=>'<button type="button" data-bookvoice="'+x+'" aria-pressed="'+(v===x)+'" class="'+(v===x?'on':'')+'">'+avatarImgHTML(x,'kidimg')+esc(voiceLabel(x))+(v===x?' ✓':'')+'</button>').join('')
+    +'</div>'
+    +'<audio id="audiobookAudio" data-audiobook controls preload="none" src="'+audiobookSrc()+'"></audio></div>';
+}
+function bindAudiobook(root){
+  (root||document).querySelectorAll('[data-bookvoice]').forEach(b=>b.addEventListener('click',()=>{
+    setOkapizoVoice(b.dataset.bookvoice,{announce:false});
+    learnPathsOpen[4]=true; toast(voicet().saved); render();
+  }));
+  const el=(root||document).querySelector('[data-audiobook]');
+  if(el) el.addEventListener('play',()=>{ allowExplicitSpeech(3600000); boostClipVolume(el,el.currentSrc||el.src); });
+}
 
 const T = {
 es:{brandSub:'Familia TEA',calm:'Calma',website:'Web',sections:'Secciones',language:'Idioma',more:'Más',drawerAccount:'Mi cuenta',drawerShareInstall:'Compartir e instalar',drawerAccess:'Accesibilidad',drawerLegalInfo:'Información legal',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
@@ -3199,7 +3233,7 @@ phraseOfDay:'Frase del día',listenPhrase:'🔊 Escuchar la frase',whoTalks:'¿Q
 calmNow:'🌿 Calma ahora',talk:'💬 Hablar',myDay:'☀️ Mi día',learn:'📚 Aprender',parents:'👨‍👩‍👧 Padres',
 talkTitle:'Hablar con OKAPIZO',talkSub:'Toca un pictograma y yo lo digo por ti.',sayPhrase:'🔊 Decir la frase',clear:'Borrar',favorites:'⭐ Mis favoritos',addFav:'Guardar en favoritos',
 calmTitle:'Calma y crisis',crisisBtn:'💛 Estoy en crisis',lastHelped:'La última vez ayudó',breathe:'Respirar conmigo',timer:'Temporizador visual',minutes:'minutos',start:'Empezar',stop:'Parar',next:'Siguiente',back:'Atrás',finish:'Terminar',
-whatWorked:'¿Qué funcionó?',saveCrisis:'Guardar registro de crisis',crisisSaved:'Registro guardado 💛',breathIn:'Inhala despacio…',breathOut:'Exhala despacio…',
+whatWorked:'¿Qué funcionó?',saveCrisis:'Guardar registro de crisis',crisisSaved:'Registro guardado 💛',breathIn:'Inhala suave por la nariz…',breathOut:'Exhala despacio por la boca, como soplando una vela sin apagarla…',breathHint:'Inhala suave por la nariz y exhala despacio por la boca, como soplando una vela sin apagarla. La exhalación, un poco más larga. Sin forzar: si no puedes por la nariz, respira como te resulte cómodo. 💛',
 routinesTitle:'Mi día, paso a paso',addStep:'Crear mi propia ficha o tarea',stepPlaceholder:'Nombre de la tarea… por ejemplo: Ponerme los zapatos',add:'Añadir',resetDay:'🌅 Resetear día',
 learnTitle:'Aprender jugando, sin prisa',therapies:'Terapias en casa',stories:'Historias sociales',games:'Juegos tranquilos',tips:'Consejos con amor',storybook:'Cuento y audiolibro',
 listen:'🔊 Escuchar',audiobookBy:'Audiolibro completo de «OKAPIZO: Cazador de trampas». Autor del libro: Maikel Duran.',
@@ -3221,7 +3255,7 @@ phraseOfDay:'Phrase of the day',listenPhrase:'🔊 Listen to the phrase',whoTalk
 calmNow:'🌿 Calm now',talk:'💬 Talk',myDay:'☀️ My day',learn:'📚 Learn',parents:'👨‍👩‍👧 Parents',
 talkTitle:'Talk with OKAPIZO',talkSub:'Touch a pictogram and I will say it for you.',sayPhrase:'🔊 Say the phrase',clear:'Clear',favorites:'⭐ My favorites',addFav:'Save to favorites',
 calmTitle:'Calm & crisis',crisisBtn:'💛 I am in crisis',lastHelped:'What helped last time',breathe:'Breathe with me',timer:'Visual timer',minutes:'minutes',start:'Start',stop:'Stop',next:'Next',back:'Back',finish:'Finish',
-whatWorked:'What worked?',saveCrisis:'Save crisis record',crisisSaved:'Record saved 💛',breathIn:'Breathe in slowly…',breathOut:'Breathe out slowly…',
+whatWorked:'What worked?',saveCrisis:'Save crisis record',crisisSaved:'Record saved 💛',breathIn:'Breathe in gently through your nose…',breathOut:'Breathe out slowly through your mouth, like blowing a candle without putting it out…',breathHint:'Breathe in gently through your nose and out slowly through your mouth, like blowing a candle without putting it out. Make the out-breath a little longer. No forcing: if breathing through your nose is not comfortable, breathe in the way that feels best. 💛',
 routinesTitle:'My day, step by step',addStep:'Create my own card or task',stepPlaceholder:'Write the step… e.g. Put on my shoes',add:'Add',resetDay:'🌅 New day: uncheck all',
 learnTitle:'Learn by playing, no rush',therapies:'Therapies at home',stories:'Social stories',games:'Calm games',tips:'Tips with love',storybook:'Story & audiobook',
 listen:'🔊 Listen',audiobookBy:'Full audiobook of “OKAPIZO: Cazador de trampas”. Book author: Maikel Duran.',
@@ -3243,7 +3277,7 @@ phraseOfDay:'Frase do dia',listenPhrase:'🔊 Ouvir a frase',whoTalks:'Quem fala
 calmNow:'🌿 Calma agora',talk:'💬 Falar',myDay:'☀️ O meu dia',learn:'📚 Aprender',parents:'👨‍👩‍👧 Pais',
 talkTitle:'Falar com o OKAPIZO',talkSub:'Toca num pictograma e eu digo por ti.',sayPhrase:'🔊 Dizer a frase',clear:'Apagar',favorites:'⭐ Os meus favoritos',addFav:'Guardar nos favoritos',
 calmTitle:'Calma e crise',crisisBtn:'💛 Estou em crise',lastHelped:'O que ajudou da última vez',breathe:'Respirar comigo',timer:'Temporizador visual',minutes:'minutos',start:'Começar',stop:'Parar',next:'Seguinte',back:'Voltar',finish:'Terminar',
-whatWorked:'O que funcionou?',saveCrisis:'Guardar registo de crise',crisisSaved:'Registo guardado 💛',breathIn:'Inspira devagar…',breathOut:'Expira devagar…',
+whatWorked:'O que funcionou?',saveCrisis:'Guardar registo de crise',crisisSaved:'Registo guardado 💛',breathIn:'Inspira suave pelo nariz…',breathOut:'Expira devagar pela boca, como a soprar uma vela sem a apagar…',breathHint:'Inspira suave pelo nariz e expira devagar pela boca, como a soprar uma vela sem a apagar. A expiração, um pouco mais longa. Sem forçar: se não conseguires pelo nariz, respira como te for confortável. 💛',
 routinesTitle:'O meu dia, passo a passo',addStep:'Adicionar passo seguinte',stepPlaceholder:'Escreve o passo… por exemplo: Calçar os sapatos',add:'Adicionar',resetDay:'🌅 Novo dia: desmarcar tudo',
 learnTitle:'Aprender a brincar, sem pressa',therapies:'Terapias em casa',stories:'Histórias sociais',games:'Jogos tranquilos',tips:'Conselhos com amor',storybook:'História e audiolivro',
 listen:'🔊 Ouvir',audiobookBy:'Audiolivro completo de «OKAPIZO: Cazador de trampas». Autor do livro: Maikel Duran.',
@@ -3265,7 +3299,7 @@ phraseOfDay:'Phrase du jour',listenPhrase:'🔊 Écouter la phrase',whoTalks:'Qu
 calmNow:'🌿 Calme maintenant',talk:'💬 Parler',myDay:'☀️ Ma journée',learn:'📚 Apprendre',parents:'👨‍👩‍👧 Parents',
 talkTitle:'Parler avec OKAPIZO',talkSub:'Touche un pictogramme et je le dis pour toi.',sayPhrase:'🔊 Dire la phrase',clear:'Effacer',favorites:'⭐ Mes favoris',addFav:'Garder en favori',
 calmTitle:'Calme et crise',crisisBtn:'💛 Je suis en crise',lastHelped:'Ce qui a aidé la dernière fois',breathe:'Respirer avec moi',timer:'Minuteur visuel',minutes:'minutes',start:'Commencer',stop:'Arrêter',next:'Suivant',back:'Retour',finish:'Terminer',
-whatWorked:'Qu’est-ce qui a marché ?',saveCrisis:'Garder le registre de crise',crisisSaved:'Registre gardé 💛',breathIn:'Inspire doucement…',breathOut:'Expire doucement…',
+whatWorked:'Qu’est-ce qui a marché ?',saveCrisis:'Garder le registre de crise',crisisSaved:'Registre gardé 💛',breathIn:'Inspire doucement par le nez…',breathOut:'Expire lentement par la bouche, comme pour souffler une bougie sans l’éteindre…',breathHint:'Inspire doucement par le nez et expire lentement par la bouche, comme pour souffler une bougie sans l’éteindre. L’expiration, un peu plus longue. Sans forcer : si le nez n’est pas confortable, respire comme tu te sens le mieux. 💛',
 routinesTitle:'Ma journée, pas à pas',addStep:'Ajouter une étape suivante',stepPlaceholder:'Écris l’étape… par exemple : Mettre mes chaussures',add:'Ajouter',resetDay:'🌅 Nouveau jour : tout décocher',
 learnTitle:'Apprendre en jouant, sans presse',therapies:'Thérapies à la maison',stories:'Histoires sociales',games:'Jeux calmes',tips:'Conseils avec amour',storybook:'Histoire et livre audio',
 listen:'🔊 Écouter',audiobookBy:'Livre audio complet de « OKAPIZO : Cazador de trampas ». Auteur du livre : Maikel Duran.',
@@ -3287,7 +3321,7 @@ phraseOfDay:'Frase del giorno',listenPhrase:'🔊 Ascolta la frase',whoTalks:'Ch
 calmNow:'🌿 Calma ora',talk:'💬 Parlare',myDay:'☀️ La mia giornata',learn:'📚 Imparare',parents:'👨‍👩‍👧 Genitori',
 talkTitle:'Parlare con OKAPIZO',talkSub:'Tocca un pittogramma e lo dico per te.',sayPhrase:'🔊 Di’ la frase',clear:'Cancella',favorites:'⭐ I miei preferiti',addFav:'Salva nei preferiti',
 calmTitle:'Calma e crisi',crisisBtn:'💛 Sono in crisi',lastHelped:'Cosa ha aiutato l’ultima volta',breathe:'Respira con me',timer:'Timer visivo',minutes:'minuti',start:'Inizia',stop:'Ferma',next:'Avanti',back:'Indietro',finish:'Finisci',
-whatWorked:'Cosa ha funzionato?',saveCrisis:'Salva registro crisi',crisisSaved:'Registro salvato 💛',breathIn:'Inspira piano…',breathOut:'Espira piano…',
+whatWorked:'Cosa ha funzionato?',saveCrisis:'Salva registro crisi',crisisSaved:'Registro salvato 💛',breathIn:'Inspira piano dal naso…',breathOut:'Espira lentamente dalla bocca, come soffiando una candela senza spegnerla…',breathHint:'Inspira piano dal naso ed espira lentamente dalla bocca, come soffiando una candela senza spegnerla. L’espirazione, un po’ più lunga. Senza forzare: se dal naso non è comodo, respira come ti senti meglio. 💛',
 routinesTitle:'La mia giornata, passo dopo passo',addStep:'Aggiungi passo successivo',stepPlaceholder:'Scrivi il passo… ad esempio: Mettermi le scarpe',add:'Aggiungi',resetDay:'🌅 Nuovo giorno: deseleziona tutto',
 learnTitle:'Imparare giocando, senza fretta',therapies:'Terapie a casa',stories:'Storie sociali',games:'Giochi tranquilli',tips:'Consigli con amore',storybook:'Storia e audiolibro',
 listen:'🔊 Ascolta',audiobookBy:'Audiolibro completo di «OKAPIZO: Cazador de trampas». Autore del libro: Maikel Duran.',
@@ -3715,6 +3749,7 @@ function setOkapizoVoice(v,opts){
 function playVoiceExample(v){
   allowExplicitSpeech();
   v=OKAPIZO_VOICES.includes(v)?v:okapizoVoice();
+  try{toast('🔊 '+voiceLabel(v)+' 💛');}catch(e){}
   try{stopAudio();}catch(e){}
   const a=preloadClip('audio/'+L()+'/'+v+'-saludo-01.mp3')||new Audio('audio/'+L()+'/'+v+'-saludo-01.mp3');clipAudio=a;
   try{a.currentTime=0;}catch(e){}
@@ -3777,15 +3812,22 @@ function clipPath(cat, idx){
   return path(fallback,cat,idx);
 }
 let clipGapTimer=null;
-/* Volumen: los clips de nina/nino estan grabados unos 4-5 dB mas
-   bajos que madre/padre y apenas se escuchaban. Se suben con
-   ganancia + compresor (sin recortar picos); madre/padre un poco.
-   Si WebAudio no puede, suena el audio normal a volumen 1. */
+/* Volumen amoroso y claro: los clips de nina/nino estan grabados
+   unos 4-5 dB mas bajos que madre/padre y la gente no los oia.
+   Causa encontrada: el compresor iba ANTES de la ganancia y
+   aplastaba la voz (nina quedaba igual de baja que sin subir).
+   Ahora: ganancia primero y limitador suave despues, para que
+   nina/nino suenen tiernos, tranquilos y al nivel de madre/padre,
+   sin recortar picos. Si WebAudio no arranca, suena directo a
+   volumen 1: nunca mudo. */
 let clipCtx=null; const clipGraph=new WeakMap();
 function clipGainFor(src){
-  if(/\/nina-/.test(src)) return 1.75;
-  if(/\/nino-/.test(src)) return 1.95;
-  return 1.18;
+  src=src||'';
+  if(/audiolibro-(nina|nino)-/.test(src)) return 1.15;
+  if(/\/nina-/.test(src)) return 2.3;
+  if(/\/nino-/.test(src)) return 2.5;
+  if(/audiolibro|audio-comercial/.test(src)) return 1.9;
+  return 1.2;
 }
 function boostClipVolume(a,src){
   try{
@@ -3793,13 +3835,16 @@ function boostClipVolume(a,src){
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC) return Promise.resolve();
     if(!clipCtx) clipCtx=new AC();
-    if(clipCtx.state!=='running'){
-      /* Esperar a que el contexto arranque (primer toque en Android):
-         si no, la ganancia de nina/nino no se aplicaba y apenas se oian. */
-      return Promise.race([clipCtx.resume().catch(()=>{}),
-        new Promise(r=>setTimeout(r,600))]).then(()=>{ if(clipCtx.state==='running')applyClipGain(a,src); });
-    }
-    applyClipGain(a,src);
+    if(clipCtx.state==='running'){ applyClipGain(a,src); return Promise.resolve(); }
+    /* Primer toque en Android: esperar un instante a que arranque
+       para aplicar la ganancia; si no arranca, reproducir directo
+       (audible) y aplicar la ganancia en cuanto despierte. */
+    const routed=clipGraph.has(a);
+    return Promise.race([clipCtx.resume().catch(()=>{}),
+      new Promise(r=>setTimeout(r,routed?800:400))]).then(()=>{
+        if(clipCtx.state==='running') applyClipGain(a,src);
+        else if(!routed) clipCtx.resume().then(()=>{ if(clipCtx.state==='running')applyClipGain(a,src); }).catch(()=>{});
+      });
   }catch(e){}
   return Promise.resolve();
 }
@@ -3808,16 +3853,22 @@ function applyClipGain(a,src){
     let g=clipGraph.get(a);
     if(!g){
       const node=clipCtx.createMediaElementSource(a);
-      const comp=clipCtx.createDynamicsCompressor();
-      comp.threshold.value=-18; comp.knee.value=18; comp.ratio.value=8;
-      comp.attack.value=0.004; comp.release.value=0.18;
       const gain=clipCtx.createGain();
-      node.connect(comp); comp.connect(gain); gain.connect(clipCtx.destination);
+      const comp=clipCtx.createDynamicsCompressor();
+      comp.threshold.value=-6; comp.knee.value=12; comp.ratio.value=12;
+      comp.attack.value=0.003; comp.release.value=0.18;
+      node.connect(gain); gain.connect(comp); comp.connect(clipCtx.destination);
       g={gain:gain}; clipGraph.set(a,g);
     }
     g.gain.gain.value=clipGainFor(src||a.src||'');
   }catch(e){}
 }
+/* Si el movil suspende el audio al pasar a segundo plano, al volver
+   o al tocar se despierta: ninguna voz queda muda. */
+try{
+  document.addEventListener('pointerdown',()=>{ if(clipCtx&&clipCtx.state!=='running')clipCtx.resume().catch(()=>{}); },{capture:true,passive:true});
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&clipCtx&&clipCtx.state!=='running')clipCtx.resume().catch(()=>{}); });
+}catch(e){}
 /* Precarga: el clip siguiente y los de la voz elegida ya estan
    descargados antes de tocar, la respuesta suena al instante. */
 const clipPreloadCache=new Map();
@@ -4854,7 +4905,7 @@ function pickWarmVoice(v){
    (sin esperar a que cargue la lista de voces), encola las frases para
    que suenen seguidas con su pausa natural y avisa al terminar. Si la
    voz no arranca, avisa del fallo para que suene el clip grabado. */
-function speakWarmText(text, v, onDone, onFail){
+function speakWarmText(text, v, onDone, onFail, rate){
   if(!speechAllowed()) return false;
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return false;
   primeWarmVoices();
@@ -4890,7 +4941,7 @@ function speakWarmText(text, v, onDone, onFail){
       u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
       try{ u.voice=voice; }catch(e){}
       /* Ritmo humano y tranquilo, sin forzar el tono: menos maquina. */
-      u.rate=(v==='nina'||v==='nino')?1.02:1.0;
+      u.rate=rate||((v==='nina'||v==='nino')?1.02:1.0);
       u.pitch=1.0; u.volume=1;
       u.onstart=()=>{ started=true; if(av)av.classList.add('talking'); };
       /* Error en cualquier frase sin haber empezado = fallo ya, para
@@ -5722,11 +5773,11 @@ function homeVoiceHTML(){
 }
 
 const INSTALL_T={
- es:{title:'⬇️ Descarga OKAPIZO en tu móvil',sub:'Instálala como una app de verdad. Se abre desde tu pantalla, funciona sin internet y conserva fijo el idioma que tú elijas: Google no te lo cambiará.',btn:'Descargar / instalar OKAPIZO',installed:'✅ OKAPIZO ya está instalada',installedSub:'Ya la estás usando como app. Tu idioma elegido queda fijo en este dispositivo.',android:'Si no aparece el instalador: toca ⋮ en Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».',ios:'En iPhone/iPad: toca Compartir y después «Añadir a pantalla de inicio».',drawer:'⬇️ Descargar / instalar app',done:'✅ OKAPIZO instalada. Tu idioma queda fijo.',offlineBtn:'🌿 Descargar todo para usar sin internet',offlineNote:'Lo esencial ya funciona sin internet después de abrirla una vez. Este botón guarda además todas las voces y el audiolibro de tu idioma (unos 55 MB; mejor con wifi).',offlineDone:'✅ Todo guardado: OKAPIZO funciona sin internet',offlineWorking:'Guardando para sin internet… ',offlineBanner:'🌿 Sin internet — OKAPIZO sigue contigo',updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar',updated:'✅ OKAPIZO actualizado. Gracias por estar aquí 💛',updateNote:'Con internet, OKAPIZO busca mejoras solo en okapizo.com y se actualiza sola cuando no te interrumpe (nunca en SOS, en el chat ni con una alarma). Nunca envía tu nombre, tus frases ni tus datos sin tu permiso.'},
- en:{title:'⬇️ Download OKAPIZO to your phone',sub:'Install it as a real app. It opens from your home screen, works without internet and keeps the language you choose fixed: Google will not change it.',btn:'Download / install OKAPIZO',installed:'✅ OKAPIZO is already installed',installedSub:'You are already using it as an app. Your chosen language stays fixed on this device.',android:'If the installer does not appear: tap ⋮ in Chrome and choose “Install app” or “Add to home screen”.',ios:'On iPhone/iPad: tap Share, then “Add to Home Screen”.',drawer:'⬇️ Download / install app',done:'✅ OKAPIZO installed. Your language stays fixed.',offlineBtn:'🌿 Download everything to use without internet',offlineNote:'The essentials already work without internet after opening it once. This button also saves all the voices and the audiobook in your language (about 55 MB; wifi is best).',offlineDone:'✅ Everything saved: OKAPIZO works without internet',offlineWorking:'Saving for offline… ',offlineBanner:'🌿 No internet — OKAPIZO is still with you',updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update',updated:'✅ OKAPIZO updated. Thank you for being here 💛',updateNote:'With internet, OKAPIZO looks for improvements only on okapizo.com and updates itself when it will not interrupt you (never in SOS, in chat or during an alarm). It never sends your name, your sentences or your data without your permission.'},
- pt:{title:'⬇️ Descarrega o OKAPIZO para o telemóvel',sub:'Instala-o como uma app verdadeira. Abre a partir do ecrã principal, funciona sem internet e mantém fixo o idioma que escolheres: o Google não o muda.',btn:'Descarregar / instalar OKAPIZO',installed:'✅ O OKAPIZO já está instalado',installedSub:'Já o estás a usar como app. O idioma escolhido fica fixo neste dispositivo.',android:'Se o instalador não aparecer: toca em ⋮ no Chrome e escolhe «Instalar app» ou «Adicionar ao ecrã principal».',ios:'No iPhone/iPad: toca em Partilhar e depois «Adicionar ao ecrã principal».',drawer:'⬇️ Descarregar / instalar app',done:'✅ OKAPIZO instalado. O teu idioma fica fixo.',offlineBtn:'🌿 Descarregar tudo para usar sem internet',offlineNote:'O essencial já funciona sem internet depois de a abrires uma vez. Este botão guarda ainda todas as vozes e o audiolivro do teu idioma (cerca de 55 MB; melhor com wifi).',offlineDone:'✅ Tudo guardado: o OKAPIZO funciona sem internet',offlineWorking:'A guardar para sem internet… ',offlineBanner:'🌿 Sem internet — o OKAPIZO continua contigo',updateReady:'✨ Há uma nova versão do OKAPIZO',updateBtn:'Atualizar',updated:'✅ OKAPIZO atualizado. Obrigado por estares aqui 💛',updateNote:'Com internet, o OKAPIZO procura melhorias apenas em okapizo.com e atualiza-se sozinho quando não te interrompe (nunca no SOS, no chat nem com um alarme). Nunca envia o teu nome, as tuas frases nem os teus dados sem a tua permissão.'},
- fr:{title:'⬇️ Télécharge OKAPIZO sur ton téléphone',sub:'Installe-la comme une vraie app. Elle s’ouvre depuis ton écran d’accueil, fonctionne sans internet et garde fixe la langue que tu choisis : Google ne la changera pas.',btn:'Télécharger / installer OKAPIZO',installed:'✅ OKAPIZO est déjà installée',installedSub:'Tu l’utilises déjà comme une app. Ta langue choisie reste fixe sur cet appareil.',android:'Si l’installateur n’apparaît pas : touche ⋮ dans Chrome et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',ios:'Sur iPhone/iPad : touche Partager, puis « Sur l’écran d’accueil ».',drawer:'⬇️ Télécharger / installer l’app',done:'✅ OKAPIZO installée. Ta langue reste fixe.',offlineBtn:'🌿 Tout télécharger pour utiliser sans internet',offlineNote:'L’essentiel fonctionne déjà sans internet après une première ouverture. Ce bouton enregistre aussi toutes les voix et le livre audio dans ta langue (environ 55 Mo ; wifi conseillé).',offlineDone:'✅ Tout est enregistré : OKAPIZO fonctionne sans internet',offlineWorking:'Enregistrement hors ligne… ',offlineBanner:'🌿 Sans internet — OKAPIZO reste avec toi',updateReady:'✨ Une nouvelle version d’OKAPIZO est prête',updateBtn:'Mettre à jour',updated:'✅ OKAPIZO mis à jour. Merci d’être là 💛',updateNote:'Avec internet, OKAPIZO cherche des améliorations uniquement sur okapizo.com et se met à jour tout seul quand il ne te dérange pas (jamais en SOS, dans le chat ni pendant une alarme). Il n’envoie jamais ton nom, tes phrases ni tes données sans ta permission.'},
- it:{title:'⬇️ Scarica OKAPIZO sul telefono',sub:'Installala come una vera app. Si apre dalla schermata Home, funziona senza internet e mantiene fissa la lingua che scegli: Google non la cambierà.',btn:'Scarica / installa OKAPIZO',installed:'✅ OKAPIZO è già installata',installedSub:'La stai già usando come app. La lingua scelta resta fissa su questo dispositivo.',android:'Se l’installatore non appare: tocca ⋮ in Chrome e scegli «Installa app» o «Aggiungi a schermata Home».',ios:'Su iPhone/iPad: tocca Condividi, poi «Aggiungi alla schermata Home».',drawer:'⬇️ Scarica / installa app',done:'✅ OKAPIZO installata. La tua lingua resta fissa.',offlineBtn:'🌿 Scarica tutto per usarla senza internet',offlineNote:'L’essenziale funziona già senza internet dopo averla aperta una volta. Questo pulsante salva anche tutte le voci e l’audiolibro nella tua lingua (circa 55 MB; meglio con wifi).',offlineDone:'✅ Tutto salvato: OKAPIZO funziona senza internet',offlineWorking:'Salvataggio per offline… ',offlineBanner:'🌿 Senza internet — OKAPIZO è ancora con te',updateReady:'✨ È pronta una nuova versione di OKAPIZO',updateBtn:'Aggiorna',updated:'✅ OKAPIZO aggiornato. Grazie per essere qui 💛',updateNote:'Con internet, OKAPIZO cerca miglioramenti solo su okapizo.com e si aggiorna da solo quando non ti interrompe (mai in SOS, nella chat o durante un allarme). Non invia mai il tuo nome, le tue frasi né i tuoi dati senza il tuo permesso.'}
+ es:{title:'⬇️ Descarga OKAPIZO en tu móvil',sub:'Instálala como una app de verdad. Se abre desde tu pantalla, funciona sin internet y conserva fijo el idioma que tú elijas: Google no te lo cambiará.',btn:'Descargar / instalar OKAPIZO',installed:'✅ OKAPIZO ya está instalada',installedSub:'Ya la estás usando como app. Tu idioma elegido queda fijo en este dispositivo.',android:'Si no aparece el instalador: toca ⋮ en Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».',ios:'En iPhone/iPad: toca Compartir y después «Añadir a pantalla de inicio».',drawer:'⬇️ Descargar / instalar app',done:'✅ OKAPIZO instalada. Tu idioma queda fijo.',offlineBtn:'🌿 Descargar todo para usar sin internet',offlineNote:'Lo esencial ya funciona sin internet después de abrirla una vez. Este botón guarda además todas las voces y el audiolibro de tu idioma (unos 66 MB; mejor con wifi).',offlineDone:'✅ Todo guardado: OKAPIZO funciona sin internet',offlineWorking:'Guardando para sin internet… ',offlineBanner:'🌿 Sin internet — OKAPIZO sigue contigo',updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar',updated:'✅ OKAPIZO actualizado. Gracias por estar aquí 💛',updateNote:'Con internet, OKAPIZO busca mejoras solo en okapizo.com y se actualiza sola cuando no te interrumpe (nunca en SOS, en el chat ni con una alarma). Nunca envía tu nombre, tus frases ni tus datos sin tu permiso.'},
+ en:{title:'⬇️ Download OKAPIZO to your phone',sub:'Install it as a real app. It opens from your home screen, works without internet and keeps the language you choose fixed: Google will not change it.',btn:'Download / install OKAPIZO',installed:'✅ OKAPIZO is already installed',installedSub:'You are already using it as an app. Your chosen language stays fixed on this device.',android:'If the installer does not appear: tap ⋮ in Chrome and choose “Install app” or “Add to home screen”.',ios:'On iPhone/iPad: tap Share, then “Add to Home Screen”.',drawer:'⬇️ Download / install app',done:'✅ OKAPIZO installed. Your language stays fixed.',offlineBtn:'🌿 Download everything to use without internet',offlineNote:'The essentials already work without internet after opening it once. This button also saves all the voices and the audiobook in your language (about 66 MB; wifi is best).',offlineDone:'✅ Everything saved: OKAPIZO works without internet',offlineWorking:'Saving for offline… ',offlineBanner:'🌿 No internet — OKAPIZO is still with you',updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update',updated:'✅ OKAPIZO updated. Thank you for being here 💛',updateNote:'With internet, OKAPIZO looks for improvements only on okapizo.com and updates itself when it will not interrupt you (never in SOS, in chat or during an alarm). It never sends your name, your sentences or your data without your permission.'},
+ pt:{title:'⬇️ Descarrega o OKAPIZO para o telemóvel',sub:'Instala-o como uma app verdadeira. Abre a partir do ecrã principal, funciona sem internet e mantém fixo o idioma que escolheres: o Google não o muda.',btn:'Descarregar / instalar OKAPIZO',installed:'✅ O OKAPIZO já está instalado',installedSub:'Já o estás a usar como app. O idioma escolhido fica fixo neste dispositivo.',android:'Se o instalador não aparecer: toca em ⋮ no Chrome e escolhe «Instalar app» ou «Adicionar ao ecrã principal».',ios:'No iPhone/iPad: toca em Partilhar e depois «Adicionar ao ecrã principal».',drawer:'⬇️ Descarregar / instalar app',done:'✅ OKAPIZO instalado. O teu idioma fica fixo.',offlineBtn:'🌿 Descarregar tudo para usar sem internet',offlineNote:'O essencial já funciona sem internet depois de a abrires uma vez. Este botão guarda ainda todas as vozes e o audiolivro do teu idioma (cerca de 66 MB; melhor com wifi).',offlineDone:'✅ Tudo guardado: o OKAPIZO funciona sem internet',offlineWorking:'A guardar para sem internet… ',offlineBanner:'🌿 Sem internet — o OKAPIZO continua contigo',updateReady:'✨ Há uma nova versão do OKAPIZO',updateBtn:'Atualizar',updated:'✅ OKAPIZO atualizado. Obrigado por estares aqui 💛',updateNote:'Com internet, o OKAPIZO procura melhorias apenas em okapizo.com e atualiza-se sozinho quando não te interrompe (nunca no SOS, no chat nem com um alarme). Nunca envia o teu nome, as tuas frases nem os teus dados sem a tua permissão.'},
+ fr:{title:'⬇️ Télécharge OKAPIZO sur ton téléphone',sub:'Installe-la comme une vraie app. Elle s’ouvre depuis ton écran d’accueil, fonctionne sans internet et garde fixe la langue que tu choisis : Google ne la changera pas.',btn:'Télécharger / installer OKAPIZO',installed:'✅ OKAPIZO est déjà installée',installedSub:'Tu l’utilises déjà comme une app. Ta langue choisie reste fixe sur cet appareil.',android:'Si l’installateur n’apparaît pas : touche ⋮ dans Chrome et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',ios:'Sur iPhone/iPad : touche Partager, puis « Sur l’écran d’accueil ».',drawer:'⬇️ Télécharger / installer l’app',done:'✅ OKAPIZO installée. Ta langue reste fixe.',offlineBtn:'🌿 Tout télécharger pour utiliser sans internet',offlineNote:'L’essentiel fonctionne déjà sans internet après une première ouverture. Ce bouton enregistre aussi toutes les voix et le livre audio dans ta langue (environ 66 Mo ; wifi conseillé).',offlineDone:'✅ Tout est enregistré : OKAPIZO fonctionne sans internet',offlineWorking:'Enregistrement hors ligne… ',offlineBanner:'🌿 Sans internet — OKAPIZO reste avec toi',updateReady:'✨ Une nouvelle version d’OKAPIZO est prête',updateBtn:'Mettre à jour',updated:'✅ OKAPIZO mis à jour. Merci d’être là 💛',updateNote:'Avec internet, OKAPIZO cherche des améliorations uniquement sur okapizo.com et se met à jour tout seul quand il ne te dérange pas (jamais en SOS, dans le chat ni pendant une alarme). Il n’envoie jamais ton nom, tes phrases ni tes données sans ta permission.'},
+ it:{title:'⬇️ Scarica OKAPIZO sul telefono',sub:'Installala come una vera app. Si apre dalla schermata Home, funziona senza internet e mantiene fissa la lingua che scegli: Google non la cambierà.',btn:'Scarica / installa OKAPIZO',installed:'✅ OKAPIZO è già installata',installedSub:'La stai già usando come app. La lingua scelta resta fissa su questo dispositivo.',android:'Se l’installatore non appare: tocca ⋮ in Chrome e scegli «Installa app» o «Aggiungi a schermata Home».',ios:'Su iPhone/iPad: tocca Condividi, poi «Aggiungi alla schermata Home».',drawer:'⬇️ Scarica / installa app',done:'✅ OKAPIZO installata. La tua lingua resta fissa.',offlineBtn:'🌿 Scarica tutto per usarla senza internet',offlineNote:'L’essenziale funziona già senza internet dopo averla aperta una volta. Questo pulsante salva anche tutte le voci e l’audiolibro nella tua lingua (circa 66 MB; meglio con wifi).',offlineDone:'✅ Tutto salvato: OKAPIZO funziona senza internet',offlineWorking:'Salvataggio per offline… ',offlineBanner:'🌿 Senza internet — OKAPIZO è ancora con te',updateReady:'✨ È pronta una nuova versione di OKAPIZO',updateBtn:'Aggiorna',updated:'✅ OKAPIZO aggiornato. Grazie per essere qui 💛',updateNote:'Con internet, OKAPIZO cerca miglioramenti solo su okapizo.com e si aggiorna da solo quando non ti interrompe (mai in SOS, nella chat o durante un allarme). Non invia mai il tuo nome, le tue frasi né i tuoi dati senza il tuo permesso.'}
 };
 function inst(){ return INSTALL_T[L()]||INSTALL_T.es; }
 function isStandaloneApp(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
@@ -10429,7 +10480,10 @@ function pageCalma(){
     + '<button class="bigbtn soft" id="silenceBtn" style="font-size:1.25rem">'+esc(plt().silence)+'</button>'
     + (crisisIdx>=0 ? planSummaryHTML() : '')
     + lastHelp + crisis + musicCardHTML()
-    + '<div class="card center"><h3>🫧 '+esc(t('breathe'))+'</h3><div class="breath" id="breathCircle">💙</div>'
+    + '<div class="card center"><h3>🫧 '+esc(t('breathe'))+'</h3>'
+    + '<p class="muted" style="max-width:34em;margin:6px auto 2px;font-size:.95rem;line-height:1.45">'+esc(t('breathHint'))+'</p>'
+    + '<div class="breath" id="breathCircle">💙</div>'
+    + '<p id="breathPhase" aria-live="polite" style="min-height:1.6em;margin:4px auto 10px;font-weight:800;color:var(--ok-deep,#173a56)"></p>'
     + '<button class="bigbtn gold" id="breathBtn">'+esc(t('breathe'))+'</button></div>'
     + '<div class="card center"><h3>⏳ '+esc(t('timer'))+'</h3><div class="timerbar"><i id="timerFill"></i></div>'
     + '<p id="timerTxt" style="font-size:1.4rem;font-weight:800">2:00</p>'
@@ -11770,7 +11824,7 @@ function pageAprender(){
     + pathHTML(PATH_ICONS.ther,'#4c8a5f',t('therapies'),q.ther,terapiasHTML(),learnPathsOpen[1],'learnPath1')
     + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnSectionHTML('historia'),learnPathsOpen[2],'learnPath2')
     + pathHTML(PATH_ICONS.games,'#c9972f',t('games'),q.games,games,learnPathsOpen[3],'learnPath3')
-    + pathHTML(PATH_ICONS.story,'#7a68b8',t('storybook'),q.story,'<div class="card center story-card"><p class="muted">'+esc(t('audiobookBy'))+'</p><audio controls preload="none" src="'+audiobookSrc()+'"></audio></div>',learnPathsOpen[4],'learnPath4')
+    + pathHTML(PATH_ICONS.story,'#7a68b8',t('storybook'),q.story,audiobookCardHTML(),learnPathsOpen[4],'learnPath4')
     + pathHTML(PATH_ICONS.tips,'#e58aa5',t('tips'),q.tips,learnSectionHTML('consejo'),learnPathsOpen[5],'learnPath5')
     + creditsHTML() + '</section>';
 }
@@ -12856,6 +12910,7 @@ function bindPage(main){
   const hbt=document.getElementById('homeBigText'); if(hbt)hbt.addEventListener('click',()=>{ S.settings.bigText=!S.settings.bigText; save(); render(); });
   bindInstall(main);
   bindLearn(main);
+  bindAudiobook(main);
   bindFeedback(main);
   bindFood(main);
   for(let i=0;i<5;i++){ const el=document.getElementById('parentPath'+i);
@@ -13088,16 +13143,26 @@ function bindPage(main){
   });
   on('breathBtn','click', ()=>{
     const circle = document.getElementById('breathCircle'); const btn = document.getElementById('breathBtn');
-    if(breathInt){ clearInterval(breathInt); breathInt=null; btn.textContent=t('breathe'); circle.style.transform='scale(1)'; return; }
+    const phaseEl = document.getElementById('breathPhase');
+    if(breathInt){ clearTimeout(breathInt); breathInt=null; btn.textContent=t('breathe'); circle.style.transition='transform 1s ease-in-out'; circle.style.transform='scale(1)'; circle.textContent='💙'; if(phaseEl)phaseEl.textContent=''; try{stopAudio();}catch(e){} return; }
     btn.textContent = t('stop');
     let phase = true;
     const step = ()=>{
-      circle.style.transform = phase ? 'scale(1.35)' : 'scale(1)';
-      circle.textContent = phase ? '🫧' : '💙';
-      speakClip('extra', phase?0:1, phase ? t('breathIn') : t('breathOut'));
+      const inhale = phase;
+      const text = inhale ? t('breathIn') : t('breathOut');
+      circle.style.transition = 'transform '+(inhale?'4s':'6s')+' ease-in-out';
+      circle.style.transform = inhale ? 'scale(1.35)' : 'scale(1)';
+      circle.textContent = inhale ? '🫧' : '🕯️';
+      if(phaseEl) phaseEl.textContent = text;
+      /* La voz dice exactamente el texto visible, tierna y despacio.
+         Sin voz natural verificada no suena ningun clip de otra frase:
+         guian el circulo y el texto, en calma. */
+      allowExplicitSpeech(8000);
+      try{ speakWarmText(text, okapizoVoice(), null, null, 0.92); }catch(e){}
       phase = !phase;
+      breathInt = setTimeout(step, inhale?4000:6000);
     };
-    step(); breathInt = setInterval(step, 4200);
+    step();
   });
   let timerMin = 2;
   main.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click', ()=>{

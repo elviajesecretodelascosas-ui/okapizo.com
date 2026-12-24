@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v196';
+const CACHE = 'okapizo-app-v197';
 const PACK_CACHE = 'okapizo-offline-pack-v1';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -31,7 +31,7 @@ for (const who of ['nina', 'nino']) {
   for (let i = 1; i <= 38; i++) ASSETS.push('./audio/es/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
 }
 
-/* Todas las voces de un idioma + audiolibros (madre y padre). */
+/* Todas las voces de un idioma + audiolibros (madre, padre, nina y nino). */
 function packAssets(lang) {
   const list = [];
   const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 30, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 };
@@ -49,6 +49,8 @@ function packAssets(lang) {
   const book = { es: '../okapizo-audio-comercial-final-emocionante.mp3', en: '../okapizo-audiolibro-completo-en.mp3', pt: '../okapizo-audiolibro-completo-pt.mp3', fr: '../okapizo-audiolibro-completo-fr.mp3', it: '../okapizo-audiolibro-completo-it.mp3' };
   if (book[lang]) list.push(book[lang]);
   list.push('./audiolibro-padre-' + lang + '.mp3');
+  list.push('./audiolibro-nina-' + lang + '.mp3');
+  list.push('./audiolibro-nino-' + lang + '.mp3');
   return list;
 }
 
