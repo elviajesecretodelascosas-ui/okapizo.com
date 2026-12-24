@@ -7508,7 +7508,8 @@ function humanFallback(raw){
     else if(pos)text+=' '+(q.followTalk||'');
     return humanSay(text);
   }
-  return humanSay(humanPick(q.fallback));
+  guideChoices();
+  return humanSay(humanPick(q.fallback)+' '+((GUIDE_T[L()]||GUIDE_T.es).fallbackHint));
 }
 /* Respuestas cortas al hilo: «si», «no», «un poco» segun lo ultimo
    que OKAPIZO pregunto o acompano. Fluidez de conversacion real. */
@@ -7537,6 +7538,148 @@ function humanFollowUp(raw){
   return false;
 }
 
+/* ===== Asistente guia: preguntas generales, uso y problemas =====
+   Sugerencia de una usuaria (2026-12-24): el chat debe responder
+   preguntas generales y ofrecer opciones como asistente virtual:
+   uso de la app, ajustes y orientacion ante problemas. */
+const GUIDE_T={
+ es:{menu:'Claro 💛 Soy tu asistente. Toca una opción o pregúntame con tus palabras:',choices:[['que es okapizo','🦸','¿Qué es OKAPIZO?'],['que puedes hacer','✨','¿Qué puedes hacer?'],['como uso la app','📱','Cómo usar la app'],['ajustes de la app','⚙️','Ajustes'],['algo no funciona','🛠️','Algo no funciona'],['rutinas y recordatorios','⏰','Rutinas']],
+  what:'Soy OKAPIZO 🦸, tu okapi guardián y amigo. OKAPIZO es una app gratuita creada con amor por una familia que vive el TEA para acompañar a niños, jóvenes, adultos y abuelos con autismo y a sus familias: comunicarse con pictogramas y voz, encontrar calma, SOS, rutinas por edad, recetas y aprendizaje. Diferente no es menos: diferente es único 💛 ¿Quieres que te enseñe a usarla?',
+  okapi:'El okapi es un animal real y muy especial de la selva del Congo: parece mezcla de jirafa y cebra, con patas rayadas, y es tímido y único. Por eso es nuestro guardián: diferente y maravilloso, como cada persona 💛',
+  who:'Me creó Maikel Duran, fundador de OKAPIZO, junto a su familia, que vive el TEA. Nací para que nadie se quede sin ser escuchado 💛',
+  can:'Puedo ayudarte con mucho, paso a paso 💛: pictogramas que hablan y Mi voz, SOS y Calma, rutinas y recordatorios por edad, recetas según textura, clima, hora, cuentas, búsquedas en internet, traducir, temporizador, juegos y aprender jugando. También te escucho si estás triste, cansado o quieres desahogarte. Pregúntame lo que necesites o toca una opción.',
+  use:'Usarme es fácil 💛 Abajo tienes Inicio, Hablar, Calma, Rutinas, Aprender y Padres. Tócame en el centro para hablar conmigo, o escribe aquí tu pregunta. En Hablar, los pictogramas dicen la frase en voz alta. En Rutinas elige Niños, Jóvenes o Adultos. Si algo te agobia, SOS y Calma siempre están cerca. ¿Qué quieres probar primero?',
+  settings:'En Ajustes puedes cambiar: la voz de OKAPIZO (madre, padre, niña o niño) y si responde hablando, por escrito o ambos; el idioma (5 idiomas); letra grande y contraste; tu perfil y avatares; y borrar tus datos. Di «cambiar la voz» o «cambiar idioma» y te guío, o entra en Padres → Datos y configuración ⚙️',
+  voice:'Para cambiar mi voz di «habla como niña», «pon voz de padre»… o en el chat toca Opciones → Voz. También puedes activar o desactivar mi audio con el altavoz de arriba 🔊 Si no me oyes, sube el volumen multimedia y toca de nuevo.',
+  lang:'Hablo 5 idiomas: español, inglés, portugués, francés e italiano 🌍 Cámbialo en Padres → Idioma y letra, o abre https://okapizo.com/app/?lang=en (en, pt, fr, it).',
+  sound:'Si no se oye mi voz 🔊: 1) sube el volumen multimedia, 2) mira que el altavoz del chat esté activado, 3) cierra y abre la app para actualizarla. Las voces de niña y niño suenan suaves a propósito. Si sigue igual, cuéntamelo en Inicio → Más ayuda → ¿Qué te pareció esta app? y lo solucionamos.',
+  mic:'Si el micrófono no escucha 🎙️: toca el micrófono dentro de la caja de escribir y permite el micrófono cuando el móvil lo pida. Hablo mejor con la app abierta y un poco de silencio. También puedes escribirme: te entiendo igual 💛',
+  login:'Para entrar puedes crear sesión con clave o patrón, o con Google. Facebook aún está en revisión de Meta, así que puede no dejar entrar a todo el mundo todavía. Cerrar sesión no borra tus datos: vuelves a entrar y todo sigue en tu móvil 🔐',
+  install:'Puedes instalarme gratis 📱: abre https://okapizo.com/app/ en Chrome, toca ⋮ → «Añadir a pantalla de inicio» o «Instalar app». Funciono en todo el mundo y también sin internet en lo esencial. Aún no estoy en Play Store: el enlace es la vía oficial.',
+  share:'Para compartir OKAPIZO 💛: en el chat toca Opciones → Compartir en redes (WhatsApp, Instagram, Threads, TikTok, YouTube, Facebook, Pinterest y X), o copia https://okapizo.com/app/ y pégalo donde quieras. Para invitar a un contacto, toca el botón de contactos de arriba.',
+  contacts:'Para hablar con tus contactos 📇: toca el botón de persona con + arriba del chat, elige un contacto de tu teléfono y le llega tu invitación por WhatsApp, llamada, SMS o correo con tu código de chat y videollamada. Por privacidad, ninguna app web puede leer tus contactos de WhatsApp o Facebook; los del teléfono sí, solo con tu permiso.',
+  deleteChat:'Para borrar una conversación 🗑️ toca la papelera arriba del chat y confirma. Se borra solo de este móvil. Y en Padres → Datos puedes borrar todos tus datos cuando quieras.',
+  privacy:'Tu privacidad es sagrada 🔐: tus datos, fotos, chat y perfil quedan solo en tu móvil, sin servidor. Nada se envía ni se publica sin tu toque. Solo viaja lo que tú pides buscar o compartir. Puedes leerlo en Términos y Privacidad, en la configuración.',
+  cost:'OKAPIZO es gratuita 💛 Sin pagos dentro de la app. El libro ilustrado es opcional y está en la página https://okapizo.com',
+  ages:'OKAPIZO es para todas las edades 💛: niños, jóvenes, adultos y abuelos con autismo, y también familias, cuidadores, colegios, fundaciones y profesionales. Las rutinas están separadas por edad para que cada quien encuentre lo suyo.',
+  routines:'Las rutinas están clasificadas por edad ⏰: en Rutinas toca Niños (fichas visuales paso a paso), Jóvenes o Adultos (agenda con recordatorios y alarmas con mi voz). Puedes crear las tuyas, editarlas y resetear el día. Las alarmas suenan con la app abierta o en segundo plano reciente.',
+  sos:'SOS es ayuda inmediata 🆘: toca SOS y te acompaño paso a paso con calma, respiración y tu plan familiar. Si hay peligro real, llama al 112. No estás solo/a 💛',
+  problem:'Siento que algo no funcione 🛠️ Probemos juntos: 1) cierra y abre la app (se actualiza sola), 2) revisa tu conexión, 3) si es la voz o el micrófono, dímelo y te guío. Si sigue, cuéntalo en Inicio → Más ayuda → ¿Qué te pareció esta app?: llega directo a nuestro correo y lo solucionamos 💛',
+  update:'Me actualizo sola 💛 Busco mejoras en okapizo.com y me aplico la versión nueva sin interrumpirte ni borrar tus datos. Si ves «Hay una versión nueva», toca Actualizar.',
+  offline:'Sin internet sigo contigo 📴: pictogramas, Mi voz, SOS, Calma, rutinas y recetas guardadas funcionan. Con internet busco información, el clima y me actualizo.',
+  book:'Tenemos un libro ilustrado precioso 📖, «OKAPIZO: Cazador de trampas», en 5 idiomas con audiolibro, en https://okapizo.com/#libro',
+  opinion:'Tu opinión nos ayuda a mejorar 💛 En Inicio → Más ayuda → «¿Qué te pareció esta app?» puedes clasificarnos con estrellas y contarnos qué falta o qué no funciona: llega directo a nuestro correo.',
+  fallbackHint:'Si quieres, toca una opción y te guío:'},
+ en:{menu:'Of course 💛 I am your assistant. Tap an option or ask me in your own words:',choices:[['que es okapizo','🦸','What is OKAPIZO?'],['que puedes hacer','✨','What can you do?'],['como uso la app','📱','How to use the app'],['ajustes de la app','⚙️','Settings'],['algo no funciona','🛠️','Something is not working'],['rutinas y recordatorios','⏰','Routines']],
+  what:'I am OKAPIZO 🦸, your okapi guardian and friend. OKAPIZO is a free app created with love by a family living with autism, to support children, young people, adults and grandparents with autism and their families: communicating with pictures and voice, calm, SOS, routines by age, recipes and learning. Different is not less: different is unique 💛 Shall I show you how to use it?',
+  okapi:'The okapi is a real, very special animal from the Congo rainforest: it looks like a mix of giraffe and zebra, with striped legs, shy and unique. That is why it is our guardian 💛',
+  who:'I was created by Maikel Duran, founder of OKAPIZO, with his family, who live with autism 💛',
+  can:'I can help with a lot, step by step 💛: talking pictures and My voice, SOS and Calm, routines and reminders by age, recipes by texture, weather, time, maths, internet searches, translation, timer, games and learning by playing. I also listen if you feel sad or tired. Ask me anything or tap an option.',
+  use:'Using me is easy 💛 Below you have Home, Talk, Calm, Routines, Learn and Parents. Tap me in the centre to talk, or write your question here. In Routines choose Children, Young people or Adults. SOS and Calm are always near.',
+  settings:'In Settings you can change my voice and reply mode, language (5 languages), large text and contrast, your profile and avatars, and delete your data. Say “change the voice” and I guide you ⚙️',
+  voice:'To change my voice say “talk like a girl” or tap Options → Voice in chat. The speaker icon turns my audio on or off 🔊',
+  lang:'I speak 5 languages 🌍 Change it in Parents → Language, or open https://okapizo.com/app/?lang=es',
+  sound:'If you cannot hear my voice 🔊: raise the media volume, check the chat speaker is on, and reopen the app to update it.',
+  mic:'If the microphone does not listen 🎙️: tap the microphone in the writing box and allow microphone permission. You can also write to me 💛',
+  login:'You can sign in with a PIN or pattern, or with Google. Facebook is still under Meta review. Signing out does not delete your data 🔐',
+  install:'Install me free 📱: open https://okapizo.com/app/ in Chrome → ⋮ → Add to Home screen. I work worldwide and offline for the essentials.',
+  share:'To share OKAPIZO 💛: chat Options → Share on social networks, or copy https://okapizo.com/app/',
+  contacts:'Tap the person-with-+ button at the top of chat 📇, choose a phone contact and invite them by WhatsApp, call, SMS or email with your chat code.',
+  deleteChat:'Tap the trash bin at the top of chat 🗑️ and confirm. It is deleted only from this phone.',
+  privacy:'Your privacy is sacred 🔐: your data stays only on your phone, with no server. Nothing is sent without your tap.',
+  cost:'OKAPIZO is free 💛 The illustrated book is optional at https://okapizo.com',
+  ages:'OKAPIZO is for all ages 💛 and for families, caregivers, schools, foundations and professionals.',
+  routines:'Routines are sorted by age ⏰: Children, Young people and Adults, with reminders and alarms in my voice.',
+  sos:'SOS is immediate help 🆘: I guide you step by step with calm and your family plan. In real danger call 112.',
+  problem:'Sorry something is not working 🛠️: reopen the app (it updates itself), check your connection, and tell me if it is voice or microphone. You can also report it in Home → More help → What did you think of this app?',
+  update:'I update myself 💛 without interrupting you or deleting your data.',
+  offline:'Offline I stay with you 📴: pictures, My voice, SOS, Calm, routines and saved recipes work.',
+  book:'Our illustrated book 📖 is at https://okapizo.com/#libro',
+  opinion:'Rate us in Home → More help → “What did you think of this app?” 💛 It reaches our email directly.',
+  fallbackHint:'If you like, tap an option and I guide you:'},
+ pt:{menu:'Claro 💛 Sou o teu assistente. Toca numa opção ou pergunta com as tuas palavras:',choices:[['que es okapizo','🦸','O que é o OKAPIZO?'],['que puedes hacer','✨','O que podes fazer?'],['como uso la app','📱','Como usar a app'],['ajustes de la app','⚙️','Definições'],['algo no funciona','🛠️','Algo não funciona'],['rutinas y recordatorios','⏰','Rotinas']],
+  what:'Sou o OKAPIZO 🦸, o teu okapi guardião e amigo. É uma app gratuita criada com amor por uma família que vive o TEA, para todas as idades: comunicar com pictogramas e voz, calma, SOS, rotinas por idade, receitas e aprendizagem 💛',
+  okapi:'O okapi é um animal real e especial da selva do Congo, com pernas às riscas, tímido e único 💛',who:'Fui criado por Maikel Duran, fundador do OKAPIZO, com a sua família 💛',
+  can:'Posso ajudar em muito 💛: pictogramas que falam, SOS e Calma, rotinas, receitas, clima, contas, pesquisas, tradução, jogos e escuta com carinho.',
+  use:'Em baixo tens Início, Falar, Calma, Rotinas, Aprender e Pais 💛 Toca em mim no centro para falar comigo.',
+  settings:'Nas Definições mudas voz, idioma, letra grande, perfil e apagas dados ⚙️',voice:'Diz «fala como menina» ou toca Opções → Voz 🔊',lang:'Falo 5 idiomas 🌍',
+  sound:'Se não ouves a minha voz 🔊 sobe o volume e reabre a app.',mic:'Toca no microfone e permite o acesso 🎙️ Também podes escrever.',
+  login:'Entra com código, padrão ou Google 🔐',install:'Instala grátis em https://okapizo.com/app/ 📱',share:'Partilha https://okapizo.com/app/ 💛',
+  contacts:'Toca no botão de contactos no topo do chat 📇',deleteChat:'Toca no caixote do lixo no topo do chat 🗑️',privacy:'Os teus dados ficam só no teu telemóvel 🔐',
+  cost:'O OKAPIZO é gratuito 💛',ages:'Para todas as idades 💛',routines:'Rotinas por idade: Crianças, Jovens e Adultos ⏰',sos:'SOS é ajuda imediata 🆘 Em perigo real liga 112.',
+  problem:'Reabre a app e verifica a ligação 🛠️ Conta-nos em Início → Mais ajuda.',update:'Atualizo-me sozinho 💛',offline:'Sem internet continuo contigo 📴',
+  book:'O livro ilustrado está em https://okapizo.com/#libro 📖',opinion:'Avalia-nos em Início → Mais ajuda 💛',fallbackHint:'Toca numa opção e guio-te:'},
+ fr:{menu:'Bien sûr 💛 Je suis ton assistant. Touche une option ou pose ta question avec tes mots :',choices:[['que es okapizo','🦸','Qu’est-ce qu’OKAPIZO ?'],['que puedes hacer','✨','Que peux-tu faire ?'],['como uso la app','📱','Comment utiliser l’app'],['ajustes de la app','⚙️','Réglages'],['algo no funciona','🛠️','Quelque chose ne marche pas'],['rutinas y recordatorios','⏰','Routines']],
+  what:'Je suis OKAPIZO 🦸, ton okapi gardien et ami. Une app gratuite créée avec amour par une famille qui vit l’autisme, pour tous les âges : communiquer, calme, SOS, routines par âge, recettes et apprentissage 💛',
+  okapi:'L’okapi est un animal réel et spécial de la forêt du Congo, aux pattes rayées, timide et unique 💛',who:'Créé par Maikel Duran, fondateur d’OKAPIZO, avec sa famille 💛',
+  can:'Je peux aider en beaucoup de choses 💛 : pictogrammes parlants, SOS et Calme, routines, recettes, météo, calculs, recherches, traduction, jeux et écoute.',
+  use:'En bas : Accueil, Parler, Calme, Routines, Apprendre et Parents 💛 Touche-moi au centre pour me parler.',
+  settings:'Dans les Réglages : voix, langue, grande lettre, profil et suppression des données ⚙️',voice:'Dis « parle comme une fille » ou Options → Voix 🔊',lang:'Je parle 5 langues 🌍',
+  sound:'Si tu n’entends pas ma voix 🔊 monte le volume et rouvre l’app.',mic:'Touche le micro et autorise l’accès 🎙️ Tu peux aussi écrire.',
+  login:'Entre avec code, schéma ou Google 🔐',install:'Installe gratuitement https://okapizo.com/app/ 📱',share:'Partage https://okapizo.com/app/ 💛',
+  contacts:'Touche le bouton contacts en haut du chat 📇',deleteChat:'Touche la corbeille en haut du chat 🗑️',privacy:'Tes données restent sur ton téléphone 🔐',
+  cost:'OKAPIZO est gratuit 💛',ages:'Pour tous les âges 💛',routines:'Routines par âge : Enfants, Jeunes et Adultes ⏰',sos:'SOS est une aide immédiate 🆘 En danger réel appelle le 112.',
+  problem:'Rouvre l’app et vérifie la connexion 🛠️ Dis-le-nous dans Accueil → Plus d’aide.',update:'Je me mets à jour tout seul 💛',offline:'Sans internet je reste avec toi 📴',
+  book:'Le livre illustré est sur https://okapizo.com/#libro 📖',opinion:'Note-nous dans Accueil → Plus d’aide 💛',fallbackHint:'Touche une option et je te guide :'},
+ it:{menu:'Certo 💛 Sono il tuo assistente. Tocca un’opzione o chiedimi con le tue parole:',choices:[['que es okapizo','🦸','Che cos’è OKAPIZO?'],['que puedes hacer','✨','Cosa puoi fare?'],['como uso la app','📱','Come usare l’app'],['ajustes de la app','⚙️','Impostazioni'],['algo no funciona','🛠️','Qualcosa non funziona'],['rutinas y recordatorios','⏰','Routine']],
+  what:'Sono OKAPIZO 🦸, il tuo okapi guardiano e amico. Un’app gratuita creata con amore da una famiglia che vive l’autismo, per tutte le età: comunicare, calma, SOS, routine per età, ricette e apprendimento 💛',
+  okapi:'L’okapi è un animale vero e speciale della foresta del Congo, con zampe a strisce, timido e unico 💛',who:'Creato da Maikel Duran, fondatore di OKAPIZO, con la sua famiglia 💛',
+  can:'Posso aiutare in tante cose 💛: pittogrammi parlanti, SOS e Calma, routine, ricette, meteo, conti, ricerche, traduzione, giochi e ascolto.',
+  use:'Sotto hai Inizio, Parlare, Calma, Routine, Imparare e Genitori 💛 Toccami al centro per parlarmi.',
+  settings:'Nelle Impostazioni: voce, lingua, lettera grande, profilo e cancellazione dati ⚙️',voice:'Di’ «parla come una bambina» o Opzioni → Voce 🔊',lang:'Parlo 5 lingue 🌍',
+  sound:'Se non senti la mia voce 🔊 alza il volume e riapri l’app.',mic:'Tocca il microfono e consenti l’accesso 🎙️ Puoi anche scrivere.',
+  login:'Entra con codice, sequenza o Google 🔐',install:'Installa gratis https://okapizo.com/app/ 📱',share:'Condividi https://okapizo.com/app/ 💛',
+  contacts:'Tocca il pulsante contatti in alto nella chat 📇',deleteChat:'Tocca il cestino in alto nella chat 🗑️',privacy:'I tuoi dati restano sul tuo telefono 🔐',
+  cost:'OKAPIZO è gratuito 💛',ages:'Per tutte le età 💛',routines:'Routine per età: Bambini, Giovani e Adulti ⏰',sos:'SOS è aiuto immediato 🆘 In pericolo vero chiama il 112.',
+  problem:'Riapri l’app e controlla la connessione 🛠️ Raccontacelo in Inizio → Più aiuto.',update:'Mi aggiorno da solo 💛',offline:'Senza internet resto con te 📴',
+  book:'Il libro illustrato è su https://okapizo.com/#libro 📖',opinion:'Valutaci in Inizio → Più aiuto 💛',fallbackHint:'Tocca un’opzione e ti guido:'}
+};
+function guideChoices(){
+  const q=GUIDE_T[L()]||GUIDE_T.es;
+  childChoices=q.choices.map(c=>({cmd:c[0],emo:c[1],label:c[2],heard:'',keepOpen:true}));
+  try{ childPaintChoices(); }catch(e){}
+}
+function guideSay(text,withMenu){
+  humanLastCat='guide'; humanLastAt=Date.now();
+  if(withMenu)guideChoices();
+  return humanSay(text);
+}
+function guideCommand(raw){
+  const txt=normTxt(raw).replace(/\s+/g,' ').trim();
+  if(!txt||/\b(crisis|crise|crisi|panico|panic|socorro|auxilio|salvame)\b/.test(txt))return false;
+  const q=GUIDE_T[L()]||GUIDE_T.es;
+  const has=re=>re.test(txt);
+  if(has(/^(opciones|menu|ayuda con la app|que puedo preguntar|que puedo preguntarte|preguntas|asistente|guia|options|help with the app|what can i ask|opcoes|ajuda com a app|aide avec l app|aiuto con l app)$/)||has(/\b(que puedo preguntar|que puedo preguntarte|opciones de ayuda|what can i ask|o que posso perguntar|que puis je demander|cosa posso chiedere)\b/))
+    return guideSay(q.menu,true);
+  if(has(/\b(que es|what is|o que e|qu est ce que|che cos e|cosa e)\b.*\b(okapizo|okapiso|ocapizo|apizo)\b/)||has(/^(que es esto|para que sirve( la app| okapizo)?|para que es( la app| okapizo)?|what is this( app)?|what is it for)$/))
+    return guideSay(q.what,true);
+  if(has(/\b(que es|what is|o que e)\b.*\bokapi\b/)||has(/\b(okapi de verdad|okapi real|animal okapi)\b/))return guideSay(q.okapi,true);
+  if(has(/\b(quien te creo|quien creo|quien hizo|quien es tu creador|quien es el fundador|who created|who made you|quem te criou|qui t a cree|chi ti ha creato)\b/))return guideSay(q.who,true);
+  if(has(/\b(que puedes hacer|que sabes hacer|en que (me )?puedes ayudar|para que sirves|what can you do|how can you help|o que podes fazer|que peux tu faire|cosa puoi fare)\b/))return guideSay(q.can,true);
+  if(has(/\b(como uso|como se usa|como funciona|como empiezo|por donde empiezo|how do i use|how does (it|the app) work|como uso a app|comment utiliser|come uso|come funziona)\b/))return guideSay(q.use,true);
+  if(has(/^(ajustes|configuracion|settings|definicoes|reglages|impostazioni)( de la app)?$/)||has(/\b(donde (estan|esta) (los ajustes|la configuracion)|where are (the )?settings)\b/))return guideSay(q.settings,true);
+  if(has(/\b(cambiar (la )?voz|como cambio (la )?voz|change (the )?voice|mudar a voz|changer la voix|cambiare voce)\b/))return guideSay(q.voice);
+  if(has(/\b(cambiar (el )?idioma|como cambio (el )?idioma|change language|mudar idioma|changer de langue|cambiare lingua|en que idiomas)\b/))return guideSay(q.lang);
+  if(has(/\b(no se oye|no escucho|sin sonido|no suena|no oigo|no audio|no sound|cannot hear|nao se ouve|pas de son|non si sente)\b/))return guideSay(q.sound,true);
+  if(has(/\b(microfono no|no (me )?escucha el microfono|microphone (does not|doesn t) work|microfone nao|micro ne|microfono non)\b/))return guideSay(q.mic,true);
+  if(has(/\b(como (entro|iniciar sesion|crear sesion|registro)|no puedo entrar|iniciar sesion|crear cuenta|sign in|log in|cannot log in|entrar na app|se connecter|accedere)\b/))return guideSay(q.login,true);
+  if(has(/\b(como (descargo|instalo)|descargar (la )?app|instalar (la )?app|download|install|descarregar|installer|scaricare|installare)\b/))return guideSay(q.install);
+  if(has(/\b(como comparto|compartir (la )?app|share (the )?app|partilhar|partager|condividere)\b/))return guideSay(q.share);
+  if(has(/\b(contactos|hablar con (mis )?contactos|invitar a|contacts|contactos do|contatti)\b/)&&has(/\b(como|donde|puedo|quiero|how|where|can|como|onde|comment|come)\b/))return guideSay(q.contacts);
+  if(has(/\b(borrar (el )?chat|borrar (la )?conversacion|eliminar (el )?chat|delete (the )?chat|apagar conversa|supprimer la conversation|cancellare la chat)\b/))return guideSay(q.deleteChat);
+  if(has(/\b(privacidad|mis datos|datos seguros|es seguro|privacy|my data|privacidade|confidentialite|dati sicuri)\b/))return guideSay(q.privacy);
+  if(has(/\b(cuanto cuesta|es gratis|es gratuita|precio|how much|is it free|quanto custa|combien|quanto costa)\b/))return guideSay(q.cost);
+  if(has(/\b(para que edades|que edades|para quien es|a quien va dirigida|what ages|who is it for|para que idades|pour quels ages|per quali eta)\b/))return guideSay(q.ages,true);
+  if(has(/^(rutinas|rutinas y recordatorios|routines|rotinas|routine)$/)||has(/\b(como (funcionan|uso) las rutinas|recordatorios|alarmas|how do routines work)\b/))return guideSay(q.routines,true);
+  if(has(/\b(que es sos|para que sirve sos|what is sos)\b/))return guideSay(q.sos);
+  if(has(/\b(algo no funciona|no funciona|hay un fallo|tiene un error|esta fallando|something is not working|it does not work|nao funciona|ne marche pas|non funziona)\b/))return guideSay(q.problem,true);
+  if(has(/\b(como se actualiza|actualizar (la )?app|actualizaciones|how does it update|atualizar|mettre a jour|aggiornare)\b/))return guideSay(q.update);
+  if(has(/\b(sin internet|funciona offline|offline|sem internet|sans internet|senza internet)\b/))return guideSay(q.offline);
+  if(has(/\b(el libro|libro okapizo|the book|o livro|le livre|il libro)\b/)&&has(/\b(donde|como|quiero|where|how|onde|ou|dove)\b/))return guideSay(q.book);
+  if(has(/\b(dar mi opinion|dejar un comentario|clasificar|opinion|rate the app|avaliar|noter|valutare)\b/))return guideSay(q.opinion);
+  return false;
+}
+
 let cmdSeq=0;
 function runCommand(raw){
   const mySeq=++cmdSeq;
@@ -7544,6 +7687,7 @@ function runCommand(raw){
   if(humanFollowUp(raw))return;
   if(convFollowUp(raw))return;
   if(greetingCommand(raw))return;
+  if(guideCommand(raw))return;
   if(humanChatCommand(raw))return;
   /* Red/perfiles claros antes que elegir dibujo: «perfiles de ayuda»
      no debe convertirse en tocar «Necesito ayuda». Crisis manda. */
@@ -9368,7 +9512,7 @@ function chatSend(text){
           const a2=String(homeAnswer||'').trim()||q.openGuide;
           chatPush('ok',a2);
           chatRender();
-          setTimeout(()=>{ if(chatOpenFlag)closeChat(); },1500);
+          if(!c.keepOpen)setTimeout(()=>{ if(chatOpenFlag)closeChat(); },1500);
         }));
       }
       return;
