@@ -13,40 +13,47 @@
 <meta property="og:url" content="https://okapizo.com/beta/">
 <meta property="og:image" content="https://okapizo.com/okapizo-logo-perfil.png">
 <link rel="icon" href="https://okapizo.com/app/okapizo-avatar-superheroe.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root{--azul:#123c5e;--azul2:#1b5b8a;--dorado:#e8a93d;--dorado2:#f6c453;--fondo:#fbf6ec;--verde:#dcead9;--lavanda:#e6e1f4;--texto:#21303c;--suave:#5a6b76}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--fondo);color:var(--texto);font-size:19px;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--fondo);color:var(--texto);font-size:19px;line-height:1.55}
 a{color:var(--azul2)} .wrap{max-width:760px;margin:0 auto;padding:20px 18px 48px}
 .hero{background:linear-gradient(160deg,var(--azul),var(--azul2));color:#fff;border-radius:28px;padding:34px 24px 28px;text-align:center;box-shadow:0 14px 34px rgba(18,60,94,.22)}
 .hero img{display:block;width:132px;height:132px;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;border:5px solid var(--dorado2);background:#fff;margin:0 auto}
-.marca{font-weight:900;letter-spacing:.14em;font-size:26px;margin:14px 0 2px}.marca .zo{color:var(--dorado2)}
-h1{font-size:34px;line-height:1.2;margin:10px 0 8px;font-weight:900}
+.marca{font-weight:800;letter-spacing:.14em;font-size:26px;margin:14px 0 2px}.marca .zo{color:var(--dorado2)}
+h1{font-size:34px;line-height:1.2;margin:10px 0 8px;font-weight:800}
 .hero p{margin:0 auto;max-width:560px;color:#eaf3fa}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}
 .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700}
-.cta{display:block;background:linear-gradient(180deg,var(--dorado2),var(--dorado));color:#3a2a08;text-decoration:none;font-weight:900;font-size:22px;text-align:center;border-radius:18px;padding:18px;margin:22px 0 10px;box-shadow:0 8px 20px rgba(232,169,61,.4)}
+.cta{display:block;background:linear-gradient(180deg,var(--dorado2),var(--dorado));color:#3a2a08;text-decoration:none;font-weight:800;font-size:22px;text-align:center;border-radius:18px;padding:18px;margin:22px 0 10px;box-shadow:0 8px 20px rgba(232,169,61,.4)}
 .cta2{display:block;background:#fff;color:var(--azul);text-decoration:none;font-weight:800;font-size:19px;text-align:center;border:2px solid var(--azul);border-radius:18px;padding:15px;margin:0 0 6px}
 .nota{text-align:center;color:var(--suave);font-size:16px;margin:8px 0 0}
 section{background:#fff;border-radius:24px;padding:24px 22px;margin-top:18px;box-shadow:0 6px 18px rgba(33,48,60,.07)}
-h2{color:var(--azul);font-size:25px;margin:0 0 12px;font-weight:900;text-align:center}
+h2{color:var(--azul);font-size:25px;margin:0 0 12px;font-weight:800;text-align:center}
 .pasos{display:grid;gap:12px}.paso{display:flex;gap:14px;align-items:flex-start;background:var(--fondo);border-radius:16px;padding:14px 16px}
-.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .paso b{color:var(--azul)} ul{margin:6px 0;padding-left:22px} li{margin:7px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:29px}}
 .tarjeta{border-radius:18px;padding:16px}.tarjeta b{display:block;color:var(--azul);margin-bottom:4px}
 .v{background:var(--verde)}.l{background:var(--lavanda)}.d{background:#fbeecd}.a{background:#dbeaf6}
 .priv{background:#fff8ea;border:2px solid #f0d9a0}
-.share{width:100%;border:0;cursor:pointer;background:var(--azul);color:#fff;font:inherit;font-weight:900;font-size:20px;border-radius:18px;padding:16px;margin-top:18px}
+.share{width:100%;border:0;cursor:pointer;background:var(--azul);color:#fff;font:inherit;font-weight:800;font-size:20px;border-radius:18px;padding:16px;margin-top:18px}
 footer{text-align:center;color:var(--suave);font-size:16px;margin-top:26px}
-footer .frase{color:var(--azul);font-weight:900;font-size:19px}
+footer .frase{color:var(--azul);font-weight:800;font-size:19px}
 </style>
 <style id="okapizo-tipografia-meta">
-/* Tipografía sans limpia estilo Meta: Inter, legible en móvil */
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,h4,button,.btn,input,select,textarea{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important}
-h1,h2{letter-spacing:-.022em}h3,h4{letter-spacing:-.015em}
-body.bigtext{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:.005em}
+/* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
+   Pesos: texto 400, énfasis 600, títulos y acciones 700 (800 solo marca/SOS). Tracking cerrado en títulos. */
+html,body,button,input,select,textarea,h1,h2,h3,h4,.btn{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important}
+body{font-weight:400;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto}
+h1,h2{font-weight:700!important;letter-spacing:-.022em!important;line-height:1.15}
+h3,h4{font-weight:700!important;letter-spacing:-.018em!important;line-height:1.25}
+button,.btn{font-weight:600;letter-spacing:-.01em}
+b,strong,label{font-weight:600}
+.sosbtn,.bigbtn,.today-next .lbl b{font-weight:700}
+.topbar .brand b,.wordmark b{font-weight:800}
+body.bigtext{letter-spacing:.01em}
+body.bigtext h1,body.bigtext h2,body.bigtext h3{font-weight:700;letter-spacing:-.01em}
 </style>
 </head>
 <body>
