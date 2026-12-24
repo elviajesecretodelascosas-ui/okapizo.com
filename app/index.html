@@ -1003,6 +1003,10 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .recipe-steps li{font-size:1.14rem;line-height:1.55;color:#243447}
 .recipe-steps li::marker{color:#c9972f;font-weight:900}
 .food-recipes summary{font-family:'Nunito',system-ui,sans-serif;letter-spacing:.01em}
+.food-recipes,.food-recipe{scroll-margin-top:96px}
+.food-recipe{background:#fffefa;border:1.5px solid #ecd9a8;border-radius:18px;padding:6px 14px 14px;margin:12px 0}
+.food-recipe details{border:0!important;background:transparent!important;padding:0!important;margin:0!important}
+.food-recipe .recipe-listen{width:100%;min-height:60px;font-size:1.18rem;margin-top:10px}
 </style>
 </head>
 <body>
@@ -1430,6 +1434,12 @@ function phraseOfDay(){ return PHRASES[L()][phraseIndex()]; }
 
 /* ================= Voces grabadas madre / padre, nada mecanizado ================= */
 let clipAudio = null, clipQueue = [];
+function bindClips(root){
+  root.querySelectorAll('[data-clip]').forEach(b=>{
+    if(b.dataset.clipBound) return; b.dataset.clipBound='1';
+    b.addEventListener('click',()=>{ const c=b.dataset.clip.split(':'); speakClip(c[0],+c[1],''); });
+  });
+}
 function clipPath(cat, idx){
   const who = S.settings.voice==='father' ? 'padre' : 'madre';
   return 'audio/'+L()+'/'+who+'-'+cat+'-'+String(idx+1).padStart(2,'0')+'.mp3';
@@ -2141,7 +2151,7 @@ function obt(){ return OB_T[L()]||OB_T.es; }
 function obFormHTML(){
   const q=obt(); const v=S.settings.voice||'mother';
   const inp=(id,label,val,ph)=>'<label style="display:block;text-align:left;font-weight:800;color:var(--blue-deep);margin:12px 0 4px">'+esc(label)+'</label><input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:1.15rem;padding:13px 14px;border:2px solid var(--line);border-radius:16px;background:#fff">';
-  return '<div style="margin-top:16px;border-top:2px dashed var(--gold-soft);padding-top:6px"><h3 style="text-align:center">'+esc(q.title)+'</h3><p class="muted center">'+esc(q.sub)+'</p>'
+  return '<div><h3 style="text-align:center">'+esc(q.title)+'</h3><p class="muted center">'+esc(q.sub)+'</p>'
     + inp('obName',q.name,S.profile.childName,'')
     + inp('obAge',q.age,S.profile.age,'')
     + '<label style="display:block;text-align:left;font-weight:800;color:var(--blue-deep);margin:12px 0 4px">'+esc(q.voice)+'</label>'
@@ -2163,14 +2173,7 @@ function personalCalmHTML(){
 }
 function onboardHTML(){
   if(S.settings.onboarded) return '';
-  const q=vt();
-  const icons={voice:'<span class="mivozfaces small"><img src="nina-okapizo.webp" alt=""><img src="nino-okapizo.webp" alt=""></span>',calm:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40S7 30 7 18.5A8.5 8.5 0 0 1 24 13a8.5 8.5 0 0 1 17 5.5C41 30 24 40 24 40z" fill="#dcefe0"/><path d="M14 24h6l3-5 4 9 3-4h4" stroke="#c9972f"/></svg>',pace:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="13" r="6" fill="#fdf3dc" stroke="#c9972f"/><path d="M5 40c8-1 9-9 17-10s9-7 17-8" stroke-dasharray="1 7" stroke-width="4"/><path d="M7 33c5-4 10 2 15-2 4-3 8-1 12-4"/></svg>'};
-  const step=(x,k)=>'<div class="step '+k+'"><span class="stepicon" aria-hidden="true">'+icons[k]+'</span><div><b>'+esc(x[0])+'</b><span class="muted">'+esc(x[1])+'</span></div></div>';
-  return '<div class="card onboard"><div class="onboard-head"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><div><h3>'+esc(q.guideTitle)+'</h3><p class="muted">'+esc(q.guideSub)+'</p></div></div>'
-    +'<div class="steps">'+step(q.s1,'voice')+step(q.s2,'calm')+step(q.s3,'pace')+'</div>'
-    + obFormHTML()
-    +'<button class="bigbtn gold" id="onboardStart">'+esc(q.start)+'</button>'
-    +'<button class="bigbtn soft" id="onboardDone">'+esc(q.know)+'</button></div>';
+  return '<div class="card onboard">'+obFormHTML()+'</div>';
 }
 function okEmptyHTML(msg){
   return '<div class="okempty"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><p>'+esc(msg)+'</p></div>';
@@ -2699,6 +2702,7 @@ const RECIPES=[
 ['🍝','suave',2,'20 min',{es:['Pasta puente con salsa al lado','Su pasta de siempre, salsa suave de tomate o queso en cuenco aparte','Pasta como siempre. La salsa va al lado para mojar un tenedor sí y otro no. Mezclar solo cuando él quiera.','Salsa de calabaza suave, mismo color claro que la pasta.'],en:['Bridge pasta with sauce on the side','Their usual pasta, mild tomato or cheese sauce in a side bowl','Pasta as always. Sauce beside for dipping one forkful yes, next no. Mix only when they want.','Mild pumpkin sauce, pale like the pasta.'],pt:['Massa ponte com molho ao lado','A massa de sempre, molho suave de tomate ou queijo em taça à parte','Massa como sempre. O molho vai ao lado para molhar um garfo sim, outro não. Misturar só quando ele quiser.','Molho suave de abóbora, cor clara como a massa.'],fr:['Pâtes pont, sauce à côté','Ses pâtes habituelles, sauce douce tomate ou fromage en bol à part','Pâtes comme toujours. Sauce à côté pour tremper une fourchette sur deux. Mélanger seulement s’il veut.','Sauce douce au potiron, claire comme les pâtes.'],it:['Pasta ponte con salsa a parte','La sua pasta di sempre, salsa delicata di pomodoro o formaggio in ciotola','Pasta come sempre. Salsa accanto per intingere una forchettata sì e una no. Mescolare solo quando vuole lui.','Salsa delicata di zucca, chiara come la pasta.']}]];
 let foodFilter='all';
 let foodOpen=false;
+let foodPathOpen=false;
 function foodSensHTML(){
   const F=foodt(), X=senst();
   const prof=(S.sensoryProfiles||[]).length ? S.sensoryProfiles[S.sensoryProfiles.length-1] : null;
@@ -2717,20 +2721,24 @@ function foodSectionHTML(title,items){
   return '<details style="margin:12px 0"><summary style="font-weight:900;cursor:pointer;padding:10px 0">'+esc(title)+'</summary>'
     + items.map(x=>'<p>💛 '+esc(x)+'</p>').join('') + '</details>';
 }
+function foodRecipeListHTML(){
+  const F=foodt();
+  return RECIPES.map((r,ri)=>({r,ri})).filter(x=>foodFilter==='all'||x.r[1]===foodFilter).map(x=>{
+    const r=x.r, d=r[4][L()]||r[4].es;
+    return '<div class="food-recipe"><details>'
+      +'<summary style="font-weight:900;cursor:pointer;padding:8px 0">'+r[0]+' '+esc(d[0])+' · '+esc(F.textures[r[1]])+' · '+esc(F.levels[r[2]])+' · '+esc(r[3])+'</summary>'
+      +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b></p><ol class="recipe-steps">'
+      + d[2].split(/\.\s+/).filter(Boolean).map(y=>'<li>'+esc(y.replace(/\.$/,''))+'.</li>').join('') + '</ol>'
+      +'<p><b>'+esc(F.swap)+':</b> '+esc(d[3])+'</p></details>'
+      +'<button class="bigbtn gold recipe-listen" data-clip="receta:'+x.ri+'" aria-label="'+esc(t('listen'))+': '+esc(d[0])+'">'+esc(t('listen'))+'</button></div>';
+  }).join('');
+}
 function foodRecipesHTML(){
   const F=foodt();
   const chips=[['all',F.all]].concat(Object.keys(F.textures).map(k=>[k,F.textures[k]]))
     .map(c=>'<button class="lvlbtn'+(foodFilter===c[0]?' on':'')+'" data-foodfilter="'+c[0]+'" aria-pressed="'+(foodFilter===c[0])+'">'+esc(c[1])+'</button>').join('');
-  const list=RECIPES.filter(r=>foodFilter==='all'||r[1]===foodFilter).map(r=>{
-    const d=r[4][L()]||r[4].es;
-    return '<details style="margin:12px 0;border-top:1.5px solid var(--line);padding-top:8px">'
-      +'<summary style="font-weight:900;cursor:pointer;padding:8px 0">'+r[0]+' '+esc(d[0])+' · '+esc(F.textures[r[1]])+' · '+esc(F.levels[r[2]])+' · '+esc(r[3])+'</summary>'
-      +'<p><b>'+esc(F.ing)+':</b> '+esc(d[1])+'</p><p><b>'+esc(F.how)+':</b></p><ol class="recipe-steps">'
-      + d[2].split(/\.\s+/).filter(Boolean).map(x=>'<li>'+esc(x.replace(/\.$/,''))+'.</li>').join('') + '</ol>'
-      +'<p><b>'+esc(F.swap)+':</b> '+esc(d[3])+'</p></details>';
-  }).join('');
-  return '<div class="card food-recipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
-    +'<div class="lvlrow" role="group">'+chips+'</div>'+list+'</div>';
+  return '<div class="card food-recipes" id="foodRecipes"><h3>'+esc(F.recipes)+'</h3><p>'+esc(F.recipesHint)+'</p><button class="bigbtn gold" data-clip="comida:0">'+esc(t('listen'))+'</button>'
+    +'<div class="lvlrow" role="group">'+chips+'</div><div id="foodRecipeList">'+foodRecipeListHTML()+'</div></div>';
 }
 function foodLogHTML(){
   const F=foodt();
@@ -2787,11 +2795,26 @@ function foodCardHTML(){
     +'</details></div>';
 }
 let foodStatusSel='ok';
+function bindFoodRecipes(root){
+  root.querySelectorAll('.food-recipe details').forEach(d=>{
+    if(d.dataset.bound) return; d.dataset.bound='1';
+    d.addEventListener('toggle',()=>{
+      if(!d.open) return;
+      foodOpen=true; foodPathOpen=true;
+      const card=d.closest('.food-recipe');
+      if(card){ const top=card.getBoundingClientRect().top;
+        if(top<90) card.scrollIntoView({block:'start'}); }
+    });
+  });
+}
 function bindFood(main){
   main.querySelectorAll('[data-foodfilter]').forEach(b=>b.addEventListener('click',()=>{
-    foodFilter=b.dataset.foodfilter; foodOpen=true; render();
-    const d=document.getElementById('foodDetails'); if(d){ d.open=true; d.scrollIntoView({block:'start'}); }
+    foodFilter=b.dataset.foodfilter; foodOpen=true; foodPathOpen=true;
+    main.querySelectorAll('[data-foodfilter]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+    const list=document.getElementById('foodRecipeList');
+    if(list){ list.innerHTML=foodRecipeListHTML(); bindClips(list); bindFoodRecipes(list); }
   }));
+  bindFoodRecipes(main);
   main.querySelectorAll('[data-foodstatus]').forEach(b=>b.addEventListener('click',()=>{
     foodStatusSel=b.dataset.foodstatus;
     main.querySelectorAll('[data-foodstatus]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); });
@@ -2803,26 +2826,28 @@ function bindFood(main){
     S.foodLog.push({date:new Date().toLocaleString(),name:name,status:foodStatusSel,
       texture:document.getElementById('foodTexture').value,
       note:(document.getElementById('foodNote').value||'').trim()});
-    save(); toast(foodt().added); foodOpen=true; render();
+    save(); toast(foodt().added); foodOpen=true; foodPathOpen=true; render();
     const d=document.getElementById('foodDetails'); if(d){ d.open=true; d.scrollIntoView({block:'start'}); }
   });
   main.querySelectorAll('[data-fooddel]').forEach(b=>b.addEventListener('click',()=>{
-    S.foodLog.splice(+b.dataset.fooddel,1); save(); foodOpen=true; render();
+    S.foodLog.splice(+b.dataset.fooddel,1); save(); foodOpen=true; foodPathOpen=true; render();
     const d=document.getElementById('foodDetails'); if(d) d.open=true;
   }));
   main.querySelectorAll('[data-openfood]').forEach(b=>b.addEventListener('click',()=>{
-    foodOpen=true; go('aprender');
+    foodOpen=true; foodPathOpen=true; go('aprender');
     setTimeout(()=>{ const d=document.getElementById('foodDetails');
       if(d){ d.open=true; d.scrollIntoView({block:'start'}); } },60);
   }));
   const det=document.getElementById('foodDetails');
-  if(det) det.addEventListener('toggle',()=>{ foodOpen=det.open; });
+  if(det) det.addEventListener('toggle',()=>{ foodOpen=det.open; if(det.open) foodPathOpen=true; });
+  const fpath=document.getElementById('foodPath');
+  if(fpath) fpath.addEventListener('toggle',()=>{ foodPathOpen=fpath.open; });
 }
 
 
 const PATH_T={es:{food:'Selectividad alimentaria sin forzar',ther:'Actividades guiadas en casa',stories:'Para preparar momentos del día',games:'Aprender jugando, a su ritmo',story:'El cuento de OKAPIZO para escuchar',tips:'Ideas breves para cada día'},en:{food:'Food selectivity without forcing',ther:'Guided activities at home',stories:'To prepare everyday moments',games:'Learning through play, at their pace',story:'The OKAPIZO story to listen to',tips:'Short ideas for every day'},pt:{food:'Seletividade alimentar sem forçar',ther:'Atividades guiadas em casa',stories:'Para preparar momentos do dia',games:'Aprender a brincar, ao seu ritmo',story:'A história do OKAPIZO para ouvir',tips:'Ideias breves para cada dia'},fr:{food:'Sélectivité alimentaire sans forcer',ther:'Activités guidées à la maison',stories:'Pour préparer les moments du jour',games:'Apprendre en jouant, à son rythme',story:'Le conte OKAPIZO à écouter',tips:'Idées courtes pour chaque jour'},it:{food:'Selettività alimentare senza forzare',ther:'Attività guidate a casa',stories:'Per preparare i momenti della giornata',games:'Imparare giocando, al suo ritmo',story:'La storia di OKAPIZO da ascoltare',tips:'Idee brevi per ogni giorno'}};
-function pathHTML(icon,color,title,sub,body,open){
- return '<details class="path"'+(open?' open':'')+'><summary><span class="picon" style="background:'+color+'" aria-hidden="true">'+icon+'</span><span>'+esc(title)+'<small>'+esc(sub)+'</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="pathbody">'+body+'</div></details>';
+function pathHTML(icon,color,title,sub,body,open,id){
+ return '<details class="path"'+(id?' id="'+id+'"':'')+(open?' open':'')+'><summary><span class="picon" style="background:'+color+'" aria-hidden="true">'+icon+'</span><span>'+esc(title)+'<small>'+esc(sub)+'</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="pathbody">'+body+'</div></details>';
 }
 const PATH_ICONS={
  food:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 14c-6-5-16-1-16 8 0 10 8 18 11 18 2 0 3-1 5-1s3 1 5 1c3 0 11-8 11-18 0-9-10-13-16-8z"/><path d="M24 14c0-5 3-8 8-9-1 5-4 8-8 9z"/></svg>',
@@ -2851,7 +2876,7 @@ function pageAprender(){
     + '<div id="talBox"></div>'
     + '<button class="bigbtn gold" id="talNext">'+esc(gt('next'))+'</button></div>';
   return '<section class="page on page-aprender">'+guardHeadHTML('guard-gold',t('learnTitle'),q.games)
-    + pathHTML(PATH_ICONS.food,'#d97b2f',foodHeroT().routines.replace(/^\S+\s/,'').split(' · ')[0],q.food,foodCardHTML(),false)
+    + pathHTML(PATH_ICONS.food,'#d97b2f',foodHeroT().routines.replace(/^\S+\s/,'').split(' · ')[0],q.food,foodCardHTML(),foodPathOpen,'foodPath')
     + pathHTML(PATH_ICONS.ther,'#4c8a5f',t('therapies'),q.ther,terapiasHTML(),false)
     + pathHTML(PATH_ICONS.stories,'#2f7fc4',t('stories'),q.stories,learnCards('historia', LEARN.stories[L()]),false)
     + pathHTML(PATH_ICONS.games,'#c9972f',t('games'),q.games,games,false)
@@ -3827,9 +3852,7 @@ function bindPage(main){
   on('resetDay','click', ()=>{ S.routineDone={}; save(); toast('🌅 Día nuevo: marcas borradas'); render(); });
 
   /* Aprender */
-  main.querySelectorAll('[data-clip]').forEach(b=>b.addEventListener('click', ()=>{
-    const c = b.dataset.clip.split(':'); speakClip(c[0], +c[1], '');
-  }));
+  bindClips(main);
   main.querySelectorAll('[data-terlog]').forEach(b=>b.addEventListener('click', ()=>{
     const c=b.dataset.terlog.split(':'); if(!S.terapiaLog) S.terapiaLog={};
     S.terapiaLog[c[0]] = S.terapiaLog[c[0]]===c[1] ? '' : c[1]; save(); render();
