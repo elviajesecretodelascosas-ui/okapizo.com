@@ -3710,7 +3710,7 @@ function bindPage(main){
     save(); toast(t('saved')); render();
   });
   main.querySelectorAll('[data-reset-routine]').forEach(b=>b.addEventListener('click', ()=>{
-    if(!window.confirm(rt('resetConfirm'))) return;
+    if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='⚠️ ¿Seguro? Toca otra vez para volver a la original'; setTimeout(()=>{b.dataset.armed='';render();},4000); return; }
     S.customSteps=[]; S.routineOrder=[]; S.routineHidden=[]; S.routineDone={};
     routineEdit=false; save(); toast(rt('resetDone')); render();
   }));
