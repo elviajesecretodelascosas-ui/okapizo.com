@@ -1555,19 +1555,20 @@ button:active{transform:scale(.98)}
 .fbmore>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#173a5e;cursor:pointer;list-style:none}
 .fbmore>summary::-webkit-details-marker{display:none}
 .fbmore>summary .fbchev{margin-left:auto;color:#5b6b7c;font-size:20px}
-/* v198 historia del okapi guardada: acceso bonito junto al guardian,
-   sin sobrecargar Inicio; se abre solo si la familia quiere conocerla */
-.okapistory{grid-column:1/-1;margin:10px 0 0;text-align:left}
-.okapistory>summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 11px 6px 7px;background:rgba(255,255,255,.82);border:1px solid #e6cf96;border-radius:999px;cursor:pointer;list-style:none;font-size:13px;font-weight:800;color:#0b3556;box-shadow:0 4px 14px rgba(11,31,51,.06)}
-.okapistory>summary::-webkit-details-marker{display:none}
-.okapistory>summary img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #d9a92f;flex:0 0 auto}
-.okapistory>summary .okstory-sub{font-weight:600;color:#7a6420;font-size:12px}
-.okapistory>summary .okstory-chev{margin-left:auto;color:#b98a1c;font-size:20px;line-height:1;transition:transform .2s}
-.okapistory[open]>summary .okstory-chev{transform:rotate(90deg)}
+/* v200 historia del okapi guardada: en Inicio solo vive el acceso;
+   la historia se abre en ventana separada y nunca ocupa Inicio */
+.okapistory-access{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;margin:10px 0 0;padding:6px 11px 6px 7px;background:rgba(255,255,255,.88);border:1px solid #e6cf96;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;font-weight:800;color:#0b3556;box-shadow:0 4px 14px rgba(11,31,51,.06);text-align:left}
+.okapistory-access img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #d9a92f;flex:0 0 auto}
+.okapistory-access .okstory-sub{font-weight:600;color:#7a6420;font-size:12px}
+.okapistory-access .okstory-chev{margin-left:auto;color:#b98a1c;font-size:20px;line-height:1}
+.okstory-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,31,51,.58);backdrop-filter:blur(3px)}
+.okstory-dialog{position:relative;width:min(100%,520px);max-height:min(92dvh,760px);overflow:auto;background:#fffefa;border:1px solid #e6cf96;border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(8,31,51,.35);text-align:left}
+.okstory-close{position:sticky;top:0;float:right;width:42px;height:42px;border:1px solid #e2e8f0;border-radius:50%;background:#fff;color:#0b3556;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,51,.10)}
+.okstory-dialog .okapique{border:0;box-shadow:none;margin:0;padding:0}
 .okapique{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #2e9e6b;border-radius:16px;padding:12px 16px;margin:10px 0 2px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
 .okapique h3{margin:0 0 4px;font-size:16.5px;font-weight:800;color:#0b1f33}
 .okapique .okapidream{font-weight:700;color:#0b3556;background:#fff8e6;border-radius:12px;padding:10px 12px}.okapique p{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:#41566b}.okapique figure{margin:0 0 10px;text-align:center}.okapique img{display:block;width:auto;max-width:100%;height:240px;margin:0 auto;border-radius:12px;object-fit:contain;box-shadow:0 8px 20px rgba(23,54,38,.25)}
-.ok-intro .okapistory{margin:0 0 12px}
+.ok-intro .okapistory-access{margin:0 0 12px}
 /* v198 categorias Hablar: pictogramas justo bajo las categorias,
    con titulo de la abierta y vuelta a todas; nada de lista muerta */
 .piccat-head{display:flex;align-items:center;gap:10px;margin:14px 0 10px;scroll-margin-top:76px}
@@ -5624,15 +5625,33 @@ let fbStars=0, fbCat=0;
 /* ===== Que es un okapi (v194): mucha gente no lo conoce; se explica
    visible en Inicio, breve y con corazon, en 5 idiomas. ===== */
 const OKAPI_T={
- es:{access:'💛 ¿Por qué un okapi?',accessSub:'Mi historia',alt:'Familia completa de okapis en la selva: madre, cría y otro adulto, sin marca de agua',title:'💛 La historia del okapi que nos enamoró',body:'En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.',body2:'Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.',dream:'Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️'},
- en:{access:'💛 Why an okapi?',accessSub:'My story',alt:'A complete okapi family in the rainforest: mother, calf and another adult, with no watermark',title:'💛 The story of the okapi we fell in love with',body:'In the Congo rainforest lives the okapi: shy, endangered, big listening ears, striped legs and giraffe family.',body2:'Our family saw in it someone who feels the world in their own way and deserves to be understood while being unique.',dream:'We dream OKAPIZO becomes a beloved symbol of autism and its families. Different is not less. Different is unique. ♾️'},
- pt:{access:'💛 Porquê um okapi?',accessSub:'A minha história',alt:'Família completa de okapis na floresta: mãe, cria e outro adulto, sem marca de água',title:'💛 A história do okapi que nos apaixonou',body:'Na floresta do Congo vive o okapi: tímido, em perigo, grandes orelhas que escutam, riscas nas patas e família girafa.',body2:'A nossa família viu nele quem sente o mundo à sua maneira e merece ser compreendido sendo único.',dream:'Sonhamos que o OKAPIZO seja um símbolo querido do autismo e das suas famílias. Diferente não é menos. Diferente é único. ♾️'},
- fr:{access:'💛 Pourquoi un okapi ?',accessSub:'Mon histoire',alt:'Une famille complète d’okapis dans la forêt : mère, petit et un autre adulte, sans filigrane',title:'💛 L’histoire de l’okapi qui nous a fait fondre',body:'Dans la forêt du Congo vit l’okapi : timide, en danger, grandes oreilles qui écoutent, pattes rayées et famille girafe.',body2:'Notre famille a vu en lui quelqu’un qui ressent le monde à sa manière et mérite d’être compris en restant unique.',dream:'Nous rêvons qu’OKAPIZO devienne un symbole attachant de l’autisme et de ses familles. Différent n’est pas moins. Différent est unique. ♾️'},
- it:{access:'💛 Perché un okapi?',accessSub:'La mia storia',alt:'Una famiglia completa di okapi nella foresta: madre, piccolo e un altro adulto, senza filigrana',title:'💛 La storia dell’okapi che ci ha fatto innamorare',body:'Nella foresta del Congo vive l’okapi: timido, in pericolo, grandi orecchie che ascoltano, zampe a strisce e famiglia giraffa.',body2:'La nostra famiglia ha visto in lui chi sente il mondo a modo suo e merita di essere capito restando unico.',dream:'Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico. ♾️'},};
+ es:{access:'💛 ¿Por qué un okapi?',accessSub:'Mi historia',close:'Cerrar',alt:'Familia completa de okapis en la selva: madre, cría y otro adulto, sin marca de agua',title:'💛 La historia del okapi que nos enamoró',body:'En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.',body2:'Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.',dream:'Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️'},
+ en:{access:'💛 Why an okapi?',accessSub:'My story',close:'Close',alt:'A complete okapi family in the rainforest: mother, calf and another adult, with no watermark',title:'💛 The story of the okapi we fell in love with',body:'In the Congo rainforest lives the okapi: shy, endangered, big listening ears, striped legs and giraffe family.',body2:'Our family saw in it someone who feels the world in their own way and deserves to be understood while being unique.',dream:'We dream OKAPIZO becomes a beloved symbol of autism and its families. Different is not less. Different is unique. ♾️'},
+ pt:{access:'💛 Porquê um okapi?',accessSub:'A minha história',close:'Fechar',alt:'Família completa de okapis na floresta: mãe, cria e outro adulto, sem marca de água',title:'💛 A história do okapi que nos apaixonou',body:'Na floresta do Congo vive o okapi: tímido, em perigo, grandes orelhas que escutam, riscas nas patas e família girafa.',body2:'A nossa família viu nele quem sente o mundo à sua maneira e merece ser compreendido sendo único.',dream:'Sonhamos que o OKAPIZO seja um símbolo querido do autismo e das suas famílias. Diferente não é menos. Diferente é único. ♾️'},
+ fr:{access:'💛 Pourquoi un okapi ?',accessSub:'Mon histoire',close:'Fermer',alt:'Une famille complète d’okapis dans la forêt : mère, petit et un autre adulte, sans filigrane',title:'💛 L’histoire de l’okapi qui nous a fait fondre',body:'Dans la forêt du Congo vit l’okapi : timide, en danger, grandes oreilles qui écoutent, pattes rayées et famille girafe.',body2:'Notre famille a vu en lui quelqu’un qui ressent le monde à sa manière et mérite d’être compris en restant unique.',dream:'Nous rêvons qu’OKAPIZO devienne un symbole attachant de l’autisme et de ses familles. Différent n’est pas moins. Différent est unique. ♾️'},
+ it:{access:'💛 Perché un okapi?',accessSub:'La mia storia',close:'Chiudi',alt:'Una famiglia completa di okapi nella foresta: madre, piccolo e un altro adulto, senza filigrana',title:'💛 La storia dell’okapi che ci ha fatto innamorare',body:'Nella foresta del Congo vive l’okapi: timido, in pericolo, grandi orecchie che ascoltano, zampe a strisce e famiglia giraffa.',body2:'La nostra famiglia ha visto in lui chi sente il mondo a modo suo e merita di essere capito restando unico.',dream:'Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico. ♾️'},};
 function okapiQueHTML(){
   const q=OKAPI_T[L()]||OKAPI_T.es;
-  return '<details class="okapistory"><summary aria-label="'+esc(q.access+' · '+q.accessSub)+'"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true"><span>'+esc(q.access)+' <span class="okstory-sub">'+esc(q.accessSub)+'</span></span><span class="okstory-chev" aria-hidden="true">›</span></summary>'
-    +'<section class="okapique" aria-label="'+esc(q.title)+'"><figure><img src="okapi-familia.webp" alt="'+esc(q.alt||q.title)+'" width="720" height="1271" loading="lazy"></figure><h3>'+esc(q.title)+'</h3><p>'+esc(q.body)+'</p><p>'+esc(q.body2)+'</p><p class="okapidream">'+esc(q.dream)+'</p></section></details>';
+  return '<button type="button" class="okapistory-access" onclick="openOkapiStory()" aria-haspopup="dialog" aria-label="'+esc(q.access+' · '+q.accessSub)+'"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true"><span>'+esc(q.access)+' <span class="okstory-sub">'+esc(q.accessSub)+'</span></span><span class="okstory-chev" aria-hidden="true">›</span></button>';
+}
+function closeOkapiStory(){
+  const m=document.getElementById('okapiStoryModal');
+  if(m)m.remove();
+  document.body.style.overflow='';
+  document.removeEventListener('keydown',okapiStoryKey);
+}
+function okapiStoryKey(e){ if(e.key==='Escape')closeOkapiStory(); }
+function openOkapiStory(){
+  closeOkapiStory();
+  const q=OKAPI_T[L()]||OKAPI_T.es;
+  const m=document.createElement('div');
+  m.id='okapiStoryModal'; m.className='okstory-modal';
+  m.innerHTML='<div class="okstory-dialog" role="dialog" aria-modal="true" aria-label="'+esc(q.title)+'"><button type="button" class="okstory-close" onclick="closeOkapiStory()" aria-label="'+esc(q.close||'Cerrar')+'">×</button><section class="okapique"><figure><img src="okapi-familia.webp" alt="'+esc(q.alt||q.title)+'" width="720" height="1271"></figure><h3>'+esc(q.title)+'</h3><p>'+esc(q.body)+'</p><p>'+esc(q.body2)+'</p><p class="okapidream">'+esc(q.dream)+'</p></section></div>';
+  m.addEventListener('click',function(e){ if(e.target===m)closeOkapiStory(); });
+  document.body.appendChild(m);
+  document.body.style.overflow='hidden';
+  document.addEventListener('keydown',okapiStoryKey);
+  const b=m.querySelector('.okstory-close'); if(b)b.focus();
 }
 function feedbackHTML(){
   const q=fbt();
