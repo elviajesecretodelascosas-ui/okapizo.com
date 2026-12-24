@@ -6859,11 +6859,44 @@ function netUnknownIdeas(raw){
   return nett().ideas;
 }
 
+/* Saludo natural: «hola», «hola, ¿cómo estás?», «¿qué tal?» se responden
+   como un amigo, nunca con el panel de otra IA. Solo saludo puro: si
+   además pide algo («hola, quiero agua»), manda su pedido. */
+let greetTurn=0;
+function greetingCommand(raw){
+  const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|ocapiso|okapi|capiso|ocapi)\b/g,' ').replace(/\s+/g,' ').trim();
+  const pure=/^(hola|hello|hi|hey|ola|bonjour|salut|ciao|buenas|buenos dias|buenas tardes|buenas noches|good morning|good afternoon|good evening|bom dia|boa tarde|boa noite|bonsoir|buongiorno|buonasera|que tal|como estas|como esta|como andas|how are you|how is it going|como voce esta|como estas tu|comment vas tu|comment allez vous|come stai|come va)( (hola|hello|ola|bonjour|ciao|que tal|como estas|como esta|how are you|como voce esta|comment vas tu|come stai|come va|familia|familia bonita|amigo|amiga))?$/.test(txt);
+  if(!pure)return false;
+  const name=asstName();
+  const hi={es:'¡Hola',en:'Hello',pt:'Olá',fr:'Bonjour',it:'Ciao'}[L()]||'¡Hola';
+  const open=hi+(name?', '+name:'')+'! ';
+  const replies={
+   es:['Qué alegría saludarte 💛 Yo estoy aquí, contento de acompañarte. ¿Y tú, cómo estás hoy? Cuéntame o dime qué necesitas: calma, agua, una receta, jugar… lo que quieras, a tu ritmo.',
+       'Me hace muy feliz que me hables 💛 Estoy bien, cerquita de ti. ¿Cómo te sientes tú? Si quieres, te ayudo con lo que necesites ahora mismo.',
+       'Aquí estoy, con mucho cariño 💛 ¿Qué tal tu día? Dime cómo estás o pídeme lo que necesites: estoy para ti.'],
+   en:['How lovely to hear from you 💛 I am here, happy to be with you. And you, how are you today? Tell me, or ask me for whatever you need: calm, water, a recipe, play… at your pace.',
+       'It makes me so happy when you talk to me 💛 I am well, right here with you. How are you feeling? I can help with whatever you need right now.',
+       'Here I am, with lots of love 💛 How is your day going? Tell me how you are, or ask me for anything: I am here for you.'],
+   pt:['Que alegria falar contigo 💛 Estou aqui, feliz por te acompanhar. E tu, como estás hoje? Conta-me ou pede o que precisares: calma, água, uma receita, brincar… ao teu ritmo.',
+       'Fico muito feliz quando falas comigo 💛 Estou bem, pertinho de ti. Como te sentes? Posso ajudar-te com o que precisares agora.',
+       'Aqui estou, com muito carinho 💛 Como vai o teu dia? Diz-me como estás ou pede o que quiseres: estou aqui para ti.'],
+   fr:['Quelle joie de te parler 💛 Je suis là, heureux de t’accompagner. Et toi, comment vas-tu aujourd’hui ? Raconte-moi, ou demande-moi ce qu’il te faut : du calme, de l’eau, une recette, jouer… à ton rythme.',
+       'Cela me rend très heureux quand tu me parles 💛 Je vais bien, tout près de toi. Comment te sens-tu ? Je peux t’aider avec ce qu’il te faut maintenant.',
+       'Me voici, avec beaucoup d’amour 💛 Comment se passe ta journée ? Dis-moi comment tu vas, ou demande-moi ce que tu veux : je suis là pour toi.'],
+   it:['Che gioia sentirti 💛 Sono qui, felice di accompagnarti. E tu, come stai oggi? Raccontami, o chiedimi ciò che ti serve: calma, acqua, una ricetta, giocare… con i tuoi tempi.',
+       'Mi rende molto felice quando mi parli 💛 Sto bene, vicino a te. Come ti senti? Posso aiutarti con ciò che ti serve adesso.',
+       'Eccomi, con tanto affetto 💛 Come va la tua giornata? Dimmi come stai, o chiedimi quello che vuoi: sono qui per te.']};
+  const list=replies[L()]||replies.es;
+  const text=open+list[greetTurn++%list.length];
+  homeSay(text,['saludo',0]);
+  return true;
+}
 let cmdSeq=0;
 function runCommand(raw){
   const mySeq=++cmdSeq;
   if(!customCmdRunning){ const cc=matchCustomCmd(raw); if(cc){ runCustomCmd(cc); return; } }
   if(convFollowUp(raw))return;
+  if(greetingCommand(raw))return;
   /* Red/perfiles claros antes que elegir dibujo: «perfiles de ayuda»
      no debe convertirse en tocar «Necesito ayuda». Crisis manda. */
   if(!/\b(crisis|crise|crisi|panico|panic|socorro|auxilio|salvame|superheroe)\b/.test(normTxt(raw))&&(prodCommand(raw)||netCommand(raw)))return;
