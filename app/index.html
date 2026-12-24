@@ -1519,7 +1519,15 @@ button:active{transform:scale(.98)}
 .heroagain{display:none;width:100%;margin-top:12px;min-height:72px;border:none;border-radius:20px;background:#fff;color:#0b3556;font:inherit;font-size:1.25rem;font-weight:800;cursor:pointer}
 .heroagain.show{display:block}
 .heronote{margin:12px 2px 0;font-size:.95rem;font-weight:600;color:#dceefb;text-align:center}
-@media(max-width:380px){.herobtn{flex-basis:96px;width:96px;height:96px}.herobubble{font-size:1.08rem}.herotile{min-height:124px}.herotile .emo{font-size:3.1rem}}
+.herocard.guardian{border:3px solid #f7c948;box-shadow:0 0 0 4px rgba(247,201,72,.35),0 18px 40px rgba(11,53,86,.35)}
+.heropower{display:flex;align-items:center;justify-content:center;gap:8px;background:#f7c948;color:#4a3200;font-weight:900;font-size:1.08rem;letter-spacing:.04em;border-radius:999px;padding:9px 14px;margin:0 0 14px;text-align:center}
+.herocard.guardian .herobtn{flex-basis:134px;width:134px;height:134px;border-width:5px;animation:okshield 2.6s ease-in-out infinite}
+.herocard.guardian .herobubble{font-size:1.32rem}
+.herocard.guardian .herotile{min-height:152px;font-size:1.4rem}
+.herocard.guardian .herotile .emo{font-size:4rem}
+@keyframes okshield{0%,100%{box-shadow:0 0 0 0 rgba(247,201,72,.55),0 10px 24px rgba(0,0,0,.30)}50%{box-shadow:0 0 0 14px rgba(247,201,72,0),0 10px 24px rgba(0,0,0,.30)}}
+@media(prefers-reduced-motion:reduce){.herocard.guardian .herobtn{animation:none}}
+@media(max-width:380px){.herobtn{flex-basis:96px;width:96px;height:96px}.herobubble{font-size:1.08rem}.herotile{min-height:124px}.herotile .emo{font-size:3.1rem}.herocard.guardian .herobtn{flex-basis:112px;width:112px;height:112px}.herocard.guardian .herotile{min-height:138px}}
 </style>
 <style id="ok-casa">
 .homecard{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:18px;margin:0 0 12px;text-align:left;box-shadow:0 10px 28px rgba(11,31,51,.06)}
@@ -1550,7 +1558,7 @@ button:active{transform:scale(.98)}
 .taskbox button.main{background:#0b5fff;color:#fff}
 .homenote{font-size:13.5px;color:#5b6b7c;line-height:1.45;margin:10px 0 0}
 @media(max-width:380px){.phrasebox .row,.taskbox .row{grid-template-columns:1fr}.cmdrow{grid-template-columns:1fr}}
-</style>
+</style><style id="ok-solve">.solvebox:empty{display:none}.solvecard{background:#fff;border:2px solid #d9a441;border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 6px 20px rgba(11,31,51,.10)}.solvehead{display:flex;gap:14px;align-items:center}.solveemo{font-size:3.4rem;line-height:1;background:#fdf3d8;border-radius:18px;padding:12px}.solvecard h3{margin:0;color:#0b1f33}.solvesay{font-size:1.35rem;font-weight:800;color:#0b5fff;margin:4px 0}.solvesteps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.solvesteps li{display:flex;gap:12px;align-items:flex-start;font-size:1.12rem;line-height:1.35}.solvesteps b{background:#0b5fff;color:#fff;border-radius:50%;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}.solvecard .row{display:flex;flex-wrap:wrap;gap:10px}.solvecard .row button{min-height:56px;border-radius:16px;padding:10px 16px;font-size:1.05rem;font-weight:800;border:2px solid #d9a441;background:#fdf3d8;color:#0b1f33;cursor:pointer}.solvecard .row button.main{background:#0b5fff;border-color:#0b5fff;color:#fff}.solvenote{color:#44566b;margin:12px 0 0}</style>
 <script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script></head>
 <body>
 <header class="topbar">
@@ -2101,6 +2109,7 @@ function mivozSay(item){
   const el=document.getElementById('mivozPhrase');
   if(el){ el.textContent=mivozPhrase; el.style.display='block'; }
   const ag=document.getElementById('mivozAgain'); if(ag) ag.style.display='block';
+  if(item.id!=null) solveFromMivoz(item); else if(item.pic!=null) solveFromPic(item.pic);
   speakMivozClip(item.clip[1]);
 }
 function speakMivozClip(idx){
@@ -2147,10 +2156,11 @@ function pageMivoz(){
   }
   h+=mivozQuickHTML()
     +'<button class="bigbtn soft" id="mivozExit">👨‍👩‍👧 '+esc(T2.exit)+'</button>'
-    +creditsHTML()+'</section>';
+    +solveHTML()+creditsHTML()+'</section>';
   return h;
 }
 function bindMivoz(main){
+  bindSolve(main);
   bindSearch('mvSearch', q=>{
     const res=document.getElementById('mvResults'), home=document.getElementById('mvHome');
     if(res) res.style.display=q?'block':'none';
@@ -2174,7 +2184,7 @@ function bindMivoz(main){
   }));
   main.querySelectorAll('[data-mvquick]').forEach(b=>b.addEventListener('click',()=>{
     const i=+b.dataset.mvpicto;
-    mivozSay({emo:PICTOGRAMS[i].emo,say:{es:PICTOGRAMS[i].w.es,en:PICTOGRAMS[i].w.en,pt:PICTOGRAMS[i].w.pt,fr:PICTOGRAMS[i].w.fr,it:PICTOGRAMS[i].w.it},clip:['mando',+b.dataset.mvquick]});
+    mivozSay({pic:i,emo:PICTOGRAMS[i].emo,say:{es:PICTOGRAMS[i].w.es,en:PICTOGRAMS[i].w.en,pt:PICTOGRAMS[i].w.pt,fr:PICTOGRAMS[i].w.fr,it:PICTOGRAMS[i].w.it},clip:['mando',+b.dataset.mvquick]});
   }));
   main.querySelectorAll('[data-mvvoice]').forEach(b=>b.addEventListener('click',()=>{
     S.mivozVoice=b.dataset.mvvoice; save(); render(); speakMivozClip(37);
@@ -3224,6 +3234,7 @@ function submitCompanion(phrase){
   if(!clean){ toast(cpt().need); const ta=document.getElementById('companionText'); if(ta)ta.focus(); return; }
   if(/\b(crisis|crise|crisi|panico|panic|panique|meltdown|agua|water|bano|toilet|bathroom|pipi|eau|acqua|bagno|toilettes)\b|no puedo mas|nao consigo mais|je n en peux plus|non ce la faccio|casa de banho/.test(normTxt(clean))){ runCommand(clean); return; }
   companionLast=companionReply(clean); learnEvent('cats',companionLast.cat);
+  { const sm=solveMatch(clean); if(sm){ if(sm.item)solveFromMivoz(sm.item); else solveFromPic(sm.pic); } }
   render();
   setTimeout(()=>{ const box=document.querySelector('.companion-answer'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); playCompanionVoice(); },60);
 }
@@ -3519,22 +3530,24 @@ if('serviceWorker' in navigator){
    grabada; 6 pictogramas enormes hablan al tocar (clips mando de
    nina/nino en 5 idiomas). Nada depende de leer. */
 const HEROFRIEND_T={
- es:{hello:n=>n?('¡Hola, '+n+'! Soy OKAPIZO, tu héroe y tu amigo. Te entiendo.'):'¡Hola! Soy OKAPIZO, tu héroe y tu amigo. Te entiendo.',tap:'Tócame y te saludo por tu nombre 💛',again:'🔁 Otra vez',note:'Sin leer: toca un dibujo y OKAPIZO lo dice por ti.',aria:'OKAPIZO, tu héroe y tu amigo. Tócame y te saludo.'},
- en:{hello:n=>n?('Hello, '+n+'! I am OKAPIZO, your hero and your friend. I understand you.'):'Hello! I am OKAPIZO, your hero and your friend. I understand you.',tap:'Touch me and I will greet you by your name 💛',again:'🔁 Again',note:'No reading needed: touch a picture and OKAPIZO says it for you.',aria:'OKAPIZO, your hero and your friend. Touch me and I will greet you.'},
- pt:{hello:n=>n?('Olá, '+n+'! Sou o OKAPIZO, o teu herói e o teu amigo. Eu entendo-te.'):'Olá! Sou o OKAPIZO, o teu herói e o teu amigo. Eu entendo-te.',tap:'Toca em mim e cumprimento-te pelo teu nome 💛',again:'🔁 Outra vez',note:'Sem ler: toca num desenho e o OKAPIZO diz por ti.',aria:'OKAPIZO, o teu herói e o teu amigo. Toca em mim e cumprimento-te.'},
- fr:{hello:n=>n?('Bonjour, '+n+' ! Je suis OKAPIZO, ton héros et ton ami. Je te comprends.'):'Bonjour ! Je suis OKAPIZO, ton héros et ton ami. Je te comprends.',tap:'Touche-moi et je te salue par ton prénom 💛',again:'🔁 Encore',note:'Sans lire : touche un dessin et OKAPIZO le dit pour toi.',aria:'OKAPIZO, ton héros et ton ami. Touche-moi et je te salue.'},
- it:{hello:n=>n?('Ciao, '+n+'! Sono OKAPIZO, il tuo eroe e il tuo amico. Ti capisco.'):'Ciao! Sono OKAPIZO, il tuo eroe e il tuo amico. Ti capisco.',tap:'Toccami e ti saluto per nome 💛',again:'🔁 Ancora',note:'Senza leggere: tocca un disegno e OKAPIZO lo dice per te.',aria:'OKAPIZO, il tuo eroe e il tuo amico. Toccami e ti saluto.'}
+ es:{hello:n=>n?('¡Hola, '+n+'! Soy OKAPIZO, tu héroe y tu amigo. Te entiendo.'):'¡Hola! Soy OKAPIZO, tu héroe y tu amigo. Te entiendo.',tap:'Tócame y te saludo por tu nombre 💛',again:'🔁 Otra vez',note:'Sin leer: toca un dibujo y OKAPIZO lo dice por ti.',aria:'OKAPIZO, tu héroe y tu amigo. Tócame y te saludo.',power:'⚡ SUPERPODER ACTIVADO · MODO NIÑO',guardian:n=>n?('¡Hola, '+n+'! Soy OKAPIZO, tu guardián y tu protector. Estoy aquí para ayudarte, siempre.'):'¡Hola! Soy OKAPIZO, tu guardián y tu protector. Estoy aquí para ayudarte, siempre.',protect:'🛡️ Busca mi ayuda cuando la necesites: toca un dibujo y yo te guío.',on:'⚡ Superpoder activado: OKAPIZO es tu guardián y tu protector 💛'},
+ en:{hello:n=>n?('Hello, '+n+'! I am OKAPIZO, your hero and your friend. I understand you.'):'Hello! I am OKAPIZO, your hero and your friend. I understand you.',tap:'Touch me and I will greet you by your name 💛',again:'🔁 Again',note:'No reading needed: touch a picture and OKAPIZO says it for you.',aria:'OKAPIZO, your hero and your friend. Touch me and I will greet you.',power:'⚡ SUPERPOWER ON · KID MODE',guardian:n=>n?('Hello, '+n+'! I am OKAPIZO, your guardian and your protector. I am here to help you, always.'):'Hello! I am OKAPIZO, your guardian and your protector. I am here to help you, always.',protect:'🛡️ Ask for my help whenever you need it: touch a picture and I will guide you.',on:'⚡ Superpower on: OKAPIZO is your guardian and protector 💛'},
+ pt:{hello:n=>n?('Olá, '+n+'! Sou o OKAPIZO, o teu herói e o teu amigo. Eu entendo-te.'):'Olá! Sou o OKAPIZO, o teu herói e o teu amigo. Eu entendo-te.',tap:'Toca em mim e cumprimento-te pelo teu nome 💛',again:'🔁 Outra vez',note:'Sem ler: toca num desenho e o OKAPIZO diz por ti.',aria:'OKAPIZO, o teu herói e o teu amigo. Toca em mim e cumprimento-te.',power:'⚡ SUPERPODER ATIVADO · MODO CRIANÇA',guardian:n=>n?('Olá, '+n+'! Sou o OKAPIZO, o teu guardião e o teu protetor. Estou aqui para te ajudar, sempre.'):'Olá! Sou o OKAPIZO, o teu guardião e o teu protetor. Estou aqui para te ajudar, sempre.',protect:'🛡️ Pede a minha ajuda quando precisares: toca num desenho e eu guio-te.',on:'⚡ Superpoder ativado: o OKAPIZO é o teu guardião e protetor 💛'},
+ fr:{hello:n=>n?('Bonjour, '+n+' ! Je suis OKAPIZO, ton héros et ton ami. Je te comprends.'):'Bonjour ! Je suis OKAPIZO, ton héros et ton ami. Je te comprends.',tap:'Touche-moi et je te salue par ton prénom 💛',again:'🔁 Encore',note:'Sans lire : touche un dessin et OKAPIZO le dit pour toi.',aria:'OKAPIZO, ton héros et ton ami. Touche-moi et je te salue.',power:'⚡ SUPER-POUVOIR ACTIVÉ · MODE ENFANT',guardian:n=>n?('Bonjour, '+n+' ! Je suis OKAPIZO, ton gardien et ton protecteur. Je suis là pour t’aider, toujours.'):'Bonjour ! Je suis OKAPIZO, ton gardien et ton protecteur. Je suis là pour t’aider, toujours.',protect:'🛡️ Demande mon aide quand tu en as besoin : touche un dessin et je te guide.',on:'⚡ Super-pouvoir activé : OKAPIZO est ton gardien et ton protecteur 💛'},
+ it:{hello:n=>n?('Ciao, '+n+'! Sono OKAPIZO, il tuo eroe e il tuo amico. Ti capisco.'):'Ciao! Sono OKAPIZO, il tuo eroe e il tuo amico. Ti capisco.',tap:'Toccami e ti saluto per nome 💛',again:'🔁 Ancora',note:'Senza leggere: tocca un disegno e OKAPIZO lo dice per te.',aria:'OKAPIZO, il tuo eroe e il tuo amico. Toccami e ti saluto.',power:'⚡ SUPERPOTERE ATTIVO · MODO BAMBINO',guardian:n=>n?('Ciao, '+n+'! Sono OKAPIZO, il tuo guardiano e il tuo protettore. Sono qui per aiutarti, sempre.'):'Ciao! Sono OKAPIZO, il tuo guardiano e il tuo protettore. Sono qui per aiutarti, sempre.',protect:'🛡️ Chiedi il mio aiuto quando ne hai bisogno: tocca un disegno e ti guido.',on:'⚡ Superpotere attivo: OKAPIZO è il tuo guardiano e protettore 💛'}
 };
 function herot(){ return HEROFRIEND_T[L()]||HEROFRIEND_T.es; }
 const HERO_TILES=[6,7,15,14,16,8]; /* Agua, Comer, Bano, Ayuda, Calma, Jugar */
 let heroLast=null;
 function heroHTML(){
   const q=herot(); const name=S.profile.childName||S.profile.name||'';
+  const kid=S.settings.mode==='kid';
   const tiles=HERO_TILES.map(id=>{ const it=mivozItem(id); if(!it)return '';
     return '<button type="button" class="herotile" data-hero="'+id+'" aria-label="'+esc(it.say[L()]||it.say.es)+'"><span class="emo" aria-hidden="true">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()]||it.label.es)+'</button>'; }).join('');
-  return '<section class="herocard" aria-label="OKAPIZO">'
+  return '<section class="herocard'+(kid?' guardian':'')+'" aria-label="OKAPIZO">'
+    +(kid?'<p class="heropower" role="status">'+esc(q.power)+'</p>':'')
     +'<div class="herohead"><button type="button" class="herobtn" id="heroBtn" aria-label="'+esc(q.aria)+'"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"></button>'
-    +'<div class="herobubble" id="heroBubble">'+esc(q.hello(name))+'<small>'+esc(q.tap)+'</small></div></div>'
+    +'<div class="herobubble" id="heroBubble">'+esc(kid?q.guardian(name):q.hello(name))+'<small>'+esc(kid?q.protect:q.tap)+'</small></div></div>'
     +'<div class="herogrid">'+tiles+'</div>'
     +'<div class="herophrase" id="heroPhrase" aria-live="polite"></div>'
     +'<button type="button" class="heroagain" id="heroAgain">'+esc(q.again)+'</button>'
@@ -3547,6 +3560,7 @@ function heroSay(id){
   if(ph){ ph.textContent=it.say[L()]||it.say.es; ph.classList.add('show'); }
   const ag=document.getElementById('heroAgain'); if(ag)ag.classList.add('show');
   try{ if(navigator.vibrate)navigator.vibrate(30); }catch(e){}
+  solveFromMivoz(it);
   speakMivozClip(it.clip[1]);
 }
 function bindHero(main){
@@ -3576,7 +3590,8 @@ const HOME_TASKS=[
  {id:'vestirse',emo:'👕',keys:['vestir','ropa','dress','clothes','roupa','habiller','vetement','vestire','vestiti'],name:{es:'Vestirse',en:'Get dressed',pt:'Vestir-se',fr:'S’habiller',it:'Vestirsi'},steps:{es:['Elige tu ropa 👕','Ponte la parte de arriba','Ponte la parte de abajo','Zapatos y listo 👟'],en:['Choose your clothes 👕','Put on your top','Put on your bottoms','Shoes and done 👟'],pt:['Escolhe a roupa 👕','Veste a parte de cima','Veste a parte de baixo','Sapatos e pronto 👟'],fr:['Choisis tes vêtements 👕','Mets le haut','Mets le bas','Chaussures, terminé 👟'],it:['Scegli i vestiti 👕','Metti la parte sopra','Metti la parte sotto','Scarpe e fatto 👟']}},
  {id:'recoger',emo:'🧸',keys:['recoger','ordenar','juguete','tidy','clean','toy','arrumar','brinquedo','ranger','jouet','riordinare','giochi'],name:{es:'Recoger juguetes',en:'Tidy up toys',pt:'Arrumar brinquedos',fr:'Ranger les jouets',it:'Riordinare i giochi'},steps:{es:['Elige una caja 📦','Guarda 5 juguetes 🧸','Guarda otros 5','Mira: ¡qué bonito! ✨'],en:['Choose a box 📦','Put away 5 toys 🧸','Put away 5 more','Look: how nice! ✨'],pt:['Escolhe uma caixa 📦','Guarda 5 brinquedos 🧸','Guarda mais 5','Olha: que bonito! ✨'],fr:['Choisis une boîte 📦','Range 5 jouets 🧸','Range-en 5 autres','Regarde : c’est beau ! ✨'],it:['Scegli una scatola 📦','Metti via 5 giochi 🧸','Metti via altri 5','Guarda: che bello! ✨']}},
  {id:'mesa',emo:'🍽️',keys:['mesa','table','tavola','poner la mesa','set the table'],name:{es:'Poner la mesa',en:'Set the table',pt:'Pôr a mesa',fr:'Mettre la table',it:'Apparecchiare'},steps:{es:['Pon los platos 🍽️','Pon los vasos 🥛','Pon los cubiertos 🍴','Siéntate con calma 🌿'],en:['Put the plates 🍽️','Put the glasses 🥛','Put the cutlery 🍴','Sit down calmly 🌿'],pt:['Põe os pratos 🍽️','Põe os copos 🥛','Põe os talheres 🍴','Senta-te com calma 🌿'],fr:['Mets les assiettes 🍽️','Mets les verres 🥛','Mets les couverts 🍴','Assieds-toi calmement 🌿'],it:['Metti i piatti 🍽️','Metti i bicchieri 🥛','Metti le posate 🍴','Siediti con calma 🌿']}},
- {id:'dormir',emo:'🌙',keys:['dormir','cama','sleep','bed','sono','dormir','coucher','dormire','letto'],name:{es:'Ir a dormir',en:'Go to sleep',pt:'Ir dormir',fr:'Aller dormir',it:'Andare a dormire'},steps:{es:['Ponte el pijama 🌙','Lávate los dientes 🪥','Elige un cuento 📖','Luz suave y a descansar 💛'],en:['Put on pyjamas 🌙','Brush your teeth 🪥','Choose a story 📖','Soft light and rest 💛'],pt:['Veste o pijama 🌙','Escova os dentes 🪥','Escolhe uma história 📖','Luz suave e descansar 💛'],fr:['Mets ton pyjama 🌙','Brosse tes dents 🪥','Choisis une histoire 📖','Lumière douce et repos 💛'],it:['Metti il pigiama 🌙','Lavati i denti 🪥','Scegli una storia 📖','Luce dolce e riposo 💛']}}
+ {id:'comer',emo:'🍽️',say:7,keys:['hambre','comer','hungry','eat','fome','faim','manger','fame','mangiare','merienda','snack'],name:{es:'Quiero comer',en:'I want to eat',pt:'Quero comer',fr:'Je veux manger',it:'Voglio mangiare'},steps:{es:['Vamos a la cocina 🍽️','Elige tu comida segura 🍎','Siéntate con calma 🌿','Come despacio, a tu ritmo 💛'],en:['We go to the kitchen 🍽️','Choose your safe food 🍎','Sit down calmly 🌿','Eat slowly, at your pace 💛'],pt:['Vamos à cozinha 🍽️','Escolhe a tua comida segura 🍎','Senta-te com calma 🌿','Come devagar, ao teu ritmo 💛'],fr:['On va à la cuisine 🍽️','Choisis ton aliment sûr 🍎','Assieds-toi calmement 🌿','Mange doucement, à ton rythme 💛'],it:['Andiamo in cucina 🍽️','Scegli il tuo cibo sicuro 🍎','Siediti con calma 🌿','Mangia piano, al tuo ritmo 💛']}},
+ {id:'dormir',emo:'🌙',keys:['dormir','cama','sleep','bed','sono','coucher','dormire','letto','sueno','sleepy','sonno','descansar a dormir'],name:{es:'Ir a dormir',en:'Go to sleep',pt:'Ir dormir',fr:'Aller dormir',it:'Andare a dormire'},steps:{es:['Ponte el pijama 🌙','Lávate los dientes 🪥','Elige un cuento 📖','Luz suave y a descansar 💛'],en:['Put on pyjamas 🌙','Brush your teeth 🪥','Choose a story 📖','Soft light and rest 💛'],pt:['Veste o pijama 🌙','Escova os dentes 🪥','Escolhe uma história 📖','Luz suave e descansar 💛'],fr:['Mets ton pyjama 🌙','Brosse tes dents 🪥','Choisis une histoire 📖','Lumière douce et repos 💛'],it:['Metti il pigiama 🌙','Lavati i denti 🪥','Scegli una storia 📖','Luce dolce e riposo 💛']}}
 ];
 let homeTask=null, homeAnswer='', homeRec=null;
 function hht(){ return HOMEHELP_T[L()]||HOMEHELP_T.es; }
@@ -3596,6 +3611,7 @@ function homeHelpHTML(){
     +'<button type="button" class="cmdmic" id="cmdMic" aria-pressed="false">'+esc(q.mic)+'</button>'
     +'<div class="cmdchips">'+q.chips.map(c=>'<button type="button" data-cmd="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
     +'<div class="cmdanswer'+(homeAnswer?' show':'')+'" id="cmdAnswer" aria-live="polite">'+esc(homeAnswer)+'</div>'
+    +solveHTML()
     +'<p class="homenote">'+esc(q.note)+'</p>'
     +'<h3 style="margin:16px 0 0;color:#0b1f33">🧸 '+esc(q.tasks)+'</h3>'
     +'<div class="hometasks">'+HOME_TASKS.map(task=>{ const done=homeProgress(task.id)>=task.steps.es.length;
@@ -3634,6 +3650,7 @@ function runCommand(raw){
   const task=HOME_TASKS.find(x=>x.keys.some(k=>txt.includes(normTxt(k))));
   if(task){ homeTask=task.id; homeAnswer=q.task(task.name[L()]||task.name.es); learnEvent('cats','routine'); render();
     setTimeout(()=>{ const b=document.getElementById('taskBox'); if(b)b.scrollIntoView({block:'center',behavior:'smooth'}); if(task.say!=null)speakMivozClip(task.say); else speakClip('extra',5,homeAnswer); },60); return; }
+  if(solveCommand(raw)) return;
   if(/frase|phrase|frase do dia|phrase du jour/.test(txt)){ homeSay(q.phraseAns+' «'+phraseOfDay()+'»',['frase',phraseIndex()]); return; }
   if(/calma|calm|respir|ruido|noise|bruit|rumore/.test(txt)){ homeSay(q.calm,['calma',0]); setTimeout(()=>go('calma'),900); return; }
   if(/ayuda|help|ajuda|aide|aiuto|sos|dolor|pain|dor|douleur|dolore/.test(txt)){ homeSay(q.sos,['calma',1]); setTimeout(()=>go('sos'),900); return; }
@@ -3645,6 +3662,7 @@ function runCommand(raw){
   homeSay(q.unknown,['frase',2]);
 }
 function bindHomeHelp(main){
+  bindSolve(main);
   const q=hht();
   const listen=document.getElementById('homePhraseListen');
   if(listen)listen.addEventListener('click',()=>speakClip('frase',phraseIndex(),phraseOfDay()));
@@ -3702,6 +3720,187 @@ function bindHomeHelp(main){
 }
 
 
+/* ===== OKAPIZO ayuda a solucionarlo: TODOS los pictogramas y comandos =====
+   Cada pictograma de Mi voz (34) y de Hablar (34), y cada comando de voz
+   o escrito que los nombra, abre la misma guia de solucion: OKAPIZO dice
+   la frase en voz alta, acompana mencionando el nombre, da 3 pasos
+   sencillos segun el tipo de necesidad y ofrece el siguiente paso real
+   (tarea de casa paso a paso, Calma, SOS, Rutinas, Aprender o Hablar).
+   Sin voz mecanizada y sin guardar la frase. */
+const SOLVE_T={
+ es:{title:'OKAPIZO te ayuda a solucionarlo',intro:n=>n?('Te entiendo, '+n+'. Vamos paso a paso, sin prisa.'):'Te entiendo. Vamos paso a paso, sin prisa.',again:'🔁 Decirlo otra vez',close:'💛 Ya está',adult:'Muéstrale esta pantalla a un adulto: OKAPIZO ya lo ha dicho por ti.',
+  act:{calma:'🌿 Ir a Calma conmigo',sos:'🆘 Pedir ayuda ahora (SOS)',rutinas:'🗓️ Ver mi rutina',aprender:'🎮 Aprender jugando',hablar:'💬 Hablar con pictogramas',mivoz:'🗣️ Abrir Mi voz',task:'🧸 Hacerlo paso a paso con OKAPIZO',none:'💛 Estoy aquí contigo'},
+  steps:{need:['Di o toca «{x}» otra vez si lo necesitas: un adulto lo oirá.','Vamos juntos a buscarlo, despacio y sin prisa.','Cuando lo tengas, respira: ya está solucionado 💛'],
+   want:['Di o toca «{x}»: pedirlo así está muy bien.','Buscamos «{x}» juntos, paso a paso.','Si ahora no puede ser, elegimos otra cosa que te guste y lo intentamos luego.'],
+   help:['No estás solo: OKAPIZO se queda contigo.','Respira despacio conmigo: inhala… exhala…','Toca el botón de ayuda y un adulto vendrá a ayudarte.'],
+   feel:['Te entiendo: sentirse así está bien, no es tu culpa.','Respira despacio y busca tu rincón tranquilo o tu objeto favorito.','Si sigue, díselo a un adulto o toca Calma conmigo 💛'],
+   pain:['Siento que te duela. Un adulto tiene que saberlo ahora.','Siéntate en un lugar tranquilo y respira despacio.','Toca SOS: ahí está qué hacer y cómo pedir ayuda. Si duele mucho, un adulto debe llevarte al médico.'],
+   act:['Está bien pedir «{x}»: tu voz manda.','Respira y esperamos juntos, contando despacio hasta 10.','Cuando estés listo, seguimos a tu ritmo 💛'],
+   resp:['¡Muy bien! Lo has dicho clarísimo.','Un adulto lo ha oído: espera un momentito.','Si no te oyen, tócalo otra vez: OKAPIZO lo repite por ti.'],
+   place:['Vamos a preparar «{x}» con calma, sin correr.','Mira tu rutina: ahí ves qué viene ahora y qué viene después.','Lleva tu objeto favorito: te acompaña todo el camino 💛'],
+   family:['Vamos a buscar a esa persona juntos.','Di o toca su pictograma otra vez: OKAPIZO lo dice por ti.','Mientras llega, respira conmigo: estoy aquí contigo 💛'],
+   play:['¡Buena idea! Elegimos dónde y con qué, sin prisa.','Jugamos a tu ritmo: parar también está bien.','Cuando termines, toca «Terminado» y celebramos 💛'],
+   sense:['Eso molesta mucho, te entiendo. Vamos a un lugar más tranquilo.','Auriculares o tu rincón de calma pueden ayudar ahora.','Respira despacio conmigo en Calma hasta que pase 💛']}},
+ en:{title:'OKAPIZO helps you solve it',intro:n=>n?('I understand you, '+n+'. Step by step, no hurry.'):'I understand you. Step by step, no hurry.',again:'🔁 Say it again',close:'💛 All done',adult:'Show this screen to a grown-up: OKAPIZO has already said it for you.',
+  act:{calma:'🌿 Go to Calm with me',sos:'🆘 Ask for help now (SOS)',rutinas:'🗓️ See my routine',aprender:'🎮 Learn by playing',hablar:'💬 Talk with pictures',mivoz:'🗣️ Open My Voice',task:'🧸 Do it step by step with OKAPIZO',none:'💛 I am here with you'},
+  steps:{need:['Say or touch “{x}” again if you need it: a grown-up will hear it.','We go and get it together, slowly and calmly.','When you have it, breathe: it is solved 💛'],
+   want:['Say or touch “{x}”: asking like this is great.','We look for “{x}” together, step by step.','If it cannot be now, we choose something else you like and try later.'],
+   help:['You are not alone: OKAPIZO stays with you.','Breathe slowly with me: in… out…','Touch the help button and a grown-up will come to help you.'],
+   feel:['I understand: feeling like this is OK, it is not your fault.','Breathe slowly and find your quiet corner or favourite object.','If it stays, tell a grown-up or touch Calm with me 💛'],
+   pain:['I am sorry it hurts. A grown-up needs to know now.','Sit in a quiet place and breathe slowly.','Touch SOS: it shows what to do and how to ask for help. If it hurts a lot, a grown-up should take you to the doctor.'],
+   act:['Asking for “{x}” is fine: your voice matters.','Breathe and we wait together, counting slowly to 10.','When you are ready, we go on at your pace 💛'],
+   resp:['Well done! You said it very clearly.','A grown-up has heard it: wait a little moment.','If they do not hear you, touch it again: OKAPIZO repeats it for you.'],
+   place:['We get ready for “{x}” calmly, no running.','Look at your routine: it shows what comes now and next.','Take your favourite object: it stays with you all the way 💛'],
+   family:['We go and find that person together.','Say or touch their picture again: OKAPIZO says it for you.','While they come, breathe with me: I am here with you 💛'],
+   play:['Great idea! We choose where and with what, no hurry.','We play at your pace: stopping is fine too.','When you finish, touch “Finished” and we celebrate 💛'],
+   sense:['That is really bothering you, I understand. We go somewhere quieter.','Headphones or your calm corner can help now.','Breathe slowly with me in Calm until it passes 💛']}},
+ pt:{title:'O OKAPIZO ajuda-te a resolver',intro:n=>n?('Entendo-te, '+n+'. Passo a passo, sem pressa.'):'Entendo-te. Passo a passo, sem pressa.',again:'🔁 Dizer outra vez',close:'💛 Já está',adult:'Mostra este ecrã a um adulto: o OKAPIZO já o disse por ti.',
+  act:{calma:'🌿 Ir à Calma comigo',sos:'🆘 Pedir ajuda agora (SOS)',rutinas:'🗓️ Ver a minha rotina',aprender:'🎮 Aprender a brincar',hablar:'💬 Falar com pictogramas',mivoz:'🗣️ Abrir A Minha Voz',task:'🧸 Fazer passo a passo com o OKAPIZO',none:'💛 Estou aqui contigo'},
+  steps:{need:['Diz ou toca «{x}» outra vez se precisares: um adulto vai ouvir.','Vamos buscar juntos, devagar e com calma.','Quando tiveres, respira: já está resolvido 💛'],
+   want:['Diz ou toca «{x}»: pedir assim está muito bem.','Procuramos «{x}» juntos, passo a passo.','Se agora não der, escolhemos outra coisa de que gostes e tentamos depois.'],
+   help:['Não estás sozinho: o OKAPIZO fica contigo.','Respira devagar comigo: inspira… expira…','Toca no botão de ajuda e um adulto vem ajudar-te.'],
+   feel:['Entendo: sentir assim está bem, não é culpa tua.','Respira devagar e procura o teu cantinho tranquilo ou objeto favorito.','Se continuar, diz a um adulto ou toca Calma comigo 💛'],
+   pain:['Sinto que te doa. Um adulto tem de saber agora.','Senta-te num lugar tranquilo e respira devagar.','Toca SOS: lá está o que fazer e como pedir ajuda. Se doer muito, um adulto deve levar-te ao médico.'],
+   act:['Pedir «{x}» está bem: a tua voz manda.','Respira e esperamos juntos, a contar devagar até 10.','Quando estiveres pronto, continuamos ao teu ritmo 💛'],
+   resp:['Muito bem! Disseste claríssimo.','Um adulto ouviu: espera um bocadinho.','Se não te ouvirem, toca outra vez: o OKAPIZO repete por ti.'],
+   place:['Preparamos «{x}» com calma, sem correr.','Olha a tua rotina: mostra o que vem agora e depois.','Leva o teu objeto favorito: acompanha-te todo o caminho 💛'],
+   family:['Vamos procurar essa pessoa juntos.','Diz ou toca no pictograma outra vez: o OKAPIZO diz por ti.','Enquanto não chega, respira comigo: estou aqui contigo 💛'],
+   play:['Boa ideia! Escolhemos onde e com o quê, sem pressa.','Brincamos ao teu ritmo: parar também está bem.','Quando terminares, toca «Terminado» e celebramos 💛'],
+   sense:['Isso incomoda muito, entendo-te. Vamos para um lugar mais tranquilo.','Auscultadores ou o teu cantinho de calma podem ajudar agora.','Respira devagar comigo na Calma até passar 💛']}},
+ fr:{title:'OKAPIZO t’aide à le résoudre',intro:n=>n?('Je te comprends, '+n+'. Pas à pas, sans te presser.'):'Je te comprends. Pas à pas, sans te presser.',again:'🔁 Le redire',close:'💛 C’est fait',adult:'Montre cet écran à un adulte : OKAPIZO l’a déjà dit pour toi.',
+  act:{calma:'🌿 Aller au Calme avec moi',sos:'🆘 Demander de l’aide (SOS)',rutinas:'🗓️ Voir ma routine',aprender:'🎮 Apprendre en jouant',hablar:'💬 Parler en pictogrammes',mivoz:'🗣️ Ouvrir Ma Voix',task:'🧸 Le faire pas à pas avec OKAPIZO',none:'💛 Je suis là avec toi'},
+  steps:{need:['Dis ou touche « {x} » encore si tu en as besoin : un adulte l’entendra.','On va le chercher ensemble, doucement et calmement.','Quand tu l’as, respire : c’est résolu 💛'],
+   want:['Dis ou touche « {x} » : demander comme ça, c’est très bien.','On cherche « {x} » ensemble, pas à pas.','Si ce n’est pas possible maintenant, on choisit autre chose que tu aimes et on réessaie après.'],
+   help:['Tu n’es pas seul : OKAPIZO reste avec toi.','Respire doucement avec moi : inspire… expire…','Touche le bouton d’aide et un adulte viendra t’aider.'],
+   feel:['Je comprends : se sentir comme ça, c’est OK, ce n’est pas ta faute.','Respire doucement et cherche ton coin tranquille ou ton objet préféré.','Si ça reste, dis-le à un adulte ou touche Calme avec moi 💛'],
+   pain:['Je suis désolé que ça fasse mal. Un adulte doit le savoir maintenant.','Assieds-toi dans un endroit calme et respire doucement.','Touche SOS : il montre quoi faire et comment demander de l’aide. Si ça fait très mal, un adulte doit t’emmener chez le médecin.'],
+   act:['Demander « {x} », c’est bien : ta voix compte.','Respire et on attend ensemble, en comptant doucement jusqu’à 10.','Quand tu es prêt, on continue à ton rythme 💛'],
+   resp:['Bravo ! Tu l’as dit très clairement.','Un adulte l’a entendu : attends un petit moment.','S’ils ne t’entendent pas, touche encore : OKAPIZO le répète pour toi.'],
+   place:['On prépare « {x} » calmement, sans courir.','Regarde ta routine : elle montre ce qui vient maintenant et après.','Prends ton objet préféré : il t’accompagne tout le chemin 💛'],
+   family:['On va chercher cette personne ensemble.','Dis ou touche son pictogramme encore : OKAPIZO le dit pour toi.','En attendant, respire avec moi : je suis là avec toi 💛'],
+   play:['Bonne idée ! On choisit où et avec quoi, sans se presser.','On joue à ton rythme : s’arrêter, c’est bien aussi.','Quand tu as fini, touche « Terminé » et on célèbre 💛'],
+   sense:['Ça te dérange beaucoup, je comprends. On va dans un endroit plus calme.','Un casque ou ton coin calme peuvent aider maintenant.','Respire doucement avec moi dans Calme jusqu’à ce que ça passe 💛']}},
+ it:{title:'OKAPIZO ti aiuta a risolverlo',intro:n=>n?('Ti capisco, '+n+'. Passo dopo passo, senza fretta.'):'Ti capisco. Passo dopo passo, senza fretta.',again:'🔁 Dirlo ancora',close:'💛 Fatto',adult:'Mostra questa schermata a un adulto: OKAPIZO l’ha già detto per te.',
+  act:{calma:'🌿 Andare alla Calma con me',sos:'🆘 Chiedere aiuto ora (SOS)',rutinas:'🗓️ Vedere la mia routine',aprender:'🎮 Imparare giocando',hablar:'💬 Parlare con i pittogrammi',mivoz:'🗣️ Aprire La Mia Voce',task:'🧸 Farlo passo dopo passo con OKAPIZO',none:'💛 Sono qui con te'},
+  steps:{need:['Di’ o tocca «{x}» ancora se ti serve: un adulto lo sentirà.','Andiamo a prenderlo insieme, piano e con calma.','Quando ce l’hai, respira: è risolto 💛'],
+   want:['Di’ o tocca «{x}»: chiederlo così va benissimo.','Cerchiamo «{x}» insieme, passo dopo passo.','Se ora non si può, scegliamo un’altra cosa che ti piace e riproviamo dopo.'],
+   help:['Non sei solo: OKAPIZO resta con te.','Respira piano con me: inspira… espira…','Tocca il pulsante di aiuto e un adulto verrà ad aiutarti.'],
+   feel:['Capisco: sentirsi così va bene, non è colpa tua.','Respira piano e cerca il tuo angolo tranquillo o l’oggetto preferito.','Se resta, dillo a un adulto o tocca Calma con me 💛'],
+   pain:['Mi dispiace che faccia male. Un adulto deve saperlo ora.','Siediti in un posto tranquillo e respira piano.','Tocca SOS: mostra cosa fare e come chiedere aiuto. Se fa molto male, un adulto deve portarti dal medico.'],
+   act:['Chiedere «{x}» va bene: la tua voce conta.','Respira e aspettiamo insieme, contando piano fino a 10.','Quando sei pronto, continuiamo al tuo ritmo 💛'],
+   resp:['Bravissimo! L’hai detto chiarissimo.','Un adulto l’ha sentito: aspetta un momentino.','Se non ti sentono, toccalo ancora: OKAPIZO lo ripete per te.'],
+   place:['Prepariamo «{x}» con calma, senza correre.','Guarda la tua routine: mostra cosa viene ora e dopo.','Porta il tuo oggetto preferito: ti accompagna per tutto il cammino 💛'],
+   family:['Andiamo a cercare quella persona insieme.','Di’ o tocca il suo pittogramma ancora: OKAPIZO lo dice per te.','Mentre arriva, respira con me: sono qui con te 💛'],
+   play:['Buona idea! Scegliamo dove e con cosa, senza fretta.','Giochiamo al tuo ritmo: fermarsi va bene anche.','Quando finisci, tocca «Finito» e festeggiamo 💛'],
+   sense:['Ti disturba molto, ti capisco. Andiamo in un posto più tranquillo.','Cuffie o il tuo angolo di calma possono aiutare ora.','Respira piano con me in Calma finché passa 💛']}}
+};
+function solvet(){ return SOLVE_T[L()]||SOLVE_T.es; }
+/* id Mi voz -> [tipo de guia, siguiente paso] */
+const SOLVE_MIVOZ={0:['need','task:comer'],1:['need','task:agua'],2:['pain','sos'],3:['need','task:dormir'],4:['feel','calma'],5:['sense','calma'],6:['need','task:agua'],7:['want','task:comer'],8:['play','aprender'],9:['family','calma'],10:['family','hablar'],11:['family','hablar'],12:['sense','calma'],13:['place','rutinas'],28:['play','aprender'],14:['help','sos'],15:['need','task:bano'],16:['help','calma'],17:['need','calma'],18:['act','calma'],19:['act','calma'],122:['act','none'],123:['resp','none'],121:['act','none'],20:['feel','aprender'],21:['feel','calma'],22:['feel','calma'],23:['feel','calma'],29:['feel','aprender'],24:['pain','sos'],25:['pain','sos'],26:['pain','sos'],27:['pain','sos']};
+/* indice Hablar -> [tipo, siguiente paso] */
+const SOLVE_PIC={0:['resp','none'],1:['resp','none'],2:['need','task:agua'],3:['want','task:comer'],4:['need','task:bano'],5:['help','sos'],6:['help','calma'],7:['play','aprender'],8:['play','aprender'],9:['play','calma'],10:['family','calma'],11:['need','task:dormir'],12:['place','rutinas'],13:['place','rutinas'],14:['act','calma'],15:['resp','none'],16:['feel','aprender'],17:['feel','calma'],18:['sense','calma'],19:['pain','sos'],20:['resp','mivoz'],21:['act','none'],22:['act','none'],23:['resp','none'],24:['act','calma'],25:['need','task:comer'],26:['need','task:agua'],27:['feel','calma'],28:['feel','calma'],29:['feel','calma'],30:['family','hablar'],31:['family','hablar'],32:['resp','none'],33:['sense','calma']};
+let solveGuide=null;
+function solveSet(g){ solveGuide=g; solveRefresh(); }
+function solveFromMivoz(it){
+  if(!it||it.id==null||!SOLVE_MIVOZ[it.id]) return;
+  const m=SOLVE_MIVOZ[it.id];
+  solveSet({emo:it.emo,label:it.label[L()]||it.label.es,say:it.say[L()]||it.say.es,kind:m[0],action:m[1],clip:['mando',it.clip[1]]});
+}
+function solveFromPic(i){
+  const p=PICTOGRAMS[i]; if(!p||!SOLVE_PIC[i]) return;
+  const m=SOLVE_PIC[i];
+  solveSet({emo:p.emo,label:p.w[L()],say:p.w[L()],kind:m[0],action:m[1],clip:['picto',i]});
+}
+function solveHTML(){
+  return '<div class="solvebox" aria-live="polite">'+solveInnerHTML()+'</div>';
+}
+function solveInnerHTML(){
+  if(!solveGuide) return '';
+  const q=solvet(), name=regName()||S.profile.childName||S.profile.name||'';
+  const steps=(q.steps[solveGuide.kind]||q.steps.help).map((s,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(s.replace('{x}',solveGuide.label))+'</span></li>').join('');
+  const actKey=solveGuide.action.indexOf('task:')===0?'task':solveGuide.action;
+  return '<div class="solvecard"><div class="solvehead"><span class="solveemo" aria-hidden="true">'+emoHTML(solveGuide.emo)+'</span>'
+    +'<div><h3>💛 '+esc(q.title)+'</h3><p class="solvesay">«'+esc(solveGuide.say)+'»</p><p>'+esc(q.intro(name))+'</p></div></div>'
+    +'<ol class="solvesteps">'+steps+'</ol>'
+    +'<div class="row"><button type="button" class="main" data-solveact="go">'+esc(q.act[actKey]||q.act.none)+'</button>'
+    +'<button type="button" data-solveact="again">'+esc(q.again)+'</button>'
+    +'<button type="button" class="soft" data-solveact="close">'+esc(q.close)+'</button></div>'
+    +'<p class="solvenote">'+esc(q.adult)+'</p></div>';
+}
+function solveRefresh(){
+  document.querySelectorAll('.solvebox').forEach(el=>{ el.innerHTML=solveInnerHTML(); });
+  bindSolve(document);
+}
+function solveSpeak(){
+  if(!solveGuide) return;
+  if(solveGuide.clip[0]==='mando') speakMivozClip(solveGuide.clip[1]);
+  else speakClip('picto',solveGuide.clip[1],solveGuide.say);
+}
+function bindSolve(root){
+  (root||document).querySelectorAll('[data-solveact]').forEach(b=>{
+    if(b.dataset.solvebound) return; b.dataset.solvebound='1';
+    b.addEventListener('click',()=>{
+      if(!solveGuide) return;
+      const a=b.dataset.solveact;
+      if(a==='again'){ solveSpeak(); return; }
+      if(a==='close'){ solveGuide=null; solveRefresh(); return; }
+      const act=solveGuide.action;
+      if(act==='none'){ solveSpeak(); return; }
+      if(act.indexOf('task:')===0){
+        homeTask=act.slice(5);
+        if(page!=='inicio') go('inicio'); else render();
+        setTimeout(()=>{ const box=document.getElementById('taskBox'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'});
+          const task=homeTaskById(homeTask); if(task&&task.say!=null)speakMivozClip(task.say); },80);
+        return;
+      }
+      go(act);
+    });
+  });
+}
+/* Comando de voz/escrito -> pictograma: gana la palabra distintiva mas larga
+   de la etiqueta en cualquiera de los 5 idiomas. */
+const SOLVE_STOP={quiero:1,tengo:1,necesito:1,estoy:1,siento:1,mucho:1,mucha:1,por:1,favor:1,para:1,con:1,una:1,uno:1,quieres:1,voglio:1,veux:1,quero:1,want:1,need:1,feel:1,please:1};
+function solveMatch(raw){
+  const txt=' '+normTxt(raw)+' ';
+  const exact=normTxt(raw).replace(/\bokapizo\b/g,' ').replace(/\s+/g,' ').trim();
+  if(/^(no|non|nao)$/.test(exact)) return {pic:0};
+  if(/^(si|yes|sim|oui)$/.test(exact)) return {pic:1};
+  if(/^(mas|more|mais|plus|di piu)$/.test(exact)) return {item:mivozItem(121)};
+  if(txt.includes(' por favor ')||txt.includes(' please ')||txt.includes(' per favore ')||txt.includes(' s il te plait ')) return {pic:32};
+  const SYN=[[17,['descansar','descanso','rest','reposo','riposo','repos']],[2,['me siento mal','me encuentro mal','i feel ill','nao me sinto bem','je me sens mal','mi sento male']],[3,['quiero dormir','a dormir','go to sleep','ir dormir','aller dormir','andare a dormire']],[13,['ir a casa','go home','aller a la maison','andare a casa']]];
+  for(const syn of SYN){ if(syn[1].some(w=>txt.includes(' '+normTxt(w)+' '))) return {item:mivozItem(syn[0])}; }
+  let best=null,bestLen=2;
+  const seen={};
+  MIVOZ_ITEMS.forEach(it=>{
+    if(seen[it.id]) return; seen[it.id]=1;
+    Object.keys(it.label).forEach(lg=>{
+      normTxt(it.label[lg]).split(' ').forEach(tok=>{
+        if(tok.length>bestLen&&!SOLVE_STOP[tok]&&txt.includes(' '+tok+' ')){ best={item:it}; bestLen=tok.length; }
+      });
+    });
+  });
+  if(best) return best;
+  PICTOGRAMS.forEach((p,i)=>{
+    Object.keys(p.w).forEach(lg=>{
+      normTxt(p.w[lg]).split(' ').forEach(tok=>{
+        if(tok.length>bestLen&&!SOLVE_STOP[tok]&&txt.includes(' '+tok+' ')){ best={pic:i}; bestLen=tok.length; }
+      });
+    });
+  });
+  return best;
+}
+function solveCommand(raw){
+  const m=solveMatch(raw);
+  if(!m) return false;
+  if(m.item){ solveFromMivoz(m.item); }
+  else { solveFromPic(m.pic); }
+  homeAnswer=solveGuide?('«'+solveGuide.say+'» '+solvet().intro(regName()||S.profile.childName||S.profile.name||'')):'';
+  render();
+  setTimeout(()=>{ const box=document.querySelector('.solvecard'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); solveSpeak(); },80);
+  return true;
+}
+
+
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
   const h=ht();
@@ -3718,13 +3917,11 @@ function pageInicio(){
     + '</div>'
     + heroHTML()
     + homeVoiceHTML()
-    + registerHTML()
+    + ((S.settings.mode==='kid'&&isRegistered())?'':registerHTML())
     + companionHTML()
     + homeHelpHTML()
     + learnHTML()
-    + installCardHTML()
-    + onboardHTML()
-    + homeTodayHTML()
+    + (S.settings.mode==='kid'?'':installCardHTML()+onboardHTML()+homeTodayHTML())
     + '</section>';
 }
 const SEARCH_T={
@@ -3772,7 +3969,7 @@ function pageHablar(){
     + '<div class="picgrid" id="picGrid" style="margin-top:14px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
     + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
     + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
-    + creditsHTML() + '</section>';
+    + solveHTML() + creditsHTML() + '</section>';
 }
 
 
@@ -5693,7 +5890,7 @@ function bindPage(main){
   main.querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click', ()=>{
     const i = +b.dataset.pic; const word = PICTOGRAMS[i].w[L()];
     S.picUse=S.picUse||{}; S.picUse[i]=(S.picUse[i]||0)+1; save();
-    builtPhrase.push(word); builtIdx.push(i);
+    builtPhrase.push(word); builtIdx.push(i); solveFromPic(i);
     ['built','builtHome'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=builtPhrase.join(' '); });
     speakClip('picto', i, word);
   }));
@@ -6358,7 +6555,11 @@ document.getElementById('drawerShare').addEventListener('click', ()=>shareLink('
 document.getElementById('drawerInstall').addEventListener('click', ()=>{ closeDrawer(); if(page!=='inicio') go('inicio'); setTimeout(installOkapizo,80); });
 document.getElementById('drawerBigText').addEventListener('click', ()=>{ S.settings.bigText=!S.settings.bigText; save(); render(); });
 document.getElementById('drawerKid').addEventListener('click', ()=>{
-  S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; closeDrawer(); render();
+  S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save();
+  if(S.settings.mode==='kid'){ page='inicio'; closeDrawer(); render();
+    try{ if(navigator.vibrate)navigator.vibrate([40,60,40]); }catch(e){}
+    toast(herot().on); playGreeting();
+  } else { closeDrawer(); render(); }
 });
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; });
 window.addEventListener('appinstalled', ()=>{ deferredInstall=null; toast(inst().done); render(); });
