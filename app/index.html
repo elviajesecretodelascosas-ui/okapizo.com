@@ -4164,8 +4164,14 @@ document.getElementById('drawerKid').addEventListener('click', ()=>{
   S.settings.mode = S.settings.mode==='kid' ? 'parents' : 'kid'; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; closeDrawer(); render();
 });
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; });
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#resetDay');
+  if(b){ S.routineDone={}; save(); render(); toast('🌅 Día nuevo: marcas borradas'); var nb=document.getElementById('resetDay'); if(nb){nb.textContent='✅ Día reseteado'; setTimeout(render,1600);} }
+});
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.register('sw.js').then(function(r){r.update();}).catch(()=>{});
+  var swReloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){ if(swReloaded) return; swReloaded=true; location.reload(); });
 }
 rememberUser(currentUser);
 (function(){
