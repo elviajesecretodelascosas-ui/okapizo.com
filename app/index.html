@@ -1431,6 +1431,32 @@ button:active{transform:scale(.98)}
 .greetstatus{font-size:14px;font-weight:600;color:#177245;margin:10px 0 0}
 .greettoggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;font-weight:600;color:#0b1f33;min-height:48px;cursor:pointer}
 .greettoggle input{width:26px;height:26px;accent-color:#0b5fff}
+/* Avatares propios desde foto: creacion local, acabado corporativo limpio */
+.avatars{margin-top:14px;border-top:1px solid #e2e8f0;padding-top:12px}
+.avatars summary{cursor:pointer;font-size:16px;font-weight:700;color:#0b1f33;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px}
+.avatars summary::-webkit-details-marker{display:none}
+.avatars>p{font-size:14.5px;line-height:1.45;color:#5b6b7c;margin:6px 0}
+.avatarroles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.avatarrole{position:relative;background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:10px 2px;font:inherit;font-size:13.5px;font-weight:700;color:#0b1f33;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:104px}
+.avatarrole img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px #f5b301}
+.avatarrole.on{border-color:#0b5fff;background:#eaf1ff}
+.avatarrole .acheck{position:absolute;top:6px;right:6px;background:#0b5fff;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.avatarrole small{font-size:11px;font-weight:700;color:#177245}
+.avataredit{display:grid;justify-items:center;gap:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:18px 14px}
+.avatarpreview{width:168px;height:168px;border-radius:50%;display:block;background:#fdf3dc;box-shadow:0 0 0 4px #fff,0 0 0 8px #f5b301,0 16px 34px rgba(11,31,51,.18)}
+.avatarstyles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.avatarstyles button{min-height:52px;border:2px solid #dbe5f0;border-radius:14px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#173a5e;cursor:pointer;padding:8px 4px}
+.avatarstyles button.on{border-color:#0b5fff;background:#eaf1ff;color:#0b1f33}
+.avatarsliders{width:100%;display:grid;gap:8px}
+.avatarsliders label{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;font-size:14.5px;font-weight:700;color:#173a5e}
+.avatarsliders input{width:100%;min-height:48px;accent-color:#0b5fff}
+.avataractions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.avataractions .bigbtn{margin:0;width:100%}
+.avatarpick{display:grid;place-items:center;text-align:center;cursor:pointer;box-sizing:border-box}
+.avatarstatus{font-size:14px;font-weight:700;color:#177245;margin:0;text-align:center;min-height:20px}
+.avatarremove{background:none;border:0;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#b03a2e;cursor:pointer;min-height:48px}
+.avatarremove:disabled{opacity:.4}
+@media(max-width:380px){.avatarroles{gap:6px}.avatarrole{font-size:12.5px;min-height:98px}.avatarrole img{width:46px;height:46px}.avatarstyles{grid-template-columns:1fr}.avataractions{grid-template-columns:1fr}.avatarsliders label{grid-template-columns:78px 1fr}}
 /* OKAPIZO amiga: decir o escribir una frase y sentirse acompanado */
 .companion{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px;margin:0 0 12px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
 .companion-head{display:flex;align-items:center;gap:14px}
@@ -2038,8 +2064,8 @@ function pageMivoz(){
   const T2=mvt();
   let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
-    +'<div class="kidseg"><button data-mvvoice="nina" aria-pressed="'+(S.mivozVoice!=='nino')+'" class="'+(S.mivozVoice!=='nino'?'on':'')+'"><img class="kidimg" src="nina-okapizo.webp" alt="">'+esc(T2.girl)+(S.mivozVoice!=='nino'?' ✓':'')+'</button>'
-    +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'"><img class="kidimg" src="nino-okapizo.webp" alt="">'+esc(T2.boy)+(S.mivozVoice==='nino'?' ✓':'')+'</button></div>'
+    +'<div class="kidseg"><button data-mvvoice="nina" aria-pressed="'+(S.mivozVoice!=='nino')+'" class="'+(S.mivozVoice!=='nino'?'on':'')+'">'+avatarImgHTML('nina','kidimg')+''+esc(T2.girl)+(S.mivozVoice!=='nino'?' ✓':'')+'</button>'
+    +'<button data-mvvoice="nino" aria-pressed="'+(S.mivozVoice==='nino')+'" class="'+(S.mivozVoice==='nino'?'on':'')+'">'+avatarImgHTML('nino','kidimg')+''+esc(T2.boy)+(S.mivozVoice==='nino'?' ✓':'')+'</button></div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
     +'<button class="bigbtn gold" id="mivozAgain" style="display:'+(mivozLast?'block':'none')+'">🔁 '+esc(T2.again)+'</button>'
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
@@ -2111,7 +2137,7 @@ function bindMivoz(main){
 /* ================= Páginas ================= */
 
 function parentIcon(kind){
-  return '<img class="parentimg" src="'+(kind==='mother'?'madre-okapizo.webp':'padre-okapizo.webp')+'" alt="" aria-hidden="true" loading="lazy">';
+  return avatarImgHTML(kind==='mother'?'madre':'padre','parentimg');
 }
 /* ===== Iconos ilustrados OKAPIZO: mismo estilo cálido que los avatares ===== */
 function ic(b){return '<span class="picicon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none">'+b+'</svg></span>';}
@@ -2625,8 +2651,8 @@ function regFormHTML(){
     + '<input id="regName" value="'+esc(regName())+'" placeholder="'+esc(q.namePh)+'" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="next">'
     + '<label id="regWhoLabel" style="margin-top:16px">'+esc(q.who)+'</label>'
     + '<div class="regtypes" role="radiogroup" aria-labelledby="regWhoLabel">'
-    + tile('child','<img src="nina-okapizo.webp" alt=""><img src="nino-okapizo.webp" alt="">')
-    + tile('adult','<img src="madre-okapizo.webp" alt=""><img src="padre-okapizo.webp" alt="">')
+    + tile('child',avatarImgHTML('nina','')+avatarImgHTML('nino',''))
+    + tile('adult',avatarImgHTML('madre','')+avatarImgHTML('padre',''))
     + tile('family','<img src="okapizo-avatar-cara.webp" alt="">')
     + '</div>'
     + '<div class="regage"><label for="regAge">'+esc(q.age)+'<small>'+esc(q.ageHint)+'</small></label>'
@@ -2644,11 +2670,12 @@ function registerHTML(){
       + '<img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
       + '<div class="regname"><b>'+esc(q.hello(regName()))+'</b><small>'+REG_SHIELD+esc(regTypeLabel(S.profile.type))+' · '+esc(q.saved)+'</small></div>'
       + '<button type="button" class="regedit" id="regOpenBtn">'+esc(q.edit)+'</button></div>'
-      + greetHTML() + '</section>';
+      + greetHTML() + avatarHTML() + '</section>';
   }
   if(!isRegistered() && S.settings.regDismissed && !regOpen){
     return '<button type="button" class="regmini" id="regOpenBtn"><img src="okapizo-avatar-cara.webp" alt="">'
-      + '<span>'+esc(q.create)+'<small>'+esc(q.miniSub)+'</small></span><span class="chev" aria-hidden="true">›</span></button>';
+      + '<span>'+esc(q.create)+'<small>'+esc(q.miniSub)+'</small></span><span class="chev" aria-hidden="true">›</span></button>'
+      + '<section class="regcard" aria-label="'+esc(avt().title)+'">'+avatarHTML()+'</section>';
   }
   return '<section class="regcard" aria-label="'+esc(q.title)+'">'
     + '<div class="reghead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub)+'</p></div></div>'
@@ -2657,7 +2684,7 @@ function registerHTML(){
         + '<p class="regtrust">'+REG_SHIELD+esc(q.trust)+'</p>'
         + '<button type="button" class="bigbtn" id="regOpenBtn">'+esc(q.create)+'</button>'
         + '<button type="button" class="regremove" id="regSkip" style="color:#5b6b7c">'+esc(q.later)+'</button>')
-    + '</section>';
+    + avatarHTML() + '</section>';
 }
 
 /* ===== Saludo con el nombre, voces de la familia =====
@@ -2699,7 +2726,7 @@ function greetHTML(){
     + '<div class="greetvoices" role="radiogroup" aria-label="'+esc(q.title)+'">'
     + GREET_VOICES.map(x=>'<button type="button" class="greetvoice'+(v===x[0]?' on':'')+'" data-greet-voice="'+x[0]+'" role="radio" aria-checked="'+(v===x[0])+'">'
       + (v===x[0]?'<span class="gcheck" aria-hidden="true">✓</span>':'')
-      + '<img src="'+x[1]+'" alt="">'+esc(q.voices[x[0]])
+      + avatarImgHTML(x[0],'')+esc(q.voices[x[0]])
       + '<span class="gdot" data-greet-dot="'+x[0]+'" aria-hidden="true">'+(greetHas[x[0]]?'●':'')+'</span></button>').join('')
     + '</div>'
     + '<p>'+esc(q.sayThis)+'</p><div class="greetscript">'+esc(q.script(name||'…'))+'</div>'
@@ -2798,11 +2825,253 @@ function armEntryGreeting(){
     document.removeEventListener('keydown',handler,true); };
   const handler=e=>{
     const t=e.target;
-    if(t&&t.closest&&t.closest('.sosbtn,[data-go="sos"],[data-go="mivoz"],[data-go="calma"],#greetBox')){ done(); return; }
+    if(t&&t.closest&&t.closest('.sosbtn,[data-go="sos"],[data-go="mivoz"],[data-go="calma"],#greetBox,#avatarBox')){ done(); return; }
     done(); playGreeting();
   };
   document.addEventListener('pointerdown',handler,true);
   document.addEventListener('keydown',handler,true);
+}
+
+
+/* ===== Avatares propios creados desde fotos, solo en este dispositivo =====
+   La familia elige una foto de madre, padre, nina o nino, la acomoda
+   (zoom y posicion) y elige un acabado limpio de calidad corporativa.
+   Todo el proceso ocurre en el navegador: la foto no se sube a ningun
+   servidor. El avatar guardado vive en IndexedDB, por perfil, y solo
+   entra en el respaldo si la familia decide exportarlo. */
+const AVATAR_T={
+ es:{title:'📷 Avatares de la familia',sub:'Crea el avatar de madre, padre, niña o niño desde vuestra foto. Se procesa y se guarda solo en este dispositivo; nunca se sube a internet.',own:'Foto propia',original:'OKAPIZO',choose:'Elegir foto',save:'Guardar avatar',remove:'Quitar foto y volver al original',zoom:'Acercar',leftRight:'Izquierda ↔ derecha',upDown:'Arriba ↔ abajo',styles:{photo:'Foto',illustrated:'Ilustrado cálido',corporate:'Azul y dorado'},hint:'Elige una foto y acomódala con los controles. Un adulto debe configurar las fotos de los niños.',ready:'Foto lista. Acomódala y guarda tu avatar 💛',saved:'Avatar guardado solo en este dispositivo 💛',removed:'Foto quitada. Volvió el avatar OKAPIZO',bad:'Esa imagen no se pudo abrir. Prueba con otra foto.',tooBig:'Esa foto es demasiado grande. Prueba con otra.',fail:'No se pudo guardar el avatar en este dispositivo.'},
+ en:{title:'📷 Family avatars',sub:'Create the mother, father, girl or boy avatar from your photo. It is processed and stored only on this device; it is never uploaded.',own:'Own photo',original:'OKAPIZO',choose:'Choose photo',save:'Save avatar',remove:'Remove photo and restore original',zoom:'Zoom',leftRight:'Left ↔ right',upDown:'Up ↔ down',styles:{photo:'Photo',illustrated:'Warm illustrated',corporate:'Blue and gold'},hint:'Choose a photo and adjust it with the controls. An adult should set up children’s photos.',ready:'Photo ready. Adjust it and save your avatar 💛',saved:'Avatar saved only on this device 💛',removed:'Photo removed. The OKAPIZO avatar is back',bad:'That image could not be opened. Try another photo.',tooBig:'That photo is too large. Try another one.',fail:'The avatar could not be saved on this device.'},
+ pt:{title:'📷 Avatares da família',sub:'Cria o avatar de mãe, pai, menina ou menino a partir da vossa foto. É processado e guardado só neste dispositivo; nunca é enviado para a internet.',own:'Foto própria',original:'OKAPIZO',choose:'Escolher foto',save:'Guardar avatar',remove:'Remover foto e voltar ao original',zoom:'Aproximar',leftRight:'Esquerda ↔ direita',upDown:'Cima ↔ baixo',styles:{photo:'Foto',illustrated:'Ilustrado caloroso',corporate:'Azul e dourado'},hint:'Escolhe uma foto e ajusta-a com os controlos. Um adulto deve configurar as fotos das crianças.',ready:'Foto pronta. Ajusta-a e guarda o avatar 💛',saved:'Avatar guardado só neste dispositivo 💛',removed:'Foto removida. Voltou o avatar OKAPIZO',bad:'Não foi possível abrir essa imagem. Tenta outra foto.',tooBig:'Essa foto é demasiado grande. Tenta outra.',fail:'Não foi possível guardar o avatar neste dispositivo.'},
+ fr:{title:'📷 Avatars de la famille',sub:'Crée l’avatar de maman, papa, fille ou garçon depuis votre photo. Il est traité et gardé seulement sur cet appareil ; il n’est jamais envoyé sur internet.',own:'Photo propre',original:'OKAPIZO',choose:'Choisir une photo',save:'Enregistrer l’avatar',remove:'Retirer la photo et revenir à l’original',zoom:'Zoomer',leftRight:'Gauche ↔ droite',upDown:'Haut ↔ bas',styles:{photo:'Photo',illustrated:'Illustré chaleureux',corporate:'Bleu et doré'},hint:'Choisis une photo et ajuste-la avec les contrôles. Un adulte doit configurer les photos des enfants.',ready:'Photo prête. Ajuste-la et enregistre ton avatar 💛',saved:'Avatar enregistré seulement sur cet appareil 💛',removed:'Photo retirée. L’avatar OKAPIZO est revenu',bad:'Cette image n’a pas pu s’ouvrir. Essaie une autre photo.',tooBig:'Cette photo est trop grande. Essaie-en une autre.',fail:'L’avatar n’a pas pu être enregistré sur cet appareil.'},
+ it:{title:'📷 Avatar della famiglia',sub:'Crea l’avatar di mamma, papà, bambina o bambino dalla vostra foto. Viene elaborato e salvato solo su questo dispositivo; non viene mai caricato su internet.',own:'Foto propria',original:'OKAPIZO',choose:'Scegli foto',save:'Salva avatar',remove:'Rimuovi foto e torna all’originale',zoom:'Zoom',leftRight:'Sinistra ↔ destra',upDown:'Su ↔ giù',styles:{photo:'Foto',illustrated:'Illustrato caldo',corporate:'Blu e oro'},hint:'Scegli una foto e regolala con i controlli. Un adulto deve configurare le foto dei bambini.',ready:'Foto pronta. Regolala e salva il tuo avatar 💛',saved:'Avatar salvato solo su questo dispositivo 💛',removed:'Foto rimossa. È tornato l’avatar OKAPIZO',bad:'Non è stato possibile aprire quell’immagine. Prova un’altra foto.',tooBig:'Quella foto è troppo grande. Provane un’altra.',fail:'Non è stato possibile salvare l’avatar su questo dispositivo.'}};
+function avt(){ return AVATAR_T[L()]||AVATAR_T.es; }
+const AVATAR_STYLES=['photo','illustrated','corporate'];
+let customAvatarURLs={}, customAvatarHas={};
+let avatarOpen=false, avatarRole='madre', avatarStyle='illustrated';
+let avatarDraft=null, avatarAdjust={zoom:1,x:0,y:0}, avatarDirty=false, avatarLoadToken=0;
+function avatarDefault(role){ const x=GREET_VOICES.find(v=>v[0]===role); return x?x[1]:'okapizo-avatar-cara.webp'; }
+function avatarSrc(role){ return customAvatarURLs[role]||avatarDefault(role); }
+function avatarImgHTML(role,cls){
+  return '<img'+(cls?' class="'+esc(cls)+'"':'')+' src="'+esc(avatarSrc(role))+'" alt="" aria-hidden="true" loading="lazy" data-avatar-role="'+esc(role)+'">';
+}
+function avatarKey(role){ return currentUser+':avatar:'+role; }
+function clearCustomAvatarURLs(){
+  Object.values(customAvatarURLs).forEach(u=>{ try{URL.revokeObjectURL(u);}catch(e){} });
+  customAvatarURLs={}; customAvatarHas={}; avatarDraft=null; avatarDirty=false;
+}
+async function refreshCustomAvatars(renderAfter){
+  const before=GREET_VOICES.map(x=>customAvatarHas[x[0]]?'1':'0').join('');
+  const nextURLs={}, nextHas={};
+  try{
+    for(const x of GREET_VOICES){
+      const blob=await recOp('get',avatarKey(x[0]));
+      if(blob && blob.size){ nextURLs[x[0]]=URL.createObjectURL(blob); nextHas[x[0]]=true; }
+      else nextHas[x[0]]=false;
+    }
+  }catch(e){ GREET_VOICES.forEach(x=>{ nextHas[x[0]]=false; }); }
+  Object.values(customAvatarURLs).forEach(u=>{ try{URL.revokeObjectURL(u);}catch(e){} });
+  customAvatarURLs=nextURLs; customAvatarHas=nextHas;
+  S.settings.customAvatars=Object.assign({},nextHas); save();
+  const after=GREET_VOICES.map(x=>nextHas[x[0]]?'1':'0').join('');
+  if(renderAfter && before!==after) render();
+  return nextHas;
+}
+function avatarCropRect(w,h,zoom,x,y){
+  const z=Math.min(2.5,Math.max(1,+zoom||1));
+  const side=Math.min(w,h)/z;
+  const maxX=Math.max(0,(w-side)/2), maxY=Math.max(0,(h-side)/2);
+  const cx=w/2+Math.min(50,Math.max(-50,+x||0))/50*maxX;
+  const cy=h/2+Math.min(50,Math.max(-50,+y||0))/50*maxY;
+  return {sx:Math.min(w-side,Math.max(0,cx-side/2)),sy:Math.min(h-side,Math.max(0,cy-side/2)),side:side};
+}
+function drawAvatarCanvas(canvas,source,w,h,adjust,style){
+  const size=512, ctx=canvas.getContext('2d'); if(!ctx||!source) return false;
+  canvas.width=size; canvas.height=size;
+  const corporate=style==='corporate', illustrated=style==='illustrated';
+  if(corporate){
+    const g=ctx.createLinearGradient(0,0,size,size);
+    g.addColorStop(0,'#0b3556'); g.addColorStop(1,'#1668dc');
+    ctx.fillStyle=g; ctx.fillRect(0,0,size,size);
+  }else{
+    ctx.fillStyle=illustrated?'#fff1cf':'#fdf3dc'; ctx.fillRect(0,0,size,size);
+  }
+  const inset=corporate?34:0, dest=size-inset*2;
+  const r=avatarCropRect(w,h,adjust.zoom,adjust.x,adjust.y);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(size/2,size/2,dest/2,0,Math.PI*2); ctx.clip();
+  try{ ctx.filter=illustrated?'saturate(1.28) contrast(1.08) brightness(1.05)':(corporate?'saturate(1.12) contrast(1.05) brightness(1.03)':'saturate(1.05) contrast(1.03)'); }catch(e){}
+  if(illustrated){
+    const small=document.createElement('canvas'); small.width=256; small.height=256;
+    const sctx=small.getContext('2d');
+    sctx.drawImage(source,r.sx,r.sy,r.side,r.side,0,0,256,256);
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+    ctx.drawImage(small,0,0,256,256,inset,inset,dest,dest);
+  }else{
+    ctx.drawImage(source,r.sx,r.sy,r.side,r.side,inset,inset,dest,dest);
+  }
+  try{ ctx.filter='none'; }catch(e){}
+  if(illustrated){
+    try{
+      const img=ctx.getImageData(0,0,size,size), d=img.data, levels=7, step=255/(levels-1);
+      for(let i=0;i<d.length;i+=4){
+        d[i]=Math.round(d[i]/step)*step;
+        d[i+1]=Math.round(d[i+1]/step)*step;
+        d[i+2]=Math.round(d[i+2]/step)*step;
+      }
+      ctx.putImageData(img,0,0);
+    }catch(e){}
+    ctx.fillStyle='rgba(255,183,71,.10)'; ctx.fillRect(0,0,size,size);
+  }
+  const vg=ctx.createRadialGradient(size/2,size/2,dest*.34,size/2,size/2,dest*.52);
+  vg.addColorStop(0,'rgba(255,255,255,0)'); vg.addColorStop(1,'rgba(11,31,51,.16)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,size,size);
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(size/2,size/2,dest/2-5,0,Math.PI*2);
+  ctx.lineWidth=10; ctx.strokeStyle='#f5b301'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(size/2,size/2,dest/2-13,0,Math.PI*2);
+  ctx.lineWidth=4; ctx.strokeStyle='rgba(255,255,255,.92)'; ctx.stroke();
+  return true;
+}
+function avatarHTML(){
+  const q=avt(), voices=grt().voices;
+  return '<details class="avatars" id="avatarBox"'+(avatarOpen?' open':'')+'><summary>'+esc(q.title)+'</summary>'
+    + '<p>'+esc(q.sub)+'</p>'
+    + '<div class="avatarroles" role="radiogroup" aria-label="'+esc(q.title)+'">'
+    + GREET_VOICES.map(x=>'<button type="button" class="avatarrole'+(avatarRole===x[0]?' on':'')+'" data-avatar-role-btn="'+x[0]+'" role="radio" aria-checked="'+(avatarRole===x[0])+'">'
+      + (avatarRole===x[0]?'<span class="acheck" aria-hidden="true">✓</span>':'')
+      + avatarImgHTML(x[0],'')+esc(voices[x[0]])
+      + '<small data-avatar-state="'+x[0]+'">'+esc(customAvatarHas[x[0]]?q.own:q.original)+'</small></button>').join('')
+    + '</div>'
+    + '<div class="avataredit">'
+    + '<canvas class="avatarpreview" id="avatarPreview" width="512" height="512" role="img" aria-label="'+esc(voices[avatarRole])+'"></canvas>'
+    + '<div class="avatarstyles" role="radiogroup" aria-label="'+esc(q.title)+'">'
+    + AVATAR_STYLES.map(st=>'<button type="button" data-avatar-style="'+st+'" role="radio" aria-checked="'+(avatarStyle===st)+'" class="'+(avatarStyle===st?'on':'')+'">'+esc(q.styles[st])+'</button>').join('')
+    + '</div>'
+    + '<div class="avatarsliders">'
+    + '<label>'+esc(q.zoom)+'<input type="range" id="avatarZoom" min="100" max="250" step="1" value="'+Math.round(avatarAdjust.zoom*100)+'"></label>'
+    + '<label>'+esc(q.leftRight)+'<input type="range" id="avatarX" min="-50" max="50" step="1" value="'+avatarAdjust.x+'"></label>'
+    + '<label>'+esc(q.upDown)+'<input type="range" id="avatarY" min="-50" max="50" step="1" value="'+avatarAdjust.y+'"></label>'
+    + '</div>'
+    + '<div class="avataractions">'
+    + '<label class="bigbtn soft avatarpick">'+esc(q.choose)+'<input type="file" id="avatarFile" accept="image/*" style="display:none"></label>'
+    + '<button type="button" class="bigbtn" id="avatarSave" disabled>'+esc(q.save)+'</button>'
+    + '</div>'
+    + '<p class="avatarstatus" id="avatarStatus" role="status">'+esc(q.hint)+'</p>'
+    + '<button type="button" class="avatarremove" id="avatarRemove"'+(customAvatarHas[avatarRole]?'':' disabled')+'>'+esc(q.remove)+'</button>'
+    + '</div></details>';
+}
+async function loadAvatarSource(blob,url){
+  if(blob && window.createImageBitmap){
+    try{ const bmp=await createImageBitmap(blob,{imageOrientation:'from-image'}); return {source:bmp,width:bmp.width,height:bmp.height}; }catch(e){}
+    try{ const bmp=await createImageBitmap(blob); return {source:bmp,width:bmp.width,height:bmp.height}; }catch(e){}
+  }
+  const objectUrl=blob?URL.createObjectURL(blob):url;
+  try{
+    const img=new Image();
+    await new Promise((resolve,reject)=>{ img.onload=resolve; img.onerror=reject; img.src=objectUrl; });
+    if(img.decode){ try{ await img.decode(); }catch(e){} }
+    return {source:img,width:img.naturalWidth,height:img.naturalHeight,url:blob?objectUrl:''};
+  }catch(e){ if(blob)URL.revokeObjectURL(objectUrl); throw e; }
+}
+function setAvatarStatus(msg){ const el=document.getElementById('avatarStatus'); if(el)el.textContent=msg; }
+function updateAvatarSave(){
+  const b=document.getElementById('avatarSave');
+  if(b)b.disabled=!(avatarDraft && avatarDirty);
+  const rm=document.getElementById('avatarRemove');
+  if(rm)rm.disabled=!customAvatarHas[avatarRole];
+}
+function drawAvatarPreview(){
+  const canvas=document.getElementById('avatarPreview');
+  if(canvas&&avatarDraft)drawAvatarCanvas(canvas,avatarDraft.source,avatarDraft.width,avatarDraft.height,avatarAdjust,avatarStyle);
+  updateAvatarSave();
+}
+async function loadCurrentAvatarDraft(){
+  const token=++avatarLoadToken, role=avatarRole;
+  avatarDraft=null; avatarDirty=false; avatarAdjust={zoom:1,x:0,y:0};
+  ['avatarZoom','avatarX','avatarY'].forEach((id,i)=>{ const el=document.getElementById(id); if(el)el.value=i===0?'100':'0'; });
+  updateAvatarSave();
+  try{
+    let loaded;
+    if(customAvatarHas[role]){
+      const blob=await recOp('get',avatarKey(role));
+      loaded=await loadAvatarSource(blob,'');
+      loaded.kind='custom';
+    }else{
+      loaded=await loadAvatarSource(null,avatarDefault(role));
+      loaded.kind='default';
+    }
+    if(token!==avatarLoadToken||role!==avatarRole)return;
+    avatarDraft=loaded; drawAvatarPreview();
+  }catch(e){ if(token===avatarLoadToken)setAvatarStatus(avt().bad); }
+}
+function bindAvatars(main){
+  const box=document.getElementById('avatarBox'); if(!box)return;
+  box.addEventListener('toggle',()=>{ avatarOpen=box.open; if(box.open&&!avatarDraft)loadCurrentAvatarDraft(); });
+  main.querySelectorAll('[data-avatar-role-btn]').forEach(b=>b.addEventListener('click',()=>{
+    avatarRole=b.dataset.avatarRoleBtn; avatarOpen=true;
+    main.querySelectorAll('[data-avatar-role-btn]').forEach(x=>{
+      const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on);
+      const old=x.querySelector('.acheck'); if(old)old.remove();
+      if(on){ const c=document.createElement('span'); c.className='acheck'; c.setAttribute('aria-hidden','true'); c.textContent='✓'; x.prepend(c); }
+    });
+    const canvas=document.getElementById('avatarPreview'); if(canvas)canvas.setAttribute('aria-label',grt().voices[avatarRole]);
+    setAvatarStatus(avt().hint); loadCurrentAvatarDraft();
+  }));
+  main.querySelectorAll('[data-avatar-style]').forEach(b=>b.addEventListener('click',()=>{
+    avatarStyle=b.dataset.avatarStyle;
+    main.querySelectorAll('[data-avatar-style]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); });
+    if(avatarDraft&&(avatarDraft.kind==='file'||avatarDraft.kind==='custom'))avatarDirty=true;
+    drawAvatarPreview();
+  }));
+  const slider=(id,key,scale)=>{ const el=document.getElementById(id); if(!el)return;
+    el.addEventListener('input',()=>{ avatarAdjust[key]=+el.value/scale;
+      if(avatarDraft&&(avatarDraft.kind==='file'||avatarDraft.kind==='custom'))avatarDirty=true;
+      drawAvatarPreview(); }); };
+  slider('avatarZoom','zoom',100); slider('avatarX','x',1); slider('avatarY','y',1);
+  const file=document.getElementById('avatarFile');
+  if(file)file.addEventListener('change',async()=>{
+    const f=file.files&&file.files[0]; file.value=''; if(!f)return;
+    if(f.type&&!f.type.startsWith('image/')){ setAvatarStatus(avt().bad); return; }
+    if(f.size>20*1024*1024){ setAvatarStatus(avt().tooBig); return; }
+    const token=++avatarLoadToken;
+    try{
+      const loaded=await loadAvatarSource(f,''); loaded.kind='file';
+      if(token!==avatarLoadToken)return;
+      avatarDraft=loaded; avatarAdjust={zoom:1,x:0,y:0}; avatarDirty=true;
+      ['avatarZoom','avatarX','avatarY'].forEach((id,i)=>{ const el=document.getElementById(id); if(el)el.value=i===0?'100':'0'; });
+      drawAvatarPreview(); setAvatarStatus(avt().ready);
+    }catch(e){ setAvatarStatus(avt().bad); }
+  });
+  const saveBtn=document.getElementById('avatarSave');
+  if(saveBtn)saveBtn.addEventListener('click',async()=>{
+    if(!avatarDraft||!avatarDirty)return;
+    saveBtn.disabled=true;
+    try{
+      const canvas=document.createElement('canvas');
+      if(!drawAvatarCanvas(canvas,avatarDraft.source,avatarDraft.width,avatarDraft.height,avatarAdjust,avatarStyle))throw new Error('draw');
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.9));
+      const finalBlob=blob&&blob.size?blob:await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
+      if(!finalBlob||!finalBlob.size)throw new Error('blob');
+      await recOp('put',avatarKey(avatarRole),finalBlob);
+      if(customAvatarURLs[avatarRole])URL.revokeObjectURL(customAvatarURLs[avatarRole]);
+      customAvatarURLs[avatarRole]=URL.createObjectURL(finalBlob);
+      customAvatarHas[avatarRole]=true;
+      S.settings.customAvatars=Object.assign({},customAvatarHas); save();
+      avatarOpen=true; toast(avt().saved); render();
+      setTimeout(()=>{ const bx=document.getElementById('avatarBox'); if(bx)bx.scrollIntoView({block:'center'}); },40);
+    }catch(e){ setAvatarStatus(avt().fail); updateAvatarSave(); }
+  });
+  const removeBtn=document.getElementById('avatarRemove');
+  if(removeBtn)removeBtn.addEventListener('click',async()=>{
+    try{ await recOp('del',avatarKey(avatarRole)); }catch(e){}
+    if(customAvatarURLs[avatarRole])URL.revokeObjectURL(customAvatarURLs[avatarRole]);
+    delete customAvatarURLs[avatarRole]; customAvatarHas[avatarRole]=false;
+    S.settings.customAvatars=Object.assign({},customAvatarHas); save();
+    avatarOpen=true; toast(avt().removed); render();
+    setTimeout(()=>{ const bx=document.getElementById('avatarBox'); if(bx)bx.scrollIntoView({block:'center'}); },40);
+  });
+  if(avatarOpen)loadCurrentAvatarDraft();
 }
 
 /* ===== OKAPIZO amiga: decir o escribir una frase =====
@@ -3192,7 +3461,7 @@ if('serviceWorker' in navigator){
 function pageInicio(){
   const greetName = S.profile.childName || S.profile.name;
   const h=ht();
-  const voiceIcon='<span class="mivozfaces" aria-hidden="true"><img src="nina-okapizo.webp" alt=""><img src="nino-okapizo.webp" alt=""></span>';
+  const voiceIcon='<span class="mivozfaces" aria-hidden="true">'+avatarImgHTML('nina','')+avatarImgHTML('nino','')+'</span>';
   const calmIcon='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="rgba(255,255,255,.92)"/><path d="M32 50S14 38.5 14 26.5A10 10 0 0 1 32 20a10 10 0 0 1 18 6.5C50 38.5 32 50 32 50z" fill="#2e9e6b"/><path d="M21 26c1.6-3.4 6-4.6 9-2.6" stroke="#bfe8cf" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M24 34h5l2.4-4.4 3.4 7 2.4-2.6H42" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
   return '<section class="page on page-inicio">'
     + '<div class="hero">' + avatarHTML()
@@ -4678,7 +4947,7 @@ function importBackup(file){
             await recOp('put',key,new Blob([buf],{type:rec.type||'audio/webm'})); }catch(e){}
         }
       }
-      toast(acct().imported); render();
+      clearCustomAvatarURLs(); toast(acct().imported); render(); refreshCustomAvatars(true);
     }catch(e){ toast(acct().bad); }
   };
   r.readAsText(file);
@@ -4789,6 +5058,7 @@ function privacyHTML(){
     + 'No se envían a ningún servidor y puedes borrarlos cuando quieras. '
     + 'Solo si tocas «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto; la frase no se guarda en la app y siempre puedes escribirla.</p>'
     + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>'
+    + '<p>Avatares desde fotos: si la familia elige una foto de madre, padre, niña o niño, la app la acomoda y crea el avatar solo en este dispositivo. La foto no se sube a ningún servidor, no se comparte y puedes quitarla cuando quieras en «Avatares de la familia». Solo entrará en un respaldo si tú decides exportarlo.</p>'
     + '<p>OKAPIZO aprende contigo solo en este dispositivo: guarda conteos de páginas que visitas, temas de tus frases (nunca la frase), voz y música que eliges, para sugerirte lo que más te gusta. Nada sale del dispositivo, no aprende de SOS, dolor ni ayuda, y puedes pausarlo o borrar lo aprendido en Inicio.</p>';
 }
 
@@ -4961,6 +5231,7 @@ function bindPage(main){
   on('regOpenBtn','click', openRegister);
   on('regSkip','click', ()=>{ S.settings.regDismissed=true; save(); render(); });
   bindGreet(main);
+  bindAvatars(main);
   bindCompanion(main);
   on('regCancel','click', ()=>{ regOpen=false; render(); });
   main.querySelectorAll('[data-regtype]').forEach(b=>b.addEventListener('click', ()=>{
@@ -5400,15 +5671,15 @@ function bindPage(main){
     const inp = document.getElementById('newUser');
     const sel = document.getElementById('userSelect');
     const u = (inp && inp.value.trim()) || (sel && sel.value) || 'familia';
-    save();
+    save(); clearCustomAvatarURLs();
     currentUser = u; rememberUser(u); S = loadState(u);
     builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; evalStep=0; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
-    render(); toast(t('currentUser')+': '+u);
+    render(); refreshCustomAvatars(true); toast(t('currentUser')+': '+u);
   });
   on('deleteData','click', async()=>{
     try{ const keys=await recOp('keys');
       for(const key of keys){ if(String(key).startsWith(currentUser+':')) await recOp('del',key); } }catch(e){}
-    store.del('okapizo:user:'+currentUser);
+    store.del('okapizo:user:'+currentUser); clearCustomAvatarURLs();
     S = defaultState(); save();
     builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; evalStep=0; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     toast(t('deleted')); render();
@@ -5723,6 +5994,7 @@ rememberUser(currentUser);
   try{ history.replaceState({okapizoPage:'inicio',stack:['inicio']},'','#inicio');
        if(page!=='inicio') history.pushState({okapizoPage:page,stack:navStack.slice()},'','#'+page); }catch(e){}
   render();
+  refreshCustomAvatars(true);
   armEntryGreeting();
   try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) setTimeout(()=>{ const st=document.getElementById('sensStart'),el=st||document.getElementById('sensoryCard'); if(el)el.scrollIntoView({block:'center'}); },120); }catch(e){}
 })();
