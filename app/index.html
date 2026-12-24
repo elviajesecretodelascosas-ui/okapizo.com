@@ -1425,6 +1425,34 @@ button:active{transform:scale(.98)}
 .greetstatus{font-size:14px;font-weight:600;color:#177245;margin:10px 0 0}
 .greettoggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;font-weight:600;color:#0b1f33;min-height:48px;cursor:pointer}
 .greettoggle input{width:26px;height:26px;accent-color:#0b5fff}
+/* OKAPIZO amiga: decir o escribir una frase y sentirse acompanado */
+.companion{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:18px;margin:0 0 12px;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.05)}
+.companion-head{display:flex;align-items:center;gap:14px}
+.companion-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #f5b301;flex:0 0 56px}
+.companion-head h3{margin:0;font-size:20px;line-height:1.2;color:#0b1f33}
+.companion-head p{margin:3px 0 0;font-size:15px;line-height:1.45;color:#5b6b7c}
+.companion label{display:block;font-size:16px;font-weight:700;color:#0b1f33;margin:16px 0 8px}
+.companion textarea{width:100%;box-sizing:border-box;min-height:86px;font:inherit;font-size:18px;line-height:1.45;padding:14px;border:2px solid #dbe5f0;border-radius:16px;color:#0b1f33;background:#fbfdff;resize:vertical}
+.companion textarea:focus{border-color:#0b5fff;outline:3px solid rgba(11,95,255,.18)}
+.companion-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.companion-examples button{min-height:48px;border:1px solid #dbe5f0;background:#f6f9ff;border-radius:999px;padding:9px 14px;font:inherit;font-size:14.5px;font-weight:700;color:#173a5e;cursor:pointer}
+.companion-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.companion-actions .bigbtn{margin:0;width:100%}
+.companion-actions .mic{background:#fff7df;border:2px solid #f0c75e;color:#0b1f33}
+.companion-actions .mic.listening{background:#0b5fff;border-color:#0b5fff;color:#fff}
+.companion-note{font-size:13.5px;line-height:1.45;color:#5b6b7c;margin:10px 0 0}
+.companion-status{font-size:14.5px;font-weight:700;color:#177245;margin:10px 0 0;min-height:20px}
+.companion-answer{margin-top:16px;background:#fdf6e0;border:1px solid #f0dfae;border-radius:18px;padding:16px}
+.companion-answer .who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:#8a6414;text-transform:uppercase;letter-spacing:.04em}
+.companion-answer .who img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #f5b301}
+.companion-answer .said{font-size:15px;color:#5b6b7c;margin:12px 0 0;overflow-wrap:break-word}
+.companion-answer .reply{font-size:19px;line-height:1.5;font-weight:650;color:#0b1f33;margin:8px 0 0;overflow-wrap:break-word}
+.companion-answer .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.companion-answer .row button{min-height:52px;border-radius:14px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:9px}
+.companion-listen{background:#0b5fff;border:2px solid #0b5fff;color:#fff}
+.companion-next{background:#fff;border:2px solid #0b5fff;color:#0b5fff}
+.companion-clear{background:none;border:0;width:100%;margin-top:6px;padding:10px;font:inherit;font-size:14.5px;font-weight:700;color:#5b6b7c;cursor:pointer;min-height:48px}
+@media(max-width:380px){.companion-actions,.companion-answer .row{grid-template-columns:1fr}.companion-answer .reply{font-size:18px}}
 </style>
 <script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var q=new URLSearchParams(location.search).get('lang');if(ok.includes(q)){document.documentElement.lang=q;var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;try{var st=JSON.parse(localStorage.getItem(k)||'{}');st.settings=st.settings||{};st.settings.lang=q;localStorage.setItem(k,JSON.stringify(st));}catch(e){}}}catch(e){}})();</script></head>
 <body>
@@ -1491,7 +1519,7 @@ function audiobookSrc(){ return S.settings.voice==='father' ? AUDIOBOOK_FATHER[L
 const T = {
 es:{brandSub:'Familia TEA',calm:'Calma',sections:'Secciones',language:'Idioma',more:'Más',legal:'Aviso legal y créditos',kidMode:'Modo niño',parentMode:'Modo padres',
 nav:{inicio:'Inicio',hablar:'Hablar',calma:'Calma',rutinas:'Rutinas',aprender:'Aprender',padres:'Padres'},
-hello:'¡Hola, familia bonita!',helloName:n=>'¡Hola, '+n+'! Soy OKAPIZO, estoy aquí contigo.',tapMe:'Tócame, cariño… te saludo 💛',homeSub:'Sabemos que hay días difíciles. Estamos contigo, paso a paso, sin juzgar y sin prisa.',phraseSub:'Nueva frase cada 12 horas, con amor para padres y niños.',
+hello:'¡Hola, familia bonita!',helloName:n=>'¡Hola, '+n+'! ¡Hola, familia bonita! ¿Qué quieres hacer hoy?',tapMe:'Tócame, cariño… te saludo 💛',homeSub:'Sabemos que hay días difíciles. Estamos contigo, paso a paso, sin juzgar y sin prisa.',phraseSub:'Nueva frase cada 12 horas, con amor para padres y niños.',
 phraseOfDay:'Frase del día',listenPhrase:'🔊 Escuchar la frase',whoTalks:'¿Quién te habla?',motherVoice:'Voz de madre',fatherVoice:'Voz de padre',
 calmNow:'🌿 Calma ahora',talk:'💬 Hablar',myDay:'☀️ Mi día',learn:'📚 Aprender',parents:'👨‍👩‍👧 Padres',
 talkTitle:'Hablar con OKAPIZO',talkSub:'Toca un pictograma y yo lo digo por ti.',sayPhrase:'🔊 Decir la frase',clear:'Borrar',favorites:'⭐ Mis favoritos',addFav:'Guardar en favoritos',
@@ -1513,7 +1541,7 @@ legalTitle:'Aviso legal, privacidad y créditos',install:'Instalar la app en el 
 saved:'Guardado 💛',routineDone:'¡Muy bien! Paso hecho ⭐',allDone:'¡Día completado! Estoy orgulloso de ti 💛'},
 en:{brandSub:'ASD Family',calm:'Calm',sections:'Sections',language:'Language',more:'More',legal:'Legal notice & credits',kidMode:'Kid mode',parentMode:'Parent mode',
 nav:{inicio:'Home',hablar:'Talk',calma:'Calm',rutinas:'Routines',aprender:'Learn',padres:'Parents'},
-hello:'Hello, beautiful family!',helloName:n=>'Hello, '+n+'! I am OKAPIZO, I am here with you.',tapMe:'Touch me, dear… I will greet you 💛',homeSub:'We know there are hard days. We are with you, step by step, without judging and without rushing.',phraseSub:'A new phrase every 12 hours, with love for parents and children.',
+hello:'Hello, beautiful family!',helloName:n=>'Hello, '+n+'! Hello, beautiful family! What would you like to do today?',tapMe:'Touch me, dear… I will greet you 💛',homeSub:'We know there are hard days. We are with you, step by step, without judging and without rushing.',phraseSub:'A new phrase every 12 hours, with love for parents and children.',
 phraseOfDay:'Phrase of the day',listenPhrase:'🔊 Listen to the phrase',whoTalks:'Who talks to you?',motherVoice:'Mother voice',fatherVoice:'Father voice',
 calmNow:'🌿 Calm now',talk:'💬 Talk',myDay:'☀️ My day',learn:'📚 Learn',parents:'👨‍👩‍👧 Parents',
 talkTitle:'Talk with OKAPIZO',talkSub:'Touch a pictogram and I will say it for you.',sayPhrase:'🔊 Say the phrase',clear:'Clear',favorites:'⭐ My favorites',addFav:'Save to favorites',
@@ -1535,7 +1563,7 @@ legalTitle:'Legal notice, privacy & credits',install:'Install the app on your ph
 saved:'Saved 💛',routineDone:'Great! Step done ⭐',allDone:'Day completed! I am proud of you 💛'},
 pt:{brandSub:'Família TEA',calm:'Calma',sections:'Secções',language:'Idioma',more:'Mais',legal:'Aviso legal e créditos',kidMode:'Modo criança',parentMode:'Modo pais',
 nav:{inicio:'Início',hablar:'Falar',calma:'Calma',rutinas:'Rotinas',aprender:'Aprender',padres:'Pais'},
-hello:'Olá, família bonita!',helloName:n=>'Olá, '+n+'! Sou o OKAPIZO, estou aqui contigo.',tapMe:'Toca-me, querido… eu saúdo-te 💛',homeSub:'Sabemos que há dias difíceis. Estamos contigo, passo a passo, sem julgar e sem pressa.',phraseSub:'Nova frase a cada 12 horas, com amor para pais e crianças.',
+hello:'Olá, família bonita!',helloName:n=>'Olá, '+n+'! Olá, família bonita! O que queres fazer hoje?',tapMe:'Toca-me, querido… eu saúdo-te 💛',homeSub:'Sabemos que há dias difíceis. Estamos contigo, passo a passo, sem julgar e sem pressa.',phraseSub:'Nova frase a cada 12 horas, com amor para pais e crianças.',
 phraseOfDay:'Frase do dia',listenPhrase:'🔊 Ouvir a frase',whoTalks:'Quem fala contigo?',motherVoice:'Voz de mãe',fatherVoice:'Voz de pai',
 calmNow:'🌿 Calma agora',talk:'💬 Falar',myDay:'☀️ O meu dia',learn:'📚 Aprender',parents:'👨‍👩‍👧 Pais',
 talkTitle:'Falar com o OKAPIZO',talkSub:'Toca num pictograma e eu digo por ti.',sayPhrase:'🔊 Dizer a frase',clear:'Apagar',favorites:'⭐ Os meus favoritos',addFav:'Guardar nos favoritos',
@@ -1557,7 +1585,7 @@ legalTitle:'Aviso legal, privacidade e créditos',install:'Instalar a app no tel
 saved:'Guardado 💛',routineDone:'Muito bem! Passo feito ⭐',allDone:'Dia completo! Estou orgulhoso de ti 💛'},
 fr:{brandSub:'Famille TSA',calm:'Calme',sections:'Sections',language:'Langue',more:'Plus',legal:'Mentions légales et crédits',kidMode:'Mode enfant',parentMode:'Mode parents',
 nav:{inicio:'Accueil',hablar:'Parler',calma:'Calme',rutinas:'Routines',aprender:'Apprendre',padres:'Parents'},
-hello:'Bonjour, belle famille !',helloName:n=>'Bonjour, '+n+' ! Je suis OKAPIZO, je suis là avec toi.',tapMe:'Touche-moi, mon cœur… je te salue 💛',homeSub:'Nous savons qu’il y a des jours difficiles. Nous sommes avec toi, pas à pas, sans juger et sans presse.',phraseSub:'Nouvelle phrase toutes les 12 heures, avec amour pour les parents et les enfants.',
+hello:'Bonjour, belle famille !',helloName:n=>'Bonjour, '+n+' ! Bonjour, belle famille ! Que veux-tu faire aujourd’hui ?',tapMe:'Touche-moi, mon cœur… je te salue 💛',homeSub:'Nous savons qu’il y a des jours difficiles. Nous sommes avec toi, pas à pas, sans juger et sans presse.',phraseSub:'Nouvelle phrase toutes les 12 heures, avec amour pour les parents et les enfants.',
 phraseOfDay:'Phrase du jour',listenPhrase:'🔊 Écouter la phrase',whoTalks:'Qui te parle ?',motherVoice:'Voix de maman',fatherVoice:'Voix de papa',
 calmNow:'🌿 Calme maintenant',talk:'💬 Parler',myDay:'☀️ Ma journée',learn:'📚 Apprendre',parents:'👨‍👩‍👧 Parents',
 talkTitle:'Parler avec OKAPIZO',talkSub:'Touche un pictogramme et je le dis pour toi.',sayPhrase:'🔊 Dire la phrase',clear:'Effacer',favorites:'⭐ Mes favoris',addFav:'Garder en favori',
@@ -1579,7 +1607,7 @@ legalTitle:'Mentions légales, confidentialité et crédits',install:'Installer 
 saved:'Gardé 💛',routineDone:'Bravo ! Étape faite ⭐',allDone:'Journée terminée ! Je suis fier de toi 💛'},
 it:{brandSub:'Famiglia TEA',calm:'Calma',sections:'Sezioni',language:'Lingua',more:'Altro',legal:'Avviso legale e crediti',kidMode:'Modo bambino',parentMode:'Modo genitori',
 nav:{inicio:'Inizio',hablar:'Parlare',calma:'Calma',rutinas:'Routine',aprender:'Imparare',padres:'Genitori'},
-hello:'Ciao, bella famiglia!',helloName:n=>'Ciao, '+n+'! Sono OKAPIZO, sono qui con te.',tapMe:'Toccami, caro… ti saluto 💛',homeSub:'Sappiamo che ci sono giorni difficili. Siamo con te, passo dopo passo, senza giudicare e senza fretta.',phraseSub:'Nuova frase ogni 12 ore, con amore per genitori e bambini.',
+hello:'Ciao, bella famiglia!',helloName:n=>'Ciao, '+n+'! Ciao, bella famiglia! Cosa vuoi fare oggi?',tapMe:'Toccami, caro… ti saluto 💛',homeSub:'Sappiamo che ci sono giorni difficili. Siamo con te, passo dopo passo, senza giudicare e senza fretta.',phraseSub:'Nuova frase ogni 12 ore, con amore per genitori e bambini.',
 phraseOfDay:'Frase del giorno',listenPhrase:'🔊 Ascolta la frase',whoTalks:'Chi ti parla?',motherVoice:'Voce di mamma',fatherVoice:'Voce di papà',
 calmNow:'🌿 Calma ora',talk:'💬 Parlare',myDay:'☀️ La mia giornata',learn:'📚 Imparare',parents:'👨‍👩‍👧 Genitori',
 talkTitle:'Parlare con OKAPIZO',talkSub:'Tocca un pittogramma e lo dico per te.',sayPhrase:'🔊 Di’ la frase',clear:'Cancella',favorites:'⭐ I miei preferiti',addFav:'Salva nei preferiti',
@@ -2614,11 +2642,11 @@ function registerHTML(){
    dispositivo (IndexedDB, como las historias) y suena al entrar.
    Sin grabacion suena el saludo calido pregrabado de esa voz. */
 const GREET_T={
- es:{title:'💛 Saludo con tu nombre',sub:'Madre, padre, niña o niño graban el saludo diciendo tu nombre. Al entrar, OKAPIZO te saludará con esa voz, con cariño. Solo en este dispositivo.',script:n=>'«¡Hola, '+n+'! ¡Hola, familia bonita! Qué alegría verte. Estoy aquí contigo, con mucho cariño.»',sayThis:'Lee esto con calma y amor:',voices:{madre:'Madre',padre:'Padre',nina:'Niña',nino:'Niño'},record:'🎙️ Grabar saludo',stop:'⏹️ Parar',play:'▶️ Escuchar',del:'🗑️ Borrar',listenNow:'🔊 Escuchar saludo ahora',on:'Saludarme al entrar',has:'Grabado 💛 Esta voz dirá tu nombre.',none:'Aún sin grabar: sonará el saludo cálido de esta voz.',recording:'Grabando… di el nombre con amor 💛',saved:'Saludo guardado 💛',deleted:'Saludo borrado',micError:'No se pudo usar el micrófono. Revisa el permiso y prueba otra vez.',stale:'El nombre cambió: graba de nuevo para que diga el nombre nuevo.'},
- en:{title:'💛 Greeting with your name',sub:'Mother, father, girl or boy record the greeting saying your name. When you open the app, OKAPIZO will greet you with that voice, with love. Only on this device.',script:n=>'“Hello, '+n+'! Hello, beautiful family! I am so happy to see you. I am here with you, with lots of love.”',sayThis:'Read this calmly, with love:',voices:{madre:'Mother',padre:'Father',nina:'Girl',nino:'Boy'},record:'🎙️ Record greeting',stop:'⏹️ Stop',play:'▶️ Listen',del:'🗑️ Delete',listenNow:'🔊 Hear greeting now',on:'Greet me when I open the app',has:'Recorded 💛 This voice will say your name.',none:'Not recorded yet: the warm greeting of this voice will play.',recording:'Recording… say the name with love 💛',saved:'Greeting saved 💛',deleted:'Greeting deleted',micError:'The microphone could not be used. Check permission and try again.',stale:'The name changed: record again so it says the new name.'},
- pt:{title:'💛 Saudação com o teu nome',sub:'Mãe, pai, menina ou menino gravam a saudação a dizer o teu nome. Ao entrar, o OKAPIZO saúda-te com essa voz, com carinho. Só neste dispositivo.',script:n=>'«Olá, '+n+'! Olá, família bonita! Que alegria ver-te. Estou aqui contigo, com muito carinho.»',sayThis:'Lê isto com calma e amor:',voices:{madre:'Mãe',padre:'Pai',nina:'Menina',nino:'Menino'},record:'🎙️ Gravar saudação',stop:'⏹️ Parar',play:'▶️ Ouvir',del:'🗑️ Apagar',listenNow:'🔊 Ouvir saudação agora',on:'Saudar-me ao entrar',has:'Gravado 💛 Esta voz dirá o teu nome.',none:'Ainda sem gravar: tocará a saudação calorosa desta voz.',recording:'A gravar… diz o nome com amor 💛',saved:'Saudação guardada 💛',deleted:'Saudação apagada',micError:'Não foi possível usar o microfone. Verifica a permissão e tenta outra vez.',stale:'O nome mudou: grava de novo para dizer o nome novo.'},
- fr:{title:'💛 Salut avec ton prénom',sub:'Maman, papa, fille ou garçon enregistrent le salut en disant ton prénom. À l’ouverture, OKAPIZO te saluera avec cette voix, avec tendresse. Seulement sur cet appareil.',script:n=>'« Bonjour, '+n+' ! Bonjour, belle famille ! Je suis si heureux de te voir. Je suis là avec toi, avec beaucoup d’amour. »',sayThis:'Lis ceci au calme, avec amour :',voices:{madre:'Maman',padre:'Papa',nina:'Fille',nino:'Garçon'},record:'🎙️ Enregistrer le salut',stop:'⏹️ Arrêter',play:'▶️ Écouter',del:'🗑️ Effacer',listenNow:'🔊 Écouter le salut',on:'Me saluer à l’ouverture',has:'Enregistré 💛 Cette voix dira ton prénom.',none:'Pas encore enregistré : le salut chaleureux de cette voix jouera.',recording:'Enregistrement… dis le prénom avec amour 💛',saved:'Salut enregistré 💛',deleted:'Salut effacé',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation et réessaie.',stale:'Le prénom a changé : enregistre à nouveau.'},
- it:{title:'💛 Saluto con il tuo nome',sub:'Mamma, papà, bambina o bambino registrano il saluto dicendo il tuo nome. All’apertura, OKAPIZO ti saluterà con quella voce, con affetto. Solo su questo dispositivo.',script:n=>'«Ciao, '+n+'! Ciao, bella famiglia! Che gioia vederti. Sono qui con te, con tanto affetto.»',sayThis:'Leggi questo con calma e amore:',voices:{madre:'Mamma',padre:'Papà',nina:'Bambina',nino:'Bambino'},record:'🎙️ Registra il saluto',stop:'⏹️ Ferma',play:'▶️ Ascolta',del:'🗑️ Cancella',listenNow:'🔊 Ascolta il saluto ora',on:'Salutami all’apertura',has:'Registrato 💛 Questa voce dirà il tuo nome.',none:'Non ancora registrato: suonerà il saluto caloroso di questa voce.',recording:'Registrazione… di’ il nome con amore 💛',saved:'Saluto salvato 💛',deleted:'Saluto cancellato',micError:'Non è stato possibile usare il microfono. Controlla il permesso e riprova.',stale:'Il nome è cambiato: registra di nuovo.'}};
+ es:{title:'💛 Saludo con tu nombre',sub:'Madre, padre, niña o niño graban el saludo diciendo tu nombre. Al entrar, OKAPIZO te saludará con esa voz, con cariño. Solo en este dispositivo.',script:n=>'«¡Hola, '+n+'! ¡Hola, familia bonita! ¿Qué quieres hacer hoy? Qué alegría verte. Estoy aquí contigo, con mucho cariño.»',sayThis:'Lee esto con calma y amor:',voices:{madre:'Madre',padre:'Padre',nina:'Niña',nino:'Niño'},record:'🎙️ Grabar saludo',stop:'⏹️ Parar',play:'▶️ Escuchar',del:'🗑️ Borrar',listenNow:'🔊 Escuchar saludo ahora',on:'Saludarme al entrar',has:'Grabado 💛 Esta voz dirá tu nombre.',none:'Aún sin grabar: sonará el saludo cálido de esta voz.',recording:'Grabando… di el nombre con amor 💛',saved:'Saludo guardado 💛',deleted:'Saludo borrado',micError:'No se pudo usar el micrófono. Revisa el permiso y prueba otra vez.',stale:'El nombre cambió: graba de nuevo para que diga el nombre nuevo.'},
+ en:{title:'💛 Greeting with your name',sub:'Mother, father, girl or boy record the greeting saying your name. When you open the app, OKAPIZO will greet you with that voice, with love. Only on this device.',script:n=>'“Hello, '+n+'! Hello, beautiful family! What would you like to do today? I am so happy to see you. I am here with you, with lots of love.”',sayThis:'Read this calmly, with love:',voices:{madre:'Mother',padre:'Father',nina:'Girl',nino:'Boy'},record:'🎙️ Record greeting',stop:'⏹️ Stop',play:'▶️ Listen',del:'🗑️ Delete',listenNow:'🔊 Hear greeting now',on:'Greet me when I open the app',has:'Recorded 💛 This voice will say your name.',none:'Not recorded yet: the warm greeting of this voice will play.',recording:'Recording… say the name with love 💛',saved:'Greeting saved 💛',deleted:'Greeting deleted',micError:'The microphone could not be used. Check permission and try again.',stale:'The name changed: record again so it says the new name.'},
+ pt:{title:'💛 Saudação com o teu nome',sub:'Mãe, pai, menina ou menino gravam a saudação a dizer o teu nome. Ao entrar, o OKAPIZO saúda-te com essa voz, com carinho. Só neste dispositivo.',script:n=>'«Olá, '+n+'! Olá, família bonita! O que queres fazer hoje? Que alegria ver-te. Estou aqui contigo, com muito carinho.»',sayThis:'Lê isto com calma e amor:',voices:{madre:'Mãe',padre:'Pai',nina:'Menina',nino:'Menino'},record:'🎙️ Gravar saudação',stop:'⏹️ Parar',play:'▶️ Ouvir',del:'🗑️ Apagar',listenNow:'🔊 Ouvir saudação agora',on:'Saudar-me ao entrar',has:'Gravado 💛 Esta voz dirá o teu nome.',none:'Ainda sem gravar: tocará a saudação calorosa desta voz.',recording:'A gravar… diz o nome com amor 💛',saved:'Saudação guardada 💛',deleted:'Saudação apagada',micError:'Não foi possível usar o microfone. Verifica a permissão e tenta outra vez.',stale:'O nome mudou: grava de novo para dizer o nome novo.'},
+ fr:{title:'💛 Salut avec ton prénom',sub:'Maman, papa, fille ou garçon enregistrent le salut en disant ton prénom. À l’ouverture, OKAPIZO te saluera avec cette voix, avec tendresse. Seulement sur cet appareil.',script:n=>'« Bonjour, '+n+' ! Bonjour, belle famille ! Que veux-tu faire aujourd’hui ? Je suis si heureux de te voir. Je suis là avec toi, avec beaucoup d’amour. »',sayThis:'Lis ceci au calme, avec amour :',voices:{madre:'Maman',padre:'Papa',nina:'Fille',nino:'Garçon'},record:'🎙️ Enregistrer le salut',stop:'⏹️ Arrêter',play:'▶️ Écouter',del:'🗑️ Effacer',listenNow:'🔊 Écouter le salut',on:'Me saluer à l’ouverture',has:'Enregistré 💛 Cette voix dira ton prénom.',none:'Pas encore enregistré : le salut chaleureux de cette voix jouera.',recording:'Enregistrement… dis le prénom avec amour 💛',saved:'Salut enregistré 💛',deleted:'Salut effacé',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation et réessaie.',stale:'Le prénom a changé : enregistre à nouveau.'},
+ it:{title:'💛 Saluto con il tuo nome',sub:'Mamma, papà, bambina o bambino registrano il saluto dicendo il tuo nome. All’apertura, OKAPIZO ti saluterà con quella voce, con affetto. Solo su questo dispositivo.',script:n=>'«Ciao, '+n+'! Ciao, bella famiglia! Cosa vuoi fare oggi? Che gioia vederti. Sono qui con te, con tanto affetto.»',sayThis:'Leggi questo con calma e amore:',voices:{madre:'Mamma',padre:'Papà',nina:'Bambina',nino:'Bambino'},record:'🎙️ Registra il saluto',stop:'⏹️ Ferma',play:'▶️ Ascolta',del:'🗑️ Cancella',listenNow:'🔊 Ascolta il saluto ora',on:'Salutami all’apertura',has:'Registrato 💛 Questa voce dirà il tuo nome.',none:'Non ancora registrato: suonerà il saluto caloroso di questa voce.',recording:'Registrazione… di’ il nome con amore 💛',saved:'Saluto salvato 💛',deleted:'Saluto cancellato',micError:'Non è stato possibile usare il microfono. Controlla il permesso e riprova.',stale:'Il nome è cambiato: registra di nuovo.'}};
 function grt(){ return GREET_T[L()]||GREET_T.es; }
 const GREET_VOICES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp'],['nina','nina-okapizo.webp'],['nino','nino-okapizo.webp']];
 let greetHas={}, greetRecState=null, greetOpen=false;
@@ -2752,6 +2780,149 @@ function armEntryGreeting(){
   document.addEventListener('pointerdown',handler,true);
   document.addEventListener('keydown',handler,true);
 }
+
+/* ===== OKAPIZO amiga: decir o escribir una frase =====
+   La persona dice (dictado del navegador) o escribe una frase y la app
+   la acompana mencionando su nombre, con un siguiente paso suave.
+   La frase no se guarda: vive solo en memoria mientras esta en Inicio.
+   La respuesta se escucha con voz humana grabada (saludo familiar con
+   el nombre si existe, o clip calido madre/padre/nina/nino); nunca
+   sintesis mecanizada. */
+const COMPANION_T={
+ es:{title:'Cuéntame, estoy aquí',sub:n=>n?('Dime o escríbeme una frase, '+n+'. Te escucho y te acompaño, paso a paso.'):'Dime o escríbeme una frase. Te escucho y te acompaño, paso a paso. Crea tu perfil y te llamaré por tu nombre.',label:'Tu frase',ph:'Ej.: Estoy triste… Quiero jugar… Hay mucho ruido…',say:'🎙️ Decir mi frase',listening:'🔴 Te escucho… habla ahora',send:'💛 Acompáñame',need:'Dime o escribe una frase cortita y te acompaño 💛',noMic:'Este navegador no puede escuchar dictado. Escríbeme tu frase, estoy aquí igual 💛',micError:'No pude escucharte. Revisa el micrófono o escríbeme tu frase 💛',micNote:'Al tocar «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto. Si prefieres no usarlo, escribe. Tu frase no se guarda en la app.',examples:['Estoy triste','Quiero jugar','Hay mucho ruido'],youSaid:'Me dijiste:',answer:'OKAPIZO, tu amigo',listen:'🔊 Escuchar con cariño',clear:'Borrar y contar otra cosa',voiceNote:'Si grabaste el saludo con tu nombre, esa voz familiar lo dirá. Si no, sonará una voz cálida grabada y verás tu nombre aquí.',open:n=>n?('Te escucho, '+n+'. '):'Te escucho. ',close:n=>n?(' Estoy aquí contigo, '+n+', sin prisa.'):' Estoy aquí contigo, sin prisa.',next:{calma:'🌿 Ir a Calma conmigo',mivoz:'🗣️ Abrir Mi voz',rutinas:'☀️ Ver mi día',aprender:'📚 Aprender jugando',hablar:'💬 Hablar con pictogramas',sos:'💛 Pedir ayuda ahora'},cat:{pain:'Siento que te duela. Primero tu cuerpo: avisa a un adulto de confianza y, si el dolor es fuerte, buscad ayuda profesional. Yo te acompaño mientras tanto.',help:'Gracias por pedirme ayuda. No estás solo/a: respira despacio conmigo y toca el botón de ayuda para ir paso a paso.',fear:'Tiene sentido sentir miedo. Estás a salvo aquí conmigo; vamos a bajar el ruido y a buscar un rincón tranquilo.',noise:'Te creo: hay demasiado ruido. Alejémonos del sonido, tapémonos los oídos si ayuda y busquemos calma.',sad:'Siento que estés triste. No tienes que explicarlo todo ahora; me quedo contigo y podemos respirar o buscar un abrazo si te apetece.',angry:'Veo que estás enfadado/a. Tu emoción importa; soltemos la tensión apretando un cojín y bajemos el ritmo juntos.',tired:'Tu cuerpo pide descanso. Bajemos la luz y el ruido, bebamos agua y hagamos una pausa tranquila.',hungry:'Tu barriga está hablando. Vamos a pedir comida o agua con Mi voz, sin esperar a estar peor.',thirst:'Necesitas agua. Pidámosla ahora con Mi voz y bebamos a sorbitos.',toilet:'Vamos al baño sin prisa. Te acompaño paso a paso.',play:'¡Me encanta! Jugar también es aprender. Elijamos un juego tranquilo y disfrutemos juntos.',learn:'Qué bonito querer aprender. Vamos a tu ritmo, una cosita cada vez, y celebramos cada intento.',routine:'Vamos a mirar tu día paso a paso. Saber qué viene ahora da mucha paz.',happy:'¡Qué alegría verte así! Tu sonrisa ilumina a OKAPIZO. Guardemos este momento bonito.',thanks:'De nada, con todo mi cariño. Para eso estoy: para acompañarte.',hello:'¡Hola! Qué alegría saludarte. Cuéntame qué quieres hacer hoy.',generic:'Gracias por contármelo. Lo que sientes y lo que quieres importa. Dime un poquito más o elige un paso suave para seguir juntos.'}},
+ en:{title:'Tell me, I am here',sub:n=>n?('Say or write me a sentence, '+n+'. I listen and stay with you, step by step.'):'Say or write me a sentence. I listen and stay with you, step by step. Create your profile and I will call you by name.',label:'Your sentence',ph:'E.g.: I feel sad… I want to play… It is too noisy…',say:'🎙️ Say my sentence',listening:'🔴 I am listening… speak now',send:'💛 Stay with me',need:'Say or write a short sentence and I will stay with you 💛',noMic:'This browser cannot listen to dictation. Write me your sentence, I am here all the same 💛',micError:'I could not hear you. Check the microphone or write me your sentence 💛',micNote:'When you tap “Say my sentence”, your browser may process your voice to turn it into text. If you prefer not to use it, write instead. Your sentence is not saved in the app.',examples:['I feel sad','I want to play','It is too noisy'],youSaid:'You told me:',answer:'OKAPIZO, your friend',listen:'🔊 Listen with love',clear:'Clear and tell me something else',voiceNote:'If you recorded the greeting with your name, that family voice will say it. If not, a warm recorded voice will play and you will see your name here.',open:n=>n?('I hear you, '+n+'. '):'I hear you. ',close:n=>n?(' I am here with you, '+n+', with no rush.'):' I am here with you, with no rush.',next:{calma:'🌿 Go to Calm with me',mivoz:'🗣️ Open My voice',rutinas:'☀️ See my day',aprender:'📚 Learn by playing',hablar:'💬 Talk with pictures',sos:'💛 Ask for help now'},cat:{pain:'I am sorry it hurts. Your body comes first: tell a trusted adult and, if the pain is strong, seek professional help. I will stay with you meanwhile.',help:'Thank you for asking me for help. You are not alone: breathe slowly with me and tap the help button to go step by step.',fear:'It makes sense to feel scared. You are safe here with me; let us lower the noise and find a quiet corner.',noise:'I believe you: it is too noisy. Let us move away from the sound, cover our ears if it helps and find calm.',sad:'I am sorry you feel sad. You do not have to explain everything now; I will stay with you and we can breathe or find a hug if you would like one.',angry:'I see you are angry. Your feeling matters; let us squeeze a cushion and slow down together.',tired:'Your body is asking for rest. Let us lower light and noise, drink water and take a quiet pause.',hungry:'Your tummy is talking. Let us ask for food or water with My voice, before it feels worse.',thirst:'You need water. Let us ask for it now with My voice and drink in small sips.',toilet:'Let us go to the toilet with no rush. I will go step by step with you.',play:'I love it! Playing is learning too. Let us choose a calm game and enjoy it together.',learn:'How lovely that you want to learn. At your pace, one little thing at a time, celebrating every try.',routine:'Let us look at your day step by step. Knowing what comes next brings a lot of peace.',happy:'How happy it makes me to see you like this! Your smile lights up OKAPIZO. Let us keep this lovely moment.',thanks:'You are welcome, with all my love. That is what I am here for: to stay with you.',hello:'Hello! How lovely to greet you. Tell me what you would like to do today.',generic:'Thank you for telling me. What you feel and what you want matters. Tell me a little more or choose a gentle next step together.'}},
+ pt:{title:'Conta-me, estou aqui',sub:n=>n?('Diz-me ou escreve-me uma frase, '+n+'. Eu ouço-te e acompanho-te, passo a passo.'):'Diz-me ou escreve-me uma frase. Eu ouço-te e acompanho-te, passo a passo. Cria o teu perfil e chamo-te pelo nome.',label:'A tua frase',ph:'Ex.: Estou triste… Quero brincar… Há muito ruído…',say:'🎙️ Dizer a minha frase',listening:'🔴 Estou a ouvir… fala agora',send:'💛 Acompanha-me',need:'Diz ou escreve uma frase curtinha e acompanho-te 💛',noMic:'Este navegador não consegue ouvir ditado. Escreve-me a tua frase, estou aqui na mesma 💛',micError:'Não consegui ouvir-te. Verifica o microfone ou escreve-me a tua frase 💛',micNote:'Ao tocar em «Dizer a minha frase», o navegador pode processar a tua voz para a transformar em texto. Se preferires não usar, escreve. A tua frase não fica guardada na app.',examples:['Estou triste','Quero brincar','Há muito ruído'],youSaid:'Disseste-me:',answer:'OKAPIZO, o teu amigo',listen:'🔊 Ouvir com carinho',clear:'Apagar e contar outra coisa',voiceNote:'Se gravaste a saudação com o teu nome, essa voz da família vai dizê-lo. Se não, toca uma voz calorosa gravada e vês o teu nome aqui.',open:n=>n?('Estou a ouvir-te, '+n+'. '):'Estou a ouvir-te. ',close:n=>n?(' Estou aqui contigo, '+n+', sem pressa.'):' Estou aqui contigo, sem pressa.',next:{calma:'🌿 Ir para a Calma comigo',mivoz:'🗣️ Abrir A minha voz',rutinas:'☀️ Ver o meu dia',aprender:'📚 Aprender a brincar',hablar:'💬 Falar com pictogramas',sos:'💛 Pedir ajuda agora'},cat:{pain:'Lamento que doa. Primeiro o teu corpo: avisa um adulto de confiança e, se a dor for forte, procurem ajuda profissional. Eu acompanho-te entretanto.',help:'Obrigado por me pedires ajuda. Não estás sozinho/a: respira devagar comigo e toca no botão de ajuda para irmos passo a passo.',fear:'Faz sentido teres medo. Estás a salvo aqui comigo; vamos baixar o ruído e procurar um cantinho tranquilo.',noise:'Acredito em ti: há ruído a mais. Vamos afastar-nos do som, tapar os ouvidos se ajudar e procurar calma.',sad:'Lamento que estejas triste. Não tens de explicar tudo agora; fico contigo e podemos respirar ou procurar um abraço se quiseres.',angry:'Vejo que estás zangado/a. A tua emoção importa; vamos apertar uma almofada e abrandar juntos.',tired:'O teu corpo pede descanso. Vamos baixar a luz e o ruído, beber água e fazer uma pausa tranquila.',hungry:'A tua barriga está a falar. Vamos pedir comida ou água com A minha voz, sem esperar piorar.',thirst:'Precisas de água. Vamos pedi-la agora com A minha voz e beber aos golinhos.',toilet:'Vamos à casa de banho sem pressa. Acompanho-te passo a passo.',play:'Adoro! Brincar também é aprender. Vamos escolher um jogo tranquilo e divertir-nos juntos.',learn:'Que bonito quereres aprender. Ao teu ritmo, uma coisinha de cada vez, a celebrar cada tentativa.',routine:'Vamos ver o teu dia passo a passo. Saber o que vem a seguir dá muita paz.',happy:'Que alegria ver-te assim! O teu sorriso ilumina o OKAPIZO. Vamos guardar este momento bonito.',thanks:'De nada, com todo o meu carinho. É para isso que estou aqui: para te acompanhar.',hello:'Olá! Que alegria saudar-te. Conta-me o que queres fazer hoje.',generic:'Obrigado por me contares. O que sentes e o que queres importa. Conta-me um bocadinho mais ou escolhe um passo suave para seguirmos juntos.'}},
+ fr:{title:'Dis-moi, je suis là',sub:n=>n?('Dis-moi ou écris-moi une phrase, '+n+'. Je t’écoute et je t’accompagne, pas à pas.'):'Dis-moi ou écris-moi une phrase. Je t’écoute et je t’accompagne, pas à pas. Crée ton profil et je t’appellerai par ton prénom.',label:'Ta phrase',ph:'Ex. : Je suis triste… Je veux jouer… Il y a trop de bruit…',say:'🎙️ Dire ma phrase',listening:'🔴 Je t’écoute… parle maintenant',send:'💛 Accompagne-moi',need:'Dis ou écris une petite phrase et je t’accompagne 💛',noMic:'Ce navigateur ne peut pas écouter la dictée. Écris-moi ta phrase, je suis là quand même 💛',micError:'Je n’ai pas pu t’entendre. Vérifie le micro ou écris-moi ta phrase 💛',micNote:'En touchant « Dire ma phrase », ton navigateur peut traiter ta voix pour la transformer en texte. Si tu préfères ne pas l’utiliser, écris. Ta phrase n’est pas gardée dans l’app.',examples:['Je suis triste','Je veux jouer','Il y a trop de bruit'],youSaid:'Tu m’as dit :',answer:'OKAPIZO, ton ami',listen:'🔊 Écouter avec tendresse',clear:'Effacer et me dire autre chose',voiceNote:'Si tu as enregistré le salut avec ton prénom, cette voix de famille le dira. Sinon, une voix chaleureuse enregistrée jouera et tu verras ton prénom ici.',open:n=>n?('Je t’entends, '+n+'. '):'Je t’entends. ',close:n=>n?(' Je suis là avec toi, '+n+', sans hâte.'):' Je suis là avec toi, sans hâte.',next:{calma:'🌿 Aller au Calme avec moi',mivoz:'🗣️ Ouvrir Ma voix',rutinas:'☀️ Voir ma journée',aprender:'📚 Apprendre en jouant',hablar:'💬 Parler en pictogrammes',sos:'💛 Demander de l’aide'},cat:{pain:'Je suis désolé que ça fasse mal. Ton corps d’abord : préviens un adulte de confiance et, si la douleur est forte, cherchez une aide professionnelle. Je reste avec toi en attendant.',help:'Merci de me demander de l’aide. Tu n’es pas seul/e : respire lentement avec moi et touche le bouton d’aide pour avancer pas à pas.',fear:'C’est normal d’avoir peur. Tu es en sécurité ici avec moi ; baissons le bruit et cherchons un coin tranquille.',noise:'Je te crois : il y a trop de bruit. Éloignons-nous du son, bouchons-nous les oreilles si ça aide et cherchons le calme.',sad:'Je suis désolé que tu sois triste. Tu n’as pas à tout expliquer maintenant ; je reste avec toi et on peut respirer ou chercher un câlin si tu veux.',angry:'Je vois que tu es en colère. Ton émotion compte ; serrons un coussin et ralentissons ensemble.',tired:'Ton corps demande du repos. Baissons la lumière et le bruit, buvons de l’eau et faisons une pause tranquille.',hungry:'Ton ventre parle. Demandons à manger ou de l’eau avec Ma voix, sans attendre que ça empire.',thirst:'Tu as besoin d’eau. Demandons-la maintenant avec Ma voix et buvons à petites gorgées.',toilet:'Allons aux toilettes sans hâte. Je t’accompagne pas à pas.',play:'J’adore ! Jouer, c’est aussi apprendre. Choisissons un jeu tranquille et amusons-nous ensemble.',learn:'Comme c’est beau de vouloir apprendre. À ton rythme, une petite chose à la fois, en célébrant chaque essai.',routine:'Regardons ta journée pas à pas. Savoir ce qui vient ensuite apporte beaucoup de paix.',happy:'Quelle joie de te voir ainsi ! Ton sourire illumine OKAPIZO. Gardons ce beau moment.',thanks:'De rien, avec toute ma tendresse. C’est pour ça que je suis là : pour t’accompagner.',hello:'Bonjour ! Quelle joie de te saluer. Dis-moi ce que tu veux faire aujourd’hui.',generic:'Merci de me l’avoir dit. Ce que tu ressens et ce que tu veux compte. Dis-m’en un peu plus ou choisis un pas doux pour continuer ensemble.'}},
+ it:{title:'Dimmi, sono qui',sub:n=>n?('Dimmi o scrivimi una frase, '+n+'. Ti ascolto e ti accompagno, passo dopo passo.'):'Dimmi o scrivimi una frase. Ti ascolto e ti accompagno, passo dopo passo. Crea il tuo profilo e ti chiamerò per nome.',label:'La tua frase',ph:'Es.: Sono triste… Voglio giocare… C’è troppo rumore…',say:'🎙️ Dire la mia frase',listening:'🔴 Ti ascolto… parla ora',send:'💛 Accompagnami',need:'Di’ o scrivi una frase breve e ti accompagno 💛',noMic:'Questo browser non può ascoltare la dettatura. Scrivimi la tua frase, sono qui lo stesso 💛',micError:'Non sono riuscito a sentirti. Controlla il microfono o scrivimi la tua frase 💛',micNote:'Toccando «Dire la mia frase», il browser può elaborare la tua voce per trasformarla in testo. Se preferisci non usarlo, scrivi. La tua frase non viene salvata nell’app.',examples:['Sono triste','Voglio giocare','C’è troppo rumore'],youSaid:'Mi hai detto:',answer:'OKAPIZO, il tuo amico',listen:'🔊 Ascoltare con affetto',clear:'Cancella e dimmi altro',voiceNote:'Se hai registrato il saluto con il tuo nome, quella voce di famiglia lo dirà. Altrimenti suonerà una voce calda registrata e vedrai il tuo nome qui.',open:n=>n?('Ti ascolto, '+n+'. '):'Ti ascolto. ',close:n=>n?(' Sono qui con te, '+n+', senza fretta.'):' Sono qui con te, senza fretta.',next:{calma:'🌿 Andare alla Calma con me',mivoz:'🗣️ Aprire La mia voce',rutinas:'☀️ Vedere la mia giornata',aprender:'📚 Imparare giocando',hablar:'💬 Parlare con pittogrammi',sos:'💛 Chiedere aiuto ora'},cat:{pain:'Mi dispiace che faccia male. Prima il tuo corpo: avvisa un adulto di fiducia e, se il dolore è forte, cercate aiuto professionale. Intanto ti accompagno.',help:'Grazie per avermi chiesto aiuto. Non sei solo/a: respira piano con me e tocca il pulsante di aiuto per andare passo dopo passo.',fear:'È normale avere paura. Qui con me sei al sicuro; abbassiamo il rumore e cerchiamo un angolo tranquillo.',noise:'Ti credo: c’è troppo rumore. Allontaniamoci dal suono, tappiamoci le orecchie se aiuta e cerchiamo la calma.',sad:'Mi dispiace che tu sia triste. Non devi spiegare tutto ora; resto con te e possiamo respirare o cercare un abbraccio se vuoi.',angry:'Vedo che sei arrabbiato/a. La tua emozione conta; stringiamo un cuscino e rallentiamo insieme.',tired:'Il tuo corpo chiede riposo. Abbassiamo luce e rumore, beviamo acqua e facciamo una pausa tranquilla.',hungry:'La tua pancia sta parlando. Chiediamo cibo o acqua con La mia voce, senza aspettare che peggiori.',thirst:'Hai bisogno di acqua. Chiediamola ora con La mia voce e beviamo a piccoli sorsi.',toilet:'Andiamo in bagno senza fretta. Ti accompagno passo dopo passo.',play:'Mi piace tantissimo! Giocare è anche imparare. Scegliamo un gioco tranquillo e divertiamoci insieme.',learn:'Che bello che vuoi imparare. Al tuo ritmo, una cosina alla volta, festeggiando ogni tentativo.',routine:'Guardiamo la tua giornata passo dopo passo. Sapere cosa viene dopo dà molta pace.',happy:'Che gioia vederti così! Il tuo sorriso illumina OKAPIZO. Conserviamo questo bel momento.',thanks:'Di niente, con tutto il mio affetto. Sono qui per questo: per accompagnarti.',hello:'Ciao! Che gioia salutarti. Dimmi cosa vuoi fare oggi.',generic:'Grazie per avermelo detto. Ciò che senti e ciò che vuoi conta. Dimmi qualcosa in più o scegli un passo dolce per continuare insieme.'}}
+};
+function cpt(){ return COMPANION_T[L()]||COMPANION_T.es; }
+let companionLast=null, companionRec=null;
+const COMPANION_RULES=[
+ ['pain',['dolor','duele','duelen','herida','hurt','pain','ache','dor','doi','douleur','mal','dolore','fa male']],
+ ['help',['ayuda','ayudame','socorro','help','ajuda','aide','aiuto','aiutami']],
+ ['fear',['miedo','asustado','asustada','scared','afraid','fear','medo','peur','paura']],
+ ['noise',['ruido','ruidoso','noisy','noise','loud','ruido','bruit','rumore']],
+ ['sad',['triste','llorar','llorando','sad','cry','crying','triste','triste','triste']],
+ ['angry',['enfadado','enfadada','enojado','enojada','rabia','angry','mad','zangado','zangada','colere','arrabbiato','arrabbiata']],
+ ['tired',['cansado','cansada','sueno','dormir','tired','sleepy','sleep','cansado','cansada','sono','fatigue','fatica','stanco','stanca','sonno']],
+ ['thirst',['sed','thirsty','sede','soif','sete']],
+ ['hungry',['hambre','comer','hungry','eat','fome','faim','manger','fame','mangiare']],
+ ['toilet',['bano','pipi','caca','toilet','bathroom','casa de banho','toilettes','bagno']],
+ ['play',['jugar','juego','play','game','brincar','jogar','jouer','giocare','gioco']],
+ ['learn',['aprender','leer','cuento','learn','read','story','aprender','ler','apprendre','lire','imparare','leggere']],
+ ['routine',['rutina','hoy','manana','colegio','escuela','routine','today','school','rotina','hoje','escola','journee','ecole','giornata','scuola']],
+ ['happy',['feliz','contento','contenta','alegre','happy','glad','feliz','contente','heureux','heureuse','felice','contento','contenta']],
+ ['thanks',['gracias','thank','obrigado','obrigada','merci','grazie']],
+ ['hello',['hola','hello','ola','bonjour','ciao']]
+];
+const COMPANION_ACTION={pain:'sos',help:'sos',fear:'calma',noise:'calma',sad:'calma',angry:'calma',tired:'calma',thirst:'mivoz',hungry:'mivoz',toilet:'mivoz',play:'aprender',learn:'aprender',routine:'rutinas',happy:'aprender',thanks:'hablar',hello:'hablar',generic:'hablar'};
+const COMPANION_CLIP={pain:['calma',0],help:['calma',1],fear:['calma',2],noise:['calma',3],sad:['calma',4],angry:['calma',5],tired:['calma',0],thirst:['extra',0],hungry:['extra',1],toilet:['extra',2],play:['extra',3],learn:['extra',4],routine:['extra',5],happy:['frase',0],thanks:['frase',1],hello:['saludo',0],generic:['frase',2]};
+function companionCategory(phrase){
+  const txt=' '+normTxt(phrase)+' ';
+  for(const rule of COMPANION_RULES){
+    if(rule[1].some(w=>txt.includes(' '+normTxt(w)+' ')||txt.includes(' '+normTxt(w)))) return rule[0];
+  }
+  return 'generic';
+}
+function companionReply(phrase){
+  const q=cpt(), name=regName()||S.profile.childName||S.profile.name||'';
+  const cat=companionCategory(phrase);
+  return {phrase:String(phrase||'').trim().slice(0,240),cat:cat,action:COMPANION_ACTION[cat]||'hablar',
+    text:q.open(name)+(q.cat[cat]||q.cat.generic)+q.close(name)};
+}
+function companionHTML(){
+  const q=cpt(), name=regName()||S.profile.childName||S.profile.name||'';
+  const last=companionLast;
+  return '<section class="companion" aria-label="'+esc(q.title)+'">'
+    + '<div class="companion-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
+    + '<form id="companionForm"><label for="companionText">'+esc(q.label)+'</label>'
+    + '<textarea id="companionText" maxlength="240" rows="3" placeholder="'+esc(q.ph)+'" autocomplete="off" autocapitalize="sentences" enterkeyhint="send">'+esc(last?last.phrase:'')+'</textarea>'
+    + '<div class="companion-examples">'+q.examples.map(x=>'<button type="button" data-companion-example="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'
+    + '<div class="companion-actions"><button type="button" class="bigbtn mic" id="companionMic" aria-pressed="false">'+esc(q.say)+'</button>'
+    + '<button type="submit" class="bigbtn" id="companionSend">'+esc(q.send)+'</button></div>'
+    + '<p class="companion-note">'+esc(q.micNote)+'</p>'
+    + '<p class="companion-status" id="companionStatus" role="status" aria-live="polite"></p></form>'
+    + (last?('<div class="companion-answer" aria-live="polite"><div class="who"><img src="okapizo-avatar-cara.webp" alt="">'+esc(q.answer)+'</div>'
+      + '<p class="said">'+esc(q.youSaid)+' «'+esc(last.phrase)+'»</p>'
+      + '<p class="reply">'+esc(last.text)+'</p>'
+      + '<div class="row"><button type="button" class="companion-listen" id="companionListen">'+esc(q.listen)+'</button>'
+      + '<button type="button" class="companion-next" id="companionNext">'+esc(q.next[last.action]||q.next.hablar)+'</button></div>'
+      + '<p class="companion-note">'+esc(q.voiceNote)+'</p>'
+      + '<button type="button" class="companion-clear" id="companionClear">'+esc(q.clear)+'</button></div>'):'')
+    + '</section>';
+}
+async function playCompanionVoice(){
+  if(!companionLast) return;
+  const clip=COMPANION_CLIP[companionLast.cat]||COMPANION_CLIP.generic;
+  const after=()=>{ stopAudio(); clipQueue=[{src:clipPath(clip[0],clip[1]),text:''}]; playClipQueue(); };
+  try{
+    const blob=await recOp('get',greetKey(greetVoice()));
+    if(blob){
+      stopAudio();
+      const url=URL.createObjectURL(blob); const a=new Audio(url); clipAudio=a;
+      const av=document.querySelector('.avatar');
+      a.onplay=()=>{ if(av)av.classList.add('talking'); };
+      a.onended=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); after(); };
+      a.onerror=()=>{ if(av)av.classList.remove('talking'); URL.revokeObjectURL(url); after(); };
+      const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>after());
+      return;
+    }
+  }catch(e){}
+  stopAudio();
+  clipQueue=[{src:'audio/'+L()+'/'+greetVoice()+'-saludo-01.mp3',text:''},{src:clipPath(clip[0],clip[1]),text:''}];
+  playClipQueue();
+}
+function submitCompanion(phrase){
+  const clean=String(phrase||'').trim().slice(0,240);
+  if(!clean){ toast(cpt().need); const ta=document.getElementById('companionText'); if(ta)ta.focus(); return; }
+  companionLast=companionReply(clean);
+  render();
+  setTimeout(()=>{ const box=document.querySelector('.companion-answer'); if(box)box.scrollIntoView({block:'center',behavior:'smooth'}); playCompanionVoice(); },60);
+}
+function bindCompanion(main){
+  const form=document.getElementById('companionForm'); if(!form) return;
+  const ta=document.getElementById('companionText');
+  const status=document.getElementById('companionStatus');
+  const mic=document.getElementById('companionMic');
+  form.addEventListener('submit',e=>{ e.preventDefault(); submitCompanion(ta?ta.value:''); });
+  main.querySelectorAll('[data-companion-example]').forEach(b=>b.addEventListener('click',()=>submitCompanion(b.dataset.companionExample)));
+  const listen=document.getElementById('companionListen');
+  if(listen)listen.addEventListener('click',playCompanionVoice);
+  const next=document.getElementById('companionNext');
+  if(next)next.addEventListener('click',()=>{ if(companionLast)go(companionLast.action); });
+  const clear=document.getElementById('companionClear');
+  if(clear)clear.addEventListener('click',()=>{ companionLast=null; stopAudio(); render();
+    setTimeout(()=>{ const t2=document.getElementById('companionText'); if(t2){t2.scrollIntoView({block:'center'});t2.focus({preventScroll:true});} },60); });
+  if(mic)mic.addEventListener('click',()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ if(status)status.textContent=cpt().noMic; toast(cpt().noMic); if(ta)ta.focus(); return; }
+    if(companionRec){ try{companionRec.stop();}catch(e){} return; }
+    try{
+      const rec=new SR(); companionRec=rec;
+      rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
+      rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+      let finalText='';
+      rec.onstart=()=>{ mic.classList.add('listening'); mic.setAttribute('aria-pressed','true'); mic.textContent=cpt().listening; if(status)status.textContent=cpt().listening; };
+      rec.onresult=e=>{
+        let interim='';
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const txt=e.results[i][0].transcript;
+          if(e.results[i].isFinal)finalText+=txt; else interim+=txt;
+        }
+        if(ta)ta.value=(finalText||interim).trim().slice(0,240);
+      };
+      rec.onerror=()=>{ if(status)status.textContent=cpt().micError; };
+      rec.onend=()=>{
+        companionRec=null; mic.classList.remove('listening'); mic.setAttribute('aria-pressed','false'); mic.textContent=cpt().say;
+        const heard=(finalText||(ta?ta.value:'')).trim();
+        if(heard)submitCompanion(heard);
+        else if(status&&!status.textContent)status.textContent=cpt().micError;
+      };
+      rec.start();
+    }catch(e){ companionRec=null; if(status)status.textContent=cpt().micError; toast(cpt().micError); }
+  });
+}
+
 function openRegister(){
   regOpen=true; regType=S.profile.type||'family'; render();
   setTimeout(()=>{ const f=document.getElementById('regName'); const c=document.querySelector('.regcard');
@@ -2868,6 +3039,7 @@ function pageInicio(){
     + '</div>'
     + homeVoiceHTML()
     + registerHTML()
+    + companionHTML()
     + onboardHTML()
     + homeTodayHTML()
     + '</section>';
@@ -4446,7 +4618,8 @@ function privacyHTML(){
   return '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
     + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
     + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
-    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>'
+    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras. '
+    + 'Solo si tocas «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto; la frase no se guarda en la app y siempre puedes escribirla.</p>'
     + '<p>Registro sencillo: el perfil (nombre, quién lo usa y edad opcional) es opcional, sin correo ni contraseña, y se guarda solo en este dispositivo. Puedes quitarlo cuando quieras desde «Mi perfil».</p>';
 }
 
@@ -4459,7 +4632,8 @@ function legalHTML(){
     + '<p>OKAPIZO es una mascota familiar, no oficial ni reconocida. Esta app acompaña y orienta; '
     + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
     + '<p>Privacidad: los datos de tu familia se guardan solo en este dispositivo. '
-    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>';
+    + 'No se envían a ningún servidor y puedes borrarlos cuando quieras. '
+    + 'Solo si tocas «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto; la frase no se guarda en la app y siempre puedes escribirla.</p>';
 }
 function pageLegal(){
   return '<section class="page on page-padres">'+guardHeadHTML('guard-deep',t('legalTitle'),'')
@@ -4615,6 +4789,7 @@ function bindPage(main){
   on('regOpenBtn','click', openRegister);
   on('regSkip','click', ()=>{ S.settings.regDismissed=true; save(); render(); });
   bindGreet(main);
+  bindCompanion(main);
   on('regCancel','click', ()=>{ regOpen=false; render(); });
   main.querySelectorAll('[data-regtype]').forEach(b=>b.addEventListener('click', ()=>{
     regType=b.dataset.regtype;
