@@ -2376,6 +2376,72 @@ body{background:#f6f5f1!important;font-family:Inter,system-ui,sans-serif!importa
 #asstOverlay.listening .msgbar-mic{background:#dcecfb!important;color:#0b5fff!important}
 @media(max-width:380px){.msgbar{padding-left:5px}.msgbar-plus,.msgbar-mic{width:41px;height:41px;min-width:41px!important;min-height:41px!important}.msgbar-send{width:46px;height:46px;min-width:46px!important;min-height:46px!important}.msgbar input{font-size:16px!important;padding:0 3px!important}.msgbar-tools button{font-size:11px;min-height:54px}.msgbar-tools button svg{width:25px;height:25px}.msgbar-tools button[data-msgtool="sos"] svg{width:50px;height:31px}.msgbar-tools button[data-msgtool="sos"] span{font-size:12px}}
 </style>
+<style id="ok-v163-hablar">
+/* v163 Hablar/Mi voz minimalista elegante: menos es mas, sin abrumar */
+.page-hablar{max-width:560px!important;margin:0 auto!important;padding:14px 18px 24px!important}
+.page-hablar .talk-head,.page-hablar .mvhead{gap:12px!important;padding:6px 2px 10px!important;margin:0!important}
+.page-hablar .talk-head img,.page-hablar .mvhead img{width:46px!important;height:46px!important;flex-basis:46px!important}
+.page-hablar .talk-head h2,.page-hablar .mvhead h2{font-size:23px!important;font-weight:700!important;letter-spacing:-.02em!important;color:#173a56!important}
+.page-hablar .talk-head p,.page-hablar .mvhead .mvq2{font-size:14.5px!important;color:#68798c!important;margin-top:2px!important}
+.page-hablar label[for="picSearch"],.page-hablar label[for="mvSearch"]{display:block;font-size:14px!important;font-weight:650!important;color:#68798c!important;margin:10px 2px 6px!important}
+.page-hablar .searchbox input{border:1px solid #e6e2d8!important;border-radius:14px!important;padding:13px 44px 13px 16px!important;font-size:16px!important;box-shadow:none!important;background:#fff!important}
+/* Categorias: lista tranquila cerrada, filas finas en una tarjeta */
+.page-hablar .catchips{display:grid!important;grid-template-columns:1fr!important;gap:0!important;background:#fff!important;border:1px solid #e6e2d8!important;border-radius:18px!important;padding:6px!important;margin:12px 0!important}
+.page-hablar .catchip{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:48px!important;padding:6px 12px 6px 8px!important;background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important;font-size:15.5px!important;font-weight:600!important;color:#173a56!important;text-align:left!important}
+.page-hablar .catchip+.catchip{border-top:1px solid #f0ece2!important;border-radius:0!important}
+.page-hablar .catchip .caticon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:10px!important;display:grid!important;place-items:center!important;background:color-mix(in srgb,var(--c) 13%,#fff)!important;color:var(--c)!important}
+.page-hablar .catchip .caticon svg{width:20px!important;height:20px!important}
+.page-hablar .catchip::after{content:"›";margin-left:auto;font-size:22px;line-height:1;color:#b3bfcc;font-weight:400}
+.page-hablar .catchip.on{background:#eef3fd!important;color:#173a56!important}
+.page-hablar .catchip.on .caticon{background:#dbe8fb!important;color:#1d5fa8!important}
+.page-hablar .catchip.on::after{content:"✓";font-size:16px;color:#1d5fa8;font-weight:700}
+/* Frase y acciones compactas */
+.page-hablar .built{min-height:52px!important;padding:14px 16px!important;border:1px solid #e6e2d8!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;font-size:17px!important;font-weight:650!important;color:#173a56!important;margin:0 0 10px!important}
+.page-hablar .grid2{gap:10px!important}
+.page-hablar .bigbtn{min-height:52px!important;border-radius:16px!important;font-size:16px!important;box-shadow:none!important}
+.page-hablar #sayBuilt{background:#1d5fa8!important;color:#fff!important}
+.page-hablar #clearBuilt,.page-hablar #favBuilt{background:#fff!important;color:#173a56!important;border:1px solid #e6e2d8!important}
+.page-hablar #favBuilt{min-height:48px!important;font-size:15px!important;margin-top:10px!important}
+.page-hablar #favCard{padding:14px 16px!important;margin-top:12px!important}
+.page-hablar #favCard h3{font-size:16px!important}
+/* Pictogramas compactos */
+.page-hablar .picgrid{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+.page-hablar .pic{min-height:104px!important;padding:12px 6px 10px!important;gap:6px!important;border-radius:18px!important;border:1px solid #e6e2d8!important;background:#fff!important;box-shadow:none!important}
+.page-hablar .pic .emo{width:52px!important;height:52px!important;border-radius:16px!important;font-size:1.9rem!important}
+.page-hablar .pic .emo svg{width:42px!important;height:42px!important}
+.page-hablar .pic .parentpic img{width:52px!important;height:52px!important;border-radius:50%!important}
+.page-hablar .picword{font-size:15px!important;font-weight:650!important;line-height:1.2!important;color:#173a56!important}
+.page-hablar .picgrid.searching{grid-template-columns:repeat(3,1fr)!important}
+.page-hablar .picgrid.searching .pic{min-height:104px!important}
+.page-hablar .picgrid.searching .pic .emo{width:52px!important;height:52px!important;font-size:1.9rem!important}
+.page-hablar .picgrid.searching .picword{font-size:15px!important}
+/* Mi voz: boton suave, no amarillo fuerte */
+.page-hablar .mivoz-soft{background:#e8f0fe!important;color:#173a56!important;border:1px solid #cfdef5!important;min-height:56px!important;font-size:17px!important;font-weight:700!important;border-radius:16px!important;box-shadow:none!important;margin-top:14px!important}
+.page-mivoz .kidseg{gap:8px!important;margin:8px 0 12px!important}
+.page-mivoz .kidseg button{min-height:52px!important;border-radius:14px!important;border:1px solid #e6e2d8!important;background:#fff!important;box-shadow:none!important;font-size:14.5px!important;padding:6px 4px!important}
+.page-mivoz .kidseg button.on{border-color:#cfdef5!important;background:#eef3fd!important;color:#173a56!important}
+.page-mivoz .kidseg .kidimg{width:30px!important;height:30px!important}
+.page-mivoz .mvphrase{border:1px solid #e6e2d8!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;padding:14px 16px!important;font-size:17px!important;font-weight:650!important;color:#173a56!important;margin:0 0 10px!important}
+.page-mivoz #mivozAgain{background:#e8f0fe!important;color:#173a56!important;border:1px solid #cfdef5!important;min-height:50px!important}
+.page-mivoz .mvgrid{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+.page-mivoz .mvgrid2{grid-template-columns:1fr 1fr!important}
+.page-mivoz .mvbtn{min-height:104px!important;padding:12px 6px 10px!important;gap:6px!important;border-radius:18px!important;border:1px solid #e6e2d8!important;background:#fff!important;color:#173a56!important;box-shadow:none!important;font-size:15px!important;font-weight:650!important}
+.page-mivoz .mvcat{min-height:88px!important}
+.page-mivoz .mvbtn .emo{width:52px!important;height:52px!important;border-radius:16px!important;background:#f4f6f9!important;font-size:1.9rem!important;box-shadow:none!important}
+.page-mivoz .mvbtn .emo svg{width:42px!important;height:42px!important}
+.page-mivoz .mvsearchgrid{grid-template-columns:repeat(3,1fr)!important}
+.page-mivoz .mvresult{min-height:104px!important}
+.page-mivoz .mvquick{gap:8px!important;margin-top:14px!important}
+.page-mivoz .mvq{flex:1 1 0!important;white-space:nowrap!important;min-height:46px!important;border-radius:999px!important;border:1px solid #e6e2d8!important;background:#fff!important;box-shadow:none!important;font-size:15px!important;color:#173a56!important}
+.page-mivoz #mivozBack,.page-mivoz #mivozExit{background:#fff!important;color:#173a56!important;border:1px solid #e6e2d8!important;min-height:50px!important;margin-top:12px!important}
+.page-mivoz h3{font-size:16px!important;color:#173a56!important;margin:14px 2px 8px!important}
+/* Creditos discretos */
+footer.credits{margin:28px auto 4px!important;max-width:420px!important;font-size:12.5px!important;line-height:1.55!important;color:#93a2b1!important;text-align:center!important}
+footer.credits p{margin:2px 0!important;font-size:12.5px!important;line-height:1.55!important;color:#93a2b1!important}
+footer.credits b{font-weight:600!important;color:#7c8b9a!important}
+footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decoration:none!important}
+@media(max-width:380px){.page-hablar{padding-left:14px!important;padding-right:14px!important}.page-hablar .picword,.page-mivoz .mvbtn{font-size:14px!important}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -8617,7 +8683,7 @@ function pageHablar(){
     + '<div class="card" id="favCard"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
     + '<div class="picgrid" id="picGrid" style="margin-top:14px" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
     + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
-    + '<button class="bigbtn gold" data-go="mivoz" style="min-height:84px;font-size:1.5rem">🗣️ '+esc(mvt().name)+'</button>'
+    + '<button class="bigbtn mivoz-soft" data-go="mivoz">🗣️ '+esc(mvt().name)+'</button>'
     + solveHTML() + creditsHTML() + '</section>';
 }
 
