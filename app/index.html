@@ -872,7 +872,7 @@ section.page>h2{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
 .guard-gold{background:linear-gradient(150deg,#96690d,#5c3a00 82%)}
 .guard-rose{background:linear-gradient(150deg,#9c4666,#5e243c 82%)}
 section.page{animation:none}
-.iconpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.iconpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .iconpick button{background:#fff;border:2.5px solid #e7ddc8;border-radius:18px;min-height:58px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .iconpick button.on{border-color:#c9972f;background:#fdf3dc;box-shadow:0 6px 16px rgba(201,151,47,.3)}
 .iconpick .picicon{width:40px;height:40px}
@@ -975,6 +975,13 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 #bottomNav button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:.78rem;line-height:1.15;flex-direction:column;gap:2px}
 #bottomNav button .emo svg{width:24px;height:24px}
 .calmbtn svg{width:78px;height:78px;display:block;margin:0 auto 4px;filter:drop-shadow(0 6px 10px rgba(20,70,45,.3))}
+/* Editar rutinas móvil sin overflow */
+.page-rutinas .stepwrap{flex-direction:column;align-items:stretch;gap:8px;margin:12px 0;position:relative}
+.page-rutinas .stepwrap .step{width:100%;box-sizing:border-box}
+.page-rutinas .draghandle{position:absolute;top:8px;right:10px;z-index:2;background:rgba(255,255,255,.85);border-radius:10px;width:34px;height:34px}
+.page-rutinas .stepctl{display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr;gap:8px;width:100%}
+.page-rutinas .stepctl button{width:auto;height:52px;padding:4px 2px;font-size:.92rem;border-radius:16px;white-space:normal;line-height:1.15}
+.page-rutinas .step .lbl{overflow-wrap:break-word;min-width:0}
 </style>
 </head>
 <body>
