@@ -1259,6 +1259,31 @@ main{padding-top:6px}
 .rc-msg img.rc-att-img,.rc-msg video.rc-att-video{width:100%;max-width:340px;max-height:340px;object-fit:contain;border-radius:14px;margin-top:6px;background:#f7f5f1}
 .rc-msg audio{width:100%;min-width:210px;margin-top:7px}
 .rc-att-file{display:flex;gap:9px;align-items:center;margin-top:7px;background:#eef4fb;border-radius:13px;padding:10px;color:#123a5c;text-decoration:none;line-height:1.35}
+.rc-top3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:0 0 12px}
+.rc-top3 button{min-height:66px;border-radius:18px;border:1px solid #d9e4f0;font:inherit;font-weight:900;font-size:16px;line-height:1.25;padding:10px 6px;cursor:pointer;color:#123a5c}
+.rc-top3 .b-new{background:#0b4f8a;color:#fff;border-color:#0b4f8a}
+.rc-top3 .b-cont{background:#eef6ee}
+.rc-top3 .b-group{background:#fdf3d8}
+.rc-top3 button:active{transform:scale(.98)}
+.rc-batch{background:#fff;border:1px solid #e6cf96;border-radius:18px;padding:12px;margin:0 0 12px}
+.rc-batch h3{margin:0 0 10px;font-size:17px;color:#0b3556}
+.rc-batch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #f0ead9}
+.rc-batch-row b{flex:1 1 110px}
+.rc-callrow{display:flex;gap:9px;margin:8px 0 4px}
+.rc-callrow a{flex:1;text-align:center;text-decoration:none;min-height:54px;display:flex;align-items:center;justify-content:center;border-radius:16px;font-weight:900;font-size:17px;border:1px solid #d9e4f0;color:#123a5c;background:#eef6ee}
+.rc-callrow a.vid{background:#e8f1fb}
+.rc-thread-top{display:flex;align-items:center;gap:10px}
+.rc-thread-top .rc-thread-title{flex:1}
+.rc-fab{position:fixed;right:18px;bottom:22px;width:62px;height:62px;border-radius:50%;border:0;background:#0b4f8a;color:#fff;font-size:34px;font-weight:900;box-shadow:0 10px 26px rgba(11,31,51,.35);cursor:pointer;z-index:5}
+.rc-conv .rc-meta{margin-left:auto;text-align:right;flex:none}
+.rc-conv .rc-meta small{display:block;color:#7a8794;font-size:12px}
+.rc-unread{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:11px;background:#d9a441;color:#fff;font-size:12px;font-weight:900;text-align:center;padding:0 6px;margin-top:3px}
+.rc-conv .rc-last{display:block;color:#5b6b7a;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.rc-ticks{color:#8aa0b4;font-weight:900}
+.rc-ticks.read{color:#0b7a8a}
+.rc-head-call{display:flex;gap:8px;margin-left:auto}
+.rc-head-call a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:21px;background:#eef6ee;border:1px solid #d9e4f0}
+.rc-head-call a.vid{background:#e8f1fb}
 .rc-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .rc-tools .rc-soft{min-height:48px}
 .rc-search{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d9e4f0;border-radius:999px;font:inherit;background:#fff;margin:0 0 10px}
@@ -9333,7 +9358,14 @@ Object.assign(RC_T.fr,{enterNow:'Entrer maintenant',guestNote:'Sans e-mail. Ton 
 Object.assign(RC_T.it,{enterNow:'Entra ora',guestNote:'Senza e-mail. Il tuo account ospite resta salvato su questo telefono.',saveEmail:'Salva il mio account con e-mail',saveEmailNote:'Facoltativo: così non perdi le tue chat se cambi telefono. Riceverai un link per confermare.',emailLinkSent:'Controlla la tua e-mail e tocca il link per salvare il tuo account 💛',step1:'Tocca «Entra ora»',step3:'Invita con WhatsApp',pending:'Hai un invito in attesa: tocca «Entra ora» ed entrerai diretto nella chat 💛',pendingExplain:'Sei stato invitato in una chat. Tocca «Entra ora» ed entrerai diretto, senza cercare nulla. Solo le persone invitate vedranno i messaggi.',inviteText:'Ciao{name} 💛 Ti invito a parlare con me su OKAPIZO Conecta. Apri questo link e tocca «Entra ora»: {link}',consent:'Sono adulto/a e accetto di entrare come ospite: il mio nome e i miei messaggi sono salvati su un server europeo e li vedono solo le persone invitate. Posso bloccare, segnalare ed eliminare il mio account.',adult:'Account ospite su questo telefono · server europeo · aprendo l’app arrivano i messaggi.'});
 
 function rct(){return RC_T[L()]||RC_T.es;}
-const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0};
+const RC_X={
+es:{contacts:'📇 Mis contactos',group:'👥 Grupo',call:'📞 Llamar',vid:'🎥 Vídeo',callNote:'Se abre en tu navegador y pedirá micrófono (y cámara en vídeo). Solo entra quien tenga este chat.',searchChats:'🔎 Buscar un chat…',batchTitle:'Chats creados 💛 Envía cada invitación:',moreContacts:'📇 Elegir más contactos',groupTitle:'👥 Grupo OKAPIZO',typeOpt:'Tipo de chat (opcional)',step1:'Toca «Entrar ahora»',step2:'Toca «📇 Mis contactos» o «＋ Nuevo chat»',step3:'Elige a tu gente y envía la invitación por WhatsApp',openChat:'Abrir'},
+en:{contacts:'📇 My contacts',group:'👥 Group',call:'📞 Call',vid:'🎥 Video',callNote:'It opens in your browser and will ask for microphone (and camera on video). Only people in this chat can join.',searchChats:'🔎 Search a chat…',batchTitle:'Chats created 💛 Send each invitation:',moreContacts:'📇 Choose more contacts',groupTitle:'👥 OKAPIZO Group',typeOpt:'Chat type (optional)',step1:'Tap “Enter now”',step2:'Tap “📇 My contacts” or “＋ New chat”',step3:'Choose your people and send the invitation by WhatsApp',openChat:'Open'},
+pt:{contacts:'📇 Meus contatos',group:'👥 Grupo',call:'📞 Ligar',vid:'🎥 Vídeo',callNote:'Abre no navegador e pede microfone (e câmera no vídeo). Só entra quem está neste chat.',searchChats:'🔎 Buscar um chat…',batchTitle:'Chats criados 💛 Envia cada convite:',moreContacts:'📇 Escolher mais contatos',groupTitle:'👥 Grupo OKAPIZO',typeOpt:'Tipo de chat (opcional)',step1:'Toca em “Entrar agora”',step2:'Toca em “📇 Meus contatos” ou “＋ Novo chat”',step3:'Escolhe a tua gente e envia o convite por WhatsApp',openChat:'Abrir'},
+fr:{contacts:'📇 Mes contacts',group:'👥 Groupe',call:'📞 Appeler',vid:'🎥 Vidéo',callNote:'Cela s’ouvre dans ton navigateur et demandera le micro (et la caméra en vidéo). Seules les personnes de ce chat peuvent entrer.',searchChats:'🔎 Rechercher un chat…',batchTitle:'Chats créés 💛 Envoie chaque invitation :',moreContacts:'📇 Choisir plus de contacts',groupTitle:'👥 Groupe OKAPIZO',typeOpt:'Type de chat (optionnel)',step1:'Touche « Entrer maintenant »',step2:'Touche « 📇 Mes contacts » ou « ＋ Nouveau chat »',step3:'Choisis tes proches et envoie l’invitation par WhatsApp',openChat:'Ouvrir'},
+it:{contacts:'📇 I miei contatti',group:'👥 Gruppo',call:'📞 Chiama',vid:'🎥 Video',callNote:'Si apre nel browser e chiederà microfono (e fotocamera in video). Entra solo chi è in questa chat.',searchChats:'🔎 Cerca una chat…',batchTitle:'Chat create 💛 Invia ogni invito:',moreContacts:'📇 Scegli altri contatti',groupTitle:'👥 Gruppo OKAPIZO',typeOpt:'Tipo di chat (facoltativo)',step1:'Tocca «Entra ora»',step2:'Tocca «📇 I miei contatti» o «＋ Nuova chat»',step3:'Scegli le tue persone e invia l’invito su WhatsApp',openChat:'Apri'}};
+function rcx(){return RC_X[L()]||RC_X.es;}
+const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],listSearch:'',last:{},unread:{}};
 try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else RC.pending=sessionStorage.getItem('okapizo:chatreal-pending')||'';}catch(e){}
 function rcConsent(){try{return localStorage.getItem('okapizo:chatreal-consent')==='1';}catch(e){return false;}}
 function rcSetConsent(){try{localStorage.setItem('okapizo:chatreal-consent','1');}catch(e){}}
@@ -9352,6 +9384,13 @@ async function rcLoad(){
       if(RC.profile){
         RC.convs=rcMust(await c.from('conversations').select('*').order('created_at',{ascending:false}))||[];
         for(const conv of RC.convs){const ms=rcMust(await c.from('conversation_members').select('user_id,member_role,left_at,deleted_at').eq('conversation_id',conv.id))||[];const ids=ms.filter(x=>!x.left_at).map(x=>x.user_id);let names={};if(ids.length){let ps;try{ps=rcMust(await c.from('profiles').select('id,display_name,role,avatar_path,avatar_emoji,avatar_color').in('id',ids))||[];}catch(e){ps=rcMust(await c.from('profiles').select('id,display_name').in('id',ids))||[];}ps.forEach(p=>names[p.id]=p);}RC.members[conv.id]=ms.filter(x=>!x.left_at).map(x=>{const pr=names[x.user_id]||{};return{id:x.user_id,name:pr.display_name||'OKAPIZO 💛',role:x.member_role,avatar_path:pr.avatar_path,avatar_emoji:pr.avatar_emoji,avatar_color:pr.avatar_color,profileRole:pr.role};});}
+        RC.last={};RC.unread={};
+        for(const conv of RC.convs){try{
+          const lm=rcMust(await c.from('messages').select('body,kind,attachment_name,created_at,sender_id').eq('conversation_id',conv.id).is('deleted_at',null).order('created_at',{ascending:false}).limit(1))||[];
+          if(lm.length)RC.last[conv.id]=lm[0];
+          const un=await c.from('messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',RC.user.id).is('read_at',null).is('deleted_at',null);
+          RC.unread[conv.id]=(un&&un.count)||0;
+        }catch(e){}}
         if(RC.current&&RC.convs.some(x=>x.id===RC.current))await rcOpenThread(RC.current,true);
       }
     }
@@ -9413,15 +9452,15 @@ function rcGuideHTML(){
   const t=rct();
   if(rcGuideHidden())return '<button type="button" class="rc-soft rc-show-guide" id="rcShowGuide">'+esc(t.showGuide)+'</button>';
   return '<section class="rc-guide" aria-label="'+esc(t.guide)+'"><div class="rc-guide-head"><h3>💛 '+esc(t.guide)+'</h3><button type="button" class="rc-guide-close" id="rcHideGuide" aria-label="'+esc(t.hideGuide)+'">✕</button></div><ol class="rc-steps">'
-    +'<li><span class="rc-num">1</span><span>'+esc(t.step1)+'</span></li>'
-    +'<li><span class="rc-num">2</span><span>'+esc(t.step2)+'</span></li>'
-    +'<li><span class="rc-num">3</span><span>'+esc(t.step3)+'</span></li></ol>'
+    +'<li><span class="rc-num">1</span><span>'+esc(rcx().step1)+'</span></li>'
+    +'<li><span class="rc-num">2</span><span>'+esc(rcx().step2)+'</span></li>'
+    +'<li><span class="rc-num">3</span><span>'+esc(rcx().step3)+'</span></li></ol>'
     +'<button type="button" class="rc-soft rc-listen" id="rcListenGuide">'+esc(t.listen)+'</button></section>';
 }
 function rcPendingHTML(){const t=rct();return RC.pending?'<div class="rc-pending" role="note">💌 '+esc(t.pendingExplain)+'</div>':'';}
 function rcChoicesHTML(){
   const t=rct(); if(!RC.newOpen)return '';
-  return '<section class="rc-choices" aria-label="'+esc(t.choose)+'"><h3>'+esc(t.typeQ)+'</h3><div class="rc-emo">'+t.chatTypes.map((x,i)=>'<button type="button" class="stick" data-rctype="'+i+'" aria-pressed="'+(RC.chatType===i)+'" style="'+(RC.chatType===i?'background:#0b4f8a;color:#fff':'')+'">'+esc(x)+'</button>').join('')+'</div><h3>'+esc(t.choose)+'</h3><div class="rc-choice-grid">'
+  return '<section class="rc-choices" aria-label="'+esc(t.choose)+'"><h3>'+esc(t.choose)+'</h3><div class="rc-choice-grid">'
     +'<button type="button" class="rc-choice" data-rcchoice="contacts">'+esc(t.find)+'</button>'
     +'<button type="button" class="rc-choice" data-rcchoice="whats">'+esc(t.inviteWhats)+'</button>'
     +'<button type="button" class="rc-choice" data-rcchoice="mail">'+esc(t.inviteMail)+'</button>'
@@ -9435,12 +9474,66 @@ function rcInviteText(){
 async function rcCreateInvite(){
   const c=await rcClient();
   const id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return (ch==='x'?r:(r&0x3|0x8)).toString(16);}));
-  rcMust(await c.from('conversations').insert({id:id,kind:'family_group',title:(rct().chatTypes[RC.chatType||0]+(RC.inviteName?' · '+RC.inviteName:'')),created_by:RC.user.id}));
+  rcMust(await c.from('conversations').insert({id:id,kind:'family_group',title:(RC.inviteName||'💛'),created_by:RC.user.id}));
   rcMust(await c.from('conversation_members').insert({conversation_id:id,user_id:RC.user.id,member_role:'admin'}));
   const code=rcMust(await c.rpc('create_invite',{conv:id}));
   RC.current=id; RC.newOpen=false;
   RC.inviteLink='https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L());
   return id;
+}
+async function rcCreateChat(title,uses){
+  const c=await rcClient();
+  const id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,ch=>{const r=Math.random()*16|0;return (ch==='x'?r:(r&0x3|0x8)).toString(16);}));
+  rcMust(await c.from('conversations').insert({id:id,kind:'family_group',title:title,created_by:RC.user.id}));
+  rcMust(await c.from('conversation_members').insert({conversation_id:id,user_id:RC.user.id,member_role:'admin'}));
+  let code;
+  try{code=rcMust(await c.rpc('create_invite',{conv:id,ttl_days:7,uses_max:uses||1}));}
+  catch(e){code=rcMust(await c.rpc('create_invite',{conv:id}));}
+  return {id:id,link:'https://okapizo.com/app/?chatreal='+encodeURIComponent(code)+'&lang='+encodeURIComponent(L())};
+}
+function rcBatchHTML(){
+  if(!RC.batch.length)return '';const t=rct(),x=rcx();
+  return '<section class="rc-batch"><h3>'+esc(x.batchTitle)+'</h3>'
+    +RC.batch.map((b,i)=>{const txt=t.inviteText.replace('{name}',b.name?' '+b.name:'').replace('{link}',b.link);
+      const digits=b.tel&&typeof chatWaDigits==='function'?chatWaDigits(b.tel):'';
+      return '<div class="rc-batch-row"><b>'+esc(b.name||'💛')+'</b>'
+      +'<a class="rc-soft link" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'?text='+encodeURIComponent(txt)+'">'+esc(t.whats)+'</a>'
+      +(b.mail?'<a class="rc-soft link" href="mailto:'+encodeURIComponent(b.mail)+'?subject=OKAPIZO&body='+encodeURIComponent(txt)+'">'+esc(t.mail)+'</a>':'')
+      +'<button type="button" class="rc-soft" data-rcbatchcopy="'+i+'">'+esc(t.copy)+'</button>'
+      +'<button type="button" class="rc-soft" data-rcbatchopen="'+esc(b.id)+'">'+esc(x.openChat)+' ›</button></div>';}).join('')
+    +'<button type="button" class="rc-primary rc-newbig" id="rcMoreContacts" style="margin-top:10px">'+esc(x.moreContacts)+'</button></section>';
+}
+async function rcPickContacts(){
+  const t=rct();
+  if(!(navigator.contacts&&typeof navigator.contacts.select==='function')){
+    RC.contactNote=t.contactsNo;RC.newOpen=true;rcRender();return;
+  }
+  try{
+    let props=['name','tel','email'];
+    try{if(typeof navigator.contacts.getProperties==='function'){const sup=await navigator.contacts.getProperties();const ok=props.filter(x=>sup.indexOf(x)>=0);if(ok.length)props=ok;}}catch(e){}
+    let picked;
+    try{picked=await navigator.contacts.select(props,{multiple:true});}
+    catch(e){if(e&&e.name==='AbortError')throw e;picked=await navigator.contacts.select(['name','tel'],{multiple:true});}
+    if(!picked||!picked.length)return;
+    RC.busy=true;RC.err='';rcRender();
+    for(const c of picked.slice(0,20)){
+      const name=String((c.name&&c.name[0])||'').replace(/\s+/g,' ').trim().slice(0,40);
+      const tel=String((c.tel&&c.tel[0])||'').trim().slice(0,24);
+      const mail=String((c.email&&c.email[0])||'').trim().slice(0,80);
+      const made=await rcCreateChat(name||'💛',1);
+      RC.batch.unshift({id:made.id,name:name,tel:tel,mail:mail,link:made.link});
+    }
+    RC.current=null;RC.newOpen=false;RC.contactNote='';
+  }catch(e){if(!e||e.name!=='AbortError'){RC.contactNote=t.contactsNo;RC.newOpen=true;RC.err=rcErrText(e);}}
+  RC.busy=false;await rcLoad();
+}
+async function rcStartGroup(){
+  RC.busy=true;RC.err='';rcRender();
+  try{
+    const made=await rcCreateChat(rcx().groupTitle,20);
+    RC.current=made.id;RC.inviteLink=made.link;RC.inviteName='';RC.inviteTel='';RC.inviteMail='';RC.contactNote='';
+  }catch(e){RC.err=rcErrText(e);}
+  RC.busy=false;await rcLoad();
 }
 async function rcStartInvite(kind){
   RC.busy=true;RC.err='';rcRender();
@@ -9600,24 +9693,37 @@ function rcRender(keepScroll){
       +'<label class="rc-consent"><input type="checkbox" id="rcConsent" '+(rcConsent()?'checked':'')+'><span>'+esc(t.consent)+' <a href="privacidad-app.html" target="_blank" rel="noopener">'+esc(t.priv)+'</a> · <a href="terminos-app.html" target="_blank" rel="noopener">'+esc(t.terms)+'</a></span></label>'
       +'<button type="button" class="rc-primary rc-newbig" id="rcSaveProfile">💛 '+esc(t.save)+'</button>'+rcGuideHTML()+'<p class="rc-note">'+esc(t.adult)+'</p>';
   }else if(!RC.current){
-    h+='<button type="button" class="rc-primary rc-newbig" id="rcNew" aria-expanded="'+(!!RC.newOpen)+'">'+esc(t.newChat)+'</button>'
-      +rcChoicesHTML();
+    h+='<input id="rcListSearch" class="rc-search" type="search" placeholder="'+esc(rcx().searchChats)+'" aria-label="'+esc(rcx().searchChats)+'" value="'+esc(RC.listSearch||'')+'">'
+      +'<div class="rc-top3"><button type="button" class="b-new" id="rcNew" aria-expanded="'+(!!RC.newOpen)+'">'+esc(t.newChat)+'</button>'
+      +'<button type="button" class="b-cont" id="rcContactsBtn">'+esc(rcx().contacts)+'</button>'
+      +'<button type="button" class="b-group" id="rcGroupBtn">'+esc(rcx().group)+'</button></div>'
+      +rcChoicesHTML()+rcBatchHTML();
+    h+=RC.convs.map(conv=>{const other=(RC.members[conv.id]||[]).find(m=>m.id!==RC.user.id);const lm=RC.last[conv.id];const un=RC.unread[conv.id]||0;
+      const preview=lm?((lm.sender_id===RC.user.id?'✓ ':'')+(lm.body||lm.attachment_name||'📎')):esc((RC.members[conv.id]||[]).map(x=>x.name).join(', '));
+      return '<button type="button" class="rc-conv" data-rcconv="'+esc(conv.id)+'">'+rcAvatarHTML(other||{name:rcConvTitle(conv)})
+      +'<span class="grow"><b>'+esc(rcConvTitle(conv))+'</b><span class="rc-last">'+esc(preview)+'</span></span>'
+      +'<span class="rc-meta">'+(lm?'<small>'+esc(rcTime(lm.created_at))+'</small>':'')+(un?'<span class="rc-unread">'+un+'</span>':'')+'</span></button>';}).join('')
+      +'<button type="button" class="rc-fab" id="rcFab" aria-label="'+esc(t.newChat)+'">＋</button>';
     h+=rcMyAvatarHTML();
     if(!RC.convs.length)h+='<div class="rc-empty"><b>'+esc(t.emptyTitle)+'</b><br><span class="rc-example">'+esc(t.emptyExample)+'</span><p class="rc-note">'+esc(t.noChats)+'</p><button type="button" class="rc-primary rc-newbig" id="rcNewEmpty">'+esc(t.newChat)+'</button></div>';
     h+='<details class="rc-more"><summary>💌 '+esc(t.accept)+'</summary><div class="rc-row"><input id="rcCode" class="rc-code" placeholder="'+esc(t.codePh)+'" value="'+esc(RC.pending||'')+'"><button type="button" class="rc-soft" id="rcAccept">'+esc(t.accept)+'</button></div></details>'
       +'<div class="rc-row"><label class="rc-lab grow">'+esc(t.name)+'<input id="rcNameEdit" maxlength="40" value="'+esc(RC.profile.display_name||'')+'"></label><label class="rc-lab">'+esc(t.myRole)+'<select id="rcRoleEdit">'+Object.keys(t.roles).map(k=>'<option value="'+k+'"'+(((RC.profile.role===k)||(k==='amigo'&&localStorage.getItem('okapizo:chatreal-role')==='amigo'))?' selected':'')+'>'+esc(t.roles[k])+'</option>').join('')+'</select></label><button type="button" class="rc-soft" id="rcSaveName">💛</button></div>';
-    h+=RC.convs.map(conv=>{const other=(RC.members[conv.id]||[]).find(m=>m.id!==RC.user.id);return '<button type="button" class="rc-conv" data-rcconv="'+esc(conv.id)+'">'+rcAvatarHTML(other||{name:rcConvTitle(conv)})+'<span class="grow"><b>'+esc(rcConvTitle(conv))+'</b><small>'+esc((RC.members[conv.id]||[]).map(x=>x.name).join(', '))+'</small></span><span aria-hidden="true">›</span></button>';}).join('');
     if(RC.user&&RC.user.is_anonymous)h+='<details class="rc-more"><summary>✉️ '+esc(t.saveEmail)+'</summary><p class="rc-note">'+esc(t.saveEmailNote)+'</p><div class="rc-row"><input id="rcLinkEmail" type="email" autocomplete="email" inputmode="email" class="rc-code" placeholder="'+esc(t.emailPh)+'" value="'+esc(rcKnownEmail())+'"><button type="button" class="rc-soft" id="rcLinkEmailBtn">✉️ '+esc(t.saveEmail)+'</button></div></details>';
     h+=rcGuideHTML()+'<p class="rc-note">'+esc(t.adult)+'</p><div class="rc-row"><button type="button" class="rc-soft" id="rcSignOut">'+esc(t.signOut)+'</button><button type="button" class="rc-danger" id="rcDelAccount">'+esc(t.delAccount)+'</button></div>';
   }else{
     const conv=RC.convs.find(x=>x.id===RC.current)||{id:RC.current};
     const others=(RC.members[RC.current]||[]).filter(x=>x.id!==RC.user.id);
-    h+='<button type="button" class="rc-back" id="rcBack">'+esc(t.back)+'</button>'
-      +'<h3 class="rc-thread-title">'+esc(rcConvTitle(conv))+'</h3><p class="rc-note">'+esc(t.members)+': '+esc((RC.members[RC.current]||[]).map(x=>x.id===RC.user.id?t.you:(x.name+(x.profileRole&&t.roles[x.profileRole]?' · '+t.roles[x.profileRole]:''))).join(', '))+'</p>'
+    h+='<div class="rc-thread-top"><button type="button" class="rc-back" id="rcBack" aria-label="'+esc(t.back)+'">←</button>'
+      +rcAvatarHTML(others[0]||{name:rcConvTitle(conv)})
+      +'<h3 class="rc-thread-title">'+esc(rcConvTitle(conv))+'</h3>'
+      +'<span class="rc-head-call"><a target="_blank" rel="noopener" aria-label="'+esc(rcx().call)+'" title="'+esc(rcx().call)+'" href="'+esc(rcVideoLink())+'#config.startWithVideoMuted=true">📞</a>'
+      +'<a class="vid" target="_blank" rel="noopener" aria-label="'+esc(rcx().vid)+'" title="'+esc(rcx().vid)+'" href="'+esc(rcVideoLink())+'#config.startWithVideoMuted=false">🎥</a></span></div>'
+      +'<p class="rc-note">'+esc(rcx().callNote)+'</p>'
+      +'<p class="rc-note">'+esc(t.members)+': '+esc((RC.members[RC.current]||[]).map(x=>x.id===RC.user.id?t.you:(x.name+(x.profileRole&&t.roles[x.profileRole]?' · '+t.roles[x.profileRole]:''))).join(', '))+'</p>'
       +'<div class="rc-row">'+(RC.members[RC.current]||[]).map(m=>rcAvatarHTML(m,true)).join('')+'</div><details class="rc-more"><summary>☰ '+esc(t.options||'Opciones')+'</summary><div class="rc-tools"><button type="button" class="rc-soft" id="rcInvite">💛 '+esc(t.invite)+'</button>'
-      +'<a class="rc-soft" target="_blank" rel="noopener" href="'+esc(rcVideoLink())+'">'+esc(t.videoCall)+'</a>'
       +'<button type="button" class="rc-soft" id="rcShareVideo">'+esc(t.shareVideo)+'</button></div>'
-      +'<p class="rc-note">'+esc(t.videoNote)+'</p><input id="rcSearch" class="rc-search" type="search" placeholder="'+esc(t.searchPh)+'" aria-label="'+esc(t.searchPh)+'" value="'+esc(RC.search||'')+'"></details>';
+      +'<p class="rc-note">'+esc(rcx().typeOpt)+'</p><div class="rc-emo">'+t.chatTypes.map((x,i)=>'<button type="button" class="stick" data-rctype="'+i+'">'+esc(x)+'</button>').join('')+'</div>'
+      +'<input id="rcSearch" class="rc-search" type="search" placeholder="'+esc(t.searchPh)+'" aria-label="'+esc(t.searchPh)+'" value="'+esc(RC.search||'')+'"></details>';
     if(RC.inviteLink){
       const txt=rcInviteText();
       const digits=RC.inviteTel&&typeof chatWaDigits==='function'?chatWaDigits(RC.inviteTel):'';
@@ -9632,7 +9738,7 @@ function rcRender(keepScroll){
     if(!RC.msgs.length)h+='<p class="rc-note center">'+esc(t.empty)+'</p>';
     else if(!shown.length)h+='<p class="rc-note center">'+esc(t.noResults)+'</p>';
     h+=shown.map(m=>{const me=m.sender_id===RC.user.id;const parent=m.reply_to?RC.msgs.find(x=>x.id===m.reply_to):null;
-      const sender=(RC.members[RC.current]||[]).find(x=>x.id===m.sender_id);return '<div class="rc-msg '+(me?'me':'them')+'">'+rcAvatarHTML(sender||{name:rcMemberName(RC.current,m.sender_id)},true)+' <small>'+esc(me?t.you:rcMemberName(RC.current,m.sender_id))+' · '+esc(rcTime(m.created_at))+(me?' · '+esc(m.read_at?t.read:t.sent):'')+'</small>'
+      const sender=(RC.members[RC.current]||[]).find(x=>x.id===m.sender_id);return '<div class="rc-msg '+(me?'me':'them')+'">'+rcAvatarHTML(sender||{name:rcMemberName(RC.current,m.sender_id)},true)+' <small>'+esc(me?t.you:rcMemberName(RC.current,m.sender_id))+' · '+esc(rcTime(m.created_at))+(me?' <span class="rc-ticks'+(m.read_at?' read':'')+'" aria-label="'+esc(m.read_at?t.read:t.sent)+'">'+(m.read_at?'✓✓':'✓')+'</span>':'')+'</small>'
       +(parent?'<div class="rc-quote">↩️ '+esc(rcMemberName(RC.current,parent.sender_id))+': '+esc(String(parent.body||parent.attachment_name||'').slice(0,120))+'</div>':'')
       +(m.body?'<p'+(/^\s*[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D\s]+$/u.test(m.body)||/^(🌿|🤗|✅|🆘)\s/.test(m.body)?' class="rc-bigemo"':'')+'>'+esc(m.body)+'</p>':'')+rcMsgAttachHTML(m)+rcReactionsHTML(m)
       +'<div class="rc-msg-actions"><button type="button" data-rcreply="'+esc(m.id)+'">↩️ '+esc(t.reply)+'</button>'
@@ -9641,7 +9747,7 @@ function rcRender(keepScroll){
     h+='</div>'
       +(RC.replyTo?'<div class="rc-replying">↩️ '+esc(t.replying)+' '+esc(String(RC.replyTo.body||RC.replyTo.attachment_name||'').slice(0,120))+' <button type="button" class="rc-soft" id="rcCancelReply">'+esc(t.cancel)+'</button></div>':'')
       +rcAttachMenuHTML()+rcEmoHTML()+rcPreviewHTML()
-      +'<div class="rc-composer"><button type="button" class="rc-plus" id="rcPlus" aria-label="'+esc(t.attach)+'" aria-expanded="'+(!!RC.attachOpen)+'">＋</button><button type="button" class="rc-plus" id="rcEmo" aria-label="😊" aria-expanded="'+(!!RC.emoOpen)+'">😊</button><textarea id="rcText" rows="1" maxlength="1000" placeholder="'+esc(t.msgPh)+'"></textarea><button type="button" id="rcSend" aria-label="'+esc(t.send)+'">➤</button></div>'
+      +'<div class="rc-composer"><button type="button" class="rc-plus" id="rcEmo" aria-label="😊" aria-expanded="'+(!!RC.emoOpen)+'">😊</button><textarea id="rcText" rows="1" maxlength="1000" placeholder="'+esc(t.msgPh)+'"></textarea><button type="button" class="rc-plus" id="rcPlus" aria-label="'+esc(t.attach)+'" aria-expanded="'+(!!RC.attachOpen)+'">＋</button><button type="button" id="rcMic" aria-label="'+esc(t.voiceNote)+'">🎙️</button><button type="button" id="rcSend" aria-label="'+esc(t.send)+'" hidden>➤</button></div>'
       +'<details class="rc-more"><summary>☰</summary><div class="rc-row wrap">'
       +others.map(o=>'<button type="button" class="rc-soft" data-rcblock="'+esc(o.id)+'">'+esc(t.block)+' · '+esc(o.name)+'</button><button type="button" class="rc-soft" data-rcreport="'+esc(o.id)+'">'+esc(t.report)+' · '+esc(o.name)+'</button>').join('')
       +'<button type="button" class="rc-soft" id="rcLeave">'+esc(t.leave)+'</button><button type="button" class="rc-danger" id="rcDelForMe">'+esc(t.delForMe)+'</button></div></details>';
@@ -9684,7 +9790,7 @@ function rcShareLocation(){
 function rcBind(){
   const t=rct();const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener('click',fn);};
   on('rcClose',closeRealChat);
-  on('rcListenGuide',()=>{const t=rct();speakDynamic(t.guide+'. 1. '+t.step1+'. 2. '+t.step2+'. 3. '+t.step3+'.');});
+  on('rcListenGuide',()=>{const t=rct();speakDynamic(t.guide+'. 1. '+rcx().step1+'. 2. '+rcx().step2+'. 3. '+rcx().step3+'.');});
   on('rcEnterNow',async()=>{
     const name=((document.getElementById('rcName')||{}).value||'').trim().slice(0,40);
     if(!(document.getElementById('rcConsent')||{}).checked){RC.err=t.needConsent;rcRender();return;}
@@ -9733,8 +9839,15 @@ function rcBind(){
   });
   on('rcSaveName',async()=>{const name=(document.getElementById('rcNameEdit')||{}).value.trim().slice(0,40);if(!name)return;const role=(document.getElementById('rcRoleEdit')||{}).value||'familia';try{localStorage.setItem('okapizo:chatreal-role',role);}catch(e){}try{const c=await rcClient();try{RC.profile=rcMust(await c.from('profiles').update({display_name:name,lang:L(),role:role}).eq('id',RC.user.id).select().single());}catch(e2){RC.profile=rcMust(await c.from('profiles').update({display_name:name,lang:L(),role:role==='amigo'?'familia':role}).eq('id',RC.user.id).select().single());}RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcLoad();});
   on('rcNew',()=>{RC.newOpen=!RC.newOpen;rcRender();});
+  on('rcContactsBtn',()=>rcPickContacts());
+  on('rcMoreContacts',()=>rcPickContacts());
+  on('rcGroupBtn',()=>rcStartGroup());
+  document.querySelectorAll('[data-rcbatchcopy]').forEach(b=>b.addEventListener('click',async()=>{const it=RC.batch[+b.dataset.rcbatchcopy];if(!it)return;try{await navigator.clipboard.writeText(it.link);toast(t.copied);}catch(e){}}));
+  document.querySelectorAll('[data-rcbatchopen]').forEach(b=>b.addEventListener('click',()=>rcOpenThread(b.dataset.rcbatchopen)));
+  const listSearch=document.getElementById('rcListSearch');
+  if(listSearch)listSearch.addEventListener('input',()=>{RC.listSearch=listSearch.value;const q=RC.listSearch.trim().toLowerCase();document.querySelectorAll('.rc-conv').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});});
   on('rcNewEmpty',()=>{RC.newOpen=true;rcRender();const b=document.getElementById('rcNew');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});});
-  document.querySelectorAll('[data-rcchoice]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.rcchoice;if(k==='contacts')rcPickContact();else rcStartInvite(k);}));
+  document.querySelectorAll('[data-rcchoice]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.rcchoice;if(k==='contacts')rcPickContacts();else rcStartInvite(k);}));
   on('rcAccept',async()=>{const code=(document.getElementById('rcCode')||{}).value.trim().toUpperCase();if(!code)return;RC.busy=true;rcRender();try{const c=await rcClient();RC.current=rcMust(await c.rpc('accept_invite',{code:code}));RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}RC.busy=false;await rcLoad();});
   document.querySelectorAll('[data-rcconv]').forEach(b=>b.addEventListener('click',()=>rcOpenThread(b.dataset.rcconv)));
   on('rcBack',()=>{RC.current=null;RC.msgs=[];if(RC.unsub){RC.unsub();RC.unsub=null;}rcLoad();});
@@ -9743,13 +9856,18 @@ function rcBind(){
   on('rcShare',async()=>{const txt=rcInviteText();if(navigator.share){try{await navigator.share({title:'OKAPIZO',text:txt,url:RC.inviteLink});}catch(e){}}else{try{await navigator.clipboard.writeText(RC.inviteLink);toast(t.copied);}catch(e){}}});
   const send=async()=>{const ta=document.getElementById('rcText');const body=ta?ta.value.trim().slice(0,1000):'';if(!body&&!RC.attach)return;const ok=await rcSendBody(body);if(!ok){const n=document.getElementById('rcText');if(n)n.value=body;}};
   on('rcSend',send);
-  const ta=document.getElementById('rcText');if(ta)ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+  const ta=document.getElementById('rcText');if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+    ta.addEventListener('input',()=>{const has=!!ta.value.trim()||!!RC.attach;const mic=document.getElementById('rcMic'),snd=document.getElementById('rcSend');if(mic)mic.hidden=has;if(snd)snd.hidden=!has;});}
+  on('rcMic',()=>rcToggleVoiceNote());
+  on('rcFab',()=>{RC.newOpen=true;rcRender();window.scrollTo(0,0);const ov=document.getElementById('realChatOverlay');if(ov)ov.scrollTop=0;});
   document.querySelectorAll('[data-rcdelmsg]').forEach(b=>b.addEventListener('click',async()=>{try{const c=await rcClient();const dm=RC.msgs.find(x=>x.id===b.dataset.rcdelmsg);rcMust(await c.from('messages').update({deleted_at:new Date().toISOString()}).eq('id',b.dataset.rcdelmsg));if(dm&&dm.attachment_path){try{await c.storage.from('chat-attachments').remove([dm.attachment_path]);}catch(e2){}}RC.msgs=RC.msgs.filter(x=>x.id!==b.dataset.rcdelmsg);}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   document.querySelectorAll('[data-rcblock]').forEach(b=>b.addEventListener('click',async()=>{try{const c=await rcClient();rcMust(await c.from('blocks').insert({blocker_id:RC.user.id,blocked_id:b.dataset.rcblock}));RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   document.querySelectorAll('[data-rcreport]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm(t.reportQ))return;try{const c=await rcClient();rcMust(await c.from('reports').insert({reporter_id:RC.user.id,reported_user_id:b.dataset.rcreport,conversation_id:RC.current,reason:'report'}));RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   on('rcHideGuide',()=>{try{localStorage.setItem('okapizo:chatreal-guide','0');}catch(e){}rcRender(true);});
   on('rcShowGuide',()=>{try{localStorage.removeItem('okapizo:chatreal-guide');}catch(e){}rcRender(true);});
-  document.querySelectorAll('[data-rctype]').forEach(b=>b.addEventListener('click',()=>{RC.chatType=+b.dataset.rctype;rcRender(true);}));
+  document.querySelectorAll('[data-rctype]').forEach(b=>b.addEventListener('click',async()=>{RC.chatType=+b.dataset.rctype;
+    if(RC.current){try{const c=await rcClient();rcMust(await c.from('conversations').update({title:t.chatTypes[RC.chatType]}).eq('id',RC.current));RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}await rcLoad();}
+    else rcRender(true);}));
   on('rcPlus',()=>{RC.attachOpen=!RC.attachOpen;RC.emoOpen=false;rcRender(true);});
   on('rcEmo',()=>{RC.emoOpen=!RC.emoOpen;RC.attachOpen=false;rcRender(true);});
   document.querySelectorAll('[data-rcemo]').forEach(b=>b.addEventListener('click',async()=>{RC.emoOpen=false;await rcSendBody(b.dataset.rcemo);}));
