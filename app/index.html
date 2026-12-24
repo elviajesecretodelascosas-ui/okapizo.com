@@ -1036,6 +1036,27 @@ body[data-page="hablar"] #bottomNav [data-page="calma"]{display:flex}
 .learn-hiddenitem button{min-height:52px;border-radius:15px;border:2px solid #9fc6e4;background:#eef6fd;color:var(--blue-deep);font:inherit;font-weight:800;padding:8px 14px}
 .food-point-listen{width:100%;margin-top:10px}
 @media(max-width:380px){.learn-tools{grid-template-columns:1fr}.learn-tools .bigbtn{min-height:62px}}
+
+/* Evaluación paso a paso + Padres por caminos claros */
+.eval-card{scroll-margin-top:96px;font-family:'Nunito',system-ui,sans-serif}
+.eval-area{display:inline-block;background:#eef6fd;border:1.5px solid #bcd9ef;color:#24567d;border-radius:999px;padding:5px 14px;font-weight:800}
+.eval-q{background:linear-gradient(160deg,#fff8e8,#fffefa 65%);border:2px solid #ecd9a8;border-left:7px solid #e9bc55;border-radius:24px;padding:20px 18px;margin:14px 0;box-shadow:0 8px 20px rgba(150,110,30,.10)}
+.eval-q p{font-size:1.28rem;line-height:1.5;font-weight:700;color:#2c4257;margin:0 0 16px}
+.eval-opts{display:grid;gap:10px}
+.eval-opts button{min-height:64px;border-radius:18px;border:2px solid #d9e4ee;background:#fff;font:inherit;font-size:1.15rem;font-weight:800;color:#33536e;padding:12px}
+.eval-opts button.on{background:linear-gradient(150deg,#f7d98a,#e9bc55);border-color:#c9972f;color:#4a3200;box-shadow:0 6px 16px rgba(180,130,30,.25)}
+.eval-nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+.eval-nav button{min-height:62px;border-radius:18px;border:2px solid #bcd9ef;background:#eef6fd;font:inherit;font-size:1.08rem;font-weight:900;color:#123a5c;padding:10px}
+.eval-nav button:last-child{background:linear-gradient(180deg,#f7d98a,#e9bc55);border-color:#c9972f;color:#4a3200}
+.eval-solution{background:#fff7e0;border:2px solid #e8c96a;border-radius:18px;padding:12px 16px;margin:12px 0}
+.subpath{margin:12px 0;border:1.5px solid var(--line);border-radius:22px;background:#fffefa;overflow:hidden}
+.subpath>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px;font-weight:900;color:var(--blue-deep);font-size:1.12rem}
+.subpath>summary::-webkit-details-marker{display:none}
+.subpath>summary small{display:block;font-weight:600;color:#5b7186;font-size:.94rem;margin-top:2px}
+.subpath>summary .chev{margin-left:auto;font-size:1.5rem;color:#b98a3e}
+.subpath[open]>summary .chev{transform:rotate(90deg)}
+.subpath .subbody{padding:0 14px 14px}
+.subpath .subbody>.card{margin:8px 0}
 </style>
 </head>
 <body>
@@ -1400,7 +1421,7 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', mode:'parents', bigText:false, contrast:false},
     profile:{name:'', childName:'', age:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{}
   };
 }
@@ -1414,6 +1435,7 @@ const BUILT_GUIDE={es:'Toca un pictograma primero 💛',en:'Touch a pictogram fi
 let crisisIdx = -1;
 let evalAnswers = null;
 let evalResult = null;
+let evalStep = 0;
 let sensAnswers = null;
 let sensResult = null;
 let sensMeta = null;
@@ -1439,6 +1461,7 @@ function loadState(user){
       if(p.mvUse && typeof p.mvUse==='object') d.mvUse = p.mvUse;
       ['learnOrder','learnHidden','learnDeleted'].forEach(k=>{ if(p[k] && typeof p[k]==='object'){ ['historia','consejo'].forEach(c=>{ if(Array.isArray(p[k][c])) d[k][c]=p[k][c].filter(x=>typeof x==='string'); }); } });
       if(p.sensoryDraft&&typeof p.sensoryDraft==='object') d.sensoryDraft=p.sensoryDraft;
+      if(p.evalDraft&&typeof p.evalDraft==='object') d.evalDraft=p.evalDraft;
       return d;
     }
   }catch(e){}
@@ -3018,6 +3041,9 @@ let foodOpen=false;
 let foodPathOpen=false;
 let learnPathsOpen=[false,false,false,false,false,false];
 let parentsOpen=[true,false,false,false,false];
+let acompOpen=[false,false,false,false,false];
+let familiaOpen=[false,false,false];
+let datosOpen=[false,false,false];
 function foodSensHTML(){
   const F=foodt(), X=senst();
   const prof=(S.sensoryProfiles||[]).length ? S.sensoryProfiles[S.sensoryProfiles.length-1] : null;
@@ -3251,21 +3277,39 @@ qgen:['Quali segnali dobbiamo osservare nei prossimi mesi?','Quando ripetiamo la
 let evalMsg='';
 function evalLevel(score,max){ const r=max?score/max:0; return r<=0.34?0:(r<=0.67?1:2); }
 
+
+const EVAL_W={
+es:{create:'✨ Empezar paso a paso',resume:'▶️ Seguir mi evaluación',step:(a,b)=>'Pregunta '+a+' de '+b,autosaved:'💛 Se guarda sola en este dispositivo, respuesta a respuesta. Puedes parar y seguir luego.',next:'Siguiente →',back:'← Anterior',pause:'Guardar y seguir luego',finish:'Ver resultado y soluciones 💛',need:'Elige una respuesta para seguir 💛',solution:'💡 Solución práctica para probar',savedAuto:'Evaluación guardada 💛',intro:'Una pregunta cada vez, sin prisa. Al final: fortalezas, soluciones en casa y preguntas para su profesional.'},
+en:{create:'✨ Start step by step',resume:'▶️ Continue my assessment',step:(a,b)=>'Question '+a+' of '+b,autosaved:'💛 It saves itself on this device, answer by answer. You can stop and continue later.',next:'Next →',back:'← Back',pause:'Save and continue later',finish:'See result and solutions 💛',need:'Choose an answer to continue 💛',solution:'💡 Practical solution to try',savedAuto:'Assessment saved 💛',intro:'One question at a time, no rush. At the end: strengths, home solutions and questions for their professional.'},
+pt:{create:'✨ Começar passo a passo',resume:'▶️ Continuar a minha avaliação',step:(a,b)=>'Pergunta '+a+' de '+b,autosaved:'💛 Guarda-se sozinha neste dispositivo, resposta a resposta. Podes parar e continuar depois.',next:'Seguinte →',back:'← Anterior',pause:'Guardar e continuar depois',finish:'Ver resultado e soluções 💛',need:'Escolhe uma resposta para continuar 💛',solution:'💡 Solução prática para testar',savedAuto:'Avaliação guardada 💛',intro:'Uma pergunta de cada vez, sem pressa. No fim: pontos fortes, soluções em casa e perguntas para o profissional.'},
+fr:{create:'✨ Commencer pas à pas',resume:'▶️ Continuer mon évaluation',step:(a,b)=>'Question '+a+' sur '+b,autosaved:'💛 Elle se garde toute seule sur cet appareil, réponse après réponse. Tu peux arrêter et continuer plus tard.',next:'Suivant →',back:'← Précédent',pause:'Garder et continuer plus tard',finish:'Voir le résultat et les solutions 💛',need:'Choisis une réponse pour continuer 💛',solution:'💡 Solution pratique à essayer',savedAuto:'Évaluation gardée 💛',intro:'Une question à la fois, sans presse. À la fin : forces, solutions à la maison et questions pour son professionnel.'},
+it:{create:'✨ Inizia passo passo',resume:'▶️ Continua la mia valutazione',step:(a,b)=>'Domanda '+a+' di '+b,autosaved:'💛 Si salva da sola su questo dispositivo, risposta dopo risposta. Puoi fermarti e continuare dopo.',next:'Avanti →',back:'← Precedente',pause:'Salva e continua dopo',finish:'Vedi risultato e soluzioni 💛',need:'Scegli una risposta per continuare 💛',solution:'💡 Soluzione pratica da provare',savedAuto:'Valutazione salvata 💛',intro:'Una domanda alla volta, senza fretta. Alla fine: punti di forza, soluzioni a casa e domande per il suo professionista.'}};
+function evalw(){ return EVAL_W[L()]||EVAL_W.es; }
+function evalDraftSave(){ if(evalAnswers){ S.evalDraft={answers:evalAnswers.slice(),step:evalStep,updatedAt:Date.now()}; save(); } }
+
 function evalHTML(){
   const X=EVAL_X[L()]||EVAL_X.es;
-  let h = '<div class="card"><h3>'+esc(t('evaluation'))+'</h3>';
+  let h = '<div class="card eval-card" id="evalCard"><h3>'+esc(t('evaluation'))+'</h3><p class="muted center">'+esc(evalw().intro)+'</p>';
   if(!evalAnswers){
-    h += '<button class="bigbtn gold" id="evalStart">'+esc(t('evalStart'))+'</button>';
+    const draft=S.evalDraft, dn=draft&&Array.isArray(draft.answers)?draft.answers.filter(a=>a!==null).length:0;
+    h += '<button class="bigbtn gold" id="evalStart" style="font-size:1.15rem;padding:18px">'+esc(dn?evalw().resume:evalw().create)+'</button>'
+      + '<p class="muted center">'+esc(evalw().autosaved)+(dn?' '+esc(X.answered(dn,EVAL_Q.length)):'')+'</p>';
   } else if(!evalResult){
-    const done=evalAnswers.filter(a=>a!==null).length;
-    h += '<p class="center" style="font-weight:800">'+esc(X.answered(done,EVAL_Q.length))+'</p>'
+    const i=Math.min(evalStep,EVAL_Q.length-1), q=EVAL_Q[i], done=evalAnswers.filter(a=>a!==null).length;
+    const icons=['🌿','💛','⭐'];
+    h += '<p class="center" style="font-weight:900;font-size:1.12rem">'+esc(evalw().step(i+1,EVAL_Q.length))+'</p>'
+      + '<div class="bar" aria-hidden="true"><i style="width:'+Math.round((i+1)/EVAL_Q.length*100)+'%"></i></div>'
+      + '<p class="center" id="evalCount" style="font-weight:800">'+esc(X.answered(done,EVAL_Q.length))+'</p>'
+      + '<p class="center"><span class="eval-area">'+esc(EVAL_AREAS[L()][q[0]])+'</span></p>'
       + (evalMsg?'<div class="warn" role="alert">💛 '+esc(evalMsg)+'</div>':'')
-      + EVAL_Q.map((q,i)=>{
-      const opts = [t('never'),t('sometimes'),t('often')].map((lbl,v)=>
-        '<button data-evalq="'+i+'" data-evalv="'+v+'" class="'+(evalAnswers[i]===v?'on':'')+'" aria-pressed="'+(evalAnswers[i]===v)+'">'+esc(lbl)+'</button>').join('');
-      return '<div class="qcard"><p>'+(i+1)+'. '+esc(q[1][L()])+'</p><div class="qopts">'+opts+'</div></div>';
-    }).join('')
-    + '<button class="bigbtn" id="evalFinish">'+esc(t('evalResult'))+'</button>';
+      + '<div class="eval-q"><p>'+esc(q[1][L()])+'</p><div class="eval-opts">'
+      + [t('never'),t('sometimes'),t('often')].map((lbl,v)=>'<button data-evalq="'+i+'" data-evalv="'+v+'" class="'+(evalAnswers[i]===v?'on':'')+'" aria-pressed="'+(evalAnswers[i]===v)+'">'+icons[v]+' '+esc(lbl)+'</button>').join('')
+      + '</div></div>'
+      + '<div class="eval-nav">'
+      + (i>0?'<button id="evalBack">'+esc(evalw().back)+'</button>':'<span></span>')
+      + (i<EVAL_Q.length-1?'<button id="evalNext">'+esc(evalw().next)+'</button>':'<button id="evalFinish">'+esc(evalw().finish)+'</button>')
+      + '</div><button class="bigbtn soft" id="evalPause">'+esc(evalw().pause)+'</button>'
+      + '<p class="muted center">'+esc(evalw().autosaved)+'</p>';
   } else {
     const areas = EVAL_AREAS[L()];
     const maxOf=a=>EVAL_Q.filter(q=>q[0]===a).length*2;
@@ -3283,8 +3327,8 @@ function evalHTML(){
         + '<h3 style="text-align:left;margin:0 0 6px">'+esc(areas[a])+' · '+score+'/'+max+'</h3>'
         + '<div class="bar"><i style="width:'+Math.round(score/max*100)+'%"></i></div>'
         + '<p>'+esc(lvlTxt)+'</p>'
-        + '<p><b>'+esc(X.week)+':</b></p><ul style="margin:6px 0 10px;padding-left:22px">'
-        + X.plan[a].map(p=>'<li style="margin:6px 0">'+esc(p)+'</li>').join('')+'</ul>'
+        + '<div class="eval-solution"><p style="font-weight:900;margin:2px 0 8px">'+esc(evalw().solution)+' · '+esc(X.week)+'</p><ul style="margin:6px 0 10px;padding-left:22px">'
+        + X.plan[a].map(p=>'<li style="margin:6px 0">'+esc(p)+'</li>').join('')+'</ul></div>'
         + '<p><b>'+esc(t('atHome'))+':</b> '+esc(adv.home)+'</p>'
         + '<p><b>'+esc(t('withPro'))+':</b> '+esc(adv.pro)+'</p>'
         + '<p><b>'+esc(t('atSchool'))+':</b> '+esc(adv.school)+'</p></div>';
@@ -3305,7 +3349,7 @@ function evalHTML(){
         + '<p class="muted">'+evalResult.byArea.map((s,a)=>esc(areas[a])+' '+(prev.byArea[a]??'—')+'→'+s).join(' · ')+'</p>';
     }
     h += '<h3>'+esc(t('whereHelp'))+'</h3>'
-      + '<button class="bigbtn gold" id="saveEval">'+esc(t('saveEval'))+'</button>'
+      + '<p class="center" style="font-weight:900">💛 '+esc(evalw().savedAuto)+'</p>'
       + '<button class="bigbtn soft" id="copyEval">'+esc(t('copySummary'))+'</button>'
       + '<button class="bigbtn soft" id="redoEval">'+esc(t('evalStart'))+'</button>';
   }
@@ -3784,13 +3828,20 @@ function parentPath(i,icon,color,body){
   const g=(PARENT_GROUPS[L()]||PARENT_GROUPS.es)[i];
   return pathHTML(icon,color,g[0],g[1],body,parentsOpen[i],'parentPath'+i);
 }
+const SUB_T={es:{voice:['¿Quién te habla?','Voz de madre o de padre.'],profile:['Perfil de mi hijo','Nombre, edad, comunicación y qué le calma.'],stage:['Etapa y edad','Recomendaciones según su momento.'],plan:['Plan de crisis familiar','Señales, qué ayuda y frase corta.'],diary:['Diario','Notas del día a día.'],eval:['Evaluación orientativa','Paso a paso, con soluciones. No es un diagnóstico.'],sens:['Perfil sensorial','Cómo siente el mundo y qué le calma.'],summary:['Resumen para profesionales','Listo para colegio, terapia o fundación.'],users:['Usuarios e instalar','Perfiles en este dispositivo.'],backup:['Respaldo','Copia de seguridad de la familia.'],privacy:['Privacidad y créditos','Datos solo en este dispositivo.']},
+en:{voice:['Who talks to you?','Mother or father voice.'],profile:['My child’s profile','Name, age, communication and what calms them.'],stage:['Stage and age','Recommendations for their moment.'],plan:['Family crisis plan','Signs, what helps and short phrase.'],diary:['Diary','Everyday notes.'],eval:['Guidance assessment','Step by step, with solutions. Not a diagnosis.'],sens:['Sensory profile','How they feel the world and what calms them.'],summary:['Summary for professionals','Ready for school, therapy or foundation.'],users:['Users and install','Profiles on this device.'],backup:['Backup','Family safety copy.'],privacy:['Privacy and credits','Data only on this device.']},
+pt:{voice:['Quem te fala?','Voz de mãe ou de pai.'],profile:['Perfil do meu filho','Nome, idade, comunicação e o que o acalma.'],stage:['Etapa e idade','Recomendações para o momento dele.'],plan:['Plano de crise familiar','Sinais, o que ajuda e frase curta.'],diary:['Diário','Notas do dia a dia.'],eval:['Avaliação orientativa','Passo a passo, com soluções. Não é diagnóstico.'],sens:['Perfil sensorial','Como sente o mundo e o que o acalma.'],summary:['Resumo para profissionais','Pronto para escola, terapia ou fundação.'],users:['Utilizadores e instalar','Perfis neste dispositivo.'],backup:['Cópia de segurança','Cópia da família.'],privacy:['Privacidade e créditos','Dados só neste dispositivo.']},
+fr:{voice:['Qui te parle ?','Voix de mère ou de père.'],profile:['Profil de mon enfant','Nom, âge, communication et ce qui le calme.'],stage:['Étape et âge','Conseils selon son moment.'],plan:['Plan de crise familial','Signes, ce qui aide et phrase courte.'],diary:['Journal','Notes du quotidien.'],eval:['Évaluation d’orientation','Pas à pas, avec solutions. Pas un diagnostic.'],sens:['Profil sensoriel','Comment il ressent le monde et ce qui le calme.'],summary:['Résumé pour professionnels','Prêt pour école, thérapie ou fondation.'],users:['Utilisateurs et installer','Profils sur cet appareil.'],backup:['Sauvegarde','Copie de sécurité de la famille.'],privacy:['Confidentialité et crédits','Données seulement sur cet appareil.']},
+it:{voice:['Chi ti parla?','Voce di madre o di padre.'],profile:['Profilo di mio figlio','Nome, età, comunicazione e cosa lo calma.'],stage:['Tappa ed età','Consigli per il suo momento.'],plan:['Piano di crisi familiare','Segnali, cosa aiuta e frase breve.'],diary:['Diario','Note di ogni giorno.'],eval:['Valutazione orientativa','Passo passo, con soluzioni. Non è una diagnosi.'],sens:['Profilo sensoriale','Come sente il mondo e cosa lo calma.'],summary:['Riassunto per professionisti','Pronto per scuola, terapia o fondazione.'],users:['Utenti e installa','Profili su questo dispositivo.'],backup:['Backup','Copia di sicurezza della famiglia.'],privacy:['Privacy e crediti','Dati solo su questo dispositivo.']}};
+function subPath(id,key,open,body){ const x=(SUB_T[L()]||SUB_T.es)[key];
+  return '<details class="subpath" id="'+id+'"'+(open?' open':'')+'><summary><span>'+esc(x[0])+'<small>'+esc(x[1])+'</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="subbody">'+body+'</div></details>'; }
 function pagePadres(){
   const p = S.profile;
   const diary = S.diary.slice().reverse().slice(0,8)
     .map(e=>'<div class="logitem"><b>'+esc(e.date)+'</b><br>'+esc(e.text)+'</div>').join('');
   const users = userList().map(u=>'<option value="'+esc(u)+'"'+(u===currentUser?' selected':'')+'>'+esc(u)+'</option>').join('');
-  const familia = voiceSegHTML()
-    + '<div class="card"><h3>'+esc(t('profile'))+'</h3>'
+  const familia = subPath('famPath0','voice',familiaOpen[0],voiceSegHTML())
+    + subPath('famPath1','profile',familiaOpen[1],'<div class="card"><h3>'+esc(t('profile'))+'</h3>'
     + '<label>'+esc(t('yourName'))+'</label><input id="pfName" value="'+esc(p.name)+'">'
     + '<label>'+esc(t('childName'))+'</label><input id="pfChild" value="'+esc(p.childName)+'">'
     + '<label>'+esc(t('age'))+'</label><input id="pfAge" inputmode="numeric" value="'+esc(p.age)+'">'
@@ -3802,32 +3853,35 @@ function pagePadres(){
     + '<label>'+esc(t('sensory'))+'</label><textarea id="pfSensory" rows="2">'+esc(p.sensory)+'</textarea>'
     + '<label>'+esc(t('likes'))+'</label><textarea id="pfLikes" rows="2">'+esc(p.likes)+'</textarea>'
     + '<label>'+esc(t('calms'))+'</label><textarea id="pfCalms" rows="2">'+esc(p.calms)+'</textarea>'
-    + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>'
-    + stageCardHTML();
+    + '<button class="bigbtn gold" id="saveProfile">'+esc(t('saveProfile'))+'</button></div>')
+    + subPath('famPath2','stage',familiaOpen[2],stageCardHTML());
   const notice = '<div class="notice" role="note"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 22v12"/><circle cx="24" cy="15" r="1.6" fill="currentColor"/></svg><p>'+esc(t('evalWarn'))+'</p></div>';
-  const acomp = notice + planFormHTML()
-    + '<div class="card"><h3>'+esc(t('diary'))+'</h3>'
+  const acomp = notice
+    + subPath('acompPath0','plan',acompOpen[0],planFormHTML())
+    + subPath('acompPath1','diary',acompOpen[1],'<div class="card"><h3>'+esc(t('diary'))+'</h3>'
     + '<textarea id="diaryText" rows="3" placeholder="'+esc(t('diaryPlaceholder'))+'"></textarea>'
-    + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>'
-    + evalHTML() + sensHTML() + proSummaryHTML();
+    + '<button class="bigbtn gold" id="saveNote">'+esc(t('saveNote'))+'</button>'+diary+'</div>')
+    + subPath('acompPath2','eval',acompOpen[2],evalHTML())
+    + subPath('acompPath3','sens',acompOpen[3],sensHTML())
+    + subPath('acompPath4','summary',acompOpen[4],proSummaryHTML());
   const idioma = '<div class="card"><h3>'+esc(t('language'))+'</h3><div class="langrow" id="langRow2">'
     + LANGS.map(l=>'<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('')+'</div></div>'
     + letterCardHTML();
   const modo = '<div class="card"><div class="seg">'
     + '<button data-mode="parents" aria-pressed="'+(S.settings.mode==='parents')+'" class="'+(S.settings.mode==='parents'?'on':'')+'">'+esc(t('parentMode'))+'</button>'
     + '<button data-mode="kid" aria-pressed="'+(S.settings.mode==='kid')+'" class="'+(S.settings.mode==='kid'?'on':'')+'">'+esc(t('kidMode'))+'</button></div></div>';
-  const datos = '<div class="card"><h3>'+esc(t('settings'))+'</h3>'
+  const datos = subPath('datosPath0','users',datosOpen[0],'<div class="card"><h3>'+esc(t('settings'))+'</h3>'
     + '<label style="display:block">'+esc(t('localUser'))+'</label>'
     + '<select id="userSelect">'+users+'</select>'
     + '<input id="newUser" placeholder="'+esc(t('switchUser'))+'">'
     + '<button class="bigbtn soft" id="switchUserBtn">'+esc(t('switchUser'))+'</button>'
     + '<p class="muted">'+esc(t('currentUser'))+': <b>'+esc(currentUser)+'</b></p>'
     + '<button class="bigbtn soft" id="installBtn">'+esc(t('install'))+'</button>'
-    + '<p class="muted center">'+esc(t('installHint'))+'</p></div>'
-    + backupCardHTML()
-    + '<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+privacyHTML()
+    + '<p class="muted center">'+esc(t('installHint'))+'</p></div>')
+    + subPath('datosPath1','backup',datosOpen[1],backupCardHTML())
+    + subPath('datosPath2','privacy',datosOpen[2],'<div class="card"><h3>'+esc(t('privacy'))+'</h3>'+privacyHTML()
     + '<button class="bigbtn" id="deleteData" style="background:linear-gradient(180deg,#e06a6a,#c0392b)">'+esc(t('deleteData'))+'</button></div>'
-    + creditsHTML();
+    + creditsHTML());
   return '<section class="page on page-padres">'
     + guardHeadHTML('guard-deep',t('parentsTitle'),PARENTS_SUB[L()]||PARENTS_SUB.es)
     + parentPath(0,PARENT_ICONS.family,'#c05a7d',familia)
@@ -3967,10 +4021,13 @@ function bindPage(main){
   bindFood(main);
   for(let i=0;i<5;i++){ const el=document.getElementById('parentPath'+i);
     if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) parentsOpen[i]=el.open; }); }
+  [['famPath',familiaOpen],['acompPath',acompOpen],['datosPath',datosOpen]].forEach(pair=>{
+    pair[1].forEach((_,i)=>{ const el=document.getElementById(pair[0]+i);
+      if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) pair[1][i]=el.open; }); }); });
   for(let i=1;i<6;i++){ const el=document.getElementById('learnPath'+i);
     if(el) el.addEventListener('toggle',()=>{ if(el.isConnected) learnPathsOpen[i]=el.open; }); }
   main.querySelectorAll('[data-go-sensory]').forEach(b=>b.addEventListener('click',()=>{
-    parentsOpen=[false,true,false,false,false];
+    parentsOpen=[false,true,false,false,false]; acompOpen=[false,false,false,true,false];
     try{sessionStorage.setItem('okapizoOpenSensory','1');}catch(e){}
     if(S.settings.mode==='kid'){ S.settings.mode='parents'; save(); }
     go('padres');
@@ -4273,23 +4330,32 @@ function bindPage(main){
     S.diary.push({date:new Date().toLocaleString(), text:v});
     save(); toast(t('noteSaved')); render();
   });
-  on('evalStart','click', ()=>{ evalAnswers = Array(EVAL_Q.length).fill(null); evalResult=null; render(); });
+  const evalScroll=()=>{ const el=document.getElementById('evalCard'); if(el) el.scrollIntoView({block:'start'}); };
+  on('evalStart','click', ()=>{ parentsOpen[1]=true; acompOpen[2]=true; const d=S.evalDraft;
+    if(d&&Array.isArray(d.answers)&&d.answers.length===EVAL_Q.length){ evalAnswers=d.answers.slice(); evalStep=Math.min(EVAL_Q.length-1,Math.max(0,d.step||0)); }
+    else { evalAnswers=Array(EVAL_Q.length).fill(null); evalStep=0; evalDraftSave(); }
+    evalResult=null; evalMsg=''; render(); evalScroll(); });
   main.querySelectorAll('[data-evalq]').forEach(b=>b.addEventListener('click', ()=>{
-    evalAnswers[+b.dataset.evalq] = +b.dataset.evalv; evalMsg=''; render();
+    parentsOpen[1]=true; acompOpen[2]=true;
+    evalAnswers[+b.dataset.evalq] = +b.dataset.evalv; evalMsg='';
+    main.querySelectorAll('[data-evalq="'+b.dataset.evalq+'"]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+    evalDraftSave();
+    const c=document.getElementById('evalCount'); if(c) c.textContent=(EVAL_X[L()]||EVAL_X.es).answered(evalAnswers.filter(a=>a!==null).length,EVAL_Q.length);
   }));
-  on('evalFinish','click', ()=>{
+  on('evalNext','click', ()=>{ parentsOpen[1]=true; acompOpen[2]=true;
+    if(evalAnswers[evalStep]===null){ evalMsg=evalw().need; render(); evalScroll(); return; }
+    evalMsg=''; evalStep=Math.min(EVAL_Q.length-1,evalStep+1); evalDraftSave(); render(); evalScroll(); });
+  on('evalBack','click', ()=>{ parentsOpen[1]=true; acompOpen[2]=true; evalMsg=''; evalStep=Math.max(0,evalStep-1); evalDraftSave(); render(); evalScroll(); });
+  on('evalPause','click', ()=>{ parentsOpen[1]=true; acompOpen[2]=true; evalDraftSave(); evalAnswers=null; evalResult=null; evalMsg=''; render(); toast(evalw().pause+' 💛'); });
+  on('evalFinish','click', ()=>{ parentsOpen[1]=true; acompOpen[2]=true;
     const missing=evalAnswers.filter(a=>a===null).length;
-    if(missing){ evalMsg=(EVAL_X[L()]||EVAL_X.es).missing(missing); render(); return; }
+    if(missing){ evalStep=evalAnswers.findIndex(a=>a===null); evalMsg=(EVAL_X[L()]||EVAL_X.es).missing(missing); evalDraftSave(); render(); evalScroll(); return; }
     evalMsg='';
     const byArea = [0,0,0,0,0];
     EVAL_Q.forEach((q,i)=>{ byArea[q[0]] += evalAnswers[i]; });
     evalResult = {total:byArea.reduce((a,b)=>a+b,0), byArea:byArea};
-    render();
-  });
-  on('saveEval','click', ()=>{
-    if(!evalResult) return;
     S.evaluations.push({date:new Date().toLocaleString(), total:evalResult.total, byArea:evalResult.byArea});
-    save(); toast(t('evalSaved')); render();
+    S.evalDraft=null; save(); toast(evalw().savedAuto); render(); evalScroll();
   });
   on('copyEval','click', ()=>{
     if(!evalResult) return;
@@ -4307,7 +4373,7 @@ function bindPage(main){
     if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(t('copied')));
     else toast(txt);
   });
-  on('redoEval','click', ()=>{ evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg=''; render(); });
+  on('redoEval','click', ()=>{ parentsOpen[1]=true; acompOpen[2]=true; evalAnswers=null; evalResult=null; evalStep=0; S.evalDraft=null; save(); sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg=''; render(); });
   const sensCountUpdate=()=>{ const el=document.getElementById('sensCount');
     if(el){ const done=sensAnswers.filter(a=>a!==null).length+sensMetaDone();
       el.textContent=senst().answered(done,senst().q.length+32); } };
@@ -4315,15 +4381,15 @@ function bindPage(main){
     if(d&&Array.isArray(d.answers)&&d.answers.length===senst().q.length&&Array.isArray(d.meta)&&d.meta.length===8){
       sensAnswers=d.answers.slice(); sensMeta=JSON.parse(JSON.stringify(d.meta)); sensStep=Math.min(7,Math.max(0,d.step||0));
     } else { sensAnswers=Array(senst().q.length).fill(null); sensMeta=Array.from({length:8},()=>({intensity:null,freq:null,impact:null,ctx:[]})); sensStep=0; sensDraftSave(); }
-    sensResult=null; sensMsg=''; parentsOpen[1]=true; render();
+    sensResult=null; sensMsg=''; parentsOpen[1]=true; acompOpen[3]=true; render();
     const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'}); });
-  on('sensNext','click', ()=>{ parentsOpen[1]=true;
+  on('sensNext','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true;
     if(!sensStepDone(sensStep)){ sensMsg=sensw().need; render(); return; }
     sensMsg=''; sensStep=Math.min(7,sensStep+1); sensDraftSave(); render();
     const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'}); });
-  on('sensBack','click', ()=>{ parentsOpen[1]=true; sensMsg=''; sensStep=Math.max(0,sensStep-1); sensDraftSave(); render();
+  on('sensBack','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true; sensMsg=''; sensStep=Math.max(0,sensStep-1); sensDraftSave(); render();
     const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'}); });
-  on('sensPause','click', ()=>{ parentsOpen[1]=true; sensDraftSave(); sensAnswers=null; sensMeta=null; sensResult=null; sensMsg=''; render(); toast(sensw().pause+' 💛'); });
+  on('sensPause','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true; sensDraftSave(); sensAnswers=null; sensMeta=null; sensResult=null; sensMsg=''; render(); toast(sensw().pause+' 💛'); });
   main.querySelectorAll('[data-sensq]').forEach(b=>b.addEventListener('click', ()=>{
     sensAnswers[+b.dataset.sensq]=+b.dataset.sensv; sensMsg='';
     main.querySelectorAll('[data-sensq="'+b.dataset.sensq+'"]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
@@ -4340,7 +4406,7 @@ function bindPage(main){
     const ix=arr.indexOf(v); if(ix>=0) arr.splice(ix,1); else arr.push(v);
     sensMsg=''; const on=ix<0; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); sensDraftSave(); sensCountUpdate();
   }));
-  on('sensFinish','click', ()=>{ parentsOpen[1]=true;
+  on('sensFinish','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true;
     const missing=sensAnswers.filter(a=>a===null).length+(32-sensMetaDone());
     if(missing){ sensMsg=senst().missing(missing);
       const bad=[0,1,2,3,4,5,6,7].find(si=>!sensStepDone(si)); if(bad!==undefined) sensStep=bad;
@@ -4355,7 +4421,7 @@ function bindPage(main){
     render();
     const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'});
   });
-  on('saveSens','click', ()=>{ parentsOpen[1]=true;
+  on('saveSens','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true;
     if(!sensResult) return;
     S.sensoryProfiles.push({date:new Date().toLocaleString(), bySense:sensResult.bySense, answers:sensResult.answers, meta:sensResult.meta});
     save(); toast(senst().saved); render();
@@ -4390,7 +4456,7 @@ function bindPage(main){
     S.sensoryDiary.push({date:new Date().toLocaleString(), moment:moment.trim(), sense:sense, what:what.trim(), helped:helped.trim()});
     save(); toast(sensg().added); render();
   });
-  on('redoSens','click', ()=>{ parentsOpen[1]=true; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; S.sensoryDraft=null; save(); sensMsg=''; render(); });
+  on('redoSens','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; S.sensoryDraft=null; save(); sensMsg=''; render(); });
 
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
     S.settings.mode = b.dataset.mode; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; render();
@@ -4405,7 +4471,7 @@ function bindPage(main){
     const u = (inp && inp.value.trim()) || (sel && sel.value) || 'familia';
     save();
     currentUser = u; rememberUser(u); S = loadState(u);
-    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; evalStep=0; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     render(); toast(t('currentUser')+': '+u);
   });
   on('installBtn','click', async ()=>{
@@ -4417,7 +4483,7 @@ function bindPage(main){
       for(const key of keys){ if(String(key).startsWith(currentUser+':')) await recOp('del',key); } }catch(e){}
     store.del('okapizo:user:'+currentUser);
     S = defaultState(); save();
-    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
+    builtPhrase=[]; builtIdx=[]; crisisIdx=-1; evalAnswers=null; evalResult=null; evalStep=0; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; sensMsg='';
     toast(t('deleted')); render();
   });
 }
@@ -4683,7 +4749,7 @@ rememberUser(currentUser);
   const h=(location.hash||'').replace('#','');
   const start=PAGES.includes(h)?h:'inicio';
   if(S.settings.mode==='kid'&&start==='padres') page='inicio'; else page=start;
-  try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) parentsOpen=[false,true,false,false,false]; }catch(e){}
+  try{ if(page==='padres'&&sessionStorage.getItem('okapizoOpenSensory')) parentsOpen=[false,true,false,false,false]; acompOpen=[false,false,false,true,false]; }catch(e){}
   navStack = page==='inicio'?['inicio']:['inicio',page];
   try{ history.replaceState({okapizoPage:'inicio',stack:['inicio']},'','#inicio');
        if(page!=='inicio') history.pushState({okapizoPage:page,stack:navStack.slice()},'','#'+page); }catch(e){}
