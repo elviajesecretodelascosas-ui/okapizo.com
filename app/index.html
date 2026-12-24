@@ -9203,6 +9203,25 @@ function chatTime(ts){ try{ return new Date(ts).toLocaleTimeString([], {hour:'2-
 function chatTrustT(){const m={es:'Chat seguro y transparente: todo queda solo en este móvil, sin servidor. Nada se envía ni se publica sin tu toque. Comparte el código solo con quien confíes y revisa antes de compartir fotos o datos.',en:'Safe, transparent chat: everything stays only on this phone, with no server. Nothing is sent or published without your tap. Share the code only with people you trust and check before sharing photos or data.',pt:'Chat seguro e transparente: tudo fica só neste telemóvel, sem servidor. Nada se envia nem publica sem o teu toque. Partilha o código só com quem confias.',fr:'Chat sûr et transparent : tout reste sur ce téléphone, sans serveur. Rien n’est envoyé ni publié sans ton toucher. Partage le code seulement avec des personnes de confiance.',it:'Chat sicura e trasparente: tutto resta solo su questo telefono, senza server. Nulla viene inviato o pubblicato senza il tuo tocco. Condividi il codice solo con chi ti fidi.'};return m[L()]||m.es;}
 function chatTrustLinkT(){const m={es:'Términos',en:'Terms',pt:'Termos',fr:'Conditions',it:'Termini'};return m[L()]||m.es;}
 function chatTrustPrivT(){const m={es:'Privacidad',en:'Privacy',pt:'Privacidade',fr:'Confidentialité',it:'Privacy'};return m[L()]||m.es;}
+/* v199: piloto chat real entre móviles, DESACTIVADO hasta tener proyecto Supabase
+   (URL + clave pública anon; jamás la de servicio). Sin activar, chat local honesto. */
+window.OKAPIZO_CHAT_REAL_CONFIG={enabled:false,supabaseUrl:'',supabaseAnonKey:''};
+const CHAT_REAL_T={
+ es:{t:'🏠 Chat local en este móvil',b:'Aún no llega solo al otro teléfono. Para hablar ahora:',w:'WhatsApp ahora',v:'Videollamada con mi código'},
+ en:{t:'🏠 Local chat on this phone',b:'It does not reach the other phone by itself yet. To talk now:',w:'WhatsApp now',v:'Video call with my code'},
+ pt:{t:'🏠 Chat local neste telemóvel',b:'Ainda não chega sozinho ao outro telefone. Para falar agora:',w:'WhatsApp agora',v:'Videochamada com o meu código'},
+ fr:{t:'🏠 Chat local sur ce téléphone',b:'Il n’arrive pas encore tout seul sur l’autre téléphone. Pour parler maintenant :',w:'WhatsApp maintenant',v:'Visio avec mon code'},
+ it:{t:'🏠 Chat locale su questo telefono',b:'Non arriva ancora da sola all’altro telefono. Per parlare ora:',w:'WhatsApp ora',v:'Videochiamata con il mio codice'}};
+function chatRealT(){return CHAT_REAL_T[L()]||CHAT_REAL_T.es;}
+function chatLocalBannerHTML(contact){
+  if(!contact||window.OKAPIZO_CHAT_REAL_CONFIG.enabled)return '';
+  const t=chatRealT();
+  const wa='https://wa.me/?text='+encodeURIComponent(chatInviteText(contact.role||'familia',contact.name||''));
+  return '<div class="chat-trust" role="note" style="margin:10px 12px 0"><b>'+esc(t.t)+'</b><br>'+esc(t.b)
+    +'<div class="chat-opt-grid" style="margin-top:8px"><a href="'+esc(wa)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;padding:11px;border-radius:14px;background:#e7f6ec;color:#14532d;font-weight:700;text-decoration:none">💬 '+esc(t.w)+'</a>'
+    +'<button type="button" id="chatLocalVideoBtn">🎥 '+esc(t.v)+'</button></div></div>';
+}
+
 
 function chatShotT(){const m={es:{btn:'📸 Guardar captura del chat',saved:'Captura guardada 💛',empty:'Escribe algo primero y luego guarda la captura 💛'},en:{btn:'📸 Save chat screenshot',saved:'Screenshot saved 💛',empty:'Write something first, then save the screenshot 💛'},pt:{btn:'📸 Guardar captura do chat',saved:'Captura guardada 💛',empty:'Escreve algo primeiro e depois guarda a captura 💛'},fr:{btn:'📸 Enregistrer la capture du chat',saved:'Capture enregistrée 💛',empty:'Écris d’abord quelque chose, puis enregistre la capture 💛'},it:{btn:'📸 Salva screenshot della chat',saved:'Screenshot salvato 💛',empty:'Scrivi prima qualcosa, poi salva lo screenshot 💛'}};return m[L()]||m.es;}
 async function chatSaveScreenshot(){
@@ -9301,6 +9320,7 @@ function chatRender(){
     h+=optSecHTML('chat','del','🗑️',ot.del,null,'<div class="chat-opt-grid"><button type="button" class="chat-clear-btn" id="chatClearBtn"'+(msgs.length?'':' disabled')+' aria-label="'+esc(q.clear)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'+esc(q.clear)+'</button>'+(contact?'<button type="button" class="chat-clear-btn" id="chatDeleteChatBtn">🗑️ '+esc(chatlistt().delChat)+'</button>':'')+'</div>');
     h+='</div>';
   }
+  h+=chatLocalBannerHTML(contact);
   h+='<div class="chat-msgs" id="chatMsgs">';
   if(!msgs.length)h+='<div class="chat-empty"><b>'+esc(q.emptyTitle)+'</b><p>'+esc(contact?q.contactNote:q.emptySub)+'</p></div>';
   const meAva=(typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-superheroe.webp';
@@ -9390,6 +9410,7 @@ function chatRender(){
   const invCopy=document.getElementById('chatInvCopy'); if(invCopy)invCopy.addEventListener('click',async()=>{ chatRememberContact(); const ok=await copyShareText(chatInviteText(chatInvRole,chatInvName())); toast(ok?q.copied:chatInviteLink(chatInvRole)); chatRememberContact(); chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); });
   const bindVideo=(id,fn)=>{ const el=document.getElementById(id); if(el)el.addEventListener('click',fn); };
   bindVideo('chatVideoStart',()=>window.open(chatVideoLink(contact),'_blank','noopener'));
+  bindVideo('chatLocalVideoBtn',()=>window.open(chatVideoLink(contact),'_blank','noopener'));
   bindVideo('chatVideoShare',()=>chatShareVideo(contact));
   bindVideo('chatVideoMeet',()=>window.open('https://meet.google.com/new','_blank','noopener'));
   bindVideo('chatInvVideoStart',()=>{ const c=chatRememberContact(); window.open(chatVideoLink(c),'_blank','noopener'); if(c){ chatRender(); document.getElementById('chatInvitePanel').classList.add('open'); } });
