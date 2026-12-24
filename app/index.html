@@ -955,6 +955,10 @@ section.page{animation:none}
 .wm-inf{font-size:1.5em;line-height:.6;vertical-align:baseline;margin-left:5px;
  background:linear-gradient(180deg,#ffd166,#e08a2e);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 2px 0 rgba(201,151,47,.4))}
+/* Infinito SVG grande protagonista */
+.wm-inf{display:inline-block;width:58px;height:33px;margin-left:7px;vertical-align:-6px;filter:drop-shadow(0 2px 0 rgba(201,151,47,.45))}
+.wm-inf svg{width:100%;height:100%;display:block}
+@media (max-width:350px){.wm-inf{width:46px;height:26px}}
 </style>
 </head>
 <body>
@@ -962,7 +966,7 @@ section.page{animation:none}
   <button class="iconbtn" id="menuBtn" aria-label="Menú">☰</button>
   <div class="brand">
     <img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">
-    <div class="wordmark"><b id="brandTitle" aria-label="OKAPIZO"><span class="wm-blue">OKAPI</span><span class="wm-gold">ZO</span><span class="wm-inf" aria-hidden="true">∞</span></b><small id="brandSection">Inicio</small></div>
+    <div class="wordmark"><b id="brandTitle" aria-label="OKAPIZO"><span class="wm-blue">OKAPI</span><span class="wm-gold">ZO</span><span class="wm-inf" aria-hidden="true"><svg viewBox="0 0 64 36"><defs><linearGradient id="infg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#e08a2e"/></linearGradient></defs><path d="M18 8c8 0 20 20 28 20 6 0 10-4.5 10-10S52 8 46 8C38 8 26 28 18 28 12 28 8 23.5 8 18S12 8 18 8z" fill="none" stroke="url(#infg)" stroke-width="7" stroke-linecap="round"/></svg></span></b><small id="brandSection">Inicio</small></div>
   </div>
   <button class="btn-calm" id="calmQuick" aria-label="Calma">≋ <span data-i18n="calm">Calma</span></button>
 </header>
