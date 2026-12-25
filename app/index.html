@@ -9654,6 +9654,7 @@ function openAssistant(){
   try{ if(window.speechSynthesis)speechSynthesis.cancel(); }catch(e){}
   asstSync();
   const ov=document.getElementById('asstOverlay'); if(ov){ ov.classList.add('open'); ov.classList.remove('listening'); }
+  try{localStorage.setItem('okapizo:restore-layer','asst');}catch(e){}
   const opt0=document.getElementById('asstOptions'),optb0=document.getElementById('asstOptionsBtn'); if(opt0)opt0.classList.remove('open'); if(optb0)optb0.setAttribute('aria-expanded','false');
   const fab=document.getElementById('asstFab'); if(fab)fab.style.display='none';
   const bub0=document.getElementById('asstFabBubble'); if(bub0)bub0.hidden=true;
@@ -9667,6 +9668,7 @@ function openAssistant(){
 }
 function closeAssistant(){
   asstOpen=false; asstUserStopped=true; asstBusy=false;
+  try{localStorage.removeItem('okapizo:restore-layer');}catch(e){}
   if(asstRestartT){ clearTimeout(asstRestartT); asstRestartT=null; }
   if(asstCloseT){ clearTimeout(asstCloseT); asstCloseT=null; }
   stopAsstRec();
@@ -10139,7 +10141,7 @@ async function vnStartRec(){
   const q=chatAttT();
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder) throw new Error('no-mic');
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
     const chunks=[]; const mr=new MediaRecorder(stream);
     vnState={recording:true,mr:mr,stream:stream,chunks:chunks,started:Date.now(),blob:null,dur:0,faved:false};
     mr.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data); };
@@ -10150,7 +10152,7 @@ async function vnStartRec(){
       vnState={recording:false,blob:blob,dur:dur,faved:false,name:q.voiceNote+' '+vnFmt(dur)};
       chatRender();
     };
-    mr.start(); chatRender();
+    mr.start(250); chatRender();
     const tick=()=>{ const el=document.getElementById('vnTimer'); if(el&&vnState&&vnState.recording){ el.textContent=vnFmt((Date.now()-vnState.started)/1000); setTimeout(tick,500); } };
     setTimeout(tick,500);
     setTimeout(()=>{ if(vnState&&vnState.recording&&vnState.mr===mr){ try{mr.stop();}catch(e){} } },180000);
@@ -13057,9 +13059,19 @@ function chatRender(){
     e.preventDefault();
     const inp=document.getElementById('chatInput');
     const v=inp?inp.value.trim():'';
-    if(v)chatSend(v);
+    if(v){ try{localStorage.removeItem('okapizo:chat-draft');}catch(e){} chatSend(v); }
   });
   document.getElementById('chatMicBtn').addEventListener('click',chatDictate);
+  /* v272: borrador a salvo. Repintar el chat o que Android recargue
+     la app ya no borra lo que la persona estaba escribiendo. */
+  try{
+    const ci=document.getElementById('chatInput');
+    if(ci){
+      const draft=localStorage.getItem('okapizo:chat-draft')||'';
+      if(draft&&!ci.value)ci.value=draft;
+      ci.addEventListener('input',()=>{ try{localStorage.setItem('okapizo:chat-draft',ci.value.slice(0,1200));}catch(e){} });
+    }
+  }catch(e){}
   const plusBtn=document.getElementById('chatPlusBtn');
   if(plusBtn)plusBtn.addEventListener('click',()=>{ chatAttachOpen=!chatAttachOpen; chatRender(); });
   ov.querySelectorAll('[data-msgtool]').forEach(b=>b.addEventListener('click',()=>{
@@ -13188,6 +13200,7 @@ function openChat(thread){
     chatSave(d);
   }
   chatOpenFlag=true;
+  try{localStorage.setItem('okapizo:restore-layer','chat');}catch(e){}
   chatRender();
   chatEnsure().classList.add('open');
   if(typeof navLayerOpened==='function')navLayerOpened('chat');
@@ -13196,6 +13209,8 @@ function openChat(thread){
 function closeChat(){
   chatClearConfirm=false; chatOptionsOpen=false; chatStatusOpen=false; chatAttachOpen=false;
   chatOpenFlag=false;
+  try{localStorage.removeItem('okapizo:restore-layer');}catch(e){}
+  try{if(chatDictateRec){var r=chatDictateRec;chatDictateRec=null;r.abort();}}catch(e){}
   const ov=document.getElementById('chatOverlay'); if(ov)ov.classList.remove('open');
   if(typeof navLayerClosed==='function')navLayerClosed('chat');
 }
@@ -13259,49 +13274,97 @@ function chatSend(text){
           const a2=String(homeAnswer||'').trim()||q.openGuide;
           chatPush('ok',a2);
           chatRender();
-          if(!c.keepOpen)setTimeout(()=>{ if(chatOpenFlag)closeChat(); },1500);
+          /* v272: Mi amigo no se cierra solo; lo cierra la persona con la X. */
         }));
       }
       return;
     }
-    if(page!==beforePage||homeTask||(typeof solveGuide!=='undefined'&&solveGuide)){
-      setTimeout(()=>{ if(chatOpenFlag)closeChat(); },1600);
-    }
+    /* v272: aunque la respuesta prepare otra sección, el chat se queda
+       abierto hasta que la persona lo cierre. Nada de salirse solo. */
   },60);
 }
 let chatDictateRec=null;
 function chatDictate(){
   const btn=document.getElementById('chatMicBtn');
-  if(chatDictateRec){ const r=chatDictateRec; chatDictateRec=null; try{r.stop();}catch(e){} if(btn)btn.setAttribute('aria-pressed','false'); return; }
+  if(chatDictateRec){ const r=chatDictateRec; try{r.stop();}catch(e){} return; }
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const inp=document.getElementById('chatInput');
   if(!SR){ toast(asstt().unsupported); if(inp)inp.focus(); return; }
   friendVoiceUntil=Date.now()+45000; allowExplicitSpeech(45000);
-  try{
-    const rec=new SR(); chatDictateRec=rec;
-    rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
-    rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=5;
-    if(btn)btn.setAttribute('aria-pressed','true');
-    if(inp)inp.placeholder=asstt().listening(regName());
-    let best='', sent=false, silenceT=null;
-    const done=()=>{ if(chatDictateRec===rec)chatDictateRec=null; if(btn)btn.setAttribute('aria-pressed','false'); if(inp)inp.placeholder=msgbart().msg; };
-    const sendOnce=()=>{ if(sent||!best.trim())return; sent=true; if(silenceT)clearTimeout(silenceT); try{rec.stop();}catch(e){} done(); chatSend(best.trim()); };
-    rec.onresult=e=>{
-      for(let i=e.resultIndex;i<e.results.length;i++){
-        const r=e.results[i]; if(!r||!r[0])continue;
-        let txt=r[0].transcript||'';
-        let bestScore=childAltScore(txt)+((r[0].confidence||0)*.5);
-        for(let a=1;a<r.length;a++){ const alt=r[a].transcript||''; const sc=childAltScore(alt)+((r[a].confidence||0)*.5); if(sc>bestScore){ txt=alt; bestScore=sc; } }
-        if(txt.trim())best=txt.trim();
-        if(r.isFinal&&best){ if(silenceT)clearTimeout(silenceT); silenceT=setTimeout(sendOnce,1500); return; }
-      }
-      if(inp&&best)inp.value=best;
-      if(best){ if(silenceT)clearTimeout(silenceT); silenceT=setTimeout(sendOnce,1800); }
-    };
-    rec.onerror=e=>{ done(); if(e&&e.error==='aborted')return; if(!best)toast(asstt().nospeech); };
-    rec.onend=()=>{ done(); if(best)sendOnce(); };
-    rec.start();
-  }catch(e){ chatDictateRec=null; if(btn)btn.setAttribute('aria-pressed','false'); toast(asstt().nospeech); }
+  /* v272: el dictado acumula todas las frases (antes cada frase final
+     pisaba la anterior), reintenta solo si Android corta por red o
+     silencio y nunca pierde lo ya oído: queda escrito en la caja. */
+  let finalAll=(inp&&inp.value.trim())?inp.value.trim()+' ':'';
+  let interim='', sent=false, retries=0, silenceT=null, rec=null;
+  const paint=()=>{
+    const b2=document.getElementById('chatMicBtn');
+    if(b2)b2.setAttribute('aria-pressed',chatDictateRec?'true':'false');
+    const i2=document.getElementById('chatInput');
+    if(i2){ i2.placeholder=chatDictateRec?asstt().listening(regName()):msgbart().msg;
+      const shown=(finalAll+interim).trim(); if(shown)i2.value=shown; }
+  };
+  const finish=()=>{
+    if(silenceT){clearTimeout(silenceT);silenceT=null;}
+    if(chatDictateRec===rec)chatDictateRec=null;
+    paint();
+  };
+  const sendOnce=()=>{
+    const txt=(finalAll+interim).trim();
+    if(sent||!txt)return; sent=true;
+    finish();
+    try{if(rec)rec.stop();}catch(e){}
+    const i2=document.getElementById('chatInput'); if(i2)i2.value='';
+    chatSend(txt);
+  };
+  const armSilence=ms=>{
+    if(silenceT)clearTimeout(silenceT);
+    silenceT=setTimeout(sendOnce,ms);
+  };
+  const start=()=>{
+    try{
+      rec=new SR(); chatDictateRec=rec;
+      rec.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
+      rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=5;
+      paint();
+      let err='';
+      rec.onresult=e=>{
+        retries=0;
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const r=e.results[i]; if(!r||!r[0])continue;
+          let txt=r[0].transcript||'';
+          let bestScore=childAltScore(txt)+((r[0].confidence||0)*.5);
+          for(let a=1;a<r.length;a++){ const alt=r[a].transcript||''; const sc=childAltScore(alt)+((r[a].confidence||0)*.5); if(sc>bestScore){ txt=alt; bestScore=sc; } }
+          if(r.isFinal){ if(txt.trim())finalAll+=txt.trim()+' '; interim=''; }
+          else interim=txt.trim();
+        }
+        paint();
+        if((finalAll+interim).trim())armSilence(interim?2200:1800);
+      };
+      rec.onerror=e=>{ err=(e&&e.error)||''; };
+      rec.onend=()=>{
+        if(chatDictateRec===rec)chatDictateRec=null;
+        if(sent)return;
+        const heard=(finalAll+interim).trim();
+        if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'){
+          paint(); toast(asstt().denied); return;
+        }
+        if(err==='aborted'){ paint(); return; }
+        /* Corte de Android sin haber oído nada: reintentar en silencio
+           hasta 3 veces antes de rendirse. */
+        if(!heard&&retries<3&&(err==='network'||err==='no-speech'||err==='')){
+          retries++; setTimeout(()=>{ if(chatOpenFlag&&!sent)start(); },450); return;
+        }
+        if(heard){ sendOnce(); return; }
+        paint(); toast(asstt().nospeech);
+      };
+      rec.start();
+    }catch(e){
+      chatDictateRec=null;
+      if(retries<3){ retries++; setTimeout(()=>{ if(chatOpenFlag&&!sent)start(); },500); }
+      else { paint(); toast(asstt().nospeech); }
+    }
+  };
+  start();
 }
 
 
@@ -17785,8 +17848,11 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   var okUpdating=false, okLastCheck=0, okLastTouch=Date.now(), okAutoTimer=null;
   ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ okLastTouch=Date.now(); },{passive:true}); });
   function okCanAutoUpdate(){
-    if(document.hidden) return true;
-    if(Date.now()-okLastTouch<25000) return false;
+    /* v272: nunca recargar en segundo plano (al volver parecía que se
+       salía y pedía clave) ni mientras la persona lee o habla. Solo
+       tras 5 minutos sin tocar y sin ninguna capa abierta. */
+    if(document.hidden) return false;
+    if(Date.now()-okLastTouch<300000) return false;
     if(typeof page!=='undefined'&&page==='sos') return false;
     var ae=document.activeElement;
     if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
@@ -17859,6 +17925,19 @@ recoverProfileName();
        if(page!=='inicio'){ navDepth=1; history.pushState({okapizoPage:page,stack:navStack.slice(),d:1},'','#'+page); } }catch(e){}
   render();
   initAssistant();
+  /* v272: si Android mató/recargó la app hablando con Mi amigo, se
+     vuelve a Mi amigo en vez de dejar a la persona fuera. */
+  try{
+    var rl=localStorage.getItem('okapizo:restore-layer');
+    var authOK=!window.OKAPIZO_AUTH||!OKAPIZO_AUTH.signedOut();
+    if(rl&&authOK)setTimeout(function(){
+      try{
+        if(window.OKAPIZO_AUTH&&OKAPIZO_AUTH.hasCredential()&&!OKAPIZO_AUTH.isUnlocked())return;
+        if(rl==='chat'&&typeof openChat==='function')openChat('okapizo');
+        else if(rl==='asst'&&typeof openAssistant==='function')openAssistant();
+      }catch(e){}
+    },700);
+  }catch(e){}
   startAdultAlarms();
   refreshCustomAvatars(true);
   armEntryGreeting();
@@ -18042,8 +18121,20 @@ function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){retu
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} refreshDrawer();}
 function hasCred(a){a=a||load();return !!(a.pin||a.pattern);}
-function unlocked(){try{return sessionStorage.getItem(SESSION)==='1';}catch(e){return false;}}
-function setUnlocked(v){try{v?sessionStorage.setItem(SESSION,'1'):sessionStorage.removeItem(SESSION);}catch(e){}}
+/* v272: desbloqueo con gracia. Antes vivía solo en sessionStorage:
+   si Android mataba la PWA o recargaba, pedía la clave otra vez en
+   mitad de la conversación. Ahora la marca queda en este móvil con
+   hora: 12 h adulto/cuidador, 30 min niño. Cerrar sesión la borra
+   al instante y pasado el plazo vuelve a pedir clave. */
+function unlocked(){try{
+  if(sessionStorage.getItem(SESSION)==='1')return true;
+  var at=parseInt(localStorage.getItem(SESSION+'-at')||'0',10);
+  if(!at)return false;
+  var grace=(typeof role==='function'&&role()==='child')?1800000:43200000;
+  if(Date.now()-at<grace){try{sessionStorage.setItem(SESSION,'1');}catch(e){}return true;}
+  localStorage.removeItem(SESSION+'-at');return false;
+}catch(e){return false;}}
+function setUnlocked(v){try{if(v){sessionStorage.setItem(SESSION,'1');localStorage.setItem(SESSION+'-at',String(Date.now()));}else{sessionStorage.removeItem(SESSION);localStorage.removeItem(SESSION+'-at');}}catch(e){}}
 function role(){try{return localStorage.getItem(ROLE)||'parent';}catch(e){return 'parent';}}
 function setRole(r){try{localStorage.setItem(ROLE,r);}catch(e){}}
 var FT={
@@ -18619,6 +18710,8 @@ try{
   setInterval(function(){if(role()==='child'&&!document.hidden&&(unlocked()||!hasCred()))logUsage('active','');},60000);
 }catch(e){}
 addDrawerButton();refreshSessionUI();
+/* v272: cada uso real renueva la gracia (máx. 1 escritura/minuto). */
+try{var okTouchAt=0;['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,function(){var n=Date.now();if(n-okTouchAt<60000)return;okTouchAt=n;if(unlocked()&&!signedOut())setUnlocked(true);},{passive:true});});}catch(e){}
 try{
   var mainEl=document.getElementById('main');
   if(window.MutationObserver&&mainEl)new MutationObserver(function(){refreshSessionUI();}).observe(mainEl,{childList:true,subtree:true});
