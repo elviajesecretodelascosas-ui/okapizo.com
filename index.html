@@ -1,480 +1,583 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OKAPIZO Familia TEA — App gratuita para comunicar, calmar y acompañar</title>
-<meta name="description" content="App gratuita OKAPIZO Familia TEA: Mi voz, SOS, calma, rutinas y perfil sensorial para niños, adolescentes, adultos y familias. Colección de 4 libros y app en 5 idiomas.">
-<link rel="icon" type="image/webp" href="app/okapizo-avatar-cara.webp?v=guardian"> <meta name="robots" content="index,follow"> <link rel="canonical" href="https://okapizo.com/"><link rel="alternate" hreflang="es" href="https://okapizo.com/?lang=es"><link rel="alternate" hreflang="en" href="https://okapizo.com/?lang=en"><link rel="alternate" hreflang="pt" href="https://okapizo.com/?lang=pt"><link rel="alternate" hreflang="fr" href="https://okapizo.com/?lang=fr"><link rel="alternate" hreflang="it" href="https://okapizo.com/?lang=it"><link rel="alternate" hreflang="x-default" href="https://okapizo.com/"><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="pt_PT"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="it_IT">
-
+<meta name="description" content="OKAPIZO: app gratuita, libros y productos sensoriales para niños, jóvenes y adultos neurodivergentes y sus familias. SOS, Mi voz y Calma en 5 idiomas.">
+<link rel="icon" href="app/okapizo-avatar-superheroe.webp?v=app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,sans-serif;font-size:20px;line-height:1.6;letter-spacing:.01em;background:#f4f8f7;color:#16324a}
-h1,h2{font-family:Inter,sans-serif;color:#2f5d7c;margin:.2em 0}
-h1{font-size:clamp(2.8rem,9vw,4.6rem);letter-spacing:.14em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.18)}
-h2{font-size:clamp(1.9rem,6vw,2.7rem);color:#245a86;letter-spacing:.02em;line-height:1.25;border-bottom:7px solid #c9a86a;text-shadow:0 2px 0 #e6f0f2;border-radius:6px;padding-bottom:6px}h3{color:#245a86;letter-spacing:.01em;line-height:1.3}
-.screen{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 16px;max-width:900px;margin:auto}
-.hero{background:linear-gradient(#2f5d7c,#5b8db8);color:#fff;max-width:none;padding:14px 16px}
-.hero p{color:#e6f0f2;font-size:1.25rem;max-width:640px}
-.logo{width:min(300px,82vw);height:auto;object-fit:contain;background:transparent;border-radius:50%;padding:0;border:0;box-shadow:0 14px 34px rgba(36,90,134,.35);animation:logoFloat 3.2s ease-in-out infinite} @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-1.5deg) scale(1)}50%{transform:translateY(-10px) rotate(1.5deg) scale(1.04)}} p{margin:.2em 0}figure{margin:.2em 0}
-
-.btn{display:inline-block;background:#c9a86a;color:#16324a;padding:16px 30px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1.15rem;margin:8px;box-shadow:0 4px 16px rgba(47,93,124,.18)}
-.btn.blue{background:#5b8db8;color:#fff}.btn.soon{background:#e6f0f2;color:#5a6b7a;box-shadow:none;cursor:default}
-.photo{width:min(720px,100%);border-radius:22px;box-shadow:0 8px 28px rgba(47,93,124,.18)}
-figcaption{font-size:.9rem;color:#5a6b7a;margin-top:8px}
-audio{width:min(640px,100%);margin:18px 0}
-#msg{font-size:1.25rem;font-weight:700;color:#3d6e96;min-height:1.6em}
-button{font-size:19px;padding:12px 22px;border-radius:999px;border:0;background:#c9a86a;color:#16324a;cursor:pointer;margin:4px;font-weight:700;min-height:54px;min-width:54px}
-button.big{font-size:23px;padding:15px 32px;background:#5b8db8;color:#fff}
-.card{aspect-ratio:.85;border-radius:18px;border:3px solid #a8d3f0;background:#5b8db8;color:#fff;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;margin:0} .card img{width:62%;border-radius:999px;background:#fff}
-.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%;margin:12px 0} .product{background:#fff;border-radius:26px;padding:18px 12px;box-shadow:0 8px 24px rgba(47,93,124,.14);border:3px solid #e6f0f2} .product .scene{font-size:74px;line-height:1.15;background:linear-gradient(160deg,#e6f0f2,#fff6e0);border-radius:20px;padding:14px 4px;position:relative} .product .scene img{width:86px;height:86px;border-radius:999px;background:#fff;border:4px solid #a8d3f0;vertical-align:middle} .product h3{margin:.5em 0 .1em;color:#2f5d7c;font-size:1.25rem} .product p{margin:.1em 0;font-size:.95rem;color:#5a6b7a} .tag{display:inline-block;background:#f7e7a0;color:#7a5c14;border-radius:999px;padding:2px 14px;font-size:.85rem;font-weight:800} .okapi{background:#fff;border:3px solid #a8d3f0;border-radius:999px;width:84px;height:84px;cursor:pointer;animation:floaty 3s ease-in-out infinite;box-shadow:0 6px 20px rgba(47,93,124,.18);padding:4px}
-.okapi{width:104px;height:auto;border-radius:24px}.okapi img{width:100%;height:auto;object-fit:contain;border-radius:18px;background:#fff}
-.okapi:hover{transform:scale(1.12) rotate(-4deg)}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-footer{background:#2f5d7c;color:#e6f0f2;text-align:center;padding:30px 18px;font-size:.95rem}
-footer a{color:#e8cf9a}.infinity{color:#c9a86a;font-size:30px}body,p,button,a,h1,h2,h3,figcaption{font-family:Inter,sans-serif}body{font-size:19px;line-height:1.55}p{font-size:1.08rem;line-height:1.55;margin:.45em 0}h2{font-size:clamp(1.7rem,5vw,2.3rem);color:#245a86;border-bottom:5px solid #c9a86a;border-radius:6px;padding-bottom:6px}h3{font-size:1.22rem;color:#245a86;margin:.5em 0 .25em}button,.btn{font-size:1.05rem}button.big{font-size:1.18rem}header p[aria-label="Idiomas"]{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}header p[aria-label="Idiomas"] button{width:78px;height:78px;min-width:78px;min-height:78px;padding:0;margin:2px;border-radius:0;background:linear-gradient(#ffe9a8,#e8b64c);color:#16324a;font-weight:800;font-size:1.05rem;clip-path:polygon(50% 0%,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));cursor:pointer}header p[aria-label="Idiomas"] button.activo{background:linear-gradient(#fff3c4,#f5c542);transform:scale(1.12)}
-.hero{background:linear-gradient(160deg,#fdf3dc,#f7ecd4 55%,#dceefb);color:#123a5c}
-.hero h1{color:#123a5c;text-shadow:none;font-size:clamp(3rem,11vw,5.2rem);letter-spacing:.1em;margin:.05em 0}
-.hero .frase{font-size:clamp(1.5rem,5.4vw,2.2rem);font-weight:800;color:#123a5c;max-width:760px;line-height:1.3}
-.hero .beneficios{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 6px}
-.hero .beneficios span{background:#fffefa;border:2px solid #e6cf96;border-radius:999px;padding:10px 20px;font-weight:800;color:#123a5c;font-size:1.08rem}
-.hero .beneficios span:nth-child(1){border-color:#9fc6e4;background:#eef6fd}
-.hero .beneficios span:nth-child(2){border-color:#a9cdb0;background:#eef6ee}
-.hero .beneficios span:nth-child(3){border-color:#e6cf96;background:#fdf3dc}
-.btn.appgratis{background:linear-gradient(180deg,#f7c948,#d9a441);color:#4a3200;font-size:1.45rem;padding:20px 42px;border:2.5px solid #c9972f;box-shadow:0 12px 28px rgba(201,151,47,.34)}
-.hero p{color:#435c73}
-.hero .logo{width:min(228px,68vw)}
-
-/* Verdadero estilo Meta: aire, una idea por bloque, resto plegado */
-.screen{max-width:760px!important;padding:54px 20px!important}
-.hero{padding-top:34px!important}.hero h1{font-size:clamp(2.6rem,9vw,4rem);letter-spacing:.02em}
-.hero .frase{font-size:clamp(1.5rem,5.4vw,2.1rem);line-height:1.3;max-width:24ch;margin:14px auto}
-.hero-shot{max-width:300px!important;margin:26px auto 0!important;border-radius:36px}
-h2{font-size:clamp(1.7rem,6vw,2.3rem)!important;line-height:1.2}
-details.more{max-width:760px;margin:0 auto;padding:0 20px}
-details.more>summary{list-style:none;cursor:pointer;background:#fff;border-radius:24px;padding:22px 24px;font-family:Inter,sans-serif;font-weight:800;font-size:1.25rem;color:var(--deep,#0b3556);box-shadow:0 8px 26px rgba(11,53,86,.08);margin:14px 0;text-align:left}
-details.more>summary::-webkit-details-marker{display:none}
-details.more>summary::after{content:'＋';float:right;color:#e9a820}
-details.more[open]>summary::after{content:'－'}
-details.more>.screen{padding:10px 0 34px!important}
-details.more .screen h2{display:none}
-</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="OKAPIZO"><meta property="og:title" content="OKAPIZO Familia TEA — Cuando no hay palabras, ayuda a decirlo"><meta property="og:description" content="App gratuita: Mi voz, SOS, calma y rutinas. Sin registro, 5 idiomas, para todas las edades."><meta property="og:url" content="https://okapizo.com/"><meta property="og:image" content="https://okapizo.com/okapizo-logo-perfil.png?v=guardian"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#082f52">
-
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OKAPIZO Familia TEA","url":"https://okapizo.com/app/","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en","pt","fr","it"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Maikel Duran"}}</script>
-<style id="ok-brand-2026">
-:root{--ink:#173a52;--blue:#2f6f9f;--deep:#1d4e6e;--gold:#d9a441;--beige:#faf3e7;--sage:#dcebe2;--lav:#e6e2f2}
-body{overflow-x:hidden;font-family:Inter,sans-serif;background:var(--beige)!important;color:var(--ink)!important}
-h1,h2,h3,button,.btn{font-family:Inter,sans-serif}h2{color:var(--deep)!important;border-bottom-color:var(--gold)!important}
-.hero{background:linear-gradient(180deg,#eaf3f8,var(--beige))!important;color:var(--ink)!important;padding-top:10px!important}
-.hero h1{color:var(--deep)!important;text-shadow:none!important;font-weight:800}
-.hero .logo{width:min(190px,52vw)!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:28px!important;animation:none!important}
-header p[aria-label="Idiomas"]{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;margin:4px 0}
-header p[aria-label="Idiomas"] button{min-height:40px;min-width:44px;padding:6px 10px;font-size:.95rem;background:#fff;color:var(--deep);border:2px solid #bcd3e2}
-.btn{background:var(--gold)!important;color:#173a52!important}.btn.blue{background:var(--blue)!important;color:#fff!important}
-.microtrust{font-weight:800;color:var(--deep)} .hero-shot{width:min(300px,78vw);border-radius:28px;box-shadow:0 18px 40px rgba(29,78,110,.25);margin:14px auto 4px;display:block}
-.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;width:100%;margin:16px 0}.path{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(29,78,110,.12);text-align:left}.path h3{margin-top:0}
-.impact{background:linear-gradient(160deg,#fff,var(--sage));border-radius:28px;padding:26px 20px;box-shadow:0 10px 30px rgba(29,78,110,.14);width:100%}
-:focus-visible{outline:4px solid var(--gold);outline-offset:3px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:10000}
-#okCartBtn{background:var(--deep)!important;color:#fff!important}#okReserve{background:var(--gold)!important;color:var(--ink)!important}.ok-add{background:var(--blue)!important}
-header p[aria-label="Idiomas"] button{clip-path:none!important;width:auto!important;height:auto!important;border-radius:999px!important;background:#fff!important}
-
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-<style id="ok-meta-elite">
-:root{--ink:#12314e;--blue:#1668dc;--deep:#0b3556;--gold:#e9a820;--beige:#f7f1e5;--sage:#dcead9}
-body{background:linear-gradient(180deg,#f7f1e5,#fbf7ee 55%,#eef5ee)!important;color:var(--ink)!important}
-.hero{background:linear-gradient(180deg,#f7f1e5,#fbf7ee)!important;padding:18px 20px 34px!important}
-.hero h1{font-size:clamp(2.6rem,10vw,4.8rem)!important;letter-spacing:.04em!important;color:var(--deep)!important}
-.hero .frase{font-size:clamp(1.9rem,7vw,3.2rem)!important;line-height:1.12!important;max-width:760px}
-.hero .logo{width:min(190px,52vw)!important;border-radius:50%!important;border:5px solid var(--gold)!important;object-fit:cover!important;box-shadow:0 18px 42px rgba(11,53,86,.20)!important}
-.btn.appgratis{background:linear-gradient(135deg,#f2c14e,#e09a1f)!important;color:#12314e!important;border:0!important;border-radius:999px!important;box-shadow:0 12px 28px rgba(224,154,31,.35)!important}
-.btn{border-radius:999px!important}.btn.blue{background:var(--blue)!important;color:#fff!important}
-.hero-shot{border:10px solid var(--deep)!important;border-radius:38px!important;box-shadow:0 24px 50px rgba(11,53,86,.25)!important}
-.screen{max-width:920px}.path,.impact,.product,.card{border-radius:28px!important;box-shadow:0 8px 26px rgba(11,53,86,.08)!important}
-h2{color:var(--deep)!important;border-bottom:0!important;text-decoration:none!important}
-#libro .photo{border-radius:28px;box-shadow:0 18px 42px rgba(11,53,86,.20)}#libro figcaption{display:none!important}
-.meta-beta{background:var(--deep);color:#fff;border-radius:28px;padding:26px 22px;text-align:center;margin:18px auto;max-width:760px;box-shadow:0 14px 36px rgba(11,53,86,.18)}
-.meta-beta h2{color:#fff!important}.meta-beta p{color:#cfe0ec}.meta-expresiones{width:min(760px,100%);border-radius:28px;box-shadow:0 12px 34px rgba(11,53,86,.14);margin:16px auto;display:block}
-footer{background:var(--deep)!important}
-</style>
-<style id="okapizo-tipografia-meta">
-/* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
-   Pesos: texto 400, énfasis 600, títulos y acciones 700 (800 solo marca/SOS). Tracking cerrado en títulos. */
-html,body,button,input,select,textarea,h1,h2,h3,h4,.btn{font-family:Inter,sans-serif}
-body{font-weight:400;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto}
-h1,h2{font-weight:700!important;letter-spacing:-.022em!important;line-height:1.15}
-h3,h4{font-weight:700!important;letter-spacing:-.018em!important;line-height:1.25}
-button,.btn{font-weight:600;letter-spacing:-.01em}
-b,strong,label{font-weight:600}
-.sosbtn,.bigbtn,.today-next .lbl b{font-weight:700}
-.topbar .brand b,.wordmark b{font-weight:800}
-body.bigtext{letter-spacing:.01em}
-body.bigtext h1,body.bigtext h2,body.bigtext h3{font-weight:700;letter-spacing:-.01em}
-
-/* Hero élite: jerarquía y espaciado, una idea por pantalla */
-.hero{padding:14px 20px 30px!important}
-.hero [aria-label="Idiomas"]{margin:0 0 10px!important}
-.hero h1{font-size:clamp(2.3rem,9vw,3.4rem)!important;font-weight:800!important;letter-spacing:.01em!important;line-height:1.05;margin:0!important}
-.hero .frase{font-size:clamp(1.65rem,6.6vw,2.4rem)!important;font-weight:700!important;letter-spacing:-.022em!important;line-height:1.18!important;max-width:22ch;margin:14px auto 20px!important}
-.hero .appgratis{display:inline-block;padding:16px 34px!important;font-size:1.18rem!important;font-weight:700!important;letter-spacing:-.01em;border-radius:999px!important;box-shadow:0 12px 28px rgba(180,120,10,.25)}
-.hero .microtrust{font-size:.98rem!important;font-weight:500!important;letter-spacing:-.005em;color:#526d82!important;margin:14px auto 0!important;max-width:34ch;line-height:1.45}
-.hero-shot{margin-top:22px!important}
-section.screen{padding:28px 20px!important}
-section.screen h2{font-size:clamp(1.55rem,5.5vw,2.1rem)!important;margin:0 0 10px!important}
-</style>
-<style id="ok-elite-final">
-/* Élite final: ritmo 8pt, jerarquía clara, una acción por bloque */
-:root{--ink:#0f2c47;--muted:#526d82;--deep:#0b3556;--gold:#e9a820;--line:rgba(11,53,86,.10)}
-body{font-size:17px!important;line-height:1.55!important}
-.hero{padding:16px 20px 40px!important}
-.hero [aria-label="Idiomas"]{margin:0 auto 18px!important;gap:6px!important}
-.hero [aria-label="Idiomas"] button{min-width:46px!important;min-height:36px!important;padding:6px 12px!important;font-size:.9rem!important;font-weight:600!important;border:1px solid var(--line)!important;color:var(--muted)!important;box-shadow:none!important}
-.hero-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 10px 26px rgba(11,53,86,.18);margin:0 auto 12px;display:block}
-.hero h1{font-size:clamp(2.1rem,8vw,3rem)!important;letter-spacing:.06em!important}
-.hero .frase{font-size:clamp(1.7rem,6.8vw,2.5rem)!important;margin:12px auto 22px!important}
-.hero .appgratis{width:min(340px,100%);text-align:center}
-.hero .microtrust{font-size:.92rem!important}
-.hero-shot{width:min(290px,76vw)!important;border-width:8px!important}
-section.screen{padding:36px 20px!important;max-width:720px!important}
-section.screen h2{font-size:clamp(1.5rem,5.4vw,2rem)!important;margin:0 0 12px!important}
-section.screen p{font-size:1.05rem!important;color:var(--muted);max-width:36ch;margin-left:auto!important;margin-right:auto!important}
-.meta-beta{padding:32px 24px!important;border-radius:32px!important}
-.meta-beta h2{font-size:clamp(1.5rem,5.6vw,2rem)!important}
-.meta-beta p{color:#cfe0ec!important}
-details.more{padding:0 20px!important}
-details.more>summary{padding:20px 22px!important;font-size:1.12rem!important;border:1px solid var(--line);box-shadow:0 6px 20px rgba(11,53,86,.06)!important;margin:10px 0!important}
-#libro figure{max-width:340px!important}
-#libro .photo{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:contain!important;background:#0b3556;border-radius:24px!important}
-.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
-footer{padding:36px 20px!important;font-size:.92rem!important;line-height:1.6}
-</style>
-<style id="okapizo-typography-elite">
-/* Tipografia elite: una sola familia, Inter. Escala modular, tracking cerrado. */
-:root{--font-text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-display:"Inter",system-ui,sans-serif}
-html,body,button,input,select,textarea,.btn{font-family:Inter,sans-serif}
-body{font-size:17px!important;line-height:1.6!important;font-weight:400;letter-spacing:-.011em!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11";font-variant-numeric:tabular-nums}
-p{font-size:1.0625rem;line-height:1.6;letter-spacing:-.011em;text-wrap:pretty}
-h1,h2,h3,h4,.hero .frase,.tapme,.wordmark,.topbar .brand b,.hero h1,.marca,details.more>summary,.learn-head,.grouphead h3{font-family:Inter,sans-serif;text-wrap:balance}
-h1{font-size:clamp(2.5rem,9vw,3.5rem)!important;line-height:1.05!important;font-weight:800!important;letter-spacing:-.035em!important}
-h2{font-size:clamp(1.75rem,6vw,2.25rem)!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.028em!important}
-h3{font-size:1.375rem!important;line-height:1.3!important;font-weight:700!important;letter-spacing:-.02em!important}
-h4{font-size:1.125rem!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.018em!important}
-.hero h1{font-size:clamp(2.75rem,11vw,4rem)!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1!important;text-shadow:none!important}
-.hero .frase{font-size:clamp(1.75rem,6.5vw,2.5rem)!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.15!important}
-.hero .microtrust,.microtrust{font-size:.9375rem!important;font-weight:500!important;letter-spacing:-.008em!important;line-height:1.5!important}
-button,.btn{font-size:1rem;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.25}
-.hero .appgratis{font-size:1.125rem!important;font-weight:700!important;letter-spacing:-.015em!important}
-small,figcaption,footer{font-size:.875rem;line-height:1.55;letter-spacing:-.006em}
-.topbar .brand b{font-weight:800!important;letter-spacing:-.02em!important;text-shadow:none!important;filter:none!important}
-.topbar .brand small{font-size:.6875rem!important;font-weight:700!important;letter-spacing:.08em!important}
-.page-inicio .tapme{font-size:1.625rem!important;font-weight:700!important;letter-spacing:-.028em!important;line-height:1.15!important}
-.page-inicio .powerphrase{font-size:1.125rem!important;font-weight:500!important;letter-spacing:-.012em!important;line-height:1.45!important}
-.page-inicio .sosbtn{font-size:1.5rem!important;font-weight:700!important;letter-spacing:-.022em!important}
-.page-inicio .sosbtn span{font-size:.9375rem!important;font-weight:500!important;line-height:1.45!important}
-.page-inicio .primary-actions .bigbtn{font-size:1.25rem!important;font-weight:700!important;letter-spacing:-.018em!important}
-.page-inicio .primary-actions .bigbtn small{font-size:.9375rem!important;font-weight:500!important;line-height:1.4!important}
-.picword{font-family:Inter,sans-serif;font-size:1.125rem!important;font-weight:600!important;letter-spacing:-.015em!important;line-height:1.3!important}
-.piccat{font-size:.75rem!important;font-weight:700!important;letter-spacing:.08em!important}
-#bottomNav button{font-size:.8125rem!important;font-weight:600!important;letter-spacing:-.008em!important}
-details.more>summary{font-size:1.125rem!important;font-weight:700!important;letter-spacing:-.018em!important;line-height:1.3!important}
-#tienda .card h3,.product h3{font-size:1.0625rem!important;line-height:1.3!important}
-#tienda .card p,.product p{font-size:.9375rem!important;line-height:1.5!important}
-b,strong,label{font-weight:600}
-body.bigtext{font-size:19px!important;letter-spacing:0!important}
-body.bigtext p{font-size:1.1875rem;line-height:1.65}
-body.bigtext h1,body.bigtext h2,body.bigtext h3{letter-spacing:-.015em!important}
-</style>
-<style id="ok-elite-comercial">@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-400.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-500.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-600.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url('fonts/inter-700.woff2') format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url('fonts/inter-800.woff2') format('woff2')}
-:root{--ink:#0b1f33;--muted:#5b6b7c;--deep:#082f52;--blue:#0b5fff;--gold:#f5b301;--bg:#f6f7f9;--card:#fff;--line:#e2e8f0;--green:#177245;--greenbg:#e8f5ee;--radius:20px}
-*{font-family:Inter,sans-serif!important}
+:root{
+ --navy:#071a3d; --navy2:#0a2a63; --blue:#1450c8; --sky:#dbe9ff;
+ --gold:#f2b63c; --gold2:#ffd97a; --cream:#fffaf0; --paper:#ffffff;
+ --ink:#101828; --muted:#5b6b82; --line:#e6ecf5;
+ --teal:#0e9f8a; --coral:#f2604c; --violet:#7a5af8; --rose:#e5488c;
+ --r:24px; --shadow:0 24px 60px rgba(7,26,61,.16); --shadow-s:0 10px 30px rgba(7,26,61,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg)!important;color:var(--ink)!important;font-size:17px!important;line-height:1.55!important;letter-spacing:-.011em!important;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{color:var(--ink)!important;letter-spacing:-.03em!important;text-wrap:balance}
-p{color:var(--muted)}
-button,.btn{letter-spacing:-.01em!important;background-image:none!important}
-button:active,.btn:active{transform:scale(.985)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;border-radius:999px;padding:16px 30px;font-size:17px;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2703;box-shadow:0 14px 34px rgba(242,182,60,.45)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:var(--shadow-s)}
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,26,61,.92);backdrop-filter:blur(14px);color:#fff}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.02em}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.brand span{color:var(--gold2)}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+.nav-links a{opacity:.88}.nav-links a:hover{opacity:1;color:var(--gold2)}
+.langs{display:flex;gap:4px;margin-left:8px}
+.langs button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 12px 'Inter';padding:6px 9px;border-radius:999px;cursor:pointer}
+.langs button.on{background:var(--gold);color:#3a2703;border-color:var(--gold)}
+.nav-cta{margin-left:10px;background:var(--gold);color:#3a2703;font-weight:800;padding:10px 20px;border-radius:999px;font-size:15px;white-space:nowrap}
+@media(max-width:860px){.nav-links{display:none}.nav-cta{display:none}.langs{margin-left:auto}}
+/* HERO */
+.hero{background:radial-gradient(900px 520px at 85% -10%,#1d5fd6 0%,transparent 60%),radial-gradient(700px 500px at -10% 110%,#0e9f8a55 0%,transparent 55%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:74px 22px 84px;max-width:1180px;margin:0 auto}
+.hero .eyebrow{color:var(--gold2)}
+.hero h1{font-size:clamp(40px,6.2vw,68px);font-weight:900;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{font-size:clamp(17px,2.2vw,21px);color:#d7e4fb;max-width:34em}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 20px}
+.hero-note{font-size:14.5px;color:#b9cdf2;font-weight:600}
+.hero-art{position:relative}
+.hero-art .halo{position:absolute;inset:6% 2%;background:radial-gradient(circle,#f2b63c66,transparent 65%);filter:blur(10px)}
+.hero-art img.guardian{position:relative;width:min(430px,100%);margin:0 auto;border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.45);border:3px solid rgba(255,217,122,.55)}
+.chip-float{position:absolute;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+.chip-float.a{top:7%;left:-4%}.chip-float.b{bottom:9%;right:-3%}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr;padding:48px 22px 60px;text-align:center}.hero p.lead{margin:0 auto}.hero-ctas{justify-content:center}.chip-float.a{left:0}.chip-float.b{right:0}}
+/* TRUST */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:26px 22px;max-width:1180px;margin:0 auto;text-align:center}
+.trust b{display:block;font-size:19px;color:var(--navy)}
+.trust span{font-size:13.5px;color:var(--muted);font-weight:600}
+@media(max-width:700px){.trust-in{grid-template-columns:repeat(2,1fr)}}
+/* SECTIONS */
+section{padding:84px 0}
+.sec-head{max-width:720px;margin:0 auto 46px;text-align:center}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;color:var(--navy);margin:12px 0 14px}
+.sec-head p{color:var(--muted);font-size:17.5px}
+/* APP */
+.app-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+.phone{width:min(330px,86%);margin:0 auto;border-radius:44px;border:10px solid var(--navy);box-shadow:var(--shadow);overflow:hidden;background:#fff}
+.feat{display:flex;gap:18px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px;box-shadow:var(--shadow-s)}
+.feat .ic{flex:0 0 58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:27px}
+.feat h3{font-size:20px;color:var(--navy);margin-bottom:4px}
+.feat p{color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.app-grid{grid-template-columns:1fr}}
+/* BOOKS */
+.books{background:linear-gradient(180deg,#fff, var(--sky) 140%)}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.book{background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-s);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;border-top:6px solid var(--ac)}
+.book:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.book .cover{background:linear-gradient(160deg,var(--ac) 0%,var(--navy2) 130%);padding:26px 26px 0}
+.book .cover img{border-radius:14px 14px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.35);aspect-ratio:4/5;object-fit:contain;background:#0a2a5e;width:100%}
+.book .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.age{align-self:flex-start;background:var(--ac);color:#fff;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+.book h3{font-size:20px;color:var(--navy)}
+.book p{color:var(--muted);font-size:14.5px;flex:1}
+.book .cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.book .cta a{font-weight:800;color:var(--blue);font-size:15px}
+.book .soon{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--cream);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+@media(max-width:980px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.book-grid{grid-template-columns:1fr}.book .cover{padding:20px 20px 0}}
+.audio-band{margin-top:34px;background:var(--navy);color:#fff;border-radius:28px;padding:30px 34px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.audio-band .big{font-size:38px}
+.audio-band h3{font-size:22px}
+.audio-band p{color:#c9dbfb;max-width:52em}
+.audio-band .btn{margin-left:auto}
 
-.screen{max-width:760px!important;margin:0 auto!important;padding:40px 20px!important;text-align:left!important;align-items:stretch!important}
-.hero{max-width:760px!important;padding:20px 20px 36px!important;background:transparent!important;color:var(--ink)!important}
-.hero [aria-label="Idiomas"]{display:flex;gap:6px;justify-content:flex-end!important;margin:0 0 28px!important;flex-wrap:wrap}
-.hero [aria-label="Idiomas"] button{min-width:46px!important;min-height:36px!important;padding:6px 12px!important;border-radius:999px!important;background:#fff!important;color:var(--muted)!important;border:1px solid var(--line)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important;clip-path:none!important;width:auto!important;height:auto!important}
-.hero-avatar{width:72px!important;height:72px!important;border-radius:50%!important;object-fit:cover;border:3px solid var(--gold)!important;margin:0 0 16px!important;display:block;box-shadow:none!important}
-.hero h1{font-size:20px!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--ink)!important;margin:0 0 12px!important;text-shadow:none!important}
-.hero .frase{font-size:clamp(36px,9vw,54px)!important;font-weight:800!important;line-height:1.08!important;letter-spacing:-.04em!important;color:var(--ink)!important;max-width:14ch!important;margin:0 0 24px!important}
-.hero .appgratis{display:flex!important;width:100%;max-width:420px;align-items:center;justify-content:center;background:var(--gold)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;padding:17px 28px!important;font-size:18px!important;font-weight:700!important;box-shadow:none!important;text-decoration:none}
-.hero .microtrust{font-size:15px!important;font-weight:500!important;color:var(--muted)!important;margin:14px 0 28px!important;max-width:none!important}
-.hero-shot{width:min(300px,80vw)!important;display:block;margin:0 auto!important;border:1px solid var(--line)!important;border-radius:32px!important;box-shadow:0 24px 60px rgba(11,31,51,.14)!important}
-section.screen h2{font-size:30px!important;font-weight:800!important;line-height:1.15!important;margin:0 0 12px!important;border:0!important}
-section.screen p{font-size:17px!important;line-height:1.6!important;color:var(--muted)!important;max-width:38ch;margin:0 0 16px!important}
-.meta-beta{background:var(--deep)!important;color:#fff;border-radius:24px!important;padding:28px!important;text-align:left!important;box-shadow:none!important;margin:0!important}
-.meta-beta h2{color:#fff!important}.meta-beta p{color:#bcd2e6!important}
-.meta-beta .appgratis{display:inline-flex;background:var(--gold)!important;color:var(--ink)!important;border-radius:999px;padding:14px 24px;font-weight:700;text-decoration:none}
-.btn,button.big{background:var(--blue)!important;color:#fff!important;border:0!important;border-radius:999px!important;min-height:52px!important;padding:14px 22px!important;font-size:16px!important;font-weight:700!important;box-shadow:none!important;text-decoration:none}
-.btn.blue{background:var(--blue)!important}
-#libro figure{max-width:420px!important;margin:20px 0!important}
-#libro .photo{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover!important;border-radius:24px!important;box-shadow:0 20px 50px rgba(11,31,51,.16)!important;background:var(--deep)}
-#libro figcaption{display:none!important}
-.libro-lang{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;margin:0 6px 8px 0!important}
-.shop{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
-.product,.path,.impact{background:#fff!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:none!important;padding:16px!important;text-align:left!important}
-.product .scene{background:var(--bg)!important;border-radius:16px!important}
-details.more{max-width:760px;margin:0 auto!important;padding:0 20px!important}
-details.more>summary{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px 20px!important;font-size:17px!important;font-weight:700!important;color:var(--ink)!important;box-shadow:none!important;margin:8px 0!important;text-align:left!important;list-style:none;cursor:pointer}
-footer{background:var(--deep)!important;color:#bcd2e6!important;text-align:left!important;padding:36px 20px!important}
-footer a{color:#fff!important}
-@media(max-width:430px){.shop{grid-template-columns:1fr 1fr!important}.product{padding:12px!important}}
-</style><style id="ok-final">
-button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
-button:active,a:active{transform:scale(.98)}
-:focus-visible{outline:3px solid #e9a820!important;outline-offset:2px}
-::selection{background:#f7d774;color:#0b3556}
-details.more>summary{display:flex;justify-content:space-between;align-items:center}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style><style id="ok-global">h1,h2,.frase{text-wrap:balance}img{max-width:100%;height:auto}.btn,button{min-height:56px}@media(max-width:480px){.hero{padding-left:20px;padding-right:20px}.btn.appgratis{width:100%;text-align:center}}</style>
-<script id="ok-global-lang">(function(){var ok=['es','en','pt','fr','it'];var q=new URLSearchParams(location.search).get('lang');var fixed=null;try{fixed=localStorage.getItem('okapizo:lang-fixed')}catch(e){}var l=ok.includes(fixed)?fixed:(ok.includes(q)?q:'es');window.__okLang=l;document.addEventListener('DOMContentLoaded',function(){if(l!=='es'&&typeof setLang==='function')setLang(l);var a=document.querySelector('[data-cta="app-hero"]');if(a)a.href='https://okapizo.com/app/?lang='+l+'&utm_source=okapizo.com&utm_medium=hero&utm_campaign=app-gratis';document.querySelectorAll('header p[aria-label="Idiomas"] button').forEach(function(b){var on=b.textContent.trim()===l.toUpperCase();b.classList.toggle('activo',on);b.setAttribute('aria-pressed',on)});});})();</script><style id="ok-equipo-elite">
-.hero [aria-label="Idiomas"] button.activo{background:var(--deep)!important;color:#fff!important;border-color:var(--deep)!important}
-@media(min-width:900px){
- .hero{max-width:1120px!important;display:grid;grid-template-columns:1.1fr .9fr;column-gap:64px;align-items:center;padding:28px 40px 56px!important}
- .hero [aria-label="Idiomas"]{grid-column:1/-1}
- .hero-avatar{grid-column:1}.hero h1{grid-column:1}.hero .frase{grid-column:1;font-size:64px!important;max-width:12ch!important}
- .hero>p:has(.appgratis){grid-column:1}.hero .microtrust{grid-column:1}
- .hero .okapi-que{grid-column:1;max-width:52ch}
- .hero-shot{grid-column:2;grid-row:2/span 6;width:min(340px,100%)!important;margin:0 auto!important}
- .screen{max-width:1120px!important;padding-left:40px!important;padding-right:40px!important}
- details.more{max-width:1120px!important;padding-left:40px!important;padding-right:40px!important}
- section.screen p{max-width:62ch}
-}
-</style><style id="ok-que-es-okapi">.okapi-que{background:#fff;border:1px solid #dbe7ef;border-left:4px solid #2e9e6b;border-radius:16px;padding:12px 16px;font-size:.97rem;line-height:1.45;color:#33475c;text-align:left;box-shadow:0 8px 24px rgba(11,31,51,.06)}.okapi-que strong{color:#0b3556;display:block;margin-bottom:6px}.okapi-que span{display:block;margin:6px 0}.okapi-que .okapi-dream{font-weight:700;color:#0b3556;background:#fff8e6;border-radius:12px;padding:10px 12px}.okapi-que figure{margin:0 0 10px;text-align:center}.okapi-que img{display:block;width:auto;height:240px;margin:0 auto;border-radius:12px;object-fit:contain;box-shadow:0 8px 20px rgba(23,54,38,.25)}</style></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="screen hero"> <p aria-label="Idiomas"><button onclick="setLang('es')">ES</button><button onclick="setLang('en')">EN</button><button onclick="setLang('pt')">PT</button><button onclick="setLang('fr')">FR</button><button onclick="setLang('it')">IT</button></p>
-
-<img class="hero-avatar" src="okapizo-avatar-cara.webp?v=guardian" alt="OKAPIZO, guardián superhéroe" width="76" height="76">
-<h1>OKAPIZO</h1>
-<p class="frase">Cuando no hay palabras, OKAPIZO ayuda a decirlo.</p>
-<section class="okapi-que"><figure><img src="okapi-familia.webp" alt="Familia completa de okapis en la selva: madre, cría y otro adulto, sin marca de agua" width="720" height="1271" loading="lazy"></figure><strong>💛 La historia del okapi que nos enamoró</strong><span>En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.</span><span>Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.</span><span class="okapi-dream">Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️</span></section>
-
-<p><a class="btn appgratis" data-cta="app-hero" href="https://okapizo.com/app/?utm_source=okapizo.com&utm_medium=hero&utm_campaign=app-gratis">Abrir la app gratis</a></p>
-
-<p class="microtrust">Gratis · Sin registro · 5 idiomas · Todas las edades</p><img fetchpriority="high" class="hero-shot" src="okapizo-app-captura.webp?v=sistema" alt="Captura real de la app OKAPIZO Familia TEA: ¡Hola, familia bonita! Cuando no hay palabras, OKAPIZO ayuda a decirlo" width="378" height="844"></header>
-
-<main id="contenido"> <section class="screen" id="app-familia-tea"><h2>App OKAPIZO Familia TEA</h2><p>Gratis y para todas las edades: SOS, Mi voz, Calma, rutinas editables, perfil sensorial con soluciones, Comer con calma e historias propias, a vuestro ritmo.</p></section>
-<section class="screen"><div class="meta-beta"><h2>Buscamos 5–10 familias para la beta</h2><p>Prueba la app una semana y ayúdanos a mejorarla con tu experiencia real.</p><p><a class="btn appgratis" data-cta="beta" href="https://okapizo.com/beta/?utm_source=okapizo.com&utm_medium=beta&utm_campaign=beta-familias">Quiero participar</a></p></div></section><section class="screen" id="intro">
-<h2>¡Hola! Soy OKAPIZO</h2><p><button class="big" id="welcomeBtn" onclick="playBienvenida()">▶ Escuchar la bienvenida de OKAPIZO</button></p> <audio id="bienvenidaAudio" preload="none" src="okapizo-bienvenida-amorosa-v2.mp3"></audio>
-<p>Soy un okapi de verdad, tímido y sensible, de la selva de Ituri. Una familia real con un hijo con TEA me soñó con rayas de infinito dorado suave para acompañar a niños y familias neurodivergentes.</p>
-</section>
-<style>
-#libros .wrap{max-width:1100px;margin:auto}#libros .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:left}
-#libros .card{background:#fff;border:1px solid #e6e2d8;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(11,53,86,.10)}
-#libros .cover img{width:100%;height:auto;display:block;aspect-ratio:7/9;object-fit:cover}
-#libros .card-body{padding:18px}#libros .meta{color:#8a6d1f;font-weight:800}#libros .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-#libros .chips li{background:#fdf3dc;border-radius:999px;padding:4px 10px;font-size:.85rem}
-#libros .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#libros .btn{display:inline-flex;padding:10px 16px;border-radius:999px;background:#0b3556;color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit}
-#libros .btn[disabled]{background:#e6e2d8;color:#5b6b7a;cursor:default}
-</style><section class="screen" id="libros"><span id="libro"></span><div class="wrap"><p class="eyebrow">La colección</p><h2>Una voz para cada etapa de la vida</h2>
-<p class="section-lead">El mismo guardián crece con sus lectoras y lectores: infancia, adolescencia, vida adulta y una gran aventura para compartir.</p><div class="grid"><article class="card reveal"><a class="cover" href="libros/cazador-de-trampas.html"><img src="assets/libros/cazador-de-trampas/portada.webp" alt="Portada de OKAPIZO: Cazador de trampas, con OKAPIZO de capa azul marino e infinito dorado." loading="lazy" width="700" height="900"></a>
-<div class="card-body"><p class="meta">4–8 años · 47 páginas</p><h3><a href="libros/cazador-de-trampas.html">OKAPIZO: Cazador de trampas</a></h3><p>¡Alto! ¿Lo hueles? Huele a rojo perdido. OKAPIZO ayuda a niñas y niños a detectar las trampas que apagan voces: el ruido que duele, las burlas, los secretos que asustan y los cambios sin aviso. Con su mantra —Olfatea. Mira. Pregunta. ¡Cuéntalo!— cada lector descubre que comunicarse a su manera también es hablar.</p>
-<ul class="chips"><li>Comunicación en todas sus formas</li><li>Seguridad y consentimiento</li><li>Calma ante el ruido y los cambios</li></ul><div class="actions"><a class="btn" href="libros/cazador-de-trampas.html">Ver muestra</a><button class="btn ghost" disabled aria-disabled="true">Compra en preparación</button></div></div></article><article class="card reveal"><a class="cover" href="libros/mi-voz-crece-conmigo.html"><img src="assets/libros/mi-voz-crece-conmigo/portada.webp" alt="Portada de OKAPIZO: Mi voz crece conmigo, con OKAPIZO junto a adolescentes diversos a la entrada del instituto." loading="lazy" width="700" height="900"></a>
-<div class="card-body"><p class="meta">11–17 años · 44 páginas</p><h3><a href="libros/mi-voz-crece-conmigo.html">OKAPIZO: Mi voz crece conmigo</a></h3><p>No eres raro: estás intentando respirar en un pasillo que grita. Crecer no significa desaparecer. OKAPIZO acompaña a adolescentes autistas por el cuerpo que cambia, el instituto, las amistades, las redes y el primer «me gusta», con herramientas claras, frases listas para usar y cero infantilización.</p>
-<ul class="chips"><li>Identidad y cuerpo</li><li>Instituto, amistades y redes</li><li>Autonomía y consentimiento</li></ul><div class="actions"><a class="btn" href="libros/mi-voz-crece-conmigo.html">Ver muestra</a><button class="btn ghost" disabled aria-disabled="true">Compra en preparación</button></div></div></article><article class="card reveal"><a class="cover" href="libros/diferente-adulto-y-unico.html"><img src="assets/libros/diferente-adulto-y-unico/portada.webp" alt="Portada de OKAPIZO: Diferente, adulto y único, con OKAPIZO junto a adultos diversos al amanecer." loading="lazy" width="700" height="900"></a>
-<div class="card-body"><p class="meta">Adultos con autismo o TDAH · 56 páginas</p><h3><a href="libros/diferente-adulto-y-unico.html">OKAPIZO: Diferente, adulto y único</a></h3><p>¿Y si nunca fuiste vago, raro ni demasiado? Para adultos autistas, con TDAH o ambos: diagnóstico tardío, trabajo, relaciones, organización y descanso. Una historia gráfica adulta y digna que cambia la culpa por permiso: los apoyos no son trampas, son puertas.</p>
-<ul class="chips"><li>Diagnóstico tardío e identidad</li><li>Trabajo y ajustes razonables</li><li>Descanso, organización y relaciones</li></ul><div class="actions"><a class="btn" href="libros/diferente-adulto-y-unico.html">Ver muestra</a><button class="btn ghost" disabled aria-disabled="true">Compra en preparación</button></div></div></article><article class="card reveal"><a class="cover" href="libros/ciudad-de-las-muchas-puertas.html"><img src="assets/libros/ciudad-de-las-muchas-puertas/portada.webp" alt="Portada de OKAPIZO y la ciudad de las muchas puertas, con OKAPIZO ante una ciudad de hilos de voz de colores." loading="lazy" width="700" height="900"></a>
-<div class="card-body"><p class="meta">Desde 9 años · Familias, escuelas, fundaciones y empresas · 101 páginas</p><h3><a href="libros/ciudad-de-las-muchas-puertas.html">OKAPIZO y la ciudad de las muchas puertas</a></h3><p>Una ciudad amaneció gris, y el primero en notarlo fue un niño que no habla con la boca. En la Ciudad de la Puerta Única, los caminos de voz de quienes no encajan empiezan a apagarse. OKAPIZO y una comunidad diversa tienen siete días para abrir siete puertas antes de que el Mapa Oficial los deje fuera.</p>
-<ul class="chips"><li>Aventura y pertenencia</li><li>Comunicación aumentativa</li><li>Inclusión en escuelas y empresas</li></ul><div class="actions"><a class="btn" href="libros/ciudad-de-las-muchas-puertas.html">Ver muestra</a><button class="btn ghost" disabled aria-disabled="true">Compra en preparación</button></div></div></article></div></div></section>
-<p style="margin-top:18px">🎧 Audiolibros en preparación: cada historia se podrá escuchar en la app, con la voz que elija cada familia.</p>
-<section class="screen" id="tienda">
-<h2>Tienda OKAPIZO</h2>
-<p>Mi cara en tus cosas favoritas, en preventa y <strong>sin cobrar por anticipado</strong>:</p>
-<div class="shop"><article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="Hamaca sensorial" style="height:150px;border-radius:14px;background:url(media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp) 0% 0%/300% 200% no-repeat"></div><h3>Hamaca sensorial</h3><p>Preventa · sin cobro</p></article><article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="Tabla de equilibrio" style="height:150px;border-radius:14px;background:url(media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp) 50% 0%/300% 200% no-repeat"></div><h3>Tabla de equilibrio</h3><p>Preventa · sin cobro</p></article><article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="Pelotas sensoriales" style="height:150px;border-radius:14px;background:url(media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp) 100% 0%/300% 200% no-repeat"></div><h3>Pelotas sensoriales</h3><p>Preventa · sin cobro</p></article><article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="Peluche OKAPIZO" style="height:150px;border-radius:14px;background:url(media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp) 0% 100%/200% 200% no-repeat"></div><h3>Peluche OKAPIZO</h3><p>Preventa · sin cobro</p></article><article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="Camiseta OKAPIZO" style="height:150px;border-radius:14px;background:url(media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp) 100% 100%/200% 200% no-repeat"></div><h3>Camiseta OKAPIZO</h3><p>Preventa · sin cobro</p></article></div>
-<div class="shop" id="tiendaSensorialEstatica" aria-label="Productos sensoriales OKAPIZO"><article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="Auriculares infantiles OKAPIZO" style="height:150px;border-radius:14px;background:#eaf3f8;display:flex;align-items:center;justify-content:center;font-size:64px">🎧</div><h3>Auriculares infantiles OKAPIZO</h3><p>Personalizados con OKAPIZO, para niños sensibles al ruido. A validar antes de vender: límite de volumen infantil de 85 dB, sin cables peligrosos y materiales seguros.</p><p><strong>Preventa · sin cobro</strong></p></article><article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="Gafas de sol infantiles OKAPIZO" style="height:150px;border-radius:14px;background:#eaf3f8;display:flex;align-items:center;justify-content:center;font-size:64px">🕶️</div><h3>Gafas de sol infantiles OKAPIZO</h3><p>Para niños sensibles a la luz. A validar antes de vender: filtro UV400, montura flexible e irrompible y tallas por edad.</p><p><strong>Preventa · sin cobro</strong></p></article></div>
-<p><strong>Preventa · sin cobro</strong> · <a href="mailto:okapizoss@gmail.com">okapizoss@gmail.com</a></p>
-</section>
-<section class="screen" id="equipo">
-<h2>Equipo profesional y familia</h2>
-<p>OKAPIZO nace en una familia real y crece con una idea clara: los niños neurodivergentes merecen una mirada <strong>multidisciplinaria</strong>, donde familia y profesionales de la salud y la educación se escuchan y trabajan en la misma dirección, incluidas las terapias que cada niño necesite.</p>
-<p>Estamos formando ese equipo y buscando colaboración y revisión profesional. Con transparencia: no inventamos credenciales, títulos, años de experiencia ni profesionales que aún no forman parte del proyecto, y protegemos la intimidad de nuestra familia.</p>
-<p><em>Nuestro contenido acompaña y orienta, pero no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño.</em></p>
-<p><a class="btn blue" href="mailto:okapizoss@gmail.com?subject=Colaboraci%C3%B3n%20OKAPIZO">🤝 Quiero colaborar</a></p><p><a href="mailto:okapizoss@gmail.com">okapizoss@gmail.com</a></p>
-</section>
-<section class="screen" id="mision"> <h2>Misión, visión y objetivos</h2> <p><strong>Misión:</strong> acompañar con amor a niños neurodivergentes y a sus familias, para que ningún niño ni ninguna familia se sienta sola.</p> <p><strong>Visión:</strong> un mundo donde cada niño sea querido, respetado y celebrado tal y como es, con paciencia, oportunidades y dignidad.</p> <p><strong>Objetivos:</strong> app gratuita, libros que enamoren; juguetes sensoriales seguros, sin promesas falsas; y una comunidad que se escuche y se apoye.</p> <p><em>Con amor, sin promesas milagro y sin sustituir la terapia ni el consejo profesional. OKAPIZO es una mascota familiar, no oficial ni reconocida.</em></p> </section> <section class="screen" id="privacidad">
-<h2>Privacidad</h2>
-<p>Protegemos la intimidad de nuestra familia: no publicamos nombres, fotos ni datos personales de menores. Esta página no pide registro ni datos de pago; Los enlaces externos tienen sus propias políticas de privacidad.</p>
-<p>Si nos escribes por la comunidad, trataremos tu mensaje con respeto y solo para responderte. 💙</p>
-</section>
-</main>
-
-<footer>
-<div class="infinity">♾️</div>
-<p>OKAPIZO · <a href="https://okapizo.com">okapizo.com</a> · Proyecto familiar en formación, buscando revisión profesional. No es mascota oficial ni símbolo reconocido.</p>
-<p>Fundador y CEO: Maikel Duran · Creado con amor por la Familia OKAPIZO, una familia que vive el TEA · © OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez.</p><nav aria-label="Redes sociales de OKAPIZO"><a href="https://www.instagram.com/okapizo.oficial/" target="_blank" rel="noopener">Instagram @okapizo.oficial</a> · <a href="https://www.threads.net/@okapizo.oficial" target="_blank" rel="noopener">Threads @okapizo.oficial</a> · <a href="https://www.tiktok.com/@okapi.oficial" target="_blank" rel="noopener">TikTok @okapi.oficial</a> · <a href="https://www.youtube.com/@okapizo" target="_blank" rel="noopener">YouTube @okapizo</a> · <a href="https://www.pinterest.com/okapizo/" target="_blank" rel="noopener">Pinterest okapizo</a> · <a href="https://www.facebook.com/Okapizo" target="_blank" rel="noopener">Facebook Okapizo</a></nav></footer>
-<script>
-const msg={textContent:''};let calm=false,level=1,audioCtx=null;
-function beep(f){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.value=calm?.035:.1;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);o.stop(audioCtx.currentTime+.25)}catch(e){}}
-
-let musicTimer=null,musicOn=false;   function playBienvenida(){const a=document.getElementById('bienvenidaAudio'),b=document.getElementById('welcomeBtn');if(!a)return;if(a.paused){a.play().catch(()=>{});b.textContent='⏸ Pausar la bienvenida de OKAPIZO'}else{a.pause();b.textContent='▶ Escuchar la bienvenida de OKAPIZO'}a.onended=()=>{b.textContent='▶ Escuchar la bienvenida de OKAPIZO'}}  
-
-
-
-
-
-
- let lang='es';const I18N={'Gratis y para todas las edades: SOS, Mi voz, Calma, rutinas editables, perfil sensorial con soluciones, Comer con calma e historias propias, a vuestro ritmo.':['Gratis y para todas las edades: SOS, Mi voz, Calma, rutinas editables, perfil sensorial con soluciones, Comer con calma e historias propias, a vuestro ritmo.','Free and for all ages: SOS, My Voice, Calm, editable routines, sensory profile with solutions, Calm Eating and your own stories, at your pace.','Grátis e para todas as idades: SOS, A minha voz, Calma, rotinas editáveis, perfil sensorial com soluções, Comer com calma e histórias próprias, ao vosso ritmo.','Gratuit et pour tous les âges : SOS, Ma voix, Calme, routines modifiables, profil sensoriel avec solutions, Manger calmement et vos histoires, à votre rythme.','Gratuita e per tutte le età: SOS, La mia voce, Calma, routine modificabili, profilo sensoriale con soluzioni, Mangiare con calma e storie vostre, al vostro ritmo.'],'📚 Libro':['📚 Libro','📚 Book','📚 Livro','📚 Livre','📚 Libro'],'🎧 Audiolibro':['🎧 Audiolibro','🎧 Audiobook','🎧 Audiolivro','🎧 Livre audio','🎧 Audiolibro'],'🧸 Juguetes':['🧸 Juguetes','🧸 Toys','🧸 Brinquedos','🧸 Jouets','🧸 Giochi sensoriali'],'🛍️ Tienda':['🛍️ Tienda','🛍️ Shop','🛍️ Loja','🛍️ Boutique','🛍️ Negozio'],'💙 Escuchar con amor':['💙 Escuchar con amor','🔊 Listen to welcome','🔊 Ouvir boas-vindas','🔊 Écouter la bienvenue','🔊 Ascolta il benvenuto'],'El okapi detective que ve pistas que otros no ven.':['El okapi detective que ve pistas que otros no ven.','The okapi detective who sees clues others miss.','O okapi detetive que vê pistas que outros não veem.','L’okapi détective qui voit des indices que les autres ne voient pas.','L’okapi detective che vede indizi che gli altri non vedono.'],'Creado por una familia real con un hijo con TEA. 💙♾️':['Creado por una familia real con un hijo con TEA. 💙♾️','Created by a real family with an autistic son. 💙♾️','Criado por uma família real com um filho autista. 💙♾️','Créé par une vraie famille avec un fils autiste. 💙♾️','Creato da una vera famiglia con un figlio autistico. 💙♾️'],'♾️ ¡Hola! Soy OKAPIZO':['♾️ ¡Hola! Soy OKAPIZO','♾️ Hello! I am OKAPIZO','♾️ Olá! Eu sou o OKAPIZO','♾️ Bonjour ! Je suis OKAPIZO','♾️ Ciao! Sono OKAPIZO'],'📚 Un cuento que enamora':['📚 Un cuento que enamora','📚 A story to fall in love with','📚 Uma história que encanta','📚 Une histoire qui fait fondre le cœur','📚 Una storia che innamora'],'🎧 Escúchalo en familia':['🎧 Escúchalo en familia','🎧 Listen as a family','🎧 Ouça em família','🎧 Écoutez en famille','🎧 Ascoltalo in famiglia'],'🛍️ Tienda OKAPIZO':['🛍️ Tienda OKAPIZO','🛍️ OKAPIZO Shop','🛍️ Loja OKAPIZO','🛍️ Boutique OKAPIZO','🛍️ Negozio OKAPIZO'],'🤝 Equipo profesional y familia':['🤝 Equipo profesional y familia','🤝 Professional team and family','🤝 Equipa profissional e família','🤝 Équipe professionnelle et famille','🤝 Team professionale e famiglia'],'🔒 Privacidad':['🔒 Privacidad','🔒 Privacy','🔒 Privacidade','🔒 Confidentialité','🔒 Privacy']};Object.assign(I18N,{'Cuando no hay palabras, OKAPIZO ayuda a decirlo.':['Cuando no hay palabras, OKAPIZO ayuda a decirlo.','When there are no words, OKAPIZO helps say it.','Quando não há palavras, o OKAPIZO ajuda a dizê-lo.','Quand il n’y a pas de mots, OKAPIZO aide à le dire.','Quando non ci sono parole, OKAPIZO aiuta a dirlo.'],'Comunicar':['Comunicar','💬 Communicate','Comunicar','💬 Communiquer','Comunicare'],'Calmar':['Calmar','🌿 Calm','Calmar','🌿 Calmer','Calmare'],'Acompañar':['Acompañar','💛 Accompany','💛 Acompanhar','💛 Accompagner','💛 Accompagnare'],'Abrir la app gratis':['Abrir la app gratis','Open the free app','Abrir a app grátis','Ouvrir l’app gratuite','Apri l’app gratuita']});Object.assign(I18N,{'🎵 Sonidos de calma para padres y niños':['🎵 Sonidos de calma para padres y niños','🎵 Calm sounds for parents and children','🎵 Sons de calma para pais e crianças','🎵 Sons de calme pour parents et enfants','🎵 Suoni di calma per genitori e bambini'],'▶ 🤍 Ruido blanco':['▶ 🤍 Ruido blanco','▶ 🤍 White noise','▶ 🤍 Ruído branco','▶ 🤍 Bruit blanc','▶ 🤍 Rumore bianco'],'▶ 🌸 Ruido rosa':['▶ 🌸 Ruido rosa','▶ 🌸 Pink noise','▶ 🌸 Ruído rosa','▶ 🌸 Bruit rose','▶ 🌸 Rumore rosa'],'▶ 🤎 Ruido marrón':['▶ 🤎 Ruido marrón','▶ 🤎 Brown noise','▶ 🤎 Ruído castanho','▶ 🤎 Bruit brun','▶ 🤎 Rumore marrone']});Object.assign(I18N,{'💙 Escuchar con amor':['💙 Escuchar con amor','💙 Listen with a mother’s love','💙 Ouvir com amor','💙 Écouter avec l’amour d’une mère','💙 Ascolta con amore'],'🎵 Música calma para padres':['🎵 Música calma para padres','🎵 Calm music for parents','🎵 Música calma para pais','🎵 Musique calme pour les parents','🎵 Musica calma per i genitori'],'📚 Comprar el libro en Hotmart':['📚 Comprar el libro en Hotmart','📚 Buy the book on Hotmart','📚 Comprar o livro no Hotmart','📚 Acheter le livre sur Hotmart','📚 Acquista il libro su Hotmart'],'El audiolibro de OKAPIZO, para la cama, el coche o un momento de calma.':['El audiolibro de OKAPIZO, para la cama, el coche o un momento de calma.','The OKAPIZO audiobook, for bedtime, the car or a calm moment.','O audiolivro do OKAPIZO, para a cama, o carro ou um momento de calma.','Le livre audio OKAPIZO, pour le lit, la voiture ou un moment de calme.','L’audiolibro di OKAPIZO, per la nanna, l’auto o un momento di calma.'],'💙 1 · Bienvenida con amor':['💙 1 · Bienvenida con amor','💙 1 · Welcome with a mother’s love','💙 1 · Boas-vindas com amor','💙 1 · Bienvenue avec l’amour d’une mère','💙 1 · Benvenuto con amore'],'Peluches OKAPIZO':['Peluches OKAPIZO','OKAPIZO plush toys','Peluches OKAPIZO','Peluches OKAPIZO','Peluche OKAPIZO'],'Camiseta logo OKAPIZO':['Camiseta logo OKAPIZO','OKAPIZO logo T-shirt','T-shirt com logo OKAPIZO','T-shirt logo OKAPIZO','Maglietta logo OKAPIZO'],'Hamaca sensorial':['Hamaca sensorial','Sensory hammock','Rede sensorial','Hamac sensoriel','Amaca sensoriale'],'Pelotas sensoriales':['Pelotas sensoriales','Sensory balls','Bolas sensoriais','Ballons sensoriels','Palle sensoriali'],'Tabla curva':['Tabla curva','Curved balance board','Tábua curva','Planche courbe','Tavola curva'],'Preventa · sin cobro':['Preventa · sin cobro','Pre-sale · no charge','Pré-venda · sem cobrança','Prévente · sans paiement','Prevendita · senza pagamento'],'🤝 Quiero colaborar':['🤝 Quiero colaborar','🤝 I want to collaborate','🤝 Quero colaborar','🤝 Je veux collaborer','🤝 Voglio collaborare'],'⬇️ Descargar logo':['⬇️ Descargar logo','⬇️ Download logo','⬇️ Baixar o logo','⬇️ Télécharger le logo','⬇️ Scarica il logo'],'💙♾️ Misión, visión y objetivos':['💙♾️ Misión, visión y objetivos','💙♾️ Mission, vision and goals','💙♾️ Missão, visão e objetivos','💙♾️ Mission, vision et objectifs','💙♾️ Missione, visione e obiettivi']}); Object.assign(I18N,{'🌿 ¿Qué es un okapi?':['🌿 ¿Qué es un okapi?','🌿 What is an okapi?','🌿 O que é um okapi?','🌿 Qu’est-ce qu’un okapi ?','🌿 Cos’è un okapi?'],'Un animal real, tímido y en peligro de extinción, de la selva del Congo: cuerpo marrón, patas con rayas como una cebra y pariente de la jirafa. Diferente y único, como cada persona. Por eso OKAPIZO es tu guardián.':['Un animal real, tímido y en peligro de extinción, de la selva del Congo: cuerpo marrón, patas con rayas como una cebra y pariente de la jirafa. Diferente y único, como cada persona. Por eso OKAPIZO es tu guardián.','A real, shy and endangered animal from the Congo rainforest: brown body, zebra-like striped legs and a relative of the giraffe. Different and unique, like every person. That is why OKAPIZO is your guardian.','Um animal real, tímido e em perigo de extinção, da floresta do Congo: corpo castanho, patas com riscas como uma zebra e parente da girafa. Diferente e único, como cada pessoa. Por isso o OKAPIZO é o teu guardião.','Un animal réel, timide et en danger d’extinction, de la forêt du Congo : corps brun, pattes rayées comme un zèbre et cousin de la girafe. Différent et unique, comme chaque personne. C’est pour cela qu’OKAPIZO est ton gardien.','Un animale vero, timido e in pericolo di estinzione, della foresta del Congo: corpo marrone, zampe a strisce come una zebra e parente della giraffa. Diverso e unico, come ogni persona. Per questo OKAPIZO è il tuo guardiano.']});Object.assign(I18N,{'💛 La historia del okapi que nos enamoró':['💛 La historia del okapi que nos enamoró','💛 The story of the okapi we fell in love with','💛 A história do okapi que nos apaixonou','💛 L’histoire de l’okapi qui nous a fait fondre','💛 La storia dell’okapi che ci ha fatto innamorare'],'En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.':['En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan, rayas en las patas y familia jirafa.','In the Congo rainforest lives the okapi: shy, endangered, big listening ears, striped legs and giraffe family.','Na floresta do Congo vive o okapi: tímido, em perigo, grandes orelhas que escutam, riscas nas patas e família girafa.','Dans la forêt du Congo vit l’okapi : timide, en danger, grandes oreilles qui écoutent, pattes rayées et famille girafe.','Nella foresta del Congo vive l’okapi: timido, in pericolo, grandi orecchie che ascoltano, zampe a strisce e famiglia giraffa.'],'Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.':['Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.','Our family saw in it someone who feels the world in their own way and deserves to be understood while being unique.','A nossa família viu nele quem sente o mundo à sua maneira e merece ser compreendido sendo único.','Notre famille a vu en lui quelqu’un qui ressent le monde à sa manière et mérite d’être compris en restant unique.','La nostra famiglia ha visto in lui chi sente il mondo a modo suo e merita di essere capito restando unico.'],'Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️':['Soñamos que OKAPIZO sea un símbolo entrañable del autismo y sus familias. Diferente no es menos. Diferente es único. ♾️','We dream OKAPIZO becomes a beloved symbol of autism and its families. Different is not less. Different is unique. ♾️','Sonhamos que o OKAPIZO seja um símbolo querido do autismo e das suas famílias. Diferente não é menos. Diferente é único. ♾️','Nous rêvons qu’OKAPIZO devienne un symbole attachant de l’autisme et de ses familles. Différent n’est pas moins. Différent est unique. ♾️','Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico. ♾️']});Object.assign(I18N,{'🎧 Narrado con voz de:':['🎧 Narrado con voz de:','🎧 Narrated in the voice of:','🎧 Narrado com voz de:','🎧 Raconté avec la voix de :','🎧 Narrato con voce di:'],'Madre ✓':['Madre ✓','Mother ✓','Mãe ✓','Maman ✓','Mamma ✓'],'Padre':['Padre','Father','Pai','Papa','Papà'],'Niña':['Niña','Girl','Menina','Fille','Bambina'],'Niño':['Niño','Boy','Menino','Garçon','Bambino'],'Madre':['Madre','Mother','Mãe','Maman','Mamma']});Object.assign(I18N,{'Gratis · Sin registro · 5 idiomas · Todas las edades':['Gratis · Sin registro · 5 idiomas · Todas las edades','Free · No sign-up · 5 languages · All ages','Grátis · Sem registo · 5 idiomas · Todas as idades','Gratuit · Sans inscription · 5 langues · Tous les âges','Gratuita · Senza registrazione · 5 lingue · Tutte le età']});const LANGS={es:0,en:1,pt:2,fr:3,it:4};const origNodes=[]; let curLang='es';const BIENV={es:['okapizo-bienvenida-amorosa-v2.mp3','▶ Escuchar la bienvenida de OKAPIZO','⏸ Pausar la bienvenida de OKAPIZO'],en:['okapizo-bienvenida-en.mp3',"▶ Listen to OKAPIZO's welcome","⏸ Pause OKAPIZO's welcome"],pt:['okapizo-bienvenida-pt.mp3','▶ Ouvir as boas-vindas do OKAPIZO','⏸ Pausar as boas-vindas do OKAPIZO'],fr:['okapizo-bienvenida-fr.mp3',"▶ Écouter la bienvenue d'OKAPIZO","⏸ Mettre en pause la bienvenue d'OKAPIZO"],it:['okapizo-bienvenida-it.mp3','▶ Ascolta il benvenuto di OKAPIZO','⏸ Metti in pausa il benvenuto di OKAPIZO']};playBienvenida=function(){const a=document.getElementById('bienvenidaAudio'),b=document.getElementById('welcomeBtn');if(!a||!b)return;const d=BIENV[curLang]||BIENV.es;if(!a.paused&&a.src.includes(d[0])){a.pause();b.textContent=d[1];return;}if(!a.src.includes(d[0])){a.src=d[0];a.load();}a.play().catch(function(){});b.textContent=d[2];a.onended=function(){b.textContent=d[1];};};const CAT='media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp';const PROD={es:['Hamaca sensorial','Tabla de equilibrio','Pelotas sensoriales','Peluche OKAPIZO','Camiseta OKAPIZO','Preventa · sin cobro'],en:['Sensory hammock','Balance board','Sensory balls','OKAPIZO plush','OKAPIZO T-shirt','Pre-order · no charge'],pt:['Rede sensorial','Tábua de equilíbrio','Bolas sensoriais','Peluche OKAPIZO','Camiseta OKAPIZO','Pré-venda · sem cobrança'],fr:['Hamac sensoriel','Planche d\'équilibre','Balles sensorielles','Peluche OKAPIZO','T-shirt OKAPIZO','Prévente · sans paiement'],it:['Amaca sensoriale','Tavola di equilibrio','Palle sensoriali','Peluche OKAPIZO','Maglietta OKAPIZO','Preordine · nessun addebito']};const CROP=[[0,0,300],[50,0,300],[100,0,300],[0,100,200],[100,100,200]];function prodCard(i,l){const n=(PROD[l]||PROD.es);const bg=`background:url(${CAT}) ${CROP[i][0]}% ${CROP[i][1]}%/${CROP[i][2]}% 200% no-repeat`;return `<article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div role="img" aria-label="${n[i]}" style="height:150px;border-radius:14px;${bg}"></div><h3>${n[i]}</h3><p>${n[5]}</p></article>`;}function renderTienda(l){const g=document.querySelectorAll('.shop');if(g[0])g[0].innerHTML=[0,1,2,3,4].map(i=>prodCard(i,l)).join('');}prodCard=function(i,l){const n=(PROD[l]||PROD.es);const pos=[[0,0,300],[1,0,300],[2,0,300],[0,1,200],[1,1,200]][i];const inner=`<div role="img" aria-label="${n[i]}" style="position:absolute;inset:0;background-image:url(${CAT})!important;background-size:${pos[2]}% 200%!important;background-position:${pos[2]===300?pos[0]*50:pos[0]*100}% ${pos[1]*100}%!important;background-repeat:no-repeat!important"></div>`;return `<article class="card" style="background:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 16px rgba(47,93,124,.15)"><div style="position:relative;height:150px;border-radius:14px;overflow:hidden;background:#eaf3f8">${inner}</div><h3>${n[i]}</h3><p>${n[5]}</p></article>`;};function renderCatalogo(l){renderTienda(l);}setTimeout(()=>renderCatalogo(curLang),300);const BIENV_TEXTO={es:'💙 <strong>Bienvenida breve:</strong> aquí encontrarás la app gratuita y los libros con amor.',en:'💙 <strong>Short welcome:</strong> here you will find the free app and the books with love.',pt:'💙 <strong>Bem-vindo breve:</strong> aqui você encontrará o app grátis, o livro e o audiolivro com amor.',fr:'💙 <strong>Bienvenue brève :</strong> ici vous trouverez l’app gratuite, le livre et le livre audio avec amour.',it:'💙 <strong>Breve benvenuto:</strong> qui troverai l’app gratuita, il libro e l’audiolibro con amore.'};const _setLang=setLang;setLang=function(l){curLang=l;_setLang(l);const a=document.getElementById('bienvenidaAudio'),b=document.getElementById('welcomeBtn');if(a)a.pause();if(b)b.textContent=(BIENV[l]||BIENV.es)[1];renderCatalogo(l);const w=document.getElementById('bienvenidaTexto');if(w)w.innerHTML=BIENV_TEXTO[l]||BIENV_TEXTO.es;document.querySelectorAll('header p[aria-label="Idiomas"] button').forEach(b=>{const on=b.textContent.trim()===l.toUpperCase();b.classList.toggle('activo',on);b.setAttribute('aria-pressed',on)});const hs=document.querySelector('.hero-shot');if(hs){hs.src=l==='en'?'okapizo-app-captura-en.webp':'okapizo-app-captura.webp?v=sistema';hs.alt=l==='en'?'Real screenshot of the OKAPIZO Family TEA app: Hello, beautiful family! When there are no words, OKAPIZO helps say it':'Captura real de la app OKAPIZO Familia TEA: ¡Hola, familia bonita! Cuando no hay palabras, OKAPIZO ayuda a decirlo';}};function setLang(l){lang=l;document.documentElement.lang=l;if(!origNodes.length){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.trim();if(I18N[t])origNodes.push([n,t])}}origNodes.forEach(([n,t])=>{n.textContent=I18N[t][LANGS[l]]});msg.textContent={es:'🌐 Español',en:'🌐 English',pt:'🌐 Português',fr:'🌐 Français',it:'🌐 Italiano'}[l]} const phrases=['💙 ¡Hola! Soy OKAPIZO.','♾️ Tu ritmo es perfecto.','⭐ Cada avance cuenta.','🫧 Respira despacio, yo te acompaño.','🌿 Ser distinto es maravilloso.'];let pi=0;
-
-document.querySelectorAll('.product h3').forEach(h=>{if(/Taza|Pegatinas|Póster|Mochila/.test(h.textContent))h.closest('.product').style.display='none';if(h.textContent.includes('Camiseta')){h.textContent='Camiseta logo OKAPIZO';h.closest('.product').style.display=''};if(h.textContent==='Peluche OKAPIZO')h.textContent='Peluches OKAPIZO'}); document.querySelectorAll('[aria-label="Idiomas"]').forEach((el,i)=>{if(i>0)el.remove()});document.querySelectorAll('p').forEach(p=>{if(p.textContent.includes('Hamacas sensoriales'))p.innerHTML='🛏️ <strong>Hamacas sensoriales</strong> para mecerse y refugiarse con calma.<br>⚽ <strong>Pelotas sensoriales</strong> para apretar, rodar y jugar en calma.<br>🛹 <strong>Tabla curva de equilibrio</strong> para balancearse jugando, siempre con supervisión adulta.'}); const shop=document.querySelector('.shop');if(shop&&!shop.textContent.includes('Camiseta'))shop.insertAdjacentHTML('beforeend','<div class="product"><div class="scene"><svg viewBox="0 0 120 80" width="130" role="img" aria-label="Camiseta azul con logo"><path d="M42 8 L18 20 L28 38 L36 32 L36 72 L84 72 L84 32 L92 38 L102 20 L78 8 Q60 20 42 8" fill="#a8d3f0" stroke="#245a86" stroke-width="3"/></svg><br><img src="app/okapizo-avatar-superheroe.webp?v=app" alt="Camiseta con el logo de OKAPIZO"></div><h3>Camiseta logo OKAPIZO</h3><p>Suave y alegre, con el logo en el pecho.</p><a class="btn" href="mailto:okapizoss@gmail.com?subject=Quiero%20comprar%20en%20la%20tienda%20OKAPIZO&body=Hola%2C%20quiero%20comprar%2Freservar%20este%20producto%20OKAPIZO.%20Sin%20cobro%20hasta%20confirmar%20la%20v%C3%ADa%20legal%20de%20pago.">🛒 Quiero comprar / reservar sin cobro</a></div>'); /* audiolibro visible */
-</script>
-<script>
-/* Pliega lo secundario: la pagina se lee en 4 bloques, todo sigue accesible */
-['intro','tienda','equipo','mision','privacidad'].forEach(function(id){
-  var s=document.getElementById(id); if(!s) return;
-  var d=document.createElement('details'); d.className='more';
-  var sum=document.createElement('summary');
-  var h2=s.querySelector('h2'); sum.textContent=h2?h2.textContent.trim():id;
-  d.appendChild(sum); s.parentNode.insertBefore(d,s); d.appendChild(s);
-});
-if(location.hash){var t=document.querySelector(location.hash); if(t){var d=t.closest('details.more'); if(d){d.open=true;}}}
-</script>
-
-
-
-
-<script>
-/* Tienda: fotos visibles, sin repetir, boton normal */
-(function(){
-var CAT='media-generation-bright-cheerful-product-catalo-0-26f28b4c-8b39-482d-a808-194478e883b2.webp';
-var P=[
-['Hamaca sensorial','Para balancearse y descansar con calma.','300% 180%','0% 0%'],
-['Tabla de equilibrio','Para moverse, jugar y ganar confianza.','300% 180%','50% 0%'],
-['Pelotas sensoriales','Texturas y colores para explorar con las manos.','300% 180%','100% 0%'],
-['Peluche OKAPIZO','Suave, abrazable y siempre cerca.','200% 180%','0% 100%'],
-['Camiseta OKAPIZO','Con OKAPIZO en el pecho.','200% 180%','100% 100%']];
-function fix(){
-var L=(typeof curLang!=='undefined'?curLang:'es');
-var PRE={es:'Preventa · sin cobro',en:'Pre-order · no charge',pt:'Pré-venda · sem cobrança',fr:'Prévente · sans paiement',it:'Preordine · nessun addebito'}[L]||'Preventa · sin cobro';
-var EXTRA={
-es:[['Auriculares infantiles OKAPIZO','Personalizados con OKAPIZO, para niños sensibles al ruido. A validar antes de vender: límite de volumen infantil de 85 dB, sin cables peligrosos y materiales seguros.','🎧'],['Gafas de sol infantiles OKAPIZO','Para niños sensibles a la luz. A validar antes de vender: filtro UV400, montura flexible e irrompible y tallas por edad.','🕶️']],
-en:[['OKAPIZO kids headphones','Personalised with OKAPIZO, for children sensitive to noise. To validate before selling: 85 dB child volume limit, no hazardous cables and safe materials.','🎧'],['OKAPIZO kids sunglasses','For children sensitive to light. To validate before selling: UV400 filter, flexible unbreakable frame and sizes by age.','🕶️']],
-pt:[['Auscultadores infantis OKAPIZO','Personalizados com OKAPIZO, para crianças sensíveis ao ruído. A validar antes de vender: limite de volume infantil de 85 dB, sem cabos perigosos e materiais seguros.','🎧'],['Óculos de sol infantis OKAPIZO','Para crianças sensíveis à luz. A validar antes de vender: filtro UV400, armação flexível e inquebrável e tamanhos por idade.','🕶️']],
-fr:[['Casque enfant OKAPIZO','Personnalisé avec OKAPIZO, pour les enfants sensibles au bruit. À valider avant la vente : limite de volume enfant de 85 dB, sans câbles dangereux et matériaux sûrs.','🎧'],['Lunettes de soleil enfant OKAPIZO','Pour les enfants sensibles à la lumière. À valider avant la vente : filtre UV400, monture flexible et incassable et tailles par âge.','🕶️']],
-it:[['Cuffie per bambini OKAPIZO','Personalizzate con OKAPIZO, per bambini sensibili al rumore. Da validare prima della vendita: limite di volume per bambini di 85 dB, senza cavi pericolosi e materiali sicuri.','🎧'],['Occhiali da sole per bambini OKAPIZO','Per bambini sensibili alla luce. Da validare prima della vendita: filtro UV400, montatura flessibile e infrangibile e taglie per età.','🕶️']]
-}[L]||[];
-var shop=document.querySelector('.shop');if(!shop)return;var est=document.getElementById('tiendaSensorialEstatica');if(est)est.style.display='none';
-shop.style.cssText='display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:12px!important;width:100%!important;margin:12px 0!important';
-shop.innerHTML=P.map(function(p){return '<article style="background:#fff!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;padding:0 0 12px!important;text-align:center!important;aspect-ratio:auto!important;height:auto!important;transform:none!important">'
-+'<div role="img" aria-label="'+p[0]+'" style="height:150px!important;background-image:url('+CAT+')!important;background-size:'+p[2]+'!important;background-position:'+p[3]+'!important;background-repeat:no-repeat!important"></div>'
-+'<h3 style="margin:10px 8px 4px!important;font-size:1rem!important;line-height:1.25!important">'+p[0]+'</h3><p style="margin:0 10px 6px!important;font-size:.9rem!important;line-height:1.4!important">'+p[1]+'</p>'
-+'<p style="margin:0 0 8px!important;font-size:.88rem!important"><strong>'+PRE+'</strong></p></article>'}).join('')+EXTRA.map(function(p){return '<article style="background:#fff!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;padding:0 0 12px!important;text-align:center!important;aspect-ratio:auto!important;height:auto!important;transform:none!important">'
-+'<div role="img" aria-label="'+p[0]+'" style="height:150px!important;background:linear-gradient(135deg,#0b3556,#2f5d7c)!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:64px!important">'+p[2]+'</div>'
-+'<h3 style="margin:10px 8px 4px!important;font-size:1rem!important;line-height:1.25!important">'+p[0]+'</h3><p style="margin:0 10px 6px!important;font-size:.9rem!important;line-height:1.4!important">'+p[1]+'</p>'
-+'<p style="margin:0 0 8px!important;font-size:.88rem!important"><strong>'+PRE+'</strong></p></article>'}).join('');
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
-setTimeout(fix,800);document.addEventListener('click',function(e){if(e.target&&/^(ES|EN|PT|FR|IT)$/.test(e.target.textContent.trim()))setTimeout(fix,80);});
-})();
-</script>
-
-<style>
-#tienda,#tienda .shop,#tienda article{position:static!important}details.more>summary{cursor:pointer;scroll-margin-top:12px}
-#okCartBtn{position:static!important;display:inline-block;margin:6px auto 2px;background:var(--deep,#0b3556);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(11,53,86,.22);cursor:pointer}
-#okCartPanel{position:static!important;width:min(100%,560px);margin:12px auto 4px;background:#fff;color:#223;border:1px solid rgba(11,53,86,.12);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(11,53,86,.10);font-family:Inter,sans-serif;text-align:left}
-#okCartPanel h2{margin:0 0 6px;font-size:22px}
-#okCartPanel input,#okCartPanel textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border:1px solid #ccd;border-radius:10px;font:inherit}
-.ok-row{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
-.ok-row b{flex:1;text-align:left;font-size:15px}
-.ok-qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ccd;background:#f6f8ff;cursor:pointer;font-size:16px}
-.ok-add{display:inline-block;margin:0 8px 4px;padding:9px 14px;min-height:44px;border:0;border-radius:999px;background:#2a9d8f;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
-#okReserve{width:100%;padding:13px;border:0;border-radius:999px;background:#ff8c42;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:10px}
-#okReserve:disabled{opacity:.45;cursor:default}
-.ok-sec{background:none;border:0;color:#567;cursor:pointer;padding:8px;font:inherit}@media(max-width:640px){#okCartBtn{padding:10px 20px;font-size:15px}#okCartPanel{padding:16px}}
-#tienda{padding-top:24px!important;padding-bottom:24px!important}#tienda .card{aspect-ratio:auto!important;color:var(--ink)!important;border:0!important}#tienda .card h3{font-size:1rem!important;margin:10px 8px 4px!important}#tienda .card p{font-size:.9rem!important}#tienda h2{margin-bottom:6px!important}#tienda>p{margin:4px auto!important}
+/* AUDIOBOOKS */
+.audiobooks{background:radial-gradient(900px 480px at 85% -10%,#1d5fd6,transparent 60%),radial-gradient(700px 420px at 0% 110%,#7a5af8,transparent 55%),linear-gradient(155deg,var(--navy),#071a3d);color:#fff;overflow:hidden}
+.audiobooks .eyebrow{color:var(--gold2)}
+.audiobooks .sec-head h2{color:#fff}
+.audiobooks .sec-head p{color:#d7e4fb}
+.voice-picker{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 34px}
+.voice-picker button{font:inherit;font-weight:800;font-size:15px;color:#d7e4fb;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);padding:11px 20px;border-radius:999px;cursor:pointer;transition:all .15s}
+.voice-picker button:hover{border-color:var(--gold2);color:#fff}
+.voice-picker button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2400;border-color:transparent;box-shadow:0 10px 28px rgba(240,180,41,.4)}
+.ab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ab{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;backdrop-filter:blur(8px);transition:transform .18s,border-color .18s}
+.ab:hover{transform:translateY(-6px);border-color:rgba(255,217,122,.65)}
+.ab .cover{background:linear-gradient(160deg,var(--ac),var(--navy2) 135%);padding:24px 24px 0}
+.ab .cover img{border-radius:14px 14px 0 0;border:4px solid rgba(255,255,255,.85);border-bottom:0;box-shadow:0 -6px 30px rgba(0,0,0,.4);aspect-ratio:4/5;object-fit:contain;background:#0a2a5e;width:100%}
+.ab .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ab h3{font-size:19px;color:#fff}
+.ab p{color:#c9dbfb;font-size:14.5px;flex:1}
+.ab .player{display:flex;align-items:center;gap:14px;background:rgba(4,16,40,.55);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:12px 14px}
+.ab .play{flex:0 0 auto;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;font-size:22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2400;box-shadow:0 10px 26px rgba(240,180,41,.45)}
+.ab .play:active{transform:scale(.96)}
+.ab .wave{flex:1;display:flex;align-items:center;gap:3px;height:34px}
+.ab .wave i{flex:1;background:linear-gradient(180deg,var(--gold2),#1d5fd6);border-radius:99px;opacity:.85}
+.ab.playing .wave i{animation:abwave 1s ease-in-out infinite alternate}
+@keyframes abwave{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.ab .status{font-size:13px;font-weight:700;color:#ffe9b0}
+.ab .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ab .meta a{font-weight:800;color:var(--gold2);font-size:14.5px}
+.ab-cta{text-align:center;margin-top:38px}
+.ab-cta p{color:#d7e4fb;margin-bottom:18px;font-size:17px}
+@media(max-width:980px){.ab-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.ab-grid{grid-template-columns:1fr}.voice-picker button{padding:10px 15px;font-size:14px}}
+/* SHOP */
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:9px;transition:transform .18s}
+.prod:hover{transform:translateY(-5px)}
+.prod .pic{height:104px;border-radius:18px;display:grid;place-items:center;font-size:52px;background:linear-gradient(145deg,var(--sky),#fff)}
+.prod.hero-prod{grid-column:span 2;background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border:0}
+.prod.hero-prod p{color:#c9dbfb}
+.prod.hero-prod .pic{background:rgba(255,255,255,.1)}
+.prod .photo{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.prod .photo img{width:100%;height:300px;object-fit:cover;display:block}
+.prod .ref{position:absolute;left:12px;bottom:12px;background:rgba(6,24,58,.82);color:#ffe9b0;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.book .cover{padding:30px 30px 0}
+.book .cover img{border:4px solid rgba(255,255,255,.85);border-bottom:0}
+.hero-family{position:absolute;left:-14px;bottom:-22px;width:46%;border-radius:22px;overflow:hidden;border:3px solid rgba(255,217,122,.8);box-shadow:0 24px 54px rgba(0,0,0,.45)}
+.hero-family img{width:100%;height:118px;object-fit:cover;display:block}
+.hero-family span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(6,24,58,.88));color:#fff;font-size:12px;font-weight:800;padding:18px 12px 9px}
+@media(max-width:860px){.hero-family{left:6px;bottom:-14px}.prod .photo img{height:340px}}
+.prod h3{font-size:18.5px;color:var(--navy)}
+.prod.hero-prod h3{color:#fff}
+.prod p{color:var(--muted);font-size:14px;flex:1}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a5a00;background:#fff3d6;padding:5px 11px;border-radius:999px}
+.reserve{font-weight:800;color:var(--blue);font-size:15px}
+.prod.hero-prod .reserve{color:var(--gold2)}
+@media(max-width:980px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.shop-grid{grid-template-columns:1fr}.prod.hero-prod{grid-column:span 1}}
+/* STORY + BETA */
+.story{background:#fff}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.story img{border-radius:32px;box-shadow:var(--shadow);width:100%;object-fit:cover;aspect-ratio:4/3}
+.story h2{font-size:clamp(28px,4vw,42px);font-weight:900;color:var(--navy);margin:12px 0 16px}
+.story p{color:var(--muted);font-size:17px;margin-bottom:14px}
+.story .mantra{font-size:21px;font-weight:900;color:var(--navy)}
+.story .mantra em{font-style:normal;color:var(--gold);-webkit-text-stroke:.4px #b97e10}
+@media(max-width:860px){.story-grid{grid-template-columns:1fr}}
+.beta{background:radial-gradient(800px 420px at 90% 0%,#1d5fd6,transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;text-align:center}
+.beta h2{font-size:clamp(30px,4.6vw,48px);font-weight:900;max-width:16em;margin:0 auto 16px}
+.beta p{color:#d7e4fb;font-size:18px;max-width:38em;margin:0 auto 32px}
+.mission{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mission .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;box-shadow:var(--shadow-s)}
+.mission h3{color:var(--navy);font-size:20px;margin-bottom:10px}
+.mission p{color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.mission{grid-template-columns:1fr}}
+footer{background:var(--navy);color:#c9dbfb;padding:64px 0 40px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+footer a{display:block;padding:4px 0;opacity:.9}footer a:hover{color:var(--gold2);opacity:1}
+.legal{border-top:1px solid rgba(255,255,255,.16);padding-top:24px;display:grid;gap:8px}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr}}
 </style>
+</head>
+<body>
+<nav><div class="nav-in">
+ <a class="brand" href="#inicio"><img src="app/okapizo-avatar-superheroe.webp?v=app" alt="OKAPIZO"><span style="color:#fff">OKAPI<span style="color:var(--gold2)">ZO</span></span></a>
+ <div class="nav-links">
+  <a href="#app" data-i="n_app">La app</a><a href="#libros" data-i="n_books">Libros</a>
+  <a href="#audiolibros" data-i="n_audio">Audiolibros</a><a href="#tienda" data-i="n_shop">Tienda</a><a href="#historia" data-i="n_story">Historia</a>
+  <a href="#beta" data-i="n_beta">Beta</a>
+ </div>
+ <div class="langs" id="langs">
+  <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="fr">FR</button><button data-lang="it">IT</button>
+ </div>
+ <a class="nav-cta" href="https://okapizo.com/app/?utm_source=okapizo.com&utm_medium=nav&utm_campaign=app-gratis" data-i="cta_app">Abrir la app gratis</a>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="hero-in">
+ <div>
+  <p class="eyebrow" data-i="h_eyebrow">Familia TEA · App, libros y calma</p>
+  <h1 data-i="h_title">Cuando no hay palabras, <em>OKAPIZO</em> ayuda a decirlo.</h1>
+  <p class="lead" data-i="h_lead">Nació en casa, entre crisis y abrazos: un guardián okapi para que cada niño, joven y adulto neurodivergente se comunique, se calme y se sienta comprendido. A vuestro ritmo, con amor.</p>
+  <div class="hero-ctas">
+   <a class="btn btn-gold" href="https://okapizo.com/app/?utm_source=okapizo.com&utm_medium=hero&utm_campaign=app-gratis" data-i="cta_app">Abrir la app gratis</a>
+   <a class="btn btn-ghost" href="#libros" data-i="cta_books">Ver los libros</a>
+  </div>
+  <p class="hero-note" data-i="h_note">Gratis · Sin registro · 5 idiomas · Todas las edades</p>
+ </div>
+ <div class="hero-art"><div class="halo"></div>
+  <img class="guardian" src="app/okapizo-avatar-superheroe.webp?v=app" alt="OKAPIZO, el okapi guardián">
+  <div class="chip-float a">🆘 <span data-i="chip_sos">SOS en un toque</span></div>
+  <div class="chip-float b">💛 <span data-i="chip_calm">Calma con voz cálida</span></div>
+  <div class="hero-family"><img src="okapi-familia.webp" alt="Familia okapi"><span data-i="hero_fam">Una familia que vive el TEA, creando con amor</span></div>
+ </div>
+</div></header>
+
+<div class="trust"><div class="trust-in">
+ <div><b data-i="t1b">Gratis</b><span data-i="t1s">App sin coste ni registro</span></div>
+ <div><b>5</b><span data-i="t2s">Idiomas: ES · EN · PT · FR · IT</span></div>
+ <div><b data-i="t3b">Todas las edades</b><span data-i="t3s">Niños, jóvenes y adultos</span></div>
+ <div><b data-i="t4b">Familia real</b><span data-i="t4s">Creado por una familia que vive el TEA</span></div>
+</div></div>
+
+<section id="app"><div class="wrap">
+ <div class="sec-head"><p class="eyebrow" data-i="a_eyebrow">La app OKAPIZO</p>
+ <h2 data-i="a_title">Tres botones que ayudan de verdad</h2>
+ <p data-i="a_lead">Pensada para el momento difícil y para cada día: sin leer mucho, sin perderse, con voces humanas y calmadas.</p></div>
+ <div class="app-grid">
+  <div class="phone"><img src="okapizo-app-captura.webp?v=sistema" alt="App OKAPIZO"></div>
+  <div>
+   <div class="feat"><div class="ic" style="background:#ffe9e4">🆘</div><div><h3>SOS</h3><p data-i="f_sos">Ayuda inmediata en un toque, con audio grande que dice qué hacer sin obligar a leer.</p></div></div>
+   <div class="feat"><div class="ic" style="background:#e3ecff">🗣️</div><div><h3 data-i="f_voice_t">Mi voz</h3><p data-i="f_voice">Pictogramas grandes en primera persona para decir «sí», «no», «quiero a mi familia» y mucho más.</p></div></div>
+   <div class="feat"><div class="ic" style="background:#e2f5ef">🌿</div><div><h3 data-i="f_calm_t">Calma</h3><p data-i="f_calm">Guías con voz cálida, respiración acompañada y sonidos suaves para bajar el ruido del mundo.</p></div></div>
+   <div class="feat"><div class="ic" style="background:#fff3d6">🧭</div><div><h3 data-i="f_more_t">Y cada día</h3><p data-i="f_more">Rutinas por edad editables, perfil sensorial, «Comer con calma», historias propias y OKAPIZO Conecta para la familia.</p></div></div>
+   <a class="btn btn-navy" href="https://okapizo.com/app/?utm_source=okapizo.com&utm_medium=seccion-app&utm_campaign=app-gratis" data-i="cta_app">Abrir la app gratis</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="books" id="libros"><div class="wrap">
+ <div class="sec-head"><p class="eyebrow" data-i="b_eyebrow">La colección</p>
+ <h2 data-i="b_title">Una voz para cada etapa de la vida</h2>
+ <p data-i="b_lead">El mismo guardián crece con sus lectoras y lectores: infancia, adolescencia, vida adulta y una gran aventura para compartir.</p></div>
+ <div class="book-grid">
+  <article class="book" style="--ac:#f2604c">
+   <div class="cover"><img src="assets/libros/cazador-de-trampas/portada.webp" alt="Cazador de trampas"></div>
+   <div class="body"><span class="age" data-i="bk1_age">4–8 años</span><h3>OKAPIZO: Cazador de trampas</h3>
+   <p data-i="bk1">Detectar las trampas que apagan voces: el ruido que duele, las burlas y los cambios sin aviso. Olfatea. Mira. Pregunta. ¡Cuéntalo!</p>
+   <div class="cta"><a href="libros/cazador-de-trampas.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="buy_prep">Compra en preparación</span></div></div>
+  </article>
+  <article class="book" style="--ac:#1450c8">
+   <div class="cover"><img src="assets/libros/mi-voz-crece-conmigo/portada.webp" alt="Mi voz crece conmigo"></div>
+   <div class="body"><span class="age" data-i="bk2_age">11–17 años</span><h3>OKAPIZO: Mi voz crece conmigo</h3>
+   <p data-i="bk2">Crecer sin desaparecer: cuerpo, instituto, amistades y redes, con herramientas claras y cero infantilización.</p>
+   <div class="cta"><a href="libros/mi-voz-crece-conmigo.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="buy_prep">Compra en preparación</span></div></div>
+  </article>
+  <article class="book" style="--ac:#7a5af8">
+   <div class="cover"><img src="assets/libros/diferente-adulto-y-unico/portada.webp" alt="Diferente, adulto y único"></div>
+   <div class="body"><span class="age" data-i="bk3_age">Adultos · Autismo y TDAH</span><h3>Diferente, adulto y único</h3>
+   <p data-i="bk3">Diagnóstico tardío, trabajo y descanso: los apoyos no son trampas, son puertas.</p>
+   <div class="cta"><a href="libros/diferente-adulto-y-unico.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="buy_prep">Compra en preparación</span></div></div>
+  </article>
+  <article class="book" style="--ac:#0e9f8a">
+   <div class="cover"><img src="assets/libros/ciudad-de-las-muchas-puertas/portada.webp" alt="La ciudad de las muchas puertas"></div>
+   <div class="body"><span class="age" data-i="bk4_age">Desde 9 años · Familias y escuelas</span><h3>OKAPIZO y la ciudad de las muchas puertas</h3>
+   <p data-i="bk4">Siete días para abrir siete puertas antes de que el Mapa Oficial deje fuera a quienes no encajan.</p>
+   <div class="cta"><a href="libros/ciudad-de-las-muchas-puertas.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="buy_prep">Compra en preparación</span></div></div>
+  </article>
+ </div>
+</div></section>
+
+<section class="audiobooks" id="audiolibros"><div class="wrap">
+ <div class="sec-head"><p class="eyebrow" data-i="ab_eyebrow">Audiolibros OKAPIZO</p>
+ <h2 data-i="ab_title">Cierra los ojos. Que te lo cuente una voz que abraza.</h2>
+ <p data-i="ab_lead">Cada historia, narrada con calma y con amor, en la voz que elija tu familia. Escucha la muestra aquí y sigue el cuento completo en la app, gratis y sin registro.</p></div>
+ <div class="voice-picker" role="group" aria-label="Voz del audiolibro">
+  <button type="button" data-voice="mujer" class="on" aria-pressed="true">👩 <span data-i="v_woman">Mujer</span></button>
+  <button type="button" data-voice="hombre" aria-pressed="false">👨 <span data-i="v_man">Hombre</span></button>
+  <button type="button" data-voice="nina" aria-pressed="false">👧 <span data-i="v_girl">Niña</span></button>
+  <button type="button" data-voice="nino" aria-pressed="false">👦 <span data-i="v_boy">Niño</span></button>
+ </div>
+ <div class="ab-grid">
+  <article class="ab" style="--ac:#f2604c" data-book="cazador-de-trampas">
+   <div class="cover"><img src="assets/libros/cazador-de-trampas/portada.webp" alt="OKAPIZO: Cazador de trampas"></div>
+   <div class="body"><span class="age" data-i="bk1_age">4–8 años</span><h3>OKAPIZO: Cazador de trampas</h3>
+   <p data-i="ab1">Olfatea. Mira. Pregunta. ¡Cuéntalo! Una aventura para detectar trampas y recuperar la voz.</p>
+   <div class="player"><button class="play" type="button" data-play="cazador-de-trampas" aria-label="Escuchar muestra">▶</button><div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:20px"></i></div></div>
+   <p class="status" data-status data-i="ab_prep">🎧 Muestra en preparación</p>
+   <div class="meta"><a href="libros/cazador-de-trampas.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="ab_inapp">En la app, gratis</span></div></div>
+  </article>
+  <article class="ab" style="--ac:#1450c8" data-book="mi-voz-crece-conmigo">
+   <div class="cover"><img src="assets/libros/mi-voz-crece-conmigo/portada.webp" alt="OKAPIZO: Mi voz crece conmigo"></div>
+   <div class="body"><span class="age" data-i="bk2_age">11–17 años</span><h3>OKAPIZO: Mi voz crece conmigo</h3>
+   <p data-i="ab2">Crecer sin desaparecer, contado con respeto: tu voz, a tu ritmo, sin que nadie te la apague.</p>
+   <div class="player"><button class="play" type="button" data-play="mi-voz-crece-conmigo" aria-label="Escuchar muestra">▶</button><div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:20px"></i></div></div>
+   <p class="status" data-status data-i="ab_prep">🎧 Muestra en preparación</p>
+   <div class="meta"><a href="libros/mi-voz-crece-conmigo.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="ab_inapp">En la app, gratis</span></div></div>
+  </article>
+  <article class="ab" style="--ac:#7a5af8" data-book="diferente-adulto-y-unico">
+   <div class="cover"><img src="assets/libros/diferente-adulto-y-unico/portada.webp" alt="Diferente, adulto y único"></div>
+   <div class="body"><span class="age" data-i="bk3_age">Adultos · Autismo y TDAH</span><h3>Diferente, adulto y único</h3>
+   <p data-i="ab3">Para quien se descubrió tarde y merece escucharse con ternura: los apoyos son puertas.</p>
+   <div class="player"><button class="play" type="button" data-play="diferente-adulto-y-unico" aria-label="Escuchar muestra">▶</button><div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:20px"></i></div></div>
+   <p class="status" data-status data-i="ab_prep">🎧 Muestra en preparación</p>
+   <div class="meta"><a href="libros/diferente-adulto-y-unico.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="ab_inapp">En la app, gratis</span></div></div>
+  </article>
+  <article class="ab" style="--ac:#0e9f8a" data-book="ciudad-de-las-muchas-puertas">
+   <div class="cover"><img src="assets/libros/ciudad-de-las-muchas-puertas/portada.webp" alt="OKAPIZO y la ciudad de las muchas puertas"></div>
+   <div class="body"><span class="age" data-i="bk4_age">Desde 9 años · Familias y escuelas</span><h3>OKAPIZO y la ciudad de las muchas puertas</h3>
+   <p data-i="ab4">Siete puertas, siete días y una ciudad que aprende a abrirse para todas y todos.</p>
+   <div class="player"><button class="play" type="button" data-play="ciudad-de-las-muchas-puertas" aria-label="Escuchar muestra">▶</button><div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:20px"></i></div></div>
+   <p class="status" data-status data-i="ab_prep">🎧 Muestra en preparación</p>
+   <div class="meta"><a href="libros/ciudad-de-las-muchas-puertas.html" data-i="see_sample">Ver muestra →</a><span class="soon" data-i="ab_inapp">En la app, gratis</span></div></div>
+  </article>
+ </div>
+ <div class="ab-cta"><p data-i="ab_cta_p">Los audiolibros completos vivirán en la app, para escucharlos en casa, en el cole y donde la calma haga falta.</p>
+ <a class="btn btn-gold" href="https://okapizo.com/app/?utm_source=okapizo.com&utm_medium=audiolibros&utm_campaign=app-gratis" data-i="au_cta">Escuchar en la app</a></div>
+</div></section>
+
+<section id="tienda">
+<div class="wrap">
+ <div class="sec-head"><p class="eyebrow" data-i="s_eyebrow">Tienda sensorial</p>
+ <h2 data-i="s_title">Mi cara en tus cosas favoritas</h2>
+ <p data-i="s_lead">Preventa sin cobro: reservas hoy y solo pagas cuando el producto esté validado en seguridad y listo de verdad.</p></div>
+ <div class="shop-grid">
+  <article class="prod hero-prod"><div class="photo"><img src="assets-tienda/auriculares-okapizo.webp" alt="Auriculares infantiles OKAPIZO azul y dorado"><span class="ref" data-i="ref_img">Imagen de referencia</span></div><span class="tag" data-i="pre">Preventa · sin cobro</span>
+   <h3 data-i="p_head_t">Auriculares infantiles OKAPIZO</h3>
+   <p data-i="p_head">Un abrazo de silencio para oídos sensibles: personalizados con el infinito dorado OKAPIZO. A validar: límite de volumen infantil de 85 dB, sin cables peligrosos y materiales seguros.</p>
+   <a class="reserve" href="mailto:okapizoss@gmail.com?subject=Reserva%20auriculares%20OKAPIZO" data-i="reserve">Reservar sin cobro →</a></article>
+  <article class="prod hero-prod"><div class="photo"><img src="assets-tienda/gafas-okapizo.webp" alt="Gafas de sol infantiles OKAPIZO azul y dorado"><span class="ref" data-i="ref_img">Imagen de referencia</span></div><span class="tag" data-i="pre">Preventa · sin cobro</span>
+   <h3 data-i="p_glass_t">Gafas de sol infantiles OKAPIZO</h3>
+   <p data-i="p_glass">Luz suave para ojos sensibles: salir al sol sin que duela. A validar: filtro UV400, montura flexible e irrompible y tallas por edad.</p>
+   <a class="reserve" href="mailto:okapizoss@gmail.com?subject=Reserva%20gafas%20OKAPIZO" data-i="reserve">Reservar sin cobro →</a></article>
+  <article class="prod"><div class="pic">🛏️</div><span class="tag" data-i="pre">Preventa · sin cobro</span><h3 data-i="p_ham">Hamaca sensorial</h3><p data-i="p_ham_p">Abrazo y balanceo para regular el cuerpo.</p><a class="reserve" href="mailto:okapizoss@gmail.com?subject=Reserva%20hamaca%20OKAPIZO" data-i="reserve">Reservar sin cobro →</a></article>
+  <article class="prod"><div class="pic">⚖️</div><span class="tag" data-i="pre">Preventa · sin cobro</span><h3 data-i="p_bal">Tabla de equilibrio</h3><p data-i="p_bal_p">Movimiento y propiocepción jugando.</p><a class="reserve" href="mailto:okapizoss@gmail.com?subject=Reserva%20tabla%20OKAPIZO" data-i="reserve">Reservar sin cobro →</a></article>
+  <article class="prod"><div class="pic">🔮</div><span class="tag" data-i="pre">Preventa · sin cobro</span><h3 data-i="p_balls">Pelotas sensoriales</h3><p data-i="p_balls_p">Texturas amables para manos inquietas.</p><a class="reserve" href="mailto:okapizoss@gmail.com?subject=Reserva%20pelotas%20OKAPIZO" data-i="reserve">Reservar sin cobro →</a></article>
+  <article class="prod"><div class="pic">🧸</div><span class="tag" data-i="pre">Preventa · sin cobro</span><h3 data-i="p_plush">Peluche OKAPIZO</h3><p data-i="p_plush_p">El guardián, suave y abrazable.</p><a class="reserve" href="mailto:okapizoss@gmail.com?subject=Reserva%20peluche%20OKAPIZO" data-i="reserve">Reservar sin cobro →</a></article>
+  <article class="prod"><div class="pic">👕</div><span class="tag" data-i="pre">Preventa · sin cobro</span><h3 data-i="p_shirt">Camiseta OKAPIZO</h3><p data-i="p_shirt_p">El infinito dorado, para llevar con orgullo.</p><a class="reserve" href="mailto:okapizoss@gmail.com?subject=Reserva%20camiseta%20OKAPIZO" data-i="reserve">Reservar sin cobro →</a></article>
+  <article class="prod"><div class="pic">💌</div><span class="tag" data-i="s_contact_tag">Contacto</span><h3>okapizoss@gmail.com</h3><p data-i="s_contact">Escríbenos para reservar o colaborar. Respondemos con cariño.</p><a class="reserve" href="mailto:okapizoss@gmail.com" data-i="write_us">Escribir ahora →</a></article>
+ </div>
+</div></section>
+
+<section class="story" id="historia"><div class="wrap"><div class="story-grid">
+ <img src="okapi-familia.webp" alt="Familia okapi">
+ <div><p class="eyebrow" data-i="st_eyebrow">¿Por qué un okapi?</p>
+ <h2 data-i="st_title">La historia que nos enamoró</h2>
+ <p data-i="st_p1">En la selva del Congo vive el okapi: tímido, en peligro, grandes orejas que escuchan y rayas en las patas. Nuestra familia vio en él a quien siente el mundo a su manera y merece ser comprendido siendo único.</p>
+ <p data-i="st_p2">Soñamos que OKAPIZO sea un símbolo entrañable para las personas autistas y sus familias. Acompaña y orienta, sin sustituir a los profesionales que conocen a cada niño.</p>
+ <p class="mantra" data-i="st_mantra">Diferente no es menos. <em>Diferente es único.</em> ♾️</p></div>
+</div></div></section>
+
+<section class="beta" id="beta"><div class="wrap">
+ <h2 data-i="beta_t">Buscamos 5–10 familias para la beta</h2>
+ <p data-i="beta_p">Prueba la app una semana y ayúdanos a mejorarla con tu experiencia real. Tu mirada hace OKAPIZO mejor para muchas familias.</p>
+ <a class="btn btn-gold" href="https://okapizo.com/beta/?utm_source=okapizo.com&utm_medium=beta&utm_campaign=beta-familias" data-i="beta_cta">Quiero participar</a>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head"><p class="eyebrow" data-i="m_eyebrow">Misión · Visión · Objetivos</p>
+ <h2 data-i="m_title">Con amor, sin promesas milagro</h2></div>
+ <div class="mission">
+  <div class="card"><h3 data-i="m1t">Misión</h3><p data-i="m1">Acompañar con amor a niños neurodivergentes y a sus familias, para que nadie se sienta solo.</p></div>
+  <div class="card"><h3 data-i="m2t">Visión</h3><p data-i="m2">Un mundo donde cada niño sea querido, respetado y celebrado tal y como es, con paciencia y dignidad.</p></div>
+  <div class="card"><h3 data-i="m3t">Objetivos</h3><p data-i="m3">App gratuita, libros que enamoren, productos sensoriales seguros y una comunidad que se escuche y se apoye.</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="foot-grid">
+  <div><a class="brand" href="#inicio" style="margin-bottom:14px"><img src="app/okapizo-avatar-superheroe.webp?v=app" alt="OKAPIZO"><span style="color:#fff">OKAPI<span style="color:var(--gold2)">ZO</span></span></a>
+  <p data-i="foot_p">App gratuita, libros y calma para familias neurodivergentes, en 5 idiomas.</p></div>
+  <div><h4 data-i="foot_explore">Explorar</h4>
+   <a href="https://okapizo.com/app/" data-i="n_app">La app</a><a href="#libros" data-i="n_books">Libros</a>
+   <a href="#audiolibros" data-i="n_audio">Audiolibros</a><a href="#tienda" data-i="n_shop">Tienda</a><a href="https://okapizo.com/beta/">Beta</a>
+   <a href="mailto:okapizoss@gmail.com">okapizoss@gmail.com</a></div>
+  <div><h4 data-i="foot_social">Redes</h4>
+   <a href="https://www.instagram.com/okapizo.oficial/">Instagram @okapizo.oficial</a>
+   <a href="https://www.tiktok.com/@okapi.oficial">TikTok @okapi.oficial</a>
+   <a href="https://www.youtube.com/@okapizo">YouTube @okapizo</a>
+   <a href="https://www.facebook.com/Okapizo">Facebook Okapizo</a>
+   <a href="https://www.pinterest.com/okapizo/">Pinterest okapizo</a>
+   <a href="https://www.threads.net/@okapizo.oficial">Threads @okapizo.oficial</a></div>
+ </div>
+ <div class="legal">
+  <p data-i="legal1">OKAPIZO · okapizo.com · Proyecto familiar en formación, buscando revisión profesional. No es mascota oficial ni símbolo reconocido.</p>
+  <p>Fundador y CEO: Maikel Duran · <span data-i="legal2">Creado con amor por la Familia OKAPIZO, una familia que vive el TEA</span> · © OKAPIZO. <span data-i="legal3">Todos los derechos reservados a Maikel Darwin Duran Lopez.</span></p>
+ </div>
+</div></footer>
+
 <script>
-/* Tienda: carrito de reserva (preventa, sin cobro). Se guarda en el navegador y la reserva se envia por correo. */
-(function(){
-if(window.__okCart)return;window.__okCart=1;
-var KEY='okapizo-cart-v1',cart=[];
-try{cart=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){cart=[]}
-if(!Array.isArray(cart))cart=[];
-function count(){return cart.reduce(function(s,i){return s+i.qty},0)}
-var btn=document.createElement('button');btn.id='okCartBtn';btn.type='button';btn.setAttribute('aria-label','Abrir carrito de reserva');
-var panel=document.createElement('div');panel.id='okCartPanel';panel.hidden=true;
-panel.innerHTML='<h2>Tu carrito de reserva</h2>'
-+'<p style="margin:0 0 8px;color:#567">Preventa, sin cobrar todavía. Tu reserva se envía por correo a okapizoss@gmail.com y no pagas nada ahora.</p>'
-+'<div id="okCartItems"></div>'
-+'<input id="okName" placeholder="Tu nombre (opcional)" autocomplete="name">'
-+'<input id="okContact" placeholder="Tu correo o teléfono (opcional)" autocomplete="email">'
-+'<textarea id="okNote" rows="2" placeholder="Nota (opcional): talla, color…"></textarea>'
-+'<button id="okReserve" type="button">Reservar sin cobro por correo ✉️</button>'
-+'<div style="text-align:center"><button class="ok-sec" id="okClear" type="button">Vaciar carrito</button>'
-+'<button class="ok-sec" id="okClose" type="button">Cerrar</button></div>';
-var tiendaVisible=false;
-function render(){
- btn.style.display='inline-block';
- btn.textContent='🛒 Carrito ('+count()+')';
- var box=panel.querySelector('#okCartItems');
- if(!cart.length){box.innerHTML='<p style="color:#567">El carrito está vacío. Añade productos de la tienda.</p>';}
- else{box.innerHTML=cart.map(function(i,n){
-  return '<div class="ok-row"><b>'+i.name+'</b><span class="ok-qty">'
-  +'<button type="button" data-a="dec" data-n="'+n+'" aria-label="Quitar uno">−</button> '+i.qty+' '
-  +'<button type="button" data-a="inc" data-n="'+n+'" aria-label="Añadir uno">+</button></span>'
-  +'<button type="button" class="ok-sec" data-a="del" data-n="'+n+'" aria-label="Eliminar">🗑️</button></div>';}).join('');}
- panel.querySelector('#okReserve').disabled=!cart.length;
+const I18N={
+en:{n_app:"The app",n_books:"Books",n_shop:"Shop",n_story:"Story",n_beta:"Beta",cta_app:"Open the free app",cta_books:"See the books",
+h_eyebrow:"ASD family · App, books and calm",h_title:"When there are no words, <em>OKAPIZO</em> helps say it.",
+h_lead:"An okapi guardian for neurodivergent children, teens and adults and their families: communicate, calm down and feel understood, at your own pace.",
+h_note:"Free · No sign-up · 5 languages · All ages",chip_sos:"SOS in one tap",chip_calm:"Calm with a warm voice",hero_fam:"A family living autism, creating with love",ref_img:"Reference image",
+t1b:"Free",t1s:"App at no cost, no sign-up",t2s:"Languages: ES · EN · PT · FR · IT",t3b:"All ages",t3s:"Children, teens and adults",t4b:"A real family",t4s:"Created by a family living with ASD",
+a_eyebrow:"The OKAPIZO app",a_title:"Three buttons that truly help",a_lead:"Made for the hard moment and for every day: little reading, no getting lost, warm human voices.",
+f_sos:"Immediate help in one tap, with big audio that says what to do without forcing you to read.",f_voice_t:"My voice",
+f_voice:"Big first-person pictograms to say “yes”, “no”, “I love my family” and much more.",f_calm_t:"Calm",
+f_calm:"Warm-voice guides, accompanied breathing and soft sounds to lower the noise of the world.",f_more_t:"And every day",
+f_more:"Editable routines by age, sensory profile, “Eating calmly”, your own stories and OKAPIZO Conecta for the family.",
+b_eyebrow:"The collection",b_title:"A voice for every stage of life",b_lead:"The same guardian grows with its readers: childhood, adolescence, adult life and a great adventure to share.",
+bk1_age:"Ages 4–8",bk1:"Spotting the traps that silence voices: painful noise, teasing and unannounced changes. Sniff. Look. Ask. Tell it!",
+bk2_age:"Ages 11–17",bk2:"Growing up without disappearing: body, school, friendships and social media, with clear tools and zero infantilising.",
+bk3_age:"Adults · Autism & ADHD",bk3:"Late diagnosis, work and rest: supports are not cheats, they are doors.",
+bk4_age:"Ages 9+ · Families & schools",bk4:"Seven days to open seven doors before the Official Map leaves out those who don't fit in.",
+see_sample:"See sample →",buy_prep:"Purchase in preparation",au_t:"Audiobooks in preparation",
+au_p:"Every story will be listenable in the app, in the voice each family chooses: woman, man, girl or boy.",au_cta:"Listen in the app",
+n_audio:"Audiobooks",ab_eyebrow:"OKAPIZO audiobooks",ab_title:"Close your eyes. Let a voice that hugs tell it.",ab_lead:"Every story, narrated calmly and with love, in the voice your family chooses. Hear the sample here and continue the full tale in the app, free and with no sign-up.",v_woman:"Woman",v_man:"Man",v_girl:"Girl",v_boy:"Boy",ab_prep:"🎧 Sample in preparation",ab_inapp:"In the app, free",ab1:"Sniff. Look. Ask. Tell it! An adventure to spot traps and win your voice back.",ab2:"Growing up without disappearing, told with respect: your voice, at your pace, with no one switching it off.",ab3:"For those who discovered themselves late and deserve to hear it tenderly: supports are doors.",ab4:"Seven doors, seven days and a city learning to open up for everyone.",ab_cta_p:"The full audiobooks will live in the app, to listen at home, at school and wherever calm is needed.",s_eyebrow:"Sensory shop",s_title:"My face on your favourite things",s_lead:"Pre-sale with no charge: reserve today and only pay when the product is safety-validated and truly ready.",
+pre:"Pre-sale · no charge",p_head_t:"OKAPIZO kids' headphones",p_head:"Personalised with OKAPIZO, for noise-sensitive children. To validate: 85 dB child volume limit, no dangerous cables, safe materials.",
+p_glass_t:"OKAPIZO kids' sunglasses",p_glass:"For light-sensitive children. To validate: UV400 filter, flexible unbreakable frame, sizes by age.",
+reserve:"Reserve, no charge →",p_ham:"Sensory hammock",p_ham_p:"A hug and a sway to regulate the body.",p_bal:"Balance board",p_bal_p:"Movement and proprioception through play.",
+p_balls:"Sensory balls",p_balls_p:"Gentle textures for restless hands.",p_plush:"OKAPIZO plush",p_plush_p:"The guardian, soft and huggable.",
+p_shirt:"OKAPIZO T-shirt",p_shirt_p:"The golden infinity, worn with pride.",s_contact_tag:"Contact",s_contact:"Write to reserve or collaborate. We reply with care.",write_us:"Write now →",
+st_eyebrow:"Why an okapi?",st_title:"The story we fell in love with",
+st_p1:"In the Congo rainforest lives the okapi: shy, endangered, big listening ears and striped legs. Our family saw in it someone who feels the world their own way and deserves to be understood, being unique.",
+st_p2:"We dream OKAPIZO becomes a beloved symbol for autistic people and their families. It accompanies and guides, without replacing the professionals who know each child.",
+st_mantra:"Different is not less. <em>Different is unique.</em> ♾️",
+beta_t:"We are looking for 5–10 beta families",beta_p:"Try the app for a week and help us improve it with your real experience. Your view makes OKAPIZO better for many families.",beta_cta:"I want to join",
+m_eyebrow:"Mission · Vision · Goals",m_title:"With love, no miracle promises",m1t:"Mission",m1:"To accompany neurodivergent children and their families with love, so no one feels alone.",
+m2t:"Vision",m2:"A world where every child is loved, respected and celebrated as they are, with patience and dignity.",
+m3t:"Goals",m3:"A free app, books to fall in love with, safe sensory products and a community that listens and supports.",
+foot_p:"Free app, books and calm for neurodivergent families, in 5 languages.",foot_explore:"Explore",foot_social:"Social",
+legal1:"OKAPIZO · okapizo.com · A family project in formation, seeking professional review. Not an official mascot or recognised symbol.",
+legal2:"Created with love by the OKAPIZO Family, a family living with ASD",legal3:"All rights reserved to Maikel Darwin Duran Lopez."},
+pt:{n_app:"A app",n_books:"Livros",n_shop:"Loja",n_story:"História",n_beta:"Beta",cta_app:"Abrir a app grátis",cta_books:"Ver os livros",
+h_eyebrow:"Família TEA · App, livros e calma",h_title:"Quando não há palavras, o <em>OKAPIZO</em> ajuda a dizê-lo.",
+h_lead:"Um guardião ocapi para crianças, jovens e adultos neurodivergentes e as suas famílias: comunicar, acalmar e sentir-se compreendidos, ao vosso ritmo.",
+h_note:"Grátis · Sem registo · 5 idiomas · Todas as idades",chip_sos:"SOS num toque",chip_calm:"Calma com voz quente",hero_fam:"Uma família que vive o TEA, criando com amor",ref_img:"Imagem de referência",
+t1b:"Grátis",t1s:"App sem custo nem registo",t2s:"Idiomas: ES · EN · PT · FR · IT",t3b:"Todas as idades",t3s:"Crianças, jovens e adultos",t4b:"Família real",t4s:"Criado por uma família que vive o TEA",
+a_eyebrow:"A app OKAPIZO",a_title:"Três botões que ajudam de verdade",a_lead:"Feita para o momento difícil e para cada dia: pouca leitura, sem se perder, vozes humanas e calmas.",
+f_sos:"Ajuda imediata num toque, com áudio grande que diz o que fazer sem obrigar a ler.",f_voice_t:"A minha voz",
+f_voice:"Pictogramas grandes na primeira pessoa para dizer «sim», «não», «quero a minha família» e muito mais.",f_calm_t:"Calma",
+f_calm:"Guias com voz quente, respiração acompanhada e sons suaves para baixar o ruído do mundo.",f_more_t:"E cada dia",
+f_more:"Rotinas por idade editáveis, perfil sensorial, «Comer com calma», histórias próprias e OKAPIZO Conecta para a família.",
+b_eyebrow:"A coleção",b_title:"Uma voz para cada etapa da vida",b_lead:"O mesmo guardião cresce com os seus leitores: infância, adolescência, vida adulta e uma grande aventura para partilhar.",
+bk1_age:"4–8 anos",bk1:"Detetar as armadilhas que apagam vozes: o ruído que dói, as gozações e as mudanças sem aviso. Fareja. Olha. Pergunta. Conta!",
+bk2_age:"11–17 anos",bk2:"Crescer sem desaparecer: corpo, escola, amizades e redes, com ferramentas claras e zero infantilização.",
+bk3_age:"Adultos · Autismo e TDAH",bk3:"Diagnóstico tardio, trabalho e descanso: os apoios não são batotas, são portas.",
+bk4_age:"Desde 9 anos · Famílias e escolas",bk4:"Sete dias para abrir sete portas antes de o Mapa Oficial deixar de fora quem não encaixa.",
+see_sample:"Ver amostra →",buy_prep:"Compra em preparação",au_t:"Audiolivros em preparação",
+au_p:"Cada história poderá ser ouvida na app, com a voz que cada família escolher: mulher, homem, menina ou menino.",au_cta:"Ouvir na app",
+n_audio:"Audiolivros",ab_eyebrow:"Audiolivros OKAPIZO",ab_title:"Fecha os olhos. Que uma voz que abraça o conte.",ab_lead:"Cada história, narrada com calma e com amor, na voz que a tua família escolher. Ouve a amostra aqui e continua o conto completo na app, grátis e sem registo.",v_woman:"Mulher",v_man:"Homem",v_girl:"Menina",v_boy:"Menino",ab_prep:"🎧 Amostra em preparação",ab_inapp:"Na app, grátis",ab1:"Fareja. Olha. Pergunta. Conta! Uma aventura para detetar armadilhas e recuperar a voz.",ab2:"Crescer sem desaparecer, contado com respeito: a tua voz, ao teu ritmo, sem ninguém a apagar.",ab3:"Para quem se descobriu tarde e merece ouvi-lo com ternura: os apoios são portas.",ab4:"Sete portas, sete dias e uma cidade que aprende a abrir-se para todas e todos.",ab_cta_p:"Os audiolivros completos viverão na app, para ouvir em casa, na escola e onde a calma fizer falta.",s_eyebrow:"Loja sensorial",s_title:"A minha cara nas tuas coisas favoritas",s_lead:"Pré-venda sem cobrança: reserva hoje e só pagas quando o produto estiver validado em segurança e pronto de verdade.",
+pre:"Pré-venda · sem cobrança",p_head_t:"Auscultadores infantis OKAPIZO",p_head:"Personalizados com OKAPIZO, para crianças sensíveis ao ruído. A validar: limite de volume infantil de 85 dB, sem cabos perigosos e materiais seguros.",
+p_glass_t:"Óculos de sol infantis OKAPIZO",p_glass:"Para crianças sensíveis à luz. A validar: filtro UV400, armação flexível e inquebrável e tamanhos por idade.",
+reserve:"Reservar sem cobrança →",p_ham:"Rede sensorial",p_ham_p:"Abraço e balanço para regular o corpo.",p_bal:"Tábua de equilíbrio",p_bal_p:"Movimento e proprioceção a brincar.",
+p_balls:"Bolas sensoriais",p_balls_p:"Texturas amáveis para mãos inquietas.",p_plush:"Peluche OKAPIZO",p_plush_p:"O guardião, macio e abraçável.",
+p_shirt:"T-shirt OKAPIZO",p_shirt_p:"O infinito dourado, para usar com orgulho.",s_contact_tag:"Contacto",s_contact:"Escreve-nos para reservar ou colaborar. Respondemos com carinho.",write_us:"Escrever agora →",
+st_eyebrow:"Porquê um ocapi?",st_title:"A história que nos enamorou",
+st_p1:"Na selva do Congo vive o ocapi: tímido, em perigo, grandes orelhas que escutam e riscas nas patas. A nossa família viu nele quem sente o mundo à sua maneira e merece ser compreendido sendo único.",
+st_p2:"Sonhamos que o OKAPIZO seja um símbolo querido para as pessoas autistas e as suas famílias. Acompanha e orienta, sem substituir os profissionais que conhecem cada criança.",
+st_mantra:"Diferente não é menos. <em>Diferente é único.</em> ♾️",
+beta_t:"Procuramos 5–10 famílias para a beta",beta_p:"Experimenta a app durante uma semana e ajuda-nos a melhorá-la com a tua experiência real.",beta_cta:"Quero participar",
+m_eyebrow:"Missão · Visão · Objetivos",m_title:"Com amor, sem promessas milagre",m1t:"Missão",m1:"Acompanhar com amor crianças neurodivergentes e as suas famílias, para que ninguém se sinta sozinho.",
+m2t:"Visão",m2:"Um mundo onde cada criança seja amada, respeitada e celebrada tal como é, com paciência e dignidade.",
+m3t:"Objetivos",m3:"App grátis, livros que enamorem, produtos sensoriais seguros e uma comunidade que se escute e se apoie.",
+foot_p:"App grátis, livros e calma para famílias neurodivergentes, em 5 idiomas.",foot_explore:"Explorar",foot_social:"Redes",
+legal1:"OKAPIZO · okapizo.com · Projeto familiar em formação, à procura de revisão profissional. Não é mascote oficial nem símbolo reconhecido.",
+legal2:"Criado com amor pela Família OKAPIZO, uma família que vive o TEA",legal3:"Todos os direitos reservados a Maikel Darwin Duran Lopez."},
+fr:{n_app:"L'appli",n_books:"Livres",n_shop:"Boutique",n_story:"Histoire",n_beta:"Bêta",cta_app:"Ouvrir l'appli gratuite",cta_books:"Voir les livres",
+h_eyebrow:"Famille TSA · Appli, livres et calme",h_title:"Quand les mots manquent, <em>OKAPIZO</em> aide à le dire.",
+h_lead:"Un gardien okapi pour les enfants, jeunes et adultes neurodivergents et leurs familles : communiquer, se calmer et se sentir compris, à votre rythme.",
+h_note:"Gratuit · Sans inscription · 5 langues · Tous âges",chip_sos:"SOS en un toucher",chip_calm:"Calme à voix douce",hero_fam:"Une famille qui vit l’autisme, créée avec amour",ref_img:"Image de référence",
+t1b:"Gratuit",t1s:"Appli sans coût ni inscription",t2s:"Langues : ES · EN · PT · FR · IT",t3b:"Tous âges",t3s:"Enfants, jeunes et adultes",t4b:"Vraie famille",t4s:"Créé par une famille qui vit le TSA",
+a_eyebrow:"L'appli OKAPIZO",a_title:"Trois boutons qui aident vraiment",a_lead:"Pensée pour le moment difficile et pour chaque jour : peu de lecture, sans se perdre, des voix humaines et calmes.",
+f_sos:"Aide immédiate en un toucher, avec un grand audio qui dit quoi faire sans obliger à lire.",f_voice_t:"Ma voix",
+f_voice:"De grands pictogrammes à la première personne pour dire « oui », « non », « j'aime ma famille » et bien plus.",f_calm_t:"Calme",
+f_calm:"Guides à voix douce, respiration accompagnée et sons doux pour baisser le bruit du monde.",f_more_t:"Et chaque jour",
+f_more:"Routines par âge modifiables, profil sensoriel, « Manger calmement », histoires personnelles et OKAPIZO Conecta pour la famille.",
+b_eyebrow:"La collection",b_title:"Une voix pour chaque étape de la vie",b_lead:"Le même gardien grandit avec ses lectrices et lecteurs : enfance, adolescence, vie adulte et une grande aventure à partager.",
+bk1_age:"4–8 ans",bk1:"Repérer les pièges qui éteignent les voix : le bruit qui fait mal, les moqueries et les changements sans prévenir. Renifle. Regarde. Demande. Raconte !",
+bk2_age:"11–17 ans",bk2:"Grandir sans disparaître : corps, collège, amitiés et réseaux, avec des outils clairs et zéro infantilisation.",
+bk3_age:"Adultes · Autisme et TDAH",bk3:"Diagnostic tardif, travail et repos : les aides ne sont pas des triches, ce sont des portes.",
+bk4_age:"Dès 9 ans · Familles et écoles",bk4:"Sept jours pour ouvrir sept portes avant que la Carte Officielle ne laisse dehors ceux qui ne rentrent pas dans les cases.",
+see_sample:"Voir l'extrait →",buy_prep:"Achat en préparation",au_t:"Livres audio en préparation",
+au_p:"Chaque histoire pourra s'écouter dans l'appli, avec la voix choisie par chaque famille : femme, homme, fille ou garçon.",au_cta:"Écouter dans l'appli",
+n_audio:"Livres audio",ab_eyebrow:"Livres audio OKAPIZO",ab_title:"Ferme les yeux. Qu’une voix qui câline te le raconte.",ab_lead:"Chaque histoire, racontée calmement et avec amour, dans la voix choisie par ta famille. Écoute l’extrait ici et continue le conte complet dans l’appli, gratuite et sans inscription.",v_woman:"Femme",v_man:"Homme",v_girl:"Fille",v_boy:"Garçon",ab_prep:"🎧 Extrait en préparation",ab_inapp:"Dans l’appli, gratuit",ab1:"Renifle. Regarde. Demande. Raconte ! Une aventure pour repérer les pièges et retrouver sa voix.",ab2:"Grandir sans disparaître, raconté avec respect : ta voix, à ton rythme, sans que personne ne l’éteigne.",ab3:"Pour qui s’est découvert tard et mérite de l’entendre avec tendresse : les aides sont des portes.",ab4:"Sept portes, sept jours et une ville qui apprend à s’ouvrir pour toutes et tous.",ab_cta_p:"Les livres audio complets vivront dans l’appli, à écouter à la maison, à l’école et partout où le calme manque.",s_eyebrow:"Boutique sensorielle",s_title:"Mon visage sur tes objets préférés",s_lead:"Prévente sans paiement : réserve aujourd'hui et ne paie que lorsque le produit sera validé en sécurité et vraiment prêt.",
+pre:"Prévente · sans paiement",p_head_t:"Casque enfant OKAPIZO",p_head:"Personnalisé OKAPIZO, pour les enfants sensibles au bruit. À valider : limite de volume enfant de 85 dB, sans câbles dangereux, matériaux sûrs.",
+p_glass_t:"Lunettes de soleil enfant OKAPIZO",p_glass:"Pour les enfants sensibles à la lumière. À valider : filtre UV400, monture souple et incassable, tailles par âge.",
+reserve:"Réserver sans paiement →",p_ham:"Hamac sensoriel",p_ham_p:"Un câlin et un balancement pour réguler le corps.",p_bal:"Planche d'équilibre",p_bal_p:"Mouvement et proprioception en jouant.",
+p_balls:"Balles sensorielles",p_balls_p:"Des textures douces pour les mains agitées.",p_plush:"Peluche OKAPIZO",p_plush_p:"Le gardien, doux et câlin.",
+p_shirt:"T-shirt OKAPIZO",p_shirt_p:"L'infini doré, à porter avec fierté.",s_contact_tag:"Contact",s_contact:"Écris-nous pour réserver ou collaborer. Nous répondons avec soin.",write_us:"Écrire maintenant →",
+st_eyebrow:"Pourquoi un okapi ?",st_title:"L'histoire qui nous a fait craquer",
+st_p1:"Dans la forêt du Congo vit l'okapi : timide, en danger, de grandes oreilles qui écoutent et des rayures sur les pattes. Notre famille a vu en lui quelqu'un qui ressent le monde à sa manière et mérite d'être compris, unique.",
+st_p2:"Nous rêvons qu'OKAPIZO devienne un symbole attachant pour les personnes autistes et leurs familles. Il accompagne et guide, sans remplacer les professionnels qui connaissent chaque enfant.",
+st_mantra:"Différent n'est pas moins. <em>Différent est unique.</em> ♾️",
+beta_t:"Nous cherchons 5–10 familles pour la bêta",beta_p:"Essaie l'appli une semaine et aide-nous à l'améliorer avec ton expérience réelle.",beta_cta:"Je veux participer",
+m_eyebrow:"Mission · Vision · Objectifs",m_title:"Avec amour, sans promesses miracles",m1t:"Mission",m1:"Accompagner avec amour les enfants neurodivergents et leurs familles, pour que personne ne se sente seul.",
+m2t:"Vision",m2:"Un monde où chaque enfant est aimé, respecté et célébré tel qu'il est, avec patience et dignité.",
+m3t:"Objectifs",m3:"Appli gratuite, livres qui font craquer, produits sensoriels sûrs et une communauté qui s'écoute et se soutient.",
+foot_p:"Appli gratuite, livres et calme pour les familles neurodivergentes, en 5 langues.",foot_explore:"Explorer",foot_social:"Réseaux",
+legal1:"OKAPIZO · okapizo.com · Projet familial en formation, en recherche de relecture professionnelle. Ni mascotte officielle ni symbole reconnu.",
+legal2:"Créé avec amour par la Famille OKAPIZO, une famille qui vit le TSA",legal3:"Tous droits réservés à Maikel Darwin Duran Lopez."},
+it:{n_app:"L'app",n_books:"Libri",n_shop:"Negozio",n_story:"Storia",n_beta:"Beta",cta_app:"Apri l'app gratuita",cta_books:"Vedi i libri",
+h_eyebrow:"Famiglia TEA · App, libri e calma",h_title:"Quando mancano le parole, <em>OKAPIZO</em> aiuta a dirlo.",
+h_lead:"Un guardiano okapi per bambini, giovani e adulti neurodivergenti e le loro famiglie: comunicare, calmarsi e sentirsi capiti, al vostro ritmo.",
+h_note:"Gratis · Senza registrazione · 5 lingue · Tutte le età",chip_sos:"SOS in un tocco",chip_calm:"Calma con voce calda",hero_fam:"Una famiglia che vive l’autismo, creando con amore",ref_img:"Immagine di riferimento",
+t1b:"Gratis",t1s:"App senza costi né registrazione",t2s:"Lingue: ES · EN · PT · FR · IT",t3b:"Tutte le età",t3s:"Bambini, giovani e adulti",t4b:"Famiglia vera",t4s:"Creato da una famiglia che vive il TEA",
+a_eyebrow:"L'app OKAPIZO",a_title:"Tre pulsanti che aiutano davvero",a_lead:"Pensata per il momento difficile e per ogni giorno: poca lettura, senza perdersi, voci umane e calme.",
+f_sos:"Aiuto immediato in un tocco, con audio grande che dice cosa fare senza obbligare a leggere.",f_voice_t:"La mia voce",
+f_voice:"Grandi pittogrammi in prima persona per dire «sì», «no», «voglio bene alla mia famiglia» e molto altro.",f_calm_t:"Calma",
+f_calm:"Guide con voce calda, respirazione accompagnata e suoni dolci per abbassare il rumore del mondo.",f_more_t:"E ogni giorno",
+f_more:"Routine per età modificabili, profilo sensoriale, «Mangiare con calma», storie proprie e OKAPIZO Conecta per la famiglia.",
+b_eyebrow:"La collezione",b_title:"Una voce per ogni fase della vita",b_lead:"Lo stesso guardiano cresce con le sue lettrici e i suoi lettori: infanzia, adolescenza, vita adulta e una grande avventura da condividere.",
+bk1_age:"4–8 anni",bk1:"Scoprire le trappole che spengono le voci: il rumore che fa male, le prese in giro e i cambiamenti senza avviso. Annusa. Guarda. Chiedi. Racconta!",
+bk2_age:"11–17 anni",bk2:"Crescere senza sparire: corpo, scuola, amicizie e social, con strumenti chiari e zero infantilizzazione.",
+bk3_age:"Adulti · Autismo e ADHD",bk3:"Diagnosi tardiva, lavoro e riposo: i supporti non sono trucchi, sono porte.",
+bk4_age:"Dai 9 anni · Famiglie e scuole",bk4:"Sette giorni per aprire sette porte prima che la Mappa Ufficiale lasci fuori chi non si adatta.",
+see_sample:"Vedi estratto →",buy_prep:"Acquisto in preparazione",au_t:"Audiolibri in preparazione",
+au_p:"Ogni storia si potrà ascoltare nell'app, con la voce scelta da ogni famiglia: donna, uomo, bambina o bambino.",au_cta:"Ascolta nell'app",
+n_audio:"Audiolibri",ab_eyebrow:"Audiolibri OKAPIZO",ab_title:"Chiudi gli occhi. Che te lo racconti una voce che abbraccia.",ab_lead:"Ogni storia, narrata con calma e con amore, nella voce scelta dalla tua famiglia. Ascolta l’estratto qui e continua il racconto completo nell’app, gratis e senza registrazione.",v_woman:"Donna",v_man:"Uomo",v_girl:"Bambina",v_boy:"Bambino",ab_prep:"🎧 Estratto in preparazione",ab_inapp:"Nell’app, gratis",ab1:"Annusa. Guarda. Chiedi. Racconta! Un’avventura per scoprire le trappole e ritrovare la voce.",ab2:"Crescere senza sparire, raccontato con rispetto: la tua voce, al tuo ritmo, senza che nessuno la spenga.",ab3:"Per chi si è scoperto tardi e merita di ascoltarlo con tenerezza: i supporti sono porte.",ab4:"Sette porte, sette giorni e una città che impara ad aprirsi per tutte e tutti.",ab_cta_p:"Gli audiolibri completi vivranno nell’app, da ascoltare a casa, a scuola e ovunque serva calma.",s_eyebrow:"Negozio sensoriale",s_title:"La mia faccia sulle tue cose preferite",s_lead:"Prevendita senza pagamento: prenota oggi e paghi solo quando il prodotto sarà validato in sicurezza e davvero pronto.",
+pre:"Prevendita · senza pagamento",p_head_t:"Cuffie per bambini OKAPIZO",p_head:"Personalizzate OKAPIZO, per bambini sensibili al rumore. Da validare: limite volume bambini 85 dB, senza cavi pericolosi, materiali sicuri.",
+p_glass_t:"Occhiali da sole per bambini OKAPIZO",p_glass:"Per bambini sensibili alla luce. Da validare: filtro UV400, montatura flessibile e infrangibile, taglie per età.",
+reserve:"Prenota senza pagare →",p_ham:"Amaca sensoriale",p_ham_p:"Un abbraccio e un dondolio per regolare il corpo.",p_bal:"Tavola di equilibrio",p_bal_p:"Movimento e propriocezione giocando.",
+p_balls:"Palle sensoriali",p_balls_p:"Texture gentili per mani irrequiete.",p_plush:"Peluche OKAPIZO",p_plush_p:"Il guardiano, morbido e abbracciabile.",
+p_shirt:"Maglietta OKAPIZO",p_shirt_p:"L'infinito dorato, da indossare con orgoglio.",s_contact_tag:"Contatto",s_contact:"Scrivici per prenotare o collaborare. Rispondiamo con cura.",write_us:"Scrivi ora →",
+st_eyebrow:"Perché un okapi?",st_title:"La storia che ci ha innamorato",
+st_p1:"Nella foresta del Congo vive l'okapi: timido, in pericolo, grandi orecchie che ascoltano e strisce sulle zampe. La nostra famiglia ha visto in lui chi sente il mondo a modo suo e merita di essere capito, unico.",
+st_p2:"Sogniamo che OKAPIZO diventi un simbolo amato per le persone autistiche e le loro famiglie. Accompagna e orienta, senza sostituire i professionisti che conoscono ogni bambino.",
+st_mantra:"Diverso non è meno. <em>Diverso è unico.</em> ♾️",
+beta_t:"Cerchiamo 5–10 famiglie per la beta",beta_p:"Prova l'app per una settimana e aiutaci a migliorarla con la tua esperienza reale.",beta_cta:"Voglio partecipare",
+m_eyebrow:"Missione · Visione · Obiettivi",m_title:"Con amore, senza promesse miracolo",m1t:"Missione",m1:"Accompagnare con amore bambini neurodivergenti e le loro famiglie, perché nessuno si senta solo.",
+m2t:"Visione",m2:"Un mondo dove ogni bambino sia amato, rispettato e celebrato così com'è, con pazienza e dignità.",
+m3t:"Obiettivi",m3:"App gratuita, libri che innamorano, prodotti sensoriali sicuri e una comunità che si ascolta e si sostiene.",
+foot_p:"App gratuita, libri e calma per famiglie neurodivergenti, in 5 lingue.",foot_explore:"Esplora",foot_social:"Social",
+legal1:"OKAPIZO · okapizo.com · Progetto familiare in formazione, in cerca di revisione professionale. Non è mascotte ufficiale né simbolo riconosciuto.",
+legal2:"Creato con amore dalla Famiglia OKAPIZO, una famiglia che vive il TEA",legal3:"Tutti i diritti riservati a Maikel Darwin Duran Lopez."}
+};
+const ES={};
+document.querySelectorAll('[data-i]').forEach(el=>{ES[el.dataset.i]=el.innerHTML});
+function setLang(l){
+ const d=l==='es'?ES:(I18N[l]||ES);
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(v!=null)el.innerHTML=v});
+ document.documentElement.lang=l;
+ document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ try{localStorage.setItem('okapizo-lang',l)}catch(e){}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}render();}
-btn.onclick=function(){panel.hidden=!panel.hidden;render();};
-panel.addEventListener('click',function(ev){
- var t=ev.target,a=t.getAttribute&&t.getAttribute('data-a');
- if(a){var n=+t.getAttribute('data-n');
-  if(a==='inc')cart[n].qty++;
-  if(a==='dec'){cart[n].qty--;if(cart[n].qty<1)cart.splice(n,1);}
-  if(a==='del')cart.splice(n,1);
-  save();return;}
- if(t.id==='okClose')panel.hidden=true;
- if(t.id==='okClear'){cart=[];save();}
- if(t.id==='okReserve'&&cart.length){
-  var lines=cart.map(function(i){return '- '+i.name+' x'+i.qty});
-  var body='Hola OKAPIZO, quiero reservar (preventa, sin cobro todavía):\n\n'+lines.join('\n')
-   +'\n\nNombre: '+panel.querySelector('#okName').value
-   +'\nContacto: '+panel.querySelector('#okContact').value
-   +'\nNota: '+panel.querySelector('#okNote').value+'\n';
-  location.href='mailto:okapizoss@gmail.com?subject='+encodeURIComponent('Reserva OKAPIZO ('+count()+' artículo/s)')+'&body='+encodeURIComponent(body);
- }
-});
-function addButtons(){
- document.querySelectorAll('.shop article,#tienda .product').forEach(function(card){
-  if(card.querySelector('.ok-add'))return;
-  var h=card.querySelector('h3');if(!h)return;
-  var name=h.textContent.trim();if(!name)return;
-  var b=document.createElement('button');b.type='button';b.className='ok-add';b.textContent='Añadir 🛒';
-  b.onclick=function(){
-   var found=cart.filter(function(i){return i.name===name})[0];
-   if(found)found.qty++;else cart.push({name:name,qty:1});
-   save();b.textContent='✓ Añadido';
-   setTimeout(function(){b.textContent='Añadir 🛒'},1400);
-  };
-  card.appendChild(b);
- });
+document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+const q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('okapizo-lang')}catch(e){}
+setLang(['es','en','pt','fr','it'].includes(q)?q:(saved||'es'));
+
+/* AUDIOBOOK SAMPLES — conectar aquí los MP3 verificados de Bombón.
+   Estructura: AUDIO_SAMPLES[titulo][idioma][voz] = "ruta/al/archivo.mp3"
+   Mientras sea null, la tarjeta muestra honestamente «muestra en preparación». */
+const AUDIO_SAMPLES={
+ "cazador-de-trampas":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
+ "mi-voz-crece-conmigo":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
+ "diferente-adulto-y-unico":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
+ "ciudad-de-las-muchas-puertas":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}}
+};
+const AB_TXT={
+ es:{prep:"🎧 Muestra en preparación",soon:"💛 Esta muestra está en preparación, con calma y con amor. Muy pronto la escucharás aquí.",playing:"▶ Escuchando la muestra…",paused:"⏸ Muestra en pausa"},
+ en:{prep:"🎧 Sample in preparation",soon:"💛 This sample is in preparation, calmly and with love. You will hear it here very soon.",playing:"▶ Playing the sample…",paused:"⏸ Sample paused"},
+ pt:{prep:"🎧 Amostra em preparação",soon:"💛 Esta amostra está em preparação, com calma e com amor. Muito em breve vais ouvi-la aqui.",playing:"▶ A ouvir a amostra…",paused:"⏸ Amostra em pausa"},
+ fr:{prep:"🎧 Extrait en préparation",soon:"💛 Cet extrait est en préparation, calmement et avec amour. Tu l’entendras ici très bientôt.",playing:"▶ Lecture de l’extrait…",paused:"⏸ Extrait en pause"},
+ it:{prep:"🎧 Estratto in preparazione",soon:"💛 Questo estratto è in preparazione, con calma e con amore. Molto presto lo ascolterai qui.",playing:"▶ Ascolto dell’estratto…",paused:"⏸ Estratto in pausa"}
+};
+let abVoice='mujer';try{abVoice=localStorage.getItem('okapizo-ab-voice')||'mujer'}catch(e){}
+if(!['mujer','hombre','nina','nino'].includes(abVoice))abVoice='mujer';
+let abAudio=null,abCard=null;
+function abLang(){return document.documentElement.lang||'es'}
+function abSetVoice(v){
+ abVoice=v;try{localStorage.setItem('okapizo-ab-voice',v)}catch(e){}
+ document.querySelectorAll('[data-voice]').forEach(b=>{const on=b.dataset.voice===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
-function init(){var t=document.getElementById('tienda');var shop=t?t.querySelector('.shop'):null;if(t&&shop){t.insertBefore(btn,shop);t.insertBefore(panel,shop);}else{document.body.appendChild(btn);document.body.appendChild(panel);}render();addButtons();setInterval(addButtons,900);}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
-<script>
-/* Link #tienda: abre el acordeon y lleva a su cabecera (nada fijo) */
-(function(){
-function abrirTienda(){
- var t=document.getElementById('tienda'); if(!t) return;
- var d=t.closest('details.more'); if(!d) return;
- d.open=true;
- var sum=d.querySelector('summary');
- setTimeout(function(){ (sum||d).scrollIntoView({block:'start'}); },60);
+document.querySelectorAll('[data-voice]').forEach(b=>b.addEventListener('click',()=>abSetVoice(b.dataset.voice)));
+abSetVoice(abVoice);
+function abStop(){
+ if(abAudio){abAudio.pause();abAudio=null}
+ if(abCard){abCard.classList.remove('playing');const btn=abCard.querySelector('[data-play]');if(btn)btn.textContent='▶';abCard=null}
 }
-if(location.hash==='#tienda'){
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',abrirTienda);else abrirTienda();
- setTimeout(abrirTienda,700);
-}
-window.addEventListener('hashchange',function(){ if(location.hash==='#tienda')abrirTienda(); });
-document.querySelectorAll('a[href="#tienda"]').forEach(function(a){a.addEventListener('click',function(){setTimeout(abrirTienda,0);});});
-})();
+document.querySelectorAll('[data-play]').forEach(btn=>btn.addEventListener('click',()=>{
+ const card=btn.closest('.ab'),status=card.querySelector('[data-status]'),t=AB_TXT[abLang()]||AB_TXT.es;
+ const src=((AUDIO_SAMPLES[btn.dataset.play]||{})[abLang()]||{})[abVoice];
+ if(abCard===card&&abAudio){abStop();status.textContent=t.paused;return}
+ abStop();
+ if(!src){status.textContent=t.soon;return}
+ abAudio=new Audio(src);abCard=card;card.classList.add('playing');btn.textContent='⏸';status.textContent=t.playing;
+ abAudio.addEventListener('ended',()=>{abStop();status.textContent=t.prep});
+ abAudio.play().catch(()=>{abStop();status.textContent=t.soon});
+}));
 </script>
 </body>
 </html>
