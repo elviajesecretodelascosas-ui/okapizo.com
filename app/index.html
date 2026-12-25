@@ -1635,11 +1635,11 @@ main{padding-top:6px}
 @media(max-width:380px){.rc-call-head{padding-left:12px;padding-right:12px;gap:9px}.rc-call-head img{width:38px;height:38px}.rc-call-logo{font-size:14.5px}.rc-call-status{font-size:12px;padding:6px 9px}.rc-call-wait h2{font-size:22px}}
 
 .mvyo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 auto}.mvyo-init{display:flex;align-items:center;justify-content:center;background:#fdf3dc;color:#0b3556;font-size:44px;font-weight:800;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--ok-gold)}
-/* v249 protagonista Mi voz: foto real grande y tocable */
+/* v250 protagonista Mi voz: foto real grande y tocable */
 .page-mivoz .mvhead .mvyo{width:96px!important;height:96px!important;flex-basis:96px!important}
 .mvyo-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:2px;cursor:pointer;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
 .mvyo-btn:active{transform:scale(.97)}
-.mvyo-cam{position:absolute;right:2px;top:64px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#123a5c;color:#fff;font-size:16px;box-shadow:0 0 0 2.5px #fff,0 4px 12px rgba(18,58,92,.3)}
+.mvyo-cam{position:absolute;right:0;top:70px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#123a5c;box-shadow:0 0 0 1px rgba(18,58,92,.12),0 3px 10px rgba(18,58,92,.22)}.mvyo-cam svg{width:15px;height:15px}.home-mivoz .ha-photo{width:54px;height:54px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px #f7c948}.rc-emo{max-height:38dvh;overflow:auto}.pedit,.sstep .sedit,.mvstar{min-width:44px!important;min-height:44px!important}.mvyo-cap{font-size:14.5px!important}
 .mvyo-cap{font-size:13px;font-weight:700;color:#123a5c;letter-spacing:-.01em}
 </style>
 <style id="okapizo-tipografia-meta">
@@ -4407,10 +4407,10 @@ function parseVoiceCommand(raw){
   return {voice:voice,rest:rest};
 }
 const VOICE_CLIP_COUNTS={
-  madre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:30,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
-  padre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:30,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
-  nina:{mando:38,saludo:1},
-  nino:{mando:38,saludo:1}
+  madre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:40,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
+  padre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:40,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
+  nina:{mando:40,saludo:1},
+  nino:{mando:40,saludo:1}
 };
 /* Pictograma -> frase de Mi voz equivalente ya grabada en niña/niño. */
 const CHILD_PIC_TO_MANDO={0:34,1:33,2:6,3:7,4:15,5:14,6:16,7:8,10:9,11:3,12:13,14:19,15:36,16:20,17:21,18:5,19:2,21:30,22:31,23:32,24:18,25:0,26:1,27:23,28:22,29:4,30:10,31:11,32:35,33:12};
@@ -4420,6 +4420,7 @@ function clipPath(cat, idx){
   const who=okapizoVoice(), n=idx+1;
   /* v233: «No» corto e inmediato en las 4 voces (antes se alargaba,
      niña ES 5,7 s). Nombre nuevo para no servir el clip largo de caché. */
+  if(cat==='picto'&&idx===34) return 'audio/'+L()+'/'+who+'-familia.mp3'; /* v250 Familia hablaba 404 */
   if((cat==='mando'&&idx===34)||(cat==='picto'&&idx===0))
     return 'audio/'+L()+'/'+who+'-no.mp3';
   const path=(w,c,i)=>'audio/'+L()+'/'+w+'-'+c+'-'+String(i+1).padStart(2,'0')+'.mp3';
@@ -4447,10 +4448,10 @@ function clipGainFor(src){
   src=src||'';
   if(/-guia-|-calma-0|-familia\.mp3|-no\.mp3/.test(src)) return 1.0; /* v238 emergencia sin ganancia */
   if(/audiolibro-(nina|nino)-/.test(src)) return 1.0; /* v228: voces nuevas ya a nivel, sin ganancia extra */
-  if(/\/nina-/.test(src)) return 1.45; /* v237 suave: antes 2.3 aplastaba y sonaba duro */
-  if(/\/nino-/.test(src)) return 1.55; /* v237 suave: antes 2.5 */
+  if(/\/nina-/.test(src)) return 1.15; /* v237 suave: antes 2.3 aplastaba y sonaba duro */
+  if(/\/nino-/.test(src)) return 1.18; /* v237 suave: antes 2.5 */
   if(/audiolibro|audio-comercial/.test(src)) return 1.9;
-  return 1.2;
+  return 1.05;
 }
 function boostClipVolume(a,src){
   try{
@@ -4477,7 +4478,7 @@ function applyClipGain(a,src){
       const node=clipCtx.createMediaElementSource(a);
       const gain=clipCtx.createGain();
       const comp=clipCtx.createDynamicsCompressor();
-      comp.threshold.value=-14; comp.knee.value=24; comp.ratio.value=3; /* v238 suave, no aplasta */
+      comp.threshold.value=-20; comp.knee.value=30; comp.ratio.value=1.6; /* v238 suave, no aplasta */
       comp.attack.value=0.003; comp.release.value=0.18;
       node.connect(gain); gain.connect(comp); comp.connect(clipCtx.destination);
       g={gain:gain}; clipGraph.set(a,g);
@@ -4535,7 +4536,7 @@ function playClipQueue(){
   if(clipQueue.length) preloadClip(clipQueue[0].src);
   const a = item.direct?new Audio(item.src):(preloadClip(item.src)||new Audio(item.src)); clipAudio = a;
   try{ a.currentTime=0; }catch(e){}
-  try{ a.playbackRate=item.rate||(/^audio\/es\/.*-guia-/.test(item.src)?0.86:(/^audio\/(fr|en)\//.test(item.src)?0.93:1)); /* v238 ES guia lenta amorosa */ a.preservesPitch=true; }catch(e){} /* v237 FR/EN mas lentos, tono intacto */
+  try{ a.playbackRate=item.rate||1; /* v250 sin time-stretch: sonaba robotico */ a.preservesPitch=true; }catch(e){} /* v237 FR/EN mas lentos, tono intacto */
   let done=false, watchdog=null;
   const next=(failed)=>{
     if(done) return;
@@ -4704,7 +4705,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=249',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=250',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4738,11 +4739,11 @@ const PEOPLE_T={
  fr:{title:'',sub:'Touche ta personne. Je le dis pour toi.',casa:'Ma famille',cole:'Mon école',familia:'Famille',colegio:'École',want:n=>'Je veux '+n,wantPlace:n=>'Je veux aller à '+n,name:'Nom',photo:'Photo réelle',record:'Enregistrer sa voix',stop:'Arrêter',playVoice:'Écouter sa voix',delPhoto:'Retirer la photo',delVoice:'Retirer la voix',done:'Terminé',edit:'Modifier',hint:'Photo et voix restent seulement sur ce téléphone. Un adulte configure chaque personne.',recording:'Enregistrement… touche Arrêter',saved:'Enregistré seulement sur ce téléphone 💛',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation 💛',photoError:'Cette photo n’a pas pu s’ouvrir. Essaie-en une autre 💛',noVoice:'Pas encore de voix enregistrée. Enregistre-la avec « Enregistrer sa voix » 💛'},
  it:{title:'',sub:'Tocca la tua persona. Lo dico io per te.',casa:'La mia famiglia',cole:'La mia scuola',familia:'Famiglia',colegio:'Scuola',want:n=>'Voglio '+n,wantPlace:n=>'Voglio andare a '+n,name:'Nome',photo:'Foto reale',record:'Registra la voce',stop:'Ferma',playVoice:'Ascolta la voce',delPhoto:'Rimuovi foto',delVoice:'Rimuovi voce',done:'Fatto',edit:'Modifica',hint:'Foto e voce restano solo su questo telefono. Un adulto configura ogni persona.',recording:'Registrazione… tocca Ferma',saved:'Salvato solo su questo telefono 💛',micError:'Non è stato possibile usare il microfono. Controlla il permesso 💛',photoError:'Quella foto non si è aperta. Provane un’altra 💛',noVoice:'Ancora nessuna voce registrata. Registrala con «Registra la voce» 💛'}};
 const PEOPLE_EXTRA_T={
- es:{addPerson:'Agregar persona',addPhoto:'Su foto',changePhoto:'Cambiar foto',delPerson:'Quitar persona'},
- en:{addPerson:'Add a person',addPhoto:'Their photo',changePhoto:'Change photo',delPerson:'Remove person'},
- pt:{addPerson:'Adicionar pessoa',addPhoto:'A foto dela',changePhoto:'Mudar foto',delPerson:'Remover pessoa'},
- fr:{addPerson:'Ajouter une personne',addPhoto:'Sa photo',changePhoto:'Changer la photo',delPerson:'Retirer la personne'},
- it:{addPerson:'Aggiungi una persona',addPhoto:'La sua foto',changePhoto:'Cambia foto',delPerson:'Rimuovi persona'}};
+ es:{addPerson:'Agregar persona',addPhoto:'Poner mi foto',changePhoto:'Cambiar foto',delPerson:'Quitar persona'},
+ en:{addPerson:'Add a person',addPhoto:'Add my photo',changePhoto:'Change photo',delPerson:'Remove person'},
+ pt:{addPerson:'Adicionar pessoa',addPhoto:'Pôr a minha foto',changePhoto:'Mudar foto',delPerson:'Remover pessoa'},
+ fr:{addPerson:'Ajouter une personne',addPhoto:'Mettre ma photo',changePhoto:'Changer la photo',delPerson:'Retirer la personne'},
+ it:{addPerson:'Aggiungi una persona',addPhoto:'Metti la mia foto',changePhoto:'Cambia foto',delPerson:'Rimuovi persona'}};
 function ppt(){ return Object.assign({},PEOPLE_T[L()]||PEOPLE_T.es,PEOPLE_EXTRA_T[L()]||PEOPLE_EXTRA_T.es); }
 const PEOPLE=[
  {id:'yo',cat:'casa',role:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'},def:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'}},
@@ -4819,7 +4820,7 @@ async function refreshPeopleMedia(){
         if(blob&&blob.size){
           peoplePhotoURLs[p.id]=URL.createObjectURL(blob);
           if(p.id==='yo'){ const hb=document.querySelector('#mvYoBtn .mvyo');
-            if(hb){ if(hb.tagName==='IMG') hb.src=peoplePhotoURLs.yo;
+            document.querySelectorAll('.home-mivoz .ha-photo').forEach(im=>im.src=peoplePhotoURLs.yo); if(hb){ if(hb.tagName==='IMG') hb.src=peoplePhotoURLs.yo;
               else { const im=document.createElement('img'); im.className='mvyo'; im.alt=''; im.src=peoplePhotoURLs.yo; hb.replaceWith(im); } }
             const cap=document.querySelector('#mvYoBtn .mvyo-cap'); if(cap) cap.textContent=ppt().changePhoto;
             const yb=document.getElementById('mvYoBtn'); if(yb) yb.setAttribute('aria-label',ppt().changePhoto); }
@@ -4844,7 +4845,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=249',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=250',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4861,12 +4862,15 @@ function personSay(p){
     else playPersonVoice(p.id);
     return;
   }
-  playPersonVoice(p.id); /* v246 familia: voz grabada, nunca TTS robótico */
+  /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
+  playPersonVoice(p.id).then(ok=>{ if(ok)return;
+    const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=250',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id){
   try{
     const blob=await recOp('get',personVoiceKey(id));
-    if(!blob||!blob.size){ toast(ppt().noVoice); return false; }
+    if(!blob||!blob.size){ return false; }
     stopAudio(); allowExplicitSpeech(60000);
     const url=URL.createObjectURL(blob); const a=new Audio(url); clipAudio=a;
     a.onended=()=>URL.revokeObjectURL(url); a.onerror=()=>URL.revokeObjectURL(url);
@@ -5134,13 +5138,14 @@ function bindSchool(main){
 
 function pageMivoz(){
   const T2=mvt();
-  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><button type="button" class="mvyo-btn" id="mvYoBtn" aria-label="'+esc(peoplePhotoURLs.yo?ppt().changePhoto:ppt().addPhoto)+'">'+(peoplePhotoURLs.yo?'<img class="mvyo" src="'+esc(peoplePhotoURLs.yo)+'" alt="">':'<span class="mvyo mvyo-init" aria-hidden="true">'+esc(personName(PEOPLE[0]).charAt(0).toUpperCase())+'</span>')+'<span class="mvyo-cam" aria-hidden="true">📷</span><span class="mvyo-cap">'+esc(peoplePhotoURLs.yo?ppt().changePhoto:ppt().addPhoto)+'</span></button><input type="file" id="mvYoPhotoInput" accept="image/*" hidden>'
+  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><button type="button" class="mvyo-btn" id="mvYoBtn" aria-label="'+esc(peoplePhotoURLs.yo?ppt().changePhoto:ppt().addPhoto)+'">'+(peoplePhotoURLs.yo?'<img class="mvyo" src="'+esc(peoplePhotoURLs.yo)+'" alt="">':'<span class="mvyo mvyo-init" aria-hidden="true">'+esc(personName(PEOPLE[0]).charAt(0).toUpperCase())+'</span>')+'<span class="mvyo-cam" aria-hidden="true"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8.5A1.5 1.5 0 0 1 5.5 7h1.7l1.6-2.4A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.2.6L16.8 7h1.7A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z\"/><circle cx=\"12\" cy=\"13\" r=\"3.6\"/></svg></span><span class="mvyo-cap">'+esc(peoplePhotoURLs.yo?ppt().changePhoto:ppt().addPhoto)+'</span></button><input type="file" id="mvYoPhotoInput" accept="image/*" hidden>'
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="kidseg" role="group" aria-label="'+esc(t('whoTalks'))+'">'
     + OKAPIZO_VOICES.map(v=>'<button data-mvvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'"><span class="voicewave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7.5v9M13 5v14M17.5 8v8M21 10.5v3"/></svg></span>'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('')
     +'</div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
     +'<button class="bigbtn gold" id="mivozListenBtn" aria-label="'+esc(mivozlt().listen)+'">'+esc(mivozlt().listen)+'</button>'
+    + (mivozCat===null ? mivozQuickHTML() : '')
     + (mivozCat===null ? peopleHTML() : '')
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
     + '<div id="mvResults" style="display:none"><div class="mvgrid mvsearchgrid">'
@@ -5166,7 +5171,7 @@ function pageMivoz(){
     }).join('')+'</div>'
     +'<button class="bigbtn soft mvback" id="mivozBack">⬅️ '+esc(T2.back)+'</button>';
   }
-  h+=mivozQuickHTML()
+  h+=(mivozCat===null?'':mivozQuickHTML())
     +'<button class="bigbtn soft" id="mivozExit">💛 '+esc(T2.exit)+'</button>'
     +solveHTML()+creditsHTML()+'</section>';
   return h;
@@ -6093,6 +6098,7 @@ function pickWarmVoice(v){
    que suenen seguidas con su pausa natural y avisa al terminar. Si la
    voz no arranca, avisa del fallo para que suene el clip grabado. */
 function speakWarmText(text, v, onDone, onFail, rate){
+  if(v==='nina'||v==='nino') return false; /* v250 nino/nina solo clip grabado, nunca adulto robotico */
   if(!speechAllowed()) return false;
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return false;
   primeWarmVoices();
@@ -6128,7 +6134,7 @@ function speakWarmText(text, v, onDone, onFail, rate){
       u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES';
       try{ u.voice=voice; }catch(e){}
       /* Ritmo humano y tranquilo, sin forzar el tono: menos maquina. */
-      u.rate=rate||0.96;
+      u.rate=rate||0.92;
       u.pitch=(v==='madre'||v==='nina')?1.03:0.98; u.volume=1;
       u.onstart=()=>{ started=true; if(av)av.classList.add('talking'); };
       /* Error en cualquier frase sin haber empezado = fallo ya, para
@@ -10368,7 +10374,7 @@ function chatRealT(){return CHAT_REAL_T[L()]||CHAT_REAL_T.es;}
    Solo clave pública publishable; jamás la de servicio. */
 window.OKAPIZO_CHAT_REAL_CONFIG={enabled:true,supabaseUrl:'https://uqihdroemunlxdoctbqz.supabase.co',supabaseAnonKey:'sb_publishable_ETlsa7r4wUyPLuJPx6muag_XAZB-Bk2'};
 const RC_T={
-es:{title:'💬 OKAPIZO Conecta',sub:'Mensajes que sí llegan al otro móvil, solo entre personas invitadas, en cualquier país.',localT:'🏠 Este contacto es local',localB:'Este hilo queda en este móvil. Para escribir de verdad a tu familia usa el chat real:',open:'Abrir chat real',consent:'Soy una persona adulta y acepto crear mi cuenta de chat: mis mensajes y mi nombre visible se guardan en un servidor europeo (Frankfurt) y solo los ven las personas invitadas a cada conversación. No escribas datos médicos ni ubicación. Puedo bloquear, denunciar, salir y borrar mi cuenta.',priv:'Privacidad',terms:'Términos',name:'Tu nombre visible',namePh:'Ej.: Darwin',email:'Tu correo',emailPh:'nombre@correo.com',magic:'Enviarme el enlace de entrada',magicSent:'Te enviamos un enlace a tu correo 💛 Ábrelo en este móvil para entrar.',needConsent:'Marca la casilla de aceptación para continuar 💛',needName:'Escribe tu nombre visible 💛',needEmail:'Escribe un correo válido 💛',save:'Guardar y entrar',pending:'Tienes una invitación esperando: entra con tu correo y se aceptará sola 💛',newChat:'＋ Nuevo chat',accept:'Aceptar invitación',codePh:'Código OK-…',invite:'Invitar a mi familia',inviteReady:'Invitación lista (caduca en 7 días, un solo uso). Compártela solo con esa persona:',copy:'Copiar enlace',copied:'Enlace copiado 💛',share:'Compartir',whats:'WhatsApp',mail:'Correo',back:'← Mis chats',send:'Enviar',msgPh:'Mensaje…',empty:'Aún no hay mensajes. Escribe el primero 💛',noChats:'Aún no tienes chats reales. Crea uno e invita a tu familia 💛',sent:'Enviado',read:'Leído',offline:'Sin conexión con el servidor: no se envió nada. Revisa internet y reintenta.',setup:'El servidor está creado, pero falta terminar de activarlo. Inténtalo un poco más tarde 💛',err:'Algo no salió. Inténtalo otra vez 💛',signOut:'Cerrar sesión del chat',delAccount:'Borrar mi cuenta y mis datos',delAccountQ:'¿Borrar tu cuenta de chat y tus mensajes del servidor? No se puede deshacer.',leave:'Salir de esta conversación',delForMe:'Borrar de mi vista',block:'Bloquear',report:'Denunciar',reportQ:'¿Denunciar a esta persona? La Familia OKAPIZO lo revisará.',done:'Hecho 💛',loading:'Conectando con tu familia…',members:'En esta conversación',you:'Tú',family:'Chat familiar',delMsg:'Borrar mi mensaje',close:'Cerrar',discover:'💬 OKAPIZO Conecta',discoverSub:'Familia, amigos y profesionales invitados',choose:'¿A quién quieres invitar?',find:'📇 Buscar en mis contactos',inviteWhats:'💬 Invitar por WhatsApp',inviteMail:'✉️ Invitar por correo',copyInvite:'🔗 Copiar invitación',contactsHelp:'Solo se abre el selector de contactos de tu teléfono, con tu permiso. El contacto elegido no se sube ni se guarda.',contactsNo:'Este teléfono o navegador no deja buscar contactos aquí. No pasa nada: toca «Invitar por WhatsApp» y elige a la persona en WhatsApp, o usa correo/copiar.',contactPicked:'Contacto elegido: {name}. Tu invitación está lista para enviarle 💛',inviteText:'Hola{name} 💛 Te invito a hablar conmigo en el OKAPIZO Conecta. Abre este enlace, entra con tu correo y acepta la invitación: {link}',emptyTitle:'Todavía no tienes chats con tu familia',emptyExample:'Ejemplo: «Hola mamá, ya estoy aquí 💛»',pendingExplain:'Te han invitado a un chat familiar. Al entrar con tu correo, la invitación se aceptará y podrás escribir con esa persona. Solo veréis los mensajes quienes estéis invitados.',hideGuide:'Cerrar guía',showGuide:'💛 Ver la guía fácil',attach:'Añadir foto, vídeo o archivo',camera:'📷 Cámara',gallery:'🖼️ Fotos',video:'🎥 Vídeo',file:'📄 Archivo',voiceNote:'🎙️ Nota de voz',quick:'🧩 Frase rápida',location:'📍 Compartir mi ubicación ahora',attachLimit:'Fotos, vídeos, audios y archivos de hasta 10 MB.',tooBig:'Ese archivo pesa más de 10 MB. Elige uno más pequeño, por favor 💛',badType:'Ese tipo de archivo no se puede enviar aquí. Prueba con una foto, un vídeo, un audio, un PDF o un documento 💛',ready:'Listo para enviar',remove:'Quitar',sending:'Enviando… {pct}%',myAvatar:'Mi avatar de chat',avatarPhoto:'Foto',avatarNote:'Tu avatar se ve en tus chats familiares. Solo tu familia invitada lo ve.',stickers:['🌿 Calma','🤗 Abrazo','✅ Estoy bien','🆘 Ayuda'],chatTypes:['👨‍👩‍👧 Familia','🤝 Amigo/a','🩺 Profesional invitado','🏛️ Fundación / organización','👥 Grupo'],typeQ:'¿Qué tipo de chat es?',myRole:'Soy:',roles:{familia:'Familia',cuidador:'Cuidador/a',amigo:'Amigo/a',especialista:'Profesional invitado',fundacion:'Fundación / organización'},safety:'Solo personas invitadas. Puedes bloquear y denunciar. Los menores no tienen cuenta propia: siempre con un adulto responsable en la conversación. Un profesional invitado no está verificado por OKAPIZO.',attachSetup:'Las fotos, audios y archivos están casi listos en el servidor. Inténtalo un poco más tarde 💛',download:'Descargar',record:'Toca para grabar tu voz',stopRecord:'⏹️ Parar y escuchar',recording:'Grabando… toca parar cuando termines',micNo:'No pude usar el micrófono. Revisa el permiso e inténtalo otra vez 💛',reply:'Responder',replying:'Respondiendo a:',cancel:'Cancelar',searchPh:'🔍 Buscar en esta conversación…',noResults:'No encontré eso en esta conversación 💛',videoCall:'🎥 Videollamada',videoNote:'Se abre en el navegador y pedirá cámara y micrófono. Comparte el enlace solo con tu familia.',shareVideo:'Compartir enlace de videollamada',quickPhrases:['🆘 Necesito ayuda','💛 Estoy bien','📞 Llámame por favor','🏠 Ya llegué a casa','😌 Necesito calma','🙏 Gracias'],locConfirm:'¿Compartir tu ubicación de ahora mismo en este chat familiar? Solo se enviará si tocas Aceptar.',locText:'📍 Mi ubicación ahora: ',locNo:'No pude obtener tu ubicación. Revisa el permiso e inténtalo otra vez 💛',react:'Reaccionar',adult:'Cuenta adulta · servidor europeo · sin avisos con la app cerrada: al abrirla llegan los mensajes.'},
+es:{title:'💬 OKAPIZO Conecta',sub:'Mensajes que sí llegan al otro móvil, solo entre personas invitadas, en cualquier país.',localT:'🏠 Este contacto es local',localB:'Este hilo queda en este móvil. Para escribir de verdad a tu familia usa el chat real:',open:'Abrir chat real',consent:'Soy una persona adulta y acepto crear mi cuenta de chat: mis mensajes y mi nombre visible se guardan en un servidor europeo (Frankfurt) y solo los ven las personas invitadas a cada conversación. No escribas datos médicos ni ubicación. Puedo bloquear, denunciar, salir y borrar mi cuenta.',priv:'Privacidad',terms:'Términos',name:'Tu nombre visible',namePh:'Ej.: Darwin',email:'Tu correo',emailPh:'nombre@correo.com',magic:'Enviarme el enlace de entrada',magicSent:'Te enviamos un enlace a tu correo 💛 Ábrelo en este móvil para entrar.',needConsent:'Marca la casilla de aceptación para continuar 💛',needName:'Escribe tu nombre visible 💛',needEmail:'Escribe un correo válido 💛',save:'Guardar y entrar',pending:'Tienes una invitación esperando: entra con tu correo y se aceptará sola 💛',newChat:'＋ Nuevo chat',accept:'Aceptar invitación',codePh:'Código OK-…',invite:'Invitar a mi familia',inviteReady:'Invitación lista (caduca en 7 días, un solo uso). Compártela solo con esa persona:',copy:'Copiar enlace',copied:'Enlace copiado 💛',share:'Compartir',whats:'WhatsApp',mail:'Correo',back:'← Mis chats',send:'Enviar',msgPh:'Mensaje…',empty:'Aún no hay mensajes. Escribe el primero 💛',noChats:'Aún no tienes chats reales. Crea uno e invita a tu familia 💛',sent:'Enviado',read:'Leído',offline:'Sin conexión con el servidor: no se envió nada. Revisa internet y reintenta.',setup:'El servidor está creado, pero falta terminar de activarlo. Inténtalo un poco más tarde 💛',err:'Algo no salió. Inténtalo otra vez 💛',signOut:'Cerrar sesión del chat',delAccount:'Borrar mi cuenta y mis datos',delAccountQ:'¿Borrar tu cuenta de chat y tus mensajes del servidor? No se puede deshacer.',leave:'Salir de esta conversación',delForMe:'Borrar de mi vista',block:'Bloquear',report:'Denunciar',reportQ:'¿Denunciar a esta persona? La Familia OKAPIZO lo revisará.',done:'Hecho 💛',loading:'Conectando con tu familia…',members:'En esta conversación',you:'Tú',family:'Chat familiar',delMsg:'Borrar mi mensaje',close:'Cerrar',discover:'💬 OKAPIZO Conecta',discoverSub:'Mensajes y llamadas con tu familia invitada',choose:'¿A quién quieres invitar?',find:'📇 Buscar en mis contactos',inviteWhats:'💬 Invitar por WhatsApp',inviteMail:'✉️ Invitar por correo',copyInvite:'🔗 Copiar invitación',contactsHelp:'Solo se abre el selector de contactos de tu teléfono, con tu permiso. El contacto elegido no se sube ni se guarda.',contactsNo:'Este teléfono o navegador no deja buscar contactos aquí. No pasa nada: toca «Invitar por WhatsApp» y elige a la persona en WhatsApp, o usa correo/copiar.',contactPicked:'Contacto elegido: {name}. Tu invitación está lista para enviarle 💛',inviteText:'Hola{name} 💛 Te invito a hablar conmigo en el OKAPIZO Conecta. Abre este enlace, entra con tu correo y acepta la invitación: {link}',emptyTitle:'Todavía no tienes chats con tu familia',emptyExample:'Ejemplo: «Hola mamá, ya estoy aquí 💛»',pendingExplain:'Te han invitado a un chat familiar. Al entrar con tu correo, la invitación se aceptará y podrás escribir con esa persona. Solo veréis los mensajes quienes estéis invitados.',hideGuide:'Cerrar guía',showGuide:'💛 Ver la guía fácil',attach:'Añadir foto, vídeo o archivo',camera:'📷 Cámara',gallery:'🖼️ Fotos',video:'🎥 Vídeo',file:'📄 Archivo',voiceNote:'🎙️ Nota de voz',quick:'🧩 Frase rápida',location:'📍 Compartir mi ubicación ahora',attachLimit:'Fotos, vídeos, audios y archivos de hasta 10 MB.',tooBig:'Ese archivo pesa más de 10 MB. Elige uno más pequeño, por favor 💛',badType:'Ese tipo de archivo no se puede enviar aquí. Prueba con una foto, un vídeo, un audio, un PDF o un documento 💛',ready:'Listo para enviar',remove:'Quitar',sending:'Enviando… {pct}%',myAvatar:'Mi avatar de chat',avatarPhoto:'Foto',avatarNote:'Tu avatar se ve en tus chats familiares. Solo tu familia invitada lo ve.',stickers:['🌿 Calma','🤗 Abrazo','✅ Estoy bien','🆘 Ayuda'],chatTypes:['👨‍👩‍👧 Familia','🤝 Amigo/a','🩺 Profesional invitado','🏛️ Fundación / organización','👥 Grupo'],typeQ:'¿Qué tipo de chat es?',myRole:'Soy:',roles:{familia:'Familia',cuidador:'Cuidador/a',amigo:'Amigo/a',especialista:'Profesional invitado',fundacion:'Fundación / organización'},safety:'Solo personas invitadas. Puedes bloquear y denunciar. Los menores no tienen cuenta propia: siempre con un adulto responsable en la conversación. Un profesional invitado no está verificado por OKAPIZO.',attachSetup:'Las fotos, audios y archivos están casi listos en el servidor. Inténtalo un poco más tarde 💛',download:'Descargar',record:'Toca para grabar tu voz',stopRecord:'⏹️ Parar y escuchar',recording:'Grabando… toca parar cuando termines',micNo:'No pude usar el micrófono. Revisa el permiso e inténtalo otra vez 💛',reply:'Responder',replying:'Respondiendo a:',cancel:'Cancelar',searchPh:'🔍 Buscar en esta conversación…',noResults:'No encontré eso en esta conversación 💛',videoCall:'🎥 Videollamada',videoNote:'Se abre en el navegador y pedirá cámara y micrófono. Comparte el enlace solo con tu familia.',shareVideo:'Compartir enlace de videollamada',quickPhrases:['🆘 Necesito ayuda','💛 Estoy bien','📞 Llámame por favor','🏠 Ya llegué a casa','😌 Necesito calma','🙏 Gracias'],locConfirm:'¿Compartir tu ubicación de ahora mismo en este chat familiar? Solo se enviará si tocas Aceptar.',locText:'📍 Mi ubicación ahora: ',locNo:'No pude obtener tu ubicación. Revisa el permiso e inténtalo otra vez 💛',react:'Reaccionar',adult:'Cuenta adulta · servidor europeo · sin avisos con la app cerrada: al abrirla llegan los mensajes.'},
 en:{title:'💬 OKAPIZO Conecta',sub:'Messages that really reach the other phone, only between invited people, in any country.',localT:'🏠 This contact is local',localB:'This thread stays on this phone. To really write to your family use the real chat:',open:'Open real chat',consent:'I am an adult and I agree to create my chat account: my messages and display name are stored on a European server (Frankfurt) and only invited people in each conversation can see them. Do not write medical data or location. I can block, report, leave and delete my account.',priv:'Privacy',terms:'Terms',name:'Your display name',namePh:'E.g.: Darwin',email:'Your email',emailPh:'name@email.com',magic:'Email me the sign-in link',magicSent:'We sent a link to your email 💛 Open it on this phone to sign in.',needConsent:'Tick the acceptance box to continue 💛',needName:'Write your display name 💛',needEmail:'Write a valid email 💛',save:'Save and enter',pending:'You have an invitation waiting: sign in with your email and it will be accepted automatically 💛',newChat:'＋ New chat',accept:'Accept invitation',codePh:'Code OK-…',invite:'Invite my family',inviteReady:'Invitation ready (expires in 7 days, single use). Share it only with that person:',copy:'Copy link',copied:'Link copied 💛',share:'Share',whats:'WhatsApp',mail:'Email',back:'← My chats',send:'Send',msgPh:'Message…',empty:'No messages yet. Write the first one 💛',noChats:'No real chats yet. Create one and invite your family 💛',sent:'Sent',read:'Read',offline:'No connection to the server: nothing was sent. Check your connection and retry.',setup:'The server is created but activation is not finished yet. Try again a little later 💛',err:'Something went wrong. Please try again 💛',signOut:'Sign out of chat',delAccount:'Delete my account and data',delAccountQ:'Delete your chat account and your messages from the server? This cannot be undone.',leave:'Leave this conversation',delForMe:'Delete from my view',block:'Block',report:'Report',reportQ:'Report this person? The OKAPIZO Family will review it.',done:'Done 💛',loading:'Connecting with your family…',members:'In this conversation',you:'You',family:'Family chat',delMsg:'Delete my message',close:'Close',discover:'💬 OKAPIZO Conecta',discoverSub:'Family, friends and invited professionals',choose:'Who do you want to invite?',find:'📇 Find in my contacts',inviteWhats:'💬 Invite by WhatsApp',inviteMail:'✉️ Invite by email',copyInvite:'🔗 Copy invitation',contactsHelp:'Only your phone contact picker opens, with your permission. The chosen contact is not uploaded or saved.',contactsNo:'This phone or browser cannot find contacts here. No problem: tap “Invite by WhatsApp” and choose the person in WhatsApp, or use email/copy.',contactPicked:'Contact chosen: {name}. Your invitation is ready to send 💛',inviteText:'Hello{name} 💛 I invite you to talk with me in the OKAPIZO Conecta. Open this link, sign in with your email and accept the invitation: {link}',emptyTitle:'You do not have family chats yet',emptyExample:'Example: “Hello Mum, I am here 💛”',pendingExplain:'You have been invited to a family chat. When you sign in with your email, the invitation will be accepted and you can write with that person. Only invited people will see the messages.',hideGuide:'Close guide',showGuide:'💛 See the easy guide',attach:'Add photo, video or file',camera:'📷 Camera',gallery:'🖼️ Photos',video:'🎥 Video',file:'📄 File',voiceNote:'🎙️ Voice note',quick:'🧩 Quick phrase',location:'📍 Share my location now',attachLimit:'Photos, videos, audio and files up to 10 MB.',tooBig:'That file is over 10 MB. Please choose a smaller one 💛',badType:'That file type cannot be sent here. Try a photo, video, audio, PDF or document 💛',ready:'Ready to send',remove:'Remove',sending:'Sending… {pct}%',myAvatar:'My chat avatar',avatarPhoto:'Photo',avatarNote:'Your avatar shows in your family chats. Only invited family sees it.',stickers:['🌿 Calm','🤗 Hug','✅ I am fine','🆘 Help'],chatTypes:['👨‍👩‍👧 Family','🤝 Friend','🩺 Invited professional','🏛️ Foundation / organisation','👥 Group'],typeQ:'What kind of chat is it?',myRole:'I am:',roles:{familia:'Family',cuidador:'Caregiver',amigo:'Friend',especialista:'Invited professional',fundacion:'Foundation / organisation'},safety:'Invited people only. You can block and report. Minors have no account of their own: always with a responsible adult in the conversation. An invited professional is not verified by OKAPIZO.',attachSetup:'Photos, audio and files are almost ready on the server. Please try a little later 💛',download:'Download',record:'Tap to record your voice',stopRecord:'⏹️ Stop and listen',recording:'Recording… tap stop when you finish',micNo:'I could not use the microphone. Check permission and try again 💛',reply:'Reply',replying:'Replying to:',cancel:'Cancel',searchPh:'🔍 Search this conversation…',noResults:'I did not find that in this conversation 💛',videoCall:'🎥 Video call',videoNote:'It opens in the browser and will ask for camera and microphone. Share the link only with your family.',shareVideo:'Share video call link',quickPhrases:['🆘 I need help','💛 I am fine','📞 Please call me','🏠 I am home now','😌 I need calm','🙏 Thank you'],locConfirm:'Share your location right now in this family chat? It will only be sent if you tap OK.',locText:'📍 My location now: ',locNo:'I could not get your location. Check permission and try again 💛',react:'React',adult:'Adult account · European server · no alerts while the app is closed: messages arrive when you open it.'},
 pt:{title:'💬 OKAPIZO Conecta',sub:'Mensagens que chegam mesmo ao outro telemóvel, só entre pessoas convidadas, em qualquer país.',localT:'🏠 Este contacto é local',localB:'Esta conversa fica neste telemóvel. Para escrever de verdade à tua família usa o chat real:',open:'Abrir chat real',consent:'Sou uma pessoa adulta e aceito criar a minha conta de chat: as minhas mensagens e o meu nome visível ficam num servidor europeu (Frankfurt) e só as pessoas convidadas de cada conversa as veem. Não escrevas dados médicos nem localização. Posso bloquear, denunciar, sair e apagar a minha conta.',priv:'Privacidade',terms:'Termos',name:'O teu nome visível',namePh:'Ex.: Darwin',email:'O teu e-mail',emailPh:'nome@email.com',magic:'Enviar-me o link de entrada',magicSent:'Enviámos um link para o teu e-mail 💛 Abre-o neste telemóvel para entrar.',needConsent:'Marca a caixa de aceitação para continuar 💛',needName:'Escreve o teu nome visível 💛',needEmail:'Escreve um e-mail válido 💛',save:'Guardar e entrar',pending:'Tens um convite à espera: entra com o teu e-mail e será aceite sozinho 💛',newChat:'＋ Novo chat',accept:'Aceitar convite',codePh:'Código OK-…',invite:'Convidar a minha família',inviteReady:'Convite pronto (caduca em 7 dias, um só uso). Partilha-o só com essa pessoa:',copy:'Copiar link',copied:'Link copiado 💛',share:'Partilhar',whats:'WhatsApp',mail:'E-mail',back:'← Os meus chats',send:'Enviar',msgPh:'Mensagem…',empty:'Ainda não há mensagens. Escreve a primeira 💛',noChats:'Ainda não tens chats reais. Cria um e convida a tua família 💛',sent:'Enviado',read:'Lido',offline:'Sem ligação ao servidor: nada foi enviado. Verifica a internet e tenta outra vez.',setup:'O servidor está criado, mas falta terminar de o ativar. Tenta um pouco mais tarde 💛',err:'Algo correu mal. Tenta outra vez 💛',signOut:'Sair do chat',delAccount:'Apagar a minha conta e os meus dados',delAccountQ:'Apagar a tua conta de chat e as tuas mensagens do servidor? Não dá para desfazer.',leave:'Sair desta conversa',delForMe:'Apagar da minha vista',block:'Bloquear',report:'Denunciar',reportQ:'Denunciar esta pessoa? A Família OKAPIZO vai rever.',done:'Feito 💛',loading:'A ligar à tua família…',members:'Nesta conversa',you:'Tu',family:'Chat familiar',delMsg:'Apagar a minha mensagem',close:'Fechar',discover:'💬 OKAPIZO Conecta',discoverSub:'Família, amigos e profissionais convidados',choose:'Quem queres convidar?',find:'📇 Procurar nos meus contactos',inviteWhats:'💬 Convidar por WhatsApp',inviteMail:'✉️ Convidar por e-mail',copyInvite:'🔗 Copiar convite',contactsHelp:'Só se abre o seletor de contactos do teu telemóvel, com a tua permissão. O contacto escolhido não é enviado nem guardado.',contactsNo:'Este telemóvel ou navegador não deixa procurar contactos aqui. Sem problema: toca em «Convidar por WhatsApp» e escolhe a pessoa no WhatsApp, ou usa e-mail/copiar.',contactPicked:'Contacto escolhido: {name}. O teu convite está pronto para enviar 💛',inviteText:'Olá{name} 💛 Convido-te a falar comigo no OKAPIZO Conecta. Abre este link, entra com o teu e-mail e aceita o convite: {link}',emptyTitle:'Ainda não tens chats com a tua família',emptyExample:'Exemplo: «Olá mãe, já estou aqui 💛»',pendingExplain:'Foste convidado para um chat familiar. Ao entrar com o teu e-mail, o convite será aceite e poderás escrever com essa pessoa. Só as pessoas convidadas verão as mensagens.',hideGuide:'Fechar guia',showGuide:'💛 Ver o guia fácil',attach:'Adicionar foto, vídeo ou ficheiro',camera:'📷 Câmara',gallery:'🖼️ Fotos',video:'🎥 Vídeo',file:'📄 Ficheiro',voiceNote:'🎙️ Nota de voz',quick:'🧩 Frase rápida',location:'📍 Partilhar a minha localização agora',attachLimit:'Fotos, vídeos, áudios e ficheiros até 10 MB.',tooBig:'Esse ficheiro tem mais de 10 MB. Escolhe um mais pequeno, por favor 💛',badType:'Esse tipo de ficheiro não pode ser enviado aqui. Tenta uma foto, vídeo, áudio, PDF ou documento 💛',ready:'Pronto para enviar',remove:'Remover',sending:'A enviar… {pct}%',myAvatar:'O meu avatar de chat',avatarPhoto:'Foto',avatarNote:'O teu avatar aparece nos teus chats familiares. Só a família convidada o vê.',stickers:['🌿 Calma','🤗 Abraço','✅ Estou bem','🆘 Ajuda'],chatTypes:['👨‍👩‍👧 Família','🤝 Amigo/a','🩺 Profissional convidado','🏛️ Fundação / organização','👥 Grupo'],typeQ:'Que tipo de chat é?',myRole:'Sou:',roles:{familia:'Família',cuidador:'Cuidador/a',amigo:'Amigo/a',especialista:'Profissional convidado',fundacion:'Fundação / organização'},safety:'Só pessoas convidadas. Podes bloquear e denunciar. Menores não têm conta própria: sempre com um adulto responsável na conversa. Um profissional convidado não está verificado pelo OKAPIZO.',attachSetup:'As fotos, áudios e ficheiros estão quase prontos no servidor. Tenta um pouco mais tarde 💛',download:'Descarregar',record:'Toca para gravar a tua voz',stopRecord:'⏹️ Parar e ouvir',recording:'A gravar… toca parar quando terminares',micNo:'Não consegui usar o microfone. Verifica a permissão e tenta outra vez 💛',reply:'Responder',replying:'A responder a:',cancel:'Cancelar',searchPh:'🔍 Procurar nesta conversa…',noResults:'Não encontrei isso nesta conversa 💛',videoCall:'🎥 Videochamada',videoNote:'Abre no navegador e pedirá câmara e microfone. Partilha o link só com a tua família.',shareVideo:'Partilhar link da videochamada',quickPhrases:['🆘 Preciso de ajuda','💛 Estou bem','📞 Liga-me por favor','🏠 Já cheguei a casa','😌 Preciso de calma','🙏 Obrigado'],locConfirm:'Partilhar a tua localização agora neste chat familiar? Só será enviada se tocares OK.',locText:'📍 A minha localização agora: ',locNo:'Não consegui obter a tua localização. Verifica a permissão e tenta outra vez 💛',react:'Reagir',adult:'Conta adulta · servidor europeu · sem avisos com a app fechada: ao abri-la chegam as mensagens.'},
 fr:{title:'💬 OKAPIZO Conecta',sub:'Des messages qui arrivent vraiment sur l’autre téléphone, seulement entre personnes invitées, dans tous les pays.',localT:'🏠 Ce contact est local',localB:'Ce fil reste sur ce téléphone. Pour écrire vraiment à ta famille, utilise le vrai chat :',open:'Ouvrir le vrai chat',consent:'Je suis une personne adulte et j’accepte de créer mon compte de chat : mes messages et mon nom visible sont gardés sur un serveur européen (Francfort) et seules les personnes invitées de chaque conversation les voient. N’écris ni données médicales ni localisation. Je peux bloquer, signaler, quitter et supprimer mon compte.',priv:'Confidentialité',terms:'Conditions',name:'Ton nom visible',namePh:'Ex. : Darwin',email:'Ton e-mail',emailPh:'nom@email.com',magic:'M’envoyer le lien d’entrée',magicSent:'Nous t’avons envoyé un lien par e-mail 💛 Ouvre-le sur ce téléphone pour entrer.',needConsent:'Coche la case d’acceptation pour continuer 💛',needName:'Écris ton nom visible 💛',needEmail:'Écris un e-mail valide 💛',save:'Enregistrer et entrer',pending:'Une invitation t’attend : entre avec ton e-mail et elle sera acceptée toute seule 💛',newChat:'＋ Nouveau chat',accept:'Accepter l’invitation',codePh:'Code OK-…',invite:'Inviter ma famille',inviteReady:'Invitation prête (expire dans 7 jours, un seul usage). Partage-la seulement avec cette personne :',copy:'Copier le lien',copied:'Lien copié 💛',share:'Partager',whats:'WhatsApp',mail:'E-mail',back:'← Mes chats',send:'Envoyer',msgPh:'Message…',empty:'Pas encore de messages. Écris le premier 💛',noChats:'Pas encore de vrais chats. Crée-en un et invite ta famille 💛',sent:'Envoyé',read:'Lu',offline:'Pas de connexion au serveur : rien n’a été envoyé. Vérifie internet et réessaie.',setup:'Le serveur est créé, mais l’activation n’est pas terminée. Réessaie un peu plus tard 💛',err:'Quelque chose n’a pas marché. Réessaie 💛',signOut:'Se déconnecter du chat',delAccount:'Supprimer mon compte et mes données',delAccountQ:'Supprimer ton compte de chat et tes messages du serveur ? C’est irréversible.',leave:'Quitter cette conversation',delForMe:'Supprimer de ma vue',block:'Bloquer',report:'Signaler',reportQ:'Signaler cette personne ? La Famille OKAPIZO examinera.',done:'Fait 💛',loading:'Connexion à ta famille…',members:'Dans cette conversation',you:'Toi',family:'Chat familial',delMsg:'Supprimer mon message',close:'Fermer',discover:'💬 OKAPIZO Conecta',discoverSub:'Famille, amis et professionnels invités',choose:'Qui veux-tu inviter ?',find:'📇 Chercher dans mes contacts',inviteWhats:'💬 Inviter par WhatsApp',inviteMail:'✉️ Inviter par e-mail',copyInvite:'🔗 Copier l’invitation',contactsHelp:'Seul le sélecteur de contacts de ton téléphone s’ouvre, avec ton autorisation. Le contact choisi n’est ni envoyé ni gardé.',contactsNo:'Ce téléphone ou navigateur ne peut pas chercher de contacts ici. Pas de souci : touche « Inviter par WhatsApp » et choisis la personne dans WhatsApp, ou utilise e-mail/copier.',contactPicked:'Contact choisi : {name}. Ton invitation est prête à envoyer 💛',inviteText:'Bonjour{name} 💛 Je t’invite à parler avec moi dans le OKAPIZO Conecta. Ouvre ce lien, entre avec ton e-mail et accepte l’invitation : {link}',emptyTitle:'Tu n’as pas encore de chats avec ta famille',emptyExample:'Exemple : « Bonjour maman, je suis là 💛 »',pendingExplain:'Tu as été invité à un chat familial. En entrant avec ton e-mail, l’invitation sera acceptée et tu pourras écrire avec cette personne. Seules les personnes invitées verront les messages.',hideGuide:'Fermer le guide',showGuide:'💛 Voir le guide facile',attach:'Ajouter photo, vidéo ou fichier',camera:'📷 Appareil photo',gallery:'🖼️ Photos',video:'🎥 Vidéo',file:'📄 Fichier',voiceNote:'🎙️ Note vocale',quick:'🧩 Phrase rapide',location:'📍 Partager ma position maintenant',attachLimit:'Photos, vidéos, audios et fichiers jusqu’à 10 Mo.',tooBig:'Ce fichier dépasse 10 Mo. Choisis-en un plus petit, s’il te plaît 💛',badType:'Ce type de fichier ne peut pas être envoyé ici. Essaie une photo, une vidéo, un audio, un PDF ou un document 💛',ready:'Prêt à envoyer',remove:'Retirer',sending:'Envoi… {pct} %',myAvatar:'Mon avatar de chat',avatarPhoto:'Photo',avatarNote:'Ton avatar apparaît dans tes chats familiaux. Seule la famille invitée le voit.',stickers:['🌿 Calme','🤗 Câlin','✅ Je vais bien','🆘 Aide'],chatTypes:['👨‍👩‍👧 Famille','🤝 Ami/e','🩺 Professionnel invité','🏛️ Fondation / organisation','👥 Groupe'],typeQ:'Quel type de chat ?',myRole:'Je suis :',roles:{familia:'Famille',cuidador:'Aidant/e',amigo:'Ami/e',especialista:'Professionnel invité',fundacion:'Fondation / organisation'},safety:'Personnes invitées seulement. Tu peux bloquer et signaler. Les mineurs n’ont pas de compte propre : toujours avec un adulte responsable dans la conversation. Un professionnel invité n’est pas vérifié par OKAPIZO.',attachSetup:'Les photos, audios et fichiers sont presque prêts sur le serveur. Réessaie un peu plus tard 💛',download:'Télécharger',record:'Touche pour enregistrer ta voix',stopRecord:'⏹️ Arrêter et écouter',recording:'Enregistrement… touche arrêter quand tu as fini',micNo:'Je n’ai pas pu utiliser le micro. Vérifie l’autorisation et réessaie 💛',reply:'Répondre',replying:'Réponse à :',cancel:'Annuler',searchPh:'🔍 Chercher dans cette conversation…',noResults:'Je n’ai pas trouvé cela dans cette conversation 💛',videoCall:'🎥 Visio',videoNote:'Elle s’ouvre dans le navigateur et demandera caméra et micro. Partage le lien seulement avec ta famille.',shareVideo:'Partager le lien visio',quickPhrases:['🆘 J’ai besoin d’aide','💛 Je vais bien','📞 Appelle-moi s’il te plaît','🏠 Je suis rentré à la maison','😌 J’ai besoin de calme','🙏 Merci'],locConfirm:'Partager ta position maintenant dans ce chat familial ? Elle ne sera envoyée que si tu touches OK.',locText:'📍 Ma position maintenant : ',locNo:'Je n’ai pas pu obtenir ta position. Vérifie l’autorisation et réessaie 💛',react:'Réagir',adult:'Compte adulte · serveur européen · pas de pièces jointes dans le pilote · pas d’alertes app fermée : les messages arrivent à l’ouverture.'},
@@ -10479,7 +10485,7 @@ function rcSessionHint(){try{if(localStorage.getItem('okapizo:chatreal-session')
 function rcSetSessionHint(on){try{if(on)localStorage.setItem('okapizo:chatreal-session','1');else localStorage.removeItem('okapizo:chatreal-session');}catch(e){}}
 function rcSetConsent(){try{localStorage.setItem('okapizo:chatreal-consent','1');}catch(e){}}
 function rcErrText(e){const m=String((e&&e.message)||e||'');if(/offline|Failed to fetch|NetworkError/i.test(m))return rct().offline;if(/bucket|attachment_|storage|reactions|reply_to|kind.*check/i.test(m))return rct().attachSetup;if(/relation|does not exist|PGRST205|42P01|schema cache/i.test(m))return rct().setup;return rct().err;}
-async function rcClient(){if(RC.client)return RC.client;const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');RC.client=m.createClient(window.OKAPIZO_CHAT_REAL_CONFIG.supabaseUrl,window.OKAPIZO_CHAT_REAL_CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return RC.client;}
+async function rcClient(){if(RC.client)return RC.client;if(RC.clientP)return RC.clientP;RC.clientP=(async()=>{const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');RC.client=m.createClient(window.OKAPIZO_CHAT_REAL_CONFIG.supabaseUrl,window.OKAPIZO_CHAT_REAL_CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});return RC.client;})();try{return await RC.clientP;}catch(e){RC.clientP=null;throw e;}}
 function rcMust(r){if(r.error)throw new Error(r.error.message);return r.data;}
 async function rcLoad(){
   RC.busy=true;RC.err='';rcRender();
@@ -10489,7 +10495,7 @@ async function rcLoad(){
     if(!sess&&rcSessionHint()){try{const rr=await c.auth.refreshSession();sess=(rr.data&&rr.data.session)||null;}catch(e){}}
     RC.user=(sess&&sess.user)||null;
     if(!RC.user){try{const u=await c.auth.getUser();RC.user=(u.data&&u.data.user)||null;}catch(e){}}
-    RC.profile=null;RC.convs=[];RC.members={};
+    if(!RC.user){RC.profile=null;RC.convs=[];RC.members={};} /* v250 fallo red no borra contactos */
     if(RC.user){
       rcSetSessionHint(true);
       const pr=await c.from('profiles').select('*').eq('id',RC.user.id).maybeSingle();RC.profile=rcMust(pr);
@@ -10527,9 +10533,9 @@ async function rcOpenThread(id,skipRender){
   if(!skipRender)rcRender();
   try{
     const c=await rcClient();
-    RC.msgs=rcMust(await c.from('messages').select('*').eq('conversation_id',id).is('deleted_at',null).order('created_at',{ascending:true}).limit(200))||[];
+    RC.msgs=(rcMust(await c.from('messages').select('*').eq('conversation_id',id).is('deleted_at',null).order('created_at',{ascending:false}).limit(200))||[]).reverse();
     if(RC.unsub)RC.unsub();
-    const ch=c.channel('conv-'+id).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},async()=>{try{RC.msgs=rcMust(await c.from('messages').select('*').eq('conversation_id',id).is('deleted_at',null).order('created_at',{ascending:true}).limit(200))||[];await c.rpc('mark_read',{conv:id});rcRender(true);}catch(e){}}).subscribe();
+    const ch=c.channel('conv-'+id).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},async()=>{try{RC.msgs=(rcMust(await c.from('messages').select('*').eq('conversation_id',id).is('deleted_at',null).order('created_at',{ascending:false}).limit(200))||[]).reverse();await c.rpc('mark_read',{conv:id});rcRender(true);}catch(e){}}).subscribe();
     RC.unsub=()=>c.removeChannel(ch);
     await c.rpc('mark_read',{conv:id});
   }catch(e){RC.err=rcErrText(e);}
@@ -10658,7 +10664,7 @@ function rcEmoHTML(){
   const emos=['😊','😂','❤️','💛','👍','👏','🙏','🤗','😴','😢','😮','🎉','🌿','⭐'];
   const stickIcons=['leaf','heart','check','sos'];
   const sticks=t.stickers.map((x,i)=>({v:x,label:rcPlain(x),icon:stickIcons[i]||'heart',c:i+1}));
-  sticks.push({v:'🆘 SOS',label:'SOS',icon:'sos',c:5});
+  /* v250 sin SOS duplicado */
   return '<div class="rc-emo" role="group" aria-label="'+esc(t.react)+'"><div class="rc-emo-handle" aria-hidden="true"></div><div class="rc-emo-grid">'
     +emos.map(e=>'<button type="button" data-rcemo="'+e+'" aria-label="'+e+'">'+e+'</button>').join('')+'</div>'
     +'<div class="rc-stickers">'+sticks.map(x=>'<button type="button" data-rcemo="'+esc(x.v)+'"><span class="rc-stick-ic c'+x.c+'">'+rcIcon(x.icon)+'</span>'+esc(x.label)+'</button>').join('')+'</div></div>';
@@ -10911,7 +10917,7 @@ function rcCallState(){if(!RC.call)RC.call={pc:null,stream:null,convId:null,call
 function rcCallChan(convId){
   if(!RC.callChans)RC.callChans={};
   const cached=RC.callChans[convId];
-  if(cached&&cached.ch&&cached.ch.state!=='errored'&&cached.ch.state!=='closed')return cached.ready;
+  if(cached&&cached.ch)return cached.ready; /* v250 Phoenix re-une solo */
   if(cached&&!cached.ch&&cached.ready)return cached.ready;
   const entry={ch:null,ready:null};RC.callChans[convId]=entry;
   entry.ready=(async()=>{
@@ -10939,6 +10945,7 @@ function rcCallChan(convId){
     if(!ch&&RC.callChans[convId]===entry)delete RC.callChans[convId];
     return ch;
   })();
+  entry.ready.catch(()=>{if(RC.callChans[convId]===entry)delete RC.callChans[convId];});
   return entry.ready;
 }
 async function rcCallSend(convId,payload){
@@ -10948,6 +10955,8 @@ async function rcCallSend(convId,payload){
     return r==='ok'||r===undefined;
   }catch(e){return false;}
 }
+async function rcBootListen(){try{if(!rcSessionHint())return;const c=await rcClient();const sr=await c.auth.getSession();RC.user=(sr.data&&sr.data.session&&sr.data.session.user)||RC.user;if(!RC.user)return;const pr=await c.from('profiles').select('*').eq('id',RC.user.id).maybeSingle();if(pr.data)RC.profile=pr.data;if(!RC.convs||!RC.convs.length){const cv=await c.from('conversations').select('*');if(cv.data)RC.convs=cv.data;}rcCallListenAll();}catch(e){}}
+try{setTimeout(rcBootListen,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rcBootListen();});}catch(e){}
 function rcCallListenAll(){
   if(!RC.user||!RC.profile)return;
   (RC.convs||[]).forEach(conv=>{if(rcOthers(conv).length<=1)rcCallChan(conv.id);});
@@ -11094,7 +11103,9 @@ async function rcCallRestartIce(call){
 function rcCallIceFailed(call){
   const ct=rccall();
   if(call.state==='ended'||call.state==='idle')return;
-  if((call.restarts||0)<1){
+  if(call.restartingUntil&&Date.now()<call.restartingUntil)return; /* v250 doble failed no mata reinicio */
+  call.restartingUntil=Date.now()+15000;
+  if((call.restarts||0)<3){
     rcCallSetStatus(ct.connecting);
     if(call.role==='caller'){rcCallRestartIce(call);return;}
     /* Quien aceptó pide al que llama que reinicie ICE; espera con
@@ -11168,7 +11179,7 @@ async function rcOpenCall(video){
     if(!ok){rcCallShowErr(ct.sigErr,true);return;}
     call.acked=false;
     if(call.ringTimer)clearInterval(call.ringTimer);
-    call.ringTimer=setInterval(()=>{if(call.state==='calling'&&!call.acked)rcCallSend(convId,offerPayload);else if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}},3000);
+    call.ringTimer=setInterval(()=>{if(call.state==='calling'&&!call.acked){rcCallSend(convId,offerPayload);call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:call.callId,candidate:cand}));}else if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}},3000);
   }catch(e){rcCallShowErr(ct.connErr,true);return;}
   rcCallSetStatus(ct.calling);
   call.timer=setTimeout(()=>{if(call.state==='calling'){rcCallSend(convId,{type:'cancel',callId:call.callId});rcCallShowErr(ct.noAnswer);}},45000);
@@ -11287,13 +11298,12 @@ async function rcCallSignal(convId,p){
       call.timer=setTimeout(()=>{if(call.state==='calling'){rcCallSend(convId,{type:'cancel',callId:call.callId});rcCallShowErr(ct.noAnswer);}},60000);}}
   else if(p.type==='answer'&&call.pc){call.acked=true;if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
     if(call.timer){clearTimeout(call.timer);call.timer=null;}
-    rcCallSend(convId,{type:'answer-ack',callId:call.callId});
-    if(call.pc.remoteDescription&&call.pc.signalingState==='stable'){/* respuesta reenviada: ya aplicada */}
-    else{try{await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);if(call.state!=='connected')call.state='connecting';rcCallSetStatus(call.state==='connected'?ct.inCall:ct.connecting);}catch(e){}}
+    if(call.pc.remoteDescription&&call.pc.signalingState==='stable'){rcCallSend(convId,{type:'answer-ack',callId:call.callId});}
+    else{try{await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);rcCallSend(convId,{type:'answer-ack',callId:call.callId});call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:call.callId,candidate:cand}));if(call.state!=='connected')call.state='connecting';rcCallSetStatus(call.state==='connected'?ct.inCall:ct.connecting);}catch(e){}}
   }else if(p.type==='answer-ack'){
     if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;}
   }else if(p.type==='restart-request'){
-    if(call.role==='caller'&&(call.state==='connecting'||call.state==='connected')&&(call.restarts||0)<1)rcCallRestartIce(call);
+    if(call.role==='caller'&&(call.state==='connecting'||call.state==='connected')&&(call.restarts||0)<3)rcCallRestartIce(call);
   }else if(p.type==='ice'&&p.candidate){
     const key=p.candidate.candidate||JSON.stringify(p.candidate);
     if(call.remoteIceSeen[key])return;
@@ -11497,17 +11507,17 @@ function rcRender(keepScroll){
   }
   rcBind();
 }
-async function rcSendBody(body){
+async function rcSendBody(body,pure){
   const t=rct();body=String(body||'').trim().slice(0,1000);
   if(!body&&!RC.attach)return false;
   if(!navigator.onLine){RC.err=t.offline;rcRender(true);return false;}
   try{
     const c=await rcClient();let att=null;
-    if(RC.attach){att=await rcUploadAttach(RC.attach);}
+    if(RC.attach&&!pure){att=await rcUploadAttach(RC.attach);}
     const row={conversation_id:RC.current,sender_id:RC.user.id,body:body||null,client_id:Date.now()+'-'+Math.random().toString(36).slice(2)};
     if(att){row.kind=att.kind;row.attachment_path=att.path;row.attachment_name=att.name;row.attachment_mime=att.mime;row.attachment_size=att.size;}
     else row.kind='text';
-    if(RC.replyTo)row.reply_to=RC.replyTo.id;
+    if(RC.replyTo&&!pure)row.reply_to=RC.replyTo.id;
     let msg;
     try{msg=rcMust(await c.from('messages').insert(row).select().single());}
     catch(e){
@@ -11515,8 +11525,7 @@ async function rcSendBody(body){
       delete row.kind;msg=rcMust(await c.from('messages').insert(row).select().single());
     }
     if(!RC.msgs.some(x=>x.id===msg.id))RC.msgs.push(msg);
-    if(RC.attach&&RC.attach.url)URL.revokeObjectURL(RC.attach.url);
-    RC.attach=null;RC.replyTo=null;RC.attachOpen=false;RC.quickOpen=false;RC.err='';RC.uploadPct=null;
+    if(!pure){if(RC.attach&&RC.attach.url)URL.revokeObjectURL(RC.attach.url);RC.attach=null;RC.replyTo=null;}RC.attachOpen=false;RC.quickOpen=false;RC.err='';RC.uploadPct=null;
     rcSignAttachments();rcRender(true);return true;
   }catch(e){RC.err=rcErrText(e);RC.uploadPct=null;rcRender(true);return false;}
 }
@@ -11637,7 +11646,7 @@ function rcBind(){
   document.querySelectorAll('[data-rcreport]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm(t.reportQ))return;try{const c=await rcClient();rcMust(await c.from('reports').insert({reporter_id:RC.user.id,reported_user_id:b.dataset.rcreport,conversation_id:RC.current,reason:'report'}));RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   on('rcPlus',()=>{RC.attachOpen=!RC.attachOpen;RC.emoOpen=false;rcRender(true);});
   on('rcEmo',()=>{RC.emoOpen=!RC.emoOpen;RC.attachOpen=false;rcRender(true);});
-  document.querySelectorAll('[data-rcemo]').forEach(b=>b.addEventListener('click',async()=>{RC.emoOpen=false;await rcSendBody(b.dataset.rcemo);}));
+  document.querySelectorAll('[data-rcemo]').forEach(b=>b.addEventListener('click',async()=>{if(RC.sending)return;RC.sending=true;RC.emoOpen=false;rcRender(true);try{await rcSendBody(b.dataset.rcemo,true);}finally{RC.sending=false;}}));
   document.querySelectorAll('[data-rcattach]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.rcattach;
     if(k==='voice'){rcToggleVoiceNote();return;}
     if(k==='quick'){RC.quickOpen=!RC.quickOpen;rcRender(true);return;}
@@ -11700,7 +11709,7 @@ function chatLocalBannerHTML(contact){
     +'<div class="chat-opt-grid" style="margin-top:8px"><button type="button" id="chatRealOpenBtn">💬 '+esc(t.open)+'</button>'
     +'<button type="button" id="chatLocalVideoBtn">🎥 '+esc((CHAT_REAL_T[L()]||CHAT_REAL_T.es).v)+'</button></div></div>';
 }
-try{if(RC.pending||/access_token=/.test(location.hash))setTimeout(()=>openRealChat(),600);}catch(e){}
+try{try{const u=new URL(location.href);if(u.searchParams.has('chatreal')){u.searchParams.delete('chatreal');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}if(RC.pending||/access_token=/.test(location.hash))setTimeout(()=>openRealChat(),600);}catch(e){}
 
 
 function chatShotT(){const m={es:{btn:'📸 Guardar captura del chat',saved:'Captura guardada 💛',empty:'Escribe algo primero y luego guarda la captura 💛'},en:{btn:'📸 Save chat screenshot',saved:'Screenshot saved 💛',empty:'Write something first, then save the screenshot 💛'},pt:{btn:'📸 Guardar captura do chat',saved:'Captura guardada 💛',empty:'Escreve algo primeiro e depois guarda a captura 💛'},fr:{btn:'📸 Enregistrer la capture du chat',saved:'Capture enregistrée 💛',empty:'Écris d’abord quelque chose, puis enregistre la capture 💛'},it:{btn:'📸 Salva screenshot della chat',saved:'Screenshot salvato 💛',empty:'Scrivi prima qualcosa, poi salva lo screenshot 💛'}};return m[L()]||m.es;}
@@ -12481,10 +12490,7 @@ function speakDynamic(text,explicit){
   const fallback=()=>{
     /* v227: Escuchar explicito (plan/receta) lee SU texto siempre:
        si no hay voz calida, voz del telefono, nunca un clip generico. */
-    if(explicit&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
-      try{ stopAudio(); const u=new SpeechSynthesisUtterance(clean.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' '));
-        u.lang={es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'}[L()]||'es-ES'; u.rate=1; speechSynthesis.speak(u); return; }catch(e){}
-    }
+    /* v250: nunca TTS crudo robotico; clip grabado */
     speakClip('saludo',0,clean);
   };
   if(!speakWarmText(clean, okapizoVoice(), null, fallback)) fallback();
@@ -12914,7 +12920,6 @@ function pageInicio(){
     /* v231: la historia vive en su propia fila, centrada y completa
        dentro de pantalla; nunca en la columna del saludo. */
     + '<div class="okstory-row">'+okapiQueHTML()+'</div>'
-    + homePhraseHTML()
     /* v229: SOS, Mi voz y Calma juntos al principio, los tres grandes.
        Mi voz es herramienta fundamental de ayuda: en el centro, con
        la misma presencia que SOS y Calma, sin colores de alarma. */
@@ -12923,12 +12928,13 @@ function pageInicio(){
     + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.6 4 10.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.2c0 5.4-8 10.3-8 10.3z"/></svg></span>'
     + '<b>SOS</b><small>'+esc({es:'Ayuda ahora',en:'Help now',pt:'Ajuda agora',fr:'Aide maintenant',it:'Aiuto ora'}[L()]||'Ayuda ahora')+'</small></button>'
     + '<button type="button" class="home-mivoz" data-go="mivoz" aria-label="'+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'">'
-    + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10v3M12 8.5v6M15.5 10v3"/></svg></span>'
+    + (peoplePhotoURLs.yo?'<img class="ha-photo" src="'+esc(peoplePhotoURLs.yo)+'" alt="">':'<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10v3M12 8.5v6M15.5 10v3"/></svg></span>')
     + '<b>'+esc((MIVOZ_T[L()]||MIVOZ_T.es).name)+'</b><small>'+esc({es:'Toca y habla',en:'Tap and speak',pt:'Toca e fala',fr:'Touche et parle',it:'Tocca e parla'}[L()]||'Toca y habla')+'</small></button>'
     + '<button type="button" class="home-calma" data-go="calma" aria-label="'+esc(t('calmNow').replace(/^\S+\s/,''))+'">'
     + '<span class="ha-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 10 5.5 19 4.5c.8 8.5-4 14-11.5 14.5"/><path d="M5 19c2.5-5 6-8.5 10.5-10.5"/></svg></span>'
     + '<b>'+esc({es:'Calma',en:'Calm',pt:'Calma',fr:'Calme',it:'Calma'}[L()]||'Calma')+'</b><small>'+esc({es:'Respira tranquilo',en:'Breathe easy',pt:'Respira tranquilo',fr:'Respire doucement',it:'Respira piano'}[L()]||'Respira tranquilo')+'</small></button>'
     + '</div>'
+    + homePhraseHTML()
     + '<div class="home-clean-doors">'
     + asstStripHTML()
     + chatRealEntryHTML('realChatHomeEntry')

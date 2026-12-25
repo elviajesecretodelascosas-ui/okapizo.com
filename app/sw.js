@@ -4,8 +4,8 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v249';
-const PACK_CACHE = 'okapizo-offline-pack-v1';
+const CACHE = 'okapizo-app-v250';
+const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './okapizo-avatar-superheroe.webp', './okapizo-avatar-cara.webp',
@@ -28,7 +28,7 @@ for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
   }
 }
 for (const who of ['nina', 'nino']) {
-  for (let i = 1; i <= 38; i++) ASSETS.push('./audio/es/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
+  for (let i = 1; i <= 40; i++) ASSETS.push('./audio/es/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
 }
 for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' + who + '-no.mp3');
 for (const who of ['madre', 'padre']) {
@@ -40,7 +40,7 @@ for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' 
 /* Todas las voces de un idioma + audiolibros (madre, padre, nina y nino). */
 function packAssets(lang) {
   const list = [];
-  const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 30, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 };
+  const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 40, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 };
   for (const who of ['madre', 'padre']) {
     for (const cat of Object.keys(cats)) {
       for (let i = 1; i <= cats[cat]; i++) {
@@ -49,9 +49,10 @@ function packAssets(lang) {
     }
   }
   for (const who of ['nina', 'nino']) {
-    for (let i = 1; i <= 38; i++) list.push('./audio/' + lang + '/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
+    for (let i = 1; i <= 40; i++) list.push('./audio/' + lang + '/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
     list.push('./audio/' + lang + '/' + who + '-saludo-01.mp3');
   }
+  for (const who of ['madre','padre']) for (const k of ['ahora-casa','ahora-clase','ahora-comedor','ahora-llegar','ahora-mochila','ahora-patio','ahora-recoger','despues-casa','despues-clase','despues-comedor','despues-llegar','despues-mochila','despues-patio','despues-recoger','hecho-casa','hecho-clase','hecho-comedor','hecho-llegar','hecho-mochila','hecho-patio','hecho-recoger','primero-casa','primero-clase','primero-comedor','primero-llegar','primero-mochila','primero-patio','primero-recoger','quiero-auxiliar','quiero-comedor','quiero-logopeda','quiero-patio','quiero-profesor','quiero-profesora','siento-0','siento-1','siento-2','siento-3','faltan-0','faltan-1','faltan-2','faltan-3','faltan-4','faltan-5','faltan-6','faltan-7','faltan-8','faltan-9']) list.push('./audio/'+lang+'/'+who+'-cole-'+k+'.mp3');
   const book = { es: '../okapizo-audio-comercial-final-emocionante.mp3', en: '../okapizo-audiolibro-completo-en.mp3', pt: '../okapizo-audiolibro-completo-pt.mp3', fr: '../okapizo-audiolibro-completo-fr.mp3', it: '../okapizo-audiolibro-completo-it.mp3' };
   if (book[lang]) list.push(book[lang]);
   list.push('./audiolibro-padre-' + lang + '.mp3');
@@ -65,16 +66,17 @@ function packAssets(lang) {
   for (const who of ['madre', 'padre', 'nina', 'nino']) {
     list.push('./audio/' + lang + '/' + who + '-guia-mivoz.mp3');
     list.push('./audio/' + lang + '/' + who + '-familia.mp3');
+    list.push('./audio/' + lang + '/' + who + '-quiero-familia.mp3');
   }
   return list;
 }
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting(); /* v249: version nueva activa al momento */
+  self.skipWaiting(); /* v250: version nueva activa al momento */
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
-      .catch(() => {}) /* v249: activa al momento; la pagina se recarga sola una vez */
+      .catch(() => {}) /* v250: activa al momento; la pagina se recarga sola una vez */
   );
 });
 self.addEventListener('activate', (event) => {
