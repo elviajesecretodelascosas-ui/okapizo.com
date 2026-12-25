@@ -1634,6 +1634,7 @@ main{padding-top:6px}
 
 @media(max-width:380px){.rc-call-head{padding-left:12px;padding-right:12px;gap:9px}.rc-call-head img{width:38px;height:38px}.rc-call-logo{font-size:14.5px}.rc-call-status{font-size:12px;padding:6px 9px}.rc-call-wait h2{font-size:22px}}
 
+.mvyo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 auto}.mvyo-init{display:flex;align-items:center;justify-content:center;background:#fdf3dc;color:#0b3556;font-size:44px;font-weight:800;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--ok-gold)}
 </style>
 <style id="okapizo-tipografia-meta">
 /* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
@@ -3623,7 +3624,7 @@ body:not([data-page="legal"]) .credits{display:none!important}
 /* v240 Mi gente: Familia/Colegio, foto real, nombre, Quiero a..., voz grabada local.
    Ordenado, bonito, elegante, minimalista, estilo Meta pro. Una sola letra: Inter. */
 .page-mivoz .people{margin:16px 0 4px;font-family:Inter,sans-serif}
-.page-mivoz .people-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
+.page-mivoz .people-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.page-mivoz .pbig{min-height:76px;border-radius:20px;border:1px solid #e6e2d8;background:#fff;color:#123a5c;font-family:Inter,sans-serif;font-size:18px;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}.page-mivoz .pbig.on{background:#123a5c;color:#fff;border-color:#123a5c}.page-mivoz .pbig-ic{font-size:24px}.page-mivoz .pbig-chev{font-size:13px;opacity:.7}.page-mivoz .people-sub{margin:0 2px 10px;font-size:13px;color:#68798c}.page-mivoz .people-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
 .page-mivoz .people-head h3{margin:0!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.02em;color:#173a56}
 .page-mivoz .people-head p{margin:2px 0 0;font-size:13px;font-weight:500;color:#68798c;line-height:1.35}
 .page-mivoz .people-mode{display:flex;flex:none;gap:4px;padding:4px;border-radius:999px;background:#eef1f5;border:1px solid #e6e2d8}
@@ -3688,7 +3689,7 @@ body:not([data-page="legal"]) .credits{display:none!important}
 .page-mivoz .school-arrow{align-self:center;flex:none;color:#c9972f}
 .page-mivoz .school-arrow svg{width:22px;height:22px;display:block}
 .page-mivoz .school-feel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.page-mivoz .school-feel button{min-height:56px;padding:10px;border:1px solid #e6e2d8;border-radius:16px;background:#fff;color:#173a56;font-family:Inter,sans-serif;font-size:15px;font-weight:650;cursor:pointer}
+.page-mivoz .school-feel button{min-height:128px;padding:14px 8px;border:1px solid #e6e2d8;border-radius:20px;background:#fff;color:#173a56;font-family:Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.school-feel .feelic{font-size:64px;line-height:1}.school-feel .feeltx{font-size:13px;font-weight:600;color:#5b7186}
 .page-mivoz .school-people{display:flex;gap:8px;flex-wrap:wrap}
 .page-mivoz .school-people button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 6px;border:1px solid #e6e2d8;border-radius:999px;background:#fff;color:#173a56;font-family:Inter,sans-serif;font-size:14.5px;font-weight:650;cursor:pointer}
 .page-mivoz .school-people img{width:36px;height:36px;border-radius:50%;object-fit:cover}
@@ -4684,7 +4685,7 @@ const MIVOZ_T={
 };
 function mvt(){ return MIVOZ_T[L()]||MIVOZ_T.es; }
 const MIVOZ_COLORS=['#e08a2e','#2e9e6b','#2f7fc4','#7a6fd0'];
-const MIVOZ_ITEMS=[{"id": 0, "cat": 0, "emo": "🍎", "label": {"es": "Hambre", "en": "Hungry", "pt": "Fome", "fr": "Faim", "it": "Fame"}, "say": {"es": "Tengo hambre", "en": "I am hungry", "pt": "Tenho fome", "fr": "J’ai faim", "it": "Ho fame"}, "clip": ["mando", 0]}, {"id": 1, "cat": 0, "emo": "🥤", "label": {"es": "Sed", "en": "Thirsty", "pt": "Sede", "fr": "Soif", "it": "Sete"}, "say": {"es": "Tengo sed", "en": "I am thirsty", "pt": "Tenho sede", "fr": "J’ai soif", "it": "Ho sete"}, "clip": ["mando", 1]}, {"id": 2, "cat": 0, "emo": "🤕", "label": {"es": "Dolor", "en": "Pain", "pt": "Dor", "fr": "Mal", "it": "Dolore"}, "say": {"es": "Me duele, necesito ayuda", "en": "It hurts, I need help", "pt": "Dói-me, preciso de ajuda", "fr": "J’ai mal, j’ai besoin d’aide", "it": "Mi fa male, ho bisogno di aiuto"}, "clip": ["mando", 2]}, {"id": 3, "cat": 0, "emo": "😴", "label": {"es": "Sueño", "en": "Sleepy", "pt": "Sono", "fr": "Sommeil", "it": "Sonno"}, "say": {"es": "Tengo sueño, quiero descansar", "en": "I am sleepy, I want to rest", "pt": "Tenho sono, quero descansar", "fr": "J’ai sommeil, je veux me reposer", "it": "Ho sonno, voglio riposare"}, "clip": ["mando", 3]}, {"id": 4, "cat": 0, "emo": "😨", "label": {"es": "Miedo", "en": "Scared", "pt": "Medo", "fr": "Peur", "it": "Paura"}, "say": {"es": "Tengo miedo", "en": "I am scared", "pt": "Tenho medo", "fr": "J’ai peur", "it": "Ho paura"}, "clip": ["mando", 4]}, {"id": 5, "cat": 0, "emo": "🔊", "label": {"es": "Mucho ruido", "en": "Too much noise", "pt": "Muito ruído", "fr": "Trop de bruit", "it": "Troppo rumore"}, "say": {"es": "Hay mucho ruido, necesito calma", "en": "It is too noisy, I need calm", "pt": "Há muito ruído, preciso de calma", "fr": "Il y a trop de bruit, j’ai besoin de calme", "it": "C’è troppo rumore, ho bisogno di calma"}, "clip": ["mando", 5]}, {"id": 6, "cat": 1, "emo": "💧", "label": {"es": "Agua", "en": "Water", "pt": "Água", "fr": "Eau", "it": "Acqua"}, "say": {"es": "Quiero agua, por favor", "en": "I want water, please", "pt": "Quero água, por favor", "fr": "Je veux de l’eau, s’il te plaît", "it": "Voglio acqua, per favore"}, "clip": ["mando", 6]}, {"id": 7, "cat": 1, "emo": "🍽️", "label": {"es": "Comer", "en": "Eat", "pt": "Comer", "fr": "Manger", "it": "Mangiare"}, "say": {"es": "Quiero comer, por favor", "en": "I want to eat, please", "pt": "Quero comer, por favor", "fr": "Je veux manger, s’il te plaît", "it": "Voglio mangiare, per favore"}, "clip": ["mando", 7]}, {"id": 8, "cat": 1, "emo": "🎮", "label": {"es": "Jugar", "en": "Play", "pt": "Brincar", "fr": "Jouer", "it": "Giocare"}, "say": {"es": "Quiero jugar, por favor", "en": "I want to play, please", "pt": "Quero brincar, por favor", "fr": "Je veux jouer, s’il te plaît", "it": "Voglio giocare, per favore"}, "clip": ["mando", 8]}, {"id": 9, "cat": 1, "emo": "🤗", "label": {"es": "Abrazo", "en": "Hug", "pt": "Abraço", "fr": "Câlin", "it": "Abbraccio"}, "say": {"es": "Quiero un abrazo, por favor", "en": "I want a hug, please", "pt": "Quero um abraço, por favor", "fr": "Je veux un câlin, s’il te plaît", "it": "Voglio un abbraccio, per favore"}, "clip": ["mando", 9]}, {"id": 10, "cat": 1, "emo": "👩", "label": {"es": "Mamá", "en": "Mom", "pt": "Mãe", "fr": "Maman", "it": "Mamma"}, "say": {"es": "Quiero a mamá, por favor", "en": "I want Mom, please", "pt": "Quero a mãe, por favor", "fr": "Je veux maman, s’il te plaît", "it": "Voglio la mamma, per favore"}, "clip": ["mando", 10]}, {"id": 11, "cat": 1, "emo": "👨", "label": {"es": "Papá", "en": "Dad", "pt": "Pai", "fr": "Papa", "it": "Papà"}, "say": {"es": "Quiero a papá, por favor", "en": "I want Dad, please", "pt": "Quero o pai, por favor", "fr": "Je veux papa, s’il te plaît", "it": "Voglio papà, per favore"}, "clip": ["mando", 11]}, {"id": 12, "cat": 1, "emo": "🎧", "label": {"es": "Auriculares", "en": "Headphones", "pt": "Auscultadores", "fr": "Casque", "it": "Cuffie"}, "say": {"es": "Quiero los auriculares, por favor", "en": "I want my headphones, please", "pt": "Quero os auscultadores, por favor", "fr": "Je veux mon casque, s’il te plaît", "it": "Voglio le cuffie, per favore"}, "clip": ["mando", 12]}, {"id": 13, "cat": 1, "emo": "🏠", "label": {"es": "Ir a casa", "en": "Go home", "pt": "Ir para casa", "fr": "Rentrer", "it": "Andare a casa"}, "say": {"es": "Quiero ir a casa, por favor", "en": "I want to go home, please", "pt": "Quero ir para casa, por favor", "fr": "Je veux rentrer à la maison, s’il te plaît", "it": "Voglio andare a casa, per favore"}, "clip": ["mando", 13]}, {"id": 28, "cat": 1, "emo": "📱", "label": {"es": "Tablet", "en": "Tablet", "pt": "Tablet", "fr": "Tablette", "it": "Tablet"}, "say": {"es": "Quiero la tablet, por favor", "en": "I want the tablet, please", "pt": "Quero o tablet, por favor", "fr": "Je veux la tablette, s’il te plaît", "it": "Voglio il tablet, per favore"}, "clip": ["mando", 28]}, {"id": 14, "cat": 2, "emo": "🆘", "label": {"es": "Ayuda", "en": "Help", "pt": "Ajuda", "fr": "Aide", "it": "Aiuto"}, "say": {"es": "Necesito ayuda", "en": "I need help", "pt": "Preciso de ajuda", "fr": "J’ai besoin d’aide", "it": "Ho bisogno di aiuto"}, "clip": ["mando", 14]}, {"id": 15, "cat": 2, "emo": "🚽", "label": {"es": "Baño", "en": "Bathroom", "pt": "Casa de banho", "fr": "Toilettes", "it": "Bagno"}, "say": {"es": "Necesito ir al baño", "en": "I need the bathroom", "pt": "Preciso de ir à casa de banho", "fr": "J’ai besoin d’aller aux toilettes", "it": "Ho bisogno del bagno"}, "clip": ["mando", 15]}, {"id": 16, "cat": 2, "emo": "🌿", "label": {"es": "Calma", "en": "Calm", "pt": "Calma", "fr": "Calme", "it": "Calma"}, "say": {"es": "Necesito calma", "en": "I need calm", "pt": "Preciso de calma", "fr": "J’ai besoin de calme", "it": "Ho bisogno di calma"}, "clip": ["mando", 16]}, {"id": 17, "cat": 2, "emo": "🛋️", "label": {"es": "Descanso", "en": "Rest", "pt": "Descanso", "fr": "Repos", "it": "Riposo"}, "say": {"es": "Necesito descansar", "en": "I need to rest", "pt": "Preciso de descansar", "fr": "J’ai besoin de me reposer", "it": "Ho bisogno di riposare"}, "clip": ["mando", 17]}, {"id": 18, "cat": 2, "emo": "🛑", "label": {"es": "Parar", "en": "Stop", "pt": "Parar", "fr": "Arrêter", "it": "Fermati"}, "say": {"es": "Necesito parar, por favor", "en": "I need to stop, please", "pt": "Preciso de parar, por favor", "fr": "J’ai besoin d’arrêter, s’il te plaît", "it": "Ho bisogno di fermarmi, per favore"}, "clip": ["mando", 18]}, {"id": 19, "cat": 2, "emo": "✋", "label": {"es": "Esperar", "en": "Wait", "pt": "Esperar", "fr": "Attendre", "it": "Aspettare"}, "say": {"es": "Necesito esperar un poco", "en": "I need to wait a little", "pt": "Preciso de esperar um pouco", "fr": "J’ai besoin d’attendre un peu", "it": "Ho bisogno di aspettare un po’"}, "clip": ["mando", 19]}, {"id": 122, "cat": 2, "emo": "🔁", "label": {"es": "Otra vez", "en": "Again", "pt": "Outra vez", "fr": "Encore", "it": "Ancora"}, "say": {"es": "Otra vez, por favor", "en": "Again, please", "pt": "Outra vez, por favor", "fr": "Encore une fois, s’il te plaît", "it": "Ancora una volta, per favore"}, "clip": ["mando", 31]}, {"id": 123, "cat": 2, "emo": "🏁", "label": {"es": "Terminado", "en": "Finished", "pt": "Terminado", "fr": "Terminé", "it": "Finito"}, "say": {"es": "Terminado, gracias", "en": "Finished, thank you", "pt": "Terminado, obrigado", "fr": "Terminé, merci", "it": "Finito, grazie"}, "clip": ["mando", 32]}, {"id": 121, "cat": 2, "emo": "➕", "label": {"es": "Más", "en": "More", "pt": "Mais", "fr": "Plus", "it": "Di più"}, "say": {"es": "Más, por favor", "en": "More, please", "pt": "Mais, por favor", "fr": "Encore, s’il te plaît", "it": "Di più, per favore"}, "clip": ["mando", 30]}, {"id": 20, "cat": 3, "emo": "😊", "label": {"es": "Bien", "en": "Fine", "pt": "Bem", "fr": "Bien", "it": "Bene"}, "say": {"es": "Me siento bien", "en": "I feel fine", "pt": "Sinto-me bem", "fr": "Je me sens bien", "it": "Mi sento bene"}, "clip": ["mando", 20]}, {"id": 21, "cat": 3, "emo": "😢", "label": {"es": "Triste", "en": "Sad", "pt": "Triste", "fr": "Triste", "it": "Triste"}, "say": {"es": "Me siento triste", "en": "I feel sad", "pt": "Sinto-me triste", "fr": "Je me sens triste", "it": "Mi sento triste"}, "clip": ["mando", 21]}, {"id": 22, "cat": 3, "emo": "😠", "label": {"es": "Enfadado", "en": "Angry", "pt": "Zangado", "fr": "En colère", "it": "Arrabbiato"}, "say": {"es": "Me siento enfadado", "en": "I feel angry", "pt": "Sinto-me zangado", "fr": "Je me sens en colère", "it": "Mi sento arrabbiato"}, "clip": ["mando", 22]}, {"id": 23, "cat": 3, "emo": "🥱", "label": {"es": "Cansado", "en": "Tired", "pt": "Cansado", "fr": "Fatigué", "it": "Stanco"}, "say": {"es": "Me siento cansado", "en": "I feel tired", "pt": "Sinto-me cansado", "fr": "Je me sens fatigué", "it": "Mi sento stanco"}, "clip": ["mando", 23]}, {"id": 4, "cat": 3, "emo": "😨", "label": {"es": "Miedo", "en": "Scared", "pt": "Medo", "fr": "Peur", "it": "Paura"}, "say": {"es": "Tengo miedo", "en": "I am scared", "pt": "Tenho medo", "fr": "J’ai peur", "it": "Ho paura"}, "clip": ["mando", 4]}, {"id": 29, "cat": 3, "emo": "😄", "label": {"es": "Contento", "en": "Happy", "pt": "Contente", "fr": "Content", "it": "Contento"}, "say": {"es": "Me siento contento", "en": "I feel happy", "pt": "Sinto-me contente", "fr": "Je me sens content", "it": "Mi sento contento"}, "clip": ["mando", 29]}, {"id": 24, "cat": "dolor", "emo": "🤕", "label": {"es": "Cabeza", "en": "Head", "pt": "Cabeça", "fr": "Tête", "it": "Testa"}, "say": {"es": "Me duele la cabeza", "en": "My head hurts", "pt": "Dói-me a cabeça", "fr": "J’ai mal à la tête", "it": "Mi fa male la testa"}, "clip": ["mando", 24]}, {"id": 25, "cat": "dolor", "emo": "🤢", "label": {"es": "Barriga", "en": "Tummy", "pt": "Barriga", "fr": "Ventre", "it": "Pancia"}, "say": {"es": "Me duele la barriga", "en": "My tummy hurts", "pt": "Dói-me a barriga", "fr": "J’ai mal au ventre", "it": "Mi fa male la pancia"}, "clip": ["mando", 25]}, {"id": 26, "cat": "dolor", "emo": "🦷", "label": {"es": "Dientes", "en": "Teeth", "pt": "Dentes", "fr": "Dents", "it": "Denti"}, "say": {"es": "Me duelen los dientes", "en": "My teeth hurt", "pt": "Doem-me os dentes", "fr": "J’ai mal aux dents", "it": "Mi fanno male i denti"}, "clip": ["mando", 26]}, {"id": 124, "cat": 1, "emo": "👨‍👩‍👧", "label": {"es": "Familia", "en": "Family", "pt": "Família", "fr": "Famille", "it": "Famiglia"}, "say": {"es": "Quiero a mi familia", "en": "I want my family", "pt": "Quero a minha família", "fr": "Je veux ma famille", "it": "Voglio la mia famiglia"}, "clip": ["mando", -1]}, {"id": 27, "cat": "dolor", "emo": "👂", "label": {"es": "Oído", "en": "Ear", "pt": "Ouvido", "fr": "Oreille", "it": "Orecchio"}, "say": {"es": "Me duele el oído", "en": "My ear hurts", "pt": "Dói-me o ouvido", "fr": "J’ai mal à l’oreille", "it": "Mi fa male l’orecchio"}, "clip": ["mando", 27]}];
+const MIVOZ_ITEMS=[{"id":125,"cat":0,"emo":"🥶","label":{"es":"Frío","en":"Cold","pt":"Frio","fr":"Froid","it":"Freddo"},"say":{"es":"Tengo frío","en":"I am cold","pt":"Tenho frio","fr":"J’ai froid","it":"Ho freddo"},"clip":["mando",38]},{"id":126,"cat":0,"emo":"🥵","label":{"es":"Calor","en":"Hot","pt":"Calor","fr":"Chaud","it":"Caldo"},"say":{"es":"Tengo calor","en":"I am hot","pt":"Tenho calor","fr":"J’ai chaud","it":"Ho caldo"},"clip":["mando",39]},{"id": 0, "cat": 0, "emo": "🍎", "label": {"es": "Hambre", "en": "Hungry", "pt": "Fome", "fr": "Faim", "it": "Fame"}, "say": {"es": "Tengo hambre", "en": "I am hungry", "pt": "Tenho fome", "fr": "J’ai faim", "it": "Ho fame"}, "clip": ["mando", 0]}, {"id": 1, "cat": 0, "emo": "🥤", "label": {"es": "Sed", "en": "Thirsty", "pt": "Sede", "fr": "Soif", "it": "Sete"}, "say": {"es": "Tengo sed", "en": "I am thirsty", "pt": "Tenho sede", "fr": "J’ai soif", "it": "Ho sete"}, "clip": ["mando", 1]}, {"id": 2, "cat": 0, "emo": "🤕", "label": {"es": "Dolor", "en": "Pain", "pt": "Dor", "fr": "Mal", "it": "Dolore"}, "say": {"es": "Me duele, necesito ayuda", "en": "It hurts, I need help", "pt": "Dói-me, preciso de ajuda", "fr": "J’ai mal, j’ai besoin d’aide", "it": "Mi fa male, ho bisogno di aiuto"}, "clip": ["mando", 2]}, {"id": 3, "cat": 0, "emo": "😴", "label": {"es": "Sueño", "en": "Sleepy", "pt": "Sono", "fr": "Sommeil", "it": "Sonno"}, "say": {"es": "Tengo sueño, quiero descansar", "en": "I am sleepy, I want to rest", "pt": "Tenho sono, quero descansar", "fr": "J’ai sommeil, je veux me reposer", "it": "Ho sonno, voglio riposare"}, "clip": ["mando", 3]}, {"id": 4, "cat": 0, "emo": "😨", "label": {"es": "Miedo", "en": "Scared", "pt": "Medo", "fr": "Peur", "it": "Paura"}, "say": {"es": "Tengo miedo", "en": "I am scared", "pt": "Tenho medo", "fr": "J’ai peur", "it": "Ho paura"}, "clip": ["mando", 4]}, {"id": 5, "cat": 0, "emo": "🔊", "label": {"es": "Mucho ruido", "en": "Too much noise", "pt": "Muito ruído", "fr": "Trop de bruit", "it": "Troppo rumore"}, "say": {"es": "Hay mucho ruido, necesito calma", "en": "It is too noisy, I need calm", "pt": "Há muito ruído, preciso de calma", "fr": "Il y a trop de bruit, j’ai besoin de calme", "it": "C’è troppo rumore, ho bisogno di calma"}, "clip": ["mando", 5]}, {"id": 6, "cat": 1, "emo": "💧", "label": {"es": "Agua", "en": "Water", "pt": "Água", "fr": "Eau", "it": "Acqua"}, "say": {"es": "Quiero agua, por favor", "en": "I want water, please", "pt": "Quero água, por favor", "fr": "Je veux de l’eau, s’il te plaît", "it": "Voglio acqua, per favore"}, "clip": ["mando", 6]}, {"id": 7, "cat": 1, "emo": "🍽️", "label": {"es": "Comer", "en": "Eat", "pt": "Comer", "fr": "Manger", "it": "Mangiare"}, "say": {"es": "Quiero comer, por favor", "en": "I want to eat, please", "pt": "Quero comer, por favor", "fr": "Je veux manger, s’il te plaît", "it": "Voglio mangiare, per favore"}, "clip": ["mando", 7]}, {"id": 8, "cat": 1, "emo": "🎮", "label": {"es": "Jugar", "en": "Play", "pt": "Brincar", "fr": "Jouer", "it": "Giocare"}, "say": {"es": "Quiero jugar, por favor", "en": "I want to play, please", "pt": "Quero brincar, por favor", "fr": "Je veux jouer, s’il te plaît", "it": "Voglio giocare, per favore"}, "clip": ["mando", 8]}, {"id": 9, "cat": 1, "emo": "🤗", "label": {"es": "Abrazo", "en": "Hug", "pt": "Abraço", "fr": "Câlin", "it": "Abbraccio"}, "say": {"es": "Quiero un abrazo, por favor", "en": "I want a hug, please", "pt": "Quero um abraço, por favor", "fr": "Je veux un câlin, s’il te plaît", "it": "Voglio un abbraccio, per favore"}, "clip": ["mando", 9]}, {"id": 10, "cat": 1, "emo": "👩", "label": {"es": "Mamá", "en": "Mom", "pt": "Mãe", "fr": "Maman", "it": "Mamma"}, "say": {"es": "Quiero a mamá, por favor", "en": "I want Mom, please", "pt": "Quero a mãe, por favor", "fr": "Je veux maman, s’il te plaît", "it": "Voglio la mamma, per favore"}, "clip": ["mando", 10]}, {"id": 11, "cat": 1, "emo": "👨", "label": {"es": "Papá", "en": "Dad", "pt": "Pai", "fr": "Papa", "it": "Papà"}, "say": {"es": "Quiero a papá, por favor", "en": "I want Dad, please", "pt": "Quero o pai, por favor", "fr": "Je veux papa, s’il te plaît", "it": "Voglio papà, per favore"}, "clip": ["mando", 11]}, {"id": 12, "cat": 1, "emo": "🎧", "label": {"es": "Auriculares", "en": "Headphones", "pt": "Auscultadores", "fr": "Casque", "it": "Cuffie"}, "say": {"es": "Quiero los auriculares, por favor", "en": "I want my headphones, please", "pt": "Quero os auscultadores, por favor", "fr": "Je veux mon casque, s’il te plaît", "it": "Voglio le cuffie, per favore"}, "clip": ["mando", 12]}, {"id": 13, "cat": 1, "emo": "🏠", "label": {"es": "Ir a casa", "en": "Go home", "pt": "Ir para casa", "fr": "Rentrer", "it": "Andare a casa"}, "say": {"es": "Quiero ir a casa, por favor", "en": "I want to go home, please", "pt": "Quero ir para casa, por favor", "fr": "Je veux rentrer à la maison, s’il te plaît", "it": "Voglio andare a casa, per favore"}, "clip": ["mando", 13]}, {"id": 28, "cat": 1, "emo": "📱", "label": {"es": "Tablet", "en": "Tablet", "pt": "Tablet", "fr": "Tablette", "it": "Tablet"}, "say": {"es": "Quiero la tablet, por favor", "en": "I want the tablet, please", "pt": "Quero o tablet, por favor", "fr": "Je veux la tablette, s’il te plaît", "it": "Voglio il tablet, per favore"}, "clip": ["mando", 28]}, {"id": 14, "cat": 2, "emo": "🆘", "label": {"es": "Ayuda", "en": "Help", "pt": "Ajuda", "fr": "Aide", "it": "Aiuto"}, "say": {"es": "Necesito ayuda", "en": "I need help", "pt": "Preciso de ajuda", "fr": "J’ai besoin d’aide", "it": "Ho bisogno di aiuto"}, "clip": ["mando", 14]}, {"id": 15, "cat": 2, "emo": "🚽", "label": {"es": "Baño", "en": "Bathroom", "pt": "Casa de banho", "fr": "Toilettes", "it": "Bagno"}, "say": {"es": "Necesito ir al baño", "en": "I need the bathroom", "pt": "Preciso de ir à casa de banho", "fr": "J’ai besoin d’aller aux toilettes", "it": "Ho bisogno del bagno"}, "clip": ["mando", 15]}, {"id": 16, "cat": 2, "emo": "🌿", "label": {"es": "Calma", "en": "Calm", "pt": "Calma", "fr": "Calme", "it": "Calma"}, "say": {"es": "Necesito calma", "en": "I need calm", "pt": "Preciso de calma", "fr": "J’ai besoin de calme", "it": "Ho bisogno di calma"}, "clip": ["mando", 16]}, {"id": 17, "cat": 2, "emo": "🛋️", "label": {"es": "Descanso", "en": "Rest", "pt": "Descanso", "fr": "Repos", "it": "Riposo"}, "say": {"es": "Necesito descansar", "en": "I need to rest", "pt": "Preciso de descansar", "fr": "J’ai besoin de me reposer", "it": "Ho bisogno di riposare"}, "clip": ["mando", 17]}, {"id": 18, "cat": 2, "emo": "🛑", "label": {"es": "Parar", "en": "Stop", "pt": "Parar", "fr": "Arrêter", "it": "Fermati"}, "say": {"es": "Necesito parar, por favor", "en": "I need to stop, please", "pt": "Preciso de parar, por favor", "fr": "J’ai besoin d’arrêter, s’il te plaît", "it": "Ho bisogno di fermarmi, per favore"}, "clip": ["mando", 18]}, {"id": 19, "cat": 2, "emo": "✋", "label": {"es": "Esperar", "en": "Wait", "pt": "Esperar", "fr": "Attendre", "it": "Aspettare"}, "say": {"es": "Necesito esperar un poco", "en": "I need to wait a little", "pt": "Preciso de esperar um pouco", "fr": "J’ai besoin d’attendre un peu", "it": "Ho bisogno di aspettare un po’"}, "clip": ["mando", 19]}, {"id": 122, "cat": 2, "emo": "🔁", "label": {"es": "Otra vez", "en": "Again", "pt": "Outra vez", "fr": "Encore", "it": "Ancora"}, "say": {"es": "Otra vez, por favor", "en": "Again, please", "pt": "Outra vez, por favor", "fr": "Encore une fois, s’il te plaît", "it": "Ancora una volta, per favore"}, "clip": ["mando", 31]}, {"id": 123, "cat": 2, "emo": "🏁", "label": {"es": "Terminado", "en": "Finished", "pt": "Terminado", "fr": "Terminé", "it": "Finito"}, "say": {"es": "Terminado, gracias", "en": "Finished, thank you", "pt": "Terminado, obrigado", "fr": "Terminé, merci", "it": "Finito, grazie"}, "clip": ["mando", 32]}, {"id": 121, "cat": 2, "emo": "➕", "label": {"es": "Más", "en": "More", "pt": "Mais", "fr": "Plus", "it": "Di più"}, "say": {"es": "Más, por favor", "en": "More, please", "pt": "Mais, por favor", "fr": "Encore, s’il te plaît", "it": "Di più, per favore"}, "clip": ["mando", 30]}, {"id": 20, "cat": 3, "emo": "😊", "label": {"es": "Bien", "en": "Fine", "pt": "Bem", "fr": "Bien", "it": "Bene"}, "say": {"es": "Me siento bien", "en": "I feel fine", "pt": "Sinto-me bem", "fr": "Je me sens bien", "it": "Mi sento bene"}, "clip": ["mando", 20]}, {"id": 21, "cat": 3, "emo": "😢", "label": {"es": "Triste", "en": "Sad", "pt": "Triste", "fr": "Triste", "it": "Triste"}, "say": {"es": "Me siento triste", "en": "I feel sad", "pt": "Sinto-me triste", "fr": "Je me sens triste", "it": "Mi sento triste"}, "clip": ["mando", 21]}, {"id": 22, "cat": 3, "emo": "😠", "label": {"es": "Enfadado", "en": "Angry", "pt": "Zangado", "fr": "En colère", "it": "Arrabbiato"}, "say": {"es": "Me siento enfadado", "en": "I feel angry", "pt": "Sinto-me zangado", "fr": "Je me sens en colère", "it": "Mi sento arrabbiato"}, "clip": ["mando", 22]}, {"id": 23, "cat": 3, "emo": "🥱", "label": {"es": "Cansado", "en": "Tired", "pt": "Cansado", "fr": "Fatigué", "it": "Stanco"}, "say": {"es": "Me siento cansado", "en": "I feel tired", "pt": "Sinto-me cansado", "fr": "Je me sens fatigué", "it": "Mi sento stanco"}, "clip": ["mando", 23]}, {"id": 4, "cat": 3, "emo": "😨", "label": {"es": "Miedo", "en": "Scared", "pt": "Medo", "fr": "Peur", "it": "Paura"}, "say": {"es": "Tengo miedo", "en": "I am scared", "pt": "Tenho medo", "fr": "J’ai peur", "it": "Ho paura"}, "clip": ["mando", 4]}, {"id": 29, "cat": 3, "emo": "😄", "label": {"es": "Contento", "en": "Happy", "pt": "Contente", "fr": "Content", "it": "Contento"}, "say": {"es": "Me siento contento", "en": "I feel happy", "pt": "Sinto-me contente", "fr": "Je me sens content", "it": "Mi sento contento"}, "clip": ["mando", 29]}, {"id": 24, "cat": "dolor", "emo": "🤕", "label": {"es": "Cabeza", "en": "Head", "pt": "Cabeça", "fr": "Tête", "it": "Testa"}, "say": {"es": "Me duele la cabeza", "en": "My head hurts", "pt": "Dói-me a cabeça", "fr": "J’ai mal à la tête", "it": "Mi fa male la testa"}, "clip": ["mando", 24]}, {"id": 25, "cat": "dolor", "emo": "🤢", "label": {"es": "Barriga", "en": "Tummy", "pt": "Barriga", "fr": "Ventre", "it": "Pancia"}, "say": {"es": "Me duele la barriga", "en": "My tummy hurts", "pt": "Dói-me a barriga", "fr": "J’ai mal au ventre", "it": "Mi fa male la pancia"}, "clip": ["mando", 25]}, {"id": 26, "cat": "dolor", "emo": "🦷", "label": {"es": "Dientes", "en": "Teeth", "pt": "Dentes", "fr": "Dents", "it": "Denti"}, "say": {"es": "Me duelen los dientes", "en": "My teeth hurt", "pt": "Doem-me os dentes", "fr": "J’ai mal aux dents", "it": "Mi fanno male i denti"}, "clip": ["mando", 26]}, {"id": 124, "cat": 1, "emo": "👨‍👩‍👧", "label": {"es": "Familia", "en": "Family", "pt": "Família", "fr": "Famille", "it": "Famiglia"}, "say": {"es": "Quiero a mi familia", "en": "I want my family", "pt": "Quero a minha família", "fr": "Je veux ma famille", "it": "Voglio la mia famiglia"}, "clip": ["mando", -1]}, {"id": 27, "cat": "dolor", "emo": "👂", "label": {"es": "Oído", "en": "Ear", "pt": "Ouvido", "fr": "Oreille", "it": "Orecchio"}, "say": {"es": "Me duele el oído", "en": "My ear hurts", "pt": "Dói-me o ouvido", "fr": "J’ai mal à l’oreille", "it": "Mi fa male l’orecchio"}, "clip": ["mando", 27]}];
 let mivozCat=null, mivozPhrase='', mivozLast=null;
 function mivozItem(id){ return MIVOZ_ITEMS.find(x=>x.id===id); }
 function mivozSay(item){
@@ -4697,7 +4698,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    playGuideClip('audio/'+L()+'/'+okapizoVoice()+'-familia.mp3',null,()=>toast(soslt().none)); return; } /* v237 sin TTS en Mi voz */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=248',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4718,20 +4719,21 @@ const MIVOZ_LISTEN_T={
  it:{listen:'🔊 Ascolta',intro:'Tocca una categoria e poi un disegno. Lo dico io per te, con la tua voce scelta. Tocca Ascolta per sentirlo ancora.'}};
 function mivozlt(){ return MIVOZ_LISTEN_T[L()]||MIVOZ_LISTEN_T.es; }
 
-/* ===== v240 Mi gente: Familia y Colegio con foto real =====
+/* ===== v244 Mi gente recogido: abre solo al tocar Casa/Colegio =====
    Categorías ordenadas en Mi voz/pictogramas. Foto y voz grabada
    viven solo en este móvil (IndexedDB), nunca se suben. Tocar una
    tarjeta dice «Quiero a…» con la voz elegida; el altavoz reproduce
    la voz grabada de esa persona. Modo Casa/Colegio: un toque y solo
    se ven las personas de ese lugar. */
 const PEOPLE_T={
- es:{title:'Mi gente',sub:'Toca a tu persona. Yo lo digo por ti.',casa:'Casa',cole:'Colegio',familia:'Familia',colegio:'Colegio',want:n=>'Quiero a '+n,wantPlace:n=>'Quiero ir a '+n,name:'Nombre',photo:'Foto real',record:'Grabar su voz',stop:'Parar',playVoice:'Escuchar su voz',delPhoto:'Quitar foto',delVoice:'Quitar voz',done:'Listo',edit:'Editar',hint:'Foto y voz se guardan solo en este móvil. Un adulto configura a cada persona.',recording:'Grabando… toca Parar',saved:'Guardado solo en este móvil 💛',micError:'No se pudo usar el micrófono. Revisa el permiso 💛',photoError:'Esa foto no se pudo abrir. Prueba con otra 💛',noVoice:'Aún no hay voz grabada. Grábala con «Grabar su voz» 💛'},
- en:{title:'My people',sub:'Tap your person. I say it for you.',casa:'Home',cole:'School',familia:'Family',colegio:'School',want:n=>'I want '+n,wantPlace:n=>'I want to go to '+n,name:'Name',photo:'Real photo',record:'Record their voice',stop:'Stop',playVoice:'Hear their voice',delPhoto:'Remove photo',delVoice:'Remove voice',done:'Done',edit:'Edit',hint:'Photo and voice stay only on this phone. An adult sets up each person.',recording:'Recording… tap Stop',saved:'Saved only on this phone 💛',micError:'The microphone could not be used. Check permission 💛',photoError:'That photo could not be opened. Try another 💛',noVoice:'No recorded voice yet. Record it with “Record their voice” 💛'},
- pt:{title:'A minha gente',sub:'Toca na tua pessoa. Eu digo por ti.',casa:'Casa',cole:'Escola',familia:'Família',colegio:'Escola',want:n=>'Quero '+n,wantPlace:n=>'Quero ir a '+n,name:'Nome',photo:'Foto real',record:'Gravar a voz',stop:'Parar',playVoice:'Ouvir a voz',delPhoto:'Remover foto',delVoice:'Remover voz',done:'Pronto',edit:'Editar',hint:'Foto e voz ficam só neste telemóvel. Um adulto configura cada pessoa.',recording:'A gravar… toca Parar',saved:'Guardado só neste telemóvel 💛',micError:'Não foi possível usar o microfone. Verifica a permissão 💛',photoError:'Essa foto não pôde ser aberta. Tenta outra 💛',noVoice:'Ainda não há voz gravada. Grava com «Gravar a voz» 💛'},
- fr:{title:'Mes proches',sub:'Touche ta personne. Je le dis pour toi.',casa:'Maison',cole:'École',familia:'Famille',colegio:'École',want:n=>'Je veux '+n,wantPlace:n=>'Je veux aller à '+n,name:'Nom',photo:'Photo réelle',record:'Enregistrer sa voix',stop:'Arrêter',playVoice:'Écouter sa voix',delPhoto:'Retirer la photo',delVoice:'Retirer la voix',done:'Terminé',edit:'Modifier',hint:'Photo et voix restent seulement sur ce téléphone. Un adulte configure chaque personne.',recording:'Enregistrement… touche Arrêter',saved:'Enregistré seulement sur ce téléphone 💛',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation 💛',photoError:'Cette photo n’a pas pu s’ouvrir. Essaie-en une autre 💛',noVoice:'Pas encore de voix enregistrée. Enregistre-la avec « Enregistrer sa voix » 💛'},
- it:{title:'La mia gente',sub:'Tocca la tua persona. Lo dico io per te.',casa:'Casa',cole:'Scuola',familia:'Famiglia',colegio:'Scuola',want:n=>'Voglio '+n,wantPlace:n=>'Voglio andare a '+n,name:'Nome',photo:'Foto reale',record:'Registra la voce',stop:'Ferma',playVoice:'Ascolta la voce',delPhoto:'Rimuovi foto',delVoice:'Rimuovi voce',done:'Fatto',edit:'Modifica',hint:'Foto e voce restano solo su questo telefono. Un adulto configura ogni persona.',recording:'Registrazione… tocca Ferma',saved:'Salvato solo su questo telefono 💛',micError:'Non è stato possibile usare il microfono. Controlla il permesso 💛',photoError:'Quella foto non si è aperta. Provane un’altra 💛',noVoice:'Ancora nessuna voce registrata. Registrala con «Registra la voce» 💛'}};
+ es:{title:'',sub:'Toca a tu persona. Yo lo digo por ti.',casa:'Mi familia',cole:'Mi colegio',familia:'Familia',colegio:'Colegio',want:n=>'Quiero a '+n,wantPlace:n=>'Quiero ir a '+n,name:'Nombre',photo:'Foto real',record:'Grabar su voz',stop:'Parar',playVoice:'Escuchar su voz',delPhoto:'Quitar foto',delVoice:'Quitar voz',done:'Listo',edit:'Editar',hint:'Foto y voz se guardan solo en este móvil. Un adulto configura a cada persona.',recording:'Grabando… toca Parar',saved:'Guardado solo en este móvil 💛',micError:'No se pudo usar el micrófono. Revisa el permiso 💛',photoError:'Esa foto no se pudo abrir. Prueba con otra 💛',noVoice:'Aún no hay voz grabada. Grábala con «Grabar su voz» 💛'},
+ en:{title:'',sub:'Tap your person. I say it for you.',casa:'My family',cole:'My school',familia:'Family',colegio:'School',want:n=>'I want '+n,wantPlace:n=>'I want to go to '+n,name:'Name',photo:'Real photo',record:'Record their voice',stop:'Stop',playVoice:'Hear their voice',delPhoto:'Remove photo',delVoice:'Remove voice',done:'Done',edit:'Edit',hint:'Photo and voice stay only on this phone. An adult sets up each person.',recording:'Recording… tap Stop',saved:'Saved only on this phone 💛',micError:'The microphone could not be used. Check permission 💛',photoError:'That photo could not be opened. Try another 💛',noVoice:'No recorded voice yet. Record it with “Record their voice” 💛'},
+ pt:{title:'',sub:'Toca na tua pessoa. Eu digo por ti.',casa:'A minha família',cole:'A minha escola',familia:'Família',colegio:'Escola',want:n=>'Quero '+n,wantPlace:n=>'Quero ir a '+n,name:'Nome',photo:'Foto real',record:'Gravar a voz',stop:'Parar',playVoice:'Ouvir a voz',delPhoto:'Remover foto',delVoice:'Remover voz',done:'Pronto',edit:'Editar',hint:'Foto e voz ficam só neste telemóvel. Um adulto configura cada pessoa.',recording:'A gravar… toca Parar',saved:'Guardado só neste telemóvel 💛',micError:'Não foi possível usar o microfone. Verifica a permissão 💛',photoError:'Essa foto não pôde ser aberta. Tenta outra 💛',noVoice:'Ainda não há voz gravada. Grava com «Gravar a voz» 💛'},
+ fr:{title:'',sub:'Touche ta personne. Je le dis pour toi.',casa:'Ma famille',cole:'Mon école',familia:'Famille',colegio:'École',want:n=>'Je veux '+n,wantPlace:n=>'Je veux aller à '+n,name:'Nom',photo:'Photo réelle',record:'Enregistrer sa voix',stop:'Arrêter',playVoice:'Écouter sa voix',delPhoto:'Retirer la photo',delVoice:'Retirer la voix',done:'Terminé',edit:'Modifier',hint:'Photo et voix restent seulement sur ce téléphone. Un adulte configure chaque personne.',recording:'Enregistrement… touche Arrêter',saved:'Enregistré seulement sur ce téléphone 💛',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation 💛',photoError:'Cette photo n’a pas pu s’ouvrir. Essaie-en une autre 💛',noVoice:'Pas encore de voix enregistrée. Enregistre-la avec « Enregistrer sa voix » 💛'},
+ it:{title:'',sub:'Tocca la tua persona. Lo dico io per te.',casa:'La mia famiglia',cole:'La mia scuola',familia:'Famiglia',colegio:'Scuola',want:n=>'Voglio '+n,wantPlace:n=>'Voglio andare a '+n,name:'Nome',photo:'Foto reale',record:'Registra la voce',stop:'Ferma',playVoice:'Ascolta la voce',delPhoto:'Rimuovi foto',delVoice:'Rimuovi voce',done:'Fatto',edit:'Modifica',hint:'Foto e voce restano solo su questo telefono. Un adulto configura ogni persona.',recording:'Registrazione… tocca Ferma',saved:'Salvato solo su questo telefono 💛',micError:'Non è stato possibile usare il microfono. Controlla il permesso 💛',photoError:'Quella foto non si è aperta. Provane un’altra 💛',noVoice:'Ancora nessuna voce registrata. Registrala con «Registra la voce» 💛'}};
 function ppt(){ return PEOPLE_T[L()]||PEOPLE_T.es; }
 const PEOPLE=[
+ {id:'yo',cat:'casa',role:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'},def:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'}},
  {id:'padre',cat:'casa',role:{es:'Padre',en:'Father',pt:'Pai',fr:'Père',it:'Padre'},def:{es:'Papá',en:'Dad',pt:'Pai',fr:'Papa',it:'Papà'}},
  {id:'madre',cat:'casa',role:{es:'Madre',en:'Mother',pt:'Mãe',fr:'Mère',it:'Madre'},def:{es:'Mamá',en:'Mum',pt:'Mãe',fr:'Maman',it:'Mamma'}},
  {id:'hijo',cat:'casa',role:{es:'Hermano',en:'Brother',pt:'Irmão',fr:'Frère',it:'Fratello'},def:{es:'Hermano',en:'Brother',pt:'Irmão',fr:'Frère',it:'Fratello'}},
@@ -4746,30 +4748,28 @@ const PEOPLE=[
  {id:'cuidadora',cat:'casa',role:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'},def:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'}},
  {id:'mascota',cat:'casa',role:{es:'Mascota',en:'Pet',pt:'Animal de estimação',fr:'Animal',it:'Animale'},def:{es:'Mascota',en:'Pet',pt:'Mascote',fr:'Animal',it:'Animale'}},
  {id:'profesora',cat:'cole',role:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'},def:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'}},
- {id:'profesor',cat:'cole',role:{es:'Profesor',en:'Teacher',pt:'Professor',fr:'Enseignant',it:'Maestro'},def:{es:'Profesor',en:'Teacher',pt:'Professor',fr:'Enseignant',it:'Maestro'}},
- {id:'auxiliar',cat:'cole',role:{es:'Auxiliar',en:'Assistant',pt:'Auxiliar',fr:'Auxiliaire',it:'Assistente'},def:{es:'Auxiliar',en:'Assistant',pt:'Auxiliar',fr:'Auxiliaire',it:'Assistente'}},
- {id:'logopeda',cat:'cole',role:{es:'Logopeda',en:'Speech therapist',pt:'Terapeuta da fala',fr:'Orthophoniste',it:'Logopedista'},def:{es:'Logopeda',en:'Speech therapist',pt:'Terapeuta da fala',fr:'Orthophoniste',it:'Logopedista'}},
- {id:'comedor',cat:'cole',place:true,role:{es:'Comedor',en:'Dining hall',pt:'Cantina',fr:'Cantine',it:'Mensa'},def:{es:'Comedor',en:'the dining hall',pt:'Cantina',fr:'Cantine',it:'Mensa'}},
- {id:'patio',cat:'cole',place:true,role:{es:'Patio',en:'Playground',pt:'Recreio',fr:'Cour',it:'Cortile'},def:{es:'Patio',en:'the playground',pt:'Recreio',fr:'Cour',it:'Cortile'}}
 ];
-let peopleEditing=null, peoplePhotoURLs={}, peopleHasVoice={}, peopleRec=null;
+let peopleEditing=null, peoplePhotoURLs={}, peopleHasVoice={}, peopleRec=null, peopleOpen=null;
 function peopleData(){
   if(!S.people||typeof S.people!=='object') S.people={mode:'casa',names:{}};
   if(!['casa','cole'].includes(S.people.mode)) S.people.mode='casa';
   if(!S.people.names||typeof S.people.names!=='object') S.people.names={};
   return S.people;
 }
+function customPeople(){ const d=peopleData(); if(!Array.isArray(d.custom))d.custom=[]; return d.custom.filter(c=>c&&/^[a-z0-9]{4,16}$/.test(c.id)).map(c=>({id:c.id,cat:'cole',custom:true,role:{es:c.desc||'Mi persona',en:c.desc||'My person',pt:c.desc||'A minha pessoa',fr:c.desc||'Ma personne',it:c.desc||'La mia persona'},def:{es:c.name||'Persona',en:c.name||'Person',pt:c.name||'Pessoa',fr:c.name||'Personne',it:c.name||'Persona'}})); }
+function allPeople(){ return PEOPLE.concat(customPeople()); }
 function personName(p){ const n=(peopleData().names[p.id]||'').trim(); return n||p.def[L()]||p.def.es; }
 function personPhotoKey(id){ return currentUser+':person-photo:'+id; }
 function personVoiceKey(id){ return currentUser+':person-voice:'+id; }
 function peopleHTML(){
-  const q=ppt(), d=peopleData(), mode=d.mode;
-  const list=PEOPLE.filter(p=>p.cat===mode);
-  let h='<div class="people" id="peopleBox"><div class="people-head"><div><h3>'+esc(q.title)+' · '+esc(mode==='casa'?q.familia:q.colegio)+'</h3><p>'+esc(q.sub)+'</p></div>'
-    +'<div class="people-mode" role="group" aria-label="'+esc(q.casa+' / '+q.cole)+'">'
-    +'<button data-people-mode="casa" aria-pressed="'+(mode==='casa')+'" class="'+(mode==='casa'?'on':'')+'">'+esc(q.casa)+'</button>'
-    +'<button data-people-mode="cole" aria-pressed="'+(mode==='cole')+'" class="'+(mode==='cole'?'on':'')+'">'+esc(q.cole)+'</button></div></div>'
-    +'<div class="people-grid">'+list.map(p=>{
+  const q=ppt(), mode=peopleOpen;
+  const list=mode?allPeople().filter(p=>p.cat===mode):[];
+  let h='<div class="people" id="peopleBox"><div class="people-big" role="group" aria-label="'+esc(q.casa+' / '+q.cole)+'">'
+    +'<button data-people-mode="casa" aria-pressed="'+(mode==='casa')+'" aria-expanded="'+(mode==='casa')+'" class="pbig fam '+(mode==='casa'?'on':'')+'"><span class="pbig-ic">🏠</span>'+esc(q.casa)+'<span class="pbig-chev">'+(mode==='casa'?'▴':'▾')+'</span></button>'
+    +'<button data-people-mode="cole" aria-pressed="'+(mode==='cole')+'" aria-expanded="'+(mode==='cole')+'" class="pbig cole '+(mode==='cole'?'on':'')+'"><span class="pbig-ic">🎒</span>'+esc(q.cole)+'<span class="pbig-chev">'+(mode==='cole'?'▴':'▾')+'</span></button></div>'
+    +(mode?'<p class="people-sub">'+esc(q.sub)+'</p>':'');
+  if(!mode) return h+'</div>';
+  h+='<div class="people-grid">'+list.map(p=>{
       const name=personName(p), url=peoplePhotoURLs[p.id];
       const face=url?'<img class="pphoto" data-person-img="'+p.id+'" src="'+esc(url)+'" alt="">':'<span class="pinitial" data-person-initial="'+p.id+'" aria-hidden="true">'+esc(name.charAt(0).toUpperCase())+'</span>';
       const voice=peopleHasVoice[p.id]?'<span class="pvoice" data-person-voicebadge="'+p.id+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>':'';
@@ -4778,10 +4778,11 @@ function peopleHTML(){
         +'<button class="pedit" data-person-edit="'+p.id+'" aria-label="'+esc(q.edit+' '+name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/></svg></button></div>';
     }).join('')+'</div>';
   if(peopleEditing){
-    const p=PEOPLE.find(x=>x.id===peopleEditing);
+    const p=allPeople().find(x=>x.id===peopleEditing);
     if(p){
       h+='<div class="people-editor" id="peopleEditor"><h4>'+esc(q.edit)+' · '+esc(p.role[L()]||p.role.es)+'</h4><p class="phint">'+esc(q.hint)+'</p>'
         +'<label for="personNameInput">'+esc(q.name)+'</label><input type="text" id="personNameInput" maxlength="24" value="'+esc(personName(p))+'" autocomplete="off">'
+        +(p.custom?'<label>Descripción</label><input type="text" id="personDescInput" maxlength="40" value="'+esc(p.role.es)+'" autocomplete="off">':'')
         +'<input type="file" id="personPhotoInput" accept="image/*" hidden>'
         +'<div class="people-actions">'
         +'<button id="personPhotoBtn">'+esc(q.photo)+'</button>'
@@ -4793,11 +4794,11 @@ function peopleHTML(){
         +'</div></div>';
     }
   }
-  if(mode==='cole') h+=schoolHTML();
+  if(mode==='cole') h+='<button class="bigbtn soft" id="peopleAddBtn">＋ Agregar persona</button>'+schoolHTML();
   return h+'</div>';
 }
 async function refreshPeopleMedia(){
-  for(const p of PEOPLE){
+  for(const p of allPeople()){
     try{
       if(!peoplePhotoURLs[p.id]){
         const blob=await recOp('get',personPhotoKey(p.id));
@@ -4822,13 +4823,26 @@ async function refreshPeopleMedia(){
     }catch(e){}
   }
 }
+function playColeClips(keys){
+  allowExplicitSpeech(60000); stopAudio();
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=248',text:'',direct:true}));
+  playClipQueue();
+}
 function personSay(p){
   const q=ppt(), name=personName(p);
   const phrase=p.place?q.wantPlace(name):q.want(name);
   mivozPhrase=phrase; mivozLast=null;
   const el=document.getElementById('mivozPhrase');
   if(el){ el.textContent=phrase; el.style.display='block'; }
-  speakDynamic(phrase,true);
+  /* v243 Colegio ES: clip humano cálido, sin TTS robótico.
+     Nombre personalizado: su voz grabada si existe. */
+  if(p.cat==='cole'){
+    /* v248: persona agregada no tiene clip cole-quiero-*; su voz grabada. */
+    if(!p.custom&&name===(p.def[L()]||p.def.es)) playColeClips('cole-quiero-'+p.id);
+    else playPersonVoice(p.id);
+    return;
+  }
+  playPersonVoice(p.id); /* v246 familia: voz grabada, nunca TTS robótico */
 }
 async function playPersonVoice(id){
   try{
@@ -4844,7 +4858,8 @@ async function playPersonVoice(id){
 function savePersonName(){
   if(!peopleEditing) return;
   const input=document.getElementById('personNameInput');
-  if(input){ peopleData().names[peopleEditing]=input.value.replace(/\s+/g,' ').trim().slice(0,24); save(); }
+  if(input){ const v=input.value.replace(/\s+/g,' ').trim().slice(0,24); peopleData().names[peopleEditing]=v;
+    const c=customPeople().find(x=>x.id===peopleEditing); if(c){ const raw=peopleData().custom.find(x=>x.id===peopleEditing); if(raw){raw.name=v; const di=document.getElementById('personDescInput'); if(di)raw.desc=di.value.trim().slice(0,40);} } save(); }
 }
 async function setPersonPhoto(id,file){
   const q=ppt();
@@ -4886,11 +4901,17 @@ async function togglePersonRecording(id){
 }
 function bindPeople(main){
   refreshPeopleMedia(); bindSchool(main);
+  const addBtn=document.getElementById('peopleAddBtn');
+  if(addBtn) addBtn.addEventListener('click',()=>{ const d=peopleData(); if(!Array.isArray(d.custom))d.custom=[];
+    const id='c'+Date.now().toString(36); d.custom.push({id:id,name:'Persona',desc:''}); peopleEditing=id; save(); render(); });
   main.querySelectorAll('[data-people-mode]').forEach(b=>b.addEventListener('click',()=>{
-    savePersonName(); peopleData().mode=b.dataset.peopleMode; peopleEditing=null; save(); render();
+    savePersonName();
+    peopleOpen=peopleOpen===b.dataset.peopleMode?null:b.dataset.peopleMode;
+    if(peopleOpen) peopleData().mode=peopleOpen;
+    peopleEditing=null; save(); render();
   }));
   main.querySelectorAll('[data-person]').forEach(card=>{
-    const open=()=>{ const p=PEOPLE.find(x=>x.id===card.dataset.person); if(p) personSay(p); };
+    const open=()=>{ const p=allPeople().find(x=>x.id===card.dataset.person); if(p) personSay(p); };
     card.addEventListener('click',e=>{ if(e.target.closest('[data-person-edit]')) return; open(); });
     card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
   });
@@ -4956,11 +4977,11 @@ function schoolData(){
   return S.school;
 }
 function schoolPhotoKey(id){ return currentUser+':school-photo:'+id; }
-function schoolSay(phrase){
+function schoolSay(phrase,clipKey){
   mivozPhrase=phrase; mivozLast=null;
   const el=document.getElementById('mivozPhrase');
   if(el){ el.textContent=phrase; el.style.display='block'; }
-  speakDynamic(phrase,true);
+  if(clipKey){ playColeClips(clipKey); return; } /* v246 cole 5 idiomas sin TTS */
 }
 function schoolHTML(){
   const q=sct(), d=schoolData();
@@ -4987,7 +5008,7 @@ function schoolHTML(){
       +'<button class="school-chip" data-school-cycle="then"><small>'+esc(q.then)+'</small><b>'+esc(q.steps[d.then])+'</b></button></div>'
       +'<button class="school-say" id="schoolFirstThenSay">'+esc(q.sayFirstThen(q.steps[d.first],q.steps[d.then]))+'</button></div>'
       +'<div class="school-sec"><h4>'+esc(q.feel)+'</h4><div class="school-feel">'
-      +q.feels.map(f=>'<button data-school-feel="'+esc(f)+'">'+esc(f)+'</button>').join('')
+      +q.feels.map((f,i)=>'<button data-school-feel="'+esc(f)+'" data-school-feel-i="'+i+'" aria-label="'+esc(f)+'"><span class="feelic" aria-hidden="true">'+['😢','🤗','🌿','🆘'][i]+'</span><span class="feeltx">'+esc(f)+'</span></button>').join('')
       +'</div></div>'
       +'<div class="school-sec"><h4>'+esc(q.people)+'</h4><div class="school-people">'
       +PEOPLE.filter(p=>p.cat==='cole'&&!p.place).map(p=>{
@@ -5045,8 +5066,8 @@ function bindSchool(main){
   const q=sct(), d=schoolData();
   main.querySelectorAll('[data-school-step]').forEach(card=>{
     const open=()=>{ const id=card.dataset.schoolStep;
-      if(d.done[id]){ delete d.done[id]; save(); render(); schoolSay(q.nextSay(q.steps[id])); }
-      else{ d.done[id]=true; save(); render(); schoolSay(q.doneSay(q.steps[id])); } };
+      if(d.done[id]){ delete d.done[id]; save(); render(); schoolSay(q.nextSay(q.steps[id]),'cole-ahora-'+id); }
+      else{ d.done[id]=true; save(); render(); schoolSay(q.doneSay(q.steps[id]),'cole-hecho-'+id); } };
     card.addEventListener('click',e=>{ if(e.target.closest('[data-school-edit]')) return; open(); });
     card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
   });
@@ -5062,25 +5083,25 @@ function bindSchool(main){
     const key=b.dataset.schoolCycle;
     const i=SCHOOL_STEPS.indexOf(d[key]);
     d[key]=SCHOOL_STEPS[(i+1)%SCHOOL_STEPS.length]; save(); render();
-    schoolSay(q.sayFirstThen(q.steps[d.first],q.steps[d.then]));
+    schoolSay(q.sayFirstThen(q.steps[d.first],q.steps[d.then]),['cole-primero-'+d.first,'cole-despues-'+d.then]);
   }));
   const ftSay=main.querySelector('#schoolFirstThenSay');
-  if(ftSay) ftSay.addEventListener('click',()=>schoolSay(q.sayFirstThen(q.steps[d.first],q.steps[d.then])));
-  main.querySelectorAll('[data-school-feel]').forEach(b=>b.addEventListener('click',()=>schoolSay(b.dataset.schoolFeel+'.')));
+  if(ftSay) ftSay.addEventListener('click',()=>schoolSay(q.sayFirstThen(q.steps[d.first],q.steps[d.then]),['cole-primero-'+d.first,'cole-despues-'+d.then]));
+  main.querySelectorAll('[data-school-feel]').forEach(b=>b.addEventListener('click',()=>schoolSay(b.dataset.schoolFeel+'.','cole-siento-'+b.dataset.schoolFeelI)));
   main.querySelectorAll('[data-school-person]').forEach(b=>b.addEventListener('click',()=>{
     const p=PEOPLE.find(x=>x.id===b.dataset.schoolPerson); if(p) personSay(p);
   }));
   main.querySelectorAll('[data-school-left]').forEach(b=>b.addEventListener('click',()=>{
     d.left=Math.max(0,Math.min(9,d.left+(+b.dataset.schoolLeft||0))); save(); render();
-    schoolSay(q.sayLeft(d.left));
+    schoolSay(q.sayLeft(d.left),'cole-faltan-'+d.left);
   }));
   const countSay=main.querySelector('#schoolCountSay');
-  if(countSay) countSay.addEventListener('click',()=>schoolSay(q.sayLeft(d.left)));
+  if(countSay) countSay.addEventListener('click',()=>schoolSay(q.sayLeft(d.left),'cole-faltan-'+d.left));
 }
 
 function pageMivoz(){
   const T2=mvt();
-  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
+  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead">'+(peoplePhotoURLs.yo?'<img class="mvyo" src="'+esc(peoplePhotoURLs.yo)+'" alt="">':'<span class="mvyo mvyo-init" aria-hidden="true">'+esc(personName(PEOPLE[0]).charAt(0).toUpperCase())+'</span>')
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="kidseg" role="group" aria-label="'+esc(t('whoTalks'))+'">'
     + OKAPIZO_VOICES.map(v=>'<button data-mvvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'"><span class="voicewave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7.5v9M13 5v14M17.5 8v8M21 10.5v3"/></svg></span>'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('')
@@ -10370,7 +10391,7 @@ function rcacct(){return RC_ACCT[L()]||RC_ACCT.es;}
 
 
 const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],pickedContacts:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,codeDraft:'',codeErr:'',codeBusy:false,codeOpen:false,resendBusy:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
-try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);}else{const sv=String(sessionStorage.getItem('okapizo:chatreal-pending')||'').trim().toUpperCase();RC.pending=/^OK-[A-Z0-9]{8}$/.test(sv)?sv:'';}}catch(e){}
+try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);localStorage.setItem('okapizo:chatreal-pending',c);}else{const sv=String(sessionStorage.getItem('okapizo:chatreal-pending')||localStorage.getItem('okapizo:chatreal-pending')||'').trim().toUpperCase();RC.pending=/^OK-[A-Z0-9]{8}$/.test(sv)?sv:'';}}catch(e){}
 
 const RC_ACCEPT_T={
  es:{help:'Pega el código OK-… o el enlace completo de la invitación.',need:'Pega primero el código o el enlace de la invitación 💛',bad:'Ese código no parece de OKAPIZO. Revisa que sea OK- seguido de 8 letras o números, o pega el enlace completo.',invalid:'Ese enlace ya se usó o pasó su tiempo. Si ya entraste, tu chat está en Chats 💛 Si no, pide a esa persona que toque «Reenviar invitación» y te mande el enlace nuevo.',adult:'Primero entra en OKAPIZO Conecta con tu nombre y acepta entrar. Después pega el código otra vez.',blocked:'No se pudo aceptar esta invitación. Pide a esa persona que te envíe una nueva 💛',checking:'Aceptando…',ready:'Código listo para aceptar ✓'},
@@ -10393,12 +10414,17 @@ function rcExtractInviteCode(raw){
 function rcAcceptedInvites(){try{return JSON.parse(localStorage.getItem('okapizo:chatreal-accepted')||'{}')||{};}catch(e){return{};}}
 function rcRememberAccepted(code,conv){try{const m=rcAcceptedInvites();m[code]=conv;localStorage.setItem('okapizo:chatreal-accepted',JSON.stringify(m));}catch(e){}}
 async function rcAcceptInviteOnce(c,code){
+  /* Contacto permanente: aceptar crea la membresia en el servidor (RPC
+     accept_invite) una sola vez y queda guardada; nunca hay que reenviar
+     la invitacion para poder escribir a esa persona. */
   const known=rcAcceptedInvites()[code]; if(known)return known;
   if(RC.accepting===code&&RC.acceptPromise)return RC.acceptPromise;
   RC.accepting=code;
-  RC.acceptPromise=(async()=>{try{const conv=await rcAcceptInviteOnce(c,code);rcRememberAccepted(code,conv);return conv;}catch(e){const k=rcAcceptedInvites()[code];if(k&&/invite_invalid/i.test(String((e&&e.message)||e)))return k;throw e;}finally{RC.accepting='';RC.acceptPromise=null;}})();
+  RC.acceptPromise=(async()=>{try{const conv=rcMust(await c.rpc('accept_invite',{code:code}));rcRememberAccepted(code,conv);return conv;}catch(e){const k=rcAcceptedInvites()[code];if(k&&/invite_invalid/i.test(String((e&&e.message)||e)))return k;throw e;}finally{RC.accepting='';RC.acceptPromise=null;}})();
   return RC.acceptPromise;
 }
+function rcClearPendingInvite(){RC.pending='';try{sessionStorage.removeItem('okapizo:chatreal-pending');localStorage.removeItem('okapizo:chatreal-pending');}catch(e){}}
+function rcSavePendingInvite(code){RC.pending=code;try{sessionStorage.setItem('okapizo:chatreal-pending',code);localStorage.setItem('okapizo:chatreal-pending',code);}catch(e){}}
 async function rcCreateInviteCode(c,conv){
   /* Enlace para la familia: 30 días y reutilizable (máx. del servidor: 10 usos).
      Antes: 7 días y 1 uso; reabrir el enlace decía «caducada o cancelada». */
@@ -10435,7 +10461,7 @@ async function rcLoad(){
         try{RC.profile=rcMust(await c.from('profiles').upsert({id:RC.user.id,display_name:rcKnownName().slice(0,40),role:'familia',lang:L(),is_adult:true},{onConflict:'id'}).select().single());}catch(e){}
       }
       if(RC.profile){try{localStorage.setItem('okapizo:chatreal-name',RC.profile.display_name||rcKnownName());}catch(e){}}
-      if(RC.profile&&RC.pending){const pc=rcExtractInviteCode(RC.pending);if(pc){try{const conv=await rcAcceptInviteOnce(c,pc);RC.pending='';RC.codeDraft='';RC.codeErr='';sessionStorage.removeItem('okapizo:chatreal-pending');RC.current=conv;RC.view='chats';RC.setView=null;}catch(e){RC.codeDraft=pc;RC.codeErr=rcInviteErrText(e);RC.err='';RC.pending='';RC.view='contacts';RC.codeOpen=true;sessionStorage.removeItem('okapizo:chatreal-pending');}}else{RC.pending='';sessionStorage.removeItem('okapizo:chatreal-pending');}}
+      if(RC.profile&&RC.pending){const pc=rcExtractInviteCode(RC.pending);if(pc){try{const conv=await rcAcceptInviteOnce(c,pc);rcClearPendingInvite();RC.codeDraft='';RC.codeErr='';RC.current=conv;RC.view='chats';RC.setView=null;}catch(e){RC.codeDraft=pc;RC.codeErr=rcInviteErrText(e);RC.err='';rcSavePendingInvite(pc);RC.view='contacts';RC.codeOpen=true;}}else{rcClearPendingInvite();}}
       if(RC.profile){
         RC.convs=rcMust(await c.from('conversations').select('*').order('created_at',{ascending:false}))||[];
         RC.last={};RC.unread={};
@@ -10478,6 +10504,18 @@ function rcMemberName(convId,uid){const ms=RC.members[convId]||[];const m=ms.fin
 function rcCleanTitle(conv){const raw=String((conv&&conv.title)||'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim();const mine=String((RC.profile&&RC.profile.display_name)||'').trim().toLowerCase();if(!raw||raw.toLowerCase()===mine)return '';return raw;}
 function rcOthers(conv){return (RC.members[conv.id]||[]).filter(x=>!RC.user||x.id!==RC.user.id);}
 function rcIsPending(conv){return !rcOthers(conv).length&&!RC.last[conv.id];}
+const RC_MYCONTACTS_T={es:{title:'Mis contactos',sub:'Ya están contigo. Toca y escríbele 💛'},en:{title:'My contacts',sub:'Already with you. Tap and write 💛'},pt:{title:'Os meus contatos',sub:'Já estão contigo. Toca e escreve 💛'},fr:{title:'Mes contacts',sub:'Déjà avec toi. Touche et écris 💛'},it:{title:'I miei contatti',sub:'Sono già con te. Tocca e scrivi 💛'}};
+function rcMyContactsHTML(){
+  /* Contactos permanentes: personas que ya aceptaron (miembros de mis
+     conversaciones en el servidor). No dependen de ninguna invitacion. */
+  const byUser={};
+  (RC.convs||[]).forEach(conv=>{rcOthers(conv).forEach(o=>{const prev=byUser[o.id];const score=(RC.last[conv.id]?2:0)+((RC.members[conv.id]||[]).length===2?1:0);if(!prev||score>prev.score)byUser[o.id]={person:o,conv:conv.id,score:score};});});
+  const list=Object.values(byUser).sort((a,b)=>String(a.person.name||'').localeCompare(String(b.person.name||'')));
+  if(!list.length)return '';
+  const mt=RC_MYCONTACTS_T[L()]||RC_MYCONTACTS_T.es;
+  return '<p class="rc-small-line" style="font-weight:800;color:#0b3556;margin:2px 0 0">'+esc(mt.title)+'</p><p class="rc-small-line" style="margin:0 0 6px">'+esc(mt.sub)+'</p>'
+    +list.map(x=>'<button type="button" class="rc-wa-row" data-rcconv="'+esc(x.conv)+'">'+rcAvatarHTML(x.person)+'<span><b>'+esc(x.person.name||'OKAPIZO 💛')+'</b><small>'+esc((RC.last[x.conv]&&RC.last[x.conv].body)||'')+'</small></span></button>').join('');
+}
 function rcLocalNames(){try{return JSON.parse(localStorage.getItem('okapizo:chatreal-names')||'{}')||{};}catch(e){return{};}}
 function rcRememberName(id,name){name=String(name||'').trim().slice(0,40);if(!id||!name)return;try{const m=rcLocalNames();m[id]=name;localStorage.setItem('okapizo:chatreal-names',JSON.stringify(m));}catch(e){}}
 function rcConvTitle(conv){const others=rcOthers(conv);const clean=rcCleanTitle(conv);if(others.length===1)return others[0].name||clean||rcz().inviteChat;if(others.length>1)return clean||others.map(x=>x.name).join(', ');return rcLocalNames()[conv.id]||clean||rcz().inviteChat;}
@@ -11314,7 +11352,8 @@ function rcRender(keepScroll){
       +'<button type="button" class="rc-primary rc-newbig" id="'+rcBtn+'">'+esc(t.enterShort)+'</button></div>';
   }else if(!RC.current){
     if(RC.view==='contacts'){
-      h+='<button type="button" class="rc-wa-row" id="rcGroupBtn"><span class="rc-wa-ava">'+rcIcon('group')+'</span><span><b>'+esc(rcy().newGroup)+'</b><small>'+esc(rcy().newGroupSub)+'</small></span></button>'
+      h+=rcMyContactsHTML()
+        +'<button type="button" class="rc-wa-row" id="rcGroupBtn"><span class="rc-wa-ava">'+rcIcon('group')+'</span><span><b>'+esc(rcy().newGroup)+'</b><small>'+esc(rcy().newGroupSub)+'</small></span></button>'
         +'<button type="button" class="rc-wa-row" id="rcNewContactBtn" aria-expanded="'+(!!RC.inviteOpen)+'"><span class="rc-wa-ava gold">'+rcIcon('userPlus')+'</span><span><b>'+esc(rcy().newContact)+'</b><small>'+esc(rcy().newContactSub)+'</small></span></button>'
         +rcChoicesHTML()
         +'<button type="button" class="rc-pick-big" id="rcPickPhone">'+rcIcon('contacts')+esc(rcPlain(rcy().pickPhone))+'</button>'
@@ -11464,8 +11503,9 @@ function rcBind(){
     RC.busy=true;RC.entering=true;RC.err='';rcRender();
     try{
       const c=await rcClient();
-      const r=await c.auth.signInAnonymously();rcMust(r);
-      RC.user=(r.data&&r.data.user)||null;
+      let sess=null;try{const sr=await c.auth.getSession();sess=(sr.data&&sr.data.session)||null;}catch(e){}
+      if(sess&&sess.user){RC.user=sess.user;}
+      else{const r=await c.auth.signInAnonymously();rcMust(r);RC.user=(r.data&&r.data.user)||null;}
       if(!RC.user){const u=await c.auth.getUser();RC.user=(u.data&&u.data.user)||null;}
       if(!RC.user)throw new Error('offline');
       RC.profile=rcMust(await c.from('profiles').upsert({id:RC.user.id,display_name:name,role:'familia',lang:L(),is_adult:true},{onConflict:'id'}).select().single());
@@ -11534,8 +11574,8 @@ function rcBind(){
     RC.codeDraft=code;RC.codeErr='';RC.codeBusy=true;rcRender();
     try{
       const c=await rcClient();
-      const conv=rcMust(await c.rpc('accept_invite',{code:code}));
-      RC.pending='';RC.codeDraft='';RC.codeErr='';sessionStorage.removeItem('okapizo:chatreal-pending');
+      const conv=await rcAcceptInviteOnce(c,code);
+      rcClearPendingInvite();RC.codeDraft='';RC.codeErr='';
       RC.current=conv;RC.view='chats';RC.setView=null;RC.codeOpen=false;RC.notice=t.done;RC.codeBusy=false;
       await rcLoad();
       if(RC.current!==conv||!RC.convs.some(x=>x.id===conv)){RC.current=conv;await rcOpenThread(conv);}
@@ -15459,7 +15499,7 @@ function go(p,opts){
   if(S.settings.mode==='kid'&&p==='padres') p='inicio';
   const prev=page;
   page=p;
-  if(p==='mivoz'&&!opts.keepMivoz) mivozCat=null;
+  if(p==='mivoz'&&!opts.keepMivoz){ mivozCat=null; peopleOpen=null; peopleEditing=null; }
   if(p==='sos'&&prev!=='sos'&&!opts.fromPop){ sosSel=null; sosText=''; }
   if(p!==prev && !['inicio','sos','legal'].includes(p)) learnEvent('pages',p);
   closeDrawer(); render(); window.scrollTo(0,0);
