@@ -1,0 +1,240 @@
+// OKAPIZO Conecta — Web Push con la app cerrada (v260)
+// Edge Function de Supabase. Dos entradas, ambas verificadas aquí:
+//  1) Database Webhook INSERT en public.messages
+//     -> header x-okapizo-webhook-secret == PUSH_WEBHOOK_SECRET
+//  2) Llamada / videollamada / perdida desde la app del que llama
+//     -> JWT del usuario (functions.invoke lo manda solo); se comprueba
+//        que es miembro activo de la conversación.
+// Desplegar con verify_jwt = false (el webhook no trae JWT de usuario);
+// la seguridad la hace esta función, no queda abierta.
+//
+// Secrets necesarios (Edge Functions > Secrets):
+//   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT,
+//   PUSH_WEBHOOK_SECRET
+// SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY los inyecta Supabase.
+
+import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const VAPID_PUBLIC = Deno.env.get("VAPID_PUBLIC_KEY") || "";
+const VAPID_PRIVATE = Deno.env.get("VAPID_PRIVATE_KEY") || "";
+const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") || "mailto:okapizoss@gmail.com";
+const WEBHOOK_SECRET = Deno.env.get("PUSH_WEBHOOK_SECRET") || "";
+
+const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+
+if (VAPID_PUBLIC && VAPID_PRIVATE) {
+  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
+}
+
+const T: Record<string, Record<string, string>> = {
+  es: { msg: "Mensaje nuevo", photo: "📷 Foto", video: "🎥 Vídeo", audio: "🎤 Nota de voz", file: "📎 Archivo", call: "📞 Llamada entrante", vcall: "🎥 Videollamada entrante", missed: "📞 Llamada perdida", open: "Abrir" },
+  en: { msg: "New message", photo: "📷 Photo", video: "🎥 Video", audio: "🎤 Voice note", file: "📎 File", call: "📞 Incoming call", vcall: "🎥 Incoming video call", missed: "📞 Missed call", open: "Open" },
+  pt: { msg: "Mensagem nova", photo: "📷 Foto", video: "🎥 Vídeo", audio: "🎤 Nota de voz", file: "📎 Ficheiro", call: "📞 Chamada a entrar", vcall: "🎥 Videochamada a entrar", missed: "📞 Chamada perdida", open: "Abrir" },
+  fr: { msg: "Nouveau message", photo: "📷 Photo", video: "🎥 Vidéo", audio: "🎤 Note vocale", file: "📎 Fichier", call: "📞 Appel entrant", vcall: "🎥 Appel vidéo entrant", missed: "📞 Appel manqué", open: "Ouvrir" },
+  it: { msg: "Nuovo messaggio", photo: "📷 Foto", video: "🎥 Video", audio: "🎤 Nota vocale", file: "📎 File", call: "📞 Chiamata in arrivo", vcall: "🎥 Videochiamata in arrivo", missed: "📞 Chiamata persa", open: "Apri" },
+};
+const tr = (lang: string) => T[lang] || T.es;
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+// Miembros activos de la conversación excepto el remitente.
+async function recipients(convId: string, senderId: string) {
+  const { data, error } = await admin
+    .from("conversation_members")
+    .select("user_id")
+    .eq("conversation_id", convId)
+    .neq("user_id", senderId)
+    .is("left_at", null)
+    .is("deleted_at", null);
+  if (error) throw error;
+  return (data || []).map((r: { user_id: string }) => r.user_id);
+}
+
+async function senderName(senderId: string) {
+  const { data } = await admin
+    .from("profiles")
+    .select("display_name")
+    .eq("id", senderId)
+    .maybeSingle();
+  return (data?.display_name || "OKAPIZO Conecta").slice(0, 60);
+}
+
+// Envía a todos los móviles de los destinatarios; borra suscripciones
+// caducadas (404/410) para que no se acumulen.
+async function sendToUsers(
+  userIds: string[],
+  make: (lang: string) => Record<string, unknown>,
+  opts: { ttl: number; urgency: string; topic?: string },
+) {
+  if (!userIds.length) return { sent: 0, failed: 0, pruned: 0 };
+  const { data: subs, error } = await admin
+    .from("push_subscriptions")
+    .select("id,user_id,endpoint,p256dh,auth,lang")
+    .in("user_id", userIds);
+  if (error) throw error;
+  let sent = 0, failed = 0, pruned = 0;
+  await Promise.allSettled((subs || []).map(async (s) => {
+    const payload = JSON.stringify(make(s.lang || "es"));
+    try {
+      await webpush.sendNotification(
+        { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+        payload,
+        { TTL: opts.ttl, urgency: opts.urgency, topic: opts.topic },
+      );
+      sent++;
+    } catch (e) {
+      const code = (e as { statusCode?: number })?.statusCode;
+      if (code === 404 || code === 410) {
+        await admin.from("push_subscriptions").delete().eq("id", s.id);
+        pruned++;
+      } else {
+        failed++;
+      }
+    }
+  }));
+  return { sent, failed, pruned };
+}
+
+async function handleMessage(record: Record<string, unknown>) {
+  const convId = String(record.conversation_id || "");
+  const senderId = String(record.sender_id || "");
+  if (!convId || !senderId || record.deleted_at) return json({ ok: true, skipped: true });
+  const [to, name] = await Promise.all([recipients(convId, senderId), senderName(senderId)]);
+  const body = String(record.body || "").trim();
+  const kind = String(record.kind || "");
+  const result = await sendToUsers(to, (lang) => {
+    const a = tr(lang);
+    let preview = body;
+    if (!preview) {
+      preview = kind === "image" ? a.photo
+        : kind === "video" ? a.video
+        : (kind === "audio" || kind === "voice") ? a.audio
+        : String(record.attachment_name || a.file);
+    }
+    return {
+      title: name,
+      body: preview.slice(0, 140),
+      kind: "message",
+      convId,
+      tag: "okapizo-msg-" + convId,
+      openLabel: a.open,
+      url: "./?conecta=" + convId,
+    };
+  }, { ttl: 86400, urgency: "normal", topic: ("msg" + convId.replace(/-/g, "")).slice(0, 32) });
+  return json({ ok: true, ...result });
+}
+
+async function handleCall(req: Request, body: Record<string, unknown>) {
+  // JWT del que llama: sin usuario válido no hay push de llamada.
+  const authz = req.headers.get("Authorization") || "";
+  const token = authz.replace(/^Bearer\s+/i, "");
+  if (!token) return json({ error: "unauthorized" }, 401);
+  const { data: userData, error: userErr } = await admin.auth.getUser(token);
+  const user = userData?.user;
+  if (userErr || !user) return json({ error: "unauthorized" }, 401);
+
+  const convId = String(body.conversation_id || "");
+  const callId = String(body.call_id || "").slice(0, 80);
+  const kind = body.type === "missed" ? "missed" : "call";
+  const video = !!body.video;
+  if (!convId || !callId) return json({ error: "bad_request" }, 400);
+
+  // El que llama debe ser miembro activo de esa conversación.
+  const { data: mine } = await admin
+    .from("conversation_members")
+    .select("user_id")
+    .eq("conversation_id", convId)
+    .eq("user_id", user.id)
+    .is("left_at", null)
+    .is("deleted_at", null)
+    .maybeSingle();
+  if (!mine) return json({ error: "not_member" }, 403);
+
+  // Anti-duplicado con re-aviso (v260): el que llama reintenta a los
+  // 9 s y 20 s si no suena (TikTok/segundo plano); un re-aviso pasados
+  // 8 s vuelve a sonar (renotify), antes se descarta como duplicado.
+  // Anti-spam: máximo 10 llamadas por persona y 5 minutos.
+  const { data: prev } = await admin.from("push_call_events")
+    .select("id,created_at").eq("sender_id", user.id)
+    .eq("call_id", callId).eq("kind", kind).maybeSingle();
+  if (prev) {
+    const age = Date.now() - new Date(prev.created_at).getTime();
+    if (age < 8000) return json({ ok: true, duplicate: true });
+    await admin.from("push_call_events")
+      .update({ created_at: new Date().toISOString() }).eq("id", prev.id);
+  } else {
+    const { error: dupErr } = await admin.from("push_call_events").insert({
+      sender_id: user.id, conversation_id: convId, call_id: callId, kind,
+    });
+    if (dupErr) return json({ ok: true, duplicate: true });
+  }
+  const since = new Date(Date.now() - 5 * 60000).toISOString();
+  const { count } = await admin
+    .from("push_call_events")
+    .select("id", { count: "exact", head: true })
+    .eq("sender_id", user.id)
+    .gte("created_at", since);
+  if ((count || 0) > 10) return json({ ok: true, rate_limited: true });
+
+  const [to, name] = await Promise.all([recipients(convId, user.id), senderName(user.id)]);
+  const pushKind = kind === "missed" ? "missed" : (video ? "videocall" : "call");
+  const result = await sendToUsers(to, (lang) => {
+    const a = tr(lang);
+    return {
+      title: name,
+      body: kind === "missed" ? a.missed : (video ? a.vcall : a.call),
+      kind: pushKind,
+      convId,
+      callId,
+      tag: "okapizo-call-" + callId,
+      requireInteraction: kind !== "missed",
+      vibrate: kind === "missed" ? [200, 100, 200] : [400, 200, 400, 200, 400, 200, 400],
+      openLabel: a.open,
+      url: "./?conecta=" + convId,
+    };
+  }, {
+    // La llamada suena 60 s en la app: el push caduca con ella.
+    ttl: kind === "missed" ? 3600 : 60,
+    urgency: "high",
+    topic: callId.replace(/-/g, "").slice(0, 32),
+  });
+  return json({ ok: result.sent > 0, reason: result.sent ? undefined : "no_subscriptions", ...result });
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  if (!VAPID_PUBLIC || !VAPID_PRIVATE) return json({ error: "vapid_not_configured" }, 500);
+  let body: Record<string, unknown> = {};
+  try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
+  try {
+    // 1) Webhook de base de datos (mensaje nuevo)
+    const hookSecret = req.headers.get("x-okapizo-webhook-secret") || "";
+    if (hookSecret) {
+      if (!WEBHOOK_SECRET || hookSecret !== WEBHOOK_SECRET) {
+        return json({ error: "unauthorized" }, 401);
+      }
+      if (body.table === "messages" && body.type === "INSERT" && body.record) {
+        return await handleMessage(body.record as Record<string, unknown>);
+      }
+      return json({ ok: true, skipped: true });
+    }
+    // 2) Llamada / perdida desde la app
+    if (body.type === "call" || body.type === "missed") {
+      return await handleCall(req, body);
+    }
+    return json({ error: "bad_request" }, 400);
+  } catch (e) {
+    console.error("okapizo-push", String((e as Error)?.message || e).slice(0, 300));
+    return json({ error: "internal" }, 500);
+  }
+});
