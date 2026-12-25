@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v256';
+const CACHE = 'okapizo-app-v257';
 const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -202,7 +202,7 @@ self.addEventListener('fetch', (event) => {
 });
 
 
-/* v256 notificaciones Conecta: tocar abre la app en ese chat.
+/* v257 notificaciones Conecta: tocar abre la app en ese chat.
    'push' queda listo para cuando el servidor (Supabase + VAPID)
    envie avisos con la app cerrada del todo. */
 self.addEventListener('push', (event) => {
@@ -217,6 +217,8 @@ self.addEventListener('push', (event) => {
     badge: 'icons/icon-192.png?v=guardian',
     tag: data.tag || 'okapizo-conecta',
     renotify: true,
+    silent: false,
+    timestamp: Date.now(),
     requireInteraction: !!data.requireInteraction,
     vibrate: data.vibrate || [200, 100, 200],
     data: { convId: data.convId || '', kind: data.kind || 'message', url: data.url || ('./?conecta=' + (data.convId || '')) }

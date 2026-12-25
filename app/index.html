@@ -4729,7 +4729,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=256',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=257',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4892,7 +4892,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=256',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=257',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4920,7 +4920,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=256',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=257',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -10615,7 +10615,7 @@ async function rcLoad(keepErr){
   RC.busy=false;RC.loaded=true;RC.entering=false;rcRender();rcSignAvatars();rcCallListenAll();rcGlobalListen();
 }
 
-/* ===== v256 avisos Conecta: sonido + vibracion + notificacion =====
+/* ===== v257 avisos Conecta tipo WhatsApp: sonido + vibracion + notificacion =====
    Antes la llamada entrante SOLO vibraba y el mensaje no avisaba de
    nada si no estabas mirando ese hilo: por eso "no llegan". Ahora:
    mensaje = dos notas suaves; llamada/videollamada = timbre repetido
@@ -10630,6 +10630,11 @@ const RC_ALERT_T={
  pt:{title:'Avisos e sons',on:'Ativos: mensagens e chamadas tocam e avisam',off:'Toca para ativar avisos de mensagens e chamadas',denied:'Bloqueados no telemóvel: permite nas definições do navegador para o OKAPIZO',bannerT:'Ativa os avisos do Conecta',bannerB:'Para ouvires mensagens, chamadas e videochamadas mesmo noutro ecrã.',msg:'Mensagem nova',photo:'📷 Foto',video:'🎥 Vídeo',audio:'🎤 Nota de voz',file:'📎 Ficheiro',sticker:'Autocolante',call:'Está a ligar-te no OKAPIZO Conecta',vcall:'Chamada de vídeo no OKAPIZO Conecta',test:'É assim que uma mensagem vai soar 💛'},
  fr:{title:'Alertes et sons',on:'Activés : messages et appels sonnent et préviennent',off:'Touche pour activer les alertes messages et appels',denied:'Bloqués sur le téléphone : autorise-les dans les réglages du navigateur pour OKAPIZO',bannerT:'Active les alertes Conecta',bannerB:'Pour entendre messages, appels et visios même sur un autre écran.',msg:'Nouveau message',photo:'📷 Photo',video:'🎥 Vidéo',audio:'🎤 Note vocale',file:'📎 Fichier',sticker:'Sticker',call:'T’appelle sur OKAPIZO Conecta',vcall:'Appel vidéo sur OKAPIZO Conecta',test:'Voici le son d’un message 💛'},
  it:{title:'Avvisi e suoni',on:'Attivi: messaggi e chiamate suonano e avvisano',off:'Tocca per attivare avvisi di messaggi e chiamate',denied:'Bloccati sul telefono: consentili nelle impostazioni del browser per OKAPIZO',bannerT:'Attiva gli avvisi Conecta',bannerB:'Per sentire messaggi, chiamate e videochiamate anche in un’altra schermata.',msg:'Nuovo messaggio',photo:'📷 Foto',video:'🎥 Video',audio:'🎤 Nota vocale',file:'📎 File',sticker:'Adesivo',call:'Ti chiama su OKAPIZO Conecta',vcall:'Videochiamata su OKAPIZO Conecta',test:'Ecco come suonerà un messaggio 💛'}};
+Object.assign(RC_ALERT_T.es,{testTitle:'OKAPIZO Conecta',testBody:'Así te avisará un mensaje nuevo 💛',testFail:'El móvil no dejó mostrar el aviso. Revisa Ajustes > Notificaciones > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados en este móvil. Actívalos en Ajustes > Notificaciones para OKAPIZO o Chrome.',recent:'Te avisamos también de mensajes recientes sin leer.'});
+Object.assign(RC_ALERT_T.en,{testTitle:'OKAPIZO Conecta',testBody:'This is how a new message will alert you 💛',testFail:'This phone did not allow the alert. Check Settings > Notifications > OKAPIZO/Chrome.',deniedToast:'Alerts are blocked on this phone. Allow them in Settings > Notifications for OKAPIZO or Chrome.',recent:'We will also alert you about recent unread messages.'});
+Object.assign(RC_ALERT_T.pt,{testTitle:'OKAPIZO Conecta',testBody:'É assim que uma mensagem nova te vai avisar 💛',testFail:'O telemóvel não deixou mostrar o aviso. Vê Definições > Notificações > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados neste telemóvel. Permite em Definições > Notificações para OKAPIZO ou Chrome.',recent:'Também te avisamos de mensagens recentes por ler.'});
+Object.assign(RC_ALERT_T.fr,{testTitle:'OKAPIZO Conecta',testBody:'Voici comment un nouveau message te préviendra 💛',testFail:'Le téléphone n’a pas laissé afficher l’alerte. Vérifie Réglages > Notifications > OKAPIZO/Chrome.',deniedToast:'Alertes bloquées sur ce téléphone. Autorise-les dans Réglages > Notifications pour OKAPIZO ou Chrome.',recent:'Nous te préviendrons aussi des messages récents non lus.'});
+Object.assign(RC_ALERT_T.it,{testTitle:'OKAPIZO Conecta',testBody:'Ecco come ti avviserà un nuovo messaggio 💛',testFail:'Il telefono non ha consentito l’avviso. Controlla Impostazioni > Notifiche > OKAPIZO/Chrome.',deniedToast:'Avvisi bloccati su questo telefono. Consentili in Impostazioni > Notifiche per OKAPIZO o Chrome.',recent:'Ti avviseremo anche dei messaggi recenti non letti.'});
 function rcalert(){return RC_ALERT_T[L()]||RC_ALERT_T.es;}
 function rcAlertPerm(){try{return ('Notification' in window)?Notification.permission:'unsupported';}catch(e){return 'unsupported';}}
 function rcAlertSoundOn(){try{return localStorage.getItem('okapizo:rc-alert-sound')!=='0';}catch(e){return true;}}
@@ -10644,6 +10649,7 @@ function rcAlertUnlock(){
 }
 function rcTone(freq,delay,dur,vol){
   const ctx=rcAlertUnlock();if(!ctx||!rcAlertSoundOn())return;
+  if(ctx.state==='suspended'){ctx.resume().then(()=>rcTone(freq,delay,dur,vol)).catch(()=>{});return;}
   try{
     const t0=ctx.currentTime+(delay||0);
     const o=ctx.createOscillator(),g=ctx.createGain();
@@ -10677,17 +10683,41 @@ function rcRingStop(keepVib){
 }
 async function rcSystemNotify(title,body,opts){
   opts=opts||{};
-  if(rcAlertPerm()!=='granted')return false;
-  const o={body:body||'',icon:'icons/icon-192.png?v=guardian',badge:'icons/icon-192.png?v=guardian',
-    tag:opts.tag||'okapizo-conecta',renotify:true,requireInteraction:!!opts.requireInteraction,
+  if(rcAlertPerm()!=='granted'){RC.alertDiag='permission:'+rcAlertPerm();return false;}
+  let icon='icons/icon-192.png?v=guardian';
+  try{icon=new URL(icon,location.href).href;}catch(e){}
+  const o={body:body||'',icon:icon,badge:icon,
+    tag:opts.tag||'okapizo-conecta',renotify:true,silent:false,
+    requireInteraction:!!opts.requireInteraction,timestamp:Date.now(),
     vibrate:opts.vibrate||[160,80,160],data:{convId:opts.convId||'',kind:opts.kind||'message',url:'./?conecta='+(opts.convId||'')}};
+  /* v257: en Android el constructor Notification() no sirve; tiene
+     que mostrarlo el service worker. Si aun no hay registro activo
+     (primera apertura, actualizacion), se registra/espera aqui en
+     vez de fallar en silencio, que era "no llega nada". */
   try{
-    if('serviceWorker' in navigator){
-      const reg=await navigator.serviceWorker.ready;
-      await reg.showNotification(title,o);return true;
+    if(!('serviceWorker' in navigator))throw new Error('no-sw');
+    let reg=await navigator.serviceWorker.getRegistration();
+    if(!reg)reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+    if(reg&&!reg.active){
+      reg=await Promise.race([navigator.serviceWorker.ready,
+        new Promise(r=>setTimeout(()=>r(reg),3500))]);
     }
+    if(!reg||!reg.showNotification)throw new Error('no-reg');
+    await reg.showNotification(title,o);
+    RC.alertDiag='shown:'+new Date().toISOString();
+    return true;
+  }catch(e){
+    RC.alertDiag='fail:'+String((e&&e.message)||e).slice(0,120);
+    try{localStorage.setItem('okapizo:rc-alert-diag',RC.alertDiag);}catch(e2){}
+    return false;
+  }
+}
+function rcSetBadge(){
+  try{
+    const total=Object.values(RC.unread||{}).reduce((a,b)=>a+(b||0),0);
+    if(total>0&&navigator.setAppBadge)navigator.setAppBadge(total).catch(()=>{});
+    else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});
   }catch(e){}
-  try{new Notification(title,o);return true;}catch(e){return false;}
 }
 async function rcCloseCallNotify(callId){
   try{
@@ -10700,11 +10730,26 @@ async function rcCloseCallNotify(callId){
 async function rcAskAlerts(test){
   rcAlertUnlock();
   let perm=rcAlertPerm();
+  const was=perm;
   if(perm==='default'){
     try{perm=await Notification.requestPermission();}catch(e){}
   }
-  if(test&&perm==='granted'){rcMsgDing();try{if(navigator.vibrate)navigator.vibrate([90,60,90]);}catch(e){}toast(rcalert().test);}
-  else if(test){rcMsgDing();}
+  if(test&&perm==='granted'){
+    rcMsgDing();try{if(navigator.vibrate)navigator.vibrate([90,60,90]);}catch(e){}
+    /* v257 prueba REAL del sistema, como WhatsApp: si no se ve esta
+       notificacion, el problema es del permiso/canal del movil y se
+       dice en claro, no un "activado" falso. */
+    const ok=await rcSystemNotify(rcalert().testTitle,rcalert().testBody,
+      {tag:'okapizo-test-'+Date.now(),kind:'test',vibrate:[120,70,120]});
+    toast(ok?rcalert().test:rcalert().testFail);
+    if(was!=='granted'){
+      /* Recien activado: avisar tambien de lo reciente sin leer. */
+      try{localStorage.setItem('okapizo:rc-alert-last',new Date(Date.now()-15*60000).toISOString());}catch(e){}
+      setTimeout(()=>rcAlertPoll(true),600);
+    }
+  }
+  else if(test&&perm==='denied'){toast(rcalert().deniedToast);}
+  else if(test){rcMsgDing();toast(rcalert().off);}
   rcRender();
   return perm;
 }
@@ -10720,7 +10765,7 @@ function rcMsgAlert(row){
     Object.keys(RC.alertSeen).forEach(k=>{if(Date.now()-RC.alertSeen[k]>3600000)delete RC.alertSeen[k];});}
   const ov=document.getElementById('realChatOverlay');
   const viewing=!document.hidden&&document.hasFocus()&&ov&&ov.classList.contains('open')&&RC.current===row.conversation_id;
-  if(viewing)return; /* ya lo esta viendo: sin ruido */
+  if(viewing){rcSetBadge();return false;} /* ya lo esta viendo: sin ruido */
   const a=rcalert();
   const name=rcMemberName(row.conversation_id,row.sender_id);
   let preview=String(row.body||'').trim();
@@ -10731,8 +10776,48 @@ function rcMsgAlert(row){
   if(preview.length>120)preview=preview.slice(0,120)+'…';
   rcMsgDing();
   try{if(navigator.vibrate)navigator.vibrate([120,70,120]);}catch(e){}
+  rcSetBadge();
   rcSystemNotify((name&&name!=='OKAPIZO'?name:'OKAPIZO Conecta'),preview||a.msg,
     {tag:'okapizo-msg-'+row.conversation_id,convId:row.conversation_id,kind:'message',vibrate:[120,70,120]});
+  return true;
+}
+/* v257 respaldo tipo WhatsApp si Realtime duerme/falla (canal cerrado
+   en segundo plano, RLS/publicacion, red mala): mientras la pagina
+   vive, cada 12 s se buscan mensajes nuevos y se avisa igual.
+   Con la app cerrada del todo sigue haciendo falta Web Push del
+   servidor; esto no lo finge, pero ya no depende de un solo canal. */
+let rcAlertPollTimer=null,rcAlertPolling=false;
+async function rcAlertPoll(force){
+  if(rcAlertPolling||!RC.user||!navigator.onLine)return;
+  rcAlertPolling=true;
+  try{
+    let last='';
+    try{last=localStorage.getItem('okapizo:rc-alert-last')||'';}catch(e){}
+    if(!last){
+      last=new Date().toISOString();
+      try{localStorage.setItem('okapizo:rc-alert-last',last);}catch(e){}
+      return;
+    }
+    const c=await rcClient();
+    const res=await c.from('messages')
+      .select('id,conversation_id,sender_id,body,kind,attachment_name,created_at,deleted_at')
+      .neq('sender_id',RC.user.id).gt('created_at',last).is('deleted_at',null)
+      .order('created_at',{ascending:true}).limit(20);
+    const rows=rcMust(res)||[];
+    let max=last;
+    rows.forEach(row=>{
+      if(row.created_at&&row.created_at>max)max=row.created_at;
+      rcMsgAlert(row);
+    });
+    if(max!==last){try{localStorage.setItem('okapizo:rc-alert-last',max);}catch(e){}}
+    if(rows.length)rcSetBadge();
+  }catch(e){RC.alertDiag='poll:'+String((e&&e.message)||e).slice(0,120);}
+  finally{rcAlertPolling=false;}
+}
+function rcAlertPollStart(){
+  if(rcAlertPollTimer)return;
+  rcAlertPoll();
+  rcAlertPollTimer=setInterval(rcAlertPoll,12000);
 }
 function rcCallAlert(convId,call){
   const a=rcalert();
@@ -10755,24 +10840,35 @@ try{
   if(q!==null)setTimeout(()=>{openRealChat();if(q)rcLoad().then(()=>{if(RC.user&&RC.profile)rcOpenThread(q);}).catch(()=>{});},600);
 }catch(e){}
 
-function rcGlobalListen(){
-  /* v254 lista viva: aceptaciones, mensajes en otro chat y no leidos
-     sin salir y volver. Antes solo escuchaba el hilo abierto y la
-     familia parecia seguir pendiente: Darwin reenviaba la invitacion. */
-  if(!RC.user||RC.globalFor===RC.user.id)return;
-  const uid=RC.user.id;RC.globalFor=uid;
-  rcClient().then(c=>{
+function rcGlobalListen(force){
+  /* v254 lista viva + v257: canal unico por intento y reconexion
+     tambien si el canal se cierra en silencio en segundo plano.
+     Antes globalFor quedaba puesto y nunca se volvia a escuchar:
+     mensajes sin aviso hasta recargar. */
+  if(!RC.user)return;
+  if(RC.globalFor===RC.user.id&&RC.globalStatus==='SUBSCRIBED'&&!force)return;
+  const uid=RC.user.id;RC.globalFor=uid;RC.globalStatus='JOINING';
+  rcAlertPollStart();
+  rcClient().then(async c=>{
     if(RC.globalFor!==uid)return;
+    if(RC.globalChan){try{await c.removeChannel(RC.globalChan);}catch(e){}RC.globalChan=null;}
     const kick=()=>{if(RC.globalTimer)return;RC.globalTimer=setTimeout(()=>{RC.globalTimer=null;
-      if(document.hidden||RC.busy||RC.sendBusy){kick();return;}
-      const ov=document.getElementById('realChatOverlay');
-      if(ov&&ov.classList.contains('open'))rcLoad();else rcLoad();},900);};
-    const ch=c.channel('rc-global-'+uid)
+      if(RC.busy||RC.sendBusy){kick();return;}
+      rcLoad();},900);};
+    const ch=c.channel('rc-global-'+uid+'-'+Date.now().toString(36))
       .on('postgres_changes',{event:'*',schema:'public',table:'messages'},pl=>{const row=(pl&&(pl.new||pl.old))||{};if(pl.eventType==='INSERT')rcMsgAlert(row);if(row.sender_id&&row.sender_id===uid&&pl.eventType==='INSERT')return;kick();})
       .on('postgres_changes',{event:'*',schema:'public',table:'conversation_members'},()=>kick())
-      .subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){RC.globalFor=null;try{c.removeChannel(ch);}catch(e){}setTimeout(rcGlobalListen,6000);}});
+      .subscribe(status=>{
+        RC.globalStatus=status;
+        if(status==='SUBSCRIBED'){rcAlertPoll();}
+        if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+          if(RC.globalChan===ch)RC.globalChan=null;
+          RC.globalFor=null;
+          try{c.removeChannel(ch);}catch(e){}
+          setTimeout(()=>rcGlobalListen(true),4000);
+        }});
     RC.globalChan=ch;
-  }).catch(()=>{RC.globalFor=null;});
+  }).catch(()=>{RC.globalFor=null;RC.globalStatus='ERROR';setTimeout(()=>rcGlobalListen(true),6000);});
 }
 async function rcOpenThread(id,skipRender){
   const seq=(RC.threadSeq=(RC.threadSeq||0)+1);
@@ -11289,7 +11385,15 @@ async function rcBootListen(){try{
   if(cv.data&&cv.data.length)RC.convs=cv.data;
   rcCallListenAll();rcGlobalListen(); /* v256 mensajes avisan aunque Conecta no se haya abierto */
 }catch(e){}}
-try{setTimeout(rcBootListen,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(RC.bootAt||0)>15000){RC.bootAt=Date.now();rcBootListen();}});}catch(e){} /* v255 escucha lista casi al abrir */
+try{setTimeout(rcBootListen,300);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){rcAlertPoll();return;}
+  rcAlertPoll(true);
+  if(RC.user&&RC.globalStatus!=='SUBSCRIBED')rcGlobalListen(true);
+  if(Date.now()-(RC.bootAt||0)>15000){RC.bootAt=Date.now();rcBootListen();}
+});
+window.addEventListener('online',()=>{rcAlertPoll(true);if(RC.user&&RC.globalStatus!=='SUBSCRIBED')rcGlobalListen(true);});
+}catch(e){} /* v257 escucha + respaldo al volver a primer plano */
 function rcCallListenAll(){
   if(!RC.user)return;
   (RC.convs||[]).forEach(conv=>{if(rcOthers(conv).length<=1)rcCallChan(conv.id);});
@@ -11840,6 +11944,7 @@ function rcRender(keepScroll){
   if(RC.busy&&RC.user)h+='<p class="rc-note">'+esc(t.loading)+'</p>';
   if(RC.err)h+='<p class="rc-err" role="alert">'+esc(RC.err)+'</p>';
   if(RC.notice)h+='<p class="rc-ok" role="status">'+esc(RC.notice)+'</p>';
+  if(RC.user&&RC.profile)h+=rcAlertBannerHTML(); /* v257 visible en chats, contactos, ajustes e hilo */
   if(!RC.user||!RC.profile){
     const rcBtn=!RC.user?'rcEnterNow':'rcSaveProfile';
     h+='<div class="rc-entry-min">'
@@ -11891,7 +11996,6 @@ function rcRender(keepScroll){
       }
     }else{
       h+='<div class="rc-searchwrap">'+rcIcon('search')+'<input id="rcListSearch" class="rc-search" type="search" placeholder="'+esc(rcPlain(rcx().searchChats))+'" aria-label="'+esc(rcPlain(rcx().searchChats))+'" value="'+esc(RC.listSearch||'')+'"></div>';
-      h+=rcAlertBannerHTML(); /* v256 activar avisos con un toque */
       const visibleConvs=RC.convs.slice().sort((a,b)=>String((RC.last[b.id]&&RC.last[b.id].created_at)||b.created_at||'').localeCompare(String((RC.last[a.id]&&RC.last[a.id].created_at)||a.created_at||''))); /* v254 ninguna invitacion se oculta por llamarse igual */
       if(visibleConvs.length){
         h+=visibleConvs.map(rcConvRowHTML).join('');
