@@ -1,10 +1,10 @@
 /* OKAPIZO Familia TEA — service worker: usable sin internet.
    Precarga lo esencial (app, fuentes, avatar, saludos, calma/extra de
    madre y padre en 5 idiomas, Mi voz niña/niño en español y ruidos de calma).
-   El paquete completo de voces + audiolibro del idioma elegido se guarda
+   El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v274';
+const CACHE = 'okapizo-app-v275';
 const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -33,11 +33,17 @@ for (const who of ['nina', 'nino']) {
 for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' + who + '-no.mp3');
 for (const who of ['madre', 'padre']) {
   ASSETS.push('./audio/es/' + who + '-guia-sos-generic.mp3');
-  ASSETS.push('./audio/es/' + who + '-guia-calma-crisis.mp3');
+}
+/* v275 Calma precargada en 5 idiomas: crisis/musica/respirar madre/padre
+   (allSettled: un 404 de idioma aun sin subir no rompe la instalacion). */
+for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
+  for (const who of ['madre', 'padre']) {
+    for (const k of ['crisis', 'music', 'breath']) ASSETS.push('./audio/' + lang + '/' + who + '-guia-calma-' + k + '.mp3');
+  }
 }
 for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' + who + '-guia-mivoz.mp3');
 
-/* Todas las voces de un idioma + audiolibros (madre, padre, nina y nino). */
+/* Todas las voces de un idioma. */
 function packAssets(lang) {
   const list = [];
   const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 40, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 };
@@ -53,11 +59,7 @@ function packAssets(lang) {
     list.push('./audio/' + lang + '/' + who + '-saludo-01.mp3');
   }
   for (const who of ['madre','padre']) for (const k of ['ahora-casa','ahora-clase','ahora-comedor','ahora-llegar','ahora-mochila','ahora-patio','ahora-recoger','despues-casa','despues-clase','despues-comedor','despues-llegar','despues-mochila','despues-patio','despues-recoger','hecho-casa','hecho-clase','hecho-comedor','hecho-llegar','hecho-mochila','hecho-patio','hecho-recoger','primero-casa','primero-clase','primero-comedor','primero-llegar','primero-mochila','primero-patio','primero-recoger','quiero-auxiliar','quiero-comedor','quiero-logopeda','quiero-patio','quiero-profesor','quiero-profesora','siento-0','siento-1','siento-2','siento-3','faltan-0','faltan-1','faltan-2','faltan-3','faltan-4','faltan-5','faltan-6','faltan-7','faltan-8','faltan-9']) list.push('./audio/'+lang+'/'+who+'-cole-'+k+'.mp3');
-  const book = { es: '../okapizo-audio-comercial-final-emocionante.mp3', en: '../okapizo-audiolibro-completo-en.mp3', pt: '../okapizo-audiolibro-completo-pt.mp3', fr: '../okapizo-audiolibro-completo-fr.mp3', it: '../okapizo-audiolibro-completo-it.mp3' };
-  if (book[lang]) list.push(book[lang]);
-  list.push('./audiolibro-padre-' + lang + '.mp3');
-  list.push('./audiolibro-nina-' + lang + '.mp3');
-  list.push('./audiolibro-nino-' + lang + '.mp3');
+  /* v275-prep: sin audiolibro viejo en el pack offline. */
   for (const who of ['madre', 'padre', 'nina', 'nino']) list.push('./audio/' + lang + '/' + who + '-no.mp3');
   for (const who of ['madre', 'padre']) {
     for (const k of ['ansiedad', 'ruido', 'oidos', 'llanto', 'gritos', 'pega', 'suelo', 'comida', 'ropa', 'luz', 'busca', 'noresponde', 'escapar', 'generic']) list.push('./audio/' + lang + '/' + who + '-guia-sos-' + k + '.mp3');
@@ -65,7 +67,6 @@ function packAssets(lang) {
   }
   for (const who of ['madre', 'padre', 'nina', 'nino']) {
     list.push('./audio/' + lang + '/' + who + '-guia-mivoz.mp3');
-    list.push('./audio/' + lang + '/' + who + '-familia.mp3');
     list.push('./audio/' + lang + '/' + who + '-quiero-familia.mp3');
   }
   return list;
@@ -167,6 +168,29 @@ self.addEventListener('fetch', (event) => {
       } catch (e) {
         const cached = await caches.match('./index.html', { ignoreSearch: true });
         return cached || fetch(req);
+      }
+    })());
+    return;
+  }
+
+  /* v275 guias de Calma y Quiero a mi familia: red primero. Antes
+     caches.match(ignoreSearch) servia para siempre una respuesta
+     mala/vacia cacheada y ?v=238 no la evitaba: guia muda. Sin red,
+     cae a la copia guardada. */
+  if (url.pathname.includes('-guia-calma-') || url.pathname.includes('-quiero-familia.mp3')) {
+    event.respondWith((async () => {
+      try {
+        const net = await fetch(req);
+        if (net && net.ok && net.status === 200) {
+          const copy = net.clone();
+          event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}));
+          return net;
+        }
+        throw new Error('bad guide response');
+      } catch (e) {
+        const cached = await caches.match(req, { ignoreSearch: true });
+        if (cached) return rangeResponse(req, cached);
+        throw e;
       }
     })());
     return;

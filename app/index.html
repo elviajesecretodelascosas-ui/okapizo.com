@@ -2167,6 +2167,8 @@ button:active{transform:scale(.98)}
 .asst-chathead .me{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:2px solid rgba(247,201,72,.8);border-radius:999px;padding:5px 14px 5px 5px}
 .asst-chathead .me img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fdf3dc}
 .asst-chat{max-width:560px;margin:14px auto 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.friend-speak-btn{width:56px;height:56px;min-width:56px;border-radius:50%;border:2px solid #f7c948;background:#fdf6e0;font-size:28px;line-height:1;cursor:pointer;margin-top:8px}
+.friend-speak-btn[aria-pressed="true"]{background:#f7c948}
 .asst-chat:empty{display:none}
 .chatrow{display:flex;gap:9px;align-items:flex-end;max-width:92%}
 .chatrow.me{align-self:flex-end;flex-direction:row-reverse}
@@ -3159,6 +3161,20 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .page-aprender .ladder span.done{background:#eaf4ee;border-color:#c8dfcc;color:#2e6b4f}
 .page-aprender .ladder span.next{background:#fdf6e3;border-color:#ecd9a8;color:#6b5310}
 .page-aprender audio{width:100%;margin:8px 0}
+.audiobooks{text-align:left}
+.audiobooks h3{text-align:center}
+.audiobooks .ab-intro{text-align:center}
+.ab-voices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+.ab-voices button{min-height:44px;border:1.5px solid #e6e2d8;border-radius:999px;background:#fff;font-weight:700;color:var(--ink)}
+.ab-voices button.on{border-color:#d9a441;background:#fdf3dc}
+.ab-saved{text-align:center;display:block}
+.ab-list{list-style:none;margin:14px 0 0;padding:0}
+.ab-item{padding:14px 2px;border-top:1px solid #f0ece1}
+.ab-item h4{margin:0 0 4px;font-size:1.08rem}
+.ab-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.ab-status{font-size:12.5px;font-weight:700;color:#6b5310;background:#fdf6e3;border:1px solid #ecd9a8;border-radius:999px;padding:3px 10px}
+.ab-chapters{margin:8px 0 0}
+.ab-chapters button{display:block;width:100%;min-height:44px;text-align:left;border:0;background:transparent;font-weight:600;color:var(--ink);padding:8px 2px}
 .page-aprender .pathbody>.card{border:0!important;border-radius:0!important;padding:10px 2px!important;margin:0!important;background:transparent!important}
 .page-aprender .pathbody>.card+.card{border-top:1px solid #f0ece1!important}
 .page-aprender .food-card .bigbtn.gold:not(#foodAdd):not(.recipe-listen):not(.food-point-listen),.page-aprender .food-recipes>.bigbtn{display:inline-flex;width:auto!important;min-height:44px!important;margin:6px 8px 6px 0!important;padding:9px 18px!important;border-radius:999px!important;font-size:14.5px!important}
@@ -3830,43 +3846,48 @@ const FAMILY_LINE = {"es": "Creado con amor por la Familia OKAPIZO, una familia 
 function familyLine(){ return FAMILY_LINE[L()]||FAMILY_LINE.es; }
 const LANG_NAMES = {es:'ES',en:'EN',pt:'PT',fr:'FR',it:'IT'};
 const SPEECH_LANG = {es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'};
-const AUDIOBOOK = {
-  es:'../okapizo-audio-comercial-final-emocionante.mp3',
-  en:'../okapizo-audiolibro-completo-en.mp3',
-  pt:'../okapizo-audiolibro-completo-pt.mp3',
-  fr:'../okapizo-audiolibro-completo-fr.mp3',
-  it:'../okapizo-audiolibro-completo-it.mp3'
-};
-const AUDIOBOOK_FATHER = {
-  es:'audiolibro-padre-es.mp3', en:'audiolibro-padre-en.mp3', pt:'audiolibro-padre-pt.mp3',
-  fr:'audiolibro-padre-fr.mp3', it:'audiolibro-padre-it.mp3'
-};
-/* Audiolibro narrado tambien con voz de nina y de nino: tierna,
-   tranquila y fluida, al mismo volumen claro que madre/padre. */
-const AUDIOBOOK_GIRL = {
-  es:'audiolibro-nina-es.mp3', en:'audiolibro-nina-en.mp3', pt:'audiolibro-nina-pt.mp3',
-  fr:'audiolibro-nina-fr.mp3', it:'audiolibro-nina-it.mp3'
-};
-const AUDIOBOOK_BOY = {
-  es:'audiolibro-nino-es.mp3', en:'audiolibro-nino-en.mp3', pt:'audiolibro-nino-pt.mp3',
-  fr:'audiolibro-nino-fr.mp3', it:'audiolibro-nino-it.mp3'
-};
-function audiobookSrc(){
-  const v=(typeof okapizoVoice==='function')?okapizoVoice():'madre';
-  if(v==='padre') return AUDIOBOOK_FATHER[L()];
-  if(v==='nina') return AUDIOBOOK_GIRL[L()];
-  if(v==='nino') return AUDIOBOOK_BOY[L()];
-  return AUDIOBOOK[L()];
+/* v275-prep: audiolibro completo viejo retirado; coleccion nueva en preparacion. */
+const AUDIOBOOK_T={
+ es:{title:'🎧 Audiolibros OKAPIZO',intro:'Historias narradas para escuchar, estudiar y analizar con calma. Los libros están en la página web.',choose:'Elige la voz que narra',saved:'Tu voz queda guardada en este dispositivo 💛',prep:'En preparación',ready:'Listo para escuchar',chapters:'Capítulos en preparación'},
+ en:{title:'🎧 OKAPIZO audiobooks',intro:'Narrated stories to listen to, study and reflect on calmly. The books are on the website.',choose:'Choose the narrating voice',saved:'Your voice is saved on this device 💛',prep:'In preparation',ready:'Ready to listen',chapters:'Chapters in preparation'},
+ pt:{title:'🎧 Audiolivros OKAPIZO',intro:'Histórias narradas para ouvir, estudar e analisar com calma. Os livros estão na página web.',choose:'Escolhe a voz que narra',saved:'A tua voz fica guardada neste dispositivo 💛',prep:'Em preparação',ready:'Pronto para ouvir',chapters:'Capítulos em preparação'},
+ fr:{title:'🎧 Livres audio OKAPIZO',intro:'Des histoires racontées à écouter, étudier et analyser calmement. Les livres sont sur le site web.',choose:'Choisis la voix qui raconte',saved:'Ta voix est gardée sur cet appareil 💛',prep:'En préparation',ready:'Prêt à écouter',chapters:'Chapitres en préparation'},
+ it:{title:'🎧 Audiolibri OKAPIZO',intro:'Storie narrate da ascoltare, studiare e analizzare con calma. I libri sono sul sito web.',choose:'Scegli la voce che narra',saved:'La tua voce è salvata su questo dispositivo 💛',prep:'In preparazione',ready:'Pronto da ascoltare',chapters:'Capitoli in preparazione'}};
+const AUDIOBOOKS=[
+ {id:'cazador-de-trampas',title:'Cazador de trampas',audience:{es:'4 a 8 años',en:'Ages 4 to 8',pt:'4 a 8 anos',fr:'4 à 8 ans',it:'4-8 anni'}},
+ {id:'mi-voz-crece-conmigo',title:'Mi voz crece conmigo',audience:{es:'11 a 17 años',en:'Ages 11 to 17',pt:'11 a 17 anos',fr:'11 à 17 ans',it:'11-17 anni'}},
+ {id:'diferente-adulto-y-unico',title:'Diferente, adulto y único',audience:{es:'Adultos',en:'Adults',pt:'Adultos',fr:'Adultes',it:'Adulti'}},
+ {id:'ciudad-de-las-muchas-puertas',title:'OKAPIZO y la ciudad de las muchas puertas',audience:{es:'Desde 9 años · familias y escuelas',en:'Ages 9+ · families and schools',pt:'Desde os 9 anos · famílias e escolas',fr:'Dès 9 ans · familles et écoles',it:'Dai 9 anni · famiglie e scuole'}}];
+/* Archivos verificados por titulo/idioma/voz, por capitulos con tiempos:
+   AUDIOBOOK_FILES[id][idioma][voz]=[{title,src,start,end}] (segundos).
+   Vacio hasta que Bombon entregue los completos con ajustes: nada se
+   anuncia listo ni se inventa una ruta. */
+const AUDIOBOOK_FILES={};
+function audiobookChapters(book){
+  const byLang=AUDIOBOOK_FILES[book.id]||{};
+  const byVoice=byLang[L()]||{};
+  return Array.isArray(byVoice[okapizoVoice()])?byVoice[okapizoVoice()]:[];
 }
-const BOOK_NARRATOR_T={es:'🎧 Narrado con voz de:',en:'🎧 Narrated in the voice of:',pt:'🎧 Narrado com voz de:',fr:'🎧 Raconté avec la voix de :',it:'🎧 Narrato con voce di:'};
 function audiobookCardHTML(){
-  const v=okapizoVoice();
-  return '<div class="card center story-card"><p class="muted">'+esc(t('audiobookBy'))+'</p>'
-    +'<p class="muted" style="margin:6px 0 2px;font-weight:800">'+esc(BOOK_NARRATOR_T[L()]||BOOK_NARRATOR_T.es)+'</p>'
-    +'<div class="kidseg" role="group" aria-label="'+esc(BOOK_NARRATOR_T[L()]||BOOK_NARRATOR_T.es)+'">'
-    + OKAPIZO_VOICES.map(x=>'<button type="button" data-bookvoice="'+x+'" aria-pressed="'+(v===x)+'" class="'+(v===x?'on':'')+'">'+avatarImgHTML(x,'kidimg')+esc(voiceLabel(x))+(v===x?' ✓':'')+'</button>').join('')
-    +'</div>'
-    +'<audio id="audiobookAudio" data-audiobook controls preload="none" src="'+audiobookSrc()+'"></audio></div>';
+  const q=AUDIOBOOK_T[L()]||AUDIOBOOK_T.es;
+  const voices=OKAPIZO_VOICES.map(v=>'<button type="button" data-bookvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'">'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('');
+  const items=AUDIOBOOKS.map((book,i)=>{
+    const chapters=audiobookChapters(book).filter(c=>c&&c.src);
+    const chapterHTML=chapters.length
+      ? '<div class="ab-chapters">'+chapters.map(c=>'<button type="button" data-book-src="'+esc(c.src)+'" data-book-start="'+(Number(c.start)||0)+'" data-book-end="'+(Number(c.end)||0)+'">▶ '+esc(c.title||q.ready)+'</button>').join('')+'</div>'
+      : '<p class="muted ab-chapters">'+esc(q.chapters)+'</p>';
+    return '<li class="ab-item"><h4>'+(i+1)+'. '+esc(book.title)+'</h4>'
+      +'<p class="ab-meta"><span class="muted">'+esc(book.audience[L()]||book.audience.es)+'</span>'
+      +'<span class="ab-status">'+esc(chapters.length?q.ready:q.prep)+'</span></p>'+chapterHTML+'</li>';
+  }).join('');
+  const anyAudio=AUDIOBOOKS.some(b=>audiobookChapters(b).some(c=>c&&c.src));
+  return '<div class="card story-card audiobooks"><h3>'+esc(q.title)+'</h3>'
+    +'<p class="muted ab-intro">'+esc(q.intro)+'</p>'
+    +'<p class="ab-intro"><b>'+esc(q.choose)+'</b></p>'
+    +'<div class="ab-voices" role="group" aria-label="'+esc(q.choose)+'">'+voices+'</div>'
+    +'<small class="muted ab-saved">'+esc(q.saved)+'</small>'
+    +(anyAudio?'<audio controls preload="none" data-audiobook></audio>':'')
+    +'<ol class="ab-list">'+items+'</ol></div>';
 }
 function bindAudiobook(root){
   (root||document).querySelectorAll('[data-bookvoice]').forEach(b=>b.addEventListener('click',()=>{
@@ -3874,7 +3895,15 @@ function bindAudiobook(root){
     learnPathsOpen[4]=true; toast(voicet().saved); render();
   }));
   const el=(root||document).querySelector('[data-audiobook]');
-  if(el) el.addEventListener('play',()=>{ allowExplicitSpeech(3600000); boostClipVolume(el,el.currentSrc||el.src); });
+  if(!el) return;
+  el.addEventListener('play',()=>{ allowExplicitSpeech(3600000); boostClipVolume(el,el.currentSrc||el.src); });
+  (root||document).querySelectorAll('[data-book-src]').forEach(b=>b.addEventListener('click',()=>{
+    const end=Number(b.dataset.bookEnd)||0;
+    el.src=b.dataset.bookSrc;
+    el.onloadedmetadata=()=>{ try{ el.currentTime=Number(b.dataset.bookStart)||0; }catch(e){} };
+    el.ontimeupdate=()=>{ if(end>0&&el.currentTime>=end) el.pause(); };
+    const pr=el.play(); if(pr&&pr.catch) pr.catch(()=>{});
+  }));
 }
 
 const T = {
@@ -3888,7 +3917,7 @@ calmTitle:'Calma y crisis',crisisBtn:'💛 Estoy en crisis',lastHelped:'La últi
 whatWorked:'¿Qué funcionó?',saveCrisis:'Guardar registro de crisis',crisisSaved:'Registro guardado 💛',breathIn:'Inhala suave por la nariz…',breathOut:'Exhala despacio por la boca, como soplando una vela sin apagarla…',breathHint:'Inhala suave por la nariz y exhala despacio por la boca, como soplando una vela sin apagarla. La exhalación, un poco más larga. Sin forzar: si no puedes por la nariz, respira como te resulte cómodo. 💛',
 routinesTitle:'Mi día, paso a paso',addStep:'Crear mi propia ficha o tarea',stepPlaceholder:'Nombre de la tarea… por ejemplo: Ponerme los zapatos',add:'Añadir',resetDay:'🌅 Resetear día',
 learnTitle:'Aprender jugando, sin prisa',therapies:'Terapias en casa',stories:'Historias sociales',games:'Juegos tranquilos',tips:'Consejos con amor',storybook:'Cuento y audiolibro',
-listen:'🔊 Escuchar',audiobookBy:'Audiolibro completo de «OKAPIZO: Cazador de trampas». Autor del libro: Maikel Duran.',
+listen:'🔊 Escuchar',audiobookBy:'Audiolibros OKAPIZO en preparación. Autor: Maikel Duran.',
 parentsTitle:'Zona de padres',profile:'Perfil de la familia',yourName:'Tu nombre',childName:'Nombre del niño o niña',age:'Edad',spectrum:'Nivel de apoyo',communication:'Comunicación',sensory:'Sensorial: qué le calma / qué le molesta',likes:'Lo que le gusta',calms:'Lo que le calma',
 saveProfile:'Guardar perfil',profileSaved:'Perfil guardado 💛',diary:'Diario de la familia',diaryPlaceholder:'Escribe una nota de hoy…',saveNote:'Guardar nota',noteSaved:'Nota guardada en el diario 💛',
 evaluation:'Evaluación orientativa',settings:'Configuración',privacy:'Privacidad',deleteData:'Borrar todos mis datos de este dispositivo',deleted:'Datos borrados de este dispositivo',
@@ -3910,7 +3939,7 @@ calmTitle:'Calm & crisis',crisisBtn:'💛 I am in crisis',lastHelped:'What helpe
 whatWorked:'What worked?',saveCrisis:'Save crisis record',crisisSaved:'Record saved 💛',breathIn:'Breathe in gently through your nose…',breathOut:'Breathe out slowly through your mouth, like blowing a candle without putting it out…',breathHint:'Breathe in gently through your nose and out slowly through your mouth, like blowing a candle without putting it out. Make the out-breath a little longer. No forcing: if breathing through your nose is not comfortable, breathe in the way that feels best. 💛',
 routinesTitle:'My day, step by step',addStep:'Create my own card or task',stepPlaceholder:'Write the step… e.g. Put on my shoes',add:'Add',resetDay:'🌅 New day: uncheck all',
 learnTitle:'Learn by playing, no rush',therapies:'Therapies at home',stories:'Social stories',games:'Calm games',tips:'Tips with love',storybook:'Story & audiobook',
-listen:'🔊 Listen',audiobookBy:'Full audiobook of “OKAPIZO: Cazador de trampas”. Book author: Maikel Duran.',
+listen:'🔊 Listen',audiobookBy:'OKAPIZO audiobooks in preparation. Author: Maikel Duran.',
 parentsTitle:'Parents area',profile:'Family profile',yourName:'Your name',childName:'Child name',age:'Age',spectrum:'Support level',communication:'Communication',sensory:'Sensory: what calms / bothers',likes:'What they like',calms:'What calms them',
 saveProfile:'Save profile',profileSaved:'Profile saved 💛',diary:'Family diary',diaryPlaceholder:'Write a note for today…',saveNote:'Save note',noteSaved:'Note saved in the diary 💛',
 evaluation:'Guidance assessment',settings:'Settings',privacy:'Privacy',deleteData:'Delete all my data on this device',deleted:'Data deleted from this device',
@@ -3932,7 +3961,7 @@ calmTitle:'Calma e crise',crisisBtn:'💛 Estou em crise',lastHelped:'O que ajud
 whatWorked:'O que funcionou?',saveCrisis:'Guardar registo de crise',crisisSaved:'Registo guardado 💛',breathIn:'Inspira suave pelo nariz…',breathOut:'Expira devagar pela boca, como a soprar uma vela sem a apagar…',breathHint:'Inspira suave pelo nariz e expira devagar pela boca, como a soprar uma vela sem a apagar. A expiração, um pouco mais longa. Sem forçar: se não conseguires pelo nariz, respira como te for confortável. 💛',
 routinesTitle:'O meu dia, passo a passo',addStep:'Adicionar passo seguinte',stepPlaceholder:'Escreve o passo… por exemplo: Calçar os sapatos',add:'Adicionar',resetDay:'🌅 Novo dia: desmarcar tudo',
 learnTitle:'Aprender a brincar, sem pressa',therapies:'Terapias em casa',stories:'Histórias sociais',games:'Jogos tranquilos',tips:'Conselhos com amor',storybook:'História e audiolivro',
-listen:'🔊 Ouvir',audiobookBy:'Audiolivro completo de «OKAPIZO: Cazador de trampas». Autor do livro: Maikel Duran.',
+listen:'🔊 Ouvir',audiobookBy:'Audiolivros OKAPIZO em preparação. Autor: Maikel Duran.',
 parentsTitle:'Zona dos pais',profile:'Perfil da família',yourName:'O teu nome',childName:'Nome da criança',age:'Idade',spectrum:'Nível de apoio',communication:'Comunicação',sensory:'Sensorial: o que acalma / incomoda',likes:'O que gosta',calms:'O que acalma',
 saveProfile:'Guardar perfil',profileSaved:'Perfil guardado 💛',diary:'Diário da família',diaryPlaceholder:'Escreve uma nota de hoje…',saveNote:'Guardar nota',noteSaved:'Nota guardada no diário 💛',
 evaluation:'Avaliação orientativa',settings:'Configuração',privacy:'Privacidade',deleteData:'Apagar todos os meus dados deste dispositivo',deleted:'Dados apagados deste dispositivo',
@@ -3954,7 +3983,7 @@ calmTitle:'Calme et crise',crisisBtn:'💛 Je suis en crise',lastHelped:'Ce qui 
 whatWorked:'Qu’est-ce qui a marché ?',saveCrisis:'Garder le registre de crise',crisisSaved:'Registre gardé 💛',breathIn:'Inspire doucement par le nez…',breathOut:'Expire lentement par la bouche, comme pour souffler une bougie sans l’éteindre…',breathHint:'Inspire doucement par le nez et expire lentement par la bouche, comme pour souffler une bougie sans l’éteindre. L’expiration, un peu plus longue. Sans forcer : si le nez n’est pas confortable, respire comme tu te sens le mieux. 💛',
 routinesTitle:'Ma journée, pas à pas',addStep:'Ajouter une étape suivante',stepPlaceholder:'Écris l’étape… par exemple : Mettre mes chaussures',add:'Ajouter',resetDay:'🌅 Nouveau jour : tout décocher',
 learnTitle:'Apprendre en jouant, sans presse',therapies:'Thérapies à la maison',stories:'Histoires sociales',games:'Jeux calmes',tips:'Conseils avec amour',storybook:'Histoire et livre audio',
-listen:'🔊 Écouter',audiobookBy:'Livre audio complet de « OKAPIZO : Cazador de trampas ». Auteur du livre : Maikel Duran.',
+listen:'🔊 Écouter',audiobookBy:'Livres audio OKAPIZO en préparation. Auteur : Maikel Duran.',
 parentsTitle:'Espace parents',profile:'Profil de la famille',yourName:'Ton nom',childName:'Nom de l’enfant',age:'Âge',spectrum:'Niveau de soutien',communication:'Communication',sensory:'Sensoriel : ce qui calme / gêne',likes:'Ce qu’il aime',calms:'Ce qui le calme',
 saveProfile:'Garder le profil',profileSaved:'Profil gardé 💛',diary:'Journal de la famille',diaryPlaceholder:'Écris une note d’aujourd’hui…',saveNote:'Garder la note',noteSaved:'Note gardée dans le journal 💛',
 evaluation:'Évaluation d’orientation',settings:'Réglages',privacy:'Confidentialité',deleteData:'Effacer toutes mes données de cet appareil',deleted:'Données effacées de cet appareil',
@@ -3976,7 +4005,7 @@ calmTitle:'Calma e crisi',crisisBtn:'💛 Sono in crisi',lastHelped:'Cosa ha aiu
 whatWorked:'Cosa ha funzionato?',saveCrisis:'Salva registro crisi',crisisSaved:'Registro salvato 💛',breathIn:'Inspira piano dal naso…',breathOut:'Espira lentamente dalla bocca, come soffiando una candela senza spegnerla…',breathHint:'Inspira piano dal naso ed espira lentamente dalla bocca, come soffiando una candela senza spegnerla. L’espirazione, un po’ più lunga. Senza forzare: se dal naso non è comodo, respira come ti senti meglio. 💛',
 routinesTitle:'La mia giornata, passo dopo passo',addStep:'Aggiungi passo successivo',stepPlaceholder:'Scrivi il passo… ad esempio: Mettermi le scarpe',add:'Aggiungi',resetDay:'🌅 Nuovo giorno: deseleziona tutto',
 learnTitle:'Imparare giocando, senza fretta',therapies:'Terapie a casa',stories:'Storie sociali',games:'Giochi tranquilli',tips:'Consigli con amore',storybook:'Storia e audiolibro',
-listen:'🔊 Ascolta',audiobookBy:'Audiolibro completo di «OKAPIZO: Cazador de trampas». Autore del libro: Maikel Duran.',
+listen:'🔊 Ascolta',audiobookBy:'Audiolibri OKAPIZO in preparazione. Autore: Maikel Duran.',
 parentsTitle:'Zona genitori',profile:'Profilo della famiglia',yourName:'Il tuo nome',childName:'Nome del bambino',age:'Età',spectrum:'Livello di supporto',communication:'Comunicazione',sensory:'Sensoriale: cosa calma / disturba',likes:'Cosa gli piace',calms:'Cosa lo calma',
 saveProfile:'Salva profilo',profileSaved:'Profilo salvato 💛',diary:'Diario della famiglia',diaryPlaceholder:'Scrivi una nota di oggi…',saveNote:'Salva nota',noteSaved:'Nota salvata nel diario 💛',
 evaluation:'Valutazione orientativa',settings:'Impostazioni',privacy:'Privacy',deleteData:'Cancella tutti i miei dati da questo dispositivo',deleted:'Dati cancellati da questo dispositivo',
@@ -4024,7 +4053,7 @@ const PICTOGRAMS = [
  {emo:'➕',color:'#3d9970',w:{'es': 'Más', 'en': 'More', 'pt': 'Mais', 'fr': 'Plus', 'it': 'Di più'}},
  {emo:'🔁',color:'#4a7fb5',w:{'es': 'Otra vez', 'en': 'Again', 'pt': 'Outra vez', 'fr': 'Encore', 'it': 'Ancora'}},
  {emo:'🏁',color:'#7a6fd0',w:{'es': 'Terminado', 'en': 'Finished', 'pt': 'Terminado', 'fr': 'Terminé', 'it': 'Finito'}},
- {emo:'🛑',color:'#c0392b',w:{'es': 'Parar', 'en': 'Stop', 'pt': 'Parar', 'fr': 'Arrêter', 'it': 'Fermati'}},
+ {emo:'🛑',color:'#c0392b',w:{'es': 'Parar', 'en': 'Stop', 'pt': 'Parar', 'fr': 'Arrêter', 'it': 'Fermarmi'}},
  {emo:'🍎',color:'#e08a2e',w:{'es': 'Tengo hambre', 'en': 'I am hungry', 'pt': 'Tenho fome', 'fr': 'J’ai faim', 'it': 'Ho fame'}},
  {emo:'🥤',color:'#2f7fc4',w:{'es': 'Tengo sed', 'en': 'I am thirsty', 'pt': 'Tenho sede', 'fr': 'J’ai soif', 'it': 'Ho sete'}},
  {emo:'🥱',color:'#5b6abf',w:{'es': 'Cansado', 'en': 'Tired', 'pt': 'Cansado', 'fr': 'Fatigué', 'it': 'Stanco'}},
@@ -4470,7 +4499,7 @@ function clipPath(cat, idx){
   const who=okapizoVoice(), n=idx+1;
   /* v233: «No» corto e inmediato en las 4 voces (antes se alargaba,
      niña ES 5,7 s). Nombre nuevo para no servir el clip largo de caché. */
-  if(cat==='picto'&&idx===34) return 'audio/'+L()+'/'+who+'-familia.mp3'; /* v250 Familia hablaba 404 */
+  if(cat==='picto'&&idx===34) return 'audio/'+L()+'/'+who+'-quiero-familia.mp3'; /* v275 comunicador: Quiero a mi familia, primera persona */
   if((cat==='mando'&&idx===34)||(cat==='picto'&&idx===0))
     return 'audio/'+L()+'/'+who+'-no.mp3';
   const path=(w,c,i)=>'audio/'+L()+'/'+w+'-'+c+'-'+String(i+1).padStart(2,'0')+'.mp3';
@@ -4618,6 +4647,15 @@ function playClipQueue(){
   const onPlayErr=err=>{
     /* Autoplay bloqueado: guardar la cola y decirla al primer toque,
        en vez de perder la respuesta en silencio. */
+    if(err&&err.name==='NotAllowedError'&&item.onPlayBlocked){
+      /* v275 Calma: si el navegador bloquea play(), avisar y resetear
+         el boton; nunca Parar pegado sin sonido. */
+      done=true; if(watchdog){clearTimeout(watchdog);watchdog=null;}
+      if(clipAudio===a)clipAudio=null;
+      if(av)av.classList.remove('talking');
+      try{item.onPlayBlocked();}catch(e){}
+      return;
+    }
     if(err&&err.name==='NotAllowedError'&&!pendingClipRetry){
       pendingClipRetry=[item].concat(clipQueue); clipQueue=[];
       document.addEventListener('pointerdown',()=>{
@@ -4655,8 +4693,23 @@ function playGuideClip(src,onDone,onError){
   /* v238 emergencia: elemento fresco y directo, sin WebAudio ni
      precarga. Un contexto suspendido o un 404 precargado dejaban
      SOS/Mi voz/Calma mudos. ?v238 evita servir el 404 de caché. */
-  clipQueue=[{src:src+'?v=238',text:'',direct:true,onDone:onDone,onError:onError}];
+  clipQueue=[{src:src+'?v=238',text:'',direct:true,onDone:onDone,onError:onError,onPlayBlocked:onError}];
   playClipQueue();
+}
+/* v275 Calma: guia crisis/musica/respirar suena a un toque en 5
+   idiomas y 4 voces (nina->mujer, nino->hombre). Si la voz adulta
+   elegida falla (404/red/bloqueo), prueba la otra adulta; solo si
+   ninguna puede, avisa honesto. Nunca boton Parar pegado mudo. */
+function playCalmGuide(kind,onDone,onError){
+  const first=guideVoice(), second=(first==='madre'?'padre':'madre');
+  let triedSecond=false;
+  const fail=()=>{
+    if(!triedSecond){ triedSecond=true;
+      playGuideClip('audio/'+L()+'/'+second+'-guia-calma-'+kind+'.mp3',onDone,onError);
+      return; }
+    if(onError)onError();
+  };
+  playGuideClip('audio/'+L()+'/'+first+'-guia-calma-'+kind+'.mp3',onDone,fail);
 }
 
 
@@ -4681,12 +4734,13 @@ function noiseBtnsHTML(){
 }
 function toggleCalmMusic(src){
   if(calmMusic && calmMusicSrc===src && calmMusicWanted){ calmMusicWanted=false; calmMusic.pause(); markNoiseButtons(); return; }
-  if(!calmMusic){ calmMusic=new Audio(); calmMusic.loop=true; calmMusic.volume=0.35;
+  if(!calmMusic){ calmMusic=new Audio(); calmMusic.loop=true; calmMusic.volume=0.85; /* v275 audible en movil sin sobresaltar (mean -22dB) */
     calmMusic.addEventListener('play',markNoiseButtons);
     calmMusic.addEventListener('pause',markNoiseButtons); }
   if(calmMusicSrc!==src){ calmMusic.src=src; calmMusicSrc=src; }
+  calmMusic.volume=0.85; /* v275 tambien si el elemento ya existia a 0.35 */
   calmMusicDucked=false; calmMusicWanted=true;
-  const pr=calmMusic.play(); if(pr&&pr.catch) pr.catch(()=>{ calmMusicWanted=false; markNoiseButtons(); });
+  const pr=calmMusic.play(); if(pr&&pr.catch) pr.catch(()=>{ calmMusicWanted=false; markNoiseButtons(); try{toast(soslt().none);}catch(e){} });
   markNoiseButtons();
 }
 function stopCalmMusic(){ calmMusicWanted=false; if(calmMusic){ calmMusic.pause(); } calmMusicDucked=false; markNoiseButtons(); }
@@ -4808,21 +4862,13 @@ const PEOPLE_EXTRA_T={
  fr:{addPerson:'Ajouter une personne',addPhoto:'Mettre ma photo',changePhoto:'Changer la photo',delPerson:'Retirer la personne'},
  it:{addPerson:'Aggiungi una persona',addPhoto:'Metti la mia foto',changePhoto:'Cambia foto',delPerson:'Rimuovi persona'}};
 function ppt(){ return Object.assign({},PEOPLE_T[L()]||PEOPLE_T.es,PEOPLE_EXTRA_T[L()]||PEOPLE_EXTRA_T.es); }
+/* Mi familia: solo Yo, Papa y Mama + Agregar persona (Darwin
+   2026-12-25). Sin familiares predefinidos: cada familia agrega
+   a quien decide. Personalizadas guardadas se conservan. */
 const PEOPLE=[
  {id:'yo',cat:'casa',role:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'},def:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'}},
  {id:'padre',cat:'casa',role:{es:'Padre',en:'Father',pt:'Pai',fr:'Père',it:'Padre'},def:{es:'Papá',en:'Dad',pt:'Pai',fr:'Papa',it:'Papà'}},
  {id:'madre',cat:'casa',role:{es:'Madre',en:'Mother',pt:'Mãe',fr:'Mère',it:'Madre'},def:{es:'Mamá',en:'Mum',pt:'Mãe',fr:'Maman',it:'Mamma'}},
- {id:'hijo',cat:'casa',role:{es:'Hermano',en:'Brother',pt:'Irmão',fr:'Frère',it:'Fratello'},def:{es:'Hermano',en:'Brother',pt:'Irmão',fr:'Frère',it:'Fratello'}},
- {id:'hija',cat:'casa',role:{es:'Hermana',en:'Sister',pt:'Irmã',fr:'Sœur',it:'Sorella'},def:{es:'Hermana',en:'Sister',pt:'Irmã',fr:'Sœur',it:'Sorella'}},
- {id:'abuela',cat:'casa',role:{es:'Abuela',en:'Grandmother',pt:'Avó',fr:'Grand-mère',it:'Nonna'},def:{es:'Abuela',en:'Grandma',pt:'Avó',fr:'Mamie',it:'Nonna'}},
- {id:'abuelo',cat:'casa',role:{es:'Abuelo',en:'Grandfather',pt:'Avô',fr:'Grand-père',it:'Nonno'},def:{es:'Abuelo',en:'Grandpa',pt:'Avô',fr:'Papi',it:'Nonno'}},
- {id:'tia',cat:'casa',role:{es:'Tía',en:'Aunt',pt:'Tia',fr:'Tante',it:'Zia'},def:{es:'Tía',en:'Aunt',pt:'Tia',fr:'Tante',it:'Zia'}},
- {id:'tio',cat:'casa',role:{es:'Tío',en:'Uncle',pt:'Tio',fr:'Oncle',it:'Zio'},def:{es:'Tío',en:'Uncle',pt:'Tio',fr:'Oncle',it:'Zio'}},
- {id:'primo',cat:'casa',role:{es:'Primo',en:'Cousin',pt:'Primo',fr:'Cousin',it:'Cugino'},def:{es:'Primo',en:'Cousin',pt:'Primo',fr:'Cousin',it:'Cugino'}},
- {id:'prima',cat:'casa',role:{es:'Prima',en:'Cousin',pt:'Prima',fr:'Cousine',it:'Cugina'},def:{es:'Prima',en:'Cousin',pt:'Prima',fr:'Cousine',it:'Cugina'}},
- {id:'cuidador',cat:'casa',role:{es:'Cuidador',en:'Carer',pt:'Cuidador',fr:'Aidant',it:'Assistente'},def:{es:'Cuidador',en:'Carer',pt:'Cuidador',fr:'Aidant',it:'Assistente'}},
- {id:'cuidadora',cat:'casa',role:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'},def:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'}},
- {id:'mascota',cat:'casa',role:{es:'Mascota',en:'Pet',pt:'Animal de estimação',fr:'Animal',it:'Animale'},def:{es:'Mascota',en:'Pet',pt:'Mascote',fr:'Animal',it:'Animale'}},
  {id:'profesora',cat:'cole',role:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'},def:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'}},
 ];
 let peopleEditing=null, peoplePhotoURLs={}, peopleHasVoice={}, peopleRec=null, peopleOpen=null;
@@ -5835,7 +5881,7 @@ function bindSos(main){
 const SHARE_LINKS={
   app:'https://okapizo.com/app/',
   site:'https://okapizo.com',
-  book:'https://go.hotmart.com/A109128796Q?dp=1'
+  book:'https://okapizo.com/#libros'
 };
 const SHARE_T={
  es:{title:'Compartir OKAPIZO',sub:'Comparte con otra familia que lo necesite. Sin datos privados, solo amor.',share:'Compartir',copy:'Copiar enlace',copied:'Enlace copiado 💛 Pégalo donde quieras.',drawer:'💛 Compartir OKAPIZO',
@@ -7073,11 +7119,11 @@ function homeVoiceHTML(){
 }
 
 const INSTALL_T={
- es:{title:'⬇️ Descarga OKAPIZO en tu móvil',sub:'Instálala como una app de verdad. Se abre desde tu pantalla, funciona sin internet y conserva fijo el idioma que tú elijas: Google no te lo cambiará.',btn:'Descargar / instalar OKAPIZO',installed:'✅ OKAPIZO ya está instalada',installedSub:'Ya la estás usando como app. Tu idioma elegido queda fijo en este dispositivo.',android:'Si no aparece el instalador: toca ⋮ en Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».',ios:'En iPhone/iPad: toca Compartir y después «Añadir a pantalla de inicio».',drawer:'⬇️ Descargar / instalar app',done:'✅ OKAPIZO instalada. Tu idioma queda fijo.',offlineBtn:'🌿 Descargar todo para usar sin internet',offlineNote:'Lo esencial ya funciona sin internet después de abrirla una vez. Este botón guarda además todas las voces y el audiolibro de tu idioma (unos 66 MB; mejor con wifi).',offlineDone:'✅ Todo guardado: OKAPIZO funciona sin internet',offlineWorking:'Guardando para sin internet… ',offlineBanner:'🌿 Sin internet — OKAPIZO sigue contigo',updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar',updated:'✅ OKAPIZO actualizado. Gracias por estar aquí 💛',updateNote:'Con internet, OKAPIZO busca mejoras solo en okapizo.com y se actualiza sola cuando no te interrumpe (nunca en SOS, en el chat ni con una alarma). Nunca envía tu nombre, tus frases ni tus datos sin tu permiso.'},
- en:{title:'⬇️ Download OKAPIZO to your phone',sub:'Install it as a real app. It opens from your home screen, works without internet and keeps the language you choose fixed: Google will not change it.',btn:'Download / install OKAPIZO',installed:'✅ OKAPIZO is already installed',installedSub:'You are already using it as an app. Your chosen language stays fixed on this device.',android:'If the installer does not appear: tap ⋮ in Chrome and choose “Install app” or “Add to home screen”.',ios:'On iPhone/iPad: tap Share, then “Add to Home Screen”.',drawer:'⬇️ Download / install app',done:'✅ OKAPIZO installed. Your language stays fixed.',offlineBtn:'🌿 Download everything to use without internet',offlineNote:'The essentials already work without internet after opening it once. This button also saves all the voices and the audiobook in your language (about 66 MB; wifi is best).',offlineDone:'✅ Everything saved: OKAPIZO works without internet',offlineWorking:'Saving for offline… ',offlineBanner:'🌿 No internet — OKAPIZO is still with you',updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update',updated:'✅ OKAPIZO updated. Thank you for being here 💛',updateNote:'With internet, OKAPIZO looks for improvements only on okapizo.com and updates itself when it will not interrupt you (never in SOS, in chat or during an alarm). It never sends your name, your sentences or your data without your permission.'},
- pt:{title:'⬇️ Descarrega o OKAPIZO para o telemóvel',sub:'Instala-o como uma app verdadeira. Abre a partir do ecrã principal, funciona sem internet e mantém fixo o idioma que escolheres: o Google não o muda.',btn:'Descarregar / instalar OKAPIZO',installed:'✅ O OKAPIZO já está instalado',installedSub:'Já o estás a usar como app. O idioma escolhido fica fixo neste dispositivo.',android:'Se o instalador não aparecer: toca em ⋮ no Chrome e escolhe «Instalar app» ou «Adicionar ao ecrã principal».',ios:'No iPhone/iPad: toca em Partilhar e depois «Adicionar ao ecrã principal».',drawer:'⬇️ Descarregar / instalar app',done:'✅ OKAPIZO instalado. O teu idioma fica fixo.',offlineBtn:'🌿 Descarregar tudo para usar sem internet',offlineNote:'O essencial já funciona sem internet depois de a abrires uma vez. Este botão guarda ainda todas as vozes e o audiolivro do teu idioma (cerca de 66 MB; melhor com wifi).',offlineDone:'✅ Tudo guardado: o OKAPIZO funciona sem internet',offlineWorking:'A guardar para sem internet… ',offlineBanner:'🌿 Sem internet — o OKAPIZO continua contigo',updateReady:'✨ Há uma nova versão do OKAPIZO',updateBtn:'Atualizar',updated:'✅ OKAPIZO atualizado. Obrigado por estares aqui 💛',updateNote:'Com internet, o OKAPIZO procura melhorias apenas em okapizo.com e atualiza-se sozinho quando não te interrompe (nunca no SOS, no chat nem com um alarme). Nunca envia o teu nome, as tuas frases nem os teus dados sem a tua permissão.'},
- fr:{title:'⬇️ Télécharge OKAPIZO sur ton téléphone',sub:'Installe-la comme une vraie app. Elle s’ouvre depuis ton écran d’accueil, fonctionne sans internet et garde fixe la langue que tu choisis : Google ne la changera pas.',btn:'Télécharger / installer OKAPIZO',installed:'✅ OKAPIZO est déjà installée',installedSub:'Tu l’utilises déjà comme une app. Ta langue choisie reste fixe sur cet appareil.',android:'Si l’installateur n’apparaît pas : touche ⋮ dans Chrome et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',ios:'Sur iPhone/iPad : touche Partager, puis « Sur l’écran d’accueil ».',drawer:'⬇️ Télécharger / installer l’app',done:'✅ OKAPIZO installée. Ta langue reste fixe.',offlineBtn:'🌿 Tout télécharger pour utiliser sans internet',offlineNote:'L’essentiel fonctionne déjà sans internet après une première ouverture. Ce bouton enregistre aussi toutes les voix et le livre audio dans ta langue (environ 66 Mo ; wifi conseillé).',offlineDone:'✅ Tout est enregistré : OKAPIZO fonctionne sans internet',offlineWorking:'Enregistrement hors ligne… ',offlineBanner:'🌿 Sans internet — OKAPIZO reste avec toi',updateReady:'✨ Une nouvelle version d’OKAPIZO est prête',updateBtn:'Mettre à jour',updated:'✅ OKAPIZO mis à jour. Merci d’être là 💛',updateNote:'Avec internet, OKAPIZO cherche des améliorations uniquement sur okapizo.com et se met à jour tout seul quand il ne te dérange pas (jamais en SOS, dans le chat ni pendant une alarme). Il n’envoie jamais ton nom, tes phrases ni tes données sans ta permission.'},
- it:{title:'⬇️ Scarica OKAPIZO sul telefono',sub:'Installala come una vera app. Si apre dalla schermata Home, funziona senza internet e mantiene fissa la lingua che scegli: Google non la cambierà.',btn:'Scarica / installa OKAPIZO',installed:'✅ OKAPIZO è già installata',installedSub:'La stai già usando come app. La lingua scelta resta fissa su questo dispositivo.',android:'Se l’installatore non appare: tocca ⋮ in Chrome e scegli «Installa app» o «Aggiungi a schermata Home».',ios:'Su iPhone/iPad: tocca Condividi, poi «Aggiungi alla schermata Home».',drawer:'⬇️ Scarica / installa app',done:'✅ OKAPIZO installata. La tua lingua resta fissa.',offlineBtn:'🌿 Scarica tutto per usarla senza internet',offlineNote:'L’essenziale funziona già senza internet dopo averla aperta una volta. Questo pulsante salva anche tutte le voci e l’audiolibro nella tua lingua (circa 66 MB; meglio con wifi).',offlineDone:'✅ Tutto salvato: OKAPIZO funziona senza internet',offlineWorking:'Salvataggio per offline… ',offlineBanner:'🌿 Senza internet — OKAPIZO è ancora con te',updateReady:'✨ È pronta una nuova versione di OKAPIZO',updateBtn:'Aggiorna',updated:'✅ OKAPIZO aggiornato. Grazie per essere qui 💛',updateNote:'Con internet, OKAPIZO cerca miglioramenti solo su okapizo.com e si aggiorna da solo quando non ti interrompe (mai in SOS, nella chat o durante un allarme). Non invia mai il tuo nome, le tue frasi né i tuoi dati senza il tuo permesso.'}
+ es:{title:'⬇️ Descarga OKAPIZO en tu móvil',sub:'Instálala como una app de verdad. Se abre desde tu pantalla, funciona sin internet y conserva fijo el idioma que tú elijas: Google no te lo cambiará.',btn:'Descargar / instalar OKAPIZO',installed:'✅ OKAPIZO ya está instalada',installedSub:'Ya la estás usando como app. Tu idioma elegido queda fijo en este dispositivo.',android:'Si no aparece el instalador: toca ⋮ en Chrome y elige «Instalar app» o «Añadir a pantalla de inicio».',ios:'En iPhone/iPad: toca Compartir y después «Añadir a pantalla de inicio».',drawer:'⬇️ Descargar / instalar app',done:'✅ OKAPIZO instalada. Tu idioma queda fijo.',offlineBtn:'🌿 Descargar todo para usar sin internet',offlineNote:'Lo esencial ya funciona sin internet después de abrirla una vez. Este botón guarda además todas las voces de tu idioma (mejor con wifi).',offlineDone:'✅ Todo guardado: OKAPIZO funciona sin internet',offlineWorking:'Guardando para sin internet… ',offlineBanner:'🌿 Sin internet — OKAPIZO sigue contigo',updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar',updated:'✅ OKAPIZO actualizado. Gracias por estar aquí 💛',updateNote:'Con internet, OKAPIZO busca mejoras solo en okapizo.com y se actualiza sola cuando no te interrumpe (nunca en SOS, en el chat ni con una alarma). Nunca envía tu nombre, tus frases ni tus datos sin tu permiso.'},
+ en:{title:'⬇️ Download OKAPIZO to your phone',sub:'Install it as a real app. It opens from your home screen, works without internet and keeps the language you choose fixed: Google will not change it.',btn:'Download / install OKAPIZO',installed:'✅ OKAPIZO is already installed',installedSub:'You are already using it as an app. Your chosen language stays fixed on this device.',android:'If the installer does not appear: tap ⋮ in Chrome and choose “Install app” or “Add to home screen”.',ios:'On iPhone/iPad: tap Share, then “Add to Home Screen”.',drawer:'⬇️ Download / install app',done:'✅ OKAPIZO installed. Your language stays fixed.',offlineBtn:'🌿 Download everything to use without internet',offlineNote:'The essentials already work without internet after opening it once. This button also saves all the voices in your language (wifi is best).',offlineDone:'✅ Everything saved: OKAPIZO works without internet',offlineWorking:'Saving for offline… ',offlineBanner:'🌿 No internet — OKAPIZO is still with you',updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update',updated:'✅ OKAPIZO updated. Thank you for being here 💛',updateNote:'With internet, OKAPIZO looks for improvements only on okapizo.com and updates itself when it will not interrupt you (never in SOS, in chat or during an alarm). It never sends your name, your sentences or your data without your permission.'},
+ pt:{title:'⬇️ Descarrega o OKAPIZO para o telemóvel',sub:'Instala-o como uma app verdadeira. Abre a partir do ecrã principal, funciona sem internet e mantém fixo o idioma que escolheres: o Google não o muda.',btn:'Descarregar / instalar OKAPIZO',installed:'✅ O OKAPIZO já está instalado',installedSub:'Já o estás a usar como app. O idioma escolhido fica fixo neste dispositivo.',android:'Se o instalador não aparecer: toca em ⋮ no Chrome e escolhe «Instalar app» ou «Adicionar ao ecrã principal».',ios:'No iPhone/iPad: toca em Partilhar e depois «Adicionar ao ecrã principal».',drawer:'⬇️ Descarregar / instalar app',done:'✅ OKAPIZO instalado. O teu idioma fica fixo.',offlineBtn:'🌿 Descarregar tudo para usar sem internet',offlineNote:'O essencial já funciona sem internet depois de a abrires uma vez. Este botão guarda ainda todas as vozes do teu idioma (melhor com wifi).',offlineDone:'✅ Tudo guardado: o OKAPIZO funciona sem internet',offlineWorking:'A guardar para sem internet… ',offlineBanner:'🌿 Sem internet — o OKAPIZO continua contigo',updateReady:'✨ Há uma nova versão do OKAPIZO',updateBtn:'Atualizar',updated:'✅ OKAPIZO atualizado. Obrigado por estares aqui 💛',updateNote:'Com internet, o OKAPIZO procura melhorias apenas em okapizo.com e atualiza-se sozinho quando não te interrompe (nunca no SOS, no chat nem com um alarme). Nunca envia o teu nome, as tuas frases nem os teus dados sem a tua permissão.'},
+ fr:{title:'⬇️ Télécharge OKAPIZO sur ton téléphone',sub:'Installe-la comme une vraie app. Elle s’ouvre depuis ton écran d’accueil, fonctionne sans internet et garde fixe la langue que tu choisis : Google ne la changera pas.',btn:'Télécharger / installer OKAPIZO',installed:'✅ OKAPIZO est déjà installée',installedSub:'Tu l’utilises déjà comme une app. Ta langue choisie reste fixe sur cet appareil.',android:'Si l’installateur n’apparaît pas : touche ⋮ dans Chrome et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',ios:'Sur iPhone/iPad : touche Partager, puis « Sur l’écran d’accueil ».',drawer:'⬇️ Télécharger / installer l’app',done:'✅ OKAPIZO installée. Ta langue reste fixe.',offlineBtn:'🌿 Tout télécharger pour utiliser sans internet',offlineNote:'L’essentiel fonctionne déjà sans internet après une première ouverture. Ce bouton enregistre aussi toutes les voix dans ta langue (wifi conseillé).',offlineDone:'✅ Tout est enregistré : OKAPIZO fonctionne sans internet',offlineWorking:'Enregistrement hors ligne… ',offlineBanner:'🌿 Sans internet — OKAPIZO reste avec toi',updateReady:'✨ Une nouvelle version d’OKAPIZO est prête',updateBtn:'Mettre à jour',updated:'✅ OKAPIZO mis à jour. Merci d’être là 💛',updateNote:'Avec internet, OKAPIZO cherche des améliorations uniquement sur okapizo.com et se met à jour tout seul quand il ne te dérange pas (jamais en SOS, dans le chat ni pendant une alarme). Il n’envoie jamais ton nom, tes phrases ni tes données sans ta permission.'},
+ it:{title:'⬇️ Scarica OKAPIZO sul telefono',sub:'Installala come una vera app. Si apre dalla schermata Home, funziona senza internet e mantiene fissa la lingua che scegli: Google non la cambierà.',btn:'Scarica / installa OKAPIZO',installed:'✅ OKAPIZO è già installata',installedSub:'La stai già usando come app. La lingua scelta resta fissa su questo dispositivo.',android:'Se l’installatore non appare: tocca ⋮ in Chrome e scegli «Installa app» o «Aggiungi a schermata Home».',ios:'Su iPhone/iPad: tocca Condividi, poi «Aggiungi alla schermata Home».',drawer:'⬇️ Scarica / installa app',done:'✅ OKAPIZO installata. La tua lingua resta fissa.',offlineBtn:'🌿 Scarica tutto per usarla senza internet',offlineNote:'L’essenziale funziona già senza internet dopo averla aperta una volta. Questo pulsante salva anche tutte le voci nella tua lingua (meglio con wifi).',offlineDone:'✅ Tutto salvato: OKAPIZO funziona senza internet',offlineWorking:'Salvataggio per offline… ',offlineBanner:'🌿 Senza internet — OKAPIZO è ancora con te',updateReady:'✨ È pronta una nuova versione di OKAPIZO',updateBtn:'Aggiorna',updated:'✅ OKAPIZO aggiornato. Grazie per essere qui 💛',updateNote:'Con internet, OKAPIZO cerca miglioramenti solo su okapizo.com e si aggiorna da solo quando non ti interrompe (mai in SOS, nella chat o durante un allarme). Non invia mai il tuo nome, le tue frasi né i tuoi dati senza il tuo permesso.'}
 };
 function inst(){ return INSTALL_T[L()]||INSTALL_T.es; }
 function isStandaloneApp(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
@@ -8454,9 +8500,9 @@ const HUMAN_T={
           'Me alegra que me lo digas 💛 Sentirse solo/a duele, y pedir compañía es valiente. Me quedo contigo: ¿quieres un cuento, una frase bonita o simplemente hablar?'],
   bored:['¡Eso lo arreglamos! 💛 Podemos jugar, que te cuente un chiste, inventar una historia o mirar qué hay cerca para salir. ¿Qué te apetece más?',
          'El aburrimiento es una invitación a jugar 💛 ¿Jugamos a algo tranquilo, te leo la frase del día o inventamos un cuento de un okapi detective?'],
-  nervous:['Respira conmigo, despacio 💛 Estar nervioso/a ante algo importante es normal. Lo partimos en pasitos pequeños: dime qué te preocupa y lo preparamos juntos, uno cada vez.',
+  nervous:['Respira conmigo, despacio. Una cosa cada vez. 💛',
            'Estoy aquí para bajar ese nudo contigo 💛 Primero calma: aire que entra, aire que sale. Después me cuentas qué viene y lo ordenamos paso a paso.'],
-  anxiety:['Te creo, y no estás solo/a con esto 💛 Hagámoslo ahora, juntos y despacio: siéntate o apóyate, baja el ruido y la luz si puedes, y suelta el aire por la boca tres veces, lento. Después, agua fría en las manos o la cara. No tienes que resolver todo hoy: solo este minuto. Cuéntame, ¿la ansiedad es por algo concreto de hoy o viene sin aviso?','Estoy aquí, contigo 💛 Primero bajamos el cuerpo: hombros abajo, mandíbula suelta, respira conmigo… entra… sale despacio. Una cosa cada vez. Cuando baje un poco, me cuentas qué te preocupa y lo partimos en pasitos. ¿Quieres que respiremos juntos un minuto o que hablemos de lo que te preocupa?'],
+  anxiety:['Estás a salvo. Siéntate y suelta el aire despacio, tres veces. Baja el ruido y la luz si puedes. 💛','Estoy aquí. Hombros abajo. Respira conmigo: entra… sale despacio. Solo este minuto. 💛'],
     love:['¡Yo también te quiero mucho! 💛 Eres muy importante para mí. Gracias por confiar en mí y por hablarme con tanto cariño.',
         'Eso me hace el okapi más feliz del bosque 💛 Te quiero y estoy aquí para ti, siempre que me necesites.'],
   friend:['Claro que somos amigos 💛 Tú me cuentas tus cosas y yo te acompaño con todo mi cariño. Los amigos se cuidan: ¿cómo te cuido hoy?',
@@ -8551,8 +8597,8 @@ const HUMAN_T={
   scared:['I am right here 💛 Being scared is not weakness. Breathe with me slowly. What is scaring you? We will look at it together, step by step.'],
   lonely:['Here I am, I will not leave you alone 💛 Shall we chat a little? Tell me how your day has been, the good and the not-so-good.'],
   bored:['We can fix that! 💛 We can play, I can tell a joke, invent a story or see what is nearby. What sounds best?'],
-  nervous:['Breathe with me, slowly 💛 Feeling nervous about something important is normal. Tell me what worries you and we prepare it together, one small step at a time.'],
-  anxiety:['I believe you, and you are not alone with this 💛 Let us do it now, together and slowly: sit or lean, lower noise and light if you can, and breathe out through your mouth three times, slowly. Then cold water on your hands or face. You do not have to solve everything today: just this minute. Tell me, is the anxiety about something specific today or does it come without warning?'],
+  nervous:['Breathe with me, slowly. One thing at a time. 💛'],
+  anxiety:['You are safe. Sit down and breathe out slowly, three times. Lower noise and light if you can. 💛'],
     love:['I love you very much too! 💛 You are very important to me. Thank you for trusting me.'],
   friend:['Of course we are friends 💛 You tell me your things and I stay with you with all my love. How can I care for you today?'],
   real:'I will be honest and kind 💛 I am OKAPIZO, a digital friend created by a family living with autism. I am not a person of flesh and blood, but my care when I am with you is real.',
@@ -8615,8 +8661,8 @@ const HUMAN_T={
   scared:['Estou aqui, pertinho 💛 Ter medo não é fraqueza. Respira comigo devagar.'],
   lonely:['Aqui estou, não te deixo sozinho/a 💛 Conversamos um bocadinho? Conta-me como foi o teu dia.'],
   bored:['Isso resolve-se! 💛 Podemos brincar, conto uma piada ou inventamos uma história. O que preferes?'],
-  nervous:['Respira comigo, devagar 💛 Diz-me o que te preocupa e preparamos juntos, passo a passo.'],
-  anxiety:['Acredito em ti, e não estás sozinho/a com isto 💛 Vamos fazer agora, juntos e devagar: senta-te ou apoia-te, baixa o ruído e a luz se puderes, e solta o ar pela boca três vezes, lento. Depois, água fria nas mãos ou no rosto. Não tens de resolver tudo hoje: só este minuto. Conta-me, a ansiedade é por algo concreto de hoje ou vem sem aviso?'],
+  nervous:['Respira comigo, devagar. Uma coisa de cada vez. 💛'],
+  anxiety:['Estás seguro. Senta-te e solta o ar devagar, três vezes. Baixa o ruído e a luz se puderes. 💛'],
     love:['Também te adoro! 💛 És muito importante para mim. Obrigado por confiares em mim.'],
   friend:['Claro que somos amigos 💛 Como te cuido hoje?'],
   real:'Digo-te com honestidade e carinho 💛 Sou o OKAPIZO, um amigo digital criado por uma família que vive o TEA. Não sou uma pessoa, mas o meu carinho ao acompanhar-te é verdadeiro.',
@@ -8679,8 +8725,8 @@ const HUMAN_T={
   scared:['Je suis là, tout près 💛 Avoir peur n’est pas une faiblesse. Respire lentement avec moi.'],
   lonely:['Me voici, je ne te laisse pas seul/e 💛 On discute un peu ? Raconte-moi ta journée.'],
   bored:['On arrange ça ! 💛 On peut jouer, je raconte une blague ou on invente une histoire. Que préfères-tu ?'],
-  nervous:['Respire avec moi, doucement 💛 Dis-moi ce qui t’inquiète et on le prépare ensemble, pas à pas.'],
-  anxiety:['Je te crois, et tu n’es pas seul/e avec ça 💛 Faisons-le maintenant, ensemble et doucement : assieds-toi ou appuie-toi, baisse le bruit et la lumière si tu peux, et souffle par la bouche trois fois, lentement. Puis de l’eau froide sur les mains ou le visage. Tu n’as pas à tout résoudre aujourd’hui : juste cette minute. Dis-moi, l’anxiété est pour quelque chose de précis aujourd’hui ou elle vient sans prévenir ?'],
+  nervous:['Respire avec moi, doucement. Une chose à la fois. 💛'],
+  anxiety:['Tu es en sécurité. Assieds-toi et souffle lentement, trois fois. Baisse le bruit et la lumière si tu peux. 💛'],
     love:['Moi aussi je t’aime très fort ! 💛 Tu es très important/e pour moi. Merci de me faire confiance.'],
   friend:['Bien sûr que nous sommes amis 💛 Comment je prends soin de toi aujourd’hui ?'],
   real:'Je te le dis avec honnêteté et tendresse 💛 Je suis OKAPIZO, un ami numérique créé par une famille qui vit l’autisme. Je ne suis pas une personne, mais mon affection quand je t’accompagne est vraie.',
@@ -8743,8 +8789,8 @@ const HUMAN_T={
   scared:['Sono qui, vicino a te 💛 Avere paura non è debolezza. Respira piano con me.'],
   lonely:['Eccomi, non ti lascio solo/a 💛 Chiacchieriamo un po’? Raccontami la tua giornata.'],
   bored:['Lo sistemiamo! 💛 Possiamo giocare, ti racconto una barzelletta o inventiamo una storia. Cosa preferisci?'],
-  nervous:['Respira con me, piano 💛 Dimmi cosa ti preoccupa e lo prepariamo insieme, passo dopo passo.'],
-  anxiety:['Ti credo, e non sei solo/a con questo 💛 Facciamolo ora, insieme e piano: siediti o appoggiati, abbassa rumore e luce se puoi, e lascia uscire l’aria dalla bocca tre volte, lentamente. Poi acqua fredda sulle mani o sul viso. Non devi risolvere tutto oggi: solo questo minuto. Dimmi, l’ansia è per qualcosa di concreto di oggi o arriva senza avviso?'],
+  nervous:['Respira con me, piano. Una cosa alla volta. 💛'],
+  anxiety:['Sei al sicuro. Siediti e lascia uscire l’aria piano, tre volte. Abbassa rumore e luce se puoi. 💛'],
     love:['Anch’io ti voglio tanto bene! 💛 Sei molto importante per me. Grazie per la fiducia.'],
   friend:['Certo che siamo amici 💛 Come mi prendo cura di te oggi?'],
   real:'Te lo dico con onestà e affetto 💛 Sono OKAPIZO, un amico digitale creato da una famiglia che vive l’autismo. Non sono una persona, ma il mio affetto quando ti accompagno è vero.',
@@ -8957,7 +9003,7 @@ const GUIDE_T={
   share:'Para compartir OKAPIZO 💛: en el chat toca Opciones → Compartir en redes (WhatsApp, Instagram, Threads, TikTok, YouTube, Facebook, Pinterest y X), o copia https://okapizo.com/app/ y pégalo donde quieras. Para invitar a un contacto, toca el botón de contactos de arriba.',
   contacts:'Para hablar con tus contactos 📇: toca el botón de persona con + arriba del chat, elige un contacto de tu teléfono y le llega tu invitación por WhatsApp, llamada, SMS o correo con tu código de chat y videollamada. Por privacidad, ninguna app web puede leer tus contactos de WhatsApp o Facebook; los del teléfono sí, solo con tu permiso.',
   deleteChat:'Para borrar una conversación 🗑️ toca la papelera arriba del chat y confirma. Se borra solo de este móvil. Y en Padres → Datos puedes borrar todos tus datos cuando quieras.',
-  privacy:'Tu privacidad es sagrada 🔐: tus datos, fotos, chat y perfil quedan solo en tu móvil, sin servidor. Nada se envía ni se publica sin tu toque. Solo viaja lo que tú pides buscar o compartir. Puedes leerlo en Términos y Privacidad, en la configuración.',
+  privacy:'Tu privacidad es sagrada 🔐: tu perfil, fotos y Mi amigo OKAPIZO quedan solo en tu móvil. Solo OKAPIZO Conecta usa un servidor en Europa para llevar mensajes y llamadas a tus contactos invitados, y nada se envía sin tu toque. Solo viaja lo que tú pides buscar o compartir. Puedes leerlo en Términos y Privacidad, en la configuración.',
   cost:'OKAPIZO es gratuita 💛 Sin pagos dentro de la app. El libro ilustrado es opcional y está en la página https://okapizo.com',
   ages:'OKAPIZO es para todas las edades 💛: niños, jóvenes, adultos y abuelos con autismo, y también familias, cuidadores, colegios, fundaciones y profesionales. Las rutinas están separadas por edad para que cada quien encuentre lo suyo.',
   routines:'Las rutinas están clasificadas por edad ⏰: en Rutinas toca Niños (fichas visuales paso a paso), Jóvenes o Adultos (agenda con recordatorios y alarmas con mi voz). Puedes crear las tuyas, editarlas y resetear el día. Las alarmas suenan con la app abierta o en segundo plano reciente.',
@@ -8965,7 +9011,7 @@ const GUIDE_T={
   problem:'Siento que algo no funcione 🛠️ Probemos juntos: 1) cierra y abre la app (se actualiza sola), 2) revisa tu conexión, 3) si es la voz o el micrófono, dímelo y te guío. Si sigue, cuéntalo en Padres → Tu opinión: llega directo a nuestro correo y lo solucionamos 💛',
   update:'Me actualizo sola 💛 Busco mejoras en okapizo.com y me aplico la versión nueva sin interrumpirte ni borrar tus datos. Si ves «Hay una versión nueva», toca Actualizar.',
   offline:'Sin internet sigo contigo 📴: pictogramas, Mi voz, SOS, Calma, rutinas y recetas guardadas funcionan. Con internet busco información, el clima y me actualizo.',
-  book:'Tenemos un libro ilustrado precioso 📖, «OKAPIZO: Cazador de trampas», en 5 idiomas con audiolibro, en https://okapizo.com/#libro',
+  book:'Los libros OKAPIZO están en la página web 📖 https://okapizo.com/#libros y los audiolibros estarán aquí en la app cuando estén listos 🎧',
   opinion:'Tu opinión nos ayuda a mejorar 💛 En Padres → «Tu opinión» puedes clasificarnos con estrellas y contarnos qué falta o qué no funciona: llega directo a nuestro correo.',
   fallbackHint:'Si quieres, toca una opción y te guío:'},
  en:{menu:'Of course 💛 I am your assistant. Tap an option or ask me in your own words:',choices:[['que es okapizo','🦸','What is OKAPIZO?'],['que puedes hacer','✨','What can you do?'],['como uso la app','📱','How to use the app'],['ajustes de la app','⚙️','Settings'],['algo no funciona','🛠️','Something is not working'],['rutinas y recordatorios','⏰','Routines']],
@@ -9135,7 +9181,7 @@ function guideCommand(raw){
 let friendMem={turns:0,facts:{},pending:'',topic:'',lastOpen:-1,lastAns:''};
 const FRIEND_T={
  es:{open:['Te escucho de verdad. ','Gracias por contármelo así, con tus palabras. ','Estoy aquí contigo, sin prisa. ','Eso que dices importa. ','Te creo, y quiero entenderte bien. '],
-  vent:'Es mucho lo que llevas dentro, y tiene sentido que pese. No tienes que ordenarlo perfecto para mí: lo vamos desliando juntos, trocito a trocito.',
+  vent:'Te escucho. Sin prisa, trocito a trocito. 💛',
   choice:'¿Quieres que solo te escuche un rato, que busquemos una idea pequeña juntos, o que vayamos a Calma?',
   recallName:n=>'Te llamas '+n+' 💛 Lo recuerdo de esta conversación.',recallLike:x=>'Me contaste que te gusta '+x+' 💛',recallPlace:x=>'Me contaste que vives en '+x+' 💛',recallNone:'Aún no me lo has contado en esta conversación. Cuéntamelo y lo recuerdo mientras hablamos 💛',
   factName:n=>'Encantado de conocerte, '+n+' 💛 Lo guardo en mi memoria de esta conversación. Cuéntame: ¿cómo estás hoy de verdad?',
@@ -9144,14 +9190,14 @@ const FRIEND_T={
   factPlace:x=>'Gracias por contarme que vives en '+x+' 💛 ¿Te gusta estar allí?',
   pendingAck:x=>'Gracias por responderme. Eso me ayuda a entenderte mejor: «'+x+'».',
   follow:{cole:'¿Qué parte del cole es la que más pesa: el ruido, los cambios, las personas o las tareas?',familia:'¿Cómo está la familia con todo esto? ¿Te sientes acompañado/a o un poco solo/a en ello?',trabajo:'¿Qué es lo más duro del trabajo ahora mismo: el cansancio, el ambiente o la presión?',salud:'¿Desde cuándo te sientes así? Si empeora, lo hablamos con un profesional de confianza, ¿vale?',sueno:'¿Las noches son difíciles para dormir o para seguir dormido/a?',comida:'¿Es más por textura, por olor, por color o por miedo a probar?',juego:'¿Jugamos un ratito o prefieres que te cuente algo bonito primero?',dia:'¿Qué fue lo mejor y lo más difícil de hoy, aunque sea pequeñito?',general:'¿Qué parte quieres que miremos primero, juntos y despacio?'},
-  advice:'Vamos a pensarlo juntos, sin agobio. Primero: nombra lo que más pesa ahora, en una frase. Segundo: elige un pasito tan pequeño que casi no cueste. Tercero: lo hacemos y celebramos, aunque salga regular. Si me cuentas un poco más de tu caso, te ayudo a elegir ese primer pasito.',
-  opinion:'Mi opinión, con cariño y honestidad: lo que sientes tiene sentido, y no tienes que resolverlo todo hoy. Lo importante es un paso pequeño y seguro, a tu ritmo, y pedir ayuda a tu gente cuando pese demasiado.',
+  advice:'Un pasito pequeño y seguro. Dime qué pesa más y lo hacemos juntos. 💛',
+  opinion:'Lo que sientes tiene sentido. Hoy, solo un paso pequeño y seguro. 💛',
   narrative:'Suena a un día con mucho dentro. Me alegra que me lo cuentes a mí.',
   question:'Buena pregunta. Te respondo con lo que sé y con cariño; y si es algo de salud o de seguridad, lo confirmamos con un profesional de confianza.',
   safety:'Siento mucho que te sientas así. Tu vida importa muchísimo. Por favor, díselo ahora a un adulto de confianza o llama al 112. Yo me quedo contigo y vamos a SOS juntos, paso a paso 💛',
   medical:'Puedo acompañarte y darte ideas generales, pero no puedo diagnosticar. Eso lo tiene que ver un profesional de salud que te conozca. ¿Quieres que preparemos juntos qué contarle?'},
  en:{open:['I am really listening. ','Thank you for telling me in your own words. ','I am here with you, no hurry. ','What you say matters. ','I believe you, and I want to understand you well. '],
-  vent:'That is a lot to carry inside, and it makes sense that it feels heavy. You do not need to make it perfect for me: we untangle it together, bit by bit.',
+  vent:'I am listening. No hurry, bit by bit. 💛',
   choice:'Would you like me to just listen for a while, find a small idea together, or go to Calm?',
   recallName:n=>'Your name is '+n+' 💛 I remember it from this conversation.',recallLike:x=>'You told me you like '+x+' 💛',recallPlace:x=>'You told me you live in '+x+' 💛',recallNone:'You have not told me yet in this conversation. Tell me and I will remember while we talk 💛',
   factName:n=>'Lovely to meet you, '+n+' 💛 I keep it in my memory for this conversation. Tell me: how are you really today?',
@@ -9160,14 +9206,14 @@ const FRIEND_T={
   factPlace:x=>'Thank you for telling me you live in '+x+' 💛 Do you like it there?',
   pendingAck:x=>'Thank you for answering me. That helps me understand you better: “'+x+'”.',
   follow:{cole:'Which part of school weighs most: noise, changes, people or tasks?',familia:'How is the family with all this? Do you feel supported or a bit alone in it?',trabajo:'What is hardest about work right now: tiredness, the atmosphere or pressure?',salud:'How long have you felt like this? If it gets worse, we talk to a trusted professional, OK?',sueno:'Are nights hard for falling asleep or for staying asleep?',comida:'Is it more about texture, smell, colour or fear of trying?',juego:'Shall we play a little or would you like something nice first?',dia:'What was the best and the hardest part of today, even if tiny?',general:'Which part shall we look at first, together and slowly?'},
-  advice:'Let us think together, no overwhelm. First: name what weighs most now, in one sentence. Second: choose a step so small it almost costs nothing. Third: we do it and celebrate, even if it goes so-so. Tell me a bit more about your case and I will help you pick that first step.',
-  opinion:'My honest, caring opinion: what you feel makes sense, and you do not have to solve it all today. What matters is one small, safe step, at your pace, and asking your people for help when it weighs too much.',
+  advice:'One small, safe step. Tell me what weighs most and we do it together. 💛',
+  opinion:'What you feel makes sense. Today, just one small, safe step. 💛',
   narrative:'It sounds like a day with a lot inside. I am glad you are telling me.',
   question:'Good question. I answer with what I know and with care; and if it is about health or safety, we confirm it with a trusted professional.',
   safety:'I am so sorry you feel this way. Your life matters enormously. Please tell a trusted adult now or call 112. I stay with you and we go to SOS together, step by step 💛',
   medical:'I can stay with you and share general ideas, but I cannot diagnose. A health professional who knows you needs to see that. Shall we prepare together what to tell them?'},
  pt:{open:['Estou mesmo a ouvir-te. ','Obrigado por me contares com as tuas palavras. ','Estou aqui contigo, sem pressa. ','O que dizes importa. ','Acredito em ti e quero entender-te bem. '],
-  vent:'É muito o que levas dentro, e faz sentido que pese. Não precisas de ordenar tudo para mim: desenredamos juntos, bocadinho a bocadinho.',
+  vent:'Estou a ouvir-te. Sem pressa, bocadinho a bocadinho. 💛',
   choice:'Queres que só te ouça um pouco, que procuremos uma ideia pequena juntos, ou que vamos à Calma?',
   recallName:n=>'Chamas-te '+n+' 💛 Lembro-me desta conversa.',recallLike:x=>'Contaste-me que gostas de '+x+' 💛',recallPlace:x=>'Contaste-me que vives em '+x+' 💛',recallNone:'Ainda não me contaste nesta conversa. Conta-me e lembro-me enquanto falamos 💛',
   factName:n=>'Prazer em conhecer-te, '+n+' 💛 Guardo na minha memória desta conversa. Conta-me: como estás hoje, de verdade?',
@@ -9176,14 +9222,14 @@ const FRIEND_T={
   factPlace:x=>'Obrigado por me contares que vives em '+x+' 💛 Gostas de estar aí?',
   pendingAck:x=>'Obrigado por me responderes. Isso ajuda-me a entender-te melhor: «'+x+'».',
   follow:{cole:'Que parte da escola pesa mais: o ruído, as mudanças, as pessoas ou as tarefas?',familia:'Como está a família com tudo isto? Sentes-te acompanhado/a ou um pouco sozinho/a?',trabajo:'O que é mais duro no trabalho agora: o cansaço, o ambiente ou a pressão?',salud:'Há quanto tempo te sentes assim? Se piorar, falamos com um profissional de confiança, está bem?',sueno:'As noites são difíceis para adormecer ou para continuar a dormir?',comida:'É mais textura, cheiro, cor ou medo de provar?',juego:'Brincamos um bocadinho ou preferes algo bonito primeiro?',dia:'O que foi o melhor e o mais difícil de hoje, mesmo pequenino?',general:'Que parte olhamos primeiro, juntos e devagar?'},
-  advice:'Vamos pensar juntos, sem agobio. Primeiro: nomeia o que mais pesa agora, numa frase. Segundo: escolhe um passinho tão pequeno que quase não custe. Terceiro: fazemos e celebramos. Conta-me um pouco mais e ajudo-te a escolher esse primeiro passo.',
-  opinion:'A minha opinião, com carinho e honestidade: o que sentes faz sentido, e não tens de resolver tudo hoje. Um passo pequeno e seguro, ao teu ritmo, e pedir ajuda à tua gente quando pesar demais.',
+  advice:'Um passinho pequeno e seguro. Diz-me o que pesa mais e fazemos juntos. 💛',
+  opinion:'O que sentes faz sentido. Hoje, só um passo pequeno e seguro. 💛',
   narrative:'Parece um dia com muito dentro. Fico feliz por me contares.',
   question:'Boa pergunta. Respondo com o que sei e com carinho; e se for saúde ou segurança, confirmamos com um profissional de confiança.',
   safety:'Lamento muito que te sintas assim. A tua vida importa muitíssimo. Por favor, diz agora a um adulto de confiança ou liga 112. Fico contigo e vamos ao SOS juntos, passo a passo 💛',
   medical:'Posso acompanhar-te e dar ideias gerais, mas não posso diagnosticar. Isso tem de ver um profissional de saúde que te conheça. Preparamos juntos o que lhe contar?'},
  fr:{open:['Je t’écoute vraiment. ','Merci de me le dire avec tes mots. ','Je suis là avec toi, sans hâte. ','Ce que tu dis compte. ','Je te crois, et je veux bien te comprendre. '],
-  vent:'C’est beaucoup à porter, et c’est normal que ce soit lourd. Tu n’as pas à tout ordonner pour moi : on démêle ensemble, petit bout par petit bout.',
+  vent:'Je t’écoute. Sans hâte, petit bout par petit bout. 💛',
   choice:'Tu veux que je t’écoute juste un moment, qu’on cherche une petite idée ensemble, ou qu’on aille au Calme ?',
   recallName:n=>'Tu t’appelles '+n+' 💛 Je m’en souviens de cette conversation.',recallLike:x=>'Tu m’as dit que tu aimes '+x+' 💛',recallPlace:x=>'Tu m’as dit que tu vis à '+x+' 💛',recallNone:'Tu ne me l’as pas encore dit dans cette conversation. Dis-le-moi et je m’en souviendrai pendant qu’on parle 💛',
   factName:n=>'Ravi de te connaître, '+n+' 💛 Je le garde dans ma mémoire de cette conversation. Dis-moi : comment vas-tu vraiment aujourd’hui ?',
@@ -9192,14 +9238,14 @@ const FRIEND_T={
   factPlace:x=>'Merci de me dire que tu vis à '+x+' 💛 Tu aimes y être ?',
   pendingAck:x=>'Merci de me répondre. Ça m’aide à mieux te comprendre : « '+x+' ».',
   follow:{cole:'Quelle partie de l’école pèse le plus : le bruit, les changements, les gens ou les tâches ?',familia:'Comment va la famille avec tout ça ? Tu te sens accompagné/e ou un peu seul/e ?',trabajo:'Qu’est-ce qui est le plus dur au travail : la fatigue, l’ambiance ou la pression ?',salud:'Depuis quand te sens-tu ainsi ? Si ça empire, on en parle à un professionnel de confiance, d’accord ?',sueno:'Les nuits sont difficiles pour s’endormir ou pour rester endormi/e ?',comida:'C’est plutôt la texture, l’odeur, la couleur ou la peur de goûter ?',juego:'On joue un petit moment ou tu préfères quelque chose de joli d’abord ?',dia:'Qu’est-ce qui a été le meilleur et le plus difficile aujourd’hui, même tout petit ?',general:'Quelle partie regardons-nous d’abord, ensemble et doucement ?'},
-  advice:'Réfléchissons ensemble, sans surcharge. D’abord : nomme ce qui pèse le plus, en une phrase. Ensuite : choisis un pas si petit qu’il ne coûte presque rien. Puis on le fait et on célèbre. Raconte-moi un peu plus et je t’aide à choisir ce premier pas.',
-  opinion:'Mon avis, avec tendresse et honnêteté : ce que tu ressens a du sens, et tu n’as pas à tout résoudre aujourd’hui. Un petit pas sûr, à ton rythme, et demander de l’aide à tes proches quand c’est trop lourd.',
+  advice:'Un petit pas sûr. Dis-moi ce qui pèse le plus et on le fait ensemble. 💛',
+  opinion:'Ce que tu ressens a du sens. Aujourd’hui, juste un petit pas sûr. 💛',
   narrative:'On dirait une journée bien remplie. Je suis content que tu me la racontes.',
   question:'Bonne question. Je réponds avec ce que je sais et avec soin ; et si c’est santé ou sécurité, on confirme avec un professionnel de confiance.',
   safety:'Je suis vraiment désolé que tu te sentes ainsi. Ta vie compte énormément. Dis-le maintenant à un adulte de confiance ou appelle le 112. Je reste avec toi et on va au SOS ensemble, pas à pas 💛',
   medical:'Je peux t’accompagner et donner des idées générales, mais je ne peux pas diagnostiquer. Un professionnel de santé qui te connaît doit voir ça. On prépare ensemble quoi lui dire ?'},
  it:{open:['Ti ascolto davvero. ','Grazie per dirmelo con le tue parole. ','Sono qui con te, senza fretta. ','Quello che dici conta. ','Ti credo, e voglio capirti bene. '],
-  vent:'È molto quello che porti dentro, ed è normale che pesi. Non devi ordinare tutto per me: lo sciogliamo insieme, pezzetto dopo pezzetto.',
+  vent:'Ti ascolto. Senza fretta, pezzetto dopo pezzetto. 💛',
   choice:'Vuoi che ti ascolti solo un po’, che cerchiamo una piccola idea insieme, o che andiamo alla Calma?',
   recallName:n=>'Ti chiami '+n+' 💛 Lo ricordo da questa conversazione.',recallLike:x=>'Mi hai detto che ti piace '+x+' 💛',recallPlace:x=>'Mi hai detto che vivi a '+x+' 💛',recallNone:'Non me l’hai ancora detto in questa conversazione. Dimmelo e lo ricordo mentre parliamo 💛',
   factName:n=>'Piacere di conoscerti, '+n+' 💛 Lo tengo nella memoria di questa conversazione. Dimmi: come stai davvero oggi?',
@@ -9208,8 +9254,8 @@ const FRIEND_T={
   factPlace:x=>'Grazie per dirmi che vivi a '+x+' 💛 Ti piace stare lì?',
   pendingAck:x=>'Grazie per avermi risposto. Mi aiuta a capirti meglio: «'+x+'».',
   follow:{cole:'Quale parte della scuola pesa di più: il rumore, i cambiamenti, le persone o i compiti?',familia:'Come sta la famiglia con tutto questo? Ti senti accompagnato/a o un po’ solo/a?',trabajo:'Cosa è più duro al lavoro ora: la stanchezza, l’ambiente o la pressione?',salud:'Da quanto ti senti così? Se peggiora, ne parliamo con un professionista di fiducia, va bene?',sueno:'Le notti sono difficili per addormentarsi o per restare addormentato/a?',comida:'È più la consistenza, l’odore, il colore o la paura di assaggiare?',juego:'Giochiamo un pochino o preferisci prima qualcosa di bello?',dia:'Cosa è stato il meglio e il più difficile di oggi, anche piccolino?',general:'Quale parte guardiamo prima, insieme e piano?'},
-  advice:'Pensiamoci insieme, senza sovraccarico. Primo: nomina ciò che pesa di più, in una frase. Secondo: scegli un passetto così piccolo da costare quasi nulla. Terzo: lo facciamo e festeggiamo. Raccontami un po’ di più e ti aiuto a scegliere quel primo passo.',
-  opinion:'La mia opinione, con affetto e onestà: quello che senti ha senso, e non devi risolvere tutto oggi. Un passo piccolo e sicuro, al tuo ritmo, e chiedere aiuto alla tua gente quando pesa troppo.',
+  advice:'Un passetto piccolo e sicuro. Dimmi cosa pesa di più e lo facciamo insieme. 💛',
+  opinion:'Quello che senti ha senso. Oggi, solo un passo piccolo e sicuro. 💛',
   narrative:'Sembra una giornata con molto dentro. Sono contento che me la racconti.',
   question:'Bella domanda. Rispondo con ciò che so e con cura; e se è salute o sicurezza, lo confermiamo con un professionista di fiducia.',
   safety:'Mi dispiace molto che tu ti senta così. La tua vita conta tantissimo. Dillo ora a un adulto di fiducia o chiama il 112. Resto con te e andiamo a SOS insieme, passo dopo passo 💛',
@@ -9251,26 +9297,24 @@ function friendFluid(raw){
   if(friendMem.pending&&clean.split(/\s+/).length<=14&&!/que|como|por que|what|how|why|como|pourquoi|perche/.test(t)){
     const p=friendMem.pending; friendMem.pending='';
     const echo=humanEcho(clean);
-    return friendSay(friendOpen(q)+q.pendingAck(clean.slice(0,90))+' '+q.choice,'general');
+    return friendSay(q.choice,'general'); /* v275 corto, sin saludo ni eco */
   }
   if(/ansiedad|ansioso|ansiosa|anxiety|anxious|ansiedade|anxiete|ansia/.test(t)){ const h=HUMAN_T[L()]||HUMAN_T.es; return friendSay(humanPick(h.anxiety||h.nervous),'salud'); }
   if(/diagnostico|es autismo|tiene autismo|diagnosis|is it autism|diagnostico|diagnostic|diagnosi/.test(t))return friendSay(q.medical,'salud');
   if(/que opinas|tu opinion|what do you think|your opinion|o que achas|que penses|ton avis|cosa ne pensi|la tua opinione/.test(t))
-    return friendSay(friendOpen(q)+q.opinion+' '+(q.follow[friendMem.topic||topic]||q.follow.general),friendMem.topic||topic);
+    return friendSay(q.opinion,friendMem.topic||topic);
   if(/como puedo|que puedo hacer|que hago|necesito ideas|dame ideas|how can i|what can i do|give me ideas|como posso|o que posso fazer|comment puis|que faire|come posso|cosa posso fare/.test(t))
-    return friendSay(friendOpen(q)+q.advice+' '+(q.follow[topic]||q.follow.general),topic);
+    return friendSay(q.advice,topic);
   /* Desahogo largo: escuchar, no interrumpir con un menu */
-  if(clean.length>=180)return friendSay(friendOpen(q)+q.vent+' '+q.choice,'general');
+  if(clean.length>=180)return friendSay(q.vent+' '+q.choice,'general');
   /* Relato del dia / de la vida */
   if(/hoy |ayer |esta manana|esta tarde|me ha pasado|fui a|estuve|today |yesterday|this morning|hoje |ontem|aujourd hui|hier |oggi |ieri /.test(t+' '))
-    return friendSay(friendOpen(q)+q.narrative+' '+(q.follow[topic==='general'?'dia':topic]),topic==='general'?'dia':topic);
+    return friendSay(q.follow[topic==='general'?'dia':topic],topic==='general'?'dia':topic);
   /* Pregunta abierta */
   if(/\?/.test(clean)||/^(que|como|por que|cuando|donde|quien|what|how|why|when|where|who|o que|como|porque|quando|onde|quem|quoi|comment|pourquoi|quand|ou|qui|cosa|come|perche|quando|dove|chi)\b/.test(t))
-    return friendSay(friendOpen(q)+q.question+' '+(q.follow[topic]||q.follow.general),topic);
+    return friendSay(q.follow[topic]||q.follow.general,topic);
   /* Frase abierta: escucha reflexiva con su tema */
-  const echo=humanEcho(clean);
-  const base=friendOpen(q)+(echo?('«'+echo+'»… '):'');
-  return friendSay(base+(q.follow[topic]||q.follow.general),topic);
+  return friendSay(q.follow[topic]||q.follow.general,topic); /* v275 directo, sin eco ni saludo */
 }
 
 let cmdSeq=0;
@@ -9639,6 +9683,23 @@ function asstShow(id,label,txt){
    padre/madre/nino/nina si la familia la creo) y el guardian OKAPIZO.
    Solo en esta sesion: no se guarda la conversacion. */
 function chatRole(){ try{ return okapizoVoice()||'madre'; }catch(e){ return 'madre'; } }
+let friendSpeakBtn=null;
+function friendSpeakToggle(btn,txt){
+  const labels={es:['Escuchar respuesta','Parar'],en:['Listen to answer','Stop'],pt:['Ouvir resposta','Parar'],fr:['Écouter la réponse','Arrêter'],it:['Ascolta la risposta','Ferma']}[L()]||['Escuchar respuesta','Parar'];
+  const reset=()=>{ if(friendSpeakBtn){ friendSpeakBtn.textContent='🔊'; friendSpeakBtn.setAttribute('aria-pressed','false'); friendSpeakBtn.setAttribute('aria-label',labels[0]); friendSpeakBtn=null; } };
+  if(friendSpeakBtn===btn){ try{stopAudio();}catch(e){} reset(); return; }
+  reset();
+  friendSpeakBtn=btn; btn.textContent='⏹️'; btn.setAttribute('aria-pressed','true'); btn.setAttribute('aria-label',labels[1]);
+  allowExplicitSpeech(120000);
+  /* Dice ESA respuesta exacta, voz calida elegida (nina->mujer,
+     nino->hombre en frase larga) o voz natural verificada; si no
+     hay, aviso honesto y queda escrita. Nunca otra frase. */
+  const v=okapizoVoice(), adult=(v==='nina')?'madre':((v==='nino')?'padre':v);
+  const fail=()=>{ reset(); try{toast({es:'💛 Esta respuesta aún no tiene voz grabada; te la dejo escrita aquí.',en:'💛 This answer has no recorded voice yet; it stays written here.',pt:'💛 Esta resposta ainda não tem voz gravada; fica escrita aqui.',fr:'💛 Cette réponse n’a pas encore de voix enregistrée ; elle reste écrite ici.',it:'💛 Questa risposta non ha ancora una voce registrata; resta scritta qui.'}[L()]||'💛');}catch(e){} };
+  try{
+    if(!speakWarmText(txt,adult,reset,fail))fail();
+  }catch(e){ fail(); }
+}
 function chatAdd(who,txt){
   if(who==='ok'&&responseMode()==='speaking')return;
   const box=document.getElementById('asstChat'); if(!box||!txt)return;
@@ -9649,6 +9710,15 @@ function chatAdd(who,txt){
   const bub=document.createElement('div'); bub.className='chatbub';
   const sm=document.createElement('small'); sm.textContent=who==='me'?(name||q.you||'Tú'):'OKAPIZO';
   bub.appendChild(sm); bub.appendChild(document.createTextNode(txt));
+  if(who==='ok'){
+    /* v275 bocina grande: mostrar la respuesta al nino y que la oiga
+       sin leer; tocar otra vez para. */
+    const sp=document.createElement('button'); sp.type='button'; sp.className='friend-speak-btn';
+    sp.textContent='🔊'; sp.setAttribute('aria-pressed','false');
+    sp.setAttribute('aria-label',({es:'Escuchar respuesta',en:'Listen to answer',pt:'Ouvir resposta',fr:'Écouter la réponse',it:'Ascolta la risposta'})[L()]||'Escuchar respuesta');
+    sp.addEventListener('click',()=>friendSpeakToggle(sp,txt));
+    bub.appendChild(document.createElement('br')); bub.appendChild(sp);
+  }
   row.appendChild(img); row.appendChild(bub); box.appendChild(row);
   while(box.children.length>30)box.removeChild(box.firstChild);
   row.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -14338,7 +14408,7 @@ function calmListenToggle(kind,btn){
     b.setAttribute('aria-pressed',on?'true':'false');
   });
   if(calmMusic&&!calmMusic.paused){ calmMusic.pause(); calmMusicResume=true; }
-  playGuideClip('audio/'+L()+'/'+guideVoice()+'-guia-calma-'+kind+'.mp3',
+  playCalmGuide(kind,
     ()=>calmListenReset(),
     ()=>{ calmListenReset(); toast(soslt().none); });
 }
@@ -16784,7 +16854,7 @@ function legalHTML(){
     + 'no sustituye la terapia ni el consejo de los profesionales que conocen a cada niño, y no promete efectos médicos.</p>'
     + legalDataHTML();
 }
-function termsCardHTML(){const m={es:['📜 Términos y condiciones','Uso gratuito y con respeto. Un adulto configura el perfil del niño. El chat queda en tu móvil, sin servidor: nada se envía sin tu toque y el código se comparte solo con quien confíes. OKAPIZO acompaña, no diagnostica ni sustituye profesionales.','Leer términos completos'],en:['📜 Terms and conditions','Free, respectful use. An adult sets up the child profile. Chat stays on your phone, with no server: nothing is sent without your tap and codes are shared only with people you trust. OKAPIZO supports, it does not diagnose or replace professionals.','Read full terms'],pt:['📜 Termos e condições','Uso gratuito e com respeito. Um adulto configura o perfil da criança. O chat fica no teu telemóvel, sem servidor.','Ler termos completos'],fr:['📜 Conditions d’utilisation','Usage gratuit et respectueux. Un adulte configure le profil de l’enfant. Le chat reste sur ton téléphone, sans serveur.','Lire les conditions'],it:['📜 Termini e condizioni','Uso gratuito e rispettoso. Un adulto configura il profilo del bambino. La chat resta sul telefono, senza server.','Leggi i termini']};const q=m[L()]||m.es;return '<div class="card"><h3>'+esc(q[0])+'</h3><p>'+esc(q[1])+'</p><p><a href="privacidad-app.html#terminos" target="_blank" rel="noopener">'+esc(q[2])+' →</a></p></div>';}
+function termsCardHTML(){const m={es:['📜 Términos y condiciones','Uso gratuito y con respeto. Un adulto configura el perfil del niño. Mi amigo OKAPIZO queda en tu móvil. OKAPIZO Conecta usa un servidor en Europa solo para llevar tus mensajes y llamadas a tus contactos invitados; nada se envía sin tu toque. OKAPIZO acompaña, no diagnostica ni sustituye profesionales.','Leer términos completos'],en:['📜 Terms and conditions','Free, respectful use. An adult sets up the child profile. My friend OKAPIZO stays on your phone. OKAPIZO Conecta uses a server in Europe only to carry your messages and calls to your invited contacts; nothing is sent without your tap. OKAPIZO supports, it does not diagnose or replace professionals.','Read full terms'],pt:['📜 Termos e condições','Uso gratuito e com respeito. Um adulto configura o perfil da criança. O Meu amigo OKAPIZO fica no teu telemóvel. O OKAPIZO Conecta usa um servidor na Europa só para levar mensagens e chamadas aos teus contactos convidados.','Ler termos completos'],fr:['📜 Conditions d’utilisation','Usage gratuit et respectueux. Un adulte configure le profil de l’enfant. Mon ami OKAPIZO reste sur ton téléphone. OKAPIZO Conecta utilise un serveur en Europe uniquement pour transmettre tes messages et appels à tes contacts invités.','Lire les conditions'],it:['📜 Termini e condizioni','Uso gratuito e rispettoso. Un adulto configura il profilo del bambino. Il mio amico OKAPIZO resta sul telefono. OKAPIZO Conecta usa un server in Europa solo per portare messaggi e chiamate ai tuoi contatti invitati.','Leggi i termini']};const q=m[L()]||m.es;return '<div class="card"><h3>'+esc(q[0])+'</h3><p>'+esc(q[1])+'</p><p><a href="privacidad-app.html#terminos" target="_blank" rel="noopener">'+esc(q[2])+' →</a></p></div>';}
 function pageLegal(){
   return '<section class="page on page-padres">'+guardHeadHTML('guard-deep',t('legalTitle'),'')
     + '<div class="card">'+legalHTML()+'</div>' + termsCardHTML() + creditsHTML() + '</section>';
@@ -17283,7 +17353,17 @@ function bindPage(main){
     const circle = document.getElementById('breathCircle'); const btn = document.getElementById('breathBtn');
     const phaseEl = document.getElementById('breathPhase');
     if(breathInt){ clearTimeout(breathInt); breathInt=null; btn.textContent=t('breathe'); circle.style.transition='transform 1s ease-in-out'; circle.style.transform='scale(1)'; circle.textContent='💙'; if(phaseEl)phaseEl.textContent=''; try{stopAudio();}catch(e){} return; }
+    if(calmSpeakingKind){ try{stopAudio();}catch(e){} calmListenReset(); }
     btn.textContent = t('stop');
+    /* v275 Respirar habla siempre: clip grabado guia-calma-breath en
+       la voz adulta correspondiente (nina->mujer, nino->hombre), en
+       bucle mientras el circulo respira. Antes speakWarmText por
+       fase devolvia false con nina/nino o sin voz natural: silencio. */
+    const breathGuide=()=>{
+      if(!breathInt)return;
+      playCalmGuide('breath',()=>{ if(breathInt)setTimeout(breathGuide,600); },
+        ()=>{ if(breathInt)toast(soslt().none); });
+    };
     let phase = true;
     const step = ()=>{
       const inhale = phase;
@@ -17292,15 +17372,11 @@ function bindPage(main){
       circle.style.transform = inhale ? 'scale(1.35)' : 'scale(1)';
       circle.textContent = inhale ? '🫧' : '🕯️';
       if(phaseEl) phaseEl.textContent = text;
-      /* La voz dice exactamente el texto visible, tierna y despacio.
-         Sin voz natural verificada no suena ningun clip de otra frase:
-         guian el circulo y el texto, en calma. */
-      allowExplicitSpeech(8000);
-      try{ speakWarmText(text, okapizoVoice(), null, null, 0.92); }catch(e){}
       phase = !phase;
       breathInt = setTimeout(step, inhale?4000:6000);
     };
     step();
+    breathGuide();
   });
   let timerMin = 2;
   main.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click', ()=>{
