@@ -7120,7 +7120,7 @@ async function downloadOfflinePack(){
   const st=document.getElementById('offlinePackStatus');
   if(!('serviceWorker' in navigator)){ if(st)st.textContent=inst().offlineNote; return; }
   try{
-    const reg=await navigator.serviceWorker.ready;
+    const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej(new Error('sw_timeout')),6000))]);
     const target=reg.active||navigator.serviceWorker.controller;
     if(!target){ if(st)st.textContent=inst().offlineNote; return; }
     if(st)st.textContent=inst().offlineWorking+'0%';
@@ -9636,7 +9636,7 @@ function chatPaintHead(){
       setT('asstAgain',aq.again); setT('asstStop',aq.stop); setT('asstKeepTxt',aq.keep); setT('asstKeepHint',aq.keepHint);
       const keep=document.getElementById('asstKeep'); if(keep){ keep.checked=!!asstKeep;
         keep.addEventListener('change',e=>{ asstKeep=!!e.target.checked; asstUserStopped=false;
-          if(asstKeep){ friendVoiceUntil=Date.now()+45000; allowExplicitSpeech(45000); asstWakeUntil=Date.now()+86400000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().listening(asstName()),true); }
+          if(asstKeep){ friendVoiceUntil=Date.now()+45000; allowExplicitSpeech(45000); asstWakeUntil=Date.now()+60000; if(!asstRec)startAsstListening(); else asstSetStatus(asstt().listening(asstName()),true); }
           else { stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); } }); }
       const ag=document.getElementById('asstAgain'); if(ag)ag.addEventListener('click',()=>{ friendVoiceUntil=Date.now()+45000; allowExplicitSpeech(45000); asstUserStopped=false; asstBusy=false; asstRetries=0; asstNetFails=0; stopAsstRec(); startAsstListening(); });
       const st=document.getElementById('asstStop'); if(st)st.addEventListener('click',()=>{ asstUserStopped=true; asstBusy=false; asstKeep=false; const k=document.getElementById('asstKeep'); if(k)k.checked=false; stopAsstRec(); asstSetStatus(asstt().again.replace(/^🎙️ /,''),false); });
@@ -9856,7 +9856,7 @@ function handleAsstFinal(raw,typed){
     /* Conversacion fluida: tras responder sigue escuchando y acepta
        el siguiente pedido sin repetir OKAPIZO durante 25 s, como
        seguir hablando conmigo; despues pide el nombre, como Alexa. */
-    asstWakeUntil=Date.now()+86400000;
+    asstWakeUntil=Date.now()+60000;
     asstSetStatus(q.listening(asstName()),false);
     /* Reescuchar cuando termine de hablar, no encima de su propia voz:
        oirse a si mismo cortaba la escucha y el siguiente comando se
@@ -10910,7 +10910,7 @@ function rcSetBadge(){
 async function rcCloseCallNotify(callId){
   try{
     if(!('serviceWorker' in navigator))return;
-    const reg=await navigator.serviceWorker.ready;
+    const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej(new Error('sw_timeout')),6000))]);
     const list=await reg.getNotifications({tag:'okapizo-call-'+callId});
     list.forEach(n=>{try{n.close();}catch(e){}});
   }catch(e){}
@@ -10953,7 +10953,7 @@ async function rcPushSubscribe(force){
     const key=rcVapidKey(await rcFetchVapidPublicKey());if(!key){rcPushDiagSet('fail:sin clave publica del servidor');return false;}
     /* v260 sin throttle ciego: verificar/guardar la fila en cada
        arranque repara suscripcion rotada o fila podada (410). */
-    const reg=await navigator.serviceWorker.ready;
+    const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej(new Error('sw_timeout')),6000))]);
     let sub=await reg.pushManager.getSubscription();
     if(sub){
       const cur=sub.options&&sub.options.applicationServerKey?new Uint8Array(sub.options.applicationServerKey):null;
@@ -10969,7 +10969,7 @@ async function rcPushSubscribe(force){
       {onConflict:'endpoint'});
     if(r.error)throw r.error;
     /* v265 no fiarse del upsert: el servidor confirma la fila */
-    const dg=await c.functions.invoke('okapizo-push',{body:{type:'push_diag'}});
+    const dg=await Promise.race([c.functions.invoke('okapizo-push',{body:{type:'push_diag'}}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('diag_timeout')),8000))]);
     if(!dg||dg.error||!dg.data||!(dg.data.subscriptions>=1))throw new Error('push_diag_sin_fila');
     try{localStorage.setItem('okapizo:rc-push-at:'+uid,String(Date.now()));localStorage.setItem('okapizo:rc-push-endpoint',j.endpoint);}catch(e){}
     rcPushDiagSet('subscribed');
@@ -11006,7 +11006,7 @@ function rcPushCall(convId,callId,video,kind){
       .then(r=>{try{localStorage.setItem('okapizo:rc-push-call-diag',JSON.stringify({at:Date.now(),kind:kind||'call',err:(r&&r.error&&r.error.message)||'',data:(r&&r.data)||null}).slice(0,300));}catch(e){}
         /* v263 si el otro movil no tiene avisos guardados, decirlo
            en claro en vez de dejar la llamada en silencio. */
-        try{if((kind||'call')==='call'&&r&&r.data&&r.data.reason==='no_subscriptions'&&rcalert().pushNoSub)toast(rcalert().pushNoSub);}catch(e){}
+        try{if((kind||'call')==='call'&&r&&r.data&&(r.data.reason==='no_subscriptions'||r.data.rate_limited||(r.data.failed>0&&!r.data.sent))&&rcalert().pushNoSub)toast(rcalert().pushNoSub);}catch(e){}
         return r;})
       .catch(e=>{try{localStorage.setItem('okapizo:rc-push-call-diag','fail:'+String((e&&e.message)||e).slice(0,160));}catch(e2){}return null;});
   }catch(e){}
@@ -11195,7 +11195,7 @@ async function rcCloseStaleCallNotify(){
   try{
     const call=RC.call;if(call&&call.state==='incoming')return;
     if(!('serviceWorker' in navigator))return;
-    const reg=await navigator.serviceWorker.ready;
+    const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej(new Error('sw_timeout')),6000))]);
     const list=await reg.getNotifications();
     list.forEach(n=>{if(n.tag&&n.tag.indexOf('okapizo-call-')===0){try{n.close();}catch(e){}}});
   }catch(e){}
@@ -12261,7 +12261,7 @@ async function rcCallSignal(convId,p){
     if(p.type==='offer'&&p.restart&&call.callId===p.callId&&call.pc&&!call.accepting&&(call.state==='connecting'||call.state==='connected')){ /* v267 */
       if(call.peerId&&p.from!==call.peerId)return;
       try{
-        if(call.pc.remoteDescription&&call.pc.remoteDescription.sdp===p.sdp){if(call.answerPayload)rcCallSend(convId,call.answerPayload);return;} /* v267 restart duplicado */
+        if(call.pc.remoteDescription&&call.pc.remoteDescription.sdp===(p.sdp&&p.sdp.sdp||p.sdp)){if(call.answerPayload)rcCallSend(convId,call.answerPayload);return;} /* v267 restart duplicado */
         call.localIce=[];call.remoteIceSeen={}; /* v267 conservar iceQueue nuevo ufrag */
         await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);
         const ans=await call.pc.createAnswer();await call.pc.setLocalDescription(ans);
@@ -17904,7 +17904,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   }).catch(()=>{});
   var okHadController=!!navigator.serviceWorker.controller, okReloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if((okUpdating||okHadController)&&!okReloaded){ okReloaded=true; okUpdating=false; location.reload(); }
+    if(okUpdating&&!okReloaded&&!document.querySelector('.rc-call-overlay.open,#rcCallOverlay.open')){ okReloaded=true; okUpdating=false; location.reload(); }
   });
   try{
     if(sessionStorage.getItem('okapizoUpdated')){

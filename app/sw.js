@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v272';
+const CACHE = 'okapizo-app-v273';
 const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -72,7 +72,7 @@ function packAssets(lang) {
 }
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting(); /* v250: version nueva activa al momento */
+  /* v273: no skipWaiting en install; activar solo cuando la app lo pide (OKAPIZO_SKIP_WAITING) para no recargar en SOS/llamada/chat */
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
@@ -214,6 +214,7 @@ self.addEventListener('push', (event) => {
     try { data = { body: event.data ? event.data.text() : '' }; } catch (e2) {}
   }
   const kind = data.kind || 'message';
+  if ((kind==='call'||kind==='videocall') && data.sentAt && Date.now()-data.sentAt>45000) return; /* v273 timbre caducado no suena */
   const isCall = kind === 'call' || kind === 'videocall';
   const title = data.title || 'OKAPIZO Conecta';
   const opts = {
