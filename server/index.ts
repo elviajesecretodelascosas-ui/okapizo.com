@@ -1,4 +1,4 @@
-// OKAPIZO Conecta — Web Push con la app cerrada (v262, SIN secretos manuales)
+// OKAPIZO Conecta — Web Push con la app cerrada (v263, SIN secretos manuales)
 // Nadie introduce VAPID ni secreto de webhook: la primera vez que se
 // necesita, esta funcion genera su par VAPID y lo guarda SOLO en
 // public.push_server_config (tabla solo-servidor, RLS sin politicas).
@@ -228,7 +228,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
   if (!convId || !callId) return json({ error: "bad_request" }, 400);
 
   // El que llama debe ser miembro activo de esa conversación.
-  const { data: mine } = await admin
+  const { data: mine, error: mineErr } = await admin
     .from("conversation_members")
     .select("user_id")
     .eq("conversation_id", convId)
@@ -236,6 +236,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
     .is("left_at", null)
     .is("deleted_at", null)
     .maybeSingle();
+  if (mineErr) throw mineErr;
   if (!mine) return json({ error: "not_member" }, 403);
 
   // Anti-duplicado con re-aviso (v260/v262): el que llama reintenta a
@@ -309,6 +310,18 @@ Deno.serve(async (req) => {
     //    la BD en handleMessage; sin cabecera secreta que configurar.
     if (body.table === "messages" && body.type === "INSERT" && body.record) {
       return await handleMessage(body.record as Record<string, unknown>);
+    }
+    // 2b) Diagnostico propio: cuantos moviles mios estan registrados
+    if (body.type === "push_diag") {
+      const authz = req.headers.get("Authorization") || "";
+      const token = authz.replace(/^Bearer\s+/i, "");
+      const { data: userData } = await admin.auth.getUser(token);
+      if (!userData?.user) return json({ error: "unauthorized" }, 401);
+      const { count, error } = await admin.from("push_subscriptions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userData.user.id);
+      if (error) throw error;
+      return json({ ok: true, subscriptions: count || 0 });
     }
     // 3) Llamada / perdida desde la app (JWT + membresia)
     if (body.type === "call" || body.type === "missed") {
