@@ -16366,19 +16366,68 @@ function sensTopNeeds(res){
     .filter(x=>x.label!=='balanced'||x.impact>=1)
     .sort((a,b)=>b.impact-a.impact).slice(0,3);
 }
+/* v276: resumen sensorial real y humano, desde los datos guardados.
+   Se muestra en texto y se lee con la voz calida elegida; tocar otra
+   vez para. Sin inventar: campo vacio, campo que se omite con carino. */
+const SENS_SUM_T={
+ es:{head:n=>'Este es el resumen sensorial'+(n?' de '+n:'')+', con calma y con amor.',age:a=>'Tiene '+a+'.',needs:'Lo que más necesita ahora',week:'Un solo ajuste esta semana',calms:'Le calma',avoid:'Conviene evitar',likes:'Le gusta',foods:'Comidas que acepta',foodsNo:'Comidas que rechaza',phrase:'Frase corta que ayuda',empty:'Todavía no hay perfil sensorial guardado. Cuando lo creéis, aquí estará su resumen para escucharlo y compartirlo. Sin prisa, paso a paso.',stop:'⏹ Parar',written:'💛 Te dejo el resumen escrito aquí, para leerlo o compartirlo con calma.',close:'Esto es una orientación para casa, no un diagnóstico. Compártelo con su terapeuta ocupacional, médico o pediatra.'},
+ en:{head:n=>'This is the sensory summary'+(n?' for '+n:'')+', calmly and with love.',age:a=>'Age: '+a+'.',needs:'What they need most now',week:'One single adjustment this week',calms:'What calms them',avoid:'Best to avoid',likes:'They like',foods:'Foods they accept',foodsNo:'Foods they refuse',phrase:'Short phrase that helps',empty:'There is no saved sensory profile yet. When you create it, the summary will be here to listen to and share. No rush, step by step.',stop:'⏹ Stop',written:'💛 I leave the summary written here, to read or share calmly.',close:'This is guidance for home, not a diagnosis. Share it with their occupational therapist, doctor or paediatrician.'},
+ pt:{head:n=>'Este é o resumo sensorial'+(n?' de '+n:'')+', com calma e com amor.',age:a=>'Idade: '+a+'.',needs:'O que mais precisa agora',week:'Um só ajuste esta semana',calms:'O que o acalma',avoid:'Convém evitar',likes:'Gosta de',foods:'Comidas que aceita',foodsNo:'Comidas que recusa',phrase:'Frase curta que ajuda',empty:'Ainda não há perfil sensorial guardado. Quando o criarem, o resumo estará aqui para ouvir e partilhar. Sem pressa, passo a passo.',stop:'⏹ Parar',written:'💛 Deixo o resumo escrito aqui, para ler ou partilhar com calma.',close:'Isto é uma orientação para casa, não um diagnóstico. Partilha com o terapeuta ocupacional, médico ou pediatra.'},
+ fr:{head:n=>'Voici le résumé sensoriel'+(n?' de '+n:'')+', calmement et avec amour.',age:a=>'Âge : '+a+'.',needs:'Ce dont il a le plus besoin maintenant',week:'Un seul ajustement cette semaine',calms:'Ce qui le calme',avoid:'À éviter',likes:'Il aime',foods:'Aliments acceptés',foodsNo:'Aliments refusés',phrase:'Phrase courte qui aide',empty:'Il n’y a pas encore de profil sensoriel enregistré. Quand vous le créerez, le résumé sera ici pour l’écouter et le partager. Sans hâte, pas à pas.',stop:'⏹ Arrêter',written:'💛 Je laisse le résumé écrit ici, à lire ou partager calmement.',close:'Ceci est une orientation pour la maison, pas un diagnostic. Partagez-le avec son ergothérapeute, médecin ou pédiatre.'},
+ it:{head:n=>'Questo è il riassunto sensoriale'+(n?' di '+n:'')+', con calma e con amore.',age:a=>'Età: '+a+'.',needs:'Cosa gli serve di più ora',week:'Un solo aggiustamento questa settimana',calms:'Cosa lo calma',avoid:'Da evitare',likes:'Gli piace',foods:'Cibi che accetta',foodsNo:'Cibi che rifiuta',phrase:'Frase breve che aiuta',empty:'Non c’è ancora un profilo sensoriale salvato. Quando lo creerete, il riassunto sarà qui da ascoltare e condividere. Senza fretta, passo dopo passo.',stop:'⏹ Ferma',written:'💛 Lascio il riassunto scritto qui, da leggere o condividere con calma.',close:'Questa è un’orientazione per casa, non una diagnosi. Condividila con il terapista occupazionale, medico o pediatra.'}};
+function senssumt(){ return SENS_SUM_T[L()]||SENS_SUM_T.es; }
 function sensSummaryText(){
-  const X=senst(), res=sensResult||sensSavedResult();
-  if(!res) return X.intro+' '+X.warn;
-  const name=needsName(), top=sensTopNeeds(res);
-  let txt=X.title+(name?(' — '+name):'')+'. ';
-  if(top.length){
-    txt+=sensv251().top+': '+top.map(x=>X.senses[x.si]+', '+X[x.label]+'. '+sensp().pat[x.label][0]).join(' ')+' ';
-    txt+=sensv251().week+': '+sensAdv(top[0].si)[0]+' ';
-  } else {
-    txt+=X.balanced+'. '+sensp().pat.balanced[0]+' ';
+  const X=senst(), q=senssumt(), res=sensResult||sensSavedResult();
+  const name=needsName(), prof=S.profile||{}, cp=S.crisisPlan||{};
+  const clean=x=>String(x||'').replace(/\s+/g,' ').trim();
+  const parts=[q.head(name)];
+  if(clean(prof.age)) parts.push(q.age(clean(prof.age)));
+  if(res){
+    const top=sensTopNeeds(res);
+    if(top.length){
+      parts.push(q.needs+': '+top.map(x=>X.senses[x.si]+', '+X[x.label]+'. '+sensp().pat[x.label][0]).join(' '));
+      parts.push(q.week+': '+sensAdv(top[0].si)[0]);
+    } else {
+      parts.push(X.balanced+'. '+sensp().pat.balanced[0]);
+    }
   }
-  txt+=X.warn;
-  return txt;
+  const helped=[]; const seenH={};
+  (Array.isArray(S.sensoryDiary)?S.sensoryDiary:[]).forEach(e=>{ const h=clean(e.helped); if(h&&!seenH[h.toLowerCase()]){ seenH[h.toLowerCase()]=1; helped.push(h); } });
+  const calms=[clean(prof.calms),clean(cp.helpsText)].concat(helped.slice(0,2)).filter(Boolean);
+  if(calms.length) parts.push(q.calms+': '+calms.join('; ')+'.');
+  const avoid=[clean(prof.sensory),clean(cp.avoid)].filter(Boolean);
+  if(avoid.length) parts.push(q.avoid+': '+avoid.join('; ')+'.');
+  if(clean(prof.likes)) parts.push(q.likes+': '+clean(prof.likes)+'.');
+  try{
+    const d=needsData();
+    if(d.safe&&d.safe.length) parts.push(q.foods+': '+d.safe.slice(0,6).join(', ')+'.');
+    if(d.no&&d.no.length) parts.push(q.foodsNo+': '+d.no.slice(0,6).join(', ')+'.');
+  }catch(e){}
+  if(clean(cp.phrase)) parts.push(q.phrase+': «'+clean(cp.phrase)+'».');
+  if(!res&&parts.length<=2) parts.push(q.empty);
+  parts.push(q.close);
+  return parts.join(' ');
+}
+let sensSpeaking=false;
+function sensListenToggle(){
+  const q=senssumt();
+  const btns=['sensListen','sensListenTop','sensListenResult'].map(id=>document.getElementById(id)).filter(Boolean);
+  if(sensSpeaking){ stopAudio(); sensSpeaking=false;
+    btns.forEach(b=>{ b.textContent=sensv251().listen; b.setAttribute('aria-pressed','false'); }); return; }
+  allowExplicitSpeech(120000);
+  const txt=sensSummaryText();
+  let box=document.getElementById('sensSummaryBox');
+  if(!box){ const card=document.getElementById('sensoryCard'); if(card){ box=document.createElement('div'); box.id='sensSummaryBox'; card.appendChild(box); } }
+  if(box){ box.innerHTML='<div class="warn" role="status" style="text-align:left;line-height:1.55">💛 '+esc(txt)+'</div>';
+    box.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+  const done=()=>{ sensSpeaking=false;
+    btns.forEach(b=>{ b.textContent=sensv251().listen; b.setAttribute('aria-pressed','false'); }); };
+  const v=okapizoVoice();
+  const adult=(v==='nina')?'madre':((v==='nino')?'padre':v);
+  sensSpeaking=true;
+  btns.forEach(b=>{ b.textContent=q.stop; b.setAttribute('aria-pressed','true'); });
+  const ok=speakWarmText(txt, adult, done, ()=>{ done(); try{ toast(q.written); }catch(e){} });
+  if(!ok){ done(); try{ toast(q.written); }catch(e){} }
 }
 function sensSavedSummaryHTML(){
   const X=senst(), res=sensSavedResult();
@@ -16401,7 +16450,8 @@ function sensSavedSummaryHTML(){
 function sensHTML(){
   const X=senst();
   let h='<div class="card" id="sensoryCard" style="scroll-margin-top:96px"><h3>'+esc(X.title)+'</h3><p><b>'+esc(sensx().complete)+'</b></p><p>'+esc(X.intro)+'</p>'
-    +'<button class="bigbtn gold" id="sensListenTop">'+esc(sensv251().listen)+'</button>';
+    +'<button class="bigbtn gold" id="sensListenTop" aria-pressed="false">'+esc(sensv251().listen)+'</button>'
+    +'<div id="sensSummaryBox"></div>';
   if(!sensAnswers&&!sensResult){
     const draft=S.sensoryDraft, dn=draft&&Array.isArray(draft.answers)?draft.answers.filter(a=>a!==null).length:0;
     h+=sensSavedSummaryHTML()
@@ -17639,7 +17689,7 @@ function bindPage(main){
   });
   on('sensViewSaved','click', ()=>{ const r=sensSavedResult(); if(!r)return; sensResult=r; sensAnswers=null; parentsOpen[1]=true; acompOpen[3]=true; render();
     const el=document.getElementById('sensoryCard'); if(el) el.scrollIntoView({block:'start'}); });
-  ['sensListen','sensListenTop','sensListenResult'].forEach(id=>on(id,'click', ()=>{ allowExplicitSpeech(60000); speakDynamic(sensSummaryText(),true); }));
+  ['sensListen','sensListenTop','sensListenResult'].forEach(id=>on(id,'click', ()=>{ sensListenToggle(); }));
   on('copySens','click', ()=>{
     if(!sensResult) sensResult=sensSavedResult();
     if(!sensResult) return;
