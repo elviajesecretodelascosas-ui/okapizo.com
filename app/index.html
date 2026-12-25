@@ -2475,7 +2475,7 @@ main#main{padding-bottom:104px!important}
 #asstFab::after{display:none!important;animation:none!important}
 #asstFab:active .chapa{transform:scale(.94)}
 #asstFabBubble{display:none!important}
-.toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom))!important;max-width:min(92vw,340px)!important;padding:10px 16px!important;font-size:.95rem!important;line-height:1.35!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(11,31,51,.25)} /* v237 aviso pequeno, no tapa Calma */
 @media(max-width:380px){#bottomNav .nav-spacer{flex-basis:54px!important;min-width:54px!important}#asstFab{width:54px!important;height:54px!important}#asstFab .chapa{width:47px!important;height:47px!important}#asstFab .chapa img{width:40px!important;height:40px!important}}
 /* v149 Inicio tranquilo apto TEA: corto, con aire, colores suaves,
    sin emojis decorativos en grupos, sin animaciones ni pulsos.
@@ -4352,8 +4352,8 @@ let clipCtx=null; const clipGraph=new WeakMap();
 function clipGainFor(src){
   src=src||'';
   if(/audiolibro-(nina|nino)-/.test(src)) return 1.0; /* v228: voces nuevas ya a nivel, sin ganancia extra */
-  if(/\/nina-/.test(src)) return 2.3;
-  if(/\/nino-/.test(src)) return 2.5;
+  if(/\/nina-/.test(src)) return 1.45; /* v237 suave: antes 2.3 aplastaba y sonaba duro */
+  if(/\/nino-/.test(src)) return 1.55; /* v237 suave: antes 2.5 */
   if(/audiolibro|audio-comercial/.test(src)) return 1.9;
   return 1.2;
 }
@@ -4440,10 +4440,16 @@ function playClipQueue(){
   if(clipQueue.length) preloadClip(clipQueue[0].src);
   const a = preloadClip(item.src)||new Audio(item.src); clipAudio = a;
   try{ a.currentTime=0; }catch(e){}
-  try{ a.playbackRate=item.rate||1; a.preservesPitch=true; }catch(e){}
+  try{ a.playbackRate=item.rate||(/^audio\/(fr|en)\//.test(item.src)?0.93:1); a.preservesPitch=true; }catch(e){} /* v237 FR/EN mas lentos, tono intacto */
   let done=false, watchdog=null;
   const next=(failed)=>{
-    if(done) return; done=true;
+    if(done) return;
+    if(failed&&!item._retried){ item._retried=true; done=true;
+      if(watchdog){ clearTimeout(watchdog); watchdog=null; }
+      try{ clipPreloadCache.delete(item.src); a.removeAttribute('src'); a.load(); }catch(e){}
+      if(clipAudio===a) clipAudio=null;
+      clipQueue.unshift(item); setTimeout(playClipQueue,350); return; }
+    done=true;
     if(failed&&item.onError)item.onError(); else if(!failed&&item.onDone)item.onDone();
     if(watchdog){ clearTimeout(watchdog); watchdog=null; }
     if(av) av.classList.remove('talking');
@@ -4455,13 +4461,13 @@ function playClipQueue(){
   a.onplay = ()=>{ if(av) av.classList.add('talking');
     /* Vigilante: si el clip se atasca sin terminar, seguir con la cola. */
     if(watchdog)clearTimeout(watchdog);
-    const dur=(isFinite(a.duration)&&a.duration>0)?a.duration*1000/(item.rate||1):20000;
-    watchdog=setTimeout(next,Math.min(45000,dur+5000));
+    const dur=(isFinite(a.duration)&&a.duration>0)?a.duration*1000/(a.playbackRate||1):20000;
+    watchdog=setTimeout(next,Math.min(90000,dur+8000));
   };
-  a.onended = next;
+  a.onended = ()=>next(false); /* v237 CAUSA aviso Calma: onended pasaba el Event como failed=true y disparaba onError/toast al terminar el clip grabado */
   a.onerror = ()=>next(true);
   /* Si no arranca en 3,5 s (red/cache), no quedarse mudo esperando. */
-  watchdog=setTimeout(next,3500);
+  watchdog=setTimeout(()=>{ if(a.paused&&a.readyState<3) next(true); },12000); /* v237: no declarar error a los 3,5s si aun carga */
   const startPlay=()=>{ if(done)return; const p=a.play(); if(p&&p.catch)p.catch(onPlayErr); };
   const onPlayErr=err=>{
     /* Autoplay bloqueado: guardar la cola y decirla al primer toque,
@@ -4599,7 +4605,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    playGuideClip('audio/'+L()+'/'+okapizoVoice()+'-familia.mp3',null,()=>{ const t=mivozPhrase||''; if(t)speakDynamic(t); }); return; }
+    playGuideClip('audio/'+L()+'/'+okapizoVoice()+'-familia.mp3',null,()=>toast(soslt().none)); return; } /* v237 sin TTS en Mi voz */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4692,7 +4698,7 @@ function bindMivoz(main){
   const listen=document.getElementById('mivozListenBtn');
   if(listen) listen.addEventListener('click',()=>{
     if(mivozLast) mivozSay(mivozLast);
-    else playGuideClip('audio/'+L()+'/'+okapizoVoice()+'-guia-mivoz.mp3',null,()=>speakDynamic(mivozlt().intro,true));
+    else playGuideClip('audio/'+L()+'/'+okapizoVoice()+'-guia-mivoz.mp3',null,()=>toast(soslt().none)); /* v237 sin TTS en Mi voz */
   });
   const exit=document.getElementById('mivozExit');
   if(exit) exit.addEventListener('click',()=>{ mivozCat=null; mivozPhrase=''; mivozLast=null; go('inicio'); });
@@ -5028,11 +5034,11 @@ function sosPersonalHTML(){
    Botón grande arriba de cada conducta: dice qué hacer paso a paso
    en voz cálida y despacio, en los 5 idiomas. Tocar otra vez para. */
 const SOS_LISTEN_T={
- es:{listen:'🔊 Escuchar qué hacer',now:'🔊 Escuchar ayuda ahora',stop:'⏹ Parar',intro:'Estoy aquí contigo. No tienes que leer. Escucha y haz solo el primer paso.',step:'Paso',dont:'Qué no hacer',say:'Di con calma, con pocas palabras',close:'Estás a salvo. Esto va a pasar. Si hay peligro o te has hecho daño, llama a emergencias de tu país.',none:'Este teléfono no puede leer en voz alta ahora. Los pasos están escritos justo debajo.'},
- en:{listen:'🔊 Listen: what to do',now:'🔊 Listen: help now',stop:'⏹ Stop',intro:'I am here with you. You do not have to read. Listen and do only the first step.',step:'Step',dont:'What not to do',say:'Say calmly, with few words',close:'You are safe. This will pass. If there is danger or you have hurt yourself, call your country emergency number.',none:'This phone cannot read aloud right now. The steps are written just below.'},
- pt:{listen:'🔊 Ouvir o que fazer',now:'🔊 Ouvir ajuda agora',stop:'⏹ Parar',intro:'Estou aqui contigo. Não tens de ler. Ouve e faz só o primeiro passo.',step:'Passo',dont:'O que não fazer',say:'Diz com calma, com poucas palavras',close:'Estás seguro. Isto vai passar. Se houver perigo ou te magoaste, liga para as emergências do teu país.',none:'Este telemóvel não consegue ler em voz alta agora. Os passos estão escritos logo abaixo.'},
- fr:{listen:'🔊 Écouter quoi faire',now:'🔊 Écouter l’aide maintenant',stop:'⏹ Arrêter',intro:'Je suis là avec toi. Tu n’as pas à lire. Écoute et fais seulement le premier pas.',step:'Étape',dont:'Ce qu’il ne faut pas faire',say:'Dis calmement, avec peu de mots',close:'Tu es en sécurité. Ça va passer. S’il y a un danger ou si tu t’es fait mal, appelle les urgences de ton pays.',none:'Ce téléphone ne peut pas lire à voix haute maintenant. Les étapes sont écrites juste en dessous.'},
- it:{listen:'🔊 Ascolta cosa fare',now:'🔊 Ascolta aiuto ora',stop:'⏹ Ferma',intro:'Sono qui con te. Non devi leggere. Ascolta e fai solo il primo passo.',step:'Passo',dont:'Cosa non fare',say:'Di’ con calma, con poche parole',close:'Sei al sicuro. Passerà. Se c’è pericolo o ti sei fatto male, chiama le emergenze del tuo Paese.',none:'Questo telefono non può leggere ad alta voce ora. I passi sono scritti proprio sotto.'}};
+ es:{listen:'🔊 Escuchar qué hacer',now:'🔊 Escuchar ayuda ahora',stop:'⏹ Parar',intro:'Estoy aquí contigo. No tienes que leer. Escucha y haz solo el primer paso.',step:'Paso',dont:'Qué no hacer',say:'Di con calma, con pocas palabras',close:'Estás a salvo. Esto va a pasar. Si hay peligro o te has hecho daño, llama a emergencias de tu país.',none:'No sonó. Toca Escuchar otra vez 💛'},
+ en:{listen:'🔊 Listen: what to do',now:'🔊 Listen: help now',stop:'⏹ Stop',intro:'I am here with you. You do not have to read. Listen and do only the first step.',step:'Step',dont:'What not to do',say:'Say calmly, with few words',close:'You are safe. This will pass. If there is danger or you have hurt yourself, call your country emergency number.',none:'No sound. Tap Listen again 💛'},
+ pt:{listen:'🔊 Ouvir o que fazer',now:'🔊 Ouvir ajuda agora',stop:'⏹ Parar',intro:'Estou aqui contigo. Não tens de ler. Ouve e faz só o primeiro passo.',step:'Passo',dont:'O que não fazer',say:'Diz com calma, com poucas palavras',close:'Estás seguro. Isto vai passar. Se houver perigo ou te magoaste, liga para as emergências do teu país.',none:'Não soou. Toca Ouvir outra vez 💛'},
+ fr:{listen:'🔊 Écouter quoi faire',now:'🔊 Écouter l’aide maintenant',stop:'⏹ Arrêter',intro:'Je suis là avec toi. Tu n’as pas à lire. Écoute et fais seulement le premier pas.',step:'Étape',dont:'Ce qu’il ne faut pas faire',say:'Dis calmement, avec peu de mots',close:'Tu es en sécurité. Ça va passer. S’il y a un danger ou si tu t’es fait mal, appelle les urgences de ton pays.',none:'Pas de son. Touche Écouter encore 💛'},
+ it:{listen:'🔊 Ascolta cosa fare',now:'🔊 Ascolta aiuto ora',stop:'⏹ Ferma',intro:'Sono qui con te. Non devi leggere. Ascolta e fai solo il primo passo.',step:'Passo',dont:'Cosa non fare',say:'Di’ con calma, con poche parole',close:'Sei al sicuro. Passerà. Se c’è pericolo o ti sei fatto male, chiama le emergenze del tuo Paese.',none:'Nessun suono. Tocca Ascolta ancora 💛'}};
 function soslt(){ return SOS_LISTEN_T[L()]||SOS_LISTEN_T.es; }
 
 /* v231 SOS audio para un adulto autista solo: segunda persona,
