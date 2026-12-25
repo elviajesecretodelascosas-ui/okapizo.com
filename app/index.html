@@ -3165,16 +3165,19 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .audiobooks h3{text-align:center}
 .audiobooks .ab-intro{text-align:center}
 .ab-voices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
-.ab-voices button{min-height:44px;border:1.5px solid #e6e2d8;border-radius:999px;background:#fff;font-weight:700;color:var(--ink)}
+.ab-voices button{min-height:48px;border:1.5px solid #e6e2d8;border-radius:999px;background:#fff;font-weight:700;color:var(--ink);font-size:1rem}
 .ab-voices button.on{border-color:#d9a441;background:#fdf3dc}
-.ab-saved{text-align:center;display:block}
-.ab-list{list-style:none;margin:14px 0 0;padding:0}
-.ab-item{padding:14px 2px;border-top:1px solid #f0ece1}
-.ab-item h4{margin:0 0 4px;font-size:1.08rem}
-.ab-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.ab-saved{text-align:center;display:block;margin-bottom:6px}
+.ab-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:14px}
+.ab-item{background:#fff;border:1px solid #f0ece1;border-radius:20px;padding:14px;display:grid;grid-template-columns:104px 1fr;column-gap:14px;row-gap:8px;align-items:center;box-shadow:0 4px 18px rgba(20,40,80,.06)}
+.ab-cover{width:104px;height:132px;object-fit:contain;border-radius:14px;background:#fdf8ec;grid-row:span 2}
+.ab-item h4{margin:0;font-size:1.12rem;line-height:1.3;text-align:left}
+.ab-meta{display:flex;flex-direction:column;gap:4px;align-items:flex-start;margin:0;text-align:left;font-size:.95rem}
 .ab-status{font-size:12.5px;font-weight:700;color:#6b5310;background:#fdf6e3;border:1px solid #ecd9a8;border-radius:999px;padding:3px 10px}
-.ab-chapters{margin:8px 0 0}
-.ab-chapters button{display:block;width:100%;min-height:44px;text-align:left;border:0;background:transparent;font-weight:600;color:var(--ink);padding:8px 2px}
+.ab-play{grid-column:1/-1;margin-top:2px;min-height:56px;border:0;border-radius:999px;background:linear-gradient(135deg,#123a6d,#1d5aa8);color:#fff;font-weight:800;font-size:1rem;padding:12px 14px;cursor:pointer}
+.ab-play:disabled{background:#e9e4d8;color:#8a8272;cursor:default}
+.ab-progress{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:.8rem;color:#6b7280}
+.ab-progress progress{flex:1;height:8px;accent-color:#d9a441}
 .page-aprender .pathbody>.card{border:0!important;border-radius:0!important;padding:10px 2px!important;margin:0!important;background:transparent!important}
 .page-aprender .pathbody>.card+.card{border-top:1px solid #f0ece1!important}
 .page-aprender .food-card .bigbtn.gold:not(#foodAdd):not(.recipe-listen):not(.food-point-listen),.page-aprender .food-recipes>.bigbtn{display:inline-flex;width:auto!important;min-height:44px!important;margin:6px 8px 6px 0!important;padding:9px 18px!important;border-radius:999px!important;font-size:14.5px!important}
@@ -3848,11 +3851,11 @@ const LANG_NAMES = {es:'ES',en:'EN',pt:'PT',fr:'FR',it:'IT'};
 const SPEECH_LANG = {es:'es-ES',en:'en-US',pt:'pt-PT',fr:'fr-FR',it:'it-IT'};
 /* v275-prep: audiolibro completo viejo retirado; coleccion nueva en preparacion. */
 const AUDIOBOOK_T={
- es:{title:'🎧 Audiolibros OKAPIZO',intro:'Historias narradas para escuchar, estudiar y analizar con calma. Los libros están en la página web.',choose:'Elige la voz que narra',saved:'Tu voz queda guardada en este dispositivo 💛',prep:'En preparación',ready:'Listo para escuchar',chapters:'Capítulos en preparación'},
- en:{title:'🎧 OKAPIZO audiobooks',intro:'Narrated stories to listen to, study and reflect on calmly. The books are on the website.',choose:'Choose the narrating voice',saved:'Your voice is saved on this device 💛',prep:'In preparation',ready:'Ready to listen',chapters:'Chapters in preparation'},
- pt:{title:'🎧 Audiolivros OKAPIZO',intro:'Histórias narradas para ouvir, estudar e analisar com calma. Os livros estão na página web.',choose:'Escolhe a voz que narra',saved:'A tua voz fica guardada neste dispositivo 💛',prep:'Em preparação',ready:'Pronto para ouvir',chapters:'Capítulos em preparação'},
- fr:{title:'🎧 Livres audio OKAPIZO',intro:'Des histoires racontées à écouter, étudier et analyser calmement. Les livres sont sur le site web.',choose:'Choisis la voix qui raconte',saved:'Ta voix est gardée sur cet appareil 💛',prep:'En préparation',ready:'Prêt à écouter',chapters:'Chapitres en préparation'},
- it:{title:'🎧 Audiolibri OKAPIZO',intro:'Storie narrate da ascoltare, studiare e analizzare con calma. I libri sono sul sito web.',choose:'Scegli la voce che narra',saved:'La tua voce è salvata su questo dispositivo 💛',prep:'In preparazione',ready:'Pronto da ascoltare',chapters:'Capitoli in preparazione'}};
+ es:{title:'🎧 Audiolibros OKAPIZO',intro:'Historias narradas para escuchar, estudiar y analizar con calma. Los libros están en la página web.',choose:'Elige la voz que narra',saved:'Tu voz queda guardada en este dispositivo 💛',prep:'En preparación',ready:'Listo para escuchar',chapters:'Capítulos en preparación',listen:'▶ Escuchar audiolibro completo',pause:'⏸ Pausar',resume:'▶ Seguir escuchando',total:'Duración total'},
+ en:{title:'🎧 OKAPIZO audiobooks',intro:'Narrated stories to listen to, study and reflect on calmly. The books are on the website.',choose:'Choose the narrating voice',saved:'Your voice is saved on this device 💛',prep:'In preparation',ready:'Ready to listen',chapters:'Chapters in preparation',listen:'▶ Listen to the full audiobook',pause:'⏸ Pause',resume:'▶ Keep listening',total:'Total length'},
+ pt:{title:'🎧 Audiolivros OKAPIZO',intro:'Histórias narradas para ouvir, estudar e analisar com calma. Os livros estão na página web.',choose:'Escolhe a voz que narra',saved:'A tua voz fica guardada neste dispositivo 💛',prep:'Em preparação',ready:'Pronto para ouvir',chapters:'Capítulos em preparação',listen:'▶ Ouvir o audiolivro completo',pause:'⏸ Pausar',resume:'▶ Continuar a ouvir',total:'Duração total'},
+ fr:{title:'🎧 Livres audio OKAPIZO',intro:'Des histoires racontées à écouter, étudier et analyser calmement. Les livres sont sur le site web.',choose:'Choisis la voix qui raconte',saved:'Ta voix est gardée sur cet appareil 💛',prep:'En préparation',ready:'Prêt à écouter',chapters:'Chapitres en préparation',listen:'▶ Écouter le livre audio complet',pause:'⏸ Pause',resume:'▶ Continuer',total:'Durée totale'},
+ it:{title:'🎧 Audiolibri OKAPIZO',intro:'Storie narrate da ascoltare, studiare e analizzare con calma. I libri sono sul sito web.',choose:'Scegli la voce che narra',saved:'La tua voce è salvata su questo dispositivo 💛',prep:'In preparazione',ready:'Pronto da ascoltare',chapters:'Capitoli in preparazione',listen:'▶ Ascolta l’audiolibro completo',pause:'⏸ Pausa',resume:'▶ Continua',total:'Durata totale'}};
 const AUDIOBOOKS=[
  {id:'cazador-de-trampas',title:'Cazador de trampas',audience:{es:'4 a 8 años',en:'Ages 4 to 8',pt:'4 a 8 anos',fr:'4 à 8 ans',it:'4-8 anni'}},
  {id:'mi-voz-crece-conmigo',title:'Mi voz crece conmigo',audience:{es:'11 a 17 años',en:'Ages 11 to 17',pt:'11 a 17 anos',fr:'11 à 17 ans',it:'11-17 anni'}},
@@ -3868,28 +3871,32 @@ function audiobookChapters(book){
   const byVoice=byLang[L()]||{};
   return Array.isArray(byVoice[okapizoVoice()])?byVoice[okapizoVoice()]:[];
 }
+function abFmt(s){s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0');}
 function audiobookCardHTML(){
   const q=AUDIOBOOK_T[L()]||AUDIOBOOK_T.es;
   const voices=OKAPIZO_VOICES.map(v=>'<button type="button" data-bookvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'">'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('');
-  const items=AUDIOBOOKS.map((book,i)=>{
+  const items=AUDIOBOOKS.map(book=>{
     const chapters=audiobookChapters(book).filter(c=>c&&c.src);
-    const chapterHTML=chapters.length
-      ? '<div class="ab-chapters">'+chapters.map((c,ci)=>'<button type="button" data-book-src="'+esc(c.src)+'" data-book-id="'+book.id+'" data-book-idx="'+ci+'">▶ '+(ci+1)+'. '+esc(c.title||q.ready)+(c.dur?' · '+Math.floor(c.dur/60)+':'+String(Math.round(c.dur%60)).padStart(2,'0'):'')+'</button>').join('')+'</div>'
-      : '<p class="muted ab-chapters">'+esc(q.chapters)+'</p>';
-    return '<li class="ab-item"><h4>'+(i+1)+'. '+esc(book.title)+'</h4>'
+    const total=chapters.reduce((a,c)=>a+(c.dur||0),0);
+    const ready=chapters.length>0;
+    return '<li class="ab-item" data-ab-card="'+book.id+'">'
+      +'<img class="ab-cover" src="audiolibros/portadas/'+book.id+'.webp" alt="'+esc(book.title)+'" loading="lazy">'
+      +'<h4>'+esc(book.title)+'</h4>'
       +'<p class="ab-meta"><span class="muted">'+esc(book.audience[L()]||book.audience.es)+'</span>'
-      +'<span class="ab-status">'+esc(chapters.length?q.ready:q.prep)+'</span></p>'+chapterHTML+'</li>';
+      +(ready?'<span class="muted">'+esc(q.total)+': '+abFmt(total)+'</span>':'<span class="ab-status">'+esc(q.prep)+'</span>')+'</p>'
+      +(ready?'<div class="ab-progress"><span data-ab-time>0:00</span><progress data-ab-bar value="0" max="100"></progress><span>'+abFmt(total)+'</span></div>':'')
+      +'<button type="button" class="ab-play" data-ab-play="'+book.id+'" '+(ready?'':'disabled')+'>'+esc(ready?q.listen:q.prep)+'</button></li>';
   }).join('');
-  const anyAudio=AUDIOBOOKS.some(b=>audiobookChapters(b).some(c=>c&&c.src));
   return '<div class="card story-card audiobooks"><h3>'+esc(q.title)+'</h3>'
     +'<p class="muted ab-intro">'+esc(q.intro)+'</p>'
     +'<p class="ab-intro"><b>'+esc(q.choose)+'</b></p>'
     +'<div class="ab-voices" role="group" aria-label="'+esc(q.choose)+'">'+voices+'</div>'
     +'<small class="muted ab-saved">'+esc(q.saved)+'</small>'
-    +(anyAudio?'<div class="ab-player"><p class="ab-now" data-ab-now></p><audio controls preload="metadata" data-audiobook></audio><div class="ab-progress"><span data-ab-time>0:00</span><progress data-ab-bar value="0" max="100"></progress><span data-ab-dur></span></div><button type="button" data-ab-next>⏭ Siguiente capítulo</button></div>':'')
+    +'<audio preload="metadata" data-audiobook hidden></audio>'
     +'<ol class="ab-list">'+items+'</ol></div>';
 }
 function bindAudiobook(root){
+  const q=AUDIOBOOK_T[L()]||AUDIOBOOK_T.es;
   (root||document).querySelectorAll('[data-bookvoice]').forEach(b=>b.addEventListener('click',()=>{
     setOkapizoVoice(b.dataset.bookvoice,{announce:false});
     learnPathsOpen[4]=true; toast(voicet().saved); render();
@@ -3897,34 +3904,40 @@ function bindAudiobook(root){
   const el=(root||document).querySelector('[data-audiobook]');
   if(!el) return;
   el.addEventListener('play',()=>{ allowExplicitSpeech(3600000); boostClipVolume(el,el.currentSrc||el.src); });
-  const now=(root||document).querySelector('[data-ab-now]');
-  const bar=(root||document).querySelector('[data-ab-bar]');
-  const timeEl=(root||document).querySelector('[data-ab-time]');
-  const durEl=(root||document).querySelector('[data-ab-dur]');
-  const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
-  let cur={book:null,idx:-1};
-  function playChapter(bookId,idx){
-    const book=AUDIOBOOKS.find(b=>b.id===bookId); if(!book) return;
-    const chapters=audiobookChapters(book).filter(c=>c&&c.src);
-    if(idx<0||idx>=chapters.length) return;
-    cur={book:bookId,idx};
-    el.src=chapters[idx].src;
-    if(now) now.textContent='🎧 '+book.title+' — '+(idx+1)+'. '+chapters[idx].title;
-    const pr=el.play(); if(pr&&pr.catch) pr.catch(()=>{});
+  let cur={book:null,idx:-1,chapters:[],total:0,offset:0};
+  window.__abState=()=>({book:cur.book,idx:cur.idx,paused:el.paused,src:el.currentSrc||el.src,t:el.currentTime});
+  function card(id){return (root||document).querySelector('[data-ab-card="'+id+'"]');}
+  function setBtn(id,label){const b=(root||document).querySelector('[data-ab-play="'+id+'"]');if(b)b.textContent=label;}
+  function resetBtns(){AUDIOBOOKS.forEach(b=>{const ch=audiobookChapters(b).filter(c=>c&&c.src);if(ch.length)setBtn(b.id,q.listen);});}
+  function updateProgress(){
+    if(!cur.book)return;const c=card(cur.book);if(!c)return;
+    const done=cur.offset+(el.currentTime||0);
+    const bar=c.querySelector('[data-ab-bar]'),t=c.querySelector('[data-ab-time]');
+    if(bar&&cur.total)bar.value=Math.min(100,100*done/cur.total);
+    if(t)t.textContent=abFmt(done);
   }
-  (root||document).querySelectorAll('[data-book-src]').forEach(b=>b.addEventListener('click',()=>{
-    const idx=Number(b.dataset.bookIdx), bookId=b.dataset.bookId;
-    if(cur.book===bookId&&cur.idx===idx&&el.src){ if(el.paused) el.play(); else el.pause(); return; }
-    playChapter(bookId,idx);
+  function playChapter(idx){
+    if(idx<0||idx>=cur.chapters.length){resetBtns();cur={book:null,idx:-1,chapters:[],total:0,offset:0};return;}
+    cur.idx=idx;
+    cur.offset=cur.chapters.slice(0,idx).reduce((a,c)=>a+(c.dur||0),0);
+    el.src=cur.chapters[idx].src;
+    const pr=el.play(); if(pr&&pr.catch)pr.catch(()=>{});
+    setBtn(cur.book,q.pause); updateProgress();
+  }
+  (root||document).querySelectorAll('[data-ab-play]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.abPlay;
+    if(cur.book===id&&el.src){
+      if(el.paused){el.play();setBtn(id,q.pause);}else{el.pause();setBtn(id,q.resume);}
+      return;
+    }
+    const book=AUDIOBOOKS.find(x=>x.id===id);if(!book)return;
+    const chapters=audiobookChapters(book).filter(c=>c&&c.src);if(!chapters.length)return;
+    resetBtns();
+    cur={book:id,idx:-1,chapters,total:chapters.reduce((a,c)=>a+(c.dur||0),0),offset:0};
+    playChapter(0);
   }));
-  const nextBtn=(root||document).querySelector('[data-ab-next]');
-  if(nextBtn) nextBtn.addEventListener('click',()=>{ if(cur.book) playChapter(cur.book,cur.idx+1); });
-  el.addEventListener('timeupdate',()=>{
-    if(bar&&el.duration) bar.value=100*el.currentTime/el.duration;
-    if(timeEl) timeEl.textContent=fmt(el.currentTime);
-    if(durEl) durEl.textContent=fmt(el.duration);
-  });
-  el.addEventListener('ended',()=>{ if(cur.book) playChapter(cur.book,cur.idx+1); });
+  el.addEventListener('timeupdate',updateProgress);
+  el.addEventListener('ended',()=>{ if(cur.book) playChapter(cur.idx+1); });
 }
 
 const T = {
