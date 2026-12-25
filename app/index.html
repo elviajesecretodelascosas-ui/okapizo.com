@@ -9055,6 +9055,153 @@ function guideCommand(raw){
   return false;
 }
 
+
+/* ===== v269 Mi amigo fluido: conversacion abierta texto/audio =====
+   Memoria solo de esta sesion (no se guarda en disco): recuerda lo que
+   la persona cuenta en la charla, responde a cada parte, hace una
+   pregunta de seguimiento y sigue el hilo. Honesto: es el motor local
+   de OKAPIZO, no una IA en la nube; no diagnostica ni sustituye a
+   profesionales. Crisis/dolor siguen yendo a SOS antes que aqui. */
+let friendMem={turns:0,facts:{},pending:'',topic:'',lastOpen:-1,lastAns:''};
+const FRIEND_T={
+ es:{open:['Te escucho de verdad. ','Gracias por contármelo así, con tus palabras. ','Estoy aquí contigo, sin prisa. ','Eso que dices importa. ','Te creo, y quiero entenderte bien. '],
+  vent:'Es mucho lo que llevas dentro, y tiene sentido que pese. No tienes que ordenarlo perfecto para mí: lo vamos desliando juntos, trocito a trocito.',
+  choice:'¿Quieres que solo te escuche un rato, que busquemos una idea pequeña juntos, o que vayamos a Calma?',
+  recallName:n=>'Te llamas '+n+' 💛 Lo recuerdo de esta conversación.',recallLike:x=>'Me contaste que te gusta '+x+' 💛',recallPlace:x=>'Me contaste que vives en '+x+' 💛',recallNone:'Aún no me lo has contado en esta conversación. Cuéntamelo y lo recuerdo mientras hablamos 💛',
+  factName:n=>'Encantado de conocerte, '+n+' 💛 Lo guardo en mi memoria de esta conversación. Cuéntame: ¿cómo estás hoy de verdad?',
+  factLike:x=>'¡Me encanta saberlo! Te gusta '+x+' 💛 ¿Qué es lo que más disfrutas de eso?',
+  factDislike:x=>'Entendido, y gracias por decirlo claro: no te gusta '+x+'. Lo respeto. ¿Qué prefieres en su lugar?',
+  factPlace:x=>'Gracias por contarme que vives en '+x+' 💛 ¿Te gusta estar allí?',
+  pendingAck:x=>'Gracias por responderme. Eso me ayuda a entenderte mejor: «'+x+'».',
+  follow:{cole:'¿Qué parte del cole es la que más pesa: el ruido, los cambios, las personas o las tareas?',familia:'¿Cómo está la familia con todo esto? ¿Te sientes acompañado/a o un poco solo/a en ello?',trabajo:'¿Qué es lo más duro del trabajo ahora mismo: el cansancio, el ambiente o la presión?',salud:'¿Desde cuándo te sientes así? Si empeora, lo hablamos con un profesional de confianza, ¿vale?',sueno:'¿Las noches son difíciles para dormir o para seguir dormido/a?',comida:'¿Es más por textura, por olor, por color o por miedo a probar?',juego:'¿Jugamos un ratito o prefieres que te cuente algo bonito primero?',dia:'¿Qué fue lo mejor y lo más difícil de hoy, aunque sea pequeñito?',general:'¿Qué parte quieres que miremos primero, juntos y despacio?'},
+  advice:'Vamos a pensarlo juntos, sin agobio. Primero: nombra lo que más pesa ahora, en una frase. Segundo: elige un pasito tan pequeño que casi no cueste. Tercero: lo hacemos y celebramos, aunque salga regular. Si me cuentas un poco más de tu caso, te ayudo a elegir ese primer pasito.',
+  opinion:'Mi opinión, con cariño y honestidad: lo que sientes tiene sentido, y no tienes que resolverlo todo hoy. Lo importante es un paso pequeño y seguro, a tu ritmo, y pedir ayuda a tu gente cuando pese demasiado.',
+  narrative:'Suena a un día con mucho dentro. Me alegra que me lo cuentes a mí.',
+  question:'Buena pregunta. Te respondo con lo que sé y con cariño; y si es algo de salud o de seguridad, lo confirmamos con un profesional de confianza.',
+  safety:'Siento mucho que te sientas así. Tu vida importa muchísimo. Por favor, díselo ahora a un adulto de confianza o llama al 112. Yo me quedo contigo y vamos a SOS juntos, paso a paso 💛',
+  medical:'Puedo acompañarte y darte ideas generales, pero no puedo diagnosticar. Eso lo tiene que ver un profesional de salud que te conozca. ¿Quieres que preparemos juntos qué contarle?'},
+ en:{open:['I am really listening. ','Thank you for telling me in your own words. ','I am here with you, no hurry. ','What you say matters. ','I believe you, and I want to understand you well. '],
+  vent:'That is a lot to carry inside, and it makes sense that it feels heavy. You do not need to make it perfect for me: we untangle it together, bit by bit.',
+  choice:'Would you like me to just listen for a while, find a small idea together, or go to Calm?',
+  recallName:n=>'Your name is '+n+' 💛 I remember it from this conversation.',recallLike:x=>'You told me you like '+x+' 💛',recallPlace:x=>'You told me you live in '+x+' 💛',recallNone:'You have not told me yet in this conversation. Tell me and I will remember while we talk 💛',
+  factName:n=>'Lovely to meet you, '+n+' 💛 I keep it in my memory for this conversation. Tell me: how are you really today?',
+  factLike:x=>'I love knowing that! You like '+x+' 💛 What do you enjoy most about it?',
+  factDislike:x=>'Understood, and thank you for saying it clearly: you do not like '+x+'. I respect that. What do you prefer instead?',
+  factPlace:x=>'Thank you for telling me you live in '+x+' 💛 Do you like it there?',
+  pendingAck:x=>'Thank you for answering me. That helps me understand you better: “'+x+'”.',
+  follow:{cole:'Which part of school weighs most: noise, changes, people or tasks?',familia:'How is the family with all this? Do you feel supported or a bit alone in it?',trabajo:'What is hardest about work right now: tiredness, the atmosphere or pressure?',salud:'How long have you felt like this? If it gets worse, we talk to a trusted professional, OK?',sueno:'Are nights hard for falling asleep or for staying asleep?',comida:'Is it more about texture, smell, colour or fear of trying?',juego:'Shall we play a little or would you like something nice first?',dia:'What was the best and the hardest part of today, even if tiny?',general:'Which part shall we look at first, together and slowly?'},
+  advice:'Let us think together, no overwhelm. First: name what weighs most now, in one sentence. Second: choose a step so small it almost costs nothing. Third: we do it and celebrate, even if it goes so-so. Tell me a bit more about your case and I will help you pick that first step.',
+  opinion:'My honest, caring opinion: what you feel makes sense, and you do not have to solve it all today. What matters is one small, safe step, at your pace, and asking your people for help when it weighs too much.',
+  narrative:'It sounds like a day with a lot inside. I am glad you are telling me.',
+  question:'Good question. I answer with what I know and with care; and if it is about health or safety, we confirm it with a trusted professional.',
+  safety:'I am so sorry you feel this way. Your life matters enormously. Please tell a trusted adult now or call 112. I stay with you and we go to SOS together, step by step 💛',
+  medical:'I can stay with you and share general ideas, but I cannot diagnose. A health professional who knows you needs to see that. Shall we prepare together what to tell them?'},
+ pt:{open:['Estou mesmo a ouvir-te. ','Obrigado por me contares com as tuas palavras. ','Estou aqui contigo, sem pressa. ','O que dizes importa. ','Acredito em ti e quero entender-te bem. '],
+  vent:'É muito o que levas dentro, e faz sentido que pese. Não precisas de ordenar tudo para mim: desenredamos juntos, bocadinho a bocadinho.',
+  choice:'Queres que só te ouça um pouco, que procuremos uma ideia pequena juntos, ou que vamos à Calma?',
+  recallName:n=>'Chamas-te '+n+' 💛 Lembro-me desta conversa.',recallLike:x=>'Contaste-me que gostas de '+x+' 💛',recallPlace:x=>'Contaste-me que vives em '+x+' 💛',recallNone:'Ainda não me contaste nesta conversa. Conta-me e lembro-me enquanto falamos 💛',
+  factName:n=>'Prazer em conhecer-te, '+n+' 💛 Guardo na minha memória desta conversa. Conta-me: como estás hoje, de verdade?',
+  factLike:x=>'Adoro saber! Gostas de '+x+' 💛 O que disfrutas mais nisso?',
+  factDislike:x=>'Entendido, e obrigado por dizeres claro: não gostas de '+x+'. Respeito. O que preferes em vez disso?',
+  factPlace:x=>'Obrigado por me contares que vives em '+x+' 💛 Gostas de estar aí?',
+  pendingAck:x=>'Obrigado por me responderes. Isso ajuda-me a entender-te melhor: «'+x+'».',
+  follow:{cole:'Que parte da escola pesa mais: o ruído, as mudanças, as pessoas ou as tarefas?',familia:'Como está a família com tudo isto? Sentes-te acompanhado/a ou um pouco sozinho/a?',trabajo:'O que é mais duro no trabalho agora: o cansaço, o ambiente ou a pressão?',salud:'Há quanto tempo te sentes assim? Se piorar, falamos com um profissional de confiança, está bem?',sueno:'As noites são difíceis para adormecer ou para continuar a dormir?',comida:'É mais textura, cheiro, cor ou medo de provar?',juego:'Brincamos um bocadinho ou preferes algo bonito primeiro?',dia:'O que foi o melhor e o mais difícil de hoje, mesmo pequenino?',general:'Que parte olhamos primeiro, juntos e devagar?'},
+  advice:'Vamos pensar juntos, sem agobio. Primeiro: nomeia o que mais pesa agora, numa frase. Segundo: escolhe um passinho tão pequeno que quase não custe. Terceiro: fazemos e celebramos. Conta-me um pouco mais e ajudo-te a escolher esse primeiro passo.',
+  opinion:'A minha opinião, com carinho e honestidade: o que sentes faz sentido, e não tens de resolver tudo hoje. Um passo pequeno e seguro, ao teu ritmo, e pedir ajuda à tua gente quando pesar demais.',
+  narrative:'Parece um dia com muito dentro. Fico feliz por me contares.',
+  question:'Boa pergunta. Respondo com o que sei e com carinho; e se for saúde ou segurança, confirmamos com um profissional de confiança.',
+  safety:'Lamento muito que te sintas assim. A tua vida importa muitíssimo. Por favor, diz agora a um adulto de confiança ou liga 112. Fico contigo e vamos ao SOS juntos, passo a passo 💛',
+  medical:'Posso acompanhar-te e dar ideias gerais, mas não posso diagnosticar. Isso tem de ver um profissional de saúde que te conheça. Preparamos juntos o que lhe contar?'},
+ fr:{open:['Je t’écoute vraiment. ','Merci de me le dire avec tes mots. ','Je suis là avec toi, sans hâte. ','Ce que tu dis compte. ','Je te crois, et je veux bien te comprendre. '],
+  vent:'C’est beaucoup à porter, et c’est normal que ce soit lourd. Tu n’as pas à tout ordonner pour moi : on démêle ensemble, petit bout par petit bout.',
+  choice:'Tu veux que je t’écoute juste un moment, qu’on cherche une petite idée ensemble, ou qu’on aille au Calme ?',
+  recallName:n=>'Tu t’appelles '+n+' 💛 Je m’en souviens de cette conversation.',recallLike:x=>'Tu m’as dit que tu aimes '+x+' 💛',recallPlace:x=>'Tu m’as dit que tu vis à '+x+' 💛',recallNone:'Tu ne me l’as pas encore dit dans cette conversation. Dis-le-moi et je m’en souviendrai pendant qu’on parle 💛',
+  factName:n=>'Ravi de te connaître, '+n+' 💛 Je le garde dans ma mémoire de cette conversation. Dis-moi : comment vas-tu vraiment aujourd’hui ?',
+  factLike:x=>'J’adore le savoir ! Tu aimes '+x+' 💛 Qu’est-ce que tu y préfères ?',
+  factDislike:x=>'Compris, et merci de le dire clairement : tu n’aimes pas '+x+'. Je respecte. Que préfères-tu à la place ?',
+  factPlace:x=>'Merci de me dire que tu vis à '+x+' 💛 Tu aimes y être ?',
+  pendingAck:x=>'Merci de me répondre. Ça m’aide à mieux te comprendre : « '+x+' ».',
+  follow:{cole:'Quelle partie de l’école pèse le plus : le bruit, les changements, les gens ou les tâches ?',familia:'Comment va la famille avec tout ça ? Tu te sens accompagné/e ou un peu seul/e ?',trabajo:'Qu’est-ce qui est le plus dur au travail : la fatigue, l’ambiance ou la pression ?',salud:'Depuis quand te sens-tu ainsi ? Si ça empire, on en parle à un professionnel de confiance, d’accord ?',sueno:'Les nuits sont difficiles pour s’endormir ou pour rester endormi/e ?',comida:'C’est plutôt la texture, l’odeur, la couleur ou la peur de goûter ?',juego:'On joue un petit moment ou tu préfères quelque chose de joli d’abord ?',dia:'Qu’est-ce qui a été le meilleur et le plus difficile aujourd’hui, même tout petit ?',general:'Quelle partie regardons-nous d’abord, ensemble et doucement ?'},
+  advice:'Réfléchissons ensemble, sans surcharge. D’abord : nomme ce qui pèse le plus, en une phrase. Ensuite : choisis un pas si petit qu’il ne coûte presque rien. Puis on le fait et on célèbre. Raconte-moi un peu plus et je t’aide à choisir ce premier pas.',
+  opinion:'Mon avis, avec tendresse et honnêteté : ce que tu ressens a du sens, et tu n’as pas à tout résoudre aujourd’hui. Un petit pas sûr, à ton rythme, et demander de l’aide à tes proches quand c’est trop lourd.',
+  narrative:'On dirait une journée bien remplie. Je suis content que tu me la racontes.',
+  question:'Bonne question. Je réponds avec ce que je sais et avec soin ; et si c’est santé ou sécurité, on confirme avec un professionnel de confiance.',
+  safety:'Je suis vraiment désolé que tu te sentes ainsi. Ta vie compte énormément. Dis-le maintenant à un adulte de confiance ou appelle le 112. Je reste avec toi et on va au SOS ensemble, pas à pas 💛',
+  medical:'Je peux t’accompagner et donner des idées générales, mais je ne peux pas diagnostiquer. Un professionnel de santé qui te connaît doit voir ça. On prépare ensemble quoi lui dire ?'},
+ it:{open:['Ti ascolto davvero. ','Grazie per dirmelo con le tue parole. ','Sono qui con te, senza fretta. ','Quello che dici conta. ','Ti credo, e voglio capirti bene. '],
+  vent:'È molto quello che porti dentro, ed è normale che pesi. Non devi ordinare tutto per me: lo sciogliamo insieme, pezzetto dopo pezzetto.',
+  choice:'Vuoi che ti ascolti solo un po’, che cerchiamo una piccola idea insieme, o che andiamo alla Calma?',
+  recallName:n=>'Ti chiami '+n+' 💛 Lo ricordo da questa conversazione.',recallLike:x=>'Mi hai detto che ti piace '+x+' 💛',recallPlace:x=>'Mi hai detto che vivi a '+x+' 💛',recallNone:'Non me l’hai ancora detto in questa conversazione. Dimmelo e lo ricordo mentre parliamo 💛',
+  factName:n=>'Piacere di conoscerti, '+n+' 💛 Lo tengo nella memoria di questa conversazione. Dimmi: come stai davvero oggi?',
+  factLike:x=>'Mi piace saperlo! Ti piace '+x+' 💛 Cosa ti piace di più?',
+  factDislike:x=>'Capito, e grazie per dirlo chiaro: non ti piace '+x+'. Lo rispetto. Cosa preferisci invece?',
+  factPlace:x=>'Grazie per dirmi che vivi a '+x+' 💛 Ti piace stare lì?',
+  pendingAck:x=>'Grazie per avermi risposto. Mi aiuta a capirti meglio: «'+x+'».',
+  follow:{cole:'Quale parte della scuola pesa di più: il rumore, i cambiamenti, le persone o i compiti?',familia:'Come sta la famiglia con tutto questo? Ti senti accompagnato/a o un po’ solo/a?',trabajo:'Cosa è più duro al lavoro ora: la stanchezza, l’ambiente o la pressione?',salud:'Da quanto ti senti così? Se peggiora, ne parliamo con un professionista di fiducia, va bene?',sueno:'Le notti sono difficili per addormentarsi o per restare addormentato/a?',comida:'È più la consistenza, l’odore, il colore o la paura di assaggiare?',juego:'Giochiamo un pochino o preferisci prima qualcosa di bello?',dia:'Cosa è stato il meglio e il più difficile di oggi, anche piccolino?',general:'Quale parte guardiamo prima, insieme e piano?'},
+  advice:'Pensiamoci insieme, senza sovraccarico. Primo: nomina ciò che pesa di più, in una frase. Secondo: scegli un passetto così piccolo da costare quasi nulla. Terzo: lo facciamo e festeggiamo. Raccontami un po’ di più e ti aiuto a scegliere quel primo passo.',
+  opinion:'La mia opinione, con affetto e onestà: quello che senti ha senso, e non devi risolvere tutto oggi. Un passo piccolo e sicuro, al tuo ritmo, e chiedere aiuto alla tua gente quando pesa troppo.',
+  narrative:'Sembra una giornata con molto dentro. Sono contento che me la racconti.',
+  question:'Bella domanda. Rispondo con ciò che so e con cura; e se è salute o sicurezza, lo confermiamo con un professionista di fiducia.',
+  safety:'Mi dispiace molto che tu ti senta così. La tua vita conta tantissimo. Dillo ora a un adulto di fiducia o chiama il 112. Resto con te e andiamo a SOS insieme, passo dopo passo 💛',
+  medical:'Posso accompagnarti e dare idee generali, ma non posso diagnosticare. Deve vederlo un professionista della salute che ti conosce. Prepariamo insieme cosa dirgli?'}
+};
+function friendTopicOf(t){
+  if(/cole|escuela|profesor|maestra|clase|school|teacher|escola|ecole|scuola|insegnante/.test(t))return 'cole';
+  if(/familia|hijo|hija|madre|padre|mama|papa|esposa|marido|pareja|family|son|daughter|mother|father|wife|husband|famille|famiglia|figlio|figlia/.test(t))return 'familia';
+  if(/trabajo|jefe|empleo|dinero|work|job|boss|money|trabalho|travail|argent|lavoro|soldi/.test(t))return 'trabajo';
+  if(/dormir|sueno|noche|sleep|night|sono|dormir|sommeil|sonno|notte/.test(t))return 'sueno';
+  if(/comer|comida|receta|eat|food|recipe|manger|nourriture|mangiare|cibo/.test(t))return 'comida';
+  if(/jugar|juego|play|game|brincar|jouer|giocare|gioco/.test(t))return 'juego';
+  if(/dolor|enfermo|medico|salud|pain|sick|doctor|health|dor|doente|medico|saude|douleur|malade|sante|dolore|malato|salute/.test(t))return 'salud';
+  if(/hoy|ayer|manana|dia|today|yesterday|tomorrow|hoje|ontem|amanha|aujourd|hier|demain|oggi|ieri|domani/.test(t))return 'dia';
+  return 'general';
+}
+function friendOpen(q){ let i=(friendMem.lastOpen+1+Math.floor(Math.random()*2))%q.open.length; friendMem.lastOpen=i; return q.open[i]; }
+function friendSay(text,pending){ friendMem.pending=pending||''; friendMem.lastAns=text; return humanSay(text); }
+function friendFluid(raw){
+  const q=FRIEND_T[L()]||FRIEND_T.es;
+  const clean=String(raw||'').trim().slice(0,1200); if(!clean)return false;
+  const t=normTxt(clean); friendMem.turns++;
+  const topic=friendTopicOf(t); if(topic!=='general')friendMem.topic=topic;
+  if(/quiero morirme|no quiero vivir|quitarme la vida|suicid|want to die|kill myself|quero morrer|je veux mourir|voglio morire/.test(t)){ try{go('sos');}catch(e){} return friendSay(q.safety); }
+  /* Recuerdo de la charla */
+  if(/como me llamo|what is my name|como me chamo|comment je m appelle|come mi chiamo/.test(t))return friendSay(friendMem.facts.name?q.recallName(friendMem.facts.name):q.recallNone);
+  if(/que me gusta|what do i like|do que gosto|qu est ce que j aime|cosa mi piace/.test(t))return friendSay(friendMem.facts.like?q.recallLike(friendMem.facts.like):q.recallNone);
+  if(/donde vivo|where do i live|onde vivo|ou je vis|dove vivo/.test(t))return friendSay(friendMem.facts.place?q.recallPlace(friendMem.facts.place):q.recallNone);
+  /* Datos que cuenta la persona */
+  let m=clean.match(/(?:me llamo|mi nombre es|my name is|chamo-me|je m'appelle|mi chiamo)\s+([A-Za-zÀ-ÿ' -]{2,30})/i);
+  if(m){ friendMem.facts.name=m[1].trim().split(/\s+(?:y|e|and|et)\s+/i)[0].replace(/[.!?]+$/,''); return friendSay(q.factName(friendMem.facts.name),'dia'); }
+  m=clean.match(/(?:no me gusta|i (?:do not|don't) like|não gosto de|je n'aime pas|non mi piace)\s+(.{2,60})/i);
+  if(m){ friendMem.facts.dislike=m[1].trim().replace(/[.!?]+$/,''); return friendSay(q.factDislike(friendMem.facts.dislike),'general'); }
+  m=clean.match(/(?:me gusta|me encanta|i (?:like|love)|gosto de|adoro|j'aime|j'adore|mi piace|adoro)\s+(.{2,60})/i);
+  if(m){ friendMem.facts.like=m[1].trim().replace(/[.!?]+$/,''); return friendSay(q.factLike(friendMem.facts.like),'general'); }
+  m=clean.match(/(?:vivo en|i live in|moro em|je vis à|vivo a)\s+(.{2,50})/i);
+  if(m){ friendMem.facts.place=m[1].trim().replace(/[.!?]+$/,''); return friendSay(q.factPlace(friendMem.facts.place),'general'); }
+  /* Respuesta a mi pregunta anterior: seguir el hilo */
+  if(friendMem.pending&&clean.split(/\s+/).length<=14&&!/que|como|por que|what|how|why|como|pourquoi|perche/.test(t)){
+    const p=friendMem.pending; friendMem.pending='';
+    const echo=humanEcho(clean);
+    return friendSay(friendOpen(q)+q.pendingAck(clean.slice(0,90))+' '+q.choice,'general');
+  }
+  if(/diagnostico|es autismo|tiene autismo|diagnosis|is it autism|diagnostico|diagnostic|diagnosi/.test(t))return friendSay(q.medical,'salud');
+  if(/que opinas|tu opinion|what do you think|your opinion|o que achas|que penses|ton avis|cosa ne pensi|la tua opinione/.test(t))
+    return friendSay(friendOpen(q)+q.opinion+' '+(q.follow[friendMem.topic||topic]||q.follow.general),friendMem.topic||topic);
+  if(/como puedo|que puedo hacer|que hago|necesito ideas|dame ideas|how can i|what can i do|give me ideas|como posso|o que posso fazer|comment puis|que faire|come posso|cosa posso fare/.test(t))
+    return friendSay(friendOpen(q)+q.advice+' '+(q.follow[topic]||q.follow.general),topic);
+  /* Desahogo largo: escuchar, no interrumpir con un menu */
+  if(clean.length>=180)return friendSay(friendOpen(q)+q.vent+' '+q.choice,'general');
+  /* Relato del dia / de la vida */
+  if(/hoy |ayer |esta manana|esta tarde|me ha pasado|fui a|estuve|today |yesterday|this morning|hoje |ontem|aujourd hui|hier |oggi |ieri /.test(t+' '))
+    return friendSay(friendOpen(q)+q.narrative+' '+(q.follow[topic==='general'?'dia':topic]),topic==='general'?'dia':topic);
+  /* Pregunta abierta */
+  if(/\?/.test(clean)||/^(que|como|por que|cuando|donde|quien|what|how|why|when|where|who|o que|como|porque|quando|onde|quem|quoi|comment|pourquoi|quand|ou|qui|cosa|come|perche|quando|dove|chi)\b/.test(t))
+    return friendSay(friendOpen(q)+q.question+' '+(q.follow[topic]||q.follow.general),topic);
+  /* Frase abierta: escucha reflexiva con su tema */
+  const echo=humanEcho(clean);
+  const base=friendOpen(q)+(echo?('«'+echo+'»… '):'');
+  return friendSay(base+(q.follow[topic]||q.follow.general),topic);
+}
+
 let cmdSeq=0;
 function runCommand(raw){
   const mySeq=++cmdSeq;
@@ -9177,7 +9324,7 @@ function runCommand(raw){
   /* Sin entender: como un amigo, no como un menu. Frases largas o
      preguntas reciben escucha y una pregunta suave; lo cortito sigue
      ofreciendo dibujos grandes para quien se comunica asi. */
-  if(txt.split(' ').length>=4||/\?/.test(String(originalRaw||''))){ humanFallback(originalRaw); return; }
+  if(txt.split(' ').length>=4||/\?/.test(String(originalRaw||''))){ if(!friendFluid(originalRaw))humanFallback(originalRaw); return; }
   showChildChoices(['recetas para mi hijo','como esta el clima','que hora es','quiero agua','quiero calma','necesito ayuda'].map(cmd=>childChoiceOf(childEntryByCmd(cmd),normTxt(raw))),normTxt(raw));
   humanFallback(originalRaw);
 }
@@ -9314,7 +9461,7 @@ function initAssistant(){
     +'<div class="asst-foot"><form class="asst-write" id="asstWrite"><input type="file" id="asstFileInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" hidden>'
     +'<div id="asstAttachBox"></div>'
     +'<div class="msgbar"><button type="button" class="msgbar-plus" id="asstPlusBtn" aria-expanded="false">'+MSGBAR_ICONS.plus+'</button>'
-    +'<input id="asstWriteText" maxlength="160" autocomplete="off" enterkeyhint="send">'
+    +'<input id="asstWriteText" maxlength="1200" autocomplete="off" enterkeyhint="send">'
     +'<button type="button" class="msgbar-mic" id="asstMic" aria-pressed="false">'+MSGBAR_ICONS.mic+'<span>'+friendTalkText()+'</span></button>'
     +'<button type="submit" class="msgbar-send" id="asstSend">'+MSGBAR_ICONS.send+'</button></div>'
     +msgbarToolsHTML('mensaje')+'</form></div>';
@@ -9574,7 +9721,7 @@ function startAsstListening(){
            final: si deja de cambiar, se cierra la escucha y onend
            ejecuta ese texto en vez de descartarlo. */
         if(silenceT)clearTimeout(silenceT);
-        silenceT=setTimeout(()=>{ silenceT=null; try{ rec.stop(); }catch(e){} },700);
+        silenceT=setTimeout(()=>{ silenceT=null; try{ rec.stop(); }catch(e){} },1800);
       }
     };
     rec.onerror=e=>{
@@ -9630,7 +9777,7 @@ function startAsstListening(){
 function handleAsstFinal(raw,typed){
   if(!typed){ friendVoiceUntil=Date.now()+45000; allowExplicitSpeech(45000); }
   const q=asstt();
-  const clean=asstCanonical(String(raw||'').trim().slice(0,200));
+  const clean=asstCanonical(String(raw||'').trim().slice(0,1200));
   if(!clean)return false;
   if(!typed&&asstIsEcho(clean))return false;
   const now=Date.now();
@@ -12761,7 +12908,7 @@ function chatRender(){
   h+='<form class="chat-form" id="chatForm"><input type="file" id="chatFileInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" hidden aria-label="'+esc(chatAttT().attach)+'">'
     +(chatAttachOpen?msgbarAttachHTML():'')+vnPanelHTML()
     +'<div class="msgbar"><button type="button" class="msgbar-plus" id="chatPlusBtn" aria-label="'+esc(chatAttT().attach)+'" aria-expanded="'+chatAttachOpen+'" title="'+esc(chatAttT().attach)+'">'+MSGBAR_ICONS.plus+'</button>'
-    +'<input id="chatInput" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="'+esc(msgbart().msg)+'" aria-label="'+esc(msgbart().msg)+'">'
+    +'<input id="chatInput" maxlength="1200" autocomplete="off" enterkeyhint="send" placeholder="'+esc(msgbart().msg)+'" aria-label="'+esc(msgbart().msg)+'">'
      +'<button type="button" class="msgbar-mic" id="chatMicBtn" aria-pressed="false" aria-label="'+esc(friendTalkText())+'" title="'+esc(friendTalkText())+'">'+MSGBAR_ICONS.mic+'<span>'+esc(friendTalkText())+'</span></button>'
     +'<button type="submit" class="msgbar-send" aria-label="'+esc(q.send)+'">'+MSGBAR_ICONS.send+'</button></div>'
     +msgbarToolsHTML('mensaje')+'</form>';
@@ -13122,10 +13269,10 @@ function chatDictate(){
         let bestScore=childAltScore(txt)+((r[0].confidence||0)*.5);
         for(let a=1;a<r.length;a++){ const alt=r[a].transcript||''; const sc=childAltScore(alt)+((r[a].confidence||0)*.5); if(sc>bestScore){ txt=alt; bestScore=sc; } }
         if(txt.trim())best=txt.trim();
-        if(r.isFinal&&best){ sendOnce(); return; }
+        if(r.isFinal&&best){ if(silenceT)clearTimeout(silenceT); silenceT=setTimeout(sendOnce,1500); return; }
       }
       if(inp&&best)inp.value=best;
-      if(best){ if(silenceT)clearTimeout(silenceT); silenceT=setTimeout(sendOnce,700); }
+      if(best){ if(silenceT)clearTimeout(silenceT); silenceT=setTimeout(sendOnce,1800); }
     };
     rec.onerror=e=>{ done(); if(e&&e.error==='aborted')return; if(!best)toast(asstt().nospeech); };
     rec.onend=()=>{ done(); if(best)sendOnce(); };
