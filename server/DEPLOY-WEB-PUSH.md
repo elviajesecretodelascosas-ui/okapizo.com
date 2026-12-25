@@ -1,72 +1,52 @@
-# OKAPIZO Conecta — activar Web Push (app cerrada) v261
+# OKAPIZO Conecta — activar Web Push v262 (SIN secretos manuales)
 
-Sin esto, con la app **cerrada del todo** no suena nada: una web no puede
-despertarse sola. Con esto, mensaje, llamada, videollamada y llamada
-perdida avisan como WhatsApp, con el sonido de notificación del teléfono.
+Proyecto Supabase **OKAPIZO** (cuenta okapizoss@gmail.com).
+Nadie introduce claves: la función genera su VAPID y lo guarda solo en
+su tabla privada; el webhook se verifica contra la base de datos.
+**No hay paso de Secrets.** Son 3 pasos:
 
-La parte de la app ya va en v261 (`index.html` + `sw.js`): al tocar
-«Activa los avisos» cada móvil se suscribe y guarda su fila; al llamar,
-la app avisa al servidor. Falta **solo** desplegar el servidor en
-Supabase (proyecto OKAPIZO, cuenta okapizoss@gmail.com), 4 pasos:
+## 1. SQL
+Dashboard → **SQL Editor** → pegar entero
+`supabase/migrations/20261225_okapizo_web_push_v262.sql` → **Run**.
+Debe devolver las 4 tablas. Idempotente: se puede repetir.
 
-## 1. SQL (2 min)
-Supabase Dashboard → **SQL Editor** → pegar entero
-`supabase/migrations/20261225_okapizo_web_push.sql` → **Run**.
-Crea `push_subscriptions` (RLS: cada uno solo lo suyo) y
-`push_call_events` (anti-duplicado, solo servidor).
-
-## 2. Secrets (2 min)
-Dashboard → **Edge Functions → Secrets** → añadir los 4 valores del
-archivo `~/workspace/okapizo-push-secrets-DO-NOT-UPLOAD.txt`
-(**no subirlo a GitHub ni pegarlo en chats**; borrarlo al terminar):
-`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`,
-`PUSH_WEBHOOK_SECRET`.
-La clave pública ya va en la app; la privada no sale nunca del servidor.
-
-## 3. Edge Function (3 min)
-Dashboard → **Edge Functions → Deploy a new function** → nombre exacto
-`okapizo-push` → pegar entero
+## 2. Edge Function
+Dashboard → **Edge Functions** → función existente `okapizo-push`
+→ sustituir el código por entero
 `supabase/functions/okapizo-push/index.ts` → **Deploy**.
-Importante: en los ajustes de la función, **Verify JWT = OFF**
-(el webhook de mensajes no trae JWT; la función verifica ella misma
-el secreto del webhook y el JWT de quien llama).
+Confirmar **Verify JWT = OFF** (ya estaba así).
+No tocar Secrets: no hace falta ninguno nuevo.
 
-Con CLI sería: `supabase functions deploy okapizo-push --no-verify-jwt`
-
-## 4. Webhook de mensajes (2 min)
+## 3. Webhook de mensajes (sin cabecera secreta)
 Dashboard → **Database → Webhooks → Create a new hook**:
 - Name: `okapizo-push-messages`
 - Table: `public.messages` · Events: **Insert**
 - Type: **Supabase Edge Functions** → `okapizo-push`, método POST
-- HTTP Headers: añadir `x-okapizo-webhook-secret` con el mismo valor
-  de `PUSH_WEBHOOK_SECRET` del paso 2.
+- **Sin HTTP Headers extra** (nada de cabecera secreta: la función
+  verifica el mensaje contra la BD y reclama su id una sola vez;
+  un payload inventado o repetido no avisa).
 
 Las llamadas no necesitan webhook: la app del que llama invoca la
-función directamente.
+función directamente (JWT + membresía).
 
-## Prueba real (Darwin + esposa, en este orden)
-1. Los dos: cerrar y abrir https://okapizo.com/app/ (llega v261).
-2. Los dos: Conecta → «Activa los avisos» → aceptar. Debe verse la
-   notificación de prueba y en Ajustes «Activados de verdad…»
-   (v261: si dice «Falta completar», el push NO quedó guardado).
-   En Supabase → Table Editor → `push_subscriptions` deben aparecer
-   2 filas (una por móvil). Sin fila de la esposa, no suena en TikTok.
-3. Esposa en TikTok con OKAPIZO detrás: Darwin llama → debe sonar
-   la notificación encima de TikTok; tocarla abre Conecta sonando.
-4. Esposa cierra la app del todo (fuera de recientes). Darwin manda
-   un mensaje → debe sonar la notificación con su nombre.
-5. Esposa con app cerrada: Darwin llama → notificación
-   «Llamada entrante» vibrando; tocarla abre Conecta y la llamada
-   sigue sonando dentro (el que llama reenvía la oferta 45 s).
-6. Repetir con videollamada y con llamada sin contestar
-   («Llamada perdida»).
+## Comprobación tras desplegar
+1. Subir cliente v262 (`app/index.html` + `app/sw.js`) y verificar
+   producción sirviendo `okapizo-app-v262`.
+2. Los dos móviles: cerrar/abrir https://okapizo.com/app/ →
+   Conecta → «Activa los avisos». Debe decir «Activados de verdad…»
+   y en Table Editor → `push_subscriptions` debe haber 1 fila por
+   móvil. `push_server_config` tendrá 1 fila (creada sola por la
+   función; no abrirla ni copiar su clave privada a ningún sitio).
+3. Prueba real en orden: esposa en TikTok, Darwin llama → suena
+   encima de TikTok; mensaje con app cerrada → notificación con su
+   nombre; llamada con app cerrada → «Llamada entrante»; sin
+   contestar → «Llamada perdida»; videollamada igual.
 
 ## Límites honestos
-- **iPhone**: Web Push solo si OKAPIZO está añadido a la pantalla de
-  inicio (PWA instalada, iOS 16.4+). En pestaña de Safari no avisa.
-- **Android**: funciona en Chrome con la app instalada o en pestaña;
-  si el móvil tiene la app en «batería restringida» puede retrasar.
-- Tocar la notificación de llamada abre la app y ahí se acepta;
-  aceptar desde la propia notificación no es posible en web.
-- Si se cambia la clave VAPID, todos deben volver a tocar
-  «Activa los avisos». No regenerarla sin necesidad.
+- iPhone: solo con OKAPIZO en pantalla de inicio (PWA, iOS 16.4+).
+- Android con batería restringida puede retrasar el aviso.
+- Tocar la notificación abre la app y ahí se acepta (web no permite
+  aceptar desde la propia notificación como VoIP nativo).
+- Si algún día se borra la fila de `push_server_config`, la función
+  genera otra clave y todos deben tocar otra vez «Activa los avisos».
+  No borrarla.

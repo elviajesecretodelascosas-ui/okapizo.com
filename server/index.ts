@@ -1,34 +1,76 @@
-// OKAPIZO Conecta — Web Push con la app cerrada (v260)
-// Edge Function de Supabase. Dos entradas, ambas verificadas aquí:
-//  1) Database Webhook INSERT en public.messages
-//     -> header x-okapizo-webhook-secret == PUSH_WEBHOOK_SECRET
-//  2) Llamada / videollamada / perdida desde la app del que llama
-//     -> JWT del usuario (functions.invoke lo manda solo); se comprueba
-//        que es miembro activo de la conversación.
-// Desplegar con verify_jwt = false (el webhook no trae JWT de usuario);
-// la seguridad la hace esta función, no queda abierta.
-//
-// Secrets necesarios (Edge Functions > Secrets):
-//   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT,
-//   PUSH_WEBHOOK_SECRET
+// OKAPIZO Conecta — Web Push con la app cerrada (v262, SIN secretos manuales)
+// Nadie introduce VAPID ni secreto de webhook: la primera vez que se
+// necesita, esta funcion genera su par VAPID y lo guarda SOLO en
+// public.push_server_config (tabla solo-servidor, RLS sin politicas).
+// Entradas:
+//  1) {type:"vapid_public_key"} -> devuelve SOLO la clave publica
+//     (es publica por diseno); el cliente la pide antes de suscribirse.
+//  2) Database Webhook INSERT en public.messages, SIN cabecera secreta:
+//     no se cree el payload; se verifica el mensaje contra la BD con
+//     service_role (existe, reciente, remitente miembro activo) y se
+//     reclama su id una sola vez en push_message_events (anti-replay,
+//     anti-duplicado, anti-spam). Un payload inventado no pasa.
+//  3) Llamada / videollamada / perdida desde la app del que llama
+//     -> JWT del usuario; se comprueba membresia activa.
+// Desplegar con verify_jwt = false (el webhook no trae JWT de usuario
+// y la clave publica debe poder pedirse); la seguridad la hace aqui.
 // SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY los inyecta Supabase.
+// No hay ningun otro secret que configurar.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const VAPID_PUBLIC = Deno.env.get("VAPID_PUBLIC_KEY") || "";
-const VAPID_PRIVATE = Deno.env.get("VAPID_PRIVATE_KEY") || "";
-const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") || "mailto:okapizoss@gmail.com";
-const WEBHOOK_SECRET = Deno.env.get("PUSH_WEBHOOK_SECRET") || "";
 
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 
-if (VAPID_PUBLIC && VAPID_PRIVATE) {
-  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
+// VAPID auto-generado y guardado solo en servidor (v262). La insercion
+// es atomica (id=1, ignoreDuplicates): si dos instancias arrancan a la
+// vez, gana una y la otra relee la ganadora; nunca hay dos claves vivas.
+type VapidCfg = { publicKey: string; privateKey: string; subject: string };
+let vapidCache: { cfg: VapidCfg; at: number } | null = null;
+let vapidPromise: Promise<VapidCfg> | null = null;
+
+async function loadVapid(): Promise<VapidCfg> {
+  if (vapidCache && Date.now() - vapidCache.at < 60000) return vapidCache.cfg;
+  if (!vapidPromise) {
+    vapidPromise = (async () => {
+      const read = async () => {
+        const { data, error } = await admin.from("push_server_config")
+          .select("vapid_public_key,vapid_private_key,vapid_subject")
+          .eq("id", 1).maybeSingle();
+        if (error) throw error;
+        return data;
+      };
+      let row = await read();
+      if (!row) {
+        const keys = webpush.generateVAPIDKeys();
+        const { error } = await admin.from("push_server_config").upsert({
+          id: 1,
+          vapid_public_key: keys.publicKey,
+          vapid_private_key: keys.privateKey,
+          vapid_subject: "mailto:okapizoss@gmail.com",
+        }, { onConflict: "id", ignoreDuplicates: true });
+        if (error) throw error;
+        row = await read();
+      }
+      if (!row?.vapid_public_key || !row?.vapid_private_key) {
+        throw new Error("vapid_config_missing");
+      }
+      const cfg: VapidCfg = {
+        publicKey: row.vapid_public_key,
+        privateKey: row.vapid_private_key,
+        subject: row.vapid_subject || "mailto:okapizoss@gmail.com",
+      };
+      webpush.setVapidDetails(cfg.subject, cfg.publicKey, cfg.privateKey);
+      vapidCache = { cfg, at: Date.now() };
+      return cfg;
+    })().finally(() => { vapidPromise = null; });
+  }
+  return vapidPromise;
 }
 
 const T: Record<string, Record<string, string>> = {
@@ -40,10 +82,15 @@ const T: Record<string, Record<string, string>> = {
 };
 const tr = (lang: string) => T[lang] || T.es;
 
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...CORS },
   });
 }
 
@@ -106,12 +153,43 @@ async function sendToUsers(
 }
 
 async function handleMessage(record: Record<string, unknown>) {
-  const convId = String(record.conversation_id || "");
-  const senderId = String(record.sender_id || "");
-  if (!convId || !senderId || record.deleted_at) return json({ ok: true, skipped: true });
+  // v262 webhook SIN secreto compartido: del payload solo se toma el
+  // id; todo lo demas sale de la BD. Si el mensaje no existe, no es
+  // reciente, esta borrado o el remitente no es miembro activo, no
+  // hay push. Asi un payload inventado/repetido no puede avisar.
+  const msgId = String(record.id || "");
+  if (!msgId) return json({ ok: true, skipped: true });
+  const { data: msg, error } = await admin.from("messages")
+    .select("id,conversation_id,sender_id,body,kind,attachment_name,created_at,deleted_at")
+    .eq("id", msgId).maybeSingle();
+  if (error) throw error;
+  if (!msg || msg.deleted_at) return json({ ok: true, skipped: true });
+  const ageMs = Date.now() - new Date(msg.created_at).getTime();
+  if (!(ageMs > -60000 && ageMs < 15 * 60000)) {
+    return json({ ok: true, skipped: true, stale: true });
+  }
+  const convId = String(msg.conversation_id || "");
+  const senderId = String(msg.sender_id || "");
+  if (!convId || !senderId) return json({ ok: true, skipped: true });
+  const { data: mine } = await admin.from("conversation_members")
+    .select("user_id").eq("conversation_id", convId)
+    .eq("user_id", senderId).is("left_at", null).is("deleted_at", null)
+    .maybeSingle();
+  if (!mine) return json({ ok: true, skipped: true });
+  // Reclamo unico: el primer webhook gana; duplicados/replays fuera.
+  const { error: claimErr } = await admin.from("push_message_events")
+    .insert({ message_id: msgId, sender_id: senderId, conversation_id: convId });
+  if (claimErr) return json({ ok: true, duplicate: true });
+  // Anti-spam: maximo 60 avisos de mensaje por remitente y minuto.
+  const since = new Date(Date.now() - 60000).toISOString();
+  const { count } = await admin.from("push_message_events")
+    .select("message_id", { count: "exact", head: true })
+    .eq("sender_id", senderId).gte("created_at", since);
+  if ((count || 0) > 60) return json({ ok: true, rate_limited: true });
+
   const [to, name] = await Promise.all([recipients(convId, senderId), senderName(senderId)]);
-  const body = String(record.body || "").trim();
-  const kind = String(record.kind || "");
+  const body = String(msg.body || "").trim();
+  const kind = String(msg.kind || "");
   const result = await sendToUsers(to, (lang) => {
     const a = tr(lang);
     let preview = body;
@@ -119,7 +197,7 @@ async function handleMessage(record: Record<string, unknown>) {
       preview = kind === "image" ? a.photo
         : kind === "video" ? a.video
         : (kind === "audio" || kind === "voice") ? a.audio
-        : String(record.attachment_name || a.file);
+        : String(msg.attachment_name || a.file);
     }
     return {
       title: name,
@@ -160,32 +238,34 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
     .maybeSingle();
   if (!mine) return json({ error: "not_member" }, 403);
 
-  // Anti-duplicado con re-aviso (v260): el que llama reintenta a los
-  // 9 s y 20 s si no suena (TikTok/segundo plano); un re-aviso pasados
-  // 8 s vuelve a sonar (renotify), antes se descarta como duplicado.
-  // Anti-spam: máximo 10 llamadas por persona y 5 minutos.
+  // Anti-duplicado con re-aviso (v260/v262): el que llama reintenta a
+  // los 9/20/35 s si no suena (TikTok/segundo plano); un re-aviso
+  // pasados 8 s desde el ultimo vuelve a sonar (renotify), antes se
+  // descarta. created_at NO se mueve: anti-spam real, maximo 10
+  // llamadas nuevas por persona y 5 minutos.
   const { data: prev } = await admin.from("push_call_events")
-    .select("id,created_at").eq("sender_id", user.id)
+    .select("id,created_at,last_sent_at,send_count").eq("sender_id", user.id)
     .eq("call_id", callId).eq("kind", kind).maybeSingle();
   if (prev) {
-    const age = Date.now() - new Date(prev.created_at).getTime();
-    if (age < 8000) return json({ ok: true, duplicate: true });
-    await admin.from("push_call_events")
-      .update({ created_at: new Date().toISOString() }).eq("id", prev.id);
+    const last = new Date(prev.last_sent_at || prev.created_at).getTime();
+    if (Date.now() - last < 8000) return json({ ok: true, duplicate: true });
+    if ((prev.send_count || 1) >= 6) return json({ ok: true, rate_limited: true });
+    await admin.from("push_call_events").update({
+      last_sent_at: new Date().toISOString(),
+      send_count: (prev.send_count || 1) + 1,
+    }).eq("id", prev.id);
   } else {
+    const since = new Date(Date.now() - 5 * 60000).toISOString();
+    const { count } = await admin.from("push_call_events")
+      .select("id", { count: "exact", head: true })
+      .eq("sender_id", user.id).gte("created_at", since);
+    if ((count || 0) >= 10) return json({ ok: true, rate_limited: true });
     const { error: dupErr } = await admin.from("push_call_events").insert({
       sender_id: user.id, conversation_id: convId, call_id: callId, kind,
+      last_sent_at: new Date().toISOString(), send_count: 1,
     });
     if (dupErr) return json({ ok: true, duplicate: true });
   }
-  const since = new Date(Date.now() - 5 * 60000).toISOString();
-  const { count } = await admin
-    .from("push_call_events")
-    .select("id", { count: "exact", head: true })
-    .eq("sender_id", user.id)
-    .gte("created_at", since);
-  if ((count || 0) > 10) return json({ ok: true, rate_limited: true });
-
   const [to, name] = await Promise.all([recipients(convId, user.id), senderName(user.id)]);
   const pushKind = kind === "missed" ? "missed" : (video ? "videocall" : "call");
   const result = await sendToUsers(to, (lang) => {
@@ -212,23 +292,25 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
 }
 
 Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
-  if (!VAPID_PUBLIC || !VAPID_PRIVATE) return json({ error: "vapid_not_configured" }, 500);
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
   try {
-    // 1) Webhook de base de datos (mensaje nuevo)
-    const hookSecret = req.headers.get("x-okapizo-webhook-secret") || "";
-    if (hookSecret) {
-      if (!WEBHOOK_SECRET || hookSecret !== WEBHOOK_SECRET) {
-        return json({ error: "unauthorized" }, 401);
-      }
-      if (body.table === "messages" && body.type === "INSERT" && body.record) {
-        return await handleMessage(body.record as Record<string, unknown>);
-      }
-      return json({ ok: true, skipped: true });
+    // 1) Clave publica para suscribirse (publica por diseno). La
+    //    primera peticion genera el par VAPID en el servidor.
+    if (body.type === "vapid_public_key") {
+      const cfg = await loadVapid();
+      return json({ ok: true, vapid_public_key: cfg.publicKey });
     }
-    // 2) Llamada / perdida desde la app
+    // Todo lo demas envia push: asegurar VAPID cargado/generado.
+    await loadVapid();
+    // 2) Webhook de base de datos (mensaje nuevo), verificado contra
+    //    la BD en handleMessage; sin cabecera secreta que configurar.
+    if (body.table === "messages" && body.type === "INSERT" && body.record) {
+      return await handleMessage(body.record as Record<string, unknown>);
+    }
+    // 3) Llamada / perdida desde la app (JWT + membresia)
     if (body.type === "call" || body.type === "missed") {
       return await handleCall(req, body);
     }
