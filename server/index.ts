@@ -158,9 +158,11 @@ async function mailboxBadges(userIds: string[]) {
   const out: Record<string, number> = {};
   await Promise.all(userIds.map(async (uid) => {
     try {
+      const { data: mem } = await admin.from("conversation_members").select("conversation_id").eq("user_id", uid).is("left_at", null).is("deleted_at", null);
+      const convIds = (mem || []).map((r: any) => r.conversation_id);
       const [{ count: un }, { count: mi }] = await Promise.all([
-        admin.from("messages").select("id", { count: "exact", head: true })
-          .neq("sender_id", uid).is("read_at", null).is("deleted_at", null),
+        convIds.length ? admin.from("messages").select("id", { count: "exact", head: true })
+          .in("conversation_id", convIds).neq("sender_id", uid).is("read_at", null).is("deleted_at", null) : Promise.resolve({ count: 0 }),
         admin.from("conecta_call_log").select("id", { count: "exact", head: true })
           .eq("recipient_id", uid).eq("status", "missed").is("seen_at", null),
       ]);
@@ -270,7 +272,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
   if (prev) {
     const last = new Date(prev.last_sent_at || prev.created_at).getTime();
     if (Date.now() - last < 8000) return json({ ok: true, duplicate: true });
-    if ((prev.send_count || 1) >= 6) return json({ ok: true, rate_limited: true });
+    if (kind !== "missed" && (prev.send_count || 1) >= 6) return json({ ok: true, rate_limited: true });
     await admin.from("push_call_events").update({
       last_sent_at: new Date().toISOString(),
       send_count: (prev.send_count || 1) + 1,
@@ -280,7 +282,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
     const { count } = await admin.from("push_call_events")
       .select("id", { count: "exact", head: true })
       .eq("sender_id", user.id).gte("created_at", since);
-    if ((count || 0) >= 10) return json({ ok: true, rate_limited: true });
+    if (kind !== "missed" && (count || 0) >= 20) return json({ ok: true, rate_limited: true }); /* v273 perdida exenta; 20/5min no apaga pruebas */
     const { error: dupErr } = await admin.from("push_call_events").insert({
       sender_id: user.id, conversation_id: convId, call_id: callId, kind,
       last_sent_at: new Date().toISOString(), send_count: 1,
@@ -318,6 +320,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
       openLabel: a.open,
       url: "./?conecta=" + convId,
       badge: badges[uid] || (kind === "missed" ? 1 : 0),
+      sentAt: Date.now(),
     };
   }, {
     // La llamada suena 60 s en la app: el push caduca con ella.
@@ -325,7 +328,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
     urgency: "high",
     topic: callId.replace(/-/g, "").slice(0, 32),
   });
-  return json({ ok: result.sent > 0, reason: result.sent ? undefined : "no_subscriptions", ...result });
+  return json({ ok: result.sent > 0, recipients: to.length, reason: result.sent ? undefined : ((result as any).subscriptions ? "send_failed" : "no_subscriptions"), ...result });
 }
 
 Deno.serve(async (req) => {
