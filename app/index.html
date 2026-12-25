@@ -4729,7 +4729,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=262',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=263',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4892,7 +4892,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=262',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=263',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4920,7 +4920,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=262',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=263',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -10630,11 +10630,11 @@ const RC_ALERT_T={
  pt:{title:'Avisos e sons',on:'Ativos: mensagens e chamadas tocam e avisam',off:'Toca para ativar avisos de mensagens e chamadas',denied:'Bloqueados no telemóvel: permite nas definições do navegador para o OKAPIZO',bannerT:'Ativa os avisos do Conecta',bannerB:'Para ouvires mensagens, chamadas e videochamadas mesmo noutro ecrã.',msg:'Mensagem nova',photo:'📷 Foto',video:'🎥 Vídeo',audio:'🎤 Nota de voz',file:'📎 Ficheiro',sticker:'Autocolante',call:'Está a ligar-te no OKAPIZO Conecta',vcall:'Chamada de vídeo no OKAPIZO Conecta',test:'É assim que uma mensagem vai soar 💛'},
  fr:{title:'Alertes et sons',on:'Activés : messages et appels sonnent et préviennent',off:'Touche pour activer les alertes messages et appels',denied:'Bloqués sur le téléphone : autorise-les dans les réglages du navigateur pour OKAPIZO',bannerT:'Active les alertes Conecta',bannerB:'Pour entendre messages, appels et visios même sur un autre écran.',msg:'Nouveau message',photo:'📷 Photo',video:'🎥 Vidéo',audio:'🎤 Note vocale',file:'📎 Fichier',sticker:'Sticker',call:'T’appelle sur OKAPIZO Conecta',vcall:'Appel vidéo sur OKAPIZO Conecta',test:'Voici le son d’un message 💛'},
  it:{title:'Avvisi e suoni',on:'Attivi: messaggi e chiamate suonano e avvisano',off:'Tocca per attivare avvisi di messaggi e chiamate',denied:'Bloccati sul telefono: consentili nelle impostazioni del browser per OKAPIZO',bannerT:'Attiva gli avvisi Conecta',bannerB:'Per sentire messaggi, chiamate e videochiamate anche in un’altra schermata.',msg:'Nuovo messaggio',photo:'📷 Foto',video:'🎥 Video',audio:'🎤 Nota vocale',file:'📎 File',sticker:'Adesivo',call:'Ti chiama su OKAPIZO Conecta',vcall:'Videochiamata su OKAPIZO Conecta',test:'Ecco come suonerà un messaggio 💛'}};
-Object.assign(RC_ALERT_T.es,{pushOn:'Activados de verdad: este móvil recibirá llamadas aunque estés en TikTok u otra app',pushOff:'Falta completar: toca aquí para que las llamadas suenen en TikTok y con la app cerrada',pushFail:'El aviso aún no quedó guardado en el servidor. Toca otra vez Avisos y sonidos; si sigue, avísanos.',testTitle:'OKAPIZO Conecta',testBody:'Así te avisará un mensaje nuevo 💛',testFail:'El móvil no dejó mostrar el aviso. Revisa Ajustes > Notificaciones > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados en este móvil. Actívalos en Ajustes > Notificaciones para OKAPIZO o Chrome.',recent:'Te avisamos también de mensajes recientes sin leer.'});
-Object.assign(RC_ALERT_T.en,{pushOn:'Really on: this phone will get calls even in TikTok or another app',pushOff:'One step left: tap here so calls ring in TikTok and with the app closed',pushFail:'The alert was not saved on the server yet. Tap Alerts and sounds again; if it stays, tell us.',testTitle:'OKAPIZO Conecta',testBody:'This is how a new message will alert you 💛',testFail:'This phone did not allow the alert. Check Settings > Notifications > OKAPIZO/Chrome.',deniedToast:'Alerts are blocked on this phone. Allow them in Settings > Notifications for OKAPIZO or Chrome.',recent:'We will also alert you about recent unread messages.'});
-Object.assign(RC_ALERT_T.pt,{pushOn:'Ativos de verdade: este telemóvel recebe chamadas mesmo no TikTok ou noutra app',pushOff:'Falta um passo: toca aqui para as chamadas tocarem no TikTok e com a app fechada',pushFail:'O aviso ainda não ficou guardado no servidor. Toca outra vez em Avisos e sons; se continuar, avisa-nos.',testTitle:'OKAPIZO Conecta',testBody:'É assim que uma mensagem nova te vai avisar 💛',testFail:'O telemóvel não deixou mostrar o aviso. Vê Definições > Notificações > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados neste telemóvel. Permite em Definições > Notificações para OKAPIZO ou Chrome.',recent:'Também te avisamos de mensagens recentes por ler.'});
-Object.assign(RC_ALERT_T.fr,{pushOn:'Vraiment activés : ce téléphone recevra les appels même dans TikTok ou une autre app',pushOff:'Une étape : touche ici pour que les appels sonnent dans TikTok et app fermée',pushFail:'L’alerte n’est pas encore enregistrée sur le serveur. Touche encore Alertes et sons ; si ça reste, dis-le-nous.',testTitle:'OKAPIZO Conecta',testBody:'Voici comment un nouveau message te préviendra 💛',testFail:'Le téléphone n’a pas laissé afficher l’alerte. Vérifie Réglages > Notifications > OKAPIZO/Chrome.',deniedToast:'Alertes bloquées sur ce téléphone. Autorise-les dans Réglages > Notifications pour OKAPIZO ou Chrome.',recent:'Nous te préviendrons aussi des messages récents non lus.'});
-Object.assign(RC_ALERT_T.it,{pushOn:'Attivi davvero: questo telefono riceverà le chiamate anche su TikTok o in un’altra app',pushOff:'Manca un passo: tocca qui perché le chiamate suonino su TikTok e con l’app chiusa',pushFail:'L’avviso non è ancora salvato sul server. Tocca di nuovo Avvisi e suoni; se resta, diccelo.',testTitle:'OKAPIZO Conecta',testBody:'Ecco come ti avviserà un nuovo messaggio 💛',testFail:'Il telefono non ha consentito l’avviso. Controlla Impostazioni > Notifiche > OKAPIZO/Chrome.',deniedToast:'Avvisi bloccati su questo telefono. Consentili in Impostazioni > Notifiche per OKAPIZO o Chrome.',recent:'Ti avviseremo anche dei messaggi recenti non letti.'});
+Object.assign(RC_ALERT_T.es,{pushOn:'Activados de verdad: este móvil recibirá llamadas aunque estés en TikTok u otra app',pushOff:'Falta completar: toca aquí para que las llamadas suenen en TikTok y con la app cerrada',pushFail:'El aviso aún no quedó guardado en el servidor. Toca otra vez Avisos y sonidos; si sigue, avísanos.',testTitle:'OKAPIZO Conecta',testBody:'Así te avisará un mensaje nuevo 💛',testFail:'El móvil no dejó mostrar el aviso. Revisa Ajustes > Notificaciones > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados en este móvil. Actívalos en Ajustes > Notificaciones para OKAPIZO o Chrome.',recent:'Te avisamos también de mensajes recientes sin leer.',pushNoSub:'Su móvil aún no tiene los avisos activados: que abra OKAPIZO y toque Activa los avisos.'});
+Object.assign(RC_ALERT_T.en,{pushOn:'Really on: this phone will get calls even in TikTok or another app',pushOff:'One step left: tap here so calls ring in TikTok and with the app closed',pushFail:'The alert was not saved on the server yet. Tap Alerts and sounds again; if it stays, tell us.',testTitle:'OKAPIZO Conecta',testBody:'This is how a new message will alert you 💛',testFail:'This phone did not allow the alert. Check Settings > Notifications > OKAPIZO/Chrome.',deniedToast:'Alerts are blocked on this phone. Allow them in Settings > Notifications for OKAPIZO or Chrome.',recent:'We will also alert you about recent unread messages.',pushNoSub:'Their phone does not have alerts on yet: ask them to open OKAPIZO and tap Turn on alerts.'});
+Object.assign(RC_ALERT_T.pt,{pushOn:'Ativos de verdade: este telemóvel recebe chamadas mesmo no TikTok ou noutra app',pushOff:'Falta um passo: toca aqui para as chamadas tocarem no TikTok e com a app fechada',pushFail:'O aviso ainda não ficou guardado no servidor. Toca outra vez em Avisos e sons; se continuar, avisa-nos.',testTitle:'OKAPIZO Conecta',testBody:'É assim que uma mensagem nova te vai avisar 💛',testFail:'O telemóvel não deixou mostrar o aviso. Vê Definições > Notificações > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados neste telemóvel. Permite em Definições > Notificações para OKAPIZO ou Chrome.',recent:'Também te avisamos de mensagens recentes por ler.',pushNoSub:'O telemóvel dela ainda não tem os avisos ativos: pede-lhe para abrir o OKAPIZO e tocar em Ativa os avisos.'});
+Object.assign(RC_ALERT_T.fr,{pushOn:'Vraiment activés : ce téléphone recevra les appels même dans TikTok ou une autre app',pushOff:'Une étape : touche ici pour que les appels sonnent dans TikTok et app fermée',pushFail:'L’alerte n’est pas encore enregistrée sur le serveur. Touche encore Alertes et sons ; si ça reste, dis-le-nous.',testTitle:'OKAPIZO Conecta',testBody:'Voici comment un nouveau message te préviendra 💛',testFail:'Le téléphone n’a pas laissé afficher l’alerte. Vérifie Réglages > Notifications > OKAPIZO/Chrome.',deniedToast:'Alertes bloquées sur ce téléphone. Autorise-les dans Réglages > Notifications pour OKAPIZO ou Chrome.',recent:'Nous te préviendrons aussi des messages récents non lus.',pushNoSub:'Son téléphone n’a pas encore les alertes : demande-lui d’ouvrir OKAPIZO et de toucher Active les alertes.'});
+Object.assign(RC_ALERT_T.it,{pushOn:'Attivi davvero: questo telefono riceverà le chiamate anche su TikTok o in un’altra app',pushOff:'Manca un passo: tocca qui perché le chiamate suonino su TikTok e con l’app chiusa',pushFail:'L’avviso non è ancora salvato sul server. Tocca di nuovo Avvisi e suoni; se resta, diccelo.',testTitle:'OKAPIZO Conecta',testBody:'Ecco come ti avviserà un nuovo messaggio 💛',testFail:'Il telefono non ha consentito l’avviso. Controlla Impostazioni > Notifiche > OKAPIZO/Chrome.',deniedToast:'Avvisi bloccati su questo telefono. Consentili in Impostazioni > Notifiche per OKAPIZO o Chrome.',recent:'Ti avviseremo anche dei messaggi recenti non letti.',pushNoSub:'Il suo telefono non ha ancora gli avvisi attivi: chiedile di aprire OKAPIZO e toccare Attiva gli avvisi.'});
 function rcalert(){return RC_ALERT_T[L()]||RC_ALERT_T.es;}
 function rcAlertPerm(){try{return ('Notification' in window)?Notification.permission:'unsupported';}catch(e){return 'unsupported';}}
 function rcAlertSoundOn(){try{return localStorage.getItem('okapizo:rc-alert-sound')!=='0';}catch(e){return true;}}
@@ -10756,11 +10756,12 @@ let rcPushBusy=false;
 function rcPushReady(){try{return localStorage.getItem('okapizo:rc-push-diag')==='subscribed';}catch(e){return RC.pushDiag==='subscribed';}}
 function rcPushDiagSet(v){RC.pushDiag=v;try{localStorage.setItem('okapizo:rc-push-diag',v);}catch(e){}}
 async function rcPushSubscribe(force){
+  let mine=false;
   try{
     if(rcPushBusy||!RC.user||rcAlertPerm()!=='granted')return false;
     if(!('serviceWorker' in navigator)||!('PushManager' in window))return false;
     const uid=RC.user.id;
-    rcPushBusy=true; /* v262 antes de pedir la clave: sin carreras */
+    rcPushBusy=true;mine=true; /* v262 antes de pedir la clave: sin carreras */
     const key=rcVapidKey(await rcFetchVapidPublicKey());if(!key){rcPushDiagSet('fail:sin clave publica del servidor');return false;}
     /* v260 sin throttle ciego: verificar/guardar la fila en cada
        arranque repara suscripcion rotada o fila podada (410). */
@@ -10782,8 +10783,13 @@ async function rcPushSubscribe(force){
     try{localStorage.setItem('okapizo:rc-push-at:'+uid,String(Date.now()));localStorage.setItem('okapizo:rc-push-endpoint',j.endpoint);}catch(e){}
     rcPushDiagSet('subscribed');
     return true;
-  }catch(e){rcPushDiagSet('fail:'+String((e&&e.message)||e).slice(0,120));return false;}
-  finally{rcPushBusy=false;}
+  }catch(e){rcPushDiagSet('fail:'+String((e&&e.message)||e).slice(0,120));
+    /* v263 reintento solo: si el servidor aun no aceptaba la fila
+       (permisos recien arreglados) o la red fallo, se repara sin
+       que la persona tenga que tocar nada otra vez. */
+    if(mine&&!rcPushReady())setTimeout(()=>{try{rcPushSubscribe(true);}catch(e2){}},20000);
+    return false;}
+  finally{if(mine)rcPushBusy=false;}
 }
 async function rcPushForget(){
   /* Cerrar sesion: borrar mi fila para que este movil no reciba
@@ -10806,7 +10812,11 @@ function rcPushCall(convId,callId,video,kind){
       {body:{type:kind||'call',conversation_id:convId,call_id:callId,video:!!video}}),
       new Promise(res=>setTimeout(()=>res({error:{message:'timeout'}}),4000))])); /* v261 no colgar */
     return invoke().then(r=>{if(r&&r.error&&(kind||'call')==='call')return new Promise(res=>setTimeout(res,2500)).then(invoke);return r;})
-      .then(r=>{try{localStorage.setItem('okapizo:rc-push-call-diag',JSON.stringify({at:Date.now(),kind:kind||'call',err:(r&&r.error&&r.error.message)||'',data:(r&&r.data)||null}).slice(0,300));}catch(e){}return r;})
+      .then(r=>{try{localStorage.setItem('okapizo:rc-push-call-diag',JSON.stringify({at:Date.now(),kind:kind||'call',err:(r&&r.error&&r.error.message)||'',data:(r&&r.data)||null}).slice(0,300));}catch(e){}
+        /* v263 si el otro movil no tiene avisos guardados, decirlo
+           en claro en vez de dejar la llamada en silencio. */
+        try{if((kind||'call')==='call'&&r&&r.data&&r.data.reason==='no_subscriptions'&&rcalert().pushNoSub)toast(rcalert().pushNoSub);}catch(e){}
+        return r;})
       .catch(e=>{try{localStorage.setItem('okapizo:rc-push-call-diag','fail:'+String((e&&e.message)||e).slice(0,160));}catch(e2){}return null;});
   }catch(e){}
 }
