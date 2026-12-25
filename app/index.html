@@ -4813,7 +4813,16 @@ function peopleHTML(){
   if(mode==='cole') h+=schoolHTML();
   return h+'</div>';
 }
+function applyYoPhoto(){
+  if(!peoplePhotoURLs.yo) return;
+  document.querySelectorAll('.home-mivoz').forEach(btn=>{ const ph=btn.querySelector('.ha-photo'); if(ph){ if(ph.src!==peoplePhotoURLs.yo) ph.src=peoplePhotoURLs.yo; } else { const im=document.createElement('img'); im.className='ha-photo'; im.alt=''; im.src=peoplePhotoURLs.yo; const ic=btn.querySelector('.ha-ic'); if(ic) ic.replaceWith(im); else btn.prepend(im); } });
+  const hb=document.querySelector('#mvYoBtn .mvyo');
+  if(hb){ if(hb.tagName==='IMG'){ if(hb.src!==peoplePhotoURLs.yo) hb.src=peoplePhotoURLs.yo; } else { const im=document.createElement('img'); im.className='mvyo'; im.alt=''; im.src=peoplePhotoURLs.yo; hb.replaceWith(im); } }
+  const cap=document.querySelector('#mvYoBtn .mvyo-cap'); if(cap) cap.textContent=ppt().changePhoto;
+  const yb=document.getElementById('mvYoBtn'); if(yb) yb.setAttribute('aria-label',ppt().changePhoto);
+}
 async function refreshPeopleMedia(){
+  applyYoPhoto(); /* v252: foto ya cargada entra en Inicio al volver, sin esperar recarga */
   for(const p of allPeople()){
     try{
       if(!peoplePhotoURLs[p.id]){
@@ -4825,6 +4834,7 @@ async function refreshPeopleMedia(){
               else { const im=document.createElement('img'); im.className='mvyo'; im.alt=''; im.src=peoplePhotoURLs.yo; hb.replaceWith(im); } }
             const cap=document.querySelector('#mvYoBtn .mvyo-cap'); if(cap) cap.textContent=ppt().changePhoto;
             const yb=document.getElementById('mvYoBtn'); if(yb) yb.setAttribute('aria-label',ppt().changePhoto); }
+          if(p.id==='yo') applyYoPhoto();
           document.querySelectorAll('[data-person-initial="'+p.id+'"]').forEach(el=>{
             const img=document.createElement('img'); img.className='pphoto'; img.alt='';
             img.dataset.personImg=p.id; img.src=peoplePhotoURLs[p.id]; el.replaceWith(img);
@@ -18219,6 +18229,16 @@ body .page-inicio .home-phrase .hp-row button{min-height:34px!important;padding:
 @media(max-width:380px){.home-clean-actions .home-mivoz .ha-photo{width:68px;height:68px;flex-basis:68px}}
 .ok-welcome .ok-lock-emergency{position:sticky;top:0;z-index:5;margin:14px 0 6px!important;padding:8px 0;background:#fff}
 .ok-welcome .ok-lock-emergency button{min-height:56px!important;font-size:16px!important}
+</style>
+<style id="ok-v252-foto-protagonista">
+/* v252: foto protagonista visible en Mi voz de Inicio; camarita
+   minima elegante tipo Meta, sin invadir la foto. */
+.home-clean-actions .home-mivoz .ha-photo{width:68px;height:68px;flex:0 0 68px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px #f7c948;margin-bottom:2px}
+@media(max-width:380px){.home-clean-actions .home-mivoz .ha-photo{width:62px;height:62px;flex-basis:62px}}
+.page-mivoz .mvyo-btn{gap:3px;padding:2px}
+.page-mivoz .mvyo-cam{right:1px;top:76px;width:22px;height:22px;background:rgba(255,255,255,.97);color:#33506b;box-shadow:0 0 0 1px rgba(18,58,92,.10),0 2px 6px rgba(18,58,92,.16)}
+.page-mivoz .mvyo-cam svg{width:11.5px;height:11.5px;stroke-width:1.9}
+.page-mivoz .mvyo-cap{font-size:12.5px!important;font-weight:600;color:#5b7186}
 </style>
 </body>
 </html>
