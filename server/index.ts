@@ -182,7 +182,7 @@ async function handleMessage(record: Record<string, unknown>) {
   const { data: msg, error } = await admin.from("messages")
     .select("id,conversation_id,sender_id,body,kind,attachment_name,created_at,deleted_at")
     .eq("id", msgId).maybeSingle();
-  if (error) throw error;
+  if (error) return json({ ok: false, error: "messages_query_failed", code: (error as {code?:string}).code || "" }, 500);
   if (!msg || msg.deleted_at) return json({ ok: true, skipped: true });
   const ageMs = Date.now() - new Date(msg.created_at).getTime();
   if (!(ageMs > -60000 && ageMs < 15 * 60000)) {
@@ -258,7 +258,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
     .is("left_at", null)
     .is("deleted_at", null)
     .maybeSingle();
-  if (mineErr) throw mineErr;
+  if (mineErr) return json({ ok: false, error: "membership_query_failed", code: (mineErr as {code?:string}).code || "" }, 500);
   if (!mine) return json({ error: "not_member" }, 403);
 
   // Anti-duplicado con re-aviso (v260/v262): el que llama reintenta a
@@ -366,7 +366,22 @@ Deno.serve(async (req) => {
         .select("id", { count: "exact", head: true });
       const { data: latest } = await admin.from("push_subscriptions")
         .select("updated_at").order("updated_at", { ascending: false }).limit(1).maybeSingle();
-      return json({ ok: true, subscriptions: count || 0, total_subscriptions: total || 0, latest_updated_at: latest?.updated_at || null });
+      // v274 diag v2: chats activos del que pregunta + sonda por tabla
+      // (solo codigos, sin datos) para ver grants e identidad desajustada.
+      const uid = userData.user.id;
+      const mem = await admin.from("conversation_members")
+        .select("conversation_id", { count: "exact", head: true })
+        .eq("user_id", uid).is("left_at", null).is("deleted_at", null);
+      const probes: Record<string, string> = {};
+      for (const t of ["profiles","conversations","conversation_members","messages","conecta_call_log","push_call_events","push_message_events"]) {
+        const r = await admin.from(t).select("*", { count: "exact", head: true }).limit(1);
+        probes[t] = r.error ? ((r.error as {code?:string}).code || "error") : "ok";
+      }
+      return json({ ok: true, subscriptions: count || 0, total_subscriptions: total || 0,
+        latest_updated_at: latest?.updated_at || null,
+        memberships: mem.error ? null : (mem.count || 0),
+        memberships_code: mem.error ? ((mem.error as {code?:string}).code || "error") : "ok",
+        probes });
     }
     // 2c) Prueba real a mis propios moviles (v265)
     if (body.type === "test_push") {
@@ -387,6 +402,6 @@ Deno.serve(async (req) => {
     return json({ error: "bad_request" }, 400);
   } catch (e) {
     console.error("okapizo-push", String((e as Error)?.message || e).slice(0, 300));
-    return json({ error: "internal" }, 500);
+    return json({ error: "internal", code: (e as {code?:string})?.code || "" }, 500);
   }
 });
