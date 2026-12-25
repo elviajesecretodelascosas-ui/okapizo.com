@@ -11581,10 +11581,11 @@ async function rcCallSend(convId,payload){
   const full=Object.assign({from:RC.user?RC.user.id:'',name:(RC.profile&&RC.profile.display_name)||'OKAPIZO'},payload);
   for(let attempt=0;attempt<2;attempt++){
     try{
-      const ch=await rcCallChan(convId);if(!ch)return false;
+      const ch=await rcCallChan(convId);if(!ch){if(attempt===0){await new Promise(r=>setTimeout(r,800));continue;}return false;} /* v267 */
       const r=await Promise.race([ch.send({type:'broadcast',event:'call',payload:full}),
         new Promise(res=>setTimeout(()=>res('timeout'),2500))]); /* v260 socket zombi no cuelga la oferta */
       if(r==='ok'||r===undefined)return true;
+      if(r==='timeout'||r==='timed out')return false; /* v267 ack lento no desaloja canal */
       /* v251 un envio fallido desaloja el canal y reintenta una vez
          con canal nuevo (oferta/ICE/respuesta son idempotentes). */
       if(RC.callChans&&RC.callChans[convId]&&RC.callChans[convId].ch===ch)delete RC.callChans[convId];
@@ -11614,7 +11615,7 @@ try{setTimeout(rcBootListen,300);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){RC.hiddenAt=Date.now();rcAlertPoll();return;}
   const wasHidden=Date.now()-(RC.hiddenAt||0)>5000;
-  if(wasHidden&&RC.callChans&&!(RC.call&&RC.call.state==='connected')){Object.keys(RC.callChans).forEach(k=>{delete RC.callChans[k];});} /* v261 canal zombi tras TikTok: rejoin real */
+  if(wasHidden&&RC.callChans&&!(RC.call&&['connected','calling','incoming','connecting'].includes(RC.call.state))){Object.keys(RC.callChans).forEach(k=>{delete RC.callChans[k];});} /* v267 no tirar canal en llamada */
   rcAlertPoll(true);rcCallListenAll();if(RC.user)rcPushSubscribe(); /* v260 al volver de TikTok, canales y push vivos ya */
   if(RC.user&&RC.globalStatus!=='SUBSCRIBED')rcGlobalListen(true);
   if(Date.now()-(RC.bootAt||0)>15000){RC.bootAt=Date.now();rcBootListen();}
@@ -11686,6 +11687,7 @@ async function rcCallMedia(video){
   for(let i=0;i<tries.length;i++){
     try{
       const stream=await navigator.mediaDevices.getUserMedia(tries[i]);
+      if(!stream.getAudioTracks().length){stream.getTracks().forEach(t=>t.stop());throw Object.assign(new Error('no-audio'),{name:'NotFoundError'});} /* v267 */
       const gotVideo=stream.getVideoTracks().length>0;
       if(video&&!gotVideo){rcCallState().video=false;rcCallSetStatus(rccall().camOff);}
       return stream;
@@ -11697,7 +11699,7 @@ async function rcCallMedia(video){
       /* Cámara denegada en videollamada: seguir solo con voz en vez
          de rechazar la llamada al aceptar. Solo se rinde si también
          falla el intento de solo audio. */
-      if(e&&e.name==='NotAllowedError'&&i>=tries.length-1)throw e;
+      if(e&&e.name==='NotAllowedError'&&(!tries[i].video||i>=tries.length-1))throw e; /* v267 no repetir permiso denegado */
     }
   }
   throw lastErr||Object.assign(new Error('no-media'),{name:'NotFoundError'});
@@ -11716,8 +11718,7 @@ function rcCallPlayRemote(call){
   if(!ra)return;
   if(call.remoteStream&&ra.srcObject!==call.remoteStream)ra.srcObject=call.remoteStream;
   ra.muted=false;ra.volume=1;
-  const pr=ra.play();if(pr&&pr.catch)pr.catch(()=>{const b=document.getElementById('rcCallHear');if(b)b.hidden=false;});
-  else{const b=document.getElementById('rcCallHear');if(b&&!ra.paused)b.hidden=true;}
+  const pr=ra.play();if(pr&&pr.then)pr.then(()=>{const b=document.getElementById('rcCallHear');if(b)b.hidden=true;}).catch(err=>{if(err&&err.name==='AbortError')return;const b=document.getElementById('rcCallHear');if(b)b.hidden=false;}); /* v267 */
 }
 function rcCallPrimeRemote(call){
   if(!call.remoteStream)call.remoteStream=new MediaStream();
@@ -11725,16 +11726,15 @@ function rcCallPrimeRemote(call){
 }
 function rcCallAudioWatch(call){
   if(call.audioWatch)clearInterval(call.audioWatch);
-  let zeroSince=0,restarted=false;
+  let lastPk=-1,lastPkAt=Date.now(),restarted=false; /* v267 delta paquetes */
   call.audioWatch=setInterval(async()=>{
     if(!call.pc||call.state==='idle'||call.state==='ended'){clearInterval(call.audioWatch);call.audioWatch=null;return;}
     const ra=document.getElementById('rcCallRemoteAudio');
-    if(ra&&ra.paused&&call.remoteStream&&call.remoteStream.getAudioTracks().length)rcCallPlayRemote(call);
+    if(ra&&ra.paused&&ra.srcObject&&ra.srcObject.getAudioTracks().some(t=>t.readyState==='live'))rcCallPlayRemote(call); /* v267 */
     if(call.state!=='connected')return;
-    try{const stats=await call.pc.getStats();let pk=0;stats.forEach(r=>{if(r.type==='inbound-rtp'&&r.kind==='audio')pk+=r.packetsReceived||0;});
-      if(pk>0){zeroSince=0;return;}
-      if(!zeroSince)zeroSince=Date.now();
-      else if(Date.now()-zeroSince>5000&&!restarted){restarted=true;rcCallSetStatus(rccall().connecting);rcCallIceFailed(call);}
+    try{const stats=await call.pc.getStats();let pk=0;stats.forEach(r=>{if(r.type==='inbound-rtp'&&(r.kind||r.mediaType)==='audio')pk+=r.packetsReceived||0;});
+      if(pk!==lastPk){lastPk=pk;lastPkAt=Date.now();restarted=false;return;} /* v267 voz avanzando */
+      if(Date.now()-lastPkAt>7000&&!restarted){restarted=true;lastPkAt=Date.now();rcCallSetStatus(rccall().connecting);rcCallIceFailed(call);}
     }catch(e){}
   },2000); /* v261 conectado sin paquetes de voz no es llamada buena */
 }
@@ -11748,9 +11748,11 @@ function rcCallNewPc(call){
          oferta aun no haya llegado (pendingCallIce). */
       if(call.convId&&call.callId)rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand});}
   };
+  pc.onicecandidateerror=e=>{call.iceErr=(call.iceErr||0)+1;}; /* v267 diagnostico TURN */
   pc.ontrack=e=>{
     if(!call.remoteStream)call.remoteStream=new MediaStream();
-    if(!call.remoteStream.getTracks().includes(e.track))call.remoteStream.addTrack(e.track); /* v261 nunca sustituir: video no desaloja audio */
+    if(!call.remoteStream.getTracks().includes(e.track))call.remoteStream.addTrack(e.track); /* v261 nunca sustituir */
+    const prevEnded=e.track.onended;e.track.onended=ev=>{try{call.remoteStream&&call.remoteStream.removeTrack(e.track);}catch(_){} if(prevEnded)prevEnded(ev);}; /* v267 */
     rcCallPlayRemote(call);
     if(e.track&&e.track.kind==='audio')e.track.onunmute=()=>rcCallPlayRemote(call);
     try{if(navigator.wakeLock&&!call.wakeLock)navigator.wakeLock.request('screen').then(w=>{call.wakeLock=w;}).catch(()=>{});}catch(e){}
@@ -11759,7 +11761,7 @@ function rcCallNewPc(call){
     if(call.video&&e.track&&e.track.kind==='video'){
       const show=()=>{const w=document.getElementById('rcCallWait');if(w)w.hidden=true;};
       const hide=()=>{const w=document.getElementById('rcCallWait');if(w&&call.state!=='idle'&&call.state!=='ended')w.hidden=false;};
-      e.track.onunmute=show;e.track.onmute=hide;e.track.onended=hide;
+      e.track.onunmute=show;e.track.onmute=hide;const _pe=e.track.onended;e.track.onended=ev=>{hide();if(_pe)_pe(ev);}; /* v267 */
       if(!e.track.muted)show();
     }
   };
@@ -11767,7 +11769,7 @@ function rcCallNewPc(call){
     const ct=rccall();
     if(pc.connectionState==='connected'){call.state='connected';call.restarts=0;rcRingStop();rcCallSetStatus(ct.inCall);
       if(call.timer){clearTimeout(call.timer);call.timer=null;}
-      if(call.audioWatch){clearInterval(call.audioWatch);call.audioWatch=null;}call.remoteStream=null;call.peerAccepted=false;
+      if(!call.audioWatch)rcCallAudioWatch(call);rcCallPlayRemote(call); /* v267 NO destruir audio al conectar */
     if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;}
       if(call.discTimer){clearTimeout(call.discTimer);call.discTimer=null;}
       if(!call.video){const p=document.getElementById('rcCallWaitTxt');if(p)p.textContent=ct.inCall;}}
@@ -11788,6 +11790,7 @@ function rcCallNewPc(call){
       call.state='connected';call.restarts=0;rcRingStop();rcCallSetStatus(rccall().inCall);
       if(call.timer){clearTimeout(call.timer);call.timer=null;}
       if(call.discTimer){clearTimeout(call.discTimer);call.discTimer=null;}
+      if(!call.audioWatch)rcCallAudioWatch(call);rcCallPlayRemote(call); /* v267 */
     }
   };
   return pc;
@@ -11814,7 +11817,7 @@ async function rcCallRestartIce(call){
     call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand}));
     if(call.discTimer)clearTimeout(call.discTimer);
     call.discTimer=setTimeout(()=>{
-      if(call.pc===pc&&pc.connectionState!=='connected'&&call.state!=='idle'&&call.state!=='ended'){
+      if(call.pc===pc&&pc.connectionState!=='connected'&&pc.iceConnectionState!=='connected'&&pc.iceConnectionState!=='completed'&&call.state!=='connected'&&call.state!=='idle'&&call.state!=='ended'){
         if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
         rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;
       }},10000); /* v255 */
@@ -11885,7 +11888,7 @@ function rcCallHeartbeat(call){
     ticks++;
     if(call.callId!==cid||call.state==='connected'||call.state==='idle'||call.state==='ended'||ticks>60){
       clearInterval(call.heartbeat);call.heartbeat=null;return;}
-    if(call.role==='caller'&&call.offerPayload&&!(call.pc&&call.pc.remoteDescription)){
+    if(call.role==='caller'&&call.offerPayload&&(!(call.pc&&call.pc.remoteDescription)||(call.offerPayload.restart&&call.pc&&call.pc.signalingState!=='stable'))){ /* v267 reenviar restart */
       rcCallSend(call.convId,call.offerPayload);
     }else if(call.role==='caller'&&call.preOfferPayload&&!call.acked){
       rcCallSend(call.convId,call.preOfferPayload); /* v260 suena mientras se prepara el micro */
@@ -11894,13 +11897,15 @@ function rcCallHeartbeat(call){
     }else if(call.role==='callee'&&call.state==='connecting'){
       rcCallSend(call.convId,{type:'accepting',callId:cid});
     }
-    (call.localIce||[]).forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:cid,candidate:cand}));
+    if(call.localIce&&call.localIce.length)rcCallSend(call.convId,{type:'ice-batch',callId:cid,candidates:call.localIce}); /* v267 lote, no tormenta */
+    if(call.pc&&call.pc.remoteDescription&&call.iceQueue&&call.iceQueue.length)rcCallFlushIce(call);
     if(ticks===16&&call.role==='callee')rcCallSend(call.convId,{type:'restart-request',callId:cid}); /* v258 watchdog receptor */
   },1500);
 }
 async function rcOpenCall(video){
   if(!RC.current||!RC.user)return;
   const ct=rccall();const convId=RC.current;
+  if(RC.call&&['calling','incoming','connecting','connected'].includes(RC.call.state))return; /* v267 doble toque */
   rcCallChan(convId);
   const ov=rcEnsureCallOverlay();
   rcHangupCall(false,true);
@@ -11933,14 +11938,14 @@ async function rcOpenCall(video){
   let stream;
   try{
     stream=await rcCallMedia(video);
-  }catch(e){if(gen===call.gen&&call.callId===callId){rcCallSend(convId,{type:'cancel',callId:callId});rcCallShowErr(rcCallPermErr(e,video),true);}return;}
+  }catch(e){if(gen===call.gen&&call.callId===callId){rcCallSend(convId,{type:'cancel',callId:callId});call.state='ended';call.gen=(call.gen||0)+1;if(call.heartbeat){clearInterval(call.heartbeat);call.heartbeat=null;}if(call.timer){clearTimeout(call.timer);call.timer=null;}rcCallShowErr(rcCallPermErr(e,video),true);}return;} /* v267 */
   /* v251 colgar/rechazar mientras se pedia el microfono no resucita
      la llamada ni deja el microfono abierto. */
-  if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});return;}
+  if(gen!==call.gen||call.callId!==callId||(call.state!=='calling'&&call.state!=='connecting')){stream.getTracks() /* v267 aceptar pre-oferta no aborta */.forEach(tr=>{try{tr.stop();}catch(e){}});return;}
   call.stream=stream;stream.getAudioTracks().forEach(tr=>tr.enabled=call.micOn!==false);stream.getVideoTracks().forEach(tr=>tr.enabled=call.camOn!==false);
   video=call.video;
   if(!cachedOthers.length)await refreshP; /* v255 con contacto conocido no se espera a la red */
-  if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){rcCallResetPc(call);return;}
+  if(gen!==call.gen||call.callId!==callId||(call.state!=='calling'&&call.state!=='connecting')){rcCallResetPc(call);return;}
   const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
   if(others.length>1){rcCallSend(convId,{type:'cancel',callId:callId});rcCallResetPc(call);rcCallShowErr(ct.groupSoon);call.state='ended';return;}
   if(!others.length&&refreshDone) /* v260 red lenta no aborta la llamada */{rcCallSend(convId,{type:'cancel',callId:callId});rcCallResetPc(call);rcCallShowErr(ct.noPeer);call.state='ended';return;}
@@ -11950,9 +11955,9 @@ async function rcOpenCall(video){
   const pc=call.pc||rcCallNewPc(call);
   call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
   try{
-    try{pc.getTransceivers().forEach(t=>{if(t.sender.track||t.receiver.track)t.direction='sendrecv';});}catch(e){}
+    try{pc.getTransceivers().forEach(t=>{if(t.sender.track)t.direction='sendrecv'; /* v267 */});}catch(e){}
     const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-    if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){rcCallResetPc(call);return;}
+    if(gen!==call.gen||call.callId!==callId||(call.state!=='calling'&&call.state!=='connecting')){rcCallResetPc(call);return;}
     const offerPayload={type:'offer',callId:callId,to:call.peerId||'',video:!!video,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}};call.offerPayload=offerPayload;
     call.offerSent=true;
     rcCallSend(convId,offerPayload); /* v260 un fallo no mata la llamada: heartbeat reintenta */
@@ -11960,12 +11965,20 @@ async function rcOpenCall(video){
     if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
     rcCallHeartbeat(call); /* v260 sin tormenta: un solo reenvio */
   }catch(e){if(gen===call.gen&&call.callId===callId){rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';}return;}
-  rcCallSetStatus(call.acked?ct.ringing:ct.calling);
+  rcCallSetStatus(call.peerAccepted?ct.connecting:(call.acked?ct.ringing:ct.calling)); /* v267 */
 }
 async function rcCallAccept(){
   const call=rcCallState();const ct=rccall();const offer=call.pendingOffer;
   if(!offer){ /* v260 acepto durante la pre-oferta: conectar en cuanto llegue la oferta */
-    if(call.state==='incoming'){call.acceptQueued=true;rcRingStop();rcCloseCallNotify(call.callId);rcCallSetStatus(ct.connecting);const w=document.getElementById('rcCallWaitTxt');if(w)w.textContent=ct.connecting;rcCallSend(call.convId,{type:'accepting',callId:call.callId});}
+    if(call.state==='incoming'){call.acceptQueued=true;call.acceptedAt=Date.now();rcRingStop();rcCloseCallNotify(call.callId);
+      if(call.ringVib){clearInterval(call.ringVib);call.ringVib=null;} try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){}
+      if(call.timer)clearTimeout(call.timer);const cidQ=call.callId;
+      call.timer=setTimeout(()=>{if(call.callId===cidQ&&call.acceptQueued){call.acceptQueued=false;rcCallSend(call.convId,{type:'decline',callId:cidQ});rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;}},45000);
+      call.state='connecting';call.role='callee';call.remoteStream=new MediaStream();
+      const ovQ=rcEnsureCallOverlay();ovQ.innerHTML=rcCallOverlayHTML(call.video,call.peerName,false);ovQ.classList.add('open');
+      rcCallBindControls();rcCallPrimeRemote(call);rcCallAudioWatch(call);rcCallSetStatus(ct.connecting);
+      const w=document.getElementById('rcCallWaitTxt');if(w)w.textContent=ct.connecting;
+      rcCallSend(call.convId,{type:'accepting',callId:call.callId});rcCallHeartbeat(call);} /* v267 aceptar pre-oferta con gesto */
     return;}
   if(call.accepting)return;
   if(call.state==='connected'||(call.state==='connecting'&&call.pc))return;
@@ -11977,8 +11990,9 @@ async function rcCallAccept(){
   try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){}
   if(call.timer){clearTimeout(call.timer);call.timer=null;}
   call.state='connecting';call.role='callee';
-  const ov=rcEnsureCallOverlay();
+  const ov=rcEnsureCallOverlay();const oldRa=document.getElementById('rcCallRemoteAudio');
   ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,false);
+  if(oldRa&&oldRa.srcObject){const newRa=document.getElementById('rcCallRemoteAudio');if(newRa)newRa.replaceWith(oldRa);} /* v267 conservar audio cebado */
   ov.classList.add('open');rcCallBindControls();rcCallPrimeRemote(call);rcCallAudioWatch(call);rcCallSetStatus(ct.connecting);
   const wt=document.getElementById('rcCallWaitTxt');if(wt)wt.textContent=ct.connecting;
   rcCallSend(call.convId,{type:'accepting',callId:callId}); /* v255 el que llama deja de reenviar la oferta ya */
@@ -12005,11 +12019,11 @@ async function rcCallAccept(){
   rcCallSyncVideoUI(call);
   rcCallAttachLocal(call.stream,call.video);
   const pc=call.pc||rcCallNewPc(call);
-  call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
   try{
-    await remoteP; /* v255 ya hecho mientras se pedia el microfono */
+    await remoteP; /* v267 reutilizar transceivers de la oferta */
+    call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
     if(gen!==call.gen||call.callId!==callId){rcCallResetPc(call);return;}
-    try{pc.getTransceivers().forEach(t=>{if(t.sender.track||t.receiver.track)t.direction='sendrecv';});}catch(e){}
+    try{pc.getTransceivers().forEach(t=>{if(t.sender.track)t.direction='sendrecv'; /* v267 */});}catch(e){}
     const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
     if(gen!==call.gen||call.callId!==callId){rcCallResetPc(call);return;}
     call.answerPayload={type:'answer',callId:callId,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}};
@@ -12017,6 +12031,8 @@ async function rcCallAccept(){
     call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:callId,candidate:cand}));
     if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;} /* v260 heartbeat reenvia respuesta */
     call.pendingOffer=null;call.accepting=false;rcCallHeartbeat(call);
+    if(call.timer)clearTimeout(call.timer);const cidW=callId;
+    call.timer=setTimeout(()=>{if(call.callId===cidW&&call.state==='connecting'){rcCallSend(call.convId,{type:'hangup',callId:cidW});rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;}},45000); /* v267 watchdog receptor */
   }catch(e){
     if(gen!==call.gen||call.callId!==callId)return;
     call.accepting=false;rcCallResetPc(call);call.state='incoming';call.pendingOffer=offer;
@@ -12045,7 +12061,12 @@ function rcCallBindControls(){
   on('rcCallSpeaker',async e=>{
     call.speaker=!call.speaker;
     e.currentTarget.classList.toggle('on',call.speaker);
-    rcCallPlayRemote(call); /* v261 altavoz rescata autoplay pausado */
+    const ra=document.getElementById('rcCallRemoteAudio');
+    try{if(ra&&ra.setSinkId&&navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){
+      const outs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audiooutput');
+      const pick=call.speaker?outs.find(d=>/speaker|altavoz/i.test(d.label)):outs.find(d=>/earpiece|auricular/i.test(d.label));
+      if(pick)await ra.setSinkId(pick.deviceId);}}catch(err){} /* v267 altavoz real donde se puede */
+    rcCallPlayRemote(call);
   });
 }
 async function rcCallSignal(convId,p){
@@ -12064,10 +12085,11 @@ async function rcCallSignal(convId,p){
       known=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
       if(!known.some(x=>x.id===p.from)&&p.to!==RC.user.id)return;
     }
-    if(p.type==='offer'&&p.restart&&call.callId===p.callId&&call.pc&&(call.state==='connecting'||call.state==='connected')){
+    if(p.type==='offer'&&p.restart&&call.callId===p.callId&&call.pc&&!call.accepting&&(call.state==='connecting'||call.state==='connected')){ /* v267 */
       if(call.peerId&&p.from!==call.peerId)return;
       try{
-        call.localIce=[];call.remoteIceSeen={};call.iceQueue=[];
+        if(call.pc.remoteDescription&&call.pc.remoteDescription.sdp===p.sdp){if(call.answerPayload)rcCallSend(convId,call.answerPayload);return;} /* v267 restart duplicado */
+        call.localIce=[];call.remoteIceSeen={}; /* v267 conservar iceQueue nuevo ufrag */
         await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);
         const ans=await call.pc.createAnswer();await call.pc.setLocalDescription(ans);
         call.answerPayload={type:'answer',callId:call.callId,sdp:{type:call.pc.localDescription.type,sdp:call.pc.localDescription.sdp}};
@@ -12078,8 +12100,10 @@ async function rcCallSignal(convId,p){
       return;
     }
     if(call.callId===p.callId&&(call.state==='incoming'||call.state==='connecting'||call.state==='connected')){
-      if(p.type==='offer'&&call.state==='incoming'&&!call.pendingOffer){call.pendingOffer=p;call.video=!!p.video;rcCallSend(convId,{type:'ringing',callId:p.callId});if(call.acceptQueued){call.acceptQueued=false;rcCallAccept();}return;}
-      rcCallSend(convId,{type:'ringing',callId:p.callId});return;}
+      if(p.type==='offer'&&(call.state==='incoming'||(call.state==='connecting'&&call.acceptQueued&&!call.pc))&&!call.pendingOffer){call.pendingOffer=p;call.video=!!p.video;if(call.acceptQueued){call.acceptQueued=false;rcCallAccept();}else rcCallSend(convId,{type:'ringing',callId:p.callId});return;} /* v267 */
+      if(call.role==='callee'&&call.answerPayload){rcCallSend(convId,call.answerPayload);if(call.localIce.length)rcCallSend(convId,{type:'ice-batch',callId:p.callId,candidates:call.localIce});return;} /* v267 duplicada: respuesta, no ringing */
+      return;}
+    if(call.callId===p.callId&&call.state==='ended'){rcCallSend(convId,{type:'hangup',callId:p.callId});return;} /* v267 no resucitar */
     /* v251 glare: los dos llaman a la vez. Gana el id menor; el otro
        abandona su salida y acepta la entrante (antes: busy en ambos). */
     if(call.state==='calling'&&call.convId===convId&&(!call.peerId||call.peerId===p.from)){
@@ -12089,7 +12113,7 @@ async function rcCallSignal(convId,p){
     rcCallSend(convId,{type:'ringing',callId:p.callId});
     call.gen=(call.gen||0)+1;
     call.convId=convId;call.callId=p.callId;call.peerId=p.from;call.peerName=p.name||rcCallTitle();
-    call.video=!!p.video;call.role='callee';call.state='incoming';call.pendingOffer=(p.type==='offer'?p:null);call.acceptQueued=false;call.iceQueue=(RC.pendingCallIce&&RC.pendingCallIce[p.callId])||[];if(RC.pendingCallIce)delete RC.pendingCallIce[p.callId];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.accepting=false;call.answerPayload=null;
+    call.video=!!p.video;call.role='callee';call.state='incoming';call.pendingOffer=(p.type==='offer'?p:null);call.acceptQueued=false;call.iceQueue=(RC.pendingCallIce&&RC.pendingCallIce[p.callId])||[];if(RC.pendingCallIce)delete RC.pendingCallIce[p.callId];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.accepting=false;call.answerPayload=null;call.micOn=true;call.camOn=true;call.speaker=false;call.acked=false;call.peerAccepted=false;call.remoteStream=new MediaStream();call.offerPayload=null;call.preOfferPayload=null;call.acceptedAt=0;call.lastAlertAt=0; /* v267 estado limpio */
     const ov=rcEnsureCallOverlay();
     ov.setAttribute('aria-label',call.video?ct.videoTitle:ct.callTitle);
     ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,true);
@@ -12102,6 +12126,7 @@ async function rcCallSignal(convId,p){
     call.timer=setTimeout(()=>{if(call.state==='incoming'){rcMailboxLocalAdd(call.convId,call.callId,call.video,call.peerName);rcHangupCall(true,true);}},60000);
     return;
   }
+  if(p.type==='ice-batch'&&Array.isArray(p.candidates)){for(const cand of p.candidates)rcCallSignal(convId,Object.assign({},p,{type:'ice',candidate:cand,candidates:null}));return;} /* v267 */
   if(p.type==='ice'&&p.candidate&&(!call.callId||p.callId!==call.callId)){
     /* v258 ICE que llega antes de registrar la oferta: guardarlo,
        no tirarlo (la verificacion de miembros abria esa ventana). */
@@ -12111,11 +12136,12 @@ async function rcCallSignal(convId,p){
   if(!call.callId||p.callId!==call.callId)return;
   if(call.peerId&&p.from!==call.peerId)return;
   if(p.type==='accepting'){call.acked=true;call.peerAccepted=true; /* v258 no parar reenvios: aun no hay respuesta ni ICE conectado */
-    if(call.state==='calling'){call.state='connecting';rcCallSetStatus(ct.connecting);const wt2=document.getElementById('rcCallWaitTxt');if(wt2)wt2.textContent=ct.connecting;
+    if(call.state==='calling'&&call.offerPayload){call.state='connecting';rcCallSetStatus(ct.connecting); /* v267 sin oferta aun no conectar */const wt2=document.getElementById('rcCallWaitTxt');if(wt2)wt2.textContent=ct.connecting;
       if(call.timer)clearTimeout(call.timer);const cidA=call.callId;
       call.timer=setTimeout(()=>{if(call.state==='connecting'&&call.callId===cidA){rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';}},30000);}}
-  else if(p.type==='ringing'){call.acked=true; /* v258 sonar no es conectar: seguir reenviando oferta+ICE */
-    if(call.state==='calling'){rcCallSetStatus(ct.ringing);
+  else if(p.type==='ringing'){const wasAcked=call.acked;call.acked=true; /* v267 */
+    if(call.state==='connecting'&&call.pc&&!call.pc.remoteDescription&&!call.peerAccepted){call.state='calling';}
+    if(call.state==='calling'&&!wasAcked){rcCallSetStatus(ct.ringing);
       if(call.timer)clearTimeout(call.timer);
       const cid=call.callId;
       call.timer=setTimeout(()=>{if(call.state==='calling'&&call.callId===cid){rcCallSend(convId,{type:'cancel',callId:cid});rcCallResetPc(call);rcCallShowErr(ct.noAnswer);call.state='ended';}},60000);}}
@@ -12125,12 +12151,12 @@ async function rcCallSignal(convId,p){
     else{try{await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);rcCallSend(convId,{type:'answer-ack',callId:call.callId});
       if(call.discTimer)clearTimeout(call.discTimer);
       const pcAtAnswer=call.pc,cidAtAnswer=call.callId;
-      call.discTimer=setTimeout(()=>{if(call.callId===cidAtAnswer&&call.pc===pcAtAnswer&&pcAtAnswer.connectionState!=='connected'&&call.state!=='idle'&&call.state!=='ended')rcCallIceFailed(call);},9000); /* v255 si ICE se atasca, reinicia a los 9 s y no a los 30 */call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:call.callId,candidate:cand}));if(call.state!=='connected')call.state='connecting';rcCallSetStatus(call.state==='connected'?ct.inCall:ct.connecting);}catch(e){}}
+      call.discTimer=setTimeout(()=>{if(call.callId===cidAtAnswer&&call.pc===pcAtAnswer&&pcAtAnswer.connectionState!=='connected'&&pcAtAnswer.iceConnectionState!=='connected'&&pcAtAnswer.iceConnectionState!=='completed'&&call.state!=='connected'&&call.state!=='idle'&&call.state!=='ended')rcCallIceFailed(call);},9000); /* v255 si ICE se atasca, reinicia a los 9 s y no a los 30 */call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:call.callId,candidate:cand}));if(call.state!=='connected')call.state='connecting';rcCallSetStatus(call.state==='connected'?ct.inCall:ct.connecting);}catch(e){}}
   }else if(p.type==='answer-ack'){
     /* v258 answer-ack solo dice "aplique tu SDP", no "conecte":
        seguir reenviando respuesta+ICE hasta ICE conectado. */
   }else if(p.type==='restart-request'){
-    if(call.role==='caller'&&(call.state==='connecting'||call.state==='connected')&&(call.restarts||0)<3)rcCallRestartIce(call);
+    if(call.role==='caller'&&call.offerPayload&&(call.state==='calling'||call.state==='connecting'||call.state==='connected')&&(call.restarts||0)<3)rcCallRestartIce(call); /* v267 */
   }else if(p.type==='ice'&&p.candidate){
     const key=(p.candidate.candidate||JSON.stringify(p.candidate))+'|'+(p.candidate.usernameFragment||'')+'|'+(p.candidate.sdpMid||'');
     if(call.remoteIceSeen[key])return;
@@ -12177,6 +12203,13 @@ function rcHangupCall(backToChat,silent){
     if(call.pc){try{call.pc.close();}catch(e){}call.pc=null;}
     if(call.stream){call.stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});call.stream=null;}
     if(call.wakeLock){try{call.wakeLock.release();}catch(e){}call.wakeLock=null;}
+    if(call.heartbeat){clearInterval(call.heartbeat);call.heartbeat=null;}
+    if(call.audioWatch){clearInterval(call.audioWatch);call.audioWatch=null;}
+    const _ra=document.getElementById('rcCallRemoteAudio'),_rv=document.getElementById('rcCallRemote');
+    if(_ra){try{_ra.pause();}catch(e){}_ra.srcObject=null;}
+    if(_rv){try{_rv.pause();}catch(e){}_rv.srcObject=null;}
+    if(call.callId&&RC.pendingCallIce)delete RC.pendingCallIce[call.callId];
+    call.remoteStream=null;call.peerAccepted=false;call.preOfferPayload=null;call.acceptQueued=false;call.acceptedAt=0; /* v267 limpieza al colgar */
     call.state='idle';call.pendingOffer=null;call.iceQueue=[];call.callId=null;call.convId=null;call.peerId=null;call.peerName='';call.role=null;
     call.accepting=false;call.answerPayload=null;call.offerPayload=null;call.offerSent=false;call.answerSent=false;call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.acked=false;call.micOn=true;call.camOn=true;call.speaker=false;call.video=false;
   }
