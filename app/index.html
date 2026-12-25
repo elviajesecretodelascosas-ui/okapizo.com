@@ -4729,7 +4729,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=263',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=264',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4892,7 +4892,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=263',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=264',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4920,7 +4920,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=263',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=264',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -10787,7 +10787,7 @@ async function rcPushSubscribe(force){
     /* v263 reintento solo: si el servidor aun no aceptaba la fila
        (permisos recien arreglados) o la red fallo, se repara sin
        que la persona tenga que tocar nada otra vez. */
-    if(mine&&!rcPushReady())setTimeout(()=>{try{rcPushSubscribe(true);}catch(e2){}},20000);
+    if(mine&&!rcPushReady())[5000,20000,60000].forEach(ms=>setTimeout(()=>{try{if(!rcPushReady())rcPushSubscribe(true);}catch(e2){}},ms)); /* v264 reintentos hasta que el servidor acepte la fila */
     return false;}
   finally{if(mine)rcPushBusy=false;}
 }
