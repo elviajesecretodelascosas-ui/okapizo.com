@@ -5,6 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OKAPIZO Familia TEA — App gratuita para comunicar, calmar y acompañar</title>
 <meta name="description" content="OKAPIZO: app gratuita, libros y productos sensoriales para niños, jóvenes y adultos neurodivergentes y sus familias. SOS, Mi voz y Calma en 5 idiomas.">
+<!-- SEO-GOOGLE -->
+<link rel="canonical" href="https://okapizo.com/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Maikel Duran">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OKAPIZO">
+<meta property="og:title" content="OKAPIZO Familia TEA — App gratuita para comunicar, calmar y acompañar">
+<meta property="og:description" content="OKAPIZO: app gratuita, libros y productos sensoriales para niños, jóvenes y adultos neurodivergentes y sus familias. SOS, Mi voz y Calma en 5 idiomas.">
+<meta property="og:url" content="https://okapizo.com/">
+<meta property="og:image" content="https://okapizo.com/app/okapizo-avatar-superheroe.webp">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OKAPIZO Familia TEA — App gratuita para comunicar, calmar y acompañar">
+<meta name="twitter:description" content="OKAPIZO: app gratuita, libros y productos sensoriales para niños, jóvenes y adultos neurodivergentes y sus familias. SOS, Mi voz y Calma en 5 idiomas.">
+<meta name="twitter:image" content="https://okapizo.com/app/okapizo-avatar-superheroe.webp">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://okapizo.com/#organization",
+   "name": "OKAPIZO",
+   "url": "https://okapizo.com/",
+   "logo": "https://okapizo.com/app/okapizo-avatar-superheroe.webp",
+   "email": "okapizoss@gmail.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Maikel Duran"
+   },
+   "sameAs": [
+    "https://www.instagram.com/okapizo.oficial/",
+    "https://www.tiktok.com/@okapi.oficial",
+    "https://www.youtube.com/@okapizo",
+    "https://es.pinterest.com/okapizo/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://okapizo.com/#website",
+   "url": "https://okapizo.com/",
+   "name": "OKAPIZO",
+   "inLanguage": [
+    "es",
+    "en",
+    "pt",
+    "fr",
+    "it"
+   ],
+   "publisher": {
+    "@id": "https://okapizo.com/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "OKAPIZO Familia TEA",
+   "url": "https://okapizo.com/app/",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Web",
+   "inLanguage": [
+    "es",
+    "en",
+    "pt",
+    "fr",
+    "it"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@id": "https://okapizo.com/#organization"
+   }
+  }
+ ]
+}</script>
+<!-- /SEO-GOOGLE -->
 <link rel="icon" href="app/okapizo-avatar-superheroe.webp?v=app">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -567,10 +644,10 @@ setLang(['es','en','pt','fr','it'].includes(q)?q:(saved||'es'));
    Estructura: AUDIO_SAMPLES[titulo][idioma][voz] = "ruta/al/archivo.mp3"
    Mientras sea null, la tarjeta muestra honestamente «muestra en preparación». */
 const AUDIO_SAMPLES={
- "cazador-de-trampas":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
- "mi-voz-crece-conmigo":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
- "diferente-adulto-y-unico":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
- "ciudad-de-las-muchas-puertas":{es:{mujer:null,hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}}
+ "cazador-de-trampas":{es:{mujer:"audiolibros-muestras/cazador-de-trampas-muestra.mp3",hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
+ "mi-voz-crece-conmigo":{es:{mujer:"audiolibros-muestras/mi-voz-crece-conmigo-muestra.mp3",hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
+ "diferente-adulto-y-unico":{es:{mujer:"audiolibros-muestras/diferente-adulto-y-unico-muestra.mp3",hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}},
+ "ciudad-de-las-muchas-puertas":{es:{mujer:"audiolibros-muestras/ciudad-de-las-muchas-puertas-muestra.mp3",hombre:null,nina:null,nino:null},en:{mujer:null,hombre:null,nina:null,nino:null},pt:{mujer:null,hombre:null,nina:null,nino:null},fr:{mujer:null,hombre:null,nina:null,nino:null},it:{mujer:null,hombre:null,nina:null,nino:null}}
 };
 const AB_TXT={
  es:{prep:"🎧 Muestra en preparación",soon:"💛 Esta muestra está en preparación, con calma y con amor. Muy pronto la escucharás aquí.",playing:"▶ Escuchando la muestra…",paused:"⏸ Muestra en pausa"},
