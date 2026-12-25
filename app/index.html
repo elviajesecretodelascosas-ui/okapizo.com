@@ -9042,6 +9042,53 @@ function guideSay(text,withMenu){
   if(withMenu)guideChoices();
   return humanSay(text);
 }
+
+/* ===== v274 Mi amigo: respuestas locales primero =====
+   Nombre, TEA/autismo, SOS, Calma y Mi voz se responden en el movil,
+   sin buscar en internet y sin activar nada. La red queda para temas
+   no centrales. Sin saludo repetido: respuesta directa y fluida. */
+const CORE_T={
+ es:{name:'Me llamo OKAPIZO 🦸 Soy tu okapi guardián y tu amigo. Estoy aquí contigo: cuéntame, ¿cómo estás o qué necesitas?',
+  tea:'El TEA es el trastorno del espectro autista: una forma diferente de sentir, comunicarse y relacionarse con el mundo. Cada persona autista es única, y diferente no es menos: diferente es único 💛',
+  sos:'SOS es el botón de ayuda urgente de OKAPIZO: sirve para pedir ayuda paso a paso cuando hay una crisis o mucho agobio. No lo he activado; solo te lo explico. Si lo necesitas, tócalo tú en Inicio 💛',
+  calma:'Calma es el rincón tranquilo de OKAPIZO: respiración, sonidos suaves y pasos cortos para bajar el ruido de dentro y de fuera. No lo he abierto; solo te lo explico 💛',
+  mivoz:'Mi voz es tu voz en OKAPIZO: pictogramas grandes que hablan al tocarlos, con voz de mujer, hombre, niña o niño, para decir lo que necesitas sin escribir 💛'},
+ en:{name:'My name is OKAPIZO 🦸 I am your okapi guardian and your friend. I am here with you: tell me, how are you or what do you need?',
+  tea:'ASD is autism spectrum disorder: a different way of sensing, communicating and relating to the world. Every autistic person is unique, and different is not less: different is unique 💛',
+  sos:'SOS is the urgent-help button in OKAPIZO: step-by-step help when there is a crisis or too much overwhelm. I have not activated it; I am only explaining it. If you need it, tap it on Home 💛',
+  calma:'Calm is the quiet corner of OKAPIZO: breathing, soft sounds and short steps to lower the noise inside and outside. I have not opened it; I am only explaining it 💛',
+  mivoz:'My voice is your voice in OKAPIZO: big pictures that speak when you tap them, in a woman, man, girl or boy voice, so you can say what you need without writing 💛'},
+ pt:{name:'Chamo-me OKAPIZO 🦸 Sou o teu okapi guardião e o teu amigo. Estou aqui contigo: conta-me, como estás ou o que precisas?',
+  tea:'O TEA é a perturbação do espetro do autismo: uma forma diferente de sentir, comunicar e relacionar-se com o mundo. Cada pessoa autista é única, e diferente não é menos: diferente é único 💛',
+  sos:'SOS é o botão de ajuda urgente do OKAPIZO: ajuda passo a passo numa crise ou quando há demasiado. Não o ativei; só estou a explicar. Se precisares, toca nele no Início 💛',
+  calma:'Calma é o cantinho tranquilo do OKAPIZO: respiração, sons suaves e passos curtos para baixar o ruído de dentro e de fora. Não o abri; só estou a explicar 💛',
+  mivoz:'A minha voz é a tua voz no OKAPIZO: pictogramas grandes que falam ao tocar, com voz de mulher, homem, menina ou menino, para dizeres o que precisas sem escrever 💛'},
+ fr:{name:'Je m’appelle OKAPIZO 🦸 Je suis ton okapi gardien et ton ami. Je suis là avec toi : dis-moi, comment vas-tu ou de quoi as-tu besoin ?',
+  tea:'Le TSA est le trouble du spectre de l’autisme : une façon différente de ressentir, de communiquer et d’être au monde. Chaque personne autiste est unique, et différent n’est pas moins : différent est unique 💛',
+  sos:'SOS est le bouton d’aide urgente d’OKAPIZO : une aide pas à pas en cas de crise ou de trop-plein. Je ne l’ai pas activé ; je te l’explique seulement. Si tu en as besoin, touche-le sur l’Accueil 💛',
+  calma:'Calme est le coin tranquille d’OKAPIZO : respiration, sons doux et petits pas pour baisser le bruit dedans et dehors. Je ne l’ai pas ouvert ; je te l’explique seulement 💛',
+  mivoz:'Ma voix est ta voix dans OKAPIZO : de grands pictogrammes qui parlent quand on les touche, avec une voix de femme, d’homme, de fille ou de garçon, pour dire ce qu’il te faut sans écrire 💛'},
+ it:{name:'Mi chiamo OKAPIZO 🦸 Sono il tuo okapi guardiano e il tuo amico. Sono qui con te: raccontami, come stai o di cosa hai bisogno?',
+  tea:'Il TEA è il disturbo dello spettro autistico: un modo diverso di sentire, comunicare e stare nel mondo. Ogni persona autistica è unica, e diverso non è meno: diverso è unico 💛',
+  sos:'SOS è il pulsante di aiuto urgente di OKAPIZO: aiuto passo dopo passo in una crisi o quando è troppo. Non l’ho attivato; te lo spiego soltanto. Se ti serve, toccalo in Home 💛',
+  calma:'Calma è l’angolo tranquillo di OKAPIZO: respirazione, suoni morbidi e passi brevi per abbassare il rumore dentro e fuori. Non l’ho aperto; te lo spiego soltanto 💛',
+  mivoz:'La mia voce è la tua voce in OKAPIZO: grandi pittogrammi che parlano al tocco, con voce di donna, uomo, bambina o bambino, per dire ciò che ti serve senza scrivere 💛'}
+};
+function coreAnswerCommand(raw){
+  const txt=normTxt(raw).replace(/\s+/g,' ').trim(); if(!txt)return false;
+  if(/\b(crisis|crise|crisi|panico|panic|panique|meltdown|socorro|auxilio|salvame)\b|no puedo mas|no aguanto/.test(txt))return false;
+  const q=CORE_T[L()]||CORE_T.es;
+  const ask=/\b(que es|que significa|para que sirve|explicame|dime que es|what is|what does|explain|o que e|o que significa|para que serve|qu est ce que|que signifie|a quoi sert|che cos e|cosa e|cosa significa|a cosa serve)\b/.test(txt);
+  if(/\b(como me llamo|cual es mi nombre|what is my name|como me chamo|comment je m appelle|come mi chiamo)\b/.test(txt))return false;
+  if(!/\bcomo se llama (esto|eso|esta|ese)\b/.test(txt)&&/\b(como te llamas|como se llama|como te llaman|cual es tu nombre|dime tu nombre|tu nombre|quien eres|quien es okapizo|presentate|what are you called|como se chama|comment tu t appelles|come si chiama|what is your name|your name|who are you|como te chamas|qual e o teu nome|quem es tu|comment t appelles tu|quel est ton nom|qui es tu|come ti chiami|qual e il tuo nome|chi sei)\b/.test(txt))return humanSay(q.name);
+  if(/\b(diagnostico|tiene autismo|tengo autismo|es autismo|is it autism|diagnosis|diagnostic|diagnosi)\b/.test(txt)&&!ask)return false;
+  if((ask||/\b(frase sencilla|frase simple|en una frase|simple sentence|one sentence|frase simples|phrase simple|frase semplice)\b/.test(txt))&&/\b(tea|tsa|autismo|autista|autism|autistic|autisme|autiste|autistico)\b/.test(txt))return humanSay(q.tea);
+  if(ask&&/\bsos\b/.test(txt))return humanSay(q.sos);
+  if(ask&&/\b(calma|calm|calme)\b/.test(txt))return humanSay(q.calma);
+  if(ask&&/\b(mi voz|my voice|a minha voz|minha voz|ma voix|la mia voce|mia voce)\b/.test(txt))return humanSay(q.mivoz);
+  return false;
+}
+
 function guideCommand(raw){
   const txt=normTxt(raw).replace(/\s+/g,' ').trim();
   if(!txt||/\b(crisis|crise|crisi|panico|panic|socorro|auxilio|salvame)\b/.test(txt))return false;
@@ -9232,6 +9279,7 @@ function runCommand(raw){
   if(!customCmdRunning){ const cc=matchCustomCmd(raw); if(cc){ runCustomCmd(cc); return; } }
   if(humanFollowUp(raw))return;
   if(convFollowUp(raw))return;
+  if(coreAnswerCommand(raw))return;
   if(greetingCommand(raw))return;
   if(guideCommand(raw))return;
   if(humanChatCommand(raw))return;
@@ -10801,6 +10849,11 @@ async function rcLoad(keepErr){
   }catch(e){if(seq===RC.loadSeq)RC.err=rcErrText(e);}
   if(seq!==RC.loadSeq)return;
   RC.busy=false;RC.loaded=true;RC.entering=false;rcRender();rcSignAvatars();rcCallListenAll();rcGlobalListen();
+  try{ if(RC.user&&RC.convs&&RC.convs.length>=1&&typeof rcPushSubscribe==='function'){
+    const lastUid=localStorage.getItem('okapizo:rc-push-uid')||'';
+    const lastAt=+(localStorage.getItem('okapizo:rc-push-at:'+RC.user.id)||0);
+    if(lastUid!==RC.user.id||!rcPushReady()||Date.now()-lastAt>600000)rcPushSubscribe(true);
+  } }catch(e){} /* v274 fila atada a la identidad miembro actual */
 }
 
 /* ===== v257 avisos Conecta tipo WhatsApp: sonido + vibracion + notificacion =====
@@ -10934,7 +10987,7 @@ async function rcFetchVapidPublicKey(){
   try{
     const c=await rcClient();
     const r=await Promise.race([c.functions.invoke('okapizo-push',{body:{type:'vapid_public_key'}}),
-      new Promise(res=>setTimeout(()=>res({error:{message:'timeout'}}),6000))]);
+      new Promise(res=>setTimeout(()=>res({error:{message:'timeout'}}),15000))]); /* v274 funcion fria >20s: no cortar a 6s */
     const pub=r&&r.data&&r.data.vapid_public_key;
     if(pub&&rcVapidKey(pub)){try{localStorage.setItem('okapizo:rc-vapid-public',pub);}catch(e){}return pub;}
   }catch(e){}
@@ -10969,8 +11022,9 @@ async function rcPushSubscribe(force){
       {onConflict:'endpoint'});
     if(r.error)throw r.error;
     /* v265 no fiarse del upsert: el servidor confirma la fila */
-    const dg=await Promise.race([c.functions.invoke('okapizo-push',{body:{type:'push_diag'}}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('diag_timeout')),8000))]);
+    const dg=await Promise.race([c.functions.invoke('okapizo-push',{body:{type:'push_diag'}}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('diag_timeout')),15000))]);
     if(!dg||dg.error||!dg.data||!(dg.data.subscriptions>=1))throw new Error('push_diag_sin_fila');
+    try{localStorage.setItem('okapizo:rc-push-memberships:'+uid,String(dg.data.memberships==null?'?':dg.data.memberships));localStorage.setItem('okapizo:rc-push-uid',uid);}catch(e){} /* v274 identidad vs chats */
     try{localStorage.setItem('okapizo:rc-push-at:'+uid,String(Date.now()));localStorage.setItem('okapizo:rc-push-endpoint',j.endpoint);}catch(e){}
     rcPushDiagSet('subscribed');
     return true;
@@ -11001,7 +11055,7 @@ function rcPushCall(convId,callId,video,kind){
     if(!convId||!callId||!RC.user)return;
     const invoke=()=>rcClient().then(c=>Promise.race([c.functions.invoke('okapizo-push',
       {body:{type:kind||'call',conversation_id:convId,call_id:callId,video:!!video}}),
-      new Promise(res=>setTimeout(()=>res({error:{message:'timeout'}}),4000))])); /* v261 no colgar */
+      new Promise(res=>setTimeout(()=>res({error:{message:'timeout'}}),10000))])); /* v274 aviso llamada: 10s, fire-and-forget */
     return invoke().then(r=>{if(r&&r.error&&(kind||'call')==='call')return new Promise(res=>setTimeout(res,2500)).then(invoke);return r;})
       .then(r=>{try{localStorage.setItem('okapizo:rc-push-call-diag',JSON.stringify({at:Date.now(),kind:kind||'call',err:(r&&r.error&&r.error.message)||'',data:(r&&r.data)||null}).slice(0,300));}catch(e){}
         /* v263 si el otro movil no tiene avisos guardados, decirlo
