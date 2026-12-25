@@ -4351,6 +4351,7 @@ let clipGapTimer=null;
 let clipCtx=null; const clipGraph=new WeakMap();
 function clipGainFor(src){
   src=src||'';
+  if(/-guia-|-calma-0|-familia\.mp3|-no\.mp3/.test(src)) return 1.0; /* v238 emergencia sin ganancia */
   if(/audiolibro-(nina|nino)-/.test(src)) return 1.0; /* v228: voces nuevas ya a nivel, sin ganancia extra */
   if(/\/nina-/.test(src)) return 1.45; /* v237 suave: antes 2.3 aplastaba y sonaba duro */
   if(/\/nino-/.test(src)) return 1.55; /* v237 suave: antes 2.5 */
@@ -4382,7 +4383,7 @@ function applyClipGain(a,src){
       const node=clipCtx.createMediaElementSource(a);
       const gain=clipCtx.createGain();
       const comp=clipCtx.createDynamicsCompressor();
-      comp.threshold.value=-6; comp.knee.value=12; comp.ratio.value=12;
+      comp.threshold.value=-14; comp.knee.value=24; comp.ratio.value=3; /* v238 suave, no aplasta */
       comp.attack.value=0.003; comp.release.value=0.18;
       node.connect(gain); gain.connect(comp); comp.connect(clipCtx.destination);
       g={gain:gain}; clipGraph.set(a,g);
@@ -4438,9 +4439,9 @@ function playClipQueue(){
   const item = clipQueue.shift();
   const av = document.querySelector('.avatar');
   if(clipQueue.length) preloadClip(clipQueue[0].src);
-  const a = preloadClip(item.src)||new Audio(item.src); clipAudio = a;
+  const a = item.direct?new Audio(item.src):(preloadClip(item.src)||new Audio(item.src)); clipAudio = a;
   try{ a.currentTime=0; }catch(e){}
-  try{ a.playbackRate=item.rate||(/^audio\/(fr|en)\//.test(item.src)?0.93:1); a.preservesPitch=true; }catch(e){} /* v237 FR/EN mas lentos, tono intacto */
+  try{ a.playbackRate=item.rate||(/^audio\/es\/.*-guia-/.test(item.src)?0.86:(/^audio\/(fr|en)\//.test(item.src)?0.93:1)); /* v238 ES guia lenta amorosa */ a.preservesPitch=true; }catch(e){} /* v237 FR/EN mas lentos, tono intacto */
   let done=false, watchdog=null;
   const next=(failed)=>{
     if(done) return;
@@ -4485,12 +4486,13 @@ function playClipQueue(){
     }
     next(true);
   };
-  boostClipVolume(a,item.src).then(startPlay,startPlay);
+  if(item.direct){ try{a.volume=1;}catch(e){} startPlay(); } else boostClipVolume(a,item.src).then(startPlay,startPlay);
 }
 function speakClip(cat, idx, text){
   if(!speechAllowed()){ stopAudio(); return; }
   stopAudio();
-  clipQueue = [{src:clipPath(cat,idx), text:text||''}];
+  /* v238: directo y fresco, sin WebAudio ni 404 precargado */
+  clipQueue = [{src:clipPath(cat,idx)+'?v=238', text:text||'', direct:true}];
   playClipQueue();
 }
 function speakClips(list){
@@ -4505,7 +4507,10 @@ function speakClips(list){
 function guideVoice(){ const v=okapizoVoice(); return (v==='padre'||v==='nino')?'padre':'madre'; }
 function playGuideClip(src,onDone,onError){
   allowExplicitSpeech(180000); stopAudio();
-  clipQueue=[{src:src,text:'',onDone:onDone,onError:onError}];
+  /* v238 emergencia: elemento fresco y directo, sin WebAudio ni
+     precarga. Un contexto suspendido o un 404 precargado dejaban
+     SOS/Mi voz/Calma mudos. ?v238 evita servir el 404 de caché. */
+  clipQueue=[{src:src+'?v=238',text:'',direct:true,onDone:onDone,onError:onError}];
   playClipQueue();
 }
 
