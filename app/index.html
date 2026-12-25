@@ -4729,7 +4729,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=259',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=260',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4892,7 +4892,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=259',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=260',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4920,7 +4920,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=259',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=260',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -10630,11 +10630,11 @@ const RC_ALERT_T={
  pt:{title:'Avisos e sons',on:'Ativos: mensagens e chamadas tocam e avisam',off:'Toca para ativar avisos de mensagens e chamadas',denied:'Bloqueados no telemóvel: permite nas definições do navegador para o OKAPIZO',bannerT:'Ativa os avisos do Conecta',bannerB:'Para ouvires mensagens, chamadas e videochamadas mesmo noutro ecrã.',msg:'Mensagem nova',photo:'📷 Foto',video:'🎥 Vídeo',audio:'🎤 Nota de voz',file:'📎 Ficheiro',sticker:'Autocolante',call:'Está a ligar-te no OKAPIZO Conecta',vcall:'Chamada de vídeo no OKAPIZO Conecta',test:'É assim que uma mensagem vai soar 💛'},
  fr:{title:'Alertes et sons',on:'Activés : messages et appels sonnent et préviennent',off:'Touche pour activer les alertes messages et appels',denied:'Bloqués sur le téléphone : autorise-les dans les réglages du navigateur pour OKAPIZO',bannerT:'Active les alertes Conecta',bannerB:'Pour entendre messages, appels et visios même sur un autre écran.',msg:'Nouveau message',photo:'📷 Photo',video:'🎥 Vidéo',audio:'🎤 Note vocale',file:'📎 Fichier',sticker:'Sticker',call:'T’appelle sur OKAPIZO Conecta',vcall:'Appel vidéo sur OKAPIZO Conecta',test:'Voici le son d’un message 💛'},
  it:{title:'Avvisi e suoni',on:'Attivi: messaggi e chiamate suonano e avvisano',off:'Tocca per attivare avvisi di messaggi e chiamate',denied:'Bloccati sul telefono: consentili nelle impostazioni del browser per OKAPIZO',bannerT:'Attiva gli avvisi Conecta',bannerB:'Per sentire messaggi, chiamate e videochiamate anche in un’altra schermata.',msg:'Nuovo messaggio',photo:'📷 Foto',video:'🎥 Video',audio:'🎤 Nota vocale',file:'📎 File',sticker:'Adesivo',call:'Ti chiama su OKAPIZO Conecta',vcall:'Videochiamata su OKAPIZO Conecta',test:'Ecco come suonerà un messaggio 💛'}};
-Object.assign(RC_ALERT_T.es,{testTitle:'OKAPIZO Conecta',testBody:'Así te avisará un mensaje nuevo 💛',testFail:'El móvil no dejó mostrar el aviso. Revisa Ajustes > Notificaciones > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados en este móvil. Actívalos en Ajustes > Notificaciones para OKAPIZO o Chrome.',recent:'Te avisamos también de mensajes recientes sin leer.'});
-Object.assign(RC_ALERT_T.en,{testTitle:'OKAPIZO Conecta',testBody:'This is how a new message will alert you 💛',testFail:'This phone did not allow the alert. Check Settings > Notifications > OKAPIZO/Chrome.',deniedToast:'Alerts are blocked on this phone. Allow them in Settings > Notifications for OKAPIZO or Chrome.',recent:'We will also alert you about recent unread messages.'});
-Object.assign(RC_ALERT_T.pt,{testTitle:'OKAPIZO Conecta',testBody:'É assim que uma mensagem nova te vai avisar 💛',testFail:'O telemóvel não deixou mostrar o aviso. Vê Definições > Notificações > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados neste telemóvel. Permite em Definições > Notificações para OKAPIZO ou Chrome.',recent:'Também te avisamos de mensagens recentes por ler.'});
-Object.assign(RC_ALERT_T.fr,{testTitle:'OKAPIZO Conecta',testBody:'Voici comment un nouveau message te préviendra 💛',testFail:'Le téléphone n’a pas laissé afficher l’alerte. Vérifie Réglages > Notifications > OKAPIZO/Chrome.',deniedToast:'Alertes bloquées sur ce téléphone. Autorise-les dans Réglages > Notifications pour OKAPIZO ou Chrome.',recent:'Nous te préviendrons aussi des messages récents non lus.'});
-Object.assign(RC_ALERT_T.it,{testTitle:'OKAPIZO Conecta',testBody:'Ecco come ti avviserà un nuovo messaggio 💛',testFail:'Il telefono non ha consentito l’avviso. Controlla Impostazioni > Notifiche > OKAPIZO/Chrome.',deniedToast:'Avvisi bloccati su questo telefono. Consentili in Impostazioni > Notifiche per OKAPIZO o Chrome.',recent:'Ti avviseremo anche dei messaggi recenti non letti.'});
+Object.assign(RC_ALERT_T.es,{pushOn:'Activados de verdad: este móvil recibirá llamadas aunque estés en TikTok u otra app',pushOff:'Falta completar: toca aquí para que las llamadas suenen en TikTok y con la app cerrada',pushFail:'El aviso aún no quedó guardado en el servidor. Toca otra vez Avisos y sonidos; si sigue, avísanos.',testTitle:'OKAPIZO Conecta',testBody:'Así te avisará un mensaje nuevo 💛',testFail:'El móvil no dejó mostrar el aviso. Revisa Ajustes > Notificaciones > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados en este móvil. Actívalos en Ajustes > Notificaciones para OKAPIZO o Chrome.',recent:'Te avisamos también de mensajes recientes sin leer.'});
+Object.assign(RC_ALERT_T.en,{pushOn:'Really on: this phone will get calls even in TikTok or another app',pushOff:'One step left: tap here so calls ring in TikTok and with the app closed',pushFail:'The alert was not saved on the server yet. Tap Alerts and sounds again; if it stays, tell us.',testTitle:'OKAPIZO Conecta',testBody:'This is how a new message will alert you 💛',testFail:'This phone did not allow the alert. Check Settings > Notifications > OKAPIZO/Chrome.',deniedToast:'Alerts are blocked on this phone. Allow them in Settings > Notifications for OKAPIZO or Chrome.',recent:'We will also alert you about recent unread messages.'});
+Object.assign(RC_ALERT_T.pt,{pushOn:'Ativos de verdade: este telemóvel recebe chamadas mesmo no TikTok ou noutra app',pushOff:'Falta um passo: toca aqui para as chamadas tocarem no TikTok e com a app fechada',pushFail:'O aviso ainda não ficou guardado no servidor. Toca outra vez em Avisos e sons; se continuar, avisa-nos.',testTitle:'OKAPIZO Conecta',testBody:'É assim que uma mensagem nova te vai avisar 💛',testFail:'O telemóvel não deixou mostrar o aviso. Vê Definições > Notificações > OKAPIZO/Chrome.',deniedToast:'Avisos bloqueados neste telemóvel. Permite em Definições > Notificações para OKAPIZO ou Chrome.',recent:'Também te avisamos de mensagens recentes por ler.'});
+Object.assign(RC_ALERT_T.fr,{pushOn:'Vraiment activés : ce téléphone recevra les appels même dans TikTok ou une autre app',pushOff:'Une étape : touche ici pour que les appels sonnent dans TikTok et app fermée',pushFail:'L’alerte n’est pas encore enregistrée sur le serveur. Touche encore Alertes et sons ; si ça reste, dis-le-nous.',testTitle:'OKAPIZO Conecta',testBody:'Voici comment un nouveau message te préviendra 💛',testFail:'Le téléphone n’a pas laissé afficher l’alerte. Vérifie Réglages > Notifications > OKAPIZO/Chrome.',deniedToast:'Alertes bloquées sur ce téléphone. Autorise-les dans Réglages > Notifications pour OKAPIZO ou Chrome.',recent:'Nous te préviendrons aussi des messages récents non lus.'});
+Object.assign(RC_ALERT_T.it,{pushOn:'Attivi davvero: questo telefono riceverà le chiamate anche su TikTok o in un’altra app',pushOff:'Manca un passo: tocca qui perché le chiamate suonino su TikTok e con l’app chiusa',pushFail:'L’avviso non è ancora salvato sul server. Tocca di nuovo Avvisi e suoni; se resta, diccelo.',testTitle:'OKAPIZO Conecta',testBody:'Ecco come ti avviserà un nuovo messaggio 💛',testFail:'Il telefono non ha consentito l’avviso. Controlla Impostazioni > Notifiche > OKAPIZO/Chrome.',deniedToast:'Avvisi bloccati su questo telefono. Consentili in Impostazioni > Notifiche per OKAPIZO o Chrome.',recent:'Ti avviseremo anche dei messaggi recenti non letti.'});
 function rcalert(){return RC_ALERT_T[L()]||RC_ALERT_T.es;}
 function rcAlertPerm(){try{return ('Notification' in window)?Notification.permission:'unsupported';}catch(e){return 'unsupported';}}
 function rcAlertSoundOn(){try{return localStorage.getItem('okapizo:rc-alert-sound')!=='0';}catch(e){return true;}}
@@ -10737,13 +10737,16 @@ async function rcCloseCallNotify(callId){
    silencio y quedan los avisos en segundo plano de v256/v257. */
 function rcVapidKey(){try{const s=window.OKAPIZO_CHAT_REAL_CONFIG.vapidPublicKey||'';const pad='='.repeat((4-s.length%4)%4);const raw=atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}catch(e){return null;}}
 let rcPushBusy=false;
+function rcPushReady(){try{return localStorage.getItem('okapizo:rc-push-diag')==='subscribed';}catch(e){return RC.pushDiag==='subscribed';}}
+function rcPushDiagSet(v){RC.pushDiag=v;try{localStorage.setItem('okapizo:rc-push-diag',v);}catch(e){}}
 async function rcPushSubscribe(force){
   try{
     if(rcPushBusy||!RC.user||rcAlertPerm()!=='granted')return false;
     if(!('serviceWorker' in navigator)||!('PushManager' in window))return false;
     const key=rcVapidKey();if(!key)return false;
     const uid=RC.user.id;
-    if(!force){try{const last=Number(localStorage.getItem('okapizo:rc-push-at:'+uid)||0);if(Date.now()-last<12*3600000)return true;}catch(e){}}
+    /* v260 sin throttle ciego: verificar/guardar la fila en cada
+       arranque repara suscripcion rotada o fila podada (410). */
     rcPushBusy=true;
     const reg=await navigator.serviceWorker.ready;
     let sub=await reg.pushManager.getSubscription();
@@ -10761,9 +10764,9 @@ async function rcPushSubscribe(force){
       {onConflict:'endpoint'});
     if(r.error)throw r.error;
     try{localStorage.setItem('okapizo:rc-push-at:'+uid,String(Date.now()));localStorage.setItem('okapizo:rc-push-endpoint',j.endpoint);}catch(e){}
-    RC.pushDiag='subscribed';
+    rcPushDiagSet('subscribed');
     return true;
-  }catch(e){RC.pushDiag='fail:'+String((e&&e.message)||e).slice(0,120);return false;}
+  }catch(e){rcPushDiagSet('fail:'+String((e&&e.message)||e).slice(0,120));return false;}
   finally{rcPushBusy=false;}
 }
 async function rcPushForget(){
@@ -10783,9 +10786,10 @@ function rcPushCall(convId,callId,video,kind){
      Fire-and-forget: nunca bloquea ni rompe la llamada WebRTC. */
   try{
     if(!convId||!callId||!RC.user)return;
-    rcClient().then(c=>c.functions.invoke('okapizo-push',
+    return rcClient().then(c=>c.functions.invoke('okapizo-push',
       {body:{type:kind||'call',conversation_id:convId,call_id:callId,video:!!video}}))
-      .catch(()=>{});
+      .then(r=>{try{localStorage.setItem('okapizo:rc-push-call-diag',JSON.stringify({at:Date.now(),kind:kind||'call',err:(r&&r.error&&r.error.message)||'',data:(r&&r.data)||null}).slice(0,300));}catch(e){}return r;})
+      .catch(e=>{try{localStorage.setItem('okapizo:rc-push-call-diag','fail:'+String((e&&e.message)||e).slice(0,160));}catch(e2){}return null;});
   }catch(e){}
 }
 
@@ -10810,16 +10814,19 @@ async function rcAskAlerts(test){
       setTimeout(()=>rcAlertPoll(true),600);
     }
   }
-  if(perm==='granted')rcPushSubscribe(true); /* v259 app cerrada */
+  if(perm==='granted'){const pushed=await rcPushSubscribe(true); /* v260 comprobar guardado real, no solo permiso */
+    if(test&&!pushed)toast(rcalert().pushFail);}
   else if(test&&perm==='denied'){toast(rcalert().deniedToast);}
   else if(test){rcMsgDing();toast(rcalert().off);}
   rcRender();
   return perm;
 }
 function rcAlertBannerHTML(){
-  const perm=rcAlertPerm();if(perm==='granted'||perm==='unsupported')return '';
+  const perm=rcAlertPerm();if(perm==='unsupported')return '';
+  if(perm==='granted'&&rcPushReady())return '';
   const a=rcalert();
-  return '<button type="button" class="rc-alert-banner" id="rcAlertBanner"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span><b>'+esc(a.bannerT)+'</b><small>'+esc(perm==='denied'?a.denied:a.bannerB)+'</small></span></button>';
+  const sub=perm==='denied'?a.denied:(perm==='granted'?a.pushOff:a.bannerB); /* v260 permiso sin push guardado = no suena en TikTok */
+  return '<button type="button" class="rc-alert-banner" id="rcAlertBanner"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span><b>'+esc(a.bannerT)+'</b><small>'+esc(sub)+'</small></span></button>';
 }
 function rcMsgAlert(row){
   if(!row||!RC.user||row.sender_id===RC.user.id||row.deleted_at)return;
@@ -10882,9 +10889,20 @@ function rcAlertPollStart(){
   rcAlertPoll();
   rcAlertPollTimer=setInterval(rcAlertPoll,12000);
 }
+async function rcCloseStaleCallNotify(){
+  try{
+    const call=RC.call;if(call&&call.state==='incoming')return;
+    if(!('serviceWorker' in navigator))return;
+    const reg=await navigator.serviceWorker.ready;
+    const list=await reg.getNotifications();
+    list.forEach(n=>{if(n.tag&&n.tag.indexOf('okapizo-call-')===0){try{n.close();}catch(e){}}});
+  }catch(e){}
+}
 function rcCallAlert(convId,call){
+  call.lastAlertAt=Date.now();
   const a=rcalert();
   rcRingStart(!!call.video);
+  if(rcPushReady())return; /* v260 el push del servidor ya avisa: no doble sonido */
   rcSystemNotify(call.peerName||'OKAPIZO Conecta',call.video?a.vcall:a.call,
     {tag:'okapizo-call-'+call.callId,convId:convId,kind:call.video?'videocall':'call',
      requireInteraction:true,vibrate:[300,150,300,150,300]});
@@ -10896,11 +10914,11 @@ try{
   /* Tocar la notificacion abre Conecta en ese chat. */
   if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
     const d=(e&&e.data)||{};if(d.type==='OKAPIZO_PUSH_CHANGED'){rcPushSubscribe(true);return;}if(d.type!=='OKAPIZO_OPEN_CONECTA')return;
-    openRealChat();
+    openRealChat();rcBootListen(); /* v260 escuchar la llamada ya, sin esperar cargar todo */
     if(d.convId)rcLoad().then(()=>{if(RC.user&&RC.profile)rcOpenThread(d.convId);}).catch(()=>{});
   });
   const q=new URLSearchParams(location.search).get('conecta');
-  if(q!==null)setTimeout(()=>{openRealChat();if(q)rcLoad().then(()=>{if(RC.user&&RC.profile)rcOpenThread(q);}).catch(()=>{});},600);
+  if(q!==null)setTimeout(()=>{openRealChat();rcBootListen();if(q)rcLoad().then(()=>{if(RC.user&&RC.profile)rcOpenThread(q);}).catch(()=>{});},600);
 }catch(e){}
 
 function rcGlobalListen(force){
@@ -11434,7 +11452,8 @@ async function rcCallSend(convId,payload){
   for(let attempt=0;attempt<2;attempt++){
     try{
       const ch=await rcCallChan(convId);if(!ch)return false;
-      const r=await ch.send({type:'broadcast',event:'call',payload:full});
+      const r=await Promise.race([ch.send({type:'broadcast',event:'call',payload:full}),
+        new Promise(res=>setTimeout(()=>res('timeout'),2500))]); /* v260 socket zombi no cuelga la oferta */
       if(r==='ok'||r===undefined)return true;
       /* v251 un envio fallido desaloja el canal y reintenta una vez
          con canal nuevo (oferta/ICE/respuesta son idempotentes). */
@@ -11453,20 +11472,23 @@ async function rcBootListen(){try{
   if(!RC.user)return;
   /* v255 perfil y conversaciones en paralelo: el canal de llamadas
      se une antes y la primera llamada no espera a unirse. */
-  const [pr,cv]=await Promise.all([c.from('profiles').select('*').eq('id',RC.user.id).maybeSingle(),c.from('conversations').select('*')]);
-  if(pr.data)RC.profile=pr.data;
+  const prP=c.from('profiles').select('*').eq('id',RC.user.id).maybeSingle();
+  const cv=await c.from('conversations').select('*');
   if(!rcSessionHint())return;
   if(cv.data&&cv.data.length)RC.convs=cv.data;
-  rcCallListenAll();rcGlobalListen();rcPushSubscribe(); /* v256/v259 */
+  rcCallListenAll();rcGlobalListen();rcCloseStaleCallNotify(); /* v260 oir la llamada antes que el perfil */
+  rcPushSubscribe(!rcPushReady());
+  const pr=await prP;if(pr.data)RC.profile=pr.data;
 }catch(e){}}
 try{setTimeout(rcBootListen,300);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){rcAlertPoll();return;}
-  rcAlertPoll(true);
+  rcAlertPoll(true);rcCallListenAll();if(RC.user)rcPushSubscribe(); /* v260 al volver de TikTok, canales y push vivos ya */
   if(RC.user&&RC.globalStatus!=='SUBSCRIBED')rcGlobalListen(true);
   if(Date.now()-(RC.bootAt||0)>15000){RC.bootAt=Date.now();rcBootListen();}
 });
-window.addEventListener('online',()=>{rcAlertPoll(true);if(RC.user&&RC.globalStatus!=='SUBSCRIBED')rcGlobalListen(true);});
+window.addEventListener('pageshow',()=>{rcCallListenAll();if(RC.user)rcPushSubscribe();});
+window.addEventListener('online',()=>{rcAlertPoll(true);rcCallListenAll();if(RC.user&&RC.globalStatus!=='SUBSCRIBED')rcGlobalListen(true);});
 }catch(e){} /* v257 escucha + respaldo al volver a primer plano */
 function rcCallListenAll(){
   if(!RC.user)return;
@@ -11562,9 +11584,9 @@ function rcCallNewPc(call){
   pc.onicecandidate=e=>{
     if(e.candidate){const cand=e.candidate.toJSON?e.candidate.toJSON():e.candidate;
       if(!call.localIce.some(x=>x.candidate===cand.candidate))call.localIce.push(cand);
-      /* v255 no enviar ICE antes que la oferta/respuesta: el otro
-         movil lo descartaba por no conocer aun la llamada. */
-      if(call.offerSent||call.answerSent)rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand});}
+      /* v260 ICE al instante: el otro movil lo guarda aunque la
+         oferta aun no haya llegado (pendingCallIce). */
+      if(call.convId&&call.callId)rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand});}
   };
   pc.ontrack=e=>{
     const rv=document.getElementById('rcCallRemote');
@@ -11703,6 +11725,8 @@ function rcCallHeartbeat(call){
       clearInterval(call.heartbeat);call.heartbeat=null;return;}
     if(call.role==='caller'&&call.offerPayload&&!(call.pc&&call.pc.remoteDescription)){
       rcCallSend(call.convId,call.offerPayload);
+    }else if(call.role==='caller'&&call.preOfferPayload&&!call.acked){
+      rcCallSend(call.convId,call.preOfferPayload); /* v260 suena mientras se prepara el micro */
     }else if(call.role==='callee'&&call.answerPayload){
       rcCallSend(call.convId,call.answerPayload);
     }else if(call.role==='callee'&&call.state==='connecting'){
@@ -11725,18 +11749,29 @@ async function rcOpenCall(video){
   const callId=call.callId;
   const cachedOthers=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
   call.peerId=cachedOthers[0]?cachedOthers[0].id:null;call.peerName=cachedOthers[0]?cachedOthers[0].name:rcCallTitle();
-  call.micOn=true;call.camOn=true;call.iceQueue=[];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.acceptedAt=Date.now();call.answerPayload=null;call.acked=false;call.offerSent=false;call.answerSent=false;
+  call.micOn=true;call.camOn=true;call.iceQueue=[];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.acceptedAt=Date.now();call.answerPayload=null;call.offerPayload=null;call.acked=false;call.offerSent=false;call.answerSent=false;call.acceptQueued=false;
   ov.setAttribute('aria-label',video?ct.videoTitle:ct.callTitle);
   ov.innerHTML=rcCallOverlayHTML(video,call.peerName,false);
   ov.classList.add('open');
   rcCallBindControls();
+  /* v260 CAUSA "en TikTok no suena / tarda": antes el push salia
+     DESPUES de microfono + oferta + broadcast OK. Ahora avisa al
+     tocar llamar, en paralelo: push del servidor (suena en TikTok/
+     cerrada) + pre-oferta realtime (suena si la app vive detras). */
+  call.preOfferPayload={type:'pre-offer',callId:callId,to:call.peerId||'',video:!!video};
+  rcPushCall(convId,callId,video,'call');
+  rcCallSend(convId,call.preOfferPayload);
+  rcCallHeartbeat(call);
+  [9000,20000].forEach(ms=>setTimeout(()=>{if(call.callId===callId&&call.state==='calling'&&!call.acked){rcPushCall(convId,callId,call.video,'call');rcCallSend(convId,call.offerPayload||call.preOfferPayload);}},ms));
+  if(call.timer)clearTimeout(call.timer);
+  call.timer=setTimeout(()=>{if(call.state==='calling'&&call.callId===callId){rcPushCall(convId,callId,call.video,'missed');rcCallSend(convId,{type:'cancel',callId:callId});rcCallResetPc(call);rcCallShowErr(ct.noAnswer);call.state='ended';}},60000);
   rcCallNewPc(call); /* v255 pre-reune candidatos ICE mientras se pide el microfono */
   let refreshDone=false;
   const refreshP=Promise.race([rcRefreshMembers(convId).then(()=>{refreshDone=true;}),new Promise(r=>setTimeout(r,1800))]); /* v255 antes 6 s bloqueando */
   let stream;
   try{
     stream=await rcCallMedia(video);
-  }catch(e){if(gen===call.gen&&call.callId===callId)rcCallShowErr(rcCallPermErr(e,video),true);return;}
+  }catch(e){if(gen===call.gen&&call.callId===callId){rcCallSend(convId,{type:'cancel',callId:callId});rcCallShowErr(rcCallPermErr(e,video),true);}return;}
   /* v251 colgar/rechazar mientras se pedia el microfono no resucita
      la llamada ni deja el microfono abierto. */
   if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});return;}
@@ -11745,9 +11780,9 @@ async function rcOpenCall(video){
   if(!cachedOthers.length)await refreshP; /* v255 con contacto conocido no se espera a la red */
   if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){rcCallResetPc(call);return;}
   const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
-  if(others.length>1){rcCallResetPc(call);rcCallShowErr(ct.groupSoon);call.state='ended';return;}
-  if(!others.length&&(refreshDone||!cachedOthers.length)){rcCallResetPc(call);rcCallShowErr(ct.noPeer);call.state='ended';return;}
-  if(others.length){call.peerId=others[0].id;call.peerName=others[0].name;}
+  if(others.length>1){rcCallSend(convId,{type:'cancel',callId:callId});rcCallResetPc(call);rcCallShowErr(ct.groupSoon);call.state='ended';return;}
+  if(!others.length&&refreshDone) /* v260 red lenta no aborta la llamada */{rcCallSend(convId,{type:'cancel',callId:callId});rcCallResetPc(call);rcCallShowErr(ct.noPeer);call.state='ended';return;}
+  if(others.length){call.peerId=others[0].id;call.peerName=others[0].name;if(call.preOfferPayload)call.preOfferPayload.to=call.peerId;}
   rcCallSyncVideoUI(call);video=call.video;
   rcCallAttachLocal(call.stream,video);
   const pc=call.pc||rcCallNewPc(call);
@@ -11756,22 +11791,20 @@ async function rcOpenCall(video){
     const offer=await pc.createOffer();await pc.setLocalDescription(offer);
     if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){rcCallResetPc(call);return;}
     const offerPayload={type:'offer',callId:callId,to:call.peerId||'',video:!!video,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}};call.offerPayload=offerPayload;
-    const ok=await rcCallSend(convId,offerPayload);
-    if(gen!==call.gen||call.callId!==callId)return;
-    if(!ok){rcCallResetPc(call);rcCallShowErr(ct.sigErr,true);call.state='ended';return;}
-    call.offerSent=true;rcPushCall(convId,callId,video,'call'); /* v259 suena con app cerrada */
-    call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:callId,candidate:cand})); /* v255 suelta los candidatos ya reunidos */
-    call.acked=false;
-    if(call.ringTimer)clearInterval(call.ringTimer);
-    rcCallHeartbeat(call);
-    call.ringTimer=setInterval(()=>{if(call.state==='calling'&&call.callId===callId&&!call.acked){rcCallSend(convId,offerPayload);call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:callId,candidate:cand}));}else if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}},2000); /* v255 reenvio de oferta mas rapido hasta que suene */
+    call.offerSent=true;
+    rcCallSend(convId,offerPayload); /* v260 un fallo no mata la llamada: heartbeat reintenta */
+    call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:callId,candidate:cand}));
+    if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
+    rcCallHeartbeat(call); /* v260 sin tormenta: un solo reenvio */
   }catch(e){if(gen===call.gen&&call.callId===callId){rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';}return;}
-  rcCallSetStatus(ct.calling);
-  call.timer=setTimeout(()=>{if(call.state==='calling'&&call.callId===callId){rcPushCall(convId,callId,call.video,'missed');rcCallSend(convId,{type:'cancel',callId:callId});rcCallResetPc(call);rcCallShowErr(ct.noAnswer);call.state='ended';}},45000);
+  rcCallSetStatus(call.acked?ct.ringing:ct.calling);
 }
 async function rcCallAccept(){
   const call=rcCallState();const ct=rccall();const offer=call.pendingOffer;
-  if(!offer||call.accepting)return;
+  if(!offer){ /* v260 acepto durante la pre-oferta: conectar en cuanto llegue la oferta */
+    if(call.state==='incoming'){call.acceptQueued=true;rcRingStop();rcCloseCallNotify(call.callId);rcCallSetStatus(ct.connecting);const w=document.getElementById('rcCallWaitTxt');if(w)w.textContent=ct.connecting;rcCallSend(call.convId,{type:'accepting',callId:call.callId});}
+    return;}
+  if(call.accepting)return;
   if(call.state==='connected'||(call.state==='connecting'&&call.pc))return;
   const gen=(call.gen=(call.gen||0)+1);
   const callId=call.callId;
@@ -11816,19 +11849,9 @@ async function rcCallAccept(){
     const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
     if(gen!==call.gen||call.callId!==callId){rcCallResetPc(call);return;}
     call.answerPayload={type:'answer',callId:callId,sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}};
-    await rcCallSend(call.convId,call.answerPayload);
-    call.answerSent=true;
+    call.answerSent=true;rcCallSend(call.convId,call.answerPayload); /* v260 sin esperar para soltar ICE */
     call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:callId,candidate:cand}));
-    if(call.answerTimer)clearInterval(call.answerTimer);
-    let tries=0;
-    call.answerTimer=setInterval(()=>{
-      tries++;
-      if(call.state==='connected'||call.state==='idle'||call.state==='ended'||call.callId!==callId){
-        clearInterval(call.answerTimer);call.answerTimer=null;return;}
-      if(tries>60){ /* v258 */clearInterval(call.answerTimer);call.answerTimer=null;rcCallResetPc(call);rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;return;}
-      if(call.answerPayload)rcCallSend(call.convId,call.answerPayload);
-      call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:callId,candidate:cand}));
-    },1200); /* v255 respuesta reenviada antes si se pierde */
+    if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;} /* v260 heartbeat reenvia respuesta */
     call.pendingOffer=null;call.accepting=false;rcCallHeartbeat(call);
   }catch(e){
     if(gen!==call.gen||call.callId!==callId)return;
@@ -11864,19 +11887,20 @@ function rcCallBindControls(){
 async function rcCallSignal(convId,p){
   if(!p||!RC.user||p.from===RC.user.id)return;
   const call=rcCallState();const ct=rccall();
-  if(p.type==='offer'){
+  if(p.type==='pre-offer'||p.type==='offer'){ /* v260 pre-oferta suena ya; la oferta completa despues */
     if(p.to&&RC.user&&p.to!==RC.user.id)return; /* v254 solo suena a quien va dirigida */
     if(RC.deadCalls&&RC.deadCalls[p.callId])return; /* oferta zombie tras colgar/declinar */
     /* v251 solo un miembro conocido de esta conversacion puede llamar */
+    if(p.type==='offer'&&call.callId===p.callId&&call.state==='incoming'&&document.hidden&&Date.now()-(call.lastAlertAt||0)>4000)rcCallAlert(convId,call); /* v260 re-aviso sobre TikTok */
     let known=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
-    if(!known.some(x=>x.id===p.from)){
+    if(!known.some(x=>x.id===p.from)&&p.to!==RC.user.id){ /* v260 dirigida a mi: suena ya, sin esperar miembros */
       /* v255 verificar sin colgar el timbre: maximo 1,5 s; si la
          oferta va dirigida a mi en este chat, suena igual. */
       await Promise.race([rcRefreshMembers(convId),new Promise(r=>setTimeout(r,1500))]);
       known=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
       if(!known.some(x=>x.id===p.from)&&p.to!==RC.user.id)return;
     }
-    if(p.restart&&call.callId===p.callId&&call.pc&&(call.state==='connecting'||call.state==='connected')){
+    if(p.type==='offer'&&p.restart&&call.callId===p.callId&&call.pc&&(call.state==='connecting'||call.state==='connected')){
       if(call.peerId&&p.from!==call.peerId)return;
       try{
         call.localIce=[];call.remoteIceSeen={};call.iceQueue=[];
@@ -11889,7 +11913,9 @@ async function rcCallSignal(convId,p){
       }catch(e){}
       return;
     }
-    if(call.callId===p.callId&&(call.state==='incoming'||call.state==='connecting'||call.state==='connected')){rcCallSend(convId,{type:'ringing',callId:p.callId});return;}
+    if(call.callId===p.callId&&(call.state==='incoming'||call.state==='connecting'||call.state==='connected')){
+      if(p.type==='offer'&&call.state==='incoming'&&!call.pendingOffer){call.pendingOffer=p;call.video=!!p.video;rcCallSend(convId,{type:'ringing',callId:p.callId});if(call.acceptQueued){call.acceptQueued=false;rcCallAccept();}return;}
+      rcCallSend(convId,{type:'ringing',callId:p.callId});return;}
     /* v251 glare: los dos llaman a la vez. Gana el id menor; el otro
        abandona su salida y acepta la entrante (antes: busy en ambos). */
     if(call.state==='calling'&&call.convId===convId&&(!call.peerId||call.peerId===p.from)){
@@ -11899,7 +11925,7 @@ async function rcCallSignal(convId,p){
     rcCallSend(convId,{type:'ringing',callId:p.callId});
     call.gen=(call.gen||0)+1;
     call.convId=convId;call.callId=p.callId;call.peerId=p.from;call.peerName=p.name||rcCallTitle();
-    call.video=!!p.video;call.role='callee';call.state='incoming';call.pendingOffer=p;call.iceQueue=(RC.pendingCallIce&&RC.pendingCallIce[p.callId])||[];if(RC.pendingCallIce)delete RC.pendingCallIce[p.callId];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.accepting=false;call.answerPayload=null;
+    call.video=!!p.video;call.role='callee';call.state='incoming';call.pendingOffer=(p.type==='offer'?p:null);call.acceptQueued=false;call.iceQueue=(RC.pendingCallIce&&RC.pendingCallIce[p.callId])||[];if(RC.pendingCallIce)delete RC.pendingCallIce[p.callId];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.accepting=false;call.answerPayload=null;
     const ov=rcEnsureCallOverlay();
     ov.setAttribute('aria-label',call.video?ct.videoTitle:ct.callTitle);
     ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,true);
@@ -11909,7 +11935,7 @@ async function rcCallSignal(convId,p){
     if(call.ringVib)clearInterval(call.ringVib);
     call.ringVib=setInterval(()=>{if(call.state!=='incoming'){clearInterval(call.ringVib);call.ringVib=null;return;}try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}catch(e){}},2800);
     if(call.timer)clearTimeout(call.timer);
-    call.timer=setTimeout(()=>{if(call.state==='incoming')rcHangupCall(true,true);},45000);
+    call.timer=setTimeout(()=>{if(call.state==='incoming')rcHangupCall(true,true);},60000);
     return;
   }
   if(p.type==='ice'&&p.candidate&&(!call.callId||p.callId!==call.callId)){
@@ -12103,7 +12129,7 @@ function rcRender(keepScroll){
       }else{
         h+='<button type="button" class="rc-prof-head" data-rcset="profile">'+rcAvatarHTML(me)+'<span class="rc-set-txt"><b>'+esc(RC.profile.display_name||'')+'</b><small>'+esc(t.roles[RC.profile.role]||'')+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></button>'
           +'<nav class="rc-set-list" aria-label="'+esc(rcz().tabSettings)+'">'
-          +row('sos',rcalert().title,rcAlertPerm()==='granted'?rcalert().on:(rcAlertPerm()==='denied'?rcalert().denied:rcalert().off),'id="rcAlertsRow"')
+          +row('sos',rcalert().title,rcAlertPerm()==='granted'?(rcPushReady()?rcalert().pushOn:rcalert().pushOff):(rcAlertPerm()==='denied'?rcalert().denied:rcalert().off),'id="rcAlertsRow"')
           +row('smile',t.myAvatar,w.avatarSub,'data-rcset="avatar"')
           +row('check',rcacct().title,rcacct().sub,'data-rcset="account"')
           +'<a class="rc-set-row" href="privacidad-app.html" target="_blank" rel="noopener"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span class="rc-set-txt"><b>'+esc(w.privTerms)+'</b><small>'+esc(w.privTermsSub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></a>'
