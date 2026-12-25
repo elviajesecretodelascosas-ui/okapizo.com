@@ -1204,7 +1204,8 @@ main{padding-top:6px}
 .rc-primary{width:100%;min-height:54px;border:0;border-radius:16px;background:#0b4f8a;color:#fff;font:inherit;font-weight:800;cursor:pointer;margin:10px 0}
 .rc-soft,.rc-danger,.rc-back{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 14px;border-radius:999px;border:1px solid #d9e4f0;background:#fff;color:#123a5c;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
 .rc-danger{border-color:#f0c9c9;color:#8a1f1f}.rc-back{margin-bottom:8px}
-.rc-note{color:#5b6b7c;line-height:1.5}.rc-note.center{text-align:center}
+.rc-note{color:#5b6b7c;line-height:1.5}
+.rc-alert-banner{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff8e6;border:1px solid #e8cf8f;border-radius:18px;padding:13px 14px;margin:0 0 12px;font:inherit;color:#123a5c;cursor:pointer;box-shadow:0 6px 18px rgba(11,31,51,.06)}.rc-alert-banner b{display:block;font-size:16px}.rc-alert-banner small{display:block;color:#5b6b7c;line-height:1.4;margin-top:2px}.rc-alert-banner .rc-set-ic{flex:0 0 auto}.rc-note.center{text-align:center}
 .rc-err{background:#fdecec;border:1px solid #f0c9c9;color:#7a1f1f;border-radius:14px;padding:11px 13px;line-height:1.45}
 .rc-ok{background:#e7f6ec;border:1px solid #bfe3cc;color:#14532d;border-radius:14px;padding:11px 13px}
 .rc-row{display:flex;gap:9px;align-items:end;margin:10px 0}.rc-row.wrap{flex-wrap:wrap;align-items:center}.rc-row .grow{flex:1}
@@ -4728,7 +4729,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=255',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=256',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4891,7 +4892,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=255',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=256',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4919,7 +4920,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=255',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=256',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -10613,6 +10614,147 @@ async function rcLoad(keepErr){
   if(seq!==RC.loadSeq)return;
   RC.busy=false;RC.loaded=true;RC.entering=false;rcRender();rcSignAvatars();rcCallListenAll();rcGlobalListen();
 }
+
+/* ===== v256 avisos Conecta: sonido + vibracion + notificacion =====
+   Antes la llamada entrante SOLO vibraba y el mensaje no avisaba de
+   nada si no estabas mirando ese hilo: por eso "no llegan". Ahora:
+   mensaje = dos notas suaves; llamada/videollamada = timbre repetido
+   hasta aceptar/rechazar/colgar; y notificacion del sistema (via
+   service worker) si la app esta en segundo plano o en otra pantalla.
+   El sonido se desbloquea con el primer toque (regla del navegador).
+   Con la app CERRADA del todo aun hace falta push del servidor
+   (VAPID + trigger en Supabase): el service worker ya escucha 'push'. */
+const RC_ALERT_T={
+ es:{title:'Avisos y sonidos',on:'Activados: mensajes y llamadas suenan y avisan',off:'Toca para activar avisos de mensajes y llamadas',denied:'Bloqueados en el móvil: actívalos en Ajustes del navegador para OKAPIZO',bannerT:'Activa los avisos de Conecta',bannerB:'Para oír mensajes, llamadas y videollamadas aunque estés en otra pantalla.',msg:'Mensaje nuevo',photo:'📷 Foto',video:'🎥 Vídeo',audio:'🎤 Nota de voz',file:'📎 Archivo',sticker:'Pegatina',call:'Te llama por OKAPIZO Conecta',vcall:'Te llama por vídeo en OKAPIZO Conecta',test:'Así sonará un mensaje 💛'},
+ en:{title:'Alerts and sounds',on:'On: messages and calls ring and notify',off:'Tap to turn on message and call alerts',denied:'Blocked on this phone: allow them in browser settings for OKAPIZO',bannerT:'Turn on Conecta alerts',bannerB:'So you hear messages, calls and video calls even on another screen.',msg:'New message',photo:'📷 Photo',video:'🎥 Video',audio:'🎤 Voice note',file:'📎 File',sticker:'Sticker',call:'Calling you on OKAPIZO Conecta',vcall:'Video calling you on OKAPIZO Conecta',test:'This is how a message will sound 💛'},
+ pt:{title:'Avisos e sons',on:'Ativos: mensagens e chamadas tocam e avisam',off:'Toca para ativar avisos de mensagens e chamadas',denied:'Bloqueados no telemóvel: permite nas definições do navegador para o OKAPIZO',bannerT:'Ativa os avisos do Conecta',bannerB:'Para ouvires mensagens, chamadas e videochamadas mesmo noutro ecrã.',msg:'Mensagem nova',photo:'📷 Foto',video:'🎥 Vídeo',audio:'🎤 Nota de voz',file:'📎 Ficheiro',sticker:'Autocolante',call:'Está a ligar-te no OKAPIZO Conecta',vcall:'Chamada de vídeo no OKAPIZO Conecta',test:'É assim que uma mensagem vai soar 💛'},
+ fr:{title:'Alertes et sons',on:'Activés : messages et appels sonnent et préviennent',off:'Touche pour activer les alertes messages et appels',denied:'Bloqués sur le téléphone : autorise-les dans les réglages du navigateur pour OKAPIZO',bannerT:'Active les alertes Conecta',bannerB:'Pour entendre messages, appels et visios même sur un autre écran.',msg:'Nouveau message',photo:'📷 Photo',video:'🎥 Vidéo',audio:'🎤 Note vocale',file:'📎 Fichier',sticker:'Sticker',call:'T’appelle sur OKAPIZO Conecta',vcall:'Appel vidéo sur OKAPIZO Conecta',test:'Voici le son d’un message 💛'},
+ it:{title:'Avvisi e suoni',on:'Attivi: messaggi e chiamate suonano e avvisano',off:'Tocca per attivare avvisi di messaggi e chiamate',denied:'Bloccati sul telefono: consentili nelle impostazioni del browser per OKAPIZO',bannerT:'Attiva gli avvisi Conecta',bannerB:'Per sentire messaggi, chiamate e videochiamate anche in un’altra schermata.',msg:'Nuovo messaggio',photo:'📷 Foto',video:'🎥 Video',audio:'🎤 Nota vocale',file:'📎 File',sticker:'Adesivo',call:'Ti chiama su OKAPIZO Conecta',vcall:'Videochiamata su OKAPIZO Conecta',test:'Ecco come suonerà un messaggio 💛'}};
+function rcalert(){return RC_ALERT_T[L()]||RC_ALERT_T.es;}
+function rcAlertPerm(){try{return ('Notification' in window)?Notification.permission:'unsupported';}catch(e){return 'unsupported';}}
+function rcAlertSoundOn(){try{return localStorage.getItem('okapizo:rc-alert-sound')!=='0';}catch(e){return true;}}
+let rcAlertCtx=null,rcRingTimer=null,rcRingNodes=[];
+function rcAlertUnlock(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    if(!rcAlertCtx)rcAlertCtx=new AC();
+    if(rcAlertCtx.state==='suspended')rcAlertCtx.resume().catch(()=>{});
+    return rcAlertCtx;
+  }catch(e){return null;}
+}
+function rcTone(freq,delay,dur,vol){
+  const ctx=rcAlertUnlock();if(!ctx||!rcAlertSoundOn())return;
+  try{
+    const t0=ctx.currentTime+(delay||0);
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.16,t0+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+(dur||0.35));
+    o.connect(g);g.connect(ctx.destination);o.start(t0);o.stop(t0+(dur||0.35)+0.05);
+    rcRingNodes.push(o);
+  }catch(e){}
+}
+function rcMsgDing(){rcTone(880,0,0.32,0.15);rcTone(1174.66,0.16,0.42,0.15);}
+function rcRingOnce(video){
+  /* Timbre amable pero inconfundible; video una nota mas alta. */
+  rcTone(659.25,0,0.4,0.18);rcTone(783.99,0.28,0.4,0.18);rcTone(987.77,0.56,0.55,0.18);
+  if(video)rcTone(1318.51,0.9,0.55,0.16);
+}
+function rcRingStart(video){
+  rcRingStop(true);
+  rcRingOnce(video);
+  rcRingTimer=setInterval(()=>{
+    const call=RC.call;
+    if(!call||call.state!=='incoming'){rcRingStop();return;}
+    rcRingOnce(video);
+  },2800);
+}
+function rcRingStop(keepVib){
+  if(rcRingTimer){clearInterval(rcRingTimer);rcRingTimer=null;}
+  rcRingNodes.forEach(o=>{try{o.stop();}catch(e){}});rcRingNodes=[];
+  if(!keepVib){try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){}}
+}
+async function rcSystemNotify(title,body,opts){
+  opts=opts||{};
+  if(rcAlertPerm()!=='granted')return false;
+  const o={body:body||'',icon:'icons/icon-192.png?v=guardian',badge:'icons/icon-192.png?v=guardian',
+    tag:opts.tag||'okapizo-conecta',renotify:true,requireInteraction:!!opts.requireInteraction,
+    vibrate:opts.vibrate||[160,80,160],data:{convId:opts.convId||'',kind:opts.kind||'message',url:'./?conecta='+(opts.convId||'')}};
+  try{
+    if('serviceWorker' in navigator){
+      const reg=await navigator.serviceWorker.ready;
+      await reg.showNotification(title,o);return true;
+    }
+  }catch(e){}
+  try{new Notification(title,o);return true;}catch(e){return false;}
+}
+async function rcCloseCallNotify(callId){
+  try{
+    if(!('serviceWorker' in navigator))return;
+    const reg=await navigator.serviceWorker.ready;
+    const list=await reg.getNotifications({tag:'okapizo-call-'+callId});
+    list.forEach(n=>{try{n.close();}catch(e){}});
+  }catch(e){}
+}
+async function rcAskAlerts(test){
+  rcAlertUnlock();
+  let perm=rcAlertPerm();
+  if(perm==='default'){
+    try{perm=await Notification.requestPermission();}catch(e){}
+  }
+  if(test&&perm==='granted'){rcMsgDing();try{if(navigator.vibrate)navigator.vibrate([90,60,90]);}catch(e){}toast(rcalert().test);}
+  else if(test){rcMsgDing();}
+  rcRender();
+  return perm;
+}
+function rcAlertBannerHTML(){
+  const perm=rcAlertPerm();if(perm==='granted'||perm==='unsupported')return '';
+  const a=rcalert();
+  return '<button type="button" class="rc-alert-banner" id="rcAlertBanner"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span><b>'+esc(a.bannerT)+'</b><small>'+esc(perm==='denied'?a.denied:a.bannerB)+'</small></span></button>';
+}
+function rcMsgAlert(row){
+  if(!row||!RC.user||row.sender_id===RC.user.id||row.deleted_at)return;
+  RC.alertSeen=RC.alertSeen||{};
+  if(row.id){if(RC.alertSeen[row.id])return;RC.alertSeen[row.id]=Date.now();
+    Object.keys(RC.alertSeen).forEach(k=>{if(Date.now()-RC.alertSeen[k]>3600000)delete RC.alertSeen[k];});}
+  const ov=document.getElementById('realChatOverlay');
+  const viewing=!document.hidden&&document.hasFocus()&&ov&&ov.classList.contains('open')&&RC.current===row.conversation_id;
+  if(viewing)return; /* ya lo esta viendo: sin ruido */
+  const a=rcalert();
+  const name=rcMemberName(row.conversation_id,row.sender_id);
+  let preview=String(row.body||'').trim();
+  if(!preview){
+    const k=String(row.kind||'');
+    preview=k==='image'?a.photo:(k==='video'?a.video:(k==='audio'||k==='voice'?a.audio:(row.attachment_name||a.file)));
+  }
+  if(preview.length>120)preview=preview.slice(0,120)+'…';
+  rcMsgDing();
+  try{if(navigator.vibrate)navigator.vibrate([120,70,120]);}catch(e){}
+  rcSystemNotify((name&&name!=='OKAPIZO'?name:'OKAPIZO Conecta'),preview||a.msg,
+    {tag:'okapizo-msg-'+row.conversation_id,convId:row.conversation_id,kind:'message',vibrate:[120,70,120]});
+}
+function rcCallAlert(convId,call){
+  const a=rcalert();
+  rcRingStart(!!call.video);
+  rcSystemNotify(call.peerName||'OKAPIZO Conecta',call.video?a.vcall:a.call,
+    {tag:'okapizo-call-'+call.callId,convId:convId,kind:call.video?'videocall':'call',
+     requireInteraction:true,vibrate:[300,150,300,150,300]});
+}
+try{
+  /* Desbloqueo de audio con el primer toque en cualquier pantalla. */
+  document.addEventListener('pointerdown',()=>rcAlertUnlock(),{capture:true,passive:true});
+  document.addEventListener('keydown',()=>rcAlertUnlock(),{capture:true});
+  /* Tocar la notificacion abre Conecta en ese chat. */
+  if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
+    const d=(e&&e.data)||{};if(d.type!=='OKAPIZO_OPEN_CONECTA')return;
+    openRealChat();
+    if(d.convId)rcLoad().then(()=>{if(RC.user&&RC.profile)rcOpenThread(d.convId);}).catch(()=>{});
+  });
+  const q=new URLSearchParams(location.search).get('conecta');
+  if(q!==null)setTimeout(()=>{openRealChat();if(q)rcLoad().then(()=>{if(RC.user&&RC.profile)rcOpenThread(q);}).catch(()=>{});},600);
+}catch(e){}
+
 function rcGlobalListen(){
   /* v254 lista viva: aceptaciones, mensajes en otro chat y no leidos
      sin salir y volver. Antes solo escuchaba el hilo abierto y la
@@ -10626,7 +10768,7 @@ function rcGlobalListen(){
       const ov=document.getElementById('realChatOverlay');
       if(ov&&ov.classList.contains('open'))rcLoad();else rcLoad();},900);};
     const ch=c.channel('rc-global-'+uid)
-      .on('postgres_changes',{event:'*',schema:'public',table:'messages'},pl=>{const row=(pl&&(pl.new||pl.old))||{};if(row.sender_id&&row.sender_id===uid&&pl.eventType==='INSERT')return;kick();})
+      .on('postgres_changes',{event:'*',schema:'public',table:'messages'},pl=>{const row=(pl&&(pl.new||pl.old))||{};if(pl.eventType==='INSERT')rcMsgAlert(row);if(row.sender_id&&row.sender_id===uid&&pl.eventType==='INSERT')return;kick();})
       .on('postgres_changes',{event:'*',schema:'public',table:'conversation_members'},()=>kick())
       .subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){RC.globalFor=null;try{c.removeChannel(ch);}catch(e){}setTimeout(rcGlobalListen,6000);}});
     RC.globalChan=ch;
@@ -11145,7 +11287,7 @@ async function rcBootListen(){try{
   if(pr.data)RC.profile=pr.data;
   if(!rcSessionHint())return;
   if(cv.data&&cv.data.length)RC.convs=cv.data;
-  rcCallListenAll();
+  rcCallListenAll();rcGlobalListen(); /* v256 mensajes avisan aunque Conecta no se haya abierto */
 }catch(e){}}
 try{setTimeout(rcBootListen,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(RC.bootAt||0)>15000){RC.bootAt=Date.now();rcBootListen();}});}catch(e){} /* v255 escucha lista casi al abrir */
 function rcCallListenAll(){
@@ -11262,7 +11404,7 @@ function rcCallNewPc(call){
   };
   pc.onconnectionstatechange=()=>{
     const ct=rccall();
-    if(pc.connectionState==='connected'){call.state='connected';call.restarts=0;rcCallSetStatus(ct.inCall);
+    if(pc.connectionState==='connected'){call.state='connected';call.restarts=0;rcRingStop();rcCallSetStatus(ct.inCall);
       if(call.timer){clearTimeout(call.timer);call.timer=null;}
       if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;}
       if(call.discTimer){clearTimeout(call.discTimer);call.discTimer=null;}
@@ -11281,7 +11423,7 @@ function rcCallNewPc(call){
     if(pc.iceConnectionState==='failed')rcCallIceFailed(call);
     else if((pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed')&&call.pc===pc&&call.state!=='idle'&&call.state!=='ended'){
       /* v254 media fluyendo aunque connectionState se quede en connecting */
-      call.state='connected';call.restarts=0;rcCallSetStatus(rccall().inCall);
+      call.state='connected';call.restarts=0;rcRingStop();rcCallSetStatus(rccall().inCall);
       if(call.timer){clearTimeout(call.timer);call.timer=null;}
       if(call.discTimer){clearTimeout(call.discTimer);call.discTimer=null;}
     }
@@ -11425,6 +11567,7 @@ async function rcCallAccept(){
   const gen=(call.gen=(call.gen||0)+1);
   const callId=call.callId;
   call.accepting=true;call.acceptedAt=Date.now();
+  rcRingStop();rcCloseCallNotify(callId); /* v256 */
   if(call.ringVib){clearInterval(call.ringVib);call.ringVib=null;}
   try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){}
   if(call.timer){clearTimeout(call.timer);call.timer=null;}
@@ -11552,9 +11695,10 @@ async function rcCallSignal(convId,p){
     ov.setAttribute('aria-label',call.video?ct.videoTitle:ct.callTitle);
     ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,true);
     ov.classList.add('open');rcCallBindControls();
-    try{if(navigator.vibrate)navigator.vibrate([200,120,200]);}catch(e){}
+    rcCallAlert(convId,call); /* v256 timbre + notificacion, no solo vibracion */
+    try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}catch(e){}
     if(call.ringVib)clearInterval(call.ringVib);
-    call.ringVib=setInterval(()=>{if(call.state!=='incoming'){clearInterval(call.ringVib);call.ringVib=null;return;}try{if(navigator.vibrate)navigator.vibrate([200,120,200]);}catch(e){}},2500);
+    call.ringVib=setInterval(()=>{if(call.state!=='incoming'){clearInterval(call.ringVib);call.ringVib=null;return;}try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}catch(e){}},2800);
     if(call.timer)clearTimeout(call.timer);
     call.timer=setTimeout(()=>{if(call.state==='incoming')rcHangupCall(true,true);},45000);
     return;
@@ -11605,6 +11749,7 @@ async function rcCallSignal(convId,p){
 }
 function rcHangupCall(backToChat,silent){
   const call=RC.call;
+  rcRingStop();if(call&&call.callId)rcCloseCallNotify(call.callId); /* v256 */
   if(call&&call.callId){RC.deadCalls=RC.deadCalls||{};RC.deadCalls[call.callId]=Date.now();Object.keys(RC.deadCalls).forEach(k=>{if(Date.now()-RC.deadCalls[k]>300000)delete RC.deadCalls[k];});}
   if(call){
     call.gen=(call.gen||0)+1;
@@ -11736,6 +11881,7 @@ function rcRender(keepScroll){
       }else{
         h+='<button type="button" class="rc-prof-head" data-rcset="profile">'+rcAvatarHTML(me)+'<span class="rc-set-txt"><b>'+esc(RC.profile.display_name||'')+'</b><small>'+esc(t.roles[RC.profile.role]||'')+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></button>'
           +'<nav class="rc-set-list" aria-label="'+esc(rcz().tabSettings)+'">'
+          +row('sos',rcalert().title,rcAlertPerm()==='granted'?rcalert().on:(rcAlertPerm()==='denied'?rcalert().denied:rcalert().off),'id="rcAlertsRow"')
           +row('smile',t.myAvatar,w.avatarSub,'data-rcset="avatar"')
           +row('check',rcacct().title,rcacct().sub,'data-rcset="account"')
           +'<a class="rc-set-row" href="privacidad-app.html" target="_blank" rel="noopener"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span class="rc-set-txt"><b>'+esc(w.privTerms)+'</b><small>'+esc(w.privTermsSub)+'</small></span><span class="rc-set-chev" aria-hidden="true">›</span></a>'
@@ -11745,6 +11891,7 @@ function rcRender(keepScroll){
       }
     }else{
       h+='<div class="rc-searchwrap">'+rcIcon('search')+'<input id="rcListSearch" class="rc-search" type="search" placeholder="'+esc(rcPlain(rcx().searchChats))+'" aria-label="'+esc(rcPlain(rcx().searchChats))+'" value="'+esc(RC.listSearch||'')+'"></div>';
+      h+=rcAlertBannerHTML(); /* v256 activar avisos con un toque */
       const visibleConvs=RC.convs.slice().sort((a,b)=>String((RC.last[b.id]&&RC.last[b.id].created_at)||b.created_at||'').localeCompare(String((RC.last[a.id]&&RC.last[a.id].created_at)||a.created_at||''))); /* v254 ninguna invitacion se oculta por llamarse igual */
       if(visibleConvs.length){
         h+=visibleConvs.map(rcConvRowHTML).join('');
@@ -11862,6 +12009,8 @@ function rcShareLocation(){
 function rcBind(){
   const t=rct();const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener('click',fn);};
   on('rcClose',()=>navCloseLayer('realchat',closeRealChat));
+  on('rcAlertBanner',()=>rcAskAlerts(true)); /* v256 */
+  on('rcAlertsRow',()=>rcAskAlerts(true));
   on('rcEnterNow',async()=>{
     const name=((document.getElementById('rcName')||{}).value||'').trim().slice(0,40);RC.entryName=name;
     if(!(document.getElementById('rcConsent')||{}).checked){RC.err=t.needConsent;rcRender();return;}

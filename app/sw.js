@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v255';
+const CACHE = 'okapizo-app-v256';
 const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -198,5 +198,44 @@ self.addEventListener('fetch', (event) => {
     } catch (e) {
       return new Response('', { status: 504, statusText: 'Sin conexión' });
     }
+  })());
+});
+
+
+/* v256 notificaciones Conecta: tocar abre la app en ese chat.
+   'push' queda listo para cuando el servidor (Supabase + VAPID)
+   envie avisos con la app cerrada del todo. */
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) {
+    try { data = { body: event.data ? event.data.text() : '' }; } catch (e2) {}
+  }
+  const title = data.title || 'OKAPIZO Conecta';
+  const opts = {
+    body: data.body || '',
+    icon: 'icons/icon-192.png?v=guardian',
+    badge: 'icons/icon-192.png?v=guardian',
+    tag: data.tag || 'okapizo-conecta',
+    renotify: true,
+    requireInteraction: !!data.requireInteraction,
+    vibrate: data.vibrate || [200, 100, 200],
+    data: { convId: data.convId || '', kind: data.kind || 'message', url: data.url || ('./?conecta=' + (data.convId || '')) }
+  };
+  event.waitUntil(self.registration.showNotification(title, opts));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const d = (event.notification && event.notification.data) || {};
+  const target = new URL(d.url || './?conecta=', self.location.href).href;
+  event.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of list) {
+      if ('focus' in client) {
+        await client.focus();
+        try { client.postMessage({ type: 'OKAPIZO_OPEN_CONECTA', convId: d.convId || '', kind: d.kind || '' }); } catch (e) {}
+        return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
   })());
 });
