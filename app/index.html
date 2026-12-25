@@ -3619,8 +3619,8 @@ body:not([data-page="legal"]) .credits{display:none!important}
 @media(max-width:460px){.topbar .btn-web{min-height:42px;padding:8px 12px;font-size:13.5px;gap:5px}.topbar .btn-web svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.topbar .btn-web:active{transform:none}}
 </style>
-<style id="ok-v239-people">
-/* v239 Mi gente: Familia/Colegio, foto real, nombre, Quiero a..., voz grabada local.
+<style id="ok-v240-people">
+/* v240 Mi gente: Familia/Colegio, foto real, nombre, Quiero a..., voz grabada local.
    Ordenado, bonito, elegante, minimalista, estilo Meta pro. Una sola letra: Inter. */
 .page-mivoz .people{margin:16px 0 4px;font-family:Inter,sans-serif}
 .page-mivoz .people-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
@@ -4667,7 +4667,7 @@ const MIVOZ_LISTEN_T={
  it:{listen:'🔊 Ascolta',intro:'Tocca una categoria e poi un disegno. Lo dico io per te, con la tua voce scelta. Tocca Ascolta per sentirlo ancora.'}};
 function mivozlt(){ return MIVOZ_LISTEN_T[L()]||MIVOZ_LISTEN_T.es; }
 
-/* ===== v239 Mi gente: Familia y Colegio con foto real =====
+/* ===== v240 Mi gente: Familia y Colegio con foto real =====
    Categorías ordenadas en Mi voz/pictogramas. Foto y voz grabada
    viven solo en este móvil (IndexedDB), nunca se suben. Tocar una
    tarjeta dice «Quiero a…» con la voz elegida; el altavoz reproduce
@@ -4683,8 +4683,8 @@ function ppt(){ return PEOPLE_T[L()]||PEOPLE_T.es; }
 const PEOPLE=[
  {id:'padre',cat:'casa',role:{es:'Padre',en:'Father',pt:'Pai',fr:'Père',it:'Padre'},def:{es:'Papá',en:'Dad',pt:'Pai',fr:'Papa',it:'Papà'}},
  {id:'madre',cat:'casa',role:{es:'Madre',en:'Mother',pt:'Mãe',fr:'Mère',it:'Madre'},def:{es:'Mamá',en:'Mum',pt:'Mãe',fr:'Maman',it:'Mamma'}},
- {id:'hijo',cat:'casa',role:{es:'Hijo',en:'Son',pt:'Filho',fr:'Fils',it:'Figlio'},def:{es:'Hijo',en:'Son',pt:'Filho',fr:'Fils',it:'Figlio'}},
- {id:'hija',cat:'casa',role:{es:'Hija',en:'Daughter',pt:'Filha',fr:'Fille',it:'Figlia'},def:{es:'Hija',en:'Daughter',pt:'Filha',fr:'Fille',it:'Figlia'}},
+ {id:'hijo',cat:'casa',role:{es:'Hermano',en:'Brother',pt:'Irmão',fr:'Frère',it:'Fratello'},def:{es:'Hermano',en:'Brother',pt:'Irmão',fr:'Frère',it:'Fratello'}},
+ {id:'hija',cat:'casa',role:{es:'Hermana',en:'Sister',pt:'Irmã',fr:'Sœur',it:'Sorella'},def:{es:'Hermana',en:'Sister',pt:'Irmã',fr:'Sœur',it:'Sorella'}},
  {id:'cuidador',cat:'casa',role:{es:'Cuidador',en:'Carer',pt:'Cuidador',fr:'Aidant',it:'Assistente'},def:{es:'Cuidador',en:'Carer',pt:'Cuidador',fr:'Aidant',it:'Assistente'}},
  {id:'cuidadora',cat:'casa',role:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'},def:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'}},
  {id:'profesora',cat:'cole',role:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'},def:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'}},
