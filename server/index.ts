@@ -304,6 +304,8 @@ Deno.serve(async (req) => {
       const cfg = await loadVapid();
       return json({ ok: true, vapid_public_key: cfg.publicKey });
     }
+    // v264: un cron ajeno (push_call_jobs) no debe spamear errores.
+    if (body.type === "cron_calls") return json({ ok: true, ignored: true });
     // Todo lo demas envia push: asegurar VAPID cargado/generado.
     await loadVapid();
     // 2) Webhook de base de datos (mensaje nuevo), verificado contra
@@ -320,7 +322,7 @@ Deno.serve(async (req) => {
       const { count, error } = await admin.from("push_subscriptions")
         .select("id", { count: "exact", head: true })
         .eq("user_id", userData.user.id);
-      if (error) throw error;
+      if (error) return json({ ok: false, error: "diag_failed", code: (error as {code?:string}).code || "" }, 500);
       return json({ ok: true, subscriptions: count || 0 });
     }
     // 3) Llamada / perdida desde la app (JWT + membresia)
