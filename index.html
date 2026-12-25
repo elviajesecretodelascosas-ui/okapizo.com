@@ -31,12 +31,12 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.08}
 .btn-navy{background:var(--navy);color:#fff;box-shadow:var(--shadow-s)}
 /* NAV */
 nav{position:sticky;top:0;z-index:50;background:rgba(7,26,61,.92);backdrop-filter:blur(14px);color:#fff}
-.nav-in{display:flex;align-items:center;gap:18px;padding:12px 22px;max-width:1180px;margin:0 auto}
+.nav-in{display:flex;align-items:center;gap:14px;padding:12px 22px;max-width:1180px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.02em}
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 .brand span{color:var(--gold2)}
-.nav-links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
-.nav-links a{opacity:.88}.nav-links a:hover{opacity:1;color:var(--gold2)}
+.nav-links{display:flex;gap:20px;margin-left:auto;font-weight:600;font-size:14.5px;white-space:nowrap}
+.nav-links a{opacity:.88;white-space:nowrap}.nav-links a:hover{opacity:1;color:var(--gold2)}
 .langs{display:flex;gap:4px;margin-left:8px}
 .langs button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;font:700 12px 'Inter';padding:6px 9px;border-radius:999px;cursor:pointer}
 .langs button.on{background:var(--gold);color:#3a2703;border-color:var(--gold)}
@@ -210,7 +210,7 @@ section{padding:72px 0;scroll-margin-top:70px}
  <a class="brand" href="#inicio"><img src="app/okapizo-avatar-superheroe.webp?v=app" alt="OKAPIZO"><span style="color:#fff">OKAPI<span style="color:var(--gold2)">ZO</span></span></a>
  <div class="nav-links">
   <a href="#app" data-i="n_app">La app</a><a href="#libros" data-i="n_books">Libros</a>
-  <a href="#audiolibros" data-i="n_audio">Audiolibros</a><a href="#tienda" data-i="n_shop">Tienda</a><a href="#historia" data-i="n_story">Historia</a>
+  <a href="#audiolibros" data-i="n_audio">Audiolibros</a><a href="#tienda" data-i="n_shop">Tienda</a><a href="#historia" data-i="n_story">Historia</a><a href="#mision" data-i="n_mission">Misión y visión</a>
   <a href="#beta" data-i="n_beta">Beta</a>
  </div>
  <div class="langs" id="langs">
@@ -368,14 +368,8 @@ section{padding:72px 0;scroll-margin-top:70px}
  <p class="mantra" data-i="st_mantra">Diferente no es menos. <em>Diferente es único.</em> ♾️</p></div>
 </div></div></section>
 
-<section class="beta" id="beta"><div class="wrap">
- <h2 data-i="beta_t">Buscamos 5–10 familias para la beta</h2>
- <p data-i="beta_p">Prueba la app una semana y ayúdanos a mejorarla con tu experiencia real. Tu mirada hace OKAPIZO mejor para muchas familias.</p>
- <a class="btn btn-gold" href="https://okapizo.com/beta/?utm_source=okapizo.com&utm_medium=beta&utm_campaign=beta-familias" data-i="beta_cta">Quiero participar</a>
-</div></section>
-
-<section><div class="wrap">
- <div class="sec-head"><p class="eyebrow" data-i="m_eyebrow">Misión · Visión · Objetivos</p>
+<section class="conocenos" id="mision"><div class="wrap">
+ <div class="sec-head"><p class="eyebrow" data-i="c_eyebrow">Conócenos · Misión · Visión · Objetivos</p>
  <h2 data-i="m_title">Nació en casa, con el corazón en la mano</h2></div>
  <div class="mission">
   <div class="card"><div class="inf" aria-hidden="true">♾️</div><h3 data-i="m1t">Misión</h3><p data-i="m1">Nacimos en una casa donde el amor aprendió a escuchar sin prisa. Nuestra misión es acompañar a cada persona neurodivergente y a su familia con herramientas sencillas y cálidas, para que comunicarse, calmarse y pedir ayuda sea un poco más fácil cada día.</p></div>
@@ -387,13 +381,20 @@ section{padding:72px 0;scroll-margin-top:70px}
  </div>
 </div></section>
 
+<section class="beta" id="beta"><div class="wrap">
+ <h2 data-i="beta_t">Buscamos 5–10 familias para la beta</h2>
+ <p data-i="beta_p">Prueba la app una semana y ayúdanos a mejorarla con tu experiencia real. Tu mirada hace OKAPIZO mejor para muchas familias.</p>
+ <a class="btn btn-gold" href="https://okapizo.com/beta/?utm_source=okapizo.com&utm_medium=beta&utm_campaign=beta-familias" data-i="beta_cta">Quiero participar</a>
+</div></section>
+
+
 <footer><div class="wrap">
  <div class="foot-grid">
   <div><a class="brand" href="#inicio" style="margin-bottom:14px"><img src="app/okapizo-avatar-superheroe.webp?v=app" alt="OKAPIZO"><span style="color:#fff">OKAPI<span style="color:var(--gold2)">ZO</span></span></a>
   <p data-i="foot_p">App gratuita, libros y calma para familias neurodivergentes, en 5 idiomas.</p></div>
   <div><h4 data-i="foot_explore">Explorar</h4>
    <a href="https://okapizo.com/app/" data-i="n_app">La app</a><a href="#libros" data-i="n_books">Libros</a>
-   <a href="#audiolibros" data-i="n_audio">Audiolibros</a><a href="#tienda" data-i="n_shop">Tienda</a><a href="https://okapizo.com/beta/">Beta</a>
+   <a href="#audiolibros" data-i="n_audio">Audiolibros</a><a href="#tienda" data-i="n_shop">Tienda</a><a href="#mision" data-i="n_mission">Misión y visión</a><a href="https://okapizo.com/beta/">Beta</a>
    <a href="mailto:okapizoss@gmail.com">okapizoss@gmail.com</a></div>
   <div><h4 data-i="foot_social">Redes</h4>
    <a href="https://www.instagram.com/okapizo.oficial/">Instagram @okapizo.oficial</a>
@@ -411,7 +412,7 @@ section{padding:72px 0;scroll-margin-top:70px}
 
 <script>
 const I18N={
-en:{n_app:"The app",n_books:"Books",n_shop:"Shop",n_story:"Story",n_beta:"Beta",cta_app:"Open the free app",cta_books:"See the books",
+en:{n_app:"The app",n_books:"Books",n_shop:"Shop",n_story:"Story",n_beta:"Beta",n_mission:"Mission & vision",c_eyebrow:"About us · Mission · Vision · Goals",cta_app:"Open the free app",cta_books:"See the books",
 h_eyebrow:"ASD family · App, books and calm",h_title:"When there are no words, <em>OKAPIZO</em> helps say it.",
 h_lead:"An okapi guardian for neurodivergent children, teens and adults and their families: communicate, calm down and feel understood, at your own pace.",
 h_note:"Free · No sign-up · 5 languages · All ages",chip_sos:"SOS in one tap",chip_calm:"Calm with a warm voice",hero_fam:"A family living autism, creating with love",ref_img:"Reference image",
@@ -445,7 +446,7 @@ m3t:"Goals",m3:"• A free app that hugs in the hard moments.\n• Books and aud
 foot_p:"Free app, books and calm for neurodivergent families, in 5 languages.",foot_explore:"Explore",foot_social:"Social",
 legal1:"OKAPIZO · okapizo.com · A family project in formation, seeking professional review. Not an official mascot or recognised symbol.",
 legal2:"Created with love by the OKAPIZO Family, a family living with ASD",legal3:"All rights reserved to Maikel Darwin Duran Lopez."},
-pt:{n_app:"A app",n_books:"Livros",n_shop:"Loja",n_story:"História",n_beta:"Beta",cta_app:"Abrir a app grátis",cta_books:"Ver os livros",
+pt:{n_app:"A app",n_books:"Livros",n_shop:"Loja",n_story:"História",n_beta:"Beta",n_mission:"Missão e visão",c_eyebrow:"Conhece-nos · Missão · Visão · Objetivos",cta_app:"Abrir a app grátis",cta_books:"Ver os livros",
 h_eyebrow:"Família TEA · App, livros e calma",h_title:"Quando não há palavras, o <em>OKAPIZO</em> ajuda a dizê-lo.",
 h_lead:"Um guardião ocapi para crianças, jovens e adultos neurodivergentes e as suas famílias: comunicar, acalmar e sentir-se compreendidos, ao vosso ritmo.",
 h_note:"Grátis · Sem registo · 5 idiomas · Todas as idades",chip_sos:"SOS num toque",chip_calm:"Calma com voz quente",hero_fam:"Uma família que vive o TEA, criando com amor",ref_img:"Imagem de referência",
@@ -479,7 +480,7 @@ m3t:"Objetivos",m3:"• Uma app grátis que abraça nos momentos difíceis.\n•
 foot_p:"App grátis, livros e calma para famílias neurodivergentes, em 5 idiomas.",foot_explore:"Explorar",foot_social:"Redes",
 legal1:"OKAPIZO · okapizo.com · Projeto familiar em formação, à procura de revisão profissional. Não é mascote oficial nem símbolo reconhecido.",
 legal2:"Criado com amor pela Família OKAPIZO, uma família que vive o TEA",legal3:"Todos os direitos reservados a Maikel Darwin Duran Lopez."},
-fr:{n_app:"L'appli",n_books:"Livres",n_shop:"Boutique",n_story:"Histoire",n_beta:"Bêta",cta_app:"Ouvrir l'appli gratuite",cta_books:"Voir les livres",
+fr:{n_app:"L'appli",n_books:"Livres",n_shop:"Boutique",n_story:"Histoire",n_beta:"Bêta",n_mission:"Mission et vision",c_eyebrow:"Qui sommes-nous · Mission · Vision · Objectifs",cta_app:"Ouvrir l'appli gratuite",cta_books:"Voir les livres",
 h_eyebrow:"Famille TSA · Appli, livres et calme",h_title:"Quand les mots manquent, <em>OKAPIZO</em> aide à le dire.",
 h_lead:"Un gardien okapi pour les enfants, jeunes et adultes neurodivergents et leurs familles : communiquer, se calmer et se sentir compris, à votre rythme.",
 h_note:"Gratuit · Sans inscription · 5 langues · Tous âges",chip_sos:"SOS en un toucher",chip_calm:"Calme à voix douce",hero_fam:"Une famille qui vit l’autisme, créée avec amour",ref_img:"Image de référence",
@@ -513,7 +514,7 @@ m3t:"Objectifs",m3:"• Une appli gratuite qui câline dans les moments difficil
 foot_p:"Appli gratuite, livres et calme pour les familles neurodivergentes, en 5 langues.",foot_explore:"Explorer",foot_social:"Réseaux",
 legal1:"OKAPIZO · okapizo.com · Projet familial en formation, en recherche de relecture professionnelle. Ni mascotte officielle ni symbole reconnu.",
 legal2:"Créé avec amour par la Famille OKAPIZO, une famille qui vit le TSA",legal3:"Tous droits réservés à Maikel Darwin Duran Lopez."},
-it:{n_app:"L'app",n_books:"Libri",n_shop:"Negozio",n_story:"Storia",n_beta:"Beta",cta_app:"Apri l'app gratuita",cta_books:"Vedi i libri",
+it:{n_app:"L'app",n_books:"Libri",n_shop:"Negozio",n_story:"Storia",n_beta:"Beta",n_mission:"Missione e visione",c_eyebrow:"Chi siamo · Missione · Visione · Obiettivi",cta_app:"Apri l'app gratuita",cta_books:"Vedi i libri",
 h_eyebrow:"Famiglia TEA · App, libri e calma",h_title:"Quando mancano le parole, <em>OKAPIZO</em> aiuta a dirlo.",
 h_lead:"Un guardiano okapi per bambini, giovani e adulti neurodivergenti e le loro famiglie: comunicare, calmarsi e sentirsi capiti, al vostro ritmo.",
 h_note:"Gratis · Senza registrazione · 5 lingue · Tutte le età",chip_sos:"SOS in un tocco",chip_calm:"Calma con voce calda",hero_fam:"Una famiglia che vive l’autismo, creando con amore",ref_img:"Immagine di riferimento",
