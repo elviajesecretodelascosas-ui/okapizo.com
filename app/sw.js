@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v265';
+const CACHE = 'okapizo-app-v266';
 const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -230,7 +230,16 @@ self.addEventListener('push', (event) => {
     data: { convId: data.convId || '', callId: data.callId || '', kind: kind,
             url: data.url || ('./?conecta=' + (data.convId || '')) }
   };
-  event.waitUntil(self.registration.showNotification(title, opts));
+  event.waitUntil((async () => {
+    /* v266 badge del icono con el total del buzón que manda el servidor */
+    try {
+      if (typeof data.badge === 'number' && self.navigator && self.navigator.setAppBadge) {
+        if (data.badge > 0) await self.navigator.setAppBadge(data.badge);
+        else if (self.navigator.clearAppBadge) await self.navigator.clearAppBadge();
+      }
+    } catch (e) {}
+    await self.registration.showNotification(title, opts);
+  })());
 });
 self.addEventListener('pushsubscriptionchange', (event) => {
   /* El navegador rota la suscripcion: re-suscribir con la misma clave

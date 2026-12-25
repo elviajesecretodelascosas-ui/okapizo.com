@@ -1209,6 +1209,20 @@ main{padding-top:6px}
 .rc-err{background:#fdecec;border:1px solid #f0c9c9;color:#7a1f1f;border-radius:14px;padding:11px 13px;line-height:1.45}
 .rc-ok{background:#e7f6ec;border:1px solid #bfe3cc;color:#14532d;border-radius:14px;padding:11px 13px}
 .rc-row{display:flex;gap:9px;align-items:end;margin:10px 0}.rc-row.wrap{flex-wrap:wrap;align-items:center}.rc-row .grow{flex:1}
+.rc-mailbox{background:linear-gradient(135deg,#0b3556,#0b4f8a);border-radius:20px;padding:14px 15px;margin:0 0 12px;color:#fff;box-shadow:0 10px 24px rgba(11,53,86,.18)}
+.rc-mailbox-top{display:flex;align-items:center;gap:11px}
+.rc-mailbox-ic{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#f2c96b}
+.rc-mailbox-ic svg{width:24px;height:24px}
+.rc-mailbox b{font-size:17px}
+.rc-mailbox small{display:block;opacity:.88;margin-top:2px;line-height:1.35}
+.rc-mailbox-count{margin-left:auto;flex:none;min-width:30px;height:30px;line-height:30px;border-radius:15px;background:#d9a441;color:#fff;font-weight:900;text-align:center;padding:0 8px}
+.rc-mailbox-list{margin-top:10px;display:grid;gap:7px}
+.rc-mailbox-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 11px;font:inherit;color:#fff;cursor:pointer}
+.rc-mailbox-item .grow{flex:1;min-width:0}
+.rc-mailbox-item b{font-size:15px}
+.rc-mailbox-item small{opacity:.85}
+.rc-mailbox-item .rc-unread{margin:0}
+.rc-mailbox-seen{width:100%;background:transparent;border:0;color:#f2c96b;font:inherit;font-weight:800;padding:7px;cursor:pointer}
 .rc-entry,.rc-conv{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:1px solid #e6cf96;border-radius:18px;padding:13px 14px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(11,31,51,.06)}
 .rc-entry .grow,.rc-conv .grow{flex:1;min-width:0}.rc-entry small,.rc-conv small{display:block;color:#5b6b7c;line-height:1.4}
 .rc-ava{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:#eef4fb;font-size:20px}
@@ -4729,7 +4743,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=265',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=266',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4892,7 +4906,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=265',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=266',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4920,7 +4934,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=265',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=266',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -10492,7 +10506,7 @@ it:{title:'Account salvato su questo telefono',sub:'Le tue chat restano su quest
 function rcacct(){return RC_ACCT[L()]||RC_ACCT.es;}
 
 
-const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],pickedContacts:[],listSearch:'',last:{},unread:{},view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,codeDraft:'',codeErr:'',codeBusy:false,codeOpen:false,resendBusy:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
+const RC={client:null,user:null,profile:null,convs:[],members:{},current:null,msgs:[],unsub:null,pending:'',inviteLink:'',busy:false,err:'',notice:'',newOpen:false,inviteName:'',inviteTel:'',inviteMail:'',contactNote:'',attach:null,attachOpen:false,quickOpen:false,uploadPct:-1,signed:{},signedBad:{},reactions:{},replyTo:null,search:'',rec:null,recChunks:[],emoOpen:false,avaSigned:{},avaSignedBad:{},chatType:0,batch:[],pickedContacts:[],listSearch:'',last:{},unread:{},missed:[],view:'chats',setView:null,menuOpen:false,contactSearch:'',inviteOpen:false,threadMenuOpen:false,msgMenu:null,loaded:false,entering:false,codeDraft:'',codeErr:'',codeBusy:false,codeOpen:false,resendBusy:false,callApi:null,callMode:null,callTimer:null,callWaitTimer:null,callJoined:false,callPeers:0};
 try{const p=new URLSearchParams(location.search);const c=String(p.get('chatreal')||'').trim().toUpperCase();if(/^OK-[A-Z0-9]{8}$/.test(c)){RC.pending=c;sessionStorage.setItem('okapizo:chatreal-pending',c);localStorage.setItem('okapizo:chatreal-pending',c);}else{const sv=String(sessionStorage.getItem('okapizo:chatreal-pending')||localStorage.getItem('okapizo:chatreal-pending')||'').trim().toUpperCase();RC.pending=/^OK-[A-Z0-9]{8}$/.test(sv)?sv:'';}}catch(e){}
 
 const RC_ACCEPT_T={
@@ -10572,7 +10586,7 @@ async function rcLoad(keepErr){
     RC.user=(sess&&sess.user)||prevUser||null;
     if(!RC.user){try{const u=await c.auth.getUser();RC.user=(u.data&&u.data.user)||null;}catch(e){}}
     if(seq!==RC.loadSeq||sgen!==(RC.sessionGen||0))return;
-    if(!RC.user){RC.profile=null;RC.convs=[];RC.members={};RC.last={};RC.unread={};RC.current=null;RC.msgs=[];}
+    if(!RC.user){RC.profile=null;RC.convs=[];RC.members={};RC.last={};RC.unread={};RC.missed=[];RC.current=null;RC.msgs=[];}
     if(RC.user){
       rcSetSessionHint(true);
       const pr=await c.from('profiles').select('*').eq('id',RC.user.id).maybeSingle();
@@ -10606,6 +10620,7 @@ async function rcLoad(keepErr){
         }));
         if(seq!==RC.loadSeq)return;
         RC.members=newMembers;RC.last=newLast;RC.unread=newUnread;if(!RC.codeErr&&!keepErr)RC.err='';
+        await rcMailboxLoad(c); /* v266 buzón: perdidas del servidor + locales */
         if(RC.current&&RC.convs.some(x=>x.id===RC.current))await rcOpenThread(RC.current,true);
         else if(RC.current){RC.current=null;RC.msgs=[];if(RC.unsub){RC.unsub();RC.unsub=null;}}
       }
@@ -10714,7 +10729,7 @@ async function rcSystemNotify(title,body,opts){
 }
 function rcSetBadge(){
   try{
-    const total=Object.values(RC.unread||{}).reduce((a,b)=>a+(b||0),0);
+    const total=Object.values(RC.unread||{}).reduce((a,b)=>a+(b||0),0)+rcMissedUnseen();
     if(total>0&&navigator.setAppBadge)navigator.setAppBadge(total).catch(()=>{});
     else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});
   }catch(e){}
@@ -10860,6 +10875,88 @@ function rcAlertBannerHTML(){
   const sub=perm==='denied'?a.denied:(perm==='granted'?a.pushOff:a.bannerB); /* v260 permiso sin push guardado = no suena en TikTok */
   return '<button type="button" class="rc-alert-banner" id="rcAlertBanner"><span class="rc-set-ic">'+rcIcon('sos')+'</span><span><b>'+esc(a.bannerT)+'</b><small>'+esc(sub)+'</small></span></button>';
 }
+
+/* ===== v266 Buzón Conecta =====
+   Al entrar se ve de un vistazo: mensajes sin leer + llamadas y
+   videollamadas perdidas sin ver. Las perdidas viven en el servidor
+   (conecta_call_log, las crea la Edge Function al enviar el push
+   'missed': así quedan aunque el móvil estuviera en TikTok, bloqueado
+   o con la app cerrada). Si la tabla aún no está desplegada, respaldo
+   local en este móvil para las que se vieron sonar aquí. */
+const RC_BOX_T={
+ es:{title:'Tu buzón',empty:'Todo al día 💛 Sin mensajes ni llamadas perdidas.',msgs:'mensajes sin leer',msg1:'mensaje sin leer',calls:'llamadas perdidas',call1:'llamada perdida',vcalls:'videollamadas perdidas',vcall1:'videollamada perdida',seen:'Marcar todo como visto',tap:'Toca para abrir el chat'},
+ en:{title:'Your mailbox',empty:'All caught up 💛 No unread messages or missed calls.',msgs:'unread messages',msg1:'unread message',calls:'missed calls',call1:'missed call',vcalls:'missed video calls',vcall1:'missed video call',seen:'Mark all as seen',tap:'Tap to open the chat'},
+ pt:{title:'A tua caixa',empty:'Tudo em dia 💛 Sem mensagens nem chamadas perdidas.',msgs:'mensagens por ler',msg1:'mensagem por ler',calls:'chamadas perdidas',call1:'chamada perdida',vcalls:'videochamadas perdidas',vcall1:'videochamada perdida',seen:'Marcar tudo como visto',tap:'Toca para abrir o chat'},
+ fr:{title:'Ta boîte',empty:'Tout est à jour 💛 Aucun message ni appel manqué.',msgs:'messages non lus',msg1:'message non lu',calls:'appels manqués',call1:'appel manqué',vcalls:'appels vidéo manqués',vcall1:'appel vidéo manqué',seen:'Tout marquer comme vu',tap:'Touche pour ouvrir la discussion'},
+ it:{title:'La tua casella',empty:'Tutto aggiornato 💛 Nessun messaggio o chiamata persa.',msgs:'messaggi da leggere',msg1:'messaggio da leggere',calls:'chiamate perse',call1:'chiamata persa',vcalls:'videochiamate perse',vcall1:'videochiamata persa',seen:'Segna tutto come visto',tap:'Tocca per aprire la chat'}};
+function rcbox(){return RC_BOX_T[L()]||RC_BOX_T.es;}
+function rcMissedUnseen(){return (RC.missed||[]).filter(x=>!x.seen_at).length;}
+function rcMailboxLocal(){try{return JSON.parse(localStorage.getItem('okapizo:rc-missed-local')||'[]')||[];}catch(e){return[];}}
+function rcMailboxLocalSave(list){try{localStorage.setItem('okapizo:rc-missed-local',JSON.stringify((list||[]).slice(0,50)));}catch(e){}}
+function rcMailboxLocalAdd(convId,callId,video,peerName){
+  if(!convId||!callId)return;
+  const list=rcMailboxLocal();
+  if(list.some(x=>x.call_id===callId))return;
+  list.unshift({id:'local-'+callId,conversation_id:convId,call_id:callId,video:!!video,caller_name:peerName||'',created_at:new Date().toISOString(),seen_at:null,local:true});
+  rcMailboxLocalSave(list);
+  if(!RC.missed.some(x=>x.call_id===callId)){RC.missed=[list[0]].concat(RC.missed||[]);rcSetBadge();}
+}
+async function rcMailboxLoad(c){
+  let rows=null;
+  try{
+    const r=await c.from('conecta_call_log').select('id,conversation_id,caller_id,call_id,video,status,created_at,seen_at')
+      .eq('recipient_id',RC.user.id).eq('status','missed').order('created_at',{ascending:false}).limit(50);
+    if(r&&!r.error)rows=r.data||[];
+  }catch(e){}
+  const local=rcMailboxLocal();
+  if(rows){
+    const ids=new Set(rows.map(x=>x.call_id));
+    RC.missed=rows.concat(local.filter(x=>!ids.has(x.call_id)&&!x.seen_at));
+  }else{
+    RC.missed=local; /* servidor aún sin desplegar: no fingir, respaldo local */
+  }
+  rcSetBadge();
+}
+async function rcMailboxMarkSeen(convId){
+  const now=new Date().toISOString();
+  let changed=false;
+  (RC.missed||[]).forEach(x=>{if(!x.seen_at&&(!convId||x.conversation_id===convId)){x.seen_at=now;changed=true;}});
+  const local=rcMailboxLocal();let lchanged=false;
+  local.forEach(x=>{if(!x.seen_at&&(!convId||x.conversation_id===convId)){x.seen_at=now;lchanged=true;}});
+  if(lchanged)rcMailboxLocalSave(local);
+  if(changed){
+    rcSetBadge();
+    try{const c=await rcClient();let q=c.from('conecta_call_log').update({seen_at:now}).eq('recipient_id',RC.user.id).is('seen_at',null);
+      if(convId)q=q.eq('conversation_id',convId);await q;}catch(e){}
+  }
+}
+function rcMailboxHTML(){
+  const b=rcbox();
+  const un=Object.values(RC.unread||{}).reduce((a,x)=>a+(x||0),0);
+  const unseen=(RC.missed||[]).filter(x=>!x.seen_at);
+  const mc=unseen.filter(x=>!x.video).length, vc=unseen.filter(x=>x.video).length;
+  const total=un+unseen.length;
+  const parts=[];
+  if(un)parts.push(un+' '+(un===1?b.msg1:b.msgs));
+  if(mc)parts.push(mc+' '+(mc===1?b.call1:b.calls));
+  if(vc)parts.push(vc+' '+(vc===1?b.vcall1:b.vcalls));
+  let h='<section class="rc-mailbox" aria-label="'+esc(b.title)+'"><div class="rc-mailbox-top"><span class="rc-mailbox-ic">'+rcIcon('mail')+'</span>'
+    +'<span><b>'+esc(b.title)+'</b><small>'+esc(total?parts.join(' · '):b.empty)+'</small></span>'
+    +(total?'<span class="rc-mailbox-count">'+total+'</span>':'')+'</div>';
+  const items=(RC.missed||[]).slice(0,10);
+  if(items.length){
+    h+='<div class="rc-mailbox-list">'+items.map(x=>{
+      const conv=(RC.convs||[]).find(c2=>c2.id===x.conversation_id);
+      const name=x.caller_name||(x.caller_id?rcMemberName(x.conversation_id,x.caller_id):'')||(conv?rcConvTitle(conv):'OKAPIZO');
+      const label=x.video?(rcbox().vcall1):(rcbox().call1);
+      return '<button type="button" class="rc-mailbox-item" data-rcconv="'+esc(x.conversation_id)+'">'
+        +'<span aria-hidden="true">'+(x.video?'🎥':'📞')+'</span><span class="grow"><b>'+esc(name)+'</b><small>'+esc(label)+' · '+esc(rcListTime(x.created_at))+' · '+esc(b.tap)+'</small></span>'
+        +(!x.seen_at?'<span class="rc-unread">1</span>':'')+'</button>';
+    }).join('')+'</div>';
+    if(unseen.length)h+='<button type="button" class="rc-mailbox-seen" id="rcMailboxSeen">'+esc(b.seen)+'</button>';
+  }
+  return h+'</section>';
+}
 function rcMsgAlert(row){
   if(!row||!RC.user||row.sender_id===RC.user.id||row.deleted_at)return;
   RC.alertSeen=RC.alertSeen||{};
@@ -10971,6 +11068,7 @@ function rcGlobalListen(force){
     const ch=c.channel('rc-global-'+uid+'-'+Date.now().toString(36))
       .on('postgres_changes',{event:'*',schema:'public',table:'messages'},pl=>{const row=(pl&&(pl.new||pl.old))||{};if(pl.eventType==='INSERT')rcMsgAlert(row);if(row.sender_id&&row.sender_id===uid&&pl.eventType==='INSERT')return;kick();})
       .on('postgres_changes',{event:'*',schema:'public',table:'conversation_members'},()=>kick())
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'conecta_call_log'},()=>kick()) /* v266 perdida nueva -> buzón vivo */
       .subscribe(status=>{
         RC.globalStatus=status;
         if(status==='SUBSCRIBED'){rcAlertPoll();}
@@ -11013,7 +11111,7 @@ async function rcOpenThread(id,skipRender){
       .subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){setTimeout(()=>{if(RC.current===id&&!document.hidden)rcOpenThread(id,true);},5000);}});
     RC.unsub=()=>c.removeChannel(ch);
     await c.rpc('mark_read',{conv:id});
-    RC.unread[id]=0;
+    RC.unread[id]=0;rcMailboxMarkSeen(id); /* v266 abrir el chat limpia su buzón */
   }catch(e){if(seq===RC.threadSeq&&RC.current===id)RC.err=rcErrText(e);}
   if(seq!==RC.threadSeq||RC.current!==id)return;
   await rcLoadReactions();rcSignAttachments();
@@ -12001,7 +12099,7 @@ async function rcCallSignal(convId,p){
     if(call.ringVib)clearInterval(call.ringVib);
     call.ringVib=setInterval(()=>{if(call.state!=='incoming'){clearInterval(call.ringVib);call.ringVib=null;return;}try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}catch(e){}},2800);
     if(call.timer)clearTimeout(call.timer);
-    call.timer=setTimeout(()=>{if(call.state==='incoming')rcHangupCall(true,true);},60000);
+    call.timer=setTimeout(()=>{if(call.state==='incoming'){rcMailboxLocalAdd(call.convId,call.callId,call.video,call.peerName);rcHangupCall(true,true);}},60000);
     return;
   }
   if(p.type==='ice'&&p.candidate&&(!call.callId||p.callId!==call.callId)){
@@ -12052,6 +12150,7 @@ async function rcCallSignal(convId,p){
     call.state='ended';call.gen=(call.gen||0)+1;
   }else if(p.type==='hangup'||p.type==='cancel'){
     if(p.type==='cancel'&&call.state==='connected')return;
+    if(call.state==='incoming')rcMailboxLocalAdd(convId,p.callId,call.video,call.peerName); /* v266 perdida al buzón */
     if(call.state==='incoming'||call.state==='connected'||call.state==='connecting'||call.state==='calling'){
       const wasConnected=call.state==='connected';
       rcHangupCall(false,true);
@@ -12100,7 +12199,7 @@ async function rcClearSessionState(){
   RC.callChans={};RC.globalFor=null;if(RC.globalTimer){clearTimeout(RC.globalTimer);RC.globalTimer=null;}
   if(RC.rec){try{RC.rec.stop();}catch(e){}RC.rec=null;}
   RC.user=null;RC.profile=null;RC.convs=[];RC.members={};RC.current=null;RC.msgs=[];
-  RC.last={};RC.unread={};RC.batch=[];RC.pickedContacts=[];RC.attach=null;RC.replyTo=null;
+  RC.last={};RC.unread={};RC.missed=[];RC.batch=[];RC.pickedContacts=[];RC.attach=null;RC.replyTo=null;
   RC.reactions={};RC.signed={};RC.signedBad={};RC.avaSigned={};RC.avaSignedBad={};
   RC.drafts={};RC.draftConv=null;RC.view='chats';RC.setView=null;RC.menuOpen=false;
   RC.inviteLink='';RC.err='';RC.loaded=false;
@@ -12204,6 +12303,7 @@ function rcRender(keepScroll){
           +'</nav>';
       }
     }else{
+      h+=rcMailboxHTML(); /* v266 buzón primero, como pidió Darwin */
       h+='<div class="rc-searchwrap">'+rcIcon('search')+'<input id="rcListSearch" class="rc-search" type="search" placeholder="'+esc(rcPlain(rcx().searchChats))+'" aria-label="'+esc(rcPlain(rcx().searchChats))+'" value="'+esc(RC.listSearch||'')+'"></div>';
       const visibleConvs=RC.convs.slice().sort((a,b)=>String((RC.last[b.id]&&RC.last[b.id].created_at)||b.created_at||'').localeCompare(String((RC.last[a.id]&&RC.last[a.id].created_at)||a.created_at||''))); /* v254 ninguna invitacion se oculta por llamarse igual */
       if(visibleConvs.length){
@@ -12253,7 +12353,7 @@ function rcRender(keepScroll){
   }
   h+='</div>';
   if(inApp){
-    const rcUnreadTotal=Object.values(RC.unread||{}).reduce((a,b)=>a+(b||0),0);const tabs=[['chats','chats',rcz().tabChats+(rcUnreadTotal?' ('+rcUnreadTotal+')':'')],['contacts','contacts',rcz().tabContacts],['settings','settings',rcz().tabSettings]];
+    const rcUnreadTotal=Object.values(RC.unread||{}).reduce((a,b)=>a+(b||0),0)+rcMissedUnseen();const tabs=[['chats','chats',rcz().tabChats+(rcUnreadTotal?' ('+rcUnreadTotal+')':'')],['contacts','contacts',rcz().tabContacts],['settings','settings',rcz().tabSettings]];
     h+='<nav class="rc-tabs" aria-label="OKAPIZO Conecta">'+tabs.map(x=>'<button type="button" class="rc-tab'+(RC.view===x[0]?' on':'')+'" data-rctab="'+x[0]+'" aria-current="'+(RC.view===x[0]?'page':'false')+'"><span class="ic" aria-hidden="true">'+rcIcon(x[1])+'</span><span>'+esc(x[2])+'</span></button>').join('')+'</nav>';
   }
   ov.innerHTML=h;
@@ -12436,6 +12536,7 @@ function rcBind(){
   const ta=document.getElementById('rcText');if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
     ta.addEventListener('input',()=>{const has=!!ta.value.trim()||!!RC.attach;const mic=document.getElementById('rcMic'),snd=document.getElementById('rcSend');if(mic)mic.hidden=has&&!RC.rec;if(snd)snd.hidden=!has;ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';});}
   on('rcMic',()=>rcToggleVoiceNote());
+  on('rcMailboxSeen',async()=>{await rcMailboxMarkSeen(null);rcRender();});
   on('rcFab',()=>{RC.view='contacts';RC.menuOpen=false;rcRender();const b=document.querySelector('#realChatOverlay .rc-body');if(b)b.scrollTop=0;});
   document.querySelectorAll('[data-rcdelmsg]').forEach(b=>b.addEventListener('click',async()=>{try{const c=await rcClient();const dm=RC.msgs.find(x=>x.id===b.dataset.rcdelmsg);rcMust(await c.from('messages').update({deleted_at:new Date().toISOString()}).eq('id',b.dataset.rcdelmsg));if(dm&&dm.attachment_path){try{await c.storage.from('chat-attachments').remove([dm.attachment_path]);}catch(e2){}}RC.msgs=RC.msgs.filter(x=>x.id!==b.dataset.rcdelmsg);}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
   document.querySelectorAll('[data-rcblock]').forEach(b=>b.addEventListener('click',async()=>{try{const c=await rcClient();rcMust(await c.from('blocks').insert({blocker_id:RC.user.id,blocked_id:b.dataset.rcblock}));RC.notice=t.done;}catch(e){RC.err=rcErrText(e);}rcRender(true);}));
