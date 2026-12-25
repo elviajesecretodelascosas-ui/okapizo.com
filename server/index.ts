@@ -123,7 +123,7 @@ async function sendToUsers(
   make: (lang: string) => Record<string, unknown>,
   opts: { ttl: number; urgency: string; topic?: string },
 ) {
-  if (!userIds.length) return { sent: 0, failed: 0, pruned: 0 };
+  if (!userIds.length) return { sent: 0, failed: 0, pruned: 0, subscriptions: 0 };
   const { data: subs, error } = await admin
     .from("push_subscriptions")
     .select("id,user_id,endpoint,p256dh,auth,lang")
@@ -149,7 +149,7 @@ async function sendToUsers(
       }
     }
   }));
-  return { sent, failed, pruned };
+  return { sent, failed, pruned, subscriptions: (subs || []).length };
 }
 
 async function handleMessage(record: Record<string, unknown>) {
@@ -323,7 +323,23 @@ Deno.serve(async (req) => {
         .select("id", { count: "exact", head: true })
         .eq("user_id", userData.user.id);
       if (error) return json({ ok: false, error: "diag_failed", code: (error as {code?:string}).code || "" }, 500);
-      return json({ ok: true, subscriptions: count || 0 });
+      const { count: total } = await admin.from("push_subscriptions")
+        .select("id", { count: "exact", head: true });
+      const { data: latest } = await admin.from("push_subscriptions")
+        .select("updated_at").order("updated_at", { ascending: false }).limit(1).maybeSingle();
+      return json({ ok: true, subscriptions: count || 0, total_subscriptions: total || 0, latest_updated_at: latest?.updated_at || null });
+    }
+    // 2c) Prueba real a mis propios moviles (v265)
+    if (body.type === "test_push") {
+      const authz = req.headers.get("Authorization") || "";
+      const token = authz.replace(/^Bearer\s+/i, "");
+      const { data: userData } = await admin.auth.getUser(token);
+      if (!userData?.user) return json({ error: "unauthorized" }, 401);
+      const result = await sendToUsers([userData.user.id], (lang) => ({
+        title: "OKAPIZO Conecta", body: tr(lang).msg, kind: "test",
+        tag: "okapizo-test-" + Date.now(), openLabel: tr(lang).open, url: "./?conecta=",
+      }), { ttl: 300, urgency: "high" });
+      return json({ ok: result.sent > 0, ...result });
     }
     // 3) Llamada / perdida desde la app (JWT + membresia)
     if (body.type === "call" || body.type === "missed") {
