@@ -3619,6 +3619,41 @@ body:not([data-page="legal"]) .credits{display:none!important}
 @media(max-width:460px){.topbar .btn-web{min-height:42px;padding:8px 12px;font-size:13.5px;gap:5px}.topbar .btn-web svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.topbar .btn-web:active{transform:none}}
 </style>
+<style id="ok-v239-people">
+/* v239 Mi gente: Familia/Colegio, foto real, nombre, Quiero a..., voz grabada local.
+   Ordenado, bonito, elegante, minimalista, estilo Meta pro. Una sola letra: Inter. */
+.page-mivoz .people{margin:16px 0 4px;font-family:Inter,sans-serif}
+.page-mivoz .people-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
+.page-mivoz .people-head h3{margin:0!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.02em;color:#173a56}
+.page-mivoz .people-head p{margin:2px 0 0;font-size:13px;font-weight:500;color:#68798c;line-height:1.35}
+.page-mivoz .people-mode{display:flex;flex:none;gap:4px;padding:4px;border-radius:999px;background:#eef1f5;border:1px solid #e6e2d8}
+.page-mivoz .people-mode button{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:#5b7186;font-family:Inter,sans-serif;font-size:14.5px;font-weight:650;letter-spacing:-.01em;cursor:pointer}
+.page-mivoz .people-mode button.on{background:#fff;color:#123a5c;box-shadow:0 2px 10px rgba(18,58,92,.14)}
+.page-mivoz .people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.page-mivoz .person{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:126px;padding:14px 6px 12px;border:1px solid #e6e2d8;border-radius:20px;background:#fff;color:#173a56;font-family:Inter,sans-serif;cursor:pointer;box-shadow:none}
+.page-mivoz .person:active{transform:scale(.98)}
+.page-mivoz .person .pphoto{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#e8f0fe;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #e9c46a}
+.page-mivoz .person .pinitial{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#e8f0fe,#fdf3dc);color:#123a5c;font-size:26px;font-weight:700;letter-spacing:-.02em;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #e9c46a}
+.page-mivoz .person .pname{margin-top:5px;max-width:100%;font-size:15.5px;font-weight:650;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-mivoz .person .prole{font-size:12.5px;font-weight:550;color:#68798c;line-height:1.2}
+.page-mivoz .person .pvoice{position:absolute;left:8px;top:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;color:#2f628a}
+.page-mivoz .person .pvoice svg{width:16px;height:16px}
+.page-mivoz .pedit{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:50%;background:#f4f6f9;color:#5b7186;display:grid;place-items:center;cursor:pointer}
+.page-mivoz .pedit svg{width:16px;height:16px}
+.page-mivoz .people-editor{margin-top:12px;padding:16px;border:1px solid #e6e2d8;border-radius:20px;background:#fff}
+.page-mivoz .people-editor h4{margin:0 0 4px;font-size:16px;font-weight:700;letter-spacing:-.01em;color:#173a56}
+.page-mivoz .people-editor .phint{margin:0 0 12px;font-size:13px;font-weight:500;color:#68798c;line-height:1.4}
+.page-mivoz .people-editor label{display:block;margin:0 0 6px;font-size:13.5px;font-weight:650;color:#173a56}
+.page-mivoz .people-editor input[type="text"]{width:100%;box-sizing:border-box;min-height:52px;padding:12px 14px;border:1px solid #d8dee7;border-radius:14px;font-family:Inter,sans-serif;font-size:16px;font-weight:550;color:#173a56;background:#fff}
+.page-mivoz .people-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.page-mivoz .people-actions button{min-height:50px;padding:10px 8px;border:1px solid #e6e2d8;border-radius:14px;background:#fff;color:#173a56;font-family:Inter,sans-serif;font-size:14.5px;font-weight:650;cursor:pointer}
+.page-mivoz .people-actions button.primary{background:#123a5c;border-color:#123a5c;color:#fff}
+.page-mivoz .people-actions button.recording{background:#fdecec;border-color:#f3c2c2;color:#a83e3e}
+.page-mivoz .people-actions button:disabled{opacity:.45;cursor:default}
+.page-mivoz .people button:focus-visible,.page-mivoz .people-editor input:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+@media(max-width:380px){.page-mivoz .people-grid{gap:8px}.page-mivoz .person{min-height:116px;padding:12px 4px 10px;border-radius:18px}.page-mivoz .person .pphoto,.page-mivoz .person .pinitial{width:56px;height:56px}.page-mivoz .person .pname{font-size:14.5px}.page-mivoz .people-mode button{padding:8px 12px;font-size:14px}.page-mivoz .people-head p{display:none}}
+@media(prefers-reduced-motion:reduce){.page-mivoz .person:active{transform:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -4048,7 +4083,7 @@ function defaultState(){
     profile:{name:'', childName:'', age:'', ageRange:'', interact:'', calmChoice:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], solFavs:[], customCmds:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], adultRoutines:[], routineGroup:'', routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
-    learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, pics:{}, groups:{}, hours:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
+    people:{mode:'casa',names:{}}, learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, pics:{}, groups:{}, hours:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -4098,6 +4133,7 @@ function loadState(user){
       if(p.terapiaLog && typeof p.terapiaLog==='object') d.terapiaLog = p.terapiaLog;
       if(p.picUse && typeof p.picUse==='object') d.picUse = p.picUse;
       if(p.mvUse && typeof p.mvUse==='object') d.mvUse = p.mvUse;
+      if(p.people && typeof p.people==='object'){ d.people={mode:['casa','cole'].includes(p.people.mode)?p.people.mode:'casa',names:{}}; if(p.people.names&&typeof p.people.names==='object'){ Object.keys(p.people.names).slice(0,12).forEach(k=>{ if(/^[a-z]{3,12}$/.test(k)&&typeof p.people.names[k]==='string') d.people.names[k]=p.people.names[k].slice(0,24); }); } }
       if(p.learn && typeof p.learn==='object'){ d.learn.on=p.learn.on!==false;
         ['pages','cats','voices','music','pics','groups','hours'].forEach(k=>{ if(p.learn[k]&&typeof p.learn[k]==='object'){ Object.keys(p.learn[k]).slice(0,40).forEach(key=>{ const v=+p.learn[k][key]; if(/^[a-z0-9_-]{1,30}$/.test(key)&&isFinite(v)&&v>0) d.learn[k][key]=Math.min(999,v); }); } });
         d.learn.visits=Math.min(99999,Math.max(0,+p.learn.visits||0)); }
@@ -4630,6 +4666,205 @@ const MIVOZ_LISTEN_T={
  fr:{listen:'🔊 Écouter',intro:'Touche une catégorie puis un dessin. Je le dis pour toi, avec ta voix choisie. Touche Écouter pour l’entendre encore.'},
  it:{listen:'🔊 Ascolta',intro:'Tocca una categoria e poi un disegno. Lo dico io per te, con la tua voce scelta. Tocca Ascolta per sentirlo ancora.'}};
 function mivozlt(){ return MIVOZ_LISTEN_T[L()]||MIVOZ_LISTEN_T.es; }
+
+/* ===== v239 Mi gente: Familia y Colegio con foto real =====
+   Categorías ordenadas en Mi voz/pictogramas. Foto y voz grabada
+   viven solo en este móvil (IndexedDB), nunca se suben. Tocar una
+   tarjeta dice «Quiero a…» con la voz elegida; el altavoz reproduce
+   la voz grabada de esa persona. Modo Casa/Colegio: un toque y solo
+   se ven las personas de ese lugar. */
+const PEOPLE_T={
+ es:{title:'Mi gente',sub:'Toca a tu persona. Yo lo digo por ti.',casa:'Casa',cole:'Colegio',familia:'Familia',colegio:'Colegio',want:n=>'Quiero a '+n,wantPlace:n=>'Quiero ir a '+n,name:'Nombre',photo:'Foto real',record:'Grabar su voz',stop:'Parar',playVoice:'Escuchar su voz',delPhoto:'Quitar foto',delVoice:'Quitar voz',done:'Listo',edit:'Editar',hint:'Foto y voz se guardan solo en este móvil. Un adulto configura a cada persona.',recording:'Grabando… toca Parar',saved:'Guardado solo en este móvil 💛',micError:'No se pudo usar el micrófono. Revisa el permiso 💛',photoError:'Esa foto no se pudo abrir. Prueba con otra 💛',noVoice:'Aún no hay voz grabada. Grábala con «Grabar su voz» 💛'},
+ en:{title:'My people',sub:'Tap your person. I say it for you.',casa:'Home',cole:'School',familia:'Family',colegio:'School',want:n=>'I want '+n,wantPlace:n=>'I want to go to '+n,name:'Name',photo:'Real photo',record:'Record their voice',stop:'Stop',playVoice:'Hear their voice',delPhoto:'Remove photo',delVoice:'Remove voice',done:'Done',edit:'Edit',hint:'Photo and voice stay only on this phone. An adult sets up each person.',recording:'Recording… tap Stop',saved:'Saved only on this phone 💛',micError:'The microphone could not be used. Check permission 💛',photoError:'That photo could not be opened. Try another 💛',noVoice:'No recorded voice yet. Record it with “Record their voice” 💛'},
+ pt:{title:'A minha gente',sub:'Toca na tua pessoa. Eu digo por ti.',casa:'Casa',cole:'Escola',familia:'Família',colegio:'Escola',want:n=>'Quero '+n,wantPlace:n=>'Quero ir a '+n,name:'Nome',photo:'Foto real',record:'Gravar a voz',stop:'Parar',playVoice:'Ouvir a voz',delPhoto:'Remover foto',delVoice:'Remover voz',done:'Pronto',edit:'Editar',hint:'Foto e voz ficam só neste telemóvel. Um adulto configura cada pessoa.',recording:'A gravar… toca Parar',saved:'Guardado só neste telemóvel 💛',micError:'Não foi possível usar o microfone. Verifica a permissão 💛',photoError:'Essa foto não pôde ser aberta. Tenta outra 💛',noVoice:'Ainda não há voz gravada. Grava com «Gravar a voz» 💛'},
+ fr:{title:'Mes proches',sub:'Touche ta personne. Je le dis pour toi.',casa:'Maison',cole:'École',familia:'Famille',colegio:'École',want:n=>'Je veux '+n,wantPlace:n=>'Je veux aller à '+n,name:'Nom',photo:'Photo réelle',record:'Enregistrer sa voix',stop:'Arrêter',playVoice:'Écouter sa voix',delPhoto:'Retirer la photo',delVoice:'Retirer la voix',done:'Terminé',edit:'Modifier',hint:'Photo et voix restent seulement sur ce téléphone. Un adulte configure chaque personne.',recording:'Enregistrement… touche Arrêter',saved:'Enregistré seulement sur ce téléphone 💛',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation 💛',photoError:'Cette photo n’a pas pu s’ouvrir. Essaie-en une autre 💛',noVoice:'Pas encore de voix enregistrée. Enregistre-la avec « Enregistrer sa voix » 💛'},
+ it:{title:'La mia gente',sub:'Tocca la tua persona. Lo dico io per te.',casa:'Casa',cole:'Scuola',familia:'Famiglia',colegio:'Scuola',want:n=>'Voglio '+n,wantPlace:n=>'Voglio andare a '+n,name:'Nome',photo:'Foto reale',record:'Registra la voce',stop:'Ferma',playVoice:'Ascolta la voce',delPhoto:'Rimuovi foto',delVoice:'Rimuovi voce',done:'Fatto',edit:'Modifica',hint:'Foto e voce restano solo su questo telefono. Un adulto configura ogni persona.',recording:'Registrazione… tocca Ferma',saved:'Salvato solo su questo telefono 💛',micError:'Non è stato possibile usare il microfono. Controlla il permesso 💛',photoError:'Quella foto non si è aperta. Provane un’altra 💛',noVoice:'Ancora nessuna voce registrata. Registrala con «Registra la voce» 💛'}};
+function ppt(){ return PEOPLE_T[L()]||PEOPLE_T.es; }
+const PEOPLE=[
+ {id:'padre',cat:'casa',role:{es:'Padre',en:'Father',pt:'Pai',fr:'Père',it:'Padre'},def:{es:'Papá',en:'Dad',pt:'Pai',fr:'Papa',it:'Papà'}},
+ {id:'madre',cat:'casa',role:{es:'Madre',en:'Mother',pt:'Mãe',fr:'Mère',it:'Madre'},def:{es:'Mamá',en:'Mum',pt:'Mãe',fr:'Maman',it:'Mamma'}},
+ {id:'hijo',cat:'casa',role:{es:'Hijo',en:'Son',pt:'Filho',fr:'Fils',it:'Figlio'},def:{es:'Hijo',en:'Son',pt:'Filho',fr:'Fils',it:'Figlio'}},
+ {id:'hija',cat:'casa',role:{es:'Hija',en:'Daughter',pt:'Filha',fr:'Fille',it:'Figlia'},def:{es:'Hija',en:'Daughter',pt:'Filha',fr:'Fille',it:'Figlia'}},
+ {id:'cuidador',cat:'casa',role:{es:'Cuidador',en:'Carer',pt:'Cuidador',fr:'Aidant',it:'Assistente'},def:{es:'Cuidador',en:'Carer',pt:'Cuidador',fr:'Aidant',it:'Assistente'}},
+ {id:'cuidadora',cat:'casa',role:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'},def:{es:'Cuidadora',en:'Carer',pt:'Cuidadora',fr:'Aidante',it:'Assistente'}},
+ {id:'profesora',cat:'cole',role:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'},def:{es:'Profesora',en:'Teacher',pt:'Professora',fr:'Enseignante',it:'Maestra'}},
+ {id:'profesor',cat:'cole',role:{es:'Profesor',en:'Teacher',pt:'Professor',fr:'Enseignant',it:'Maestro'},def:{es:'Profesor',en:'Teacher',pt:'Professor',fr:'Enseignant',it:'Maestro'}},
+ {id:'auxiliar',cat:'cole',role:{es:'Auxiliar',en:'Assistant',pt:'Auxiliar',fr:'Auxiliaire',it:'Assistente'},def:{es:'Auxiliar',en:'Assistant',pt:'Auxiliar',fr:'Auxiliaire',it:'Assistente'}},
+ {id:'logopeda',cat:'cole',role:{es:'Logopeda',en:'Speech therapist',pt:'Terapeuta da fala',fr:'Orthophoniste',it:'Logopedista'},def:{es:'Logopeda',en:'Speech therapist',pt:'Terapeuta da fala',fr:'Orthophoniste',it:'Logopedista'}},
+ {id:'comedor',cat:'cole',place:true,role:{es:'Comedor',en:'Dining hall',pt:'Cantina',fr:'Cantine',it:'Mensa'},def:{es:'Comedor',en:'the dining hall',pt:'Cantina',fr:'Cantine',it:'Mensa'}},
+ {id:'patio',cat:'cole',place:true,role:{es:'Patio',en:'Playground',pt:'Recreio',fr:'Cour',it:'Cortile'},def:{es:'Patio',en:'the playground',pt:'Recreio',fr:'Cour',it:'Cortile'}}
+];
+let peopleEditing=null, peoplePhotoURLs={}, peopleHasVoice={}, peopleRec=null;
+function peopleData(){
+  if(!S.people||typeof S.people!=='object') S.people={mode:'casa',names:{}};
+  if(!['casa','cole'].includes(S.people.mode)) S.people.mode='casa';
+  if(!S.people.names||typeof S.people.names!=='object') S.people.names={};
+  return S.people;
+}
+function personName(p){ const n=(peopleData().names[p.id]||'').trim(); return n||p.def[L()]||p.def.es; }
+function personPhotoKey(id){ return currentUser+':person-photo:'+id; }
+function personVoiceKey(id){ return currentUser+':person-voice:'+id; }
+function peopleHTML(){
+  const q=ppt(), d=peopleData(), mode=d.mode;
+  const list=PEOPLE.filter(p=>p.cat===mode);
+  let h='<div class="people" id="peopleBox"><div class="people-head"><div><h3>'+esc(q.title)+' · '+esc(mode==='casa'?q.familia:q.colegio)+'</h3><p>'+esc(q.sub)+'</p></div>'
+    +'<div class="people-mode" role="group" aria-label="'+esc(q.casa+' / '+q.cole)+'">'
+    +'<button data-people-mode="casa" aria-pressed="'+(mode==='casa')+'" class="'+(mode==='casa'?'on':'')+'">'+esc(q.casa)+'</button>'
+    +'<button data-people-mode="cole" aria-pressed="'+(mode==='cole')+'" class="'+(mode==='cole'?'on':'')+'">'+esc(q.cole)+'</button></div></div>'
+    +'<div class="people-grid">'+list.map(p=>{
+      const name=personName(p), url=peoplePhotoURLs[p.id];
+      const face=url?'<img class="pphoto" data-person-img="'+p.id+'" src="'+esc(url)+'" alt="">':'<span class="pinitial" data-person-initial="'+p.id+'" aria-hidden="true">'+esc(name.charAt(0).toUpperCase())+'</span>';
+      const voice=peopleHasVoice[p.id]?'<span class="pvoice" data-person-voicebadge="'+p.id+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>':'';
+      return '<div class="person" role="button" tabindex="0" data-person="'+p.id+'" aria-label="'+esc((p.place?q.wantPlace(name):q.want(name)))+'">'+voice+face
+        +'<span class="pname">'+esc(name)+'</span><span class="prole">'+esc(p.role[L()]||p.role.es)+'</span>'
+        +'<button class="pedit" data-person-edit="'+p.id+'" aria-label="'+esc(q.edit+' '+name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/></svg></button></div>';
+    }).join('')+'</div>';
+  if(peopleEditing){
+    const p=PEOPLE.find(x=>x.id===peopleEditing);
+    if(p){
+      h+='<div class="people-editor" id="peopleEditor"><h4>'+esc(q.edit)+' · '+esc(p.role[L()]||p.role.es)+'</h4><p class="phint">'+esc(q.hint)+'</p>'
+        +'<label for="personNameInput">'+esc(q.name)+'</label><input type="text" id="personNameInput" maxlength="24" value="'+esc(personName(p))+'" autocomplete="off">'
+        +'<input type="file" id="personPhotoInput" accept="image/*" hidden>'
+        +'<div class="people-actions">'
+        +'<button id="personPhotoBtn">'+esc(q.photo)+'</button>'
+        +'<button id="personRecordBtn" class="'+(peopleRec?'recording':'')+'">'+esc(peopleRec?q.stop:q.record)+'</button>'
+        +'<button id="personPlayBtn">'+esc(q.playVoice)+'</button>'
+        +'<button id="personDelPhotoBtn">'+esc(q.delPhoto)+'</button>'
+        +'<button id="personDelVoiceBtn">'+esc(q.delVoice)+'</button>'
+        +'<button id="personDoneBtn" class="primary">'+esc(q.done)+'</button>'
+        +'</div></div>';
+    }
+  }
+  return h+'</div>';
+}
+async function refreshPeopleMedia(){
+  for(const p of PEOPLE){
+    try{
+      if(!peoplePhotoURLs[p.id]){
+        const blob=await recOp('get',personPhotoKey(p.id));
+        if(blob&&blob.size){
+          peoplePhotoURLs[p.id]=URL.createObjectURL(blob);
+          document.querySelectorAll('[data-person-initial="'+p.id+'"]').forEach(el=>{
+            const img=document.createElement('img'); img.className='pphoto'; img.alt='';
+            img.dataset.personImg=p.id; img.src=peoplePhotoURLs[p.id]; el.replaceWith(img);
+          });
+        }
+      }
+      if(peopleHasVoice[p.id]==null){
+        const v=await recOp('get',personVoiceKey(p.id));
+        peopleHasVoice[p.id]=!!(v&&v.size);
+        if(peopleHasVoice[p.id]&&!document.querySelector('[data-person-voicebadge="'+p.id+'"]')){
+          const card=document.querySelector('[data-person="'+p.id+'"]');
+          if(card){ const b=document.createElement('span'); b.className='pvoice'; b.dataset.personVoicebadge=p.id; b.setAttribute('aria-hidden','true');
+            b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+            card.prepend(b); }
+        }
+      }
+    }catch(e){}
+  }
+}
+function personSay(p){
+  const q=ppt(), name=personName(p);
+  const phrase=p.place?q.wantPlace(name):q.want(name);
+  mivozPhrase=phrase; mivozLast=null;
+  const el=document.getElementById('mivozPhrase');
+  if(el){ el.textContent=phrase; el.style.display='block'; }
+  speakDynamic(phrase,true);
+}
+async function playPersonVoice(id){
+  try{
+    const blob=await recOp('get',personVoiceKey(id));
+    if(!blob||!blob.size){ toast(ppt().noVoice); return false; }
+    stopAudio(); allowExplicitSpeech(60000);
+    const url=URL.createObjectURL(blob); const a=new Audio(url); clipAudio=a;
+    a.onended=()=>URL.revokeObjectURL(url); a.onerror=()=>URL.revokeObjectURL(url);
+    const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>toast(ppt().noVoice));
+    return true;
+  }catch(e){ toast(ppt().noVoice); return false; }
+}
+function savePersonName(){
+  if(!peopleEditing) return;
+  const input=document.getElementById('personNameInput');
+  if(input){ peopleData().names[peopleEditing]=input.value.replace(/\s+/g,' ').trim().slice(0,24); save(); }
+}
+async function setPersonPhoto(id,file){
+  const q=ppt();
+  try{
+    const bmp=await createImageBitmap(file);
+    const side=Math.min(bmp.width,bmp.height), size=512;
+    const canvas=document.createElement('canvas'); canvas.width=size; canvas.height=size;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,size,size);
+    if(bmp.close) bmp.close();
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85));
+    if(!blob) throw new Error('photo');
+    await recOp('put',personPhotoKey(id),blob);
+    if(peoplePhotoURLs[id]) URL.revokeObjectURL(peoplePhotoURLs[id]);
+    peoplePhotoURLs[id]=URL.createObjectURL(blob);
+    toast(q.saved); render();
+  }catch(e){ toast(q.photoError); }
+}
+async function togglePersonRecording(id){
+  const q=ppt();
+  if(peopleRec){ try{peopleRec.mr.stop();}catch(e){} return; }
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder) throw new Error('no-mic');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[]; const mr=new MediaRecorder(stream);
+    peopleRec={mr:mr,stream:stream,id:id,timer:setTimeout(()=>{ if(mr.state!=='inactive')mr.stop(); },10000)};
+    mr.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data); };
+    mr.onstop=async()=>{
+      clearTimeout(peopleRec&&peopleRec.timer);
+      stream.getTracks().forEach(tr=>tr.stop());
+      const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      peopleRec=null;
+      try{ await recOp('put',personVoiceKey(id),blob); peopleHasVoice[id]=true; toast(q.saved); }
+      catch(e){ toast(q.micError); }
+      render(); setTimeout(()=>playPersonVoice(id),350);
+    };
+    mr.start(); toast(q.recording); render();
+  }catch(e){ peopleRec=null; toast(q.micError); }
+}
+function bindPeople(main){
+  refreshPeopleMedia();
+  main.querySelectorAll('[data-people-mode]').forEach(b=>b.addEventListener('click',()=>{
+    savePersonName(); peopleData().mode=b.dataset.peopleMode; peopleEditing=null; save(); render();
+  }));
+  main.querySelectorAll('[data-person]').forEach(card=>{
+    const open=()=>{ const p=PEOPLE.find(x=>x.id===card.dataset.person); if(p) personSay(p); };
+    card.addEventListener('click',e=>{ if(e.target.closest('[data-person-edit]')) return; open(); });
+    card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  });
+  main.querySelectorAll('[data-person-edit]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation(); savePersonName();
+    peopleEditing=peopleEditing===b.dataset.personEdit?null:b.dataset.personEdit; render();
+    setTimeout(()=>{ const ed=document.getElementById('peopleEditor'); if(ed) ed.scrollIntoView({block:'nearest',behavior:'smooth'}); },60);
+  }));
+  if(!peopleEditing) return;
+  const id=peopleEditing;
+  const nameInput=document.getElementById('personNameInput');
+  if(nameInput) nameInput.addEventListener('change',()=>{ savePersonName(); render(); });
+  const photoInput=document.getElementById('personPhotoInput');
+  const photoBtn=document.getElementById('personPhotoBtn');
+  if(photoBtn&&photoInput){ photoBtn.addEventListener('click',()=>{ savePersonName(); photoInput.click(); });
+    photoInput.addEventListener('change',()=>{ if(photoInput.files&&photoInput.files[0]) setPersonPhoto(id,photoInput.files[0]); }); }
+  const recBtn=document.getElementById('personRecordBtn');
+  if(recBtn) recBtn.addEventListener('click',()=>{ savePersonName(); togglePersonRecording(id); });
+  const playBtn=document.getElementById('personPlayBtn');
+  if(playBtn) playBtn.addEventListener('click',()=>playPersonVoice(id));
+  const delPhoto=document.getElementById('personDelPhotoBtn');
+  if(delPhoto) delPhoto.addEventListener('click',async()=>{ savePersonName();
+    try{ await recOp('del',personPhotoKey(id)); }catch(e){}
+    if(peoplePhotoURLs[id]){ URL.revokeObjectURL(peoplePhotoURLs[id]); delete peoplePhotoURLs[id]; }
+    toast(ppt().saved); render(); });
+  const delVoice=document.getElementById('personDelVoiceBtn');
+  if(delVoice) delVoice.addEventListener('click',async()=>{ savePersonName();
+    try{ await recOp('del',personVoiceKey(id)); }catch(e){}
+    peopleHasVoice[id]=false; toast(ppt().saved); render(); });
+  const done=document.getElementById('personDoneBtn');
+  if(done) done.addEventListener('click',()=>{ savePersonName(); peopleEditing=null; render(); });
+}
+
 function pageMivoz(){
   const T2=mvt();
   let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
@@ -4639,6 +4874,7 @@ function pageMivoz(){
     +'</div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
     +'<button class="bigbtn gold" id="mivozListenBtn" aria-label="'+esc(mivozlt().listen)+'">'+esc(mivozlt().listen)+'</button>'
+    + (mivozCat===null ? peopleHTML() : '')
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
     + '<div id="mvResults" style="display:none"><div class="mvgrid mvsearchgrid">'
     + [...new Map(MIVOZ_ITEMS.map(it=>[it.clip[1]+'|'+it.label.es,it])).values()].map(it=>'<button class="mvbtn mvresult" data-mvitem="'+it.id+'" data-words="'+esc(normTxt((it.label[L()]||'')+' '+(it.say[L()]||'')))+'" aria-label="'+esc(it.say[L()])+'" style="order:'+(((S.mivozFavs||[]).includes(it.id)?-100000:0)-(((S.mvUse||{})[it.id]||0)*1000)+it.id)+';'+picSoft('#2f7fc4')+'"><span class="emo">'+emoHTML(it.emo)+'</span><span class="picword">'+esc(it.label[L()])+'</span>'+(typeof it.cat==='number'?'<span class="piccat">'+esc(T2.cats[it.cat])+'</span>':'')+'</button>').join('')
@@ -4670,6 +4906,7 @@ function pageMivoz(){
 }
 function bindMivoz(main){
   bindSolve(main);
+  bindPeople(main);
   bindSearch('mvSearch', q=>{
     const res=document.getElementById('mvResults'), home=document.getElementById('mvHome');
     if(res) res.style.display=q?'block':'none';
