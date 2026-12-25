@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v258';
+const CACHE = 'okapizo-app-v259';
 const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -206,24 +206,46 @@ self.addEventListener('fetch', (event) => {
    'push' queda listo para cuando el servidor (Supabase + VAPID)
    envie avisos con la app cerrada del todo. */
 self.addEventListener('push', (event) => {
+  /* v259 push real del servidor: mensaje, llamada, videollamada y
+     llamada perdida con la app cerrada. silent:false = suena con el
+     sonido de notificacion fijado en el telefono. */
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) {
     try { data = { body: event.data ? event.data.text() : '' }; } catch (e2) {}
   }
+  const kind = data.kind || 'message';
+  const isCall = kind === 'call' || kind === 'videocall';
   const title = data.title || 'OKAPIZO Conecta';
   const opts = {
     body: data.body || '',
     icon: 'icons/icon-192.png?v=guardian',
     badge: 'icons/icon-192.png?v=guardian',
-    tag: data.tag || 'okapizo-conecta',
+    tag: data.tag || (isCall && data.callId ? 'okapizo-call-' + data.callId : 'okapizo-conecta'),
     renotify: true,
     silent: false,
     timestamp: Date.now(),
-    requireInteraction: !!data.requireInteraction,
-    vibrate: data.vibrate || [200, 100, 200],
-    data: { convId: data.convId || '', kind: data.kind || 'message', url: data.url || ('./?conecta=' + (data.convId || '')) }
+    requireInteraction: isCall || !!data.requireInteraction,
+    vibrate: data.vibrate || (isCall ? [400, 200, 400, 200, 400, 200, 400] : [200, 100, 200]),
+    actions: data.actions || [{ action: 'open', title: data.openLabel || 'Abrir' }],
+    data: { convId: data.convId || '', callId: data.callId || '', kind: kind,
+            url: data.url || ('./?conecta=' + (data.convId || '')) }
   };
   event.waitUntil(self.registration.showNotification(title, opts));
+});
+self.addEventListener('pushsubscriptionchange', (event) => {
+  /* El navegador rota la suscripcion: re-suscribir con la misma clave
+     y avisar a las ventanas abiertas para que guarden la nueva fila.
+     Si la app esta cerrada, al abrirla rcPushSubscribe() la repara. */
+  event.waitUntil((async () => {
+    try {
+      const opts = event.oldSubscription && event.oldSubscription.options;
+      if (opts) await self.registration.pushManager.subscribe(opts);
+    } catch (e) {}
+    try {
+      const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      list.forEach(c => { try { c.postMessage({ type: 'OKAPIZO_PUSH_CHANGED' }); } catch (e) {} });
+    } catch (e) {}
+  })());
 });
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
