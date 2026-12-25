@@ -4728,7 +4728,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=254',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=255',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4891,7 +4891,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=254',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=255',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4919,7 +4919,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=254',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=255',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -11067,8 +11067,9 @@ function rcEnsureCallOverlay(){
 /* Llamada 1 a 1 propia OKAPIZO: WebRTC + señalización Supabase Realtime
    broadcast en canal privado por conversación. Sin servicios externos de
    reunión, sin PIN y sin iniciar sesión en ningún sitio. */
-const RC_ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
-function rcCallState(){if(!RC.call)RC.call={pc:null,stream:null,convId:null,callId:null,peerId:null,peerName:'',video:false,role:null,state:'idle',iceQueue:[],timer:null,ringTimer:null,acked:false,micOn:true,camOn:true,speaker:false,pendingOffer:null,accepting:false,acceptedAt:0,answerTimer:null,answerPayload:null,offerPayload:null,localIce:[],remoteIceSeen:{},restarts:0,discTimer:null,gen:0,ringVib:null,restartingUntil:0};return RC.call;}
+/* v255 menos servidores ICE que comprobar = conexion mas rapida */
+const RC_ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
+function rcCallState(){if(!RC.call)RC.call={pc:null,stream:null,convId:null,callId:null,peerId:null,peerName:'',video:false,role:null,state:'idle',iceQueue:[],timer:null,ringTimer:null,acked:false,micOn:true,camOn:true,speaker:false,pendingOffer:null,accepting:false,acceptedAt:0,answerTimer:null,answerPayload:null,offerPayload:null,localIce:[],remoteIceSeen:{},restarts:0,discTimer:null,gen:0,ringVib:null,restartingUntil:0,offerSent:false,answerSent:false};return RC.call;}
 function rcCallChan(convId){
   if(!RC.callChans)RC.callChans={};
   const cached=RC.callChans[convId];
@@ -11086,8 +11087,7 @@ function rcCallChan(convId){
   entry.ready=(async()=>{
     if(RC.callChanRemoving&&RC.callChanRemoving[convId]){try{await RC.callChanRemoving[convId];}catch(e){}delete RC.callChanRemoving[convId];}
     const c=await rcClient();
-    try{const sr=await c.auth.getSession();const tok=sr&&sr.data&&sr.data.session&&sr.data.session.access_token;if(tok&&c.realtime&&c.realtime.setAuth)c.realtime.setAuth(tok);}catch(e){}
-    const join=priv=>new Promise(resolve=>{
+    const join=(priv,ms)=>new Promise(resolve=>{
       const ch=c.channel('call-'+convId,{config:{private:priv,broadcast:{self:false}}});
       let done=false;const fin=ok=>{if(done)return;done=true;resolve(ok?ch:null);};
       ch.on('broadcast',{event:'call'},msg=>{try{rcCallSignal(convId,(msg&&msg.payload)||{});}catch(e){}});
@@ -11098,13 +11098,19 @@ function rcCallChan(convId){
           if(entry.ch===ch&&RC.callChans[convId]===entry)delete RC.callChans[convId];
         }
       });
-      setTimeout(()=>fin(false),4000);
+      setTimeout(()=>fin(false),ms||4000); /* v255 */
     });
-    let ch=await join(true);
-    if(!ch){
-      try{for(const old of c.getChannels().filter(x=>x.topic==='realtime:call-'+convId))await c.removeChannel(old);}catch(e){}
-      ch=await join(false);
+    /* v255 el canal privado sin RLS de realtime.messages tardaba 4 s
+       en rendirse en CADA llamada: ahora 1,2 s y, si falla, el resto
+       de la sesion va directo al canal que si funciona. */
+    let ch=null;
+    if(!RC.callPrivateBad){
+      try{const sr=await Promise.race([c.auth.getSession(),new Promise(r=>setTimeout(()=>r(null),800))]);const tok=sr&&sr.data&&sr.data.session&&sr.data.session.access_token;if(tok&&c.realtime&&c.realtime.setAuth)c.realtime.setAuth(tok);}catch(e){}
+      ch=await join(true,1200);
+      if(!ch){RC.callPrivateBad=Date.now();
+        try{for(const old of c.getChannels().filter(x=>x.topic==='realtime:call-'+convId))await c.removeChannel(old);}catch(e){}}
     }
+    if(!ch)ch=await join(false,4000);
     entry.ch=ch;
     if(!ch&&RC.callChans[convId]===entry)delete RC.callChans[convId];
     return ch;
@@ -11133,16 +11139,15 @@ async function rcBootListen(){try{
   const sr=await c.auth.getSession();
   RC.user=(sr.data&&sr.data.session&&sr.data.session.user)||RC.user;
   if(!RC.user)return;
-  const pr=await c.from('profiles').select('*').eq('id',RC.user.id).maybeSingle();
+  /* v255 perfil y conversaciones en paralelo: el canal de llamadas
+     se une antes y la primera llamada no espera a unirse. */
+  const [pr,cv]=await Promise.all([c.from('profiles').select('*').eq('id',RC.user.id).maybeSingle(),c.from('conversations').select('*')]);
   if(pr.data)RC.profile=pr.data;
-  /* v251 refrescar siempre: un contacto nuevo aceptado con la app
-     abierta quedaba sin escucha de llamadas hasta recargar. */
-  const cv=await c.from('conversations').select('*');
   if(!rcSessionHint())return;
   if(cv.data&&cv.data.length)RC.convs=cv.data;
   rcCallListenAll();
 }catch(e){}}
-try{setTimeout(rcBootListen,1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rcBootListen();});}catch(e){}
+try{setTimeout(rcBootListen,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(RC.bootAt||0)>15000){RC.bootAt=Date.now();rcBootListen();}});}catch(e){} /* v255 escucha lista casi al abrir */
 function rcCallListenAll(){
   if(!RC.user)return;
   (RC.convs||[]).forEach(conv=>{if(rcOthers(conv).length<=1)rcCallChan(conv.id);});
@@ -11196,7 +11201,7 @@ async function rcCallMedia(video){
      colgaba la llamada al aceptar sin pedir nada. El permiso real
      lo decide getUserMedia. */
   const tries=video?[
-    {audio:{echoCancellation:true,noiseSuppression:true},video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}}},
+    {audio:{echoCancellation:true,noiseSuppression:true},video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}} /* v255 ligero: arranca antes en moviles justos */},
     {audio:true,video:true},
     {audio:true,video:false}
   ]:[
@@ -11213,7 +11218,7 @@ async function rcCallMedia(video){
     }catch(e){
       lastErr=e;
       if(e&&(e.name==='NotReadableError'||e.name==='TrackStartError')&&i<tries.length-1){
-        await new Promise(r=>setTimeout(r,700));continue;
+        await new Promise(r=>setTimeout(r,350));continue; /* v255 */
       }
       /* Cámara denegada en videollamada: seguir solo con voz en vez
          de rechazar la llamada al aceptar. Solo se rinde si también
@@ -11232,12 +11237,14 @@ function rcCallAttachLocal(stream,video){
   if(lv&&video){lv.srcObject=stream;lv.hidden=false;lv.play().catch(()=>{});}
 }
 function rcCallNewPc(call){
-  const pc=new RTCPeerConnection({iceServers:RC_ICE,iceCandidatePoolSize:4});
+  const pc=new RTCPeerConnection({iceServers:RC_ICE,iceCandidatePoolSize:6,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'}); /* v255 menos transportes ICE que negociar */
   call.pc=pc;
   pc.onicecandidate=e=>{
     if(e.candidate){const cand=e.candidate.toJSON?e.candidate.toJSON():e.candidate;
       if(!call.localIce.some(x=>x.candidate===cand.candidate))call.localIce.push(cand);
-      rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand});}
+      /* v255 no enviar ICE antes que la oferta/respuesta: el otro
+         movil lo descartaba por no conocer aun la llamada. */
+      if(call.offerSent||call.answerSent)rcCallSend(call.convId,{type:'ice',callId:call.callId,candidate:cand});}
   };
   pc.ontrack=e=>{
     const rv=document.getElementById('rcCallRemote');
@@ -11267,7 +11274,7 @@ function rcCallNewPc(call){
     }else if(pc.connectionState==='disconnected'&&(call.state==='connected'||call.state==='connecting')){
       rcCallSetStatus(ct.connecting);
       if(call.discTimer)clearTimeout(call.discTimer);
-      call.discTimer=setTimeout(()=>{if(call.pc===pc&&pc.connectionState==='disconnected')rcCallIceFailed(call);},12000);
+      call.discTimer=setTimeout(()=>{if(call.pc===pc&&pc.connectionState==='disconnected')rcCallIceFailed(call);},6000); /* v255 */
     }
   };
   pc.oniceconnectionstatechange=()=>{
@@ -11306,7 +11313,7 @@ async function rcCallRestartIce(call){
       if(call.pc===pc&&pc.connectionState!=='connected'&&call.state!=='idle'&&call.state!=='ended'){
         if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
         rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;
-      }},20000);
+      }},10000); /* v255 */
     return true;
   }catch(e){return false;}
 }
@@ -11314,7 +11321,7 @@ function rcCallIceFailed(call){
   const ct=rccall();
   if(call.state==='ended'||call.state==='idle')return;
   if(call.restartingUntil&&Date.now()<call.restartingUntil)return;
-  call.restartingUntil=Date.now()+15000;
+  call.restartingUntil=Date.now()+8000; /* v255 */
   if((call.restarts||0)<3){
     rcCallSetStatus(ct.connecting);
     if(call.role==='caller'){rcCallRestartIce(call);return;}
@@ -11325,7 +11332,7 @@ function rcCallIceFailed(call){
       if(call.state!=='connected'&&call.state!=='idle'&&call.state!=='ended'){
         if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
         rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;
-      }},15000);
+      }},10000); /* v255 */
     return;
   }
   if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
@@ -11333,7 +11340,7 @@ function rcCallIceFailed(call){
 }
 async function rcCallFlushIce(call){
   const q=call.iceQueue.splice(0);
-  for(const cand of q){try{await call.pc.addIceCandidate(cand);}catch(e){}}
+  await Promise.all(q.map(cand=>call.pc.addIceCandidate(cand).catch(()=>{}))); /* v255 en paralelo */
 }
 async function rcRefreshMembers(convId){
   try{
@@ -11369,13 +11376,14 @@ async function rcOpenCall(video){
   const callId=call.callId;
   const cachedOthers=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
   call.peerId=cachedOthers[0]?cachedOthers[0].id:null;call.peerName=cachedOthers[0]?cachedOthers[0].name:rcCallTitle();
-  call.micOn=true;call.camOn=true;call.iceQueue=[];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.acceptedAt=Date.now();call.answerPayload=null;call.acked=false;
+  call.micOn=true;call.camOn=true;call.iceQueue=[];call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.acceptedAt=Date.now();call.answerPayload=null;call.acked=false;call.offerSent=false;call.answerSent=false;
   ov.setAttribute('aria-label',video?ct.videoTitle:ct.callTitle);
   ov.innerHTML=rcCallOverlayHTML(video,call.peerName,false);
   ov.classList.add('open');
   rcCallBindControls();
+  rcCallNewPc(call); /* v255 pre-reune candidatos ICE mientras se pide el microfono */
   let refreshDone=false;
-  const refreshP=Promise.race([rcRefreshMembers(convId).then(()=>{refreshDone=true;}),new Promise(r=>setTimeout(r,6000))]);
+  const refreshP=Promise.race([rcRefreshMembers(convId).then(()=>{refreshDone=true;}),new Promise(r=>setTimeout(r,1800))]); /* v255 antes 6 s bloqueando */
   let stream;
   try{
     stream=await rcCallMedia(video);
@@ -11385,7 +11393,7 @@ async function rcOpenCall(video){
   if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});return;}
   call.stream=stream;stream.getAudioTracks().forEach(tr=>tr.enabled=call.micOn!==false);stream.getVideoTracks().forEach(tr=>tr.enabled=call.camOn!==false);
   video=call.video;
-  if(cachedOthers.length!==1)await refreshP;
+  if(!cachedOthers.length)await refreshP; /* v255 con contacto conocido no se espera a la red */
   if(gen!==call.gen||call.callId!==callId||call.state!=='calling'){rcCallResetPc(call);return;}
   const others=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
   if(others.length>1){rcCallResetPc(call);rcCallShowErr(ct.groupSoon);call.state='ended';return;}
@@ -11393,7 +11401,7 @@ async function rcOpenCall(video){
   if(others.length){call.peerId=others[0].id;call.peerName=others[0].name;}
   rcCallSyncVideoUI(call);video=call.video;
   rcCallAttachLocal(call.stream,video);
-  const pc=rcCallNewPc(call);
+  const pc=call.pc||rcCallNewPc(call);
   call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
   try{
     const offer=await pc.createOffer();await pc.setLocalDescription(offer);
@@ -11402,9 +11410,10 @@ async function rcOpenCall(video){
     const ok=await rcCallSend(convId,offerPayload);
     if(gen!==call.gen||call.callId!==callId)return;
     if(!ok){rcCallResetPc(call);rcCallShowErr(ct.sigErr,true);call.state='ended';return;}
+    call.offerSent=true;call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:callId,candidate:cand})); /* v255 suelta los candidatos ya reunidos */
     call.acked=false;
     if(call.ringTimer)clearInterval(call.ringTimer);
-    call.ringTimer=setInterval(()=>{if(call.state==='calling'&&call.callId===callId&&!call.acked){rcCallSend(convId,offerPayload);call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:callId,candidate:cand}));}else if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}},3000);
+    call.ringTimer=setInterval(()=>{if(call.state==='calling'&&call.callId===callId&&!call.acked){rcCallSend(convId,offerPayload);call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:callId,candidate:cand}));}else if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}},2000); /* v255 reenvio de oferta mas rapido hasta que suene */
   }catch(e){if(gen===call.gen&&call.callId===callId){rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';}return;}
   rcCallSetStatus(ct.calling);
   call.timer=setTimeout(()=>{if(call.state==='calling'&&call.callId===callId){rcCallSend(convId,{type:'cancel',callId:callId});rcCallResetPc(call);rcCallShowErr(ct.noAnswer);call.state='ended';}},45000);
@@ -11423,12 +11432,19 @@ async function rcCallAccept(){
   const ov=rcEnsureCallOverlay();
   ov.innerHTML=rcCallOverlayHTML(call.video,call.peerName,false);
   ov.classList.add('open');rcCallBindControls();rcCallSetStatus(ct.connecting);
+  const wt=document.getElementById('rcCallWaitTxt');if(wt)wt.textContent=ct.connecting;
+  rcCallSend(call.convId,{type:'accepting',callId:callId}); /* v255 el que llama deja de reenviar la oferta ya */
+  call.offerSent=false;call.answerSent=false;
+  const pcEarly=rcCallNewPc(call);
+  const remoteP=(async()=>{await pcEarly.setRemoteDescription(offer.sdp);await rcCallFlushIce(call);})();
+  remoteP.catch(()=>{});
   let stream;
   try{
     stream=await rcCallMedia(call.video);
   }catch(e){
     if(gen!==call.gen||call.callId!==callId)return;
     call.accepting=false;call.state='incoming';
+    try{pcEarly.close();}catch(e2){}if(call.pc===pcEarly)call.pc=null;
     rcCallSend(call.convId,{type:'ringing',callId:callId});
     rcCallShowErr(rcCallPermErr(e,call.video),true);
     rcCallSetStatus(ct.incoming);
@@ -11440,16 +11456,16 @@ async function rcCallAccept(){
   call.stream=stream;stream.getAudioTracks().forEach(tr=>tr.enabled=call.micOn!==false);stream.getVideoTracks().forEach(tr=>tr.enabled=call.camOn!==false);
   rcCallSyncVideoUI(call);
   rcCallAttachLocal(call.stream,call.video);
-  const pc=rcCallNewPc(call);
+  const pc=call.pc||rcCallNewPc(call);
   call.stream.getTracks().forEach(tr=>pc.addTrack(tr,call.stream));
   try{
-    await pc.setRemoteDescription(offer.sdp);
+    await remoteP; /* v255 ya hecho mientras se pedia el microfono */
     if(gen!==call.gen||call.callId!==callId){rcCallResetPc(call);return;}
-    await rcCallFlushIce(call);
     const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
     if(gen!==call.gen||call.callId!==callId){rcCallResetPc(call);return;}
     call.answerPayload={type:'answer',callId:callId,sdp:pc.localDescription};
     await rcCallSend(call.convId,call.answerPayload);
+    call.answerSent=true;
     call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:callId,candidate:cand}));
     if(call.answerTimer)clearInterval(call.answerTimer);
     let tries=0;
@@ -11457,10 +11473,10 @@ async function rcCallAccept(){
       tries++;
       if(call.state==='connected'||call.state==='idle'||call.state==='ended'||call.callId!==callId){
         clearInterval(call.answerTimer);call.answerTimer=null;return;}
-      if(tries>15){clearInterval(call.answerTimer);call.answerTimer=null;rcCallResetPc(call);rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;return;}
+      if(tries>25){ /* v255 */clearInterval(call.answerTimer);call.answerTimer=null;rcCallResetPc(call);rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';call.gen=(call.gen||0)+1;return;}
       if(call.answerPayload)rcCallSend(call.convId,call.answerPayload);
       call.localIce.forEach(cand=>rcCallSend(call.convId,{type:'ice',callId:callId,candidate:cand}));
-    },2000);
+    },1200); /* v255 respuesta reenviada antes si se pierde */
     call.pendingOffer=null;call.accepting=false;
   }catch(e){
     if(gen!==call.gen||call.callId!==callId)return;
@@ -11502,9 +11518,11 @@ async function rcCallSignal(convId,p){
     /* v251 solo un miembro conocido de esta conversacion puede llamar */
     let known=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
     if(!known.some(x=>x.id===p.from)){
-      await rcRefreshMembers(convId);
+      /* v255 verificar sin colgar el timbre: maximo 1,5 s; si la
+         oferta va dirigida a mi en este chat, suena igual. */
+      await Promise.race([rcRefreshMembers(convId),new Promise(r=>setTimeout(r,1500))]);
       known=(RC.members[convId]||[]).filter(x=>x.id!==RC.user.id);
-      if(!known.some(x=>x.id===p.from))return; /* v254 remitente no verificado no suena */
+      if(!known.some(x=>x.id===p.from)&&p.to!==RC.user.id)return;
     }
     if(p.restart&&call.callId===p.callId&&call.pc&&(call.state==='connecting'||call.state==='connected')){
       if(call.peerId&&p.from!==call.peerId)return;
@@ -11543,7 +11561,11 @@ async function rcCallSignal(convId,p){
   }
   if(!call.callId||p.callId!==call.callId)return;
   if(call.peerId&&p.from!==call.peerId)return;
-  if(p.type==='ringing'){call.acked=true;if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
+  if(p.type==='accepting'){call.acked=true;if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
+    if(call.state==='calling'){call.state='connecting';rcCallSetStatus(ct.connecting);const wt2=document.getElementById('rcCallWaitTxt');if(wt2)wt2.textContent=ct.connecting;
+      if(call.timer)clearTimeout(call.timer);const cidA=call.callId;
+      call.timer=setTimeout(()=>{if(call.state==='connecting'&&call.callId===cidA){rcCallResetPc(call);rcCallShowErr(ct.connErr,true);call.state='ended';}},30000);}}
+  else if(p.type==='ringing'){call.acked=true;if(call.ringTimer){clearInterval(call.ringTimer);call.ringTimer=null;}
     if(call.state==='calling'){rcCallSetStatus(ct.ringing);
       if(call.timer)clearTimeout(call.timer);
       const cid=call.callId;
@@ -11554,7 +11576,7 @@ async function rcCallSignal(convId,p){
     else{try{await call.pc.setRemoteDescription(p.sdp);await rcCallFlushIce(call);rcCallSend(convId,{type:'answer-ack',callId:call.callId});
       if(call.discTimer)clearTimeout(call.discTimer);
       const pcAtAnswer=call.pc,cidAtAnswer=call.callId;
-      call.discTimer=setTimeout(()=>{if(call.callId===cidAtAnswer&&call.pc===pcAtAnswer&&pcAtAnswer.connectionState!=='connected'&&call.state!=='idle'&&call.state!=='ended')rcCallIceFailed(call);},30000);call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:call.callId,candidate:cand}));if(call.state!=='connected')call.state='connecting';rcCallSetStatus(call.state==='connected'?ct.inCall:ct.connecting);}catch(e){}}
+      call.discTimer=setTimeout(()=>{if(call.callId===cidAtAnswer&&call.pc===pcAtAnswer&&pcAtAnswer.connectionState!=='connected'&&call.state!=='idle'&&call.state!=='ended')rcCallIceFailed(call);},9000); /* v255 si ICE se atasca, reinicia a los 9 s y no a los 30 */call.localIce.forEach(cand=>rcCallSend(convId,{type:'ice',callId:call.callId,candidate:cand}));if(call.state!=='connected')call.state='connecting';rcCallSetStatus(call.state==='connected'?ct.inCall:ct.connecting);}catch(e){}}
   }else if(p.type==='answer-ack'){
     if(call.answerTimer){clearInterval(call.answerTimer);call.answerTimer=null;}
   }else if(p.type==='restart-request'){
@@ -11600,7 +11622,7 @@ function rcHangupCall(backToChat,silent){
     if(call.stream){call.stream.getTracks().forEach(tr=>{try{tr.stop();}catch(e){}});call.stream=null;}
     if(call.wakeLock){try{call.wakeLock.release();}catch(e){}call.wakeLock=null;}
     call.state='idle';call.pendingOffer=null;call.iceQueue=[];call.callId=null;call.convId=null;call.peerId=null;call.peerName='';call.role=null;
-    call.accepting=false;call.answerPayload=null;call.offerPayload=null;call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.acked=false;call.micOn=true;call.camOn=true;call.speaker=false;call.video=false;
+    call.accepting=false;call.answerPayload=null;call.offerPayload=null;call.offerSent=false;call.answerSent=false;call.localIce=[];call.remoteIceSeen={};call.restarts=0;call.restartingUntil=0;call.acked=false;call.micOn=true;call.camOn=true;call.speaker=false;call.video=false;
   }
   RC.callMode=null;RC.callJoined=false;RC.callPeers=0;
   const ov=document.getElementById('rcCallOverlay');
