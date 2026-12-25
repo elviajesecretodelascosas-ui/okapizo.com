@@ -4,7 +4,7 @@
    El paquete completo de voces + audiolibro del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v248';
+const CACHE = 'okapizo-app-v249';
 const PACK_CACHE = 'okapizo-offline-pack-v1';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -70,10 +70,11 @@ function packAssets(lang) {
 }
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting(); /* v249: version nueva activa al momento */
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
-      .catch(() => {}) /* sin skipWaiting: la versión nueva espera el toque de la familia */
+      .catch(() => {}) /* v249: activa al momento; la pagina se recarga sola una vez */
   );
 });
 self.addEventListener('activate', (event) => {

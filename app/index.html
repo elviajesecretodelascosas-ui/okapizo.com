@@ -1635,6 +1635,12 @@ main{padding-top:6px}
 @media(max-width:380px){.rc-call-head{padding-left:12px;padding-right:12px;gap:9px}.rc-call-head img{width:38px;height:38px}.rc-call-logo{font-size:14.5px}.rc-call-status{font-size:12px;padding:6px 9px}.rc-call-wait h2{font-size:22px}}
 
 .mvyo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 auto}.mvyo-init{display:flex;align-items:center;justify-content:center;background:#fdf3dc;color:#0b3556;font-size:44px;font-weight:800;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--ok-gold)}
+/* v249 protagonista Mi voz: foto real grande y tocable */
+.page-mivoz .mvhead .mvyo{width:96px!important;height:96px!important;flex-basis:96px!important}
+.mvyo-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:2px;cursor:pointer;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+.mvyo-btn:active{transform:scale(.97)}
+.mvyo-cam{position:absolute;right:2px;top:64px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#123a5c;color:#fff;font-size:16px;box-shadow:0 0 0 2.5px #fff,0 4px 12px rgba(18,58,92,.3)}
+.mvyo-cap{font-size:13px;font-weight:700;color:#123a5c;letter-spacing:-.01em}
 </style>
 <style id="okapizo-tipografia-meta">
 /* Tipografía de sistema limpia tipo Meta: SF en iPhone, Roboto en Android, Segoe UI en Windows.
@@ -3621,7 +3627,7 @@ body:not([data-page="legal"]) .credits{display:none!important}
 @media(prefers-reduced-motion:reduce){.topbar .btn-web:active{transform:none}}
 </style>
 <style id="ok-v240-people">
-/* v240 Mi gente: Familia/Colegio, foto real, nombre, Quiero a..., voz grabada local.
+/* v240 Mi familia/Mi colegio: foto real, foto real, nombre, Quiero a..., voz grabada local.
    Ordenado, bonito, elegante, minimalista, estilo Meta pro. Una sola letra: Inter. */
 .page-mivoz .people{margin:16px 0 4px;font-family:Inter,sans-serif}
 .page-mivoz .people-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.page-mivoz .pbig{min-height:76px;border-radius:20px;border:1px solid #e6e2d8;background:#fff;color:#123a5c;font-family:Inter,sans-serif;font-size:18px;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}.page-mivoz .pbig.on{background:#123a5c;color:#fff;border-color:#123a5c}.page-mivoz .pbig-ic{font-size:24px}.page-mivoz .pbig-chev{font-size:13px;opacity:.7}.page-mivoz .people-sub{margin:0 2px 10px;font-size:13px;color:#68798c}.page-mivoz .people-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
@@ -4134,7 +4140,7 @@ function defaultState(){
     profile:{name:'', childName:'', age:'', ageRange:'', interact:'', calmChoice:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
     favorites:[], solFavs:[], customCmds:[], foodLog:[], diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], adultRoutines:[], routineGroup:'', routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
-    people:{mode:'casa',names:{}}, school:{open:false,done:{},first:'clase',then:'patio',left:3}, learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, pics:{}, groups:{}, hours:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
+    people:{mode:'casa',names:{},custom:[]}, school:{open:false,done:{},first:'clase',then:'patio',left:3}, learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, pics:{}, groups:{}, hours:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
   };
 }
 let currentUser = store.get('okapizo:current') || 'familia';
@@ -4184,7 +4190,7 @@ function loadState(user){
       if(p.terapiaLog && typeof p.terapiaLog==='object') d.terapiaLog = p.terapiaLog;
       if(p.picUse && typeof p.picUse==='object') d.picUse = p.picUse;
       if(p.mvUse && typeof p.mvUse==='object') d.mvUse = p.mvUse;
-      if(p.people && typeof p.people==='object'){ d.people={mode:['casa','cole'].includes(p.people.mode)?p.people.mode:'casa',names:{}}; if(p.people.names&&typeof p.people.names==='object'){ Object.keys(p.people.names).slice(0,24).forEach(k=>{ if(/^[a-z]{3,12}$/.test(k)&&typeof p.people.names[k]==='string') d.people.names[k]=p.people.names[k].slice(0,24); }); } }
+      if(p.people && typeof p.people==='object'){ d.people={mode:['casa','cole'].includes(p.people.mode)?p.people.mode:'casa',names:{},custom:[]}; if(p.people.names&&typeof p.people.names==='object'){ Object.keys(p.people.names).slice(0,40).forEach(k=>{ if(/^[a-z0-9]{2,16}$/.test(k)&&typeof p.people.names[k]==='string') d.people.names[k]=p.people.names[k].slice(0,24); }); } if(Array.isArray(p.people.custom)){ d.people.custom=p.people.custom.filter(c=>c&&/^[a-z0-9]{4,16}$/.test(c.id)).slice(0,40).map(c=>({id:c.id,cat:c.cat==='casa'?'casa':'cole',name:String(c.name||'Persona').slice(0,24),desc:String(c.desc||'').slice(0,40)})); } }
       if(p.school && typeof p.school==='object'){ const steps=['llegar','mochila','clase','patio','comedor','recoger','casa']; d.school={open:p.school.open===true,done:{},first:steps.includes(p.school.first)?p.school.first:'clase',then:steps.includes(p.school.then)?p.school.then:'patio',left:Math.max(0,Math.min(9,+p.school.left||0))}; if(p.school.done&&typeof p.school.done==='object'){ steps.forEach(k=>{ if(p.school.done[k]===true) d.school.done[k]=true; }); } }
       if(p.learn && typeof p.learn==='object'){ d.learn.on=p.learn.on!==false;
         ['pages','cats','voices','music','pics','groups','hours'].forEach(k=>{ if(p.learn[k]&&typeof p.learn[k]==='object'){ Object.keys(p.learn[k]).slice(0,40).forEach(key=>{ const v=+p.learn[k][key]; if(/^[a-z0-9_-]{1,30}$/.test(key)&&isFinite(v)&&v>0) d.learn[k][key]=Math.min(999,v); }); } });
@@ -4698,7 +4704,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=248',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=249',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4719,7 +4725,7 @@ const MIVOZ_LISTEN_T={
  it:{listen:'🔊 Ascolta',intro:'Tocca una categoria e poi un disegno. Lo dico io per te, con la tua voce scelta. Tocca Ascolta per sentirlo ancora.'}};
 function mivozlt(){ return MIVOZ_LISTEN_T[L()]||MIVOZ_LISTEN_T.es; }
 
-/* ===== v244 Mi gente recogido: abre solo al tocar Casa/Colegio =====
+/* ===== v244 Mi familia/Mi colegio recogidos: abre solo al tocar =====
    Categorías ordenadas en Mi voz/pictogramas. Foto y voz grabada
    viven solo en este móvil (IndexedDB), nunca se suben. Tocar una
    tarjeta dice «Quiero a…» con la voz elegida; el altavoz reproduce
@@ -4731,7 +4737,13 @@ const PEOPLE_T={
  pt:{title:'',sub:'Toca na tua pessoa. Eu digo por ti.',casa:'A minha família',cole:'A minha escola',familia:'Família',colegio:'Escola',want:n=>'Quero '+n,wantPlace:n=>'Quero ir a '+n,name:'Nome',photo:'Foto real',record:'Gravar a voz',stop:'Parar',playVoice:'Ouvir a voz',delPhoto:'Remover foto',delVoice:'Remover voz',done:'Pronto',edit:'Editar',hint:'Foto e voz ficam só neste telemóvel. Um adulto configura cada pessoa.',recording:'A gravar… toca Parar',saved:'Guardado só neste telemóvel 💛',micError:'Não foi possível usar o microfone. Verifica a permissão 💛',photoError:'Essa foto não pôde ser aberta. Tenta outra 💛',noVoice:'Ainda não há voz gravada. Grava com «Gravar a voz» 💛'},
  fr:{title:'',sub:'Touche ta personne. Je le dis pour toi.',casa:'Ma famille',cole:'Mon école',familia:'Famille',colegio:'École',want:n=>'Je veux '+n,wantPlace:n=>'Je veux aller à '+n,name:'Nom',photo:'Photo réelle',record:'Enregistrer sa voix',stop:'Arrêter',playVoice:'Écouter sa voix',delPhoto:'Retirer la photo',delVoice:'Retirer la voix',done:'Terminé',edit:'Modifier',hint:'Photo et voix restent seulement sur ce téléphone. Un adulte configure chaque personne.',recording:'Enregistrement… touche Arrêter',saved:'Enregistré seulement sur ce téléphone 💛',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation 💛',photoError:'Cette photo n’a pas pu s’ouvrir. Essaie-en une autre 💛',noVoice:'Pas encore de voix enregistrée. Enregistre-la avec « Enregistrer sa voix » 💛'},
  it:{title:'',sub:'Tocca la tua persona. Lo dico io per te.',casa:'La mia famiglia',cole:'La mia scuola',familia:'Famiglia',colegio:'Scuola',want:n=>'Voglio '+n,wantPlace:n=>'Voglio andare a '+n,name:'Nome',photo:'Foto reale',record:'Registra la voce',stop:'Ferma',playVoice:'Ascolta la voce',delPhoto:'Rimuovi foto',delVoice:'Rimuovi voce',done:'Fatto',edit:'Modifica',hint:'Foto e voce restano solo su questo telefono. Un adulto configura ogni persona.',recording:'Registrazione… tocca Ferma',saved:'Salvato solo su questo telefono 💛',micError:'Non è stato possibile usare il microfono. Controlla il permesso 💛',photoError:'Quella foto non si è aperta. Provane un’altra 💛',noVoice:'Ancora nessuna voce registrata. Registrala con «Registra la voce» 💛'}};
-function ppt(){ return PEOPLE_T[L()]||PEOPLE_T.es; }
+const PEOPLE_EXTRA_T={
+ es:{addPerson:'Agregar persona',addPhoto:'Su foto',changePhoto:'Cambiar foto',delPerson:'Quitar persona'},
+ en:{addPerson:'Add a person',addPhoto:'Their photo',changePhoto:'Change photo',delPerson:'Remove person'},
+ pt:{addPerson:'Adicionar pessoa',addPhoto:'A foto dela',changePhoto:'Mudar foto',delPerson:'Remover pessoa'},
+ fr:{addPerson:'Ajouter une personne',addPhoto:'Sa photo',changePhoto:'Changer la photo',delPerson:'Retirer la personne'},
+ it:{addPerson:'Aggiungi una persona',addPhoto:'La sua foto',changePhoto:'Cambia foto',delPerson:'Rimuovi persona'}};
+function ppt(){ return Object.assign({},PEOPLE_T[L()]||PEOPLE_T.es,PEOPLE_EXTRA_T[L()]||PEOPLE_EXTRA_T.es); }
 const PEOPLE=[
  {id:'yo',cat:'casa',role:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'},def:{es:'Yo',en:'Me',pt:'Eu',fr:'Moi',it:'Io'}},
  {id:'padre',cat:'casa',role:{es:'Padre',en:'Father',pt:'Pai',fr:'Père',it:'Padre'},def:{es:'Papá',en:'Dad',pt:'Pai',fr:'Papa',it:'Papà'}},
@@ -4756,7 +4768,7 @@ function peopleData(){
   if(!S.people.names||typeof S.people.names!=='object') S.people.names={};
   return S.people;
 }
-function customPeople(){ const d=peopleData(); if(!Array.isArray(d.custom))d.custom=[]; return d.custom.filter(c=>c&&/^[a-z0-9]{4,16}$/.test(c.id)).map(c=>({id:c.id,cat:'cole',custom:true,role:{es:c.desc||'Mi persona',en:c.desc||'My person',pt:c.desc||'A minha pessoa',fr:c.desc||'Ma personne',it:c.desc||'La mia persona'},def:{es:c.name||'Persona',en:c.name||'Person',pt:c.name||'Pessoa',fr:c.name||'Personne',it:c.name||'Persona'}})); }
+function customPeople(){ const d=peopleData(); if(!Array.isArray(d.custom))d.custom=[]; return d.custom.filter(c=>c&&/^[a-z0-9]{4,16}$/.test(c.id)).map(c=>({id:c.id,cat:c.cat==='casa'?'casa':'cole',custom:true,role:{es:c.desc||'Mi persona',en:c.desc||'My person',pt:c.desc||'A minha pessoa',fr:c.desc||'Ma personne',it:c.desc||'La mia persona'},def:{es:c.name||'Persona',en:c.name||'Person',pt:c.name||'Pessoa',fr:c.name||'Personne',it:c.name||'Persona'}})); }
 function allPeople(){ return PEOPLE.concat(customPeople()); }
 function personName(p){ const n=(peopleData().names[p.id]||'').trim(); return n||p.def[L()]||p.def.es; }
 function personPhotoKey(id){ return currentUser+':person-photo:'+id; }
@@ -4785,16 +4797,18 @@ function peopleHTML(){
         +(p.custom?'<label>Descripción</label><input type="text" id="personDescInput" maxlength="40" value="'+esc(p.role.es)+'" autocomplete="off">':'')
         +'<input type="file" id="personPhotoInput" accept="image/*" hidden>'
         +'<div class="people-actions">'
-        +'<button id="personPhotoBtn">'+esc(q.photo)+'</button>'
+        +'<button id="personPhotoBtn">📷 '+esc(q.photo)+'</button>'
         +'<button id="personRecordBtn" class="'+(peopleRec?'recording':'')+'">'+esc(peopleRec?q.stop:q.record)+'</button>'
         +'<button id="personPlayBtn">'+esc(q.playVoice)+'</button>'
         +'<button id="personDelPhotoBtn">'+esc(q.delPhoto)+'</button>'
         +'<button id="personDelVoiceBtn">'+esc(q.delVoice)+'</button>'
+        +(p.custom?'<button id="personDelPersonBtn">'+esc(q.delPerson)+'</button>':'')
         +'<button id="personDoneBtn" class="primary">'+esc(q.done)+'</button>'
         +'</div></div>';
     }
   }
-  if(mode==='cole') h+='<button class="bigbtn soft" id="peopleAddBtn">＋ Agregar persona</button>'+schoolHTML();
+  h+='<button class="bigbtn soft" id="peopleAddBtn">＋ '+esc(q.addPerson)+'</button>';
+  if(mode==='cole') h+=schoolHTML();
   return h+'</div>';
 }
 async function refreshPeopleMedia(){
@@ -4804,6 +4818,11 @@ async function refreshPeopleMedia(){
         const blob=await recOp('get',personPhotoKey(p.id));
         if(blob&&blob.size){
           peoplePhotoURLs[p.id]=URL.createObjectURL(blob);
+          if(p.id==='yo'){ const hb=document.querySelector('#mvYoBtn .mvyo');
+            if(hb){ if(hb.tagName==='IMG') hb.src=peoplePhotoURLs.yo;
+              else { const im=document.createElement('img'); im.className='mvyo'; im.alt=''; im.src=peoplePhotoURLs.yo; hb.replaceWith(im); } }
+            const cap=document.querySelector('#mvYoBtn .mvyo-cap'); if(cap) cap.textContent=ppt().changePhoto;
+            const yb=document.getElementById('mvYoBtn'); if(yb) yb.setAttribute('aria-label',ppt().changePhoto); }
           document.querySelectorAll('[data-person-initial="'+p.id+'"]').forEach(el=>{
             const img=document.createElement('img'); img.className='pphoto'; img.alt='';
             img.dataset.personImg=p.id; img.src=peoplePhotoURLs[p.id]; el.replaceWith(img);
@@ -4825,7 +4844,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=248',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=249',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4864,15 +4883,21 @@ function savePersonName(){
 async function setPersonPhoto(id,file){
   const q=ppt();
   try{
-    const bmp=await createImageBitmap(file);
-    const side=Math.min(bmp.width,bmp.height), size=512;
+    let src=null,sw=0,sh=0,closeSrc=null;
+    try{ const bmp=await createImageBitmap(file); src=bmp; sw=bmp.width; sh=bmp.height; closeSrc=()=>{ if(bmp.close)bmp.close(); }; }
+    catch(e1){ const url=URL.createObjectURL(file);
+      try{ const im=new Image(); im.src=url; await im.decode(); src=im; sw=im.naturalWidth; sh=im.naturalHeight; }
+      finally{ setTimeout(()=>URL.revokeObjectURL(url),4000); } }
+    if(!src||!sw||!sh) throw new Error('photo');
+    const side=Math.min(sw,sh), size=512;
     const canvas=document.createElement('canvas'); canvas.width=size; canvas.height=size;
     const ctx=canvas.getContext('2d');
-    ctx.drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,size,size);
-    if(bmp.close) bmp.close();
+    ctx.drawImage(src,(sw-side)/2,(sh-side)/2,side,side,0,0,size,size);
+    if(closeSrc) closeSrc();
     const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85));
     if(!blob) throw new Error('photo');
     await recOp('put',personPhotoKey(id),blob);
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
     if(peoplePhotoURLs[id]) URL.revokeObjectURL(peoplePhotoURLs[id]);
     peoplePhotoURLs[id]=URL.createObjectURL(blob);
     toast(q.saved); render();
@@ -4903,7 +4928,9 @@ function bindPeople(main){
   refreshPeopleMedia(); bindSchool(main);
   const addBtn=document.getElementById('peopleAddBtn');
   if(addBtn) addBtn.addEventListener('click',()=>{ const d=peopleData(); if(!Array.isArray(d.custom))d.custom=[];
-    const id='c'+Date.now().toString(36); d.custom.push({id:id,name:'Persona',desc:''}); peopleEditing=id; save(); render(); });
+    const id='c'+Date.now().toString(36); d.custom.push({id:id,cat:peopleOpen==='casa'?'casa':'cole',name:'Persona',desc:''}); peopleEditing=id; save();
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    render(); setTimeout(()=>{ const ed=document.getElementById('peopleEditor'); if(ed) ed.scrollIntoView({block:'nearest',behavior:'smooth'}); },60); });
   main.querySelectorAll('[data-people-mode]').forEach(b=>b.addEventListener('click',()=>{
     savePersonName();
     peopleOpen=peopleOpen===b.dataset.peopleMode?null:b.dataset.peopleMode;
@@ -4941,6 +4968,12 @@ function bindPeople(main){
   if(delVoice) delVoice.addEventListener('click',async()=>{ savePersonName();
     try{ await recOp('del',personVoiceKey(id)); }catch(e){}
     peopleHasVoice[id]=false; toast(ppt().saved); render(); });
+  const delPerson=document.getElementById('personDelPersonBtn');
+  if(delPerson) delPerson.addEventListener('click',async()=>{ const d=peopleData();
+    d.custom=(d.custom||[]).filter(c=>c.id!==id); delete d.names[id];
+    try{ await recOp('del',personPhotoKey(id)); await recOp('del',personVoiceKey(id)); }catch(e){}
+    if(peoplePhotoURLs[id]){ URL.revokeObjectURL(peoplePhotoURLs[id]); delete peoplePhotoURLs[id]; }
+    peopleHasVoice[id]=false; peopleEditing=null; save(); toast(ppt().saved); render(); });
   const done=document.getElementById('personDoneBtn');
   if(done) done.addEventListener('click',()=>{ savePersonName(); peopleEditing=null; render(); });
 }
@@ -5101,7 +5134,7 @@ function bindSchool(main){
 
 function pageMivoz(){
   const T2=mvt();
-  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead">'+(peoplePhotoURLs.yo?'<img class="mvyo" src="'+esc(peoplePhotoURLs.yo)+'" alt="">':'<span class="mvyo mvyo-init" aria-hidden="true">'+esc(personName(PEOPLE[0]).charAt(0).toUpperCase())+'</span>')
+  let h='<section class="page on page-hablar page-mivoz"><div class="mvhead"><button type="button" class="mvyo-btn" id="mvYoBtn" aria-label="'+esc(peoplePhotoURLs.yo?ppt().changePhoto:ppt().addPhoto)+'">'+(peoplePhotoURLs.yo?'<img class="mvyo" src="'+esc(peoplePhotoURLs.yo)+'" alt="">':'<span class="mvyo mvyo-init" aria-hidden="true">'+esc(personName(PEOPLE[0]).charAt(0).toUpperCase())+'</span>')+'<span class="mvyo-cam" aria-hidden="true">📷</span><span class="mvyo-cap">'+esc(peoplePhotoURLs.yo?ppt().changePhoto:ppt().addPhoto)+'</span></button><input type="file" id="mvYoPhotoInput" accept="image/*" hidden>'
     +'<div><h2 style="margin:0">'+esc(T2.name)+'</h2><p class="mvq2">'+esc(T2.q)+'</p></div></div>'
     +'<div class="kidseg" role="group" aria-label="'+esc(t('whoTalks'))+'">'
     + OKAPIZO_VOICES.map(v=>'<button data-mvvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'"><span class="voicewave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7.5v9M13 5v14M17.5 8v8M21 10.5v3"/></svg></span>'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('')
@@ -5141,6 +5174,9 @@ function pageMivoz(){
 function bindMivoz(main){
   bindSolve(main);
   bindPeople(main);
+  const yoBtn=document.getElementById('mvYoBtn'), yoInput=document.getElementById('mvYoPhotoInput');
+  if(yoBtn&&yoInput){ yoBtn.addEventListener('click',()=>yoInput.click());
+    yoInput.addEventListener('change',()=>{ if(yoInput.files&&yoInput.files[0]) setPersonPhoto('yo',yoInput.files[0]); }); }
   bindSearch('mvSearch', q=>{
     const res=document.getElementById('mvResults'), home=document.getElementById('mvHome');
     if(res) res.style.display=q?'block':'none';
@@ -10353,9 +10389,9 @@ fr:{contacts:'📇 Mes contacts',group:'👥 Groupe',call:'📞 Appeler',vid:'�
 it:{contacts:'📇 I miei contatti',group:'👥 Gruppo',call:'📞 Chiama',vid:'🎥 Video',callNote:'La chiamata si apre dentro OKAPIZO e chiederà microfono (e fotocamera in video). Entra solo chi è in questa chat.',searchChats:'🔎 Cerca una chat…',batchTitle:'Chat create 💛',moreContacts:'📇 Scegli altri contatti',groupTitle:'👥 Gruppo OKAPIZO',typeOpt:'Tipo di chat (facoltativo)',openChat:'Apri'}};
 function rcx(){return RC_X[L()]||RC_X.es;}
 const RC_CALL={
-es:{callTitle:'Llamada OKAPIZO',videoTitle:'Videollamada OKAPIZO',connecting:'Conectando…',waiting:'Esperando a tu gente…',inCall:'En llamada',hangup:'Colgar',backChat:'Volver al chat',retry:'Reintentar',loadErr:'No se pudo abrir la llamada dentro de OKAPIZO. Revisa tu conexión y reinténtalo, sin salir de la app.',perm:'Permite el micrófono para hablar.',permCam:'Permite micrófono y cámara para veros.',calling:'Llamando…',incoming:'Llamada entrante',incomingAudio:'Te llama por OKAPIZO Conecta',incomingVideo:'Te llama por vídeo en OKAPIZO Conecta',accept:'Aceptar',decline:'Rechazar',mic:'Micrófono',cam:'Cámara',speaker:'Altavoz',ended:'Llamada terminada',rejected:'No aceptó la llamada',busy:'Está en otra llamada',noAnswer:'No contestó. Inténtalo de nuevo en un momento 💛',noPeer:'Aún no hay nadie en este chat. Invita a tu persona y luego llámala 💛',groupSoon:'La llamada de grupo llega pronto 💛 Por ahora llama a una persona en su chat.',permErr:'Permite el micrófono para hablar 💛',permCamErr:'Permite micrófono y cámara para veros 💛',connErr:'La llamada se cortó. Revisa tu conexión y reinténtalo 💛',ringing:'Sonando en su móvil…',noMic:'No se encontró micrófono o cámara en este móvil 💛',micBusy:'El micrófono o la cámara están en uso por otra app 💛',sigErr:'No se pudo conectar con el servidor de llamadas. Revisa tu conexión y reinténtalo 💛',preparing:'Preparando tu llamada…',permHelp:'El móvil no dejó usar el micrófono. Toca el candado junto a la dirección de la página, permite Micrófono y toca Reintentar 💛',permCamHelp:'El móvil no dejó usar micrófono o cámara. Toca el candado junto a la dirección, permite Micrófono y Cámara y toca Reintentar 💛',camOff:'La cámara no se pudo abrir: seguimos solo con voz 💛'},
+es:{callTitle:'Llamada OKAPIZO',videoTitle:'Videollamada OKAPIZO',connecting:'Conectando…',waiting:'Esperando a tu persona…',inCall:'En llamada',hangup:'Colgar',backChat:'Volver al chat',retry:'Reintentar',loadErr:'No se pudo abrir la llamada dentro de OKAPIZO. Revisa tu conexión y reinténtalo, sin salir de la app.',perm:'Permite el micrófono para hablar.',permCam:'Permite micrófono y cámara para veros.',calling:'Llamando…',incoming:'Llamada entrante',incomingAudio:'Te llama por OKAPIZO Conecta',incomingVideo:'Te llama por vídeo en OKAPIZO Conecta',accept:'Aceptar',decline:'Rechazar',mic:'Micrófono',cam:'Cámara',speaker:'Altavoz',ended:'Llamada terminada',rejected:'No aceptó la llamada',busy:'Está en otra llamada',noAnswer:'No contestó. Inténtalo de nuevo en un momento 💛',noPeer:'Aún no hay nadie en este chat. Invita a tu persona y luego llámala 💛',groupSoon:'La llamada de grupo llega pronto 💛 Por ahora llama a una persona en su chat.',permErr:'Permite el micrófono para hablar 💛',permCamErr:'Permite micrófono y cámara para veros 💛',connErr:'La llamada se cortó. Revisa tu conexión y reinténtalo 💛',ringing:'Sonando en su móvil…',noMic:'No se encontró micrófono o cámara en este móvil 💛',micBusy:'El micrófono o la cámara están en uso por otra app 💛',sigErr:'No se pudo conectar con el servidor de llamadas. Revisa tu conexión y reinténtalo 💛',preparing:'Preparando tu llamada…',permHelp:'El móvil no dejó usar el micrófono. Toca el candado junto a la dirección de la página, permite Micrófono y toca Reintentar 💛',permCamHelp:'El móvil no dejó usar micrófono o cámara. Toca el candado junto a la dirección, permite Micrófono y Cámara y toca Reintentar 💛',camOff:'La cámara no se pudo abrir: seguimos solo con voz 💛'},
 en:{callTitle:'OKAPIZO call',videoTitle:'OKAPIZO video call',connecting:'Connecting…',waiting:'Waiting for your people…',inCall:'In call',hangup:'Hang up',backChat:'Back to chat',retry:'Retry',loadErr:'The call could not open inside OKAPIZO. Check your connection and retry, without leaving the app.',perm:'Allow the microphone to talk.',permCam:'Allow microphone and camera to see each other.',calling:'Calling…',incoming:'Incoming call',incomingAudio:'Calling you on OKAPIZO Conecta',incomingVideo:'Video calling you on OKAPIZO Conecta',accept:'Accept',decline:'Decline',mic:'Microphone',cam:'Camera',speaker:'Speaker',ended:'Call ended',rejected:'They did not accept the call',busy:'They are on another call',noAnswer:'No answer. Try again in a moment 💛',noPeer:'Nobody is in this chat yet. Invite your person, then call them 💛',groupSoon:'Group calls are coming soon 💛 For now, call one person in their chat.',permErr:'Allow the microphone to talk 💛',permCamErr:'Allow microphone and camera to see each other 💛',connErr:'The call dropped. Check your connection and retry 💛',ringing:'Ringing on their phone…',noMic:'No microphone or camera found on this phone 💛',micBusy:'Microphone or camera is in use by another app 💛',sigErr:'Could not reach the call server. Check your connection and retry 💛',preparing:'Preparing your call…',permHelp:'Your phone did not let OKAPIZO use the microphone. Tap the lock next to the page address, allow Microphone and tap Retry 💛',permCamHelp:'Your phone did not let OKAPIZO use microphone or camera. Tap the lock next to the address, allow Microphone and Camera and tap Retry 💛',camOff:'The camera could not open: we continue with voice only 💛'},
-pt:{callTitle:'Chamada OKAPIZO',videoTitle:'Videochamada OKAPIZO',connecting:'A ligar…',waiting:'À espera da tua gente…',inCall:'Em chamada',hangup:'Desligar',backChat:'Voltar ao chat',retry:'Tentar outra vez',loadErr:'Não foi possível abrir a chamada dentro do OKAPIZO. Verifica a ligação e tenta outra vez, sem sair da app.',perm:'Permite o microfone para falar.',permCam:'Permite microfone e câmera para se verem.',calling:'A ligar…',incoming:'Chamada recebida',incomingAudio:'Está a ligar-te no OKAPIZO Conecta',incomingVideo:'Chamada de vídeo no OKAPIZO Conecta',accept:'Aceitar',decline:'Recusar',mic:'Microfone',cam:'Câmera',speaker:'Altifalante',ended:'Chamada terminada',rejected:'Não aceitou a chamada',busy:'Está noutra chamada',noAnswer:'Não atendeu. Tenta outra vez daqui a pouco 💛',noPeer:'Ainda não há ninguém neste chat. Convida a tua pessoa e depois liga-lhe 💛',groupSoon:'A chamada de grupo chega em breve 💛 Por agora liga a uma pessoa no chat dela.',permErr:'Permite o microfone para falar 💛',permCamErr:'Permite microfone e câmera para se verem 💛',connErr:'A chamada caiu. Verifica a ligação e tenta outra vez 💛',ringing:'A tocar no telemóvel dela…',noMic:'Não se encontrou microfone ou câmera neste telemóvel 💛',micBusy:'O microfone ou a câmera estão em uso por outra app 💛',sigErr:'Não foi possível ligar ao servidor de chamadas. Verifica a ligação e tenta outra vez 💛',preparing:'A preparar a tua chamada…',permHelp:'O telemóvel não deixou usar o microfone. Toca no cadeado junto ao endereço, permite Microfone e toca Tentar outra vez 💛',permCamHelp:'O telemóvel não deixou usar microfone ou câmera. Toca no cadeado junto ao endereço, permite Microfone e Câmera e toca Tentar outra vez 💛',camOff:'A câmera não abriu: seguimos só com voz 💛'},
+pt:{callTitle:'Chamada OKAPIZO',videoTitle:'Videochamada OKAPIZO',connecting:'A ligar…',waiting:'À espera da tua pessoa…',inCall:'Em chamada',hangup:'Desligar',backChat:'Voltar ao chat',retry:'Tentar outra vez',loadErr:'Não foi possível abrir a chamada dentro do OKAPIZO. Verifica a ligação e tenta outra vez, sem sair da app.',perm:'Permite o microfone para falar.',permCam:'Permite microfone e câmera para se verem.',calling:'A ligar…',incoming:'Chamada recebida',incomingAudio:'Está a ligar-te no OKAPIZO Conecta',incomingVideo:'Chamada de vídeo no OKAPIZO Conecta',accept:'Aceitar',decline:'Recusar',mic:'Microfone',cam:'Câmera',speaker:'Altifalante',ended:'Chamada terminada',rejected:'Não aceitou a chamada',busy:'Está noutra chamada',noAnswer:'Não atendeu. Tenta outra vez daqui a pouco 💛',noPeer:'Ainda não há ninguém neste chat. Convida a tua pessoa e depois liga-lhe 💛',groupSoon:'A chamada de grupo chega em breve 💛 Por agora liga a uma pessoa no chat dela.',permErr:'Permite o microfone para falar 💛',permCamErr:'Permite microfone e câmera para se verem 💛',connErr:'A chamada caiu. Verifica a ligação e tenta outra vez 💛',ringing:'A tocar no telemóvel dela…',noMic:'Não se encontrou microfone ou câmera neste telemóvel 💛',micBusy:'O microfone ou a câmera estão em uso por outra app 💛',sigErr:'Não foi possível ligar ao servidor de chamadas. Verifica a ligação e tenta outra vez 💛',preparing:'A preparar a tua chamada…',permHelp:'O telemóvel não deixou usar o microfone. Toca no cadeado junto ao endereço, permite Microfone e toca Tentar outra vez 💛',permCamHelp:'O telemóvel não deixou usar microfone ou câmera. Toca no cadeado junto ao endereço, permite Microfone e Câmera e toca Tentar outra vez 💛',camOff:'A câmera não abriu: seguimos só com voz 💛'},
 fr:{callTitle:'Appel OKAPIZO',videoTitle:'Appel vidéo OKAPIZO',connecting:'Connexion…',waiting:'En attente de tes proches…',inCall:'En appel',hangup:'Raccrocher',backChat:'Retour au chat',retry:'Réessayer',loadErr:'Impossible d’ouvrir l’appel dans OKAPIZO. Vérifie ta connexion et réessaie, sans quitter l’app.',perm:'Autorise le micro pour parler.',permCam:'Autorise micro et caméra pour vous voir.',calling:'Appel…',incoming:'Appel entrant',incomingAudio:'T’appelle sur OKAPIZO Conecta',incomingVideo:'Appel vidéo sur OKAPIZO Conecta',accept:'Accepter',decline:'Refuser',mic:'Micro',cam:'Caméra',speaker:'Haut-parleur',ended:'Appel terminé',rejected:'Appel refusé',busy:'Déjà en appel',noAnswer:'Pas de réponse. Réessaie dans un moment 💛',noPeer:'Personne dans cette discussion pour le moment. Invite ta personne, puis appelle-la 💛',groupSoon:'L’appel de groupe arrive bientôt 💛 Pour l’instant, appelle une personne dans sa discussion.',permErr:'Autorise le micro pour parler 💛',permCamErr:'Autorise micro et caméra pour vous voir 💛',connErr:'L’appel a été coupé. Vérifie ta connexion et réessaie 💛',ringing:'Ça sonne sur son téléphone…',noMic:'Aucun micro ou caméra trouvé sur ce téléphone 💛',micBusy:'Le micro ou la caméra est utilisé par une autre app 💛',sigErr:'Impossible de joindre le serveur d’appels. Vérifie ta connexion et réessaie 💛',preparing:'Préparation de ton appel…',permHelp:'Le téléphone n’a pas laissé utiliser le micro. Touche le cadenas près de l’adresse, autorise Micro et touche Réessayer 💛',permCamHelp:'Le téléphone n’a pas laissé utiliser micro ou caméra. Touche le cadenas près de l’adresse, autorise Micro et Caméra et touche Réessayer 💛',camOff:'La caméra n’a pas pu s’ouvrir : on continue en voix seule 💛'},
 it:{callTitle:'Chiamata OKAPIZO',videoTitle:'Videochiamata OKAPIZO',connecting:'Connessione…',waiting:'In attesa della tua gente…',inCall:'In chiamata',hangup:'Riaggancia',backChat:'Torna alla chat',retry:'Riprova',loadErr:'Non è stato possibile aprire la chiamata dentro OKAPIZO. Controlla la connessione e riprova, senza uscire dall’app.',perm:'Consenti il microfono per parlare.',permCam:'Consenti microfono e fotocamera per vedervi.',calling:'Chiamata…',incoming:'Chiamata in arrivo',incomingAudio:'Ti chiama su OKAPIZO Conecta',incomingVideo:'Videochiamata su OKAPIZO Conecta',accept:'Accetta',decline:'Rifiuta',mic:'Microfono',cam:'Fotocamera',speaker:'Altoparlante',ended:'Chiamata terminata',rejected:'Non ha accettato la chiamata',busy:'È in un’altra chiamata',noAnswer:'Nessuna risposta. Riprova tra un momento 💛',noPeer:'Non c’è ancora nessuno in questa chat. Invita la tua persona e poi chiamala 💛',groupSoon:'La chiamata di gruppo arriva presto 💛 Per ora chiama una persona nella sua chat.',permErr:'Consenti il microfono per parlare 💛',permCamErr:'Consenti microfono e fotocamera per vedervi 💛',connErr:'La chiamata è caduta. Controlla la connessione e riprova 💛',ringing:'Sta squillando sul suo telefono…',noMic:'Nessun microfono o fotocamera trovato su questo telefono 💛',micBusy:'Microfono o fotocamera in uso da un’altra app 💛',sigErr:'Impossibile raggiungere il server delle chiamate. Controlla la connessione e riprova 💛',preparing:'Preparazione della chiamata…',permHelp:'Il telefono non ha lasciato usare il microfono. Tocca il lucchetto vicino all’indirizzo, consenti Microfono e tocca Riprova 💛',permCamHelp:'Il telefono non ha lasciato usare microfono o fotocamera. Tocca il lucchetto vicino all’indirizzo, consenti Microfono e Fotocamera e tocca Riprova 💛',camOff:'La fotocamera non si è aperta: continuiamo solo con la voce 💛'}};
 function rccall(){return RC_CALL[L()]||RC_CALL.es;}
@@ -16564,8 +16600,9 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkUpdate(); });
     setInterval(checkUpdate,900000);
   }).catch(()=>{});
+  var okHadController=!!navigator.serviceWorker.controller, okReloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(okUpdating){ okUpdating=false; location.reload(); }
+    if((okUpdating||okHadController)&&!okReloaded){ okReloaded=true; okUpdating=false; location.reload(); }
   });
   try{
     if(sessionStorage.getItem('okapizoUpdated')){
