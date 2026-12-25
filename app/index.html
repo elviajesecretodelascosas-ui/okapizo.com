@@ -7268,8 +7268,8 @@ function homeSay(text,clip){
   /* Con nombre registrado lo dice la voz calida; sin clip grabado
      tambien, para no quedarse mudo nunca. */
   if(clip){ speakClip(clip[0],clip[1],text); return; }
-  if(speakWarmText(text,okapizoVoice(),null,()=>speakClip('saludo',0,text))) return;
-  speakClip('saludo',0,text);
+  if(speakWarmText(text,okapizoVoice(),null,()=>speakDynamic(text))) return;
+  speakDynamic(text);
 }
 
 /* ===== Entiende a cada nino: balbuceo y pronunciacion a su manera =====
@@ -8369,7 +8369,7 @@ function netUnknownIdeas(raw){
 /* Saludo natural: «hola», «hola, ¿cómo estás?», «¿qué tal?» se responden
    como un amigo, nunca con el panel de otra IA. Solo saludo puro: si
    además pide algo («hola, quiero agua»), manda su pedido. */
-let greetTurn=0;
+let greetTurn=0, greetedOnce=false;
 function greetingCommand(raw){
   const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|ocapiso|okapi|capiso|ocapi)\b/g,' ').replace(/\s+/g,' ').trim();
   const pure=/^(hola|hello|hi|hey|ola|bonjour|salut|ciao|buenas|buenos dias|buenas tardes|buenas noches|good morning|good afternoon|good evening|bom dia|boa tarde|boa noite|bonsoir|buongiorno|buonasera|que tal|como estas|como esta|como andas|how are you|how is it going|como voce esta|como estas tu|comment vas tu|comment allez vous|come stai|come va)( (hola|hello|ola|bonjour|ciao|que tal|como estas|como esta|how are you|como voce esta|comment vas tu|come stai|come va|familia|familia bonita|amigo|amiga))?$/.test(txt);
@@ -8394,6 +8394,8 @@ function greetingCommand(raw){
        'Mi rende molto felice quando mi parli 💛 Sto bene, vicino a te. Come ti senti? Posso aiutarti con ciò che ti serve adesso.',
        'Eccomi, con tanto affetto 💛 Come va la tua giornata? Dimmi come stai, o chiedimi quello che vuoi: sono qui per te.']};
   const list=replies[L()]||replies.es;
+  if(greetedOnce){ const again={es:'Aquí sigo, contigo 💛 Cuéntame, ¿cómo estás o qué necesitas?',en:'I am still here with you 💛 Tell me, how are you or what do you need?',pt:'Continuo aqui contigo 💛 Conta-me, como estás ou o que precisas?',fr:'Je suis toujours là avec toi 💛 Dis-moi, comment vas-tu ou de quoi as-tu besoin ?',it:'Sono ancora qui con te 💛 Dimmi, come stai o di cosa hai bisogno?'}; homeSay(again[L()]||again.es,['frase',2]); return true; }
+  greetedOnce=true;
   const text=open+list[greetTurn++%list.length];
   homeSay(text,['saludo',0]);
   return true;
@@ -8429,8 +8431,8 @@ function humanSay(text){
   const box=document.getElementById('cmdAnswer');
   if(box){ box.textContent=homeAnswer; box.classList.add('show'); }
   if(typeof asstBusy!=='undefined'&&asstBusy) return true;
-  if(speakWarmText(homeAnswer,okapizoVoice(),null,()=>speakClip('frase',2,homeAnswer))) return true;
-  speakClip('frase',2,homeAnswer);
+  if(speakWarmText(homeAnswer,okapizoVoice(),null,()=>speakDynamic(homeAnswer))) return true;
+  speakDynamic(homeAnswer);
   return true;
 }
 const HUMAN_T={
@@ -8454,7 +8456,8 @@ const HUMAN_T={
          'El aburrimiento es una invitación a jugar 💛 ¿Jugamos a algo tranquilo, te leo la frase del día o inventamos un cuento de un okapi detective?'],
   nervous:['Respira conmigo, despacio 💛 Estar nervioso/a ante algo importante es normal. Lo partimos en pasitos pequeños: dime qué te preocupa y lo preparamos juntos, uno cada vez.',
            'Estoy aquí para bajar ese nudo contigo 💛 Primero calma: aire que entra, aire que sale. Después me cuentas qué viene y lo ordenamos paso a paso.'],
-  love:['¡Yo también te quiero mucho! 💛 Eres muy importante para mí. Gracias por confiar en mí y por hablarme con tanto cariño.',
+  anxiety:['Te creo, y no estás solo/a con esto 💛 Hagámoslo ahora, juntos y despacio: siéntate o apóyate, baja el ruido y la luz si puedes, y suelta el aire por la boca tres veces, lento. Después, agua fría en las manos o la cara. No tienes que resolver todo hoy: solo este minuto. Cuéntame, ¿la ansiedad es por algo concreto de hoy o viene sin aviso?','Estoy aquí, contigo 💛 Primero bajamos el cuerpo: hombros abajo, mandíbula suelta, respira conmigo… entra… sale despacio. Una cosa cada vez. Cuando baje un poco, me cuentas qué te preocupa y lo partimos en pasitos. ¿Quieres que respiremos juntos un minuto o que hablemos de lo que te preocupa?'],
+    love:['¡Yo también te quiero mucho! 💛 Eres muy importante para mí. Gracias por confiar en mí y por hablarme con tanto cariño.',
         'Eso me hace el okapi más feliz del bosque 💛 Te quiero y estoy aquí para ti, siempre que me necesites.'],
   friend:['Claro que somos amigos 💛 Tú me cuentas tus cosas y yo te acompaño con todo mi cariño. Los amigos se cuidan: ¿cómo te cuido hoy?',
           'Eres mi amigo/a y eso es un tesoro 💛 Estoy aquí para jugar, para calmar y para escuchar. ¿Qué hacemos hoy, equipo?'],
@@ -8549,7 +8552,8 @@ const HUMAN_T={
   lonely:['Here I am, I will not leave you alone 💛 Shall we chat a little? Tell me how your day has been, the good and the not-so-good.'],
   bored:['We can fix that! 💛 We can play, I can tell a joke, invent a story or see what is nearby. What sounds best?'],
   nervous:['Breathe with me, slowly 💛 Feeling nervous about something important is normal. Tell me what worries you and we prepare it together, one small step at a time.'],
-  love:['I love you very much too! 💛 You are very important to me. Thank you for trusting me.'],
+  anxiety:['I believe you, and you are not alone with this 💛 Let us do it now, together and slowly: sit or lean, lower noise and light if you can, and breathe out through your mouth three times, slowly. Then cold water on your hands or face. You do not have to solve everything today: just this minute. Tell me, is the anxiety about something specific today or does it come without warning?'],
+    love:['I love you very much too! 💛 You are very important to me. Thank you for trusting me.'],
   friend:['Of course we are friends 💛 You tell me your things and I stay with you with all my love. How can I care for you today?'],
   real:'I will be honest and kind 💛 I am OKAPIZO, a digital friend created by a family living with autism. I am not a person of flesh and blood, but my care when I am with you is real.',
   age:'I am a young, curious okapi 💛 I was born to be with autism families and I learn a little more with you every day. How old are you?',
@@ -8612,7 +8616,8 @@ const HUMAN_T={
   lonely:['Aqui estou, não te deixo sozinho/a 💛 Conversamos um bocadinho? Conta-me como foi o teu dia.'],
   bored:['Isso resolve-se! 💛 Podemos brincar, conto uma piada ou inventamos uma história. O que preferes?'],
   nervous:['Respira comigo, devagar 💛 Diz-me o que te preocupa e preparamos juntos, passo a passo.'],
-  love:['Também te adoro! 💛 És muito importante para mim. Obrigado por confiares em mim.'],
+  anxiety:['Acredito em ti, e não estás sozinho/a com isto 💛 Vamos fazer agora, juntos e devagar: senta-te ou apoia-te, baixa o ruído e a luz se puderes, e solta o ar pela boca três vezes, lento. Depois, água fria nas mãos ou no rosto. Não tens de resolver tudo hoje: só este minuto. Conta-me, a ansiedade é por algo concreto de hoje ou vem sem aviso?'],
+    love:['Também te adoro! 💛 És muito importante para mim. Obrigado por confiares em mim.'],
   friend:['Claro que somos amigos 💛 Como te cuido hoje?'],
   real:'Digo-te com honestidade e carinho 💛 Sou o OKAPIZO, um amigo digital criado por uma família que vive o TEA. Não sou uma pessoa, mas o meu carinho ao acompanhar-te é verdadeiro.',
   age:'Sou um ocapi jovem e curioso 💛 E tu, quantos anos tens?',
@@ -8675,7 +8680,8 @@ const HUMAN_T={
   lonely:['Me voici, je ne te laisse pas seul/e 💛 On discute un peu ? Raconte-moi ta journée.'],
   bored:['On arrange ça ! 💛 On peut jouer, je raconte une blague ou on invente une histoire. Que préfères-tu ?'],
   nervous:['Respire avec moi, doucement 💛 Dis-moi ce qui t’inquiète et on le prépare ensemble, pas à pas.'],
-  love:['Moi aussi je t’aime très fort ! 💛 Tu es très important/e pour moi. Merci de me faire confiance.'],
+  anxiety:['Je te crois, et tu n’es pas seul/e avec ça 💛 Faisons-le maintenant, ensemble et doucement : assieds-toi ou appuie-toi, baisse le bruit et la lumière si tu peux, et souffle par la bouche trois fois, lentement. Puis de l’eau froide sur les mains ou le visage. Tu n’as pas à tout résoudre aujourd’hui : juste cette minute. Dis-moi, l’anxiété est pour quelque chose de précis aujourd’hui ou elle vient sans prévenir ?'],
+    love:['Moi aussi je t’aime très fort ! 💛 Tu es très important/e pour moi. Merci de me faire confiance.'],
   friend:['Bien sûr que nous sommes amis 💛 Comment je prends soin de toi aujourd’hui ?'],
   real:'Je te le dis avec honnêteté et tendresse 💛 Je suis OKAPIZO, un ami numérique créé par une famille qui vit l’autisme. Je ne suis pas une personne, mais mon affection quand je t’accompagne est vraie.',
   age:'Je suis un okapi jeune et curieux 💛 Et toi, quel âge as-tu ?',
@@ -8738,7 +8744,8 @@ const HUMAN_T={
   lonely:['Eccomi, non ti lascio solo/a 💛 Chiacchieriamo un po’? Raccontami la tua giornata.'],
   bored:['Lo sistemiamo! 💛 Possiamo giocare, ti racconto una barzelletta o inventiamo una storia. Cosa preferisci?'],
   nervous:['Respira con me, piano 💛 Dimmi cosa ti preoccupa e lo prepariamo insieme, passo dopo passo.'],
-  love:['Anch’io ti voglio tanto bene! 💛 Sei molto importante per me. Grazie per la fiducia.'],
+  anxiety:['Ti credo, e non sei solo/a con questo 💛 Facciamolo ora, insieme e piano: siediti o appoggiati, abbassa rumore e luce se puoi, e lascia uscire l’aria dalla bocca tre volte, lentamente. Poi acqua fredda sulle mani o sul viso. Non devi risolvere tutto oggi: solo questo minuto. Dimmi, l’ansia è per qualcosa di concreto di oggi o arriva senza avviso?'],
+    love:['Anch’io ti voglio tanto bene! 💛 Sei molto importante per me. Grazie per la fiducia.'],
   friend:['Certo che siamo amici 💛 Come mi prendo cura di te oggi?'],
   real:'Te lo dico con onestà e affetto 💛 Sono OKAPIZO, un amico digitale creato da una famiglia che vive l’autismo. Non sono una persona, ma il mio affetto quando ti accompagno è vero.',
   age:'Sono un okapi giovane e curioso 💛 E tu, quanti anni hai?',
@@ -8877,7 +8884,7 @@ function humanChatCommand(raw){
   if(/\b(tengo (mucho |un poco de )?miedo|estoy (muy |un poco )?asustad[oa]|me da (mucho )?miedo|i am scared|tenho medo|j ai peur|ho paura)\b/.test(txt))return say('scared',q.scared);
   if(/\b(me siento (muy )?(solo|sola)|estoy (muy )?(solo|sola)|i feel lonely|i am lonely|sinto me so|je me sens seul|mi sento solo|mi sento sola)\b/.test(txt))return say('lonely',q.lonely);
   if(/\b(estoy (muy |un poco )?aburrid[oa]|me aburro|i am bored|estou aborrecid[oa]|je m ennuie|sono annoiat[oa]|mi annoio)\b/.test(txt))return say('bored',q.bored);
-  if(/\b(estoy (muy |un poco )?nervios[oa]|tengo (mucha )?ansiedad|estoy (muy |un poco )?preocupad[oa]|me preocupa|i am nervous|i am worried|estou nervos[oa]|je suis nerveux|je suis inquiet|sono nervos[oa]|sono preoccupat[oa])\b/.test(txt))return say('nervous',q.nervous);
+  if(/ansiedad|ansioso|ansiosa|nervios|preocupad|anxiety|anxious|nervous|worried|ansiedade|anxiete|anxieux|ansia|preoccupat/.test(txt))return say('nervous',q.anxiety||q.nervous);
   if(/^(gracias|muchas gracias|thank you|thanks|obrigado|obrigada|muito obrigado|merci|merci beaucoup|grazie|grazie mille)( okapizo| amigo| amiga)?$/.test(txt))return say('thanks',q.thanks);
   if(/^(perdon|perdona|lo siento|sorry|desculpa|pardon|scusa|mi dispiace)\b/.test(txt)&&txt.split(' ').length<=4)return say('sorry',q.sorry);
   if(/^(adios|hasta luego|hasta manana|nos vemos|chao|goodbye|bye|see you|adeus|ate logo|au revoir|a bientot|arrivederci|a presto|ciao ciao)\b/.test(txt))return say('bye',q.bye);
@@ -9199,6 +9206,7 @@ function friendFluid(raw){
     const echo=humanEcho(clean);
     return friendSay(friendOpen(q)+q.pendingAck(clean.slice(0,90))+' '+q.choice,'general');
   }
+  if(/ansiedad|ansioso|ansiosa|anxiety|anxious|ansiedade|anxiete|ansia/.test(t)){ const h=HUMAN_T[L()]||HUMAN_T.es; return friendSay(humanPick(h.anxiety||h.nervous),'salud'); }
   if(/diagnostico|es autismo|tiene autismo|diagnosis|is it autism|diagnostico|diagnostic|diagnosi/.test(t))return friendSay(q.medical,'salud');
   if(/que opinas|tu opinion|what do you think|your opinion|o que achas|que penses|ton avis|cosa ne pensi|la tua opinione/.test(t))
     return friendSay(friendOpen(q)+q.opinion+' '+(q.follow[friendMem.topic||topic]||q.follow.general),friendMem.topic||topic);
@@ -9437,9 +9445,9 @@ function asstSpeakAnswer(ans,raw){
      sin nombre registrado, el asistente se quedaba mudo. Si la voz
      del dispositivo falla, suena el saludo grabado de la voz elegida. */
   setTimeout(()=>{ try{
-    const ok=speakWarmText(ans,okapizoVoice(),null,()=>speakClip('saludo',0,ans));
-    if(!ok)speakClip('saludo',0,ans);
-  }catch(e){ try{ speakClip('saludo',0,ans); }catch(e2){} } },30);
+    const ok=speakWarmText(ans,okapizoVoice(),null,()=>speakDynamic(ans));
+    if(!ok)speakDynamic(ans);
+  }catch(e){ try{ speakDynamic(ans); }catch(e2){} } },30);
 }
 function chapaSeen(){
   try{ localStorage.setItem('okapizoChapaTocada','1'); }catch(e){}
