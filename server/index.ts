@@ -1,4 +1,4 @@
-// OKAPIZO Conecta — Web Push con la app cerrada (v263, SIN secretos manuales)
+// OKAPIZO Conecta — Web Push con la app cerrada (v266, SIN secretos manuales)
 // Nadie introduce VAPID ni secreto de webhook: la primera vez que se
 // necesita, esta funcion genera su par VAPID y lo guarda SOLO en
 // public.push_server_config (tabla solo-servidor, RLS sin politicas).
@@ -74,11 +74,11 @@ async function loadVapid(): Promise<VapidCfg> {
 }
 
 const T: Record<string, Record<string, string>> = {
-  es: { msg: "Mensaje nuevo", photo: "📷 Foto", video: "🎥 Vídeo", audio: "🎤 Nota de voz", file: "📎 Archivo", call: "📞 Llamada entrante", vcall: "🎥 Videollamada entrante", missed: "📞 Llamada perdida", open: "Abrir" },
-  en: { msg: "New message", photo: "📷 Photo", video: "🎥 Video", audio: "🎤 Voice note", file: "📎 File", call: "📞 Incoming call", vcall: "🎥 Incoming video call", missed: "📞 Missed call", open: "Open" },
-  pt: { msg: "Mensagem nova", photo: "📷 Foto", video: "🎥 Vídeo", audio: "🎤 Nota de voz", file: "📎 Ficheiro", call: "📞 Chamada a entrar", vcall: "🎥 Videochamada a entrar", missed: "📞 Chamada perdida", open: "Abrir" },
-  fr: { msg: "Nouveau message", photo: "📷 Photo", video: "🎥 Vidéo", audio: "🎤 Note vocale", file: "📎 Fichier", call: "📞 Appel entrant", vcall: "🎥 Appel vidéo entrant", missed: "📞 Appel manqué", open: "Ouvrir" },
-  it: { msg: "Nuovo messaggio", photo: "📷 Foto", video: "🎥 Video", audio: "🎤 Nota vocale", file: "📎 File", call: "📞 Chiamata in arrivo", vcall: "🎥 Videochiamata in arrivo", missed: "📞 Chiamata persa", open: "Apri" },
+  es: { msg: "Mensaje nuevo", photo: "📷 Foto", video: "🎥 Vídeo", audio: "🎤 Nota de voz", file: "📎 Archivo", call: "📞 Llamada entrante", vcall: "🎥 Videollamada entrante", missed: "📞 Llamada perdida", vmissed: "🎥 Videollamada perdida", open: "Abrir" },
+  en: { msg: "New message", photo: "📷 Photo", video: "🎥 Video", audio: "🎤 Voice note", file: "📎 File", call: "📞 Incoming call", vcall: "🎥 Incoming video call", missed: "📞 Missed call", vmissed: "🎥 Missed video call", open: "Open" },
+  pt: { msg: "Mensagem nova", photo: "📷 Foto", video: "🎥 Vídeo", audio: "🎤 Nota de voz", file: "📎 Ficheiro", call: "📞 Chamada a entrar", vcall: "🎥 Videochamada a entrar", missed: "📞 Chamada perdida", vmissed: "🎥 Videochamada perdida", open: "Abrir" },
+  fr: { msg: "Nouveau message", photo: "📷 Photo", video: "🎥 Vidéo", audio: "🎤 Note vocale", file: "📎 Fichier", call: "📞 Appel entrant", vcall: "🎥 Appel vidéo entrant", missed: "📞 Appel manqué", vmissed: "🎥 Appel vidéo manqué", open: "Ouvrir" },
+  it: { msg: "Nuovo messaggio", photo: "📷 Foto", video: "🎥 Video", audio: "🎤 Nota vocale", file: "📎 File", call: "📞 Chiamata in arrivo", vcall: "🎥 Videochiamata in arrivo", missed: "📞 Chiamata persa", vmissed: "🎥 Videochiamata persa", open: "Apri" },
 };
 const tr = (lang: string) => T[lang] || T.es;
 
@@ -120,7 +120,7 @@ async function senderName(senderId: string) {
 // caducadas (404/410) para que no se acumulen.
 async function sendToUsers(
   userIds: string[],
-  make: (lang: string) => Record<string, unknown>,
+  make: (lang: string, userId: string) => Record<string, unknown>,
   opts: { ttl: number; urgency: string; topic?: string },
 ) {
   if (!userIds.length) return { sent: 0, failed: 0, pruned: 0, subscriptions: 0 };
@@ -131,7 +131,7 @@ async function sendToUsers(
   if (error) throw error;
   let sent = 0, failed = 0, pruned = 0;
   await Promise.allSettled((subs || []).map(async (s) => {
-    const payload = JSON.stringify(make(s.lang || "es"));
+    const payload = JSON.stringify(make(s.lang || "es", s.user_id));
     try {
       await webpush.sendNotification(
         { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
@@ -150,6 +150,24 @@ async function sendToUsers(
     }
   }));
   return { sent, failed, pruned, subscriptions: (subs || []).length };
+}
+
+// v266 total del buzón por persona (mensajes sin leer + perdidas sin
+// ver) para el badge del icono en la notificación push.
+async function mailboxBadges(userIds: string[]) {
+  const out: Record<string, number> = {};
+  await Promise.all(userIds.map(async (uid) => {
+    try {
+      const [{ count: un }, { count: mi }] = await Promise.all([
+        admin.from("messages").select("id", { count: "exact", head: true })
+          .neq("sender_id", uid).is("read_at", null).is("deleted_at", null),
+        admin.from("conecta_call_log").select("id", { count: "exact", head: true })
+          .eq("recipient_id", uid).eq("status", "missed").is("seen_at", null),
+      ]);
+      out[uid] = (un || 0) + (mi || 0);
+    } catch { out[uid] = 0; }
+  }));
+  return out;
 }
 
 async function handleMessage(record: Record<string, unknown>) {
@@ -188,9 +206,10 @@ async function handleMessage(record: Record<string, unknown>) {
   if ((count || 0) > 60) return json({ ok: true, rate_limited: true });
 
   const [to, name] = await Promise.all([recipients(convId, senderId), senderName(senderId)]);
+  const badges = await mailboxBadges(to);
   const body = String(msg.body || "").trim();
   const kind = String(msg.kind || "");
-  const result = await sendToUsers(to, (lang) => {
+  const result = await sendToUsers(to, (lang, uid) => {
     const a = tr(lang);
     let preview = body;
     if (!preview) {
@@ -207,8 +226,9 @@ async function handleMessage(record: Record<string, unknown>) {
       tag: "okapizo-msg-" + convId,
       openLabel: a.open,
       url: "./?conecta=" + convId,
+      badge: badges[uid] || 1,
     };
-  }, { ttl: 86400, urgency: "normal", topic: ("msg" + convId.replace(/-/g, "")).slice(0, 32) });
+  }, { ttl: 86400, urgency: "high", topic: ("msg" + convId.replace(/-/g, "")).slice(0, 32) });
   return json({ ok: true, ...result });
 }
 
@@ -268,12 +288,27 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
     if (dupErr) return json({ ok: true, duplicate: true });
   }
   const [to, name] = await Promise.all([recipients(convId, user.id), senderName(user.id)]);
+  // v266 buzón: la perdida queda registrada por destinatario aunque
+  // no hubiera suscripción push ni la app abierta. Idempotente por
+  // (recipient_id, call_id): re-avisos no duplican ni resucitan vistas.
+  if (kind === "missed" && to.length) {
+    try {
+      await admin.from("conecta_call_log").upsert(
+        to.map((uid) => ({
+          conversation_id: convId, caller_id: user.id, recipient_id: uid,
+          call_id: callId, video, status: "missed",
+        })),
+        { onConflict: "recipient_id,call_id", ignoreDuplicates: true },
+      );
+    } catch (e) { console.error("call_log", String((e as Error)?.message || e).slice(0, 200)); }
+  }
+  const badges = await mailboxBadges(to);
   const pushKind = kind === "missed" ? "missed" : (video ? "videocall" : "call");
-  const result = await sendToUsers(to, (lang) => {
+  const result = await sendToUsers(to, (lang, uid) => {
     const a = tr(lang);
     return {
       title: name,
-      body: kind === "missed" ? a.missed : (video ? a.vcall : a.call),
+      body: kind === "missed" ? (video ? a.vmissed : a.missed) : (video ? a.vcall : a.call),
       kind: pushKind,
       convId,
       callId,
@@ -282,6 +317,7 @@ async function handleCall(req: Request, body: Record<string, unknown>) {
       vibrate: kind === "missed" ? [200, 100, 200] : [400, 200, 400, 200, 400, 200, 400],
       openLabel: a.open,
       url: "./?conecta=" + convId,
+      badge: badges[uid] || (kind === "missed" ? 1 : 0),
     };
   }, {
     // La llamada suena 60 s en la app: el push caduca con ella.
