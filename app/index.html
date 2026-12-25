@@ -3711,6 +3711,28 @@ body:not([data-page="legal"]) .credits{display:none!important}
 @media(max-width:380px){.page-mivoz .school-steps{grid-template-columns:repeat(3,1fr)}.page-mivoz .school-card b{font-size:18.5px}.page-mivoz .sstep .sname{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.page-mivoz .school-card:active{transform:none}.page-mivoz .school-chev{transition:none}}
 </style>
+<style id="ok-v253-aac">
+/* v253 Mi voz AAC un toque: 8 esenciales grandes siempre visibles */
+.page-mivoz .mv-aac{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 12px}
+.page-mivoz .mv-aac .mvbtn{min-height:118px!important;padding:14px 4px 12px!important;border-radius:22px!important;gap:8px!important}
+.page-mivoz .mv-aac .mvbtn .emo{width:64px!important;height:64px!important;border-radius:20px!important;font-size:2.6rem!important;background:rgba(255,255,255,.92)!important}
+.page-mivoz .mv-aac .mvbtn .emo svg{width:52px!important;height:52px!important}
+.page-mivoz .mv-aac .picword{font-size:16.5px;font-weight:750;line-height:1.15}
+.page-mivoz .mv-aac .mvbtn:active{transform:scale(.97)}
+.page-mivoz .person{min-height:142px!important}
+.page-mivoz .person .pphoto,.page-mivoz .person .pinitial{width:78px!important;height:78px!important}
+.page-mivoz .person .pname{font-size:16.5px!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(1){background:#e6f4ec!important;border-color:#bfe3cf!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(2){background:#fdecec!important;border-color:#f3c2c2!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(3){background:#fdf3dc!important;border-color:#f0dcb0!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(4){background:#fdf0e2!important;border-color:#f2d7ba!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(5){background:#efeafd!important;border-color:#d8cdf0!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(6){background:#e8f0fe!important;border-color:#c3d7f5!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(7){background:#e6f4ec!important;border-color:#bfe3cf!important}
+.page-mivoz .mv-aac .mvbtn:nth-child(8){background:#e9f5ee!important;border-color:#c4e2d0!important}
+@media(max-width:380px){.page-mivoz .mv-aac{gap:8px}.page-mivoz .mv-aac .mvbtn{min-height:106px!important}.page-mivoz .mv-aac .mvbtn .emo{width:54px!important;height:54px!important;font-size:2.2rem!important}.page-mivoz .mv-aac .picword{font-size:14.5px}.page-mivoz .person .pphoto,.page-mivoz .person .pinitial{width:66px!important;height:66px!important}}
+@media(prefers-reduced-motion:reduce){.page-mivoz .mv-aac .mvbtn:active{transform:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -4706,7 +4728,7 @@ function mivozSay(item){
 function speakMivozClip(idx){
   allowExplicitSpeech();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=250',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=253',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
   stopAudio();
   clipQueue = [{src:clipPath('mando',idx), text:''}];
   playClipQueue();
@@ -4715,16 +4737,29 @@ function mivozQuickHTML(){
   const quick=[1,0,32,15]; const quickClip={1:33,0:34,32:35,15:36}; /* Sí, No, Por favor, Gracias */
   return '<div class="mvquick">'+quick.map(i=>'<button class="mvq" data-mvquick="'+quickClip[i]+'" data-mvpicto="'+i+'" aria-label="'+esc(PICTOGRAMS[i].w[L()])+'">'+PICTOGRAMS[i].emo+' '+esc(PICTOGRAMS[i].w[L()])+'</button>').join('')+'</div>';
 }
+/* v253 AAC profesional: 8 esenciales de un toque, siempre visibles,
+   imagen grande primero y texto secundario. Cada toque habla al
+   instante con clip humano grabado en la voz elegida, sin TTS y
+   sin escribir: Sí, No, Ayuda, Dolor, Baño, Agua, Comer, Calma. */
+function mivozAACHTML(){
+  const quick=[{pic:1,clip:33,color:'#2e9e6b'},{pic:0,clip:34,color:'#d64545'}];
+  const items=[14,2,15,6,7,16];
+  const colors={14:'#d9a441',2:'#e08a2e',15:'#7a6fd0',6:'#2f7fc4',7:'#2e9e6b',16:'#3d9970'};
+  return '<div class="mv-aac" role="group" aria-label="'+esc(mvt().q)+'">'
+    +quick.map(q=>'<button class="mvbtn" data-mvquick="'+q.clip+'" data-mvpicto="'+q.pic+'" aria-label="'+esc(PICTOGRAMS[q.pic].w[L()])+'" style="background:'+q.color+'"><span class="emo">'+emoHTML(PICTOGRAMS[q.pic].emo)+'</span><span class="picword">'+esc(PICTOGRAMS[q.pic].w[L()])+'</span></button>').join('')
+    +items.map(id=>{const it=mivozItem(id);return '<button class="mvbtn" data-mvitem="'+it.id+'" aria-label="'+esc(it.say[L()])+'" style="background:'+colors[id]+'"><span class="emo">'+emoHTML(it.emo)+'</span><span class="picword">'+esc(it.label[L()])+'</span></button>';}).join('')
+    +'</div>';
+}
 
 /* v231 Mi voz emergencia: un solo botón Escuchar grande, siempre
    visible. Sin frase aún, dice cómo usarlo; con frase, la repite
    con la voz elegida. Sin duplicar el «otra vez» de la solución. */
 const MIVOZ_LISTEN_T={
- es:{listen:'🔊 Escuchar',intro:'Toca una categoría y después un dibujo. Yo lo digo por ti, con tu voz elegida. Toca Escuchar para oírlo otra vez.'},
- en:{listen:'🔊 Listen',intro:'Tap a category and then a picture. I say it for you, in your chosen voice. Tap Listen to hear it again.'},
- pt:{listen:'🔊 Ouvir',intro:'Toca numa categoria e depois num desenho. Eu digo por ti, com a tua voz escolhida. Toca Ouvir para ouvires outra vez.'},
- fr:{listen:'🔊 Écouter',intro:'Touche une catégorie puis un dessin. Je le dis pour toi, avec ta voix choisie. Touche Écouter pour l’entendre encore.'},
- it:{listen:'🔊 Ascolta',intro:'Tocca una categoria e poi un disegno. Lo dico io per te, con la tua voce scelta. Tocca Ascolta per sentirlo ancora.'}};
+ es:{listen:'🔊 Escuchar',intro:'Toca un dibujo grande y yo lo digo por ti, con tu voz elegida. Toca Escuchar para oírlo otra vez.'},
+ en:{listen:'🔊 Listen',intro:'Tap a big picture and I say it for you, in your chosen voice. Tap Listen to hear it again.'},
+ pt:{listen:'🔊 Ouvir',intro:'Toca num desenho grande e eu digo por ti, com a tua voz escolhida. Toca Ouvir para ouvires outra vez.'},
+ fr:{listen:'🔊 Écouter',intro:'Touche un grand dessin et je le dis pour toi, avec ta voix choisie. Touche Écouter pour l’entendre encore.'},
+ it:{listen:'🔊 Ascolta',intro:'Tocca un disegno grande e lo dico io per te, con la tua voce scelta. Tocca Ascolta per sentirlo ancora.'}};
 function mivozlt(){ return MIVOZ_LISTEN_T[L()]||MIVOZ_LISTEN_T.es; }
 
 /* ===== v244 Mi familia/Mi colegio recogidos: abre solo al tocar =====
@@ -4856,7 +4891,7 @@ async function refreshPeopleMedia(){
 }
 function playColeClips(keys){
   allowExplicitSpeech(60000); stopAudio();
-  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=250',text:'',direct:true}));
+  clipQueue=(Array.isArray(keys)?keys:[keys]).map(k=>({src:'audio/'+L()+'/'+guideVoice()+'-'+k+'.mp3?v=253',text:'',direct:true}));
   playClipQueue();
 }
 function personSay(p){
@@ -4884,7 +4919,7 @@ function personSay(p){
   /* v250: sin voz grabada, clip humano en la voz elegida (nunca silencio) */
   playPersonVoice(p.id,true).then(ok=>{ if(ok)return;
     const clip=p.id==='madre'?'mando-11':p.id==='padre'?'mando-12':p.id==='yo'?'guia-mivoz':'quiero-familia';
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=250',text:'',direct:true}]; playClipQueue(); });
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-'+clip+'.mp3?v=253',text:'',direct:true}]; playClipQueue(); });
 }
 async function playPersonVoice(id,quiet){ /* v251 quiet: hay respaldo, sin aviso duplicado */
   try{
@@ -5168,8 +5203,8 @@ function pageMivoz(){
     + OKAPIZO_VOICES.map(v=>'<button data-mvvoice="'+v+'" aria-pressed="'+(okapizoVoice()===v)+'" class="'+(okapizoVoice()===v?'on':'')+'"><span class="voicewave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7.5v9M13 5v14M17.5 8v8M21 10.5v3"/></svg></span>'+esc(voiceLabel(v))+(okapizoVoice()===v?' ✓':'')+'</button>').join('')
     +'</div>'
     +'<div class="mvphrase" id="mivozPhrase" style="display:'+(mivozPhrase?'block':'none')+'">'+esc(mivozPhrase)+'</div>'
+    + (mivozCat===null ? mivozAACHTML() : '')
     +'<button class="bigbtn gold" id="mivozListenBtn" aria-label="'+esc(mivozlt().listen)+'">'+esc(mivozlt().listen)+'</button>'
-    + (mivozCat===null ? mivozQuickHTML() : '')
     + (mivozCat===null ? peopleHTML() : '')
     + (mivozCat===null ? searchBoxHTML('mvSearch') : '')
     + '<div id="mvResults" style="display:none"><div class="mvgrid mvsearchgrid">'
