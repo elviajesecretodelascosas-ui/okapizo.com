@@ -1,0 +1,23 @@
+name: v301-copy2
+on:
+  push:
+    paths:
+      - '.github/workflows/v301-copy2.yml'
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy v301 webp assets
+        run: |
+          cp -n app/avatar-hombre-v300.webp app/avatar-hombre-v301.webp
+          cp -n app/avatar-mujer-v300.webp app/avatar-mujer-v301.webp
+          cp -n app/okapizo-logo-saludando-v300.webp app/okapizo-logo-saludando-v301.webp
+          rm .github/workflows/v301-copy2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "v301 assets"
+          git push
