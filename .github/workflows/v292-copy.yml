@@ -1,0 +1,24 @@
+name: v292-copy
+on: push
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p app/icons-v292
+          cp app/icons/*.png app/icons-v292/
+          cp app/okapizo-logo-v291.png app/okapizo-logo-v292.png
+          cp app/icons-v292/icon-192.png app/icon-192.png
+          cp app/icons-v292/icon-512.png app/icon-512.png
+          cp app/icons-v292/maskable-192.png app/maskable-192.png
+          cp app/icons-v292/maskable-512.png app/maskable-512.png
+          cp app/icons-v292/apple-touch-icon.png app/apple-touch-icon.png
+          rm .github/workflows/v292-copy.yml
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "v292 icons"
+          git push
