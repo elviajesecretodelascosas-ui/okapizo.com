@@ -4,7 +4,7 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v283';
+const CACHE = 'okapizo-app-v284';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
