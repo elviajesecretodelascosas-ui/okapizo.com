@@ -10,7 +10,7 @@ jobs:
           mkdir -p app/icons-v292
           cp app/icons/*.png app/icons-v292/
           cp app/okapizo-logo-saludando-v291.webp app/okapizo-logo-saludando-v292.webp
-          for f in okapizo-logo-saludando.webp madre-okapizo.webp padre-okapizo.webp nino-okapizo.webp nina-okapizo.webp fondo-cuaderno.webp; do cp "app/$f" "app/${f%.webp}-v292.webp"; done
+          for f in okapizo-logo-saludando.webp madre-okapizo.webp padre-okapizo.webp nino-okapizo.webp nina-okapizo.webp fondo-cuaderno.webp; do if [ -f "app/$f" ]; then cp "app/$f" "app/${f%.webp}-v292.webp"; fi; done
           rm .github/workflows/v292-copy.yml
           git config user.name github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
