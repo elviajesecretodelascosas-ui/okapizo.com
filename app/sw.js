@@ -4,15 +4,14 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v286';
+const CACHE = 'okapizo-app-v287';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './okapizo-avatar-oficial.webp',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
-  './nina-okapizo.webp', './nino-okapizo.webp', './madre-okapizo.webp', './padre-okapizo.webp',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
+  './madre-okapizo.webp', './padre-okapizo.webp',
   './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
 for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
@@ -27,23 +26,13 @@ for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
     }
   }
 }
-for (const who of ['madre', 'padre']) ASSETS.push('./audio/es/' + who + '-no.mp3');
-for (const who of ['madre', 'padre']) {
-  ASSETS.push('./audio/es/' + who + '-guia-sos-generic.mp3');
-}
-/* v275 Calma precargada en ES/EN: crisis/musica/respirar madre/padre
-   (allSettled: un 404 de idioma aun sin subir no rompe la instalacion). */
-for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
-  for (const who of ['madre', 'padre']) {
-    for (const k of ['crisis', 'music', 'breath']) ASSETS.push('./audio/' + lang + '/' + who + '-guia-calma-' + k + '.mp3');
-  }
-}
-for (const who of ['madre', 'padre']) ASSETS.push('./audio/es/' + who + '-guia-mivoz.mp3');
+/* v287: '-no' y guías no existen en el repo público conocido: fuera de precarga (sin 404 offline); suenan por red o TTS. */
+/* v287: guías de Calma/Mi voz fuera de precarga obligatoria (no están en repo); red-primero + TTS en la app. */
 
 /* Todas las voces de un idioma. */
 function packAssets(lang) {
   const list = [];
-  const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 40, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 };
+  const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 30, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 }; /* v287: mando 31-40 no existen en repo (salvo 34 ES, abajo) */
   for (const who of ['madre', 'padre']) {
     for (const cat of Object.keys(cats)) {
       for (let i = 1; i <= cats[cat]; i++) {
@@ -51,17 +40,8 @@ function packAssets(lang) {
       }
     }
   }
-  for (const who of ['madre','padre']) for (const k of ['ahora-casa','ahora-clase','ahora-comedor','ahora-llegar','ahora-mochila','ahora-patio','ahora-recoger','despues-casa','despues-clase','despues-comedor','despues-llegar','despues-mochila','despues-patio','despues-recoger','hecho-casa','hecho-clase','hecho-comedor','hecho-llegar','hecho-mochila','hecho-patio','hecho-recoger','primero-casa','primero-clase','primero-comedor','primero-llegar','primero-mochila','primero-patio','primero-recoger','quiero-auxiliar','quiero-comedor','quiero-logopeda','quiero-patio','quiero-profesor','quiero-profesora','siento-0','siento-1','siento-2','siento-3','faltan-0','faltan-1','faltan-2','faltan-3','faltan-4','faltan-5','faltan-6','faltan-7','faltan-8','faltan-9']) list.push('./audio/'+lang+'/'+who+'-cole-'+k+'.mp3');
-  /* v275-prep: sin audiolibro viejo en el pack offline. */
-  for (const who of ['madre', 'padre']) list.push('./audio/' + lang + '/' + who + '-no.mp3');
-  for (const who of ['madre', 'padre']) {
-    for (const k of ['ansiedad', 'ruido', 'oidos', 'llanto', 'gritos', 'pega', 'suelo', 'comida', 'ropa', 'luz', 'busca', 'noresponde', 'escapar', 'generic']) list.push('./audio/' + lang + '/' + who + '-guia-sos-' + k + '.mp3');
-    for (const k of ['crisis', 'music', 'breath']) list.push('./audio/' + lang + '/' + who + '-guia-calma-' + k + '.mp3');
-  }
-  for (const who of ['madre', 'padre']) {
-    list.push('./audio/' + lang + '/' + who + '-guia-mivoz.mp3');
-    list.push('./audio/' + lang + '/' + who + '-quiero-familia.mp3');
-  }
+  if (lang === 'es') for (const who of ['madre','padre']) list.push('./audio/es/' + who + '-mando-34.mp3'); /* único mando >30 en repo */
+  /* v287: sin '-no', guías ni 'quiero-familia' en el pack: no existen en repo; la app usa TTS si faltan. */
   return list;
 }
 
@@ -189,7 +169,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* v286 audio: red primero y nunca servir una respuesta cacheada
+  /* v287 audio (hereda arreglo v286): red primero y nunca servir una respuesta cacheada
      que no sea audio (un 404/HTML guardado dejaba frases, pictogramas
      y recetas mudos para siempre). Sin red, copia guardada valida. */
   if (url.pathname.includes('/audio/') || url.pathname.endsWith('.mp3')) {
@@ -266,8 +246,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'OKAPIZO Conecta';
   const opts = {
     body: data.body || '',
-    icon: 'icons/icon-192.png?v=guardian',
-    badge: 'icons/icon-192.png?v=guardian',
+    icon: 'okapizo-avatar-oficial.webp',
+    badge: 'okapizo-avatar-oficial.webp',
     tag: data.tag || (isCall && data.callId ? 'okapizo-call-' + data.callId : 'okapizo-conecta'),
     renotify: true,
     silent: false,
