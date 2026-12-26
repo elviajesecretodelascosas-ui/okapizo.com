@@ -4,11 +4,11 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v289';
+const CACHE = 'okapizo-app-v290';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=289', './icons/icon-192.png?v=289', './icons/icon-512.png?v=289', './icons/icon-maskable-512.png?v=289', './icons/apple-touch-icon.png?v=289',
-  './okapizo-avatar-oficial.webp?v=289', './supabase.js?v=289',
+  './', './index.html', './manifest.webmanifest?v=290', './icons-v290/icon-192.png', './icons-v290/icon-512.png', './icons-v290/icon-maskable-512.png', './icons-v290/apple-touch-icon.png',
+  './okapizo-logo-saludando-v290.webp', './supabase.js?v=290',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
   './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
@@ -45,7 +45,7 @@ function packAssets(lang) {
 }
 
 self.addEventListener('install', (event) => {
-  /* v273: no skipWaiting en install; activar solo cuando la app lo pide (OKAPIZO_SKIP_WAITING) para no recargar en SOS/llamada/chat */
+  self.skipWaiting(); /* v290: actualización inmediata, cero segunda pantalla con logo anterior */
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
@@ -56,7 +56,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys
-        .filter((k) => k !== CACHE && k !== PACK_CACHE)
+        .filter((k) => k !== CACHE)
         .map((k) => caches.delete(k))))
       .catch(() => {})
       .then(() => self.clients.claim())
@@ -198,8 +198,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (['document','manifest','image','script','style'].includes(req.destination) || /\.(?:html|webmanifest|webp|png|jpg|jpeg|svg|js|css)$/.test(url.pathname)) {
+    event.respondWith((async () => {
+      try {
+        const net = await fetch(req, { cache: 'no-store' });
+        if (net && net.ok) { const copy = net.clone(); event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {})); return net; }
+        throw new Error('bad brand response');
+      } catch (e) {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        throw e;
+      }
+    })());
+    return;
+  }
   event.respondWith((async () => {
-    const cached = await caches.match(req, { ignoreSearch: true });
+    const cached = await caches.match(req);
     if (cached) {
       /* Refresca en segundo plano solo piezas pequeñas; el audio guardado no se vuelve a descargar. */
       if (['document', 'manifest', 'style', 'script', 'font', 'image'].includes(req.destination)) {
@@ -245,8 +259,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'OKAPIZO Conecta';
   const opts = {
     body: data.body || '',
-    icon: 'icons/icon-192.png?v=289',
-    badge: 'icons/icon-192.png?v=289',
+    icon: 'icons-v290/icon-192.png',
+    badge: 'icons-v290/icon-192.png',
     tag: data.tag || (isCall && data.callId ? 'okapizo-call-' + data.callId : 'okapizo-conecta'),
     renotify: true,
     silent: false,
