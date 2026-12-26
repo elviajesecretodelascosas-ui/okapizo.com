@@ -255,7 +255,6 @@ nav.bottom button{
 }
 nav.bottom button .emo{display:block;height:30px} nav.bottom button .emo svg{width:28px;height:28px}
 nav.bottom button.on{color:var(--blue-deep)} nav.bottom button.on .emo{background:#f7e3ae;border-radius:999px;width:52px;margin:0 auto;padding:2px 0}
-body.kidmode nav.bottom button[data-page="padres"]{display:none}
 .toast{
   position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:80;
   background:var(--blue-deep);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;
@@ -2485,7 +2484,6 @@ main#main{max-width:600px;padding:18px 16px 116px!important}
 #bottomNav{align-items:flex-end!important}
 #bottomNav .nav-spacer{flex:0 0 84px;min-width:84px;height:58px;pointer-events:none}
 #bottomNav button{min-height:58px!important;font-size:11px!important}
-body.kidmode #bottomNav button[data-page="padres"]{display:flex!important;visibility:hidden;pointer-events:none}
 main#main{padding-bottom:132px!important}
 #asstFab{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:95;width:84px;gap:1px}
 #asstFab .chapa{width:70px;height:70px;border-width:3px;box-shadow:0 10px 24px rgba(11,31,51,.30),inset 0 0 0 2px rgba(255,255,255,.35)}
@@ -17034,7 +17032,6 @@ function navRcBack(){
 function go(p,opts){
   opts=opts||{};
   if(!PAGES.includes(p)) p='inicio';
-  if(S.settings.mode==='kid'&&p==='padres') p='inicio';
   const prev=page;
   page=p;
   if(p==='mivoz'&&!opts.keepMivoz){ mivozCat=null; peopleOpen=null; peopleEditing=null; }
@@ -17764,7 +17761,7 @@ function bindPage(main){
   on('redoSens','click', ()=>{ parentsOpen[1]=true; acompOpen[3]=true; sensAnswers=null; sensResult=null; sensMeta=null; sensStep=0; S.sensoryDraft=null; save(); sensMsg=''; render(); });
 
   main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
-    S.settings.mode = b.dataset.mode; save(); if(S.settings.mode==='kid'&&page==='padres') page='inicio'; render();
+    S.settings.mode = b.dataset.mode; save(); render();
   }));
   main.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click', ()=>{
     if(!STAGE_KEYS.includes(b.dataset.stage)) return;
