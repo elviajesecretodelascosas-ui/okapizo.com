@@ -1,21 +1,21 @@
 /* OKAPIZO Familia TEA — service worker: usable sin internet.
    Precarga lo esencial (app, fuentes, avatar, saludos, calma/extra de
-   mujer y hombre en 5 idiomas y ruidos de calma).
+   mujer y hombre en español e inglés y ruidos de calma).
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v281';
-const PACK_CACHE = 'okapizo-offline-pack-v2';
+const CACHE = 'okapizo-app-v282';
+const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
-  './okapizo-avatar-superheroe.webp', './okapizo-avatar-cara.webp',
+  './okapizo-avatar-oficial.webp',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
   './nina-okapizo.webp', './nino-okapizo.webp', './madre-okapizo.webp', './padre-okapizo.webp',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
-for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
+for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
   for (const who of ['madre', 'padre']) {
     ASSETS.push('./audio/' + lang + '/' + who + '-saludo-01.mp3');
   }
@@ -31,9 +31,9 @@ for (const who of ['madre', 'padre']) ASSETS.push('./audio/es/' + who + '-no.mp3
 for (const who of ['madre', 'padre']) {
   ASSETS.push('./audio/es/' + who + '-guia-sos-generic.mp3');
 }
-/* v275 Calma precargada en 5 idiomas: crisis/musica/respirar madre/padre
+/* v275 Calma precargada en ES/EN: crisis/musica/respirar madre/padre
    (allSettled: un 404 de idioma aun sin subir no rompe la instalacion). */
-for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
+for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
   for (const who of ['madre', 'padre']) {
     for (const k of ['crisis', 'music', 'breath']) ASSETS.push('./audio/' + lang + '/' + who + '-guia-calma-' + k + '.mp3');
   }
@@ -89,7 +89,7 @@ self.addEventListener('message', (event) => {
   const data = event.data || {};
   if (data.type === 'OKAPIZO_SKIP_WAITING') { self.skipWaiting(); return; }
   if (data.type !== 'OKAPIZO_OFFLINE_PACK') return;
-  const lang = ['es', 'en', 'pt', 'fr', 'it'].includes(data.lang) ? data.lang : 'es';
+  const lang = ['es', 'en'].includes(data.lang) ? data.lang : 'es';
   const client = event.source;
   const list = packAssets(lang);
   let done = 0, failed = 0;

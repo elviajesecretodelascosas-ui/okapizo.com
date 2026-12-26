@@ -264,7 +264,7 @@ nav.bottom button.on{color:var(--blue-deep)} nav.bottom button.on .emo{backgroun
 @media (max-width:420px){body{font-size:17px}.topbar{gap:7px;padding:9px 10px}.topbar .brand{gap:7px}.topbar .brand img{width:40px;height:40px}.topbar .brand b{font-size:.98rem}.btn-calm{padding:11px 14px}.iconbtn{width:44px;height:44px}}
 
 .puzgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:330px;margin:10px auto}
-.puz{aspect-ratio:1;border:3px solid #fff;border-radius:12px;background-image:url('okapizo-avatar-superheroe.webp');background-size:300% 300%;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(120,80,0,.25)}
+.puz{aspect-ratio:1;border:3px solid #fff;border-radius:12px;background-image:url('okapizo-avatar-oficial.webp');background-size:300% 300%;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(120,80,0,.25)}
 .puz.sel{outline:4px solid #d9a441;outline-offset:-4px}
 .wsgrid{display:grid;gap:3px;max-width:360px;margin:10px auto}
 .wscell{aspect-ratio:1;border:2px solid #f0d48a;border-radius:8px;background:#fff8e6;font-weight:800;color:#6b4e00;cursor:pointer;padding:0;font-size:.95rem}
@@ -2609,7 +2609,7 @@ body{background:#f6f5f1!important;font-family:Inter,system-ui,sans-serif!importa
 .page-inicio .home-voice-wrap h3{font-size:15.5px!important;margin:0 0 6px!important}
 .home-voice-wrap .voice-example-btn{margin-top:6px!important;min-height:40px!important}
 </style>
-<script id="ok-global-lang">(function(){try{var ok=['es','en','pt','fr','it'];var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script><style id="ok-v152-chat">
+<script id="ok-global-lang">(function(){try{var ok=['es','en']; /* v282: ES/EN primero */var fixed=localStorage.getItem('okapizo:lang-fixed');var u=localStorage.getItem('okapizo:current')||'familia';var k='okapizo:user:'+u;var st={};try{st=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}st.settings=st.settings||{};if(ok.includes(fixed)){st.settings.lang=fixed;st.settings.langFixed=true;document.documentElement.lang=fixed;localStorage.setItem(k,JSON.stringify(st));return}var q=new URLSearchParams(location.search).get('lang');var saved=st.settings.lang;var lang=ok.includes(saved)?saved:(ok.includes(q)?q:'es');st.settings.lang=lang;document.documentElement.lang=lang;localStorage.setItem(k,JSON.stringify(st))}catch(e){document.documentElement.lang='es'}})();</script><style id="ok-v152-chat">
 /* v152 chat WhatsApp/Meta tranquilo: burbujas por colores suaves, avatar, adjuntos */
 #chatOverlay{background:#f3efe6!important}
 .chat-msgs{gap:8px!important}
@@ -3180,7 +3180,7 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .page-aprender .food-recipe summary .recipe-tx{flex:1;min-width:0}
 .page-aprender .food-recipe summary small{display:block;font-size:13px;font-weight:500;color:#68798c;margin-top:2px;line-height:1.35}
 .page-aprender .puzgrid{gap:4px!important;max-width:340px!important;margin:12px auto!important;width:100%}
-.page-aprender .puz{aspect-ratio:1;background-image:url('okapizo-avatar-superheroe.webp')!important;background-repeat:no-repeat!important;background-color:#f7ecd4!important;border:2px solid #fff!important;border-radius:12px!important;box-shadow:none!important;min-height:0!important;padding:0!important;cursor:pointer}
+.page-aprender .puz{aspect-ratio:1;background-image:url('okapizo-avatar-oficial.webp')!important;background-repeat:no-repeat!important;background-color:#f7ecd4!important;border:2px solid #fff!important;border-radius:12px!important;box-shadow:none!important;min-height:0!important;padding:0!important;cursor:pointer}
 .page-aprender .puz.sel{outline:3px solid #d9b95c!important;outline-offset:-3px!important}
 .page-aprender .puz-preview{display:block;width:76px;height:76px;object-fit:cover;border-radius:18px;border:2px solid #ecd9a8;margin:10px auto 2px}
 .page-aprender .lvlrow{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important;margin:10px 0!important;justify-content:stretch!important}
@@ -3780,7 +3780,7 @@ body:not([data-page="legal"]) .credits{display:none!important}
 <header class="topbar">
   <button class="iconbtn" id="menuBtn" aria-label="Menú">☰</button>
   <div class="brand">
-    <img src="okapizo-avatar-cara.webp" alt="OKAPIZO">
+    <img src="okapizo-avatar-oficial.webp" alt="OKAPIZO">
     <div class="wordmark"><b id="brandTitle" aria-label="OKAPIZO"><span class="wm-blue">OKAPI</span><span class="wm-gold">ZO</span><span class="wm-inf" aria-hidden="true"><svg viewBox="0 0 72 36"><defs><linearGradient id="infg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a441"/><stop offset=".5" stop-color="#f2cd7e"/><stop offset="1" stop-color="#c9972f"/></linearGradient></defs><path d="M20 6c9 0 23 24 32 24 7 0 12-5.4 12-12S59 6 52 6C43 6 29 30 20 30 13 30 8 24.6 8 18S13 6 20 6z" fill="none" stroke="url(#infg)" stroke-width="3.6" stroke-linecap="round"/></svg></span></b><small id="brandSection">Inicio</small></div>
   </div>
   <a class="btn-web" id="webQuick" href="https://okapizo.com" target="_blank" rel="noopener" aria-label="okapizo.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span data-i18n="website">Web</span></a>
@@ -3790,7 +3790,7 @@ body:not([data-page="legal"]) .credits{display:none!important}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menú">
   <div class="who">
-    <img src="okapizo-avatar-cara.webp" alt="OKAPIZO">
+    <img src="okapizo-avatar-oficial.webp" alt="OKAPIZO">
     <h3 id="drawerHello">¡Hola, familia bonita!</h3>
     <p class="muted" id="drawerUser"></p>
   </div>
@@ -3840,7 +3840,7 @@ body:not([data-page="legal"]) .credits{display:none!important}
    Fundador y CEO: Maikel Duran. Autor del libro: Maikel Duran.
    © OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez. */
 
-const LANGS = ['es','en','pt','fr','it'];
+const LANGS = ['es','en']; const LANG_SOON = ['pt','fr','it']; /* v282: ES/EN activos; PT/FR/IT en preparación, sin borrar archivos futuros */
 const FAMILY_LINE = {"es": "Creado con amor por la Familia OKAPIZO, una familia que vive el TEA", "en": "Created with love by the OKAPIZO Family, a family living with autism", "pt": "Criado com amor pela Família OKAPIZO, uma família que vive o TEA", "fr": "Créé avec amour par la Famille OKAPIZO, une famille qui vit avec l’autisme", "it": "Creato con amore dalla Famiglia OKAPIZO, una famiglia che vive l’autismo"};
 function familyLine(){ return FAMILY_LINE[L()]||FAMILY_LINE.es; }
 const LANG_NAMES = {es:'ES',en:'EN',pt:'PT',fr:'FR',it:'IT'};
@@ -4274,7 +4274,7 @@ function loadState(user){
   try{
     const raw = store.get('okapizo:user:'+user);
     if(raw){ const d = defaultState(); const p = JSON.parse(raw);
-      d.settings = Object.assign(d.settings, p.settings||{}); const fixedLang=store.get('okapizo:lang-fixed'); if(['es','en','pt','fr','it'].includes(fixedLang)){d.settings.lang=fixedLang;d.settings.langFixed=true;} if(!['es','en','pt','fr','it'].includes(d.settings.lang))d.settings.lang='es';
+      d.settings = Object.assign(d.settings, p.settings||{}); const fixedLang=store.get('okapizo:lang-fixed'); if(['es','en'].includes(fixedLang)){d.settings.lang=fixedLang;d.settings.langFixed=true;} if(!['es','en'].includes(d.settings.lang))d.settings.lang='es';
       if(d.settings.voice!=='father') d.settings.voice='mother';
       d.settings.humanVoiceAlways=d.settings.humanVoiceAlways!==false;
       d.settings.audioOn=d.settings.audioOn!==false;
@@ -4288,10 +4288,9 @@ function loadState(user){
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(typeof p.foodAvoid==='string') d.foodAvoid = p.foodAvoid.slice(0,300);
       if(['ninos','jovenes','adultos'].includes(p.routineGroup)) d.routineGroup = p.routineGroup;
-      if(p.mivozVoice==='madre'||p.mivozVoice==='padre') d.mivozVoice = p.mivozVoice; /* v281: niña/niño guardados migran a Mujer */
+      if(p.mivozVoice==='madre'||p.mivozVoice==='padre') d.mivozVoice = p.mivozVoice; /* v282: voz guardada no válida migra a Mujer */
       { const okVoices=['madre','padre'];
         let ov=d.settings.okapizoVoice;
-        if(ov==='nina'||ov==='nino') ov='madre'; /* v281 migración a Mujer */
         if(!okVoices.includes(ov)) ov=okVoices.includes(d.settings.greetVoice)?d.settings.greetVoice:(d.settings.voice==='father'?'padre':'madre');
         d.settings.okapizoVoice=ov; d.settings.greetVoice=ov;
         d.settings.voice=(ov==='padre')?'father':'mother';
@@ -4355,7 +4354,7 @@ function rememberUser(u){
   store.set('okapizo:users', JSON.stringify(list));
   store.set('okapizo:current', u);
 }
-function L(){ return S.settings.lang; }
+function L(){ return ['es','en'].includes(S.settings.lang)?S.settings.lang:'es'; }
 function t(k){ return (T[L()] && T[L()][k]) || T.es[k] || k; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toast(msg){
@@ -4399,17 +4398,14 @@ function bindClips(root){
   });
 }
 /* ===== Una sola voz de OKAPIZO, la que pide el usuario =====
-   Madre, padre, niña o niño: la misma voz manda en el saludo por
-   nombre, el asistente, los comandos, los pictogramas, Mi voz y las
-   recetas. Se cambia tocando su foto o diciendo/escribiendo, por
-   ejemplo: «OKAPIZO, habla como niña» o «pon voz de padre».
-   Clips grabados existentes: madre y padre tienen todas las
-   categorías; niña y niño tienen saludo + 38 frases de Mi voz.
-   Si una frase larga aún no existe grabada en voz niña/niño, esa
-   frase exacta suena con la voz adulta del mismo lado (niña→madre,
-   niño→padre) para no quedarse mudo ni decir otra cosa; todo lo
-   demás sigue con la voz elegida. */
-const OKAPIZO_VOICES=['madre','padre']; /* v281: solo Mujer y Hombre */
+   Mujer u hombre: la misma voz manda en el saludo por nombre, el
+   asistente, los comandos, los pictogramas, Mi voz y las recetas.
+   Se cambia tocando su foto o diciendo/escribiendo, por ejemplo:
+   «OKAPIZO, habla como mujer» o «pon voz de hombre». Clips grabados
+   de mujer y hombre en todas las categorías; si una frase larga no
+   existe grabada, esa frase exacta suena con voz natural verificada
+   para no quedarse mudo ni decir otra cosa. */
+const OKAPIZO_VOICES=['madre','padre']; /* v282: solo Mujer y Hombre */
 const VOICE_T={
  es:{title:'Cambiar la voz de OKAPIZO',listen:'▶ Escuchar ejemplo',saved:'Voz guardada 💛',labels:{madre:'Mujer',padre:'Hombre'},respTitle:'OKAPIZO responde',respSpeaking:'Hablando',respWritten:'Por escrito',respBoth:'Ambos',respHint:'Por escrito: no suena la voz, salvo SOS o Mi voz cuando los tocas. Hablando: responde con voz en el chat. Ambos: voz y texto.',human:'Voz humana siempre',humanHint:'Solo clips grabados de mujer u hombre. Tu nombre solo lo dice la grabación familiar o una voz natural verificada; nunca una voz robótica o genérica del móvil.',hint:'Toca una voz o di: «OKAPIZO, habla como mujer».',example:'🎙️ OKAPIZO, habla como mujer',answer:(n,l)=>'Claro'+(n?', '+n:'')+'. Ahora te hablo con voz de '+l.toLowerCase()+' 💛'},
  en:{title:'Change OKAPIZO’s voice',listen:'▶ Hear example',saved:'Voice saved 💛',labels:{madre:'Woman',padre:'Man'},respTitle:'OKAPIZO replies',respSpeaking:'Speaking',respWritten:'In writing',respBoth:'Both',respHint:'In writing: no voice sounds, except SOS or My voice when you tap them. Speaking: replies by voice in chat. Both: voice and text.',human:'Human voice always',humanHint:'Only recorded woman or man clips. Your name is spoken only by the family recording or a verified natural voice; never a robotic or generic phone voice.',hint:'Tap a voice or say: “OKAPIZO, talk like a woman”.',example:'🎙️ OKAPIZO, talk like a woman',answer:(n,l)=>'Of course'+(n?', '+n:'')+'. Now I will talk with a '+l.toLowerCase()+' voice 💛'},
@@ -4464,8 +4460,8 @@ function setOkapizoVoice(v,opts){
   if(opts&&opts.announce){
     homeAnswer=voiceAnswer(v);
     render();
-    /* v233: muestra inmediata de la voz tocada (niña/niño/madre/
-       padre), también en modo Por escrito, sin salir de Mi voz.
+    /* v233: muestra inmediata de la voz tocada (mujer u hombre),
+        también en modo Por escrito, sin salir de Mi voz.
        Antes speakClip quedaba bloqueado por speechAllowed() y la
        muestra no sonaba hasta salir y volver a entrar. */
     if(!(typeof asstBusy!=='undefined'&&asstBusy)){
@@ -4487,8 +4483,8 @@ function playVoiceExample(v){
 }
 function voiceExampleBtnHTML(){return '<button type="button" class="voice-example-btn" data-voice-example>'+esc(voicet().listen)+' · '+esc(voiceLabel(okapizoVoice()))+'</button>';}
 function bindVoiceExample(root){root.querySelectorAll('[data-voice-example]').forEach(b=>b.addEventListener('click',()=>playVoiceExample(okapizoVoice())));}
-/* «Habla como niña», «pon voz de padre», «talk like a boy»… en 5 idiomas.
-   Si el pedido trae algo más («habla como niña y quiero agua»), se
+/* «Habla como mujer», «pon voz de hombre», «talk like a woman»… en 5 idiomas.
+   Si el pedido trae algo más («habla como mujer y quiero agua»), se
    cambia la voz y se ejecuta también lo demás, ya con la voz nueva. */
 function parseVoiceCommand(raw){
   const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito)\b/g,' ').replace(/\s+/g,' ').trim();
@@ -4519,44 +4515,31 @@ const VOICE_CLIP_COUNTS={
   madre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:40,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
   padre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:40,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
 };
-/* Pictograma -> frase de Mi voz equivalente ya grabada en niña/niño. */
-const CHILD_PIC_TO_MANDO={0:34,1:33,2:6,3:7,4:15,5:14,6:16,7:8,10:9,11:3,12:13,14:19,15:36,16:20,17:21,18:5,19:2,21:30,22:31,23:32,24:18,25:0,26:1,27:23,28:22,29:4,30:10,31:11,32:35,33:12};
 /* Frase de Mi voz -> pictograma equivalente ya grabado en madre/padre. */
 const ADULT_MANDO_TO_PIC={30:21,31:22,32:23,33:1,34:0,35:32,36:15};
 function clipPath(cat, idx){
   const who=okapizoVoice(), n=idx+1;
-  /* v233: «No» corto e inmediato en las 4 voces (antes se alargaba,
-     niña ES 5,7 s). Nombre nuevo para no servir el clip largo de caché. */
+  /* v233: «No» corto e inmediato en Mujer y Hombre. */
   if(cat==='picto'&&idx===34) return 'audio/'+L()+'/'+who+'-quiero-familia.mp3'; /* v275 comunicador: Quiero a mi familia, primera persona */
   if((cat==='mando'&&idx===34)||(cat==='picto'&&idx===0))
     return 'audio/'+L()+'/'+who+'-no.mp3';
   const path=(w,c,i)=>'audio/'+L()+'/'+w+'-'+c+'-'+String(i+1).padStart(2,'0')+'.mp3';
   if(((VOICE_CLIP_COUNTS[who]||{})[cat]||0)>=n) return path(who,cat,idx);
-  if((who==='nina'||who==='nino')&&cat==='picto'&&CHILD_PIC_TO_MANDO[idx]!=null)
-    return path(who,'mando',CHILD_PIC_TO_MANDO[idx]);
   if((who==='madre'||who==='padre')&&cat==='mando'&&idx>=30){
     if(ADULT_MANDO_TO_PIC[idx]!=null) return path(who,'picto',ADULT_MANDO_TO_PIC[idx]);
     return path(who,'saludo',0);
   }
-  const fallback=(who==='nino'||who==='padre')?'padre':'madre';
+  const fallback=(who==='padre')?'padre':'madre';
   return path(fallback,cat,idx);
 }
 let clipGapTimer=null;
-/* Volumen amoroso y claro: los clips de nina/nino estan grabados
-   unos 4-5 dB mas bajos que madre/padre y la gente no los oia.
-   Causa encontrada: el compresor iba ANTES de la ganancia y
-   aplastaba la voz (nina quedaba igual de baja que sin subir).
-   Ahora: ganancia primero y limitador suave despues, para que
-   nina/nino suenen tiernos, tranquilos y al nivel de madre/padre,
-   sin recortar picos. Si WebAudio no arranca, suena directo a
-   volumen 1: nunca mudo. */
+/* Volumen amoroso y claro de los clips de mujer y hombre:
+   ganancia primero y limitador suave después, sin recortar picos.
+   Si WebAudio no arranca, suena directo a volumen 1: nunca mudo. */
 let clipCtx=null; const clipGraph=new WeakMap();
 function clipGainFor(src){
   src=src||'';
   if(/-guia-|-calma-0|-familia\.mp3|-no\.mp3/.test(src)) return 1.0; /* v238 emergencia sin ganancia */
-  if(/audiolibro-(nina|nino)-/.test(src)) return 1.0; /* v228: voces nuevas ya a nivel, sin ganancia extra */
-  if(/\/nina-/.test(src)) return 1.15; /* v237 suave: antes 2.3 aplastaba y sonaba duro */
-  if(/\/nino-/.test(src)) return 1.18; /* v237 suave: antes 2.5 */
   if(/audiolibro|audio-comercial/.test(src)) return 1.9;
   return 1.05;
 }
@@ -4567,12 +4550,8 @@ function boostClipVolume(a,src){
     if(!AC) return Promise.resolve();
     if(!clipCtx) clipCtx=new AC();
     if(clipCtx.state==='running'){ applyClipGain(a,src); return Promise.resolve(); }
-    /* v233: play() debe salir dentro del toque. Esperar a que
-       WebAudio despierte hacía que Chrome Android rechazara la
-       muestra de niña/niño (NotAllowedError) y hubiera que salir
-       y volver a entrar. Se despierta en paralelo y se reproduce
-       ya: directo si aún no está enrutado, y si ya lo estaba el
-       sonido entra en cuanto el contexto arranca. */
+    /* v233: play() debe salir dentro del toque. Se despierta
+       WebAudio en paralelo y se reproduce ya. */
     clipCtx.resume().then(()=>{ if(clipCtx.state==='running')applyClipGain(a,src); }).catch(()=>{});
     return Promise.resolve();
   }catch(e){}
@@ -4647,6 +4626,23 @@ function playClipQueue(){
   let done=false, watchdog=null;
   const next=(failed)=>{
     if(done) return;
+    if(failed&&!item._fbDone){ /* v282 fallback audible: otra voz mismo idioma -> ES misma voz -> ES otra voz */
+      const m=String(item.src||'').match(/audio\/(es|en|pt|fr|it)\/(madre|padre)-/);
+      if(m){
+        item._fb=item._fb||0;
+        const other=m[2]==='madre'?'padre':'madre';
+        const cands=[item.src.replace('/'+m[2]+'-','/'+other+'-'),
+                     item.src.replace('audio/'+m[1]+'/','audio/es/'),
+                     item.src.replace('audio/'+m[1]+'/','audio/es/').replace('/'+m[2]+'-','/'+other+'-')];
+        while(item._fb<cands.length&&(cands[item._fb]===item.src)) item._fb++;
+        if(item._fb<cands.length){ item.src=cands[item._fb++]; done=true;
+          if(watchdog){ clearTimeout(watchdog); watchdog=null; }
+          try{ clipPreloadCache.delete(item.src); a.removeAttribute('src'); a.load(); }catch(e){}
+          if(clipAudio===a) clipAudio=null;
+          clipQueue.unshift(item); setTimeout(playClipQueue,150); return; }
+        item._fbDone=true;
+      }
+    }
     if(failed&&!item._retried){ item._retried=true; done=true;
       if(watchdog){ clearTimeout(watchdog); watchdog=null; }
       try{ clipPreloadCache.delete(item.src); a.removeAttribute('src'); a.load(); }catch(e){}
@@ -4670,7 +4666,7 @@ function playClipQueue(){
   a.onended = ()=>next(false); /* v237 CAUSA aviso Calma: onended pasaba el Event como failed=true y disparaba onError/toast al terminar el clip grabado */
   a.onerror = ()=>next(true);
   /* Si no arranca en 3,5 s (red/cache), no quedarse mudo esperando. */
-  watchdog=setTimeout(()=>{ if(a.paused&&a.readyState<3) next(true); },12000); /* v237: no declarar error a los 3,5s si aun carga */
+  watchdog=setTimeout(()=>{ if(a.paused&&a.readyState<3) next(true); },6000); /* v282: no quedarse pegado mudo */ /* v237: no declarar error a los 3,5s si aun carga */
   const startPlay=()=>{ if(done)return; const p=a.play(); if(p&&p.catch)p.catch(onPlayErr); };
   const onPlayErr=err=>{
     /* Autoplay bloqueado: guardar la cola y decirla al primer toque,
@@ -4712,8 +4708,7 @@ function speakClips(list){
   clipQueue = list.map(x=>({src:clipPath(x[0],x[1]), text:x[2]||''}));
   playClipQueue();
 }
-/* v233 guías grabadas con voz cálida humana (madre/padre; niña→madre
-   y niño→padre en guías largas, como el resto de frases largas).
+/* v233 guías grabadas con voz cálida humana de mujer u hombre.
    Sin TTS robótico en Calma, SOS ni Mi voz cuando hay clip. */
 function guideVoice(){ const v=okapizoVoice(); return (v==='padre')?'padre':'madre'; }
 function playGuideClip(src,onDone,onError){
@@ -4725,7 +4720,7 @@ function playGuideClip(src,onDone,onError){
   playClipQueue();
 }
 /* v275 Calma: guia crisis/musica/respirar suena a un toque en 5
-   idiomas y 4 voces (nina->mujer, nino->hombre). Si la voz adulta
+   idiomas y voces de mujer y hombre. Si la voz adulta
    elegida falla (404/red/bloqueo), prueba la otra adulta; solo si
    ninguna puede, avisa honesto. Nunca boton Parar pegado mudo. */
 function playCalmGuide(kind,onDone,onError){
@@ -4784,7 +4779,7 @@ function musicCardHTML(){
 /* ================= Avatar del borrador, animado ================= */
 function avatarHTML(){
   return '<div class="avatarwrap"><div class="avatar" id="avatar" role="button" tabindex="0" aria-label="OKAPIZO">'
-    + '<img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO, el okapi guardián">'
+    + '<img src="okapizo-avatar-oficial.webp" alt="OKAPIZO, el okapi guardián">'
     + '<span class="ear l"></span><span class="ear r"></span>'
     + '<span class="lid l"></span><span class="lid r"></span><span class="mouth"></span>'
     + '<span class="sparkle" style="left:12%;top:10%">✦</span><span class="sparkle" style="right:10%;top:22%;animation-delay:1.2s">✦</span>'
@@ -5006,8 +5001,8 @@ function personSay(p){
   if(p.cat==='cole'){
     if(!p.custom&&name===(p.def[L()]||p.def.es)){ playColeClips('cole-quiero-'+p.id); return; }
     /* v251 nunca silencio renombrada/anadida: 1) su voz grabada;
-       2) la frase exacta con voz adulta verificada del mismo lado
-       (nina->madre, nino->padre, como las guias); 3) clip de su rol
+       2) la frase exacta con voz adulta verificada,
+       como las guias; 3) clip de su rol
        si existe (profesora) o aviso escrito. La frase ya se ve. */
     playPersonVoice(p.id,true).then(ok=>{ if(ok) return;
       const aviso=()=>{ if(p.id==='profesora') playColeClips('cole-quiero-profesora');
@@ -6049,7 +6044,7 @@ let regMoodSad=false, regJustCreated=false;
 function okMoodHTML(state,msg,stars){
   const badge=state==='sad'?'💧':state==='celebrate'?'🎉':'👋';
   const starRow=(typeof stars==='number')?'<span class="ok-mood-stars" aria-hidden="true">'+'⭐'.repeat(Math.max(0,Math.min(5,stars)))+'☆'.repeat(Math.max(0,5-Math.max(0,Math.min(5,stars))))+'</span>':'';
-  return '<div class="ok-mood '+state+'" role="status"><span class="ok-mood-face"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">'+badge+'</span></span><span class="ok-mood-txt">'+esc(msg)+starRow+'</span></div>';
+  return '<div class="ok-mood '+state+'" role="status"><span class="ok-mood-face"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">'+badge+'</span></span><span class="ok-mood-txt">'+esc(msg)+starRow+'</span></div>';
 }
 function regMoodHTML(){
   const m=moodt();
@@ -6079,9 +6074,9 @@ function regFormHTML(){
   }else if(regStep===3){
     body='<h4 class="quizq">💛 '+esc(z.qWho)+'</h4>'
       +'<div class="regtypes" role="radiogroup">'
-      +tile('child',avatarImgHTML('nina','')+avatarImgHTML('nino',''))
+      +tile('child',avatarImgHTML('hija','')+avatarImgHTML('hijo',''))
       +tile('adult',avatarImgHTML('madre','')+avatarImgHTML('padre',''))
-      +tile('family','<img src="okapizo-avatar-cara.webp" alt="">')
+      +tile('family','<img src="okapizo-avatar-oficial.webp" alt="">')
       +'</div>';
   }else if(regStep===4){
     body='<h4 class="quizq">🗣️ '+esc(z.qInteract)+'</h4><p class="quizsub">'+esc(z.interactSub)+'</p>'
@@ -6113,7 +6108,7 @@ function registerHTML(){
   const q=regt();
   if(isRegistered() && !regOpen){
     return '<section class="regcard" aria-label="'+esc(q.edit)+'"><div class="regwho">'
-      + '<img src="okapizo-avatar-cara.webp" alt="OKAPIZO">'
+      + '<img src="okapizo-avatar-oficial.webp" alt="OKAPIZO">'
       + '<div class="regname"><b>'+esc(q.hello(regName()))+'</b><small>'+REG_SHIELD+esc(regTypeLabel(S.profile.type))+' · '+esc(q.saved)+'</small></div>'
       + '<button type="button" class="regedit" id="regOpenBtn">'+esc(q.edit)+'</button></div>'
       + okMoodHTML('celebrate',moodt().success(regName()),5)
@@ -6122,12 +6117,12 @@ function registerHTML(){
       + greetHTML() + familyAvatarsHTML() + '</section>';
   }
   if(!isRegistered() && S.settings.regDismissed && !regOpen){
-    return '<button type="button" class="regmini" id="regOpenBtn"><img src="okapizo-avatar-cara.webp" alt="">'
+    return '<button type="button" class="regmini" id="regOpenBtn"><img src="okapizo-avatar-oficial.webp" alt="">'
       + '<span>'+esc(q.create)+'<small>'+esc(q.miniSub)+'</small></span><span class="chev" aria-hidden="true">›</span></button>'
       + '<section class="regcard" aria-label="'+esc(avt().title)+'">'+familyAvatarsHTML()+'</section>';
   }
   return '<section class="regcard" aria-label="'+esc(q.title)+'">'
-    + '<div class="reghead"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(quizt().title)+'</h3><p>'+esc(quizt().sub)+'</p></div></div>'
+    + '<div class="reghead"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><div><h3>'+esc(quizt().title)+'</h3><p>'+esc(quizt().sub)+'</p></div></div>'
     + (regOpen?'':okMoodHTML('greet',moodt().greet,0))
     + (regOpen ? regFormHTML()
       : '<ol class="regsteps">'+q.steps.map((st,i)=>'<li><b aria-hidden="true">'+(i+1)+'</b>'+esc(st)+'</li>').join('')+'</ol>'
@@ -6138,7 +6133,7 @@ function registerHTML(){
 }
 
 /* ===== Saludo con el nombre, voces de la familia =====
-   Madre, padre, nina y nino graban el saludo diciendo el nombre del
+   Mujer y hombre graban el saludo diciendo el nombre del
    usuario (voz humana real, nunca mecanizada). Se guarda solo en este
    dispositivo (IndexedDB, como las historias) y suena al entrar.
    Sin grabacion suena el saludo calido pregrabado de esa voz. */
@@ -6149,8 +6144,8 @@ const GREET_T={
  fr:{title:'💛 Salut avec ton prénom',sub:'Femme ou homme enregistre le salut en disant ton prénom. À l’ouverture, OKAPIZO te saluera avec cette voix, avec tendresse. Seulement sur cet appareil.',script:n=>'« Bonjour, '+n+' ! Bonjour, belle famille ! Que veux-tu faire aujourd’hui ? Je suis si heureux de te voir. Je suis là avec toi, avec beaucoup d’amour. »',sayThis:'Lis ceci au calme, avec amour :',voices:{madre:'Femme',padre:'Homme'},record:'🎙️ Enregistrer le salut',stop:'⏹️ Arrêter',play:'▶️ Écouter',del:'🗑️ Effacer',listenNow:'🔊 Écouter le salut',on:'Me saluer à l’ouverture',has:'Enregistré 💛 Cette voix dira ton prénom.',none:'Pas encore enregistré : le salut chaleureux de cette voix jouera.',recording:'Enregistrement… dis le prénom avec amour 💛',saved:'Salut enregistré 💛',deleted:'Salut effacé',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation et réessaie.',stale:'Le prénom a changé : enregistre à nouveau.'},
  it:{title:'💛 Saluto con il tuo nome',sub:'Donna o uomo registra il saluto dicendo il tuo nome. All’apertura, OKAPIZO ti saluterà con quella voce, con affetto. Solo su questo dispositivo.',script:n=>'«Ciao, '+n+'! Ciao, bella famiglia! Cosa vuoi fare oggi? Che gioia vederti. Sono qui con te, con tanto affetto.»',sayThis:'Leggi questo con calma e amore:',voices:{madre:'Donna',padre:'Uomo'},record:'🎙️ Registra il saluto',stop:'⏹️ Ferma',play:'▶️ Ascolta',del:'🗑️ Cancella',listenNow:'🔊 Ascolta il saluto ora',on:'Salutami all’apertura',has:'Registrato 💛 Questa voce dirà il tuo nome.',none:'Non ancora registrato: suonerà il saluto caloroso di questa voce.',recording:'Registrazione… di’ il nome con amore 💛',saved:'Saluto salvato 💛',deleted:'Saluto cancellato',micError:'Non è stato possibile usare il microfono. Controlla il permesso e riprova.',stale:'Il nome è cambiato: registra di nuovo.'}};
 function grt(){ return GREET_T[L()]||GREET_T.es; }
-const GREET_VOICES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp']]; /* v281 saludo solo Mujer/Hombre */
-const FAMILY_ROLES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp'],['nina','nina-okapizo.webp'],['nino','nino-okapizo.webp']]; /* avatares familiares, no voces */
+const GREET_VOICES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp']]; /* v282 saludo solo Mujer/Hombre */
+const FAMILY_ROLES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp'],['hija','nina-okapizo.webp'],['hijo','nino-okapizo.webp']]; /* avatares familiares (personas), no voces */
 let greetHas={}, greetRecState=null, greetOpen=false;
 function greetVoice(){ return okapizoVoice(); }
 function greetKey(v){ return currentUser+':saludo:'+v; }
@@ -6430,7 +6425,7 @@ function armEntryGreeting(){
 
 
 /* ===== Avatares propios creados desde fotos, solo en este dispositivo =====
-   La familia elige una foto de madre, padre, nina o nino, la acomoda
+   La familia elige una foto de madre, padre, hija o hijo, la acomoda
    (zoom y posicion) y elige un acabado limpio de calidad corporativa.
    Todo el proceso ocurre en el navegador: la foto no se sube a ningun
    servidor. El avatar guardado vive en IndexedDB, por perfil, y solo
@@ -6446,7 +6441,7 @@ const AVATAR_STYLES=['photo','illustrated','corporate'];
 let customAvatarURLs={}, customAvatarHas={};
 let avatarOpen=false, avatarRole='madre', avatarStyle='illustrated';
 let avatarDraft=null, avatarAdjust={zoom:1,x:0,y:0}, avatarDirty=false, avatarLoadToken=0;
-function avatarDefault(role){ const x=FAMILY_ROLES.find(v=>v[0]===role); return x?x[1]:'okapizo-avatar-cara.webp'; }
+function avatarDefault(role){ const x=FAMILY_ROLES.find(v=>v[0]===role); return x?x[1]:'okapizo-avatar-oficial.webp'; }
 function avatarSrc(role){ return customAvatarURLs[role]||avatarDefault(role); }
 function avatarImgHTML(role,cls){
   return '<img'+(cls?' class="'+esc(cls)+'"':'')+' src="'+esc(avatarSrc(role))+'" alt="" aria-hidden="true" loading="lazy" data-avatar-role="'+esc(role)+'">';
@@ -6530,7 +6525,7 @@ function drawAvatarCanvas(canvas,source,w,h,adjust,style){
   return true;
 }
 function familyAvatarsHTML(){
-  const q=avt(), voices=Object.assign({},grt().voices,{nina:{es:'Niña',en:'Girl',pt:'Menina',fr:'Fille',it:'Bambina'}[L()],nino:{es:'Niño',en:'Boy',pt:'Menino',fr:'Garçon',it:'Bambino'}[L()]});
+  const q=avt(), voices=Object.assign({},grt().voices,{hija:{es:'Niña',en:'Girl',pt:'Menina',fr:'Fille',it:'Bambina'}[L()],hijo:{es:'Niño',en:'Boy',pt:'Menino',fr:'Garçon',it:'Bambino'}[L()]});
   return '<details class="avatars" id="avatarBox"'+(avatarOpen?' open':'')+'><summary><span class="famfaces" aria-hidden="true">'+FAMILY_ROLES.map(x=>avatarImgHTML(x[0],'')).join('')+'</span><span class="famtitle">'+esc(q.title)+'</span><span class="famchev" aria-hidden="true">›</span></summary>'
     + '<p>'+esc(q.sub)+'</p>'
     + '<div class="avatarroles" role="radiogroup" aria-label="'+esc(q.title)+'">'
@@ -6611,7 +6606,7 @@ function bindAvatars(main){
       const old=x.querySelector('.acheck'); if(old)old.remove();
       if(on){ const c=document.createElement('span'); c.className='acheck'; c.setAttribute('aria-hidden','true'); c.textContent='✓'; x.prepend(c); }
     });
-    const canvas=document.getElementById('avatarPreview'); if(canvas)canvas.setAttribute('aria-label',({madre:grt().voices.madre,padre:grt().voices.padre,nina:'Niña',nino:'Niño'})[avatarRole]||'');
+    const canvas=document.getElementById('avatarPreview'); if(canvas)canvas.setAttribute('aria-label',({madre:grt().voices.madre,padre:grt().voices.padre,hija:'Niña',hijo:'Niño'})[avatarRole]||'');
     setAvatarStatus(avt().hint); loadCurrentAvatarDraft();
   }));
   main.querySelectorAll('[data-avatar-style]').forEach(b=>b.addEventListener('click',()=>{
@@ -6675,7 +6670,7 @@ function bindAvatars(main){
    la acompana mencionando su nombre, con un siguiente paso suave.
    La frase no se guarda: vive solo en memoria mientras esta en Inicio.
    La respuesta se escucha con voz humana grabada (saludo familiar con
-   el nombre si existe, o clip calido madre/padre/nina/nino); nunca
+   el nombre si existe, o clip calido de mujer u hombre); nunca
    sintesis mecanizada. */
 const COMPANION_T={
  es:{title:'Cuéntame, estoy aquí',sub:n=>n?('Dime o escríbeme una frase, '+n+'. Te escucho y te acompaño, paso a paso.'):'Dime o escríbeme una frase. Te escucho y te acompaño, paso a paso. Crea tu perfil y te llamaré por tu nombre.',label:'Tu frase',ph:'Ej.: Estoy triste… Quiero jugar… Hay mucho ruido…',say:'🎙️ Decir mi frase',listening:'🔴 Te escucho… habla ahora',send:'💛 Acompáñame',need:'Dime o escribe una frase cortita y te acompaño 💛',noMic:'Este navegador no puede escuchar dictado. Escríbeme tu frase, estoy aquí igual 💛',micError:'No pude escucharte. Revisa el micrófono o escríbeme tu frase 💛',micNote:'Al tocar «Decir mi frase», tu navegador puede procesar tu voz para convertirla en texto. Si prefieres no usarlo, escribe. Tu frase no se guarda en la app.',examples:['Estoy triste','Quiero jugar','Hay mucho ruido'],youSaid:'Me dijiste:',answer:'OKAPIZO, tu amigo',listen:'🔊 Escuchar con cariño',clear:'Borrar y contar otra cosa',voiceNote:'Si grabaste el saludo con tu nombre, esa voz familiar lo dirá. Si no, OKAPIZO dirá tu nombre despacio, frase a frase.',open:n=>n?('Te escucho, '+n+'. '):'Te escucho. ',close:n=>n?(' Estoy aquí contigo, '+n+', sin prisa.'):' Estoy aquí contigo, sin prisa.',next:{calma:'🌿 Ir a Calma conmigo',mivoz:'🗣️ Abrir Mi voz',rutinas:'☀️ Ver mi día',aprender:'📚 Aprender jugando',hablar:'💬 Hablar con pictogramas',sos:'💛 Pedir ayuda ahora'},cat:{pain:'Siento que te duela. Primero tu cuerpo: avisa a un adulto de confianza y, si el dolor es fuerte, buscad ayuda profesional. Yo te acompaño mientras tanto.',fear:'Tiene sentido sentir miedo. Estás a salvo aquí conmigo; vamos a bajar el ruido y a buscar un rincón tranquilo.',noise:'Te creo: hay demasiado ruido. Alejémonos del sonido, tapémonos los oídos si ayuda y busquemos calma.',sad:'Siento que estés triste. No tienes que explicarlo todo ahora; me quedo contigo y podemos respirar o buscar un abrazo si te apetece.',angry:'Veo que estás enfadado/a. Tu emoción importa; soltemos la tensión apretando un cojín y bajemos el ritmo juntos.',tired:'Tu cuerpo pide descanso. Bajemos la luz y el ruido, bebamos agua y hagamos una pausa tranquila.',hungry:'Tu barriga está hablando. Vamos a pedir comida o agua con Mi voz, sin esperar a estar peor.',thirst:'Necesitas agua. Pidámosla ahora con Mi voz y bebamos a sorbitos.',toilet:'Vamos al baño sin prisa. Te acompaño paso a paso.',play:'¡Me encanta! Jugar también es aprender. Elijamos un juego tranquilo y disfrutemos juntos.',learn:'Qué bonito querer aprender. Vamos a tu ritmo, una cosita cada vez, y celebramos cada intento.',routine:'Vamos a mirar tu día paso a paso. Saber qué viene ahora da mucha paz.',happy:'¡Qué alegría verte así! Tu sonrisa ilumina a OKAPIZO. Guardemos este momento bonito.',thanks:'De nada, con todo mi cariño. Para eso estoy: para acompañarte.',hello:'¡Hola! Qué alegría saludarte. Cuéntame qué quieres hacer hoy.',generic:'Gracias por contármelo. Lo que sientes y lo que quieres importa. Dime un poquito más o elige un paso suave para seguir juntos.'}},
@@ -6740,7 +6735,7 @@ function companionHTML(){
   const q=cpt(), name=regName()||S.profile.childName||S.profile.name||'';
   const last=companionLast;
   return '<section class="companion" aria-label="'+esc(q.title)+'">'
-    + '<div class="companion-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
+    + '<div class="companion-head"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
     + '<form id="companionForm"><label for="companionText">'+esc(q.label)+'</label>'
     + '<textarea id="companionText" maxlength="240" rows="3" placeholder="'+esc(q.ph)+'" autocomplete="off" autocapitalize="sentences" enterkeyhint="send">'+esc(last?last.phrase:'')+'</textarea>'
     + '<div class="companion-examples">'+q.examples.map(x=>'<button type="button" data-companion-example="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'
@@ -6748,7 +6743,7 @@ function companionHTML(){
     + '<button type="submit" class="bigbtn" id="companionSend">'+esc(q.send)+'</button></div>'
     + '<p class="companion-note">'+esc(q.micNote)+'</p>'
     + '<p class="companion-status" id="companionStatus" role="status" aria-live="polite"></p></form>'
-    + (last?('<div class="companion-answer" aria-live="polite"><div class="who"><img src="okapizo-avatar-cara.webp" alt="">'+esc(q.answer)+'</div>'
+    + (last?('<div class="companion-answer" aria-live="polite"><div class="who"><img src="okapizo-avatar-oficial.webp" alt="">'+esc(q.answer)+'</div>'
       + '<p class="said">'+esc(q.youSaid)+' «'+esc(last.phrase)+'»</p>'
       + '<p class="reply">'+esc(last.text)+'</p>'
       + '<div class="row"><button type="button" class="companion-listen" id="companionListen">'+esc(q.listen)+'</button>'
@@ -6897,7 +6892,7 @@ function learnHTML(){
   const q=lnt(), lr=learnState(), sug=learnSuggestion();
   const name=regName()||S.profile.childName||S.profile.name||'';
   return '<section class="learncard" aria-label="'+esc(q.title)+'">'
-    + '<div class="learn-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
+    + '<div class="learn-head"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
     + '<button type="button" class="bigbtn gold" data-go="'+sug.page+'">'+esc(q.forYou+learnPageLabel(sug.page))+'</button>'
     + '<p class="learn-why">'+esc(sug.known?q.whyUsed:q.whyNew)+'</p>' + learnSummaryHTML()
     + '<details class="learn-controls"><summary>'+esc(q.controls)+'</summary>'
@@ -6944,7 +6939,7 @@ const OKAPI_T={
  it:{access:'💛 Perché un okapi?',accessSub:'Conosci la mia storia',close:'Chiudi',alt:'Una famiglia completa di okapi nella foresta: madre, piccolo e un altro adulto, senza filigrana',title:'L’okapi che ci ha fatto innamorare',body:'Nel profondo della foresta del Congo vive un animale quasi segreto: l’okapi. È in pericolo di estinzione, timido e raro, con orecchie enormi che ascoltano il mondo, zampe a strisce come una zebra e famiglia giraffa. Quasi nessuno lo ha visto. Quasi nessuno lo conosce.',body2:'Ci siamo innamorati perché somiglia ai nostri bambini: sente il mondo a modo suo, ascolta ciò che gli altri non sentono, ha bisogno di calma e spazio, ed è bello proprio perché è diverso. Non c’è nessun altro animale così sulla Terra. Come loro: unico.',dream:'Sogniamo che OKAPIZO diventi un simbolo amato dell’autismo e delle sue famiglie. Diverso non è meno. Diverso è unico.'},};
 function okapiQueHTML(){
   const q=OKAPI_T[L()]||OKAPI_T.es;
-  return '<button type="button" class="okapistory-access" onclick="openOkapiStory()" aria-haspopup="dialog" aria-label="'+esc(q.access+' · '+q.accessSub)+'"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true"><span>'+esc(q.access)+' <span class="okstory-sub">'+esc(q.accessSub)+'</span></span><span class="okstory-chev" aria-hidden="true">›</span></button>';
+  return '<button type="button" class="okapistory-access" onclick="openOkapiStory()" aria-haspopup="dialog" aria-label="'+esc(q.access+' · '+q.accessSub)+'"><img src="okapizo-avatar-oficial.webp" alt="" aria-hidden="true"><span>'+esc(q.access)+' <span class="okstory-sub">'+esc(q.accessSub)+'</span></span><span class="okstory-chev" aria-hidden="true">›</span></button>';
 }
 function closeOkapiStory(){
   const m=document.getElementById('okapiStoryModal');
@@ -7044,7 +7039,7 @@ function onboardHTML(){
   return '<details class="card onboard"><summary style="cursor:pointer;font-weight:700;font-size:1.125rem;color:var(--blue-deep);list-style:none">'+esc(obt().title)+'</summary>'+obFormHTML()+'</details>';
 }
 function okEmptyHTML(msg){
-  return '<div class="okempty"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><p>'+esc(msg)+'</p></div>';
+  return '<div class="okempty"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><p>'+esc(msg)+'</p></div>';
 }
 function proSummaryText(){
   const q=vt(), p=S.profile, plan=S.crisisPlan||{};
@@ -7222,7 +7217,7 @@ if('serviceWorker' in navigator){
 /* ===== Heroe amigo: para ninos que no leen (grado 3 y todos) =====
    OKAPIZO guardian grande saluda por el nombre con la voz familiar
    grabada; 6 pictogramas enormes hablan al tocar (clips mando de
-   nina/nino en 5 idiomas). Nada depende de leer. */
+   mujer y hombre en 5 idiomas). Nada depende de leer. */
 const HEROFRIEND_T={
  es:{hello:n=>n?('¡Hola, '+n+'! Soy OKAPIZO, tu héroe y tu amigo. Te entiendo.'):'¡Hola! Soy OKAPIZO, tu héroe y tu amigo. Te entiendo.',tap:'Te saludo por tu nombre 💛',again:'🔁 Otra vez',note:'Sin leer: toca un dibujo y OKAPIZO lo dice por ti.',aria:'OKAPIZO, tu héroe y tu amigo. Tócame y te saludo.',power:'⚡ SUPERPODER ACTIVADO · MODO NIÑO',guardian:n=>n?('¡Hola, '+n+'! Soy OKAPIZO, tu guardián y tu protector. Estoy aquí para ayudarte, siempre.'):'¡Hola! Soy OKAPIZO, tu guardián y tu protector. Estoy aquí para ayudarte, siempre.',protect:'🛡️ Busca mi ayuda cuando la necesites: toca un dibujo y yo te guío.',on:'⚡ Superpoder activado: OKAPIZO es tu guardián y tu protector 💛'},
  en:{hello:n=>n?('Hello, '+n+'! I am OKAPIZO, your hero and your friend. I understand you.'):'Hello! I am OKAPIZO, your hero and your friend. I understand you.',tap:'I greet you by your name 💛',again:'🔁 Again',note:'No reading needed: touch a picture and OKAPIZO says it for you.',aria:'OKAPIZO, your hero and your friend. Touch me and I will greet you.',power:'⚡ SUPERPOWER ON · KID MODE',guardian:n=>n?('Hello, '+n+'! I am OKAPIZO, your guardian and your protector. I am here to help you, always.'):'Hello! I am OKAPIZO, your guardian and your protector. I am here to help you, always.',protect:'🛡️ Ask for my help whenever you need it: touch a picture and I will guide you.',on:'⚡ Superpower on: OKAPIZO is your guardian and protector 💛'},
@@ -7240,7 +7235,7 @@ function heroHTML(){
     return '<button type="button" class="herotile" data-hero="'+id+'" aria-label="'+esc(it.say[L()]||it.say.es)+'"><span class="emo" aria-hidden="true">'+emoHTML(it.emo)+'</span>'+esc(it.label[L()]||it.label.es)+'</button>'; }).join('');
   return '<section class="herocard'+(kid?' guardian':'')+'" aria-label="OKAPIZO">'
     +(kid?'<p class="heropower" role="status">'+esc(q.power)+'</p>':'')
-    +'<div class="herohead"><button type="button" class="herobtn" id="heroBtn" aria-label="'+esc(q.aria)+'"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"></button>'
+    +'<div class="herohead"><button type="button" class="herobtn" id="heroBtn" aria-label="'+esc(q.aria)+'"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"></button>'
     +'<div class="herobubble" id="heroBubble">'+esc(kid?q.guardian(name):q.hello(name))+'<small>'+esc(kid?q.protect:q.tap)+'</small></div></div>'
     +'<div class="herogrid">'+tiles+'</div>'
     +'<div class="herophrase" id="heroPhrase" aria-live="polite"></div>'
@@ -7309,7 +7304,7 @@ function homeHelpHTML(){
   const q=hht(), name=regName()||S.profile.childName||S.profile.name||'';
   const liked=homeState().phraseLiked===new Date().toISOString().slice(0,10)+':'+phraseIndex();
   let h='<section class="homecard" aria-label="'+esc(q.title)+'">'
-    +'<div class="home-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h3>🏠 '+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
+    +'<div class="home-head"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><div><h3>🏠 '+esc(q.title)+'</h3><p>'+esc(q.sub(name))+'</p></div></div>'
 
      +'<form class="cmdrow" id="cmdForm"><div class="chat-inputwrap"><input id="cmdText" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="'+esc(q.cmdPh)+'" aria-label="'+esc(q.cmdPh)+'"><button type="button" class="micbtn" id="cmdMic" aria-pressed="false" aria-label="'+esc(q.mic)+'" title="'+esc(q.mic)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button></div><button type="submit">'+esc(q.send)+'</button></form>'
     +'<div class="cmdchips">'+q.chips.concat([voicet().example]).map(c=>'<button type="button" data-cmd="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
@@ -7429,7 +7424,7 @@ const CHILD_AMBIG={cama:['quiero calma','quiero dormir'],bebe:['quiero agua','qu
 const CHILD_CANON={'otra vez':'otra vez','por favor':'por favor'};
 const CHILD_KEEP=new Set('merienda snack lanche gouter merenda descanso vez favor frase rutina crisis panico tablet casa colegio mesa manos dientes cepillarse receta recetas frase rutina hola gracias mas si no'.split(' '));
 const CHILD_WAKE=new Set('okapizo ocapizo okapiso okapizzo okapi capizo capiso ocapi apizo apiso okapito capito capi'.split(' '));
-const CHILD_PROTECT=new Set('clima tiempo hora fecha dia hoy manana coloca pon muestra ensena dime como esta que cual cuando donde hermano hermana fundacion corporacion empresa colegio especialista padre madre boca seca como estas quieres haces toca ahora aburro aguanto supera nervioso ansioso quiero quero veux voglio want necesito preciso besoin bisogno need tengo tenho estoy estou suis sono siento sinto feel para por con sin una uno un mi me la el los las de del al a en y e et and otra otro idea facil gusto le les hijo hija child filho enfant figlio huevo leche gluten que habla hable hablar como voz nina nino madre padre girl boy mother father menina menino fille garcon bambina bambino cambia pon use usar dia day hoje oggi ir go aller andare mucho mucha muy lavarme ayudame'.split(' '));
+const CHILD_PROTECT=new Set('clima tiempo hora fecha dia hoy manana coloca pon muestra ensena dime como esta que cual cuando donde hermano hermana fundacion corporacion empresa colegio especialista padre madre boca seca como estas quieres haces toca ahora aburro aguanto supera nervioso ansioso quiero quero veux voglio want necesito preciso besoin bisogno need tengo tenho estoy estou suis sono siento sinto feel para por con sin una uno un mi me la el los las de del al a en y e et and otra otro idea facil gusto le les hijo hija child filho enfant figlio huevo leche gluten que habla hable hablar como voz madre padre mother father cambia pon use usar dia day hoje oggi ir go aller andare mucho mucha muy lavarme ayudame'.split(' '));
 let childWordMap=null;
 function childVocabMap(){
   if(childWordMap)return childWordMap;
@@ -8327,8 +8322,8 @@ function netProfileCommand(txt){
     for(const key of Object.keys(NET_PROFILES)){
       const p=NET_PROFILES[key];
       if(p.keys.some(k=>new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b').test(txt))){
-        /* «habla como niña/madre» es voz, no perfil: no robarlo */
-        if(/(habla como|talk like|fala como|parle comme|parla come)\s+(nina|nino|madre|padre|girl|boy|mother|father)/.test(txt))return false;
+        /* «habla como mujer/hombre» es voz, no perfil: no robarlo */
+        if(/(habla como|talk like|fala como|parle comme|parla come)\s+(madre|padre|mother|father)/.test(txt))return false;
         return netSetProfile(key);
       }
     }
@@ -9087,7 +9082,7 @@ const GUIDE_T={
   okapi:'L’okapi est un animal réel et spécial de la forêt du Congo, aux pattes rayées, timide et unique 💛',who:'Créé par Maikel Duran, fondateur d’OKAPIZO, avec sa famille 💛',
   can:'Je peux aider en beaucoup de choses 💛 : pictogrammes parlants, SOS et Calme, routines, recettes, météo, calculs, recherches, traduction, jeux et écoute.',
   use:'En bas : Accueil, Parler, Calme, Routines, Apprendre et Parents 💛 Touche-moi au centre pour me parler.',
-  settings:'Dans les Réglages : voix, langue, grande lettre, profil et suppression des données ⚙️',voice:'Dis « parle comme une fille » ou Options → Voix 🔊',lang:'Je parle 5 langues 🌍',
+  settings:'Dans les Réglages : voix, langue, grande lettre, profil et suppression des données ⚙️',voice:'Dis « parle comme une femme » ou Options → Voix 🔊',lang:'Je parle 5 langues 🌍',
   sound:'Si tu n’entends pas ma voix 🔊 monte le volume et rouvre l’app.',mic:'Touche le micro et autorise l’accès 🎙️ Tu peux aussi écrire.',
   login:'Entre avec code, schéma ou Google 🔐',install:'Installe gratuitement https://okapizo.com/app/ 📱',share:'Partage https://okapizo.com/app/ 💛',
   contacts:'Touche le bouton contacts en haut du chat 📇',deleteChat:'Touche la corbeille en haut du chat 🗑️',privacy:'Tes données restent sur ton téléphone 🔐',
@@ -9099,7 +9094,7 @@ const GUIDE_T={
   okapi:'L’okapi è un animale vero e speciale della foresta del Congo, con zampe a strisce, timido e unico 💛',who:'Creato da Maikel Duran, fondatore di OKAPIZO, con la sua famiglia 💛',
   can:'Posso aiutare in tante cose 💛: pittogrammi parlanti, SOS e Calma, routine, ricette, meteo, conti, ricerche, traduzione, giochi e ascolto.',
   use:'Sotto hai Inizio, Parlare, Calma, Routine, Imparare e Genitori 💛 Toccami al centro per parlarmi.',
-  settings:'Nelle Impostazioni: voce, lingua, lettera grande, profilo e cancellazione dati ⚙️',voice:'Di’ «parla come una bambina» o Opzioni → Voce 🔊',lang:'Parlo 5 lingue 🌍',
+  settings:'Nelle Impostazioni: voce, lingua, lettera grande, profilo e cancellazione dati ⚙️',voice:'Di’ «parla come una donna» o Opzioni → Voce 🔊',lang:'Parlo 5 lingue 🌍',
   sound:'Se non senti la mia voce 🔊 alza il volume e riapri l’app.',mic:'Tocca il microfono e consenti l’accesso 🎙️ Puoi anche scrivere.',
   login:'Entra con codice, sequenza o Google 🔐',install:'Installa gratis https://okapizo.com/app/ 📱',share:'Condividi https://okapizo.com/app/ 💛',
   contacts:'Tocca il pulsante contatti in alto nella chat 📇',deleteChat:'Tocca il cestino in alto nella chat 🗑️',privacy:'I tuoi dati restano sul tuo telefono 🔐',
@@ -9142,7 +9137,7 @@ const CORE_T={
   tea:'Le TSA est le trouble du spectre de l’autisme : une façon différente de ressentir, de communiquer et d’être au monde. Chaque personne autiste est unique, et différent n’est pas moins : différent est unique 💛',
   sos:'SOS est le bouton d’aide urgente d’OKAPIZO : une aide pas à pas en cas de crise ou de trop-plein. Je ne l’ai pas activé ; je te l’explique seulement. Si tu en as besoin, touche-le sur l’Accueil 💛',
   calma:'Calme est le coin tranquille d’OKAPIZO : respiration, sons doux et petits pas pour baisser le bruit dedans et dehors. Je ne l’ai pas ouvert ; je te l’explique seulement 💛',
-  mivoz:'Ma voix est ta voix dans OKAPIZO : de grands pictogrammes qui parlent quand on les touche, avec une voix de femme, d’homme, de fille ou de garçon, pour dire ce qu’il te faut sans écrire 💛'},
+  mivoz:'Ma voix est ta voix dans OKAPIZO : de grands pictogrammes qui parlent quand on les touche, avec une voix de femme ou d’homme, pour dire ce qu’il te faut sans écrire 💛'},
  it:{name:'Mi chiamo OKAPIZO 🦸 Sono il tuo okapi guardiano e il tuo amico. Sono qui con te: raccontami, come stai o di cosa hai bisogno?',
   tea:'Il TEA è il disturbo dello spettro autistico: un modo diverso di sentire, comunicare e stare nel mondo. Ogni persona autistica è unica, e diverso non è meno: diverso è unico 💛',
   sos:'SOS è il pulsante di aiuto urgente di OKAPIZO: aiuto passo dopo passo in una crisi o quando è troppo. Non l’ho attivato; te lo spiego soltanto. Se ti serve, toccalo in Home 💛',
@@ -9524,11 +9519,11 @@ function bindHomeHelp(main){
    con la app cerrada o en segundo plano: eso se dice en pantalla, sin
    prometerlo. Nada de lo oido se guarda. */
 const ASST_T={
- es:{fab:'Mi amigo OKAPIZO',chatTitle:n=>'Mi amigo OKAPIZO',you:'Tú',quick:['🦸 ¡Socorro, superhéroe!','🆘 Estoy en crisis, ayuda','🔊 Hay mucho ruido','😨 Tengo miedo','🤕 Me duele','🌿 Quiero calma','💧 Quiero agua','🚽 Quiero ir al baño','🍎 Recetas para mi hijo','🌤️ ¿Cómo está el clima?','🕐 ¿Qué hora es?','📅 ¿Qué fecha es hoy?','🧮 ¿Cuánto es 12 por 7?','🌐 Busca en internet: qué es un okapi','🤖 Pregunta a otra IA','💛 Consejo para cuidadores','🧑‍🏫 Perfiles de ayuda','🧭 Organiza mi día','📋 Resumen profesional'],bubbleHi:n=>'¡Hola, '+n+'! Soy OKAPIZO. Te escucho y te respondo.',bubble:'¡Hola! Soy OKAPIZO. Te escucho y te respondo.',fabAria:'💛 Mi amigo OKAPIZO',strip:'Mi amigo OKAPIZO',stripSub:'Ayuda, soluciones e ideas',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, recetas para mi hijo» · «quiero agua» · «quiero ir al baño» · «estoy en crisis, ayuda» · «habla como niña». Aunque lo digas a tu manera, balbuceando, te entiendo con amor 💛',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'Escribe…',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
- en:{fab:'💛 My friend OKAPIZO',chatTitle:n=>'💛 My friend OKAPIZO',you:'You',quick:['🦸 Help, superhero!','🆘 I am in crisis, help','🔊 It is too loud','😨 I am scared','🤕 It hurts','🌿 I want calm','💧 I want water','🚽 I need the toilet','🍎 Recipes for my child','🌤️ How is the weather?','🕐 What time is it?','📅 What date is it today?','🧮 What is 12 times 7?','🌐 Search the internet: what is an okapi','🤖 Ask another AI','💛 Caregiver tip'],bubbleHi:n=>'Hello, '+n+'! I am OKAPIZO. I listen and answer you.',bubble:'Hello! I am OKAPIZO. I listen and answer you.',fabAria:'💛 My friend OKAPIZO',strip:'💛 My friend OKAPIZO',stripSub:'Help, solutions and ideas',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, recipes for my child” · “I want water” · “I need the toilet” · “I am in crisis, help” · “talk like a girl”. Even if you say it your own way, babbling, I understand you with love 💛',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
- pt:{fab:'💛 Meu amigo OKAPIZO',chatTitle:n=>'💛 Meu amigo OKAPIZO',you:'Tu',quick:['🦸 Socorro, super-herói!','🆘 Estou em crise, ajuda','🔊 Há muito ruído','😨 Tenho medo','🤕 Dói-me','🌿 Quero calma','💧 Quero água','🚽 Quero ir à casa de banho','🍎 Receitas para o meu filho','🌤️ Como está o tempo?','🕐 Que horas são?','📅 Que dia é hoje?'],bubbleHi:n=>'Olá, '+n+'! Sou o OKAPIZO. Escuto-te e respondo-te.',bubble:'Olá! Sou o OKAPIZO. Escuto-te e respondo-te.',fabAria:'💛 Meu amigo OKAPIZO',strip:'💛 Meu amigo OKAPIZO',stripSub:'Ajuda, soluções e ideias',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia» · «fala como menina». Mesmo que o digas à tua maneira, a balbuciar, entendo-te com amor 💛',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
- fr:{fab:'💛 Mon ami OKAPIZO',chatTitle:n=>'💛 Mon ami OKAPIZO',you:'Toi',quick:['🦸 Au secours, super-héros !','🆘 Je suis en crise, aide-moi','🔊 Il y a trop de bruit','😨 J’ai peur','🤕 J’ai mal','🌿 Je veux du calme','💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','🍎 Des recettes pour mon enfant','🌤️ Quel temps fait-il ?','🕐 Quelle heure est-il ?','📅 Quelle est la date ?'],bubbleHi:n=>'Bonjour, '+n+' ! Je suis OKAPIZO. Je t’écoute et je te réponds.',bubble:'Bonjour ! Je suis OKAPIZO. Je t’écoute et je te réponds.',fabAria:'💛 Mon ami OKAPIZO',strip:'💛 Mon ami OKAPIZO',stripSub:'Aide, solutions et idées',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour » · « parle comme une fille ». Même si tu le dis à ta façon, en babillant, je te comprends avec amour 💛',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
- it:{fab:'💛 Il mio amico OKAPIZO',chatTitle:n=>'💛 Il mio amico OKAPIZO',you:'Tu',quick:['🦸 Soccorso, supereroe!','🆘 Sono in crisi, aiuto','🔊 C’è troppo rumore','😨 Ho paura','🤕 Mi fa male','🌿 Voglio calma','💧 Voglio acqua','🚽 Voglio andare in bagno','🍎 Ricette per mio figlio','🌤️ Com’è il tempo?','🕐 Che ore sono?','📅 Che data è oggi?'],bubbleHi:n=>'Ciao, '+n+'! Sono OKAPIZO. Ti ascolto e ti rispondo.',bubble:'Ciao! Sono OKAPIZO. Ti ascolto e ti rispondo.',fabAria:'💛 Il mio amico OKAPIZO',strip:'💛 Il mio amico OKAPIZO',stripSub:'Aiuto, soluzioni e idee',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno» · «parla come una bambina». Anche se lo dici a modo tuo, balbettando, ti capisco con amore 💛',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
+ es:{fab:'Mi amigo OKAPIZO',chatTitle:n=>'Mi amigo OKAPIZO',you:'Tú',quick:['🦸 ¡Socorro, superhéroe!','🆘 Estoy en crisis, ayuda','🔊 Hay mucho ruido','😨 Tengo miedo','🤕 Me duele','🌿 Quiero calma','💧 Quiero agua','🚽 Quiero ir al baño','🍎 Recetas para mi hijo','🌤️ ¿Cómo está el clima?','🕐 ¿Qué hora es?','📅 ¿Qué fecha es hoy?','🧮 ¿Cuánto es 12 por 7?','🌐 Busca en internet: qué es un okapi','🤖 Pregunta a otra IA','💛 Consejo para cuidadores','🧑‍🏫 Perfiles de ayuda','🧭 Organiza mi día','📋 Resumen profesional'],bubbleHi:n=>'¡Hola, '+n+'! Soy OKAPIZO. Te escucho y te respondo.',bubble:'¡Hola! Soy OKAPIZO. Te escucho y te respondo.',fabAria:'💛 Mi amigo OKAPIZO',strip:'Mi amigo OKAPIZO',stripSub:'Ayuda, soluciones e ideas',listening:n=>n?('Te escucho, '+n+'…'):'Te escucho…',hint:'Di por ejemplo: «OKAPIZO, recetas para mi hijo» · «quiero agua» · «quiero ir al baño» · «estoy en crisis, ayuda» · «habla como mujer». Aunque lo digas a tu manera, balbuceando, te entiendo con amor 💛',heard:'Te oí:',answer:'OKAPIZO responde:',thinking:'Un momento…',again:'🎙️ Hablar otra vez',stop:'⏹ Parar',close:'✕ Cerrar',keep:'Seguir escuchando con la app abierta',keepHint:'Como Alexa: di «OKAPIZO» y tu pedido. Toca Parar o Cerrar cuando quieras.',wake:n=>n?('Dime, '+n+'. Te escucho 💛'):'Dime. Te escucho 💛',sayWake:'Di «OKAPIZO» y tu pedido…',denied:'El micrófono está bloqueado. Toca el candado 🔒 o los tres puntos ⋮ del navegador, entra en Permisos y permite el micrófono para okapizo.com. Después toca «Hablar otra vez».',nospeech:'No te oí. Acércate al móvil, habla despacio y toca «Hablar otra vez».',network:'La voz necesita internet en este navegador. Revisa tu conexión o escribe tu pedido abajo.',unsupported:'Este navegador no puede escuchar voz. Prueba con Chrome en Android, o escribe tu pedido abajo: OKAPIZO responde igual 💛',writePh:'Escribe…',send:'Pedir',note:'Solo escucho con la app abierta y tras tu toque; con la app cerrada no puedo oírte como un altavoz Alexa. Tu voz no se guarda en OKAPIZO; tu navegador puede procesarla para pasarla a texto. Si te pide permiso, toca «Permitir».'},
+ en:{fab:'💛 My friend OKAPIZO',chatTitle:n=>'💛 My friend OKAPIZO',you:'You',quick:['🦸 Help, superhero!','🆘 I am in crisis, help','🔊 It is too loud','😨 I am scared','🤕 It hurts','🌿 I want calm','💧 I want water','🚽 I need the toilet','🍎 Recipes for my child','🌤️ How is the weather?','🕐 What time is it?','📅 What date is it today?','🧮 What is 12 times 7?','🌐 Search the internet: what is an okapi','🤖 Ask another AI','💛 Caregiver tip'],bubbleHi:n=>'Hello, '+n+'! I am OKAPIZO. I listen and answer you.',bubble:'Hello! I am OKAPIZO. I listen and answer you.',fabAria:'💛 My friend OKAPIZO',strip:'💛 My friend OKAPIZO',stripSub:'Help, solutions and ideas',listening:n=>n?('Listening, '+n+'…'):'Listening…',hint:'Say for example: “OKAPIZO, recipes for my child” · “I want water” · “I need the toilet” · “I am in crisis, help” · “talk like a woman”. Even if you say it your own way, babbling, I understand you with love 💛',heard:'I heard:',answer:'OKAPIZO answers:',thinking:'One moment…',again:'🎙️ Talk again',stop:'⏹ Stop',close:'✕ Close',keep:'Keep listening while the app is open',keepHint:'Like Alexa: say “OKAPIZO” and your request. Tap Stop or Close any time.',wake:n=>n?('Tell me, '+n+'. I am listening 💛'):'Tell me. I am listening 💛',sayWake:'Say “OKAPIZO” and your request…',denied:'The microphone is blocked. Tap the lock 🔒 or the three dots ⋮ in your browser, open Permissions and allow the microphone for okapizo.com. Then tap “Talk again”.',nospeech:'I did not hear you. Come closer, speak slowly and tap “Talk again”.',network:'Voice needs internet in this browser. Check your connection or type your request below.',unsupported:'This browser cannot listen to voice. Try Chrome on Android, or type your request below: OKAPIZO answers anyway 💛',writePh:'Or type: OKAPIZO, I want water',send:'Ask',note:'I only listen with the app open and after your tap; with the app closed I cannot hear you like an Alexa speaker. Your voice is not saved in OKAPIZO; your browser may process it into text. If it asks permission, tap “Allow”.'},
+ pt:{fab:'💛 Meu amigo OKAPIZO',chatTitle:n=>'💛 Meu amigo OKAPIZO',you:'Tu',quick:['🦸 Socorro, super-herói!','🆘 Estou em crise, ajuda','🔊 Há muito ruído','😨 Tenho medo','🤕 Dói-me','🌿 Quero calma','💧 Quero água','🚽 Quero ir à casa de banho','🍎 Receitas para o meu filho','🌤️ Como está o tempo?','🕐 Que horas são?','📅 Que dia é hoje?'],bubbleHi:n=>'Olá, '+n+'! Sou o OKAPIZO. Escuto-te e respondo-te.',bubble:'Olá! Sou o OKAPIZO. Escuto-te e respondo-te.',fabAria:'💛 Meu amigo OKAPIZO',strip:'💛 Meu amigo OKAPIZO',stripSub:'Ajuda, soluções e ideias',listening:n=>n?('A escutar, '+n+'…'):'A escutar…',hint:'Diz por exemplo: «OKAPIZO, quero água» · «quero ir à casa de banho» · «frase do dia» · «fala como mulher». Mesmo que o digas à tua maneira, a balbuciar, entendo-te com amor 💛',heard:'Ouvi:',answer:'O OKAPIZO responde:',thinking:'Um momento…',again:'🎙️ Falar outra vez',stop:'⏹ Parar',close:'✕ Fechar',keep:'Continuar a escutar com a app aberta',keepHint:'Como a Alexa: diz «OKAPIZO» e o teu pedido. Toca Parar ou Fechar quando quiseres.',wake:n=>n?('Diz-me, '+n+'. Estou a escutar 💛'):'Diz-me. Estou a escutar 💛',sayWake:'Diz «OKAPIZO» e o teu pedido…',denied:'O microfone está bloqueado. Toca no cadeado 🔒 ou nos três pontos ⋮ do navegador, abre Permissões e permite o microfone para okapizo.com.',nospeech:'Não te ouvi. Aproxima-te, fala devagar e toca «Falar outra vez».',network:'A voz precisa de internet neste navegador. Verifica a ligação ou escreve o pedido abaixo.',unsupported:'Este navegador não consegue escutar voz. Tenta o Chrome no Android ou escreve o pedido abaixo 💛',writePh:'Ou escreve: OKAPIZO, quero água',send:'Pedir',note:'Só escuto com a app aberta e depois do teu toque. A tua voz não fica guardada no OKAPIZO; o navegador pode processá-la em texto.'},
+ fr:{fab:'💛 Mon ami OKAPIZO',chatTitle:n=>'💛 Mon ami OKAPIZO',you:'Toi',quick:['🦸 Au secours, super-héros !','🆘 Je suis en crise, aide-moi','🔊 Il y a trop de bruit','😨 J’ai peur','🤕 J’ai mal','🌿 Je veux du calme','💧 Je veux de l’eau','🚽 Je veux aller aux toilettes','🍎 Des recettes pour mon enfant','🌤️ Quel temps fait-il ?','🕐 Quelle heure est-il ?','📅 Quelle est la date ?'],bubbleHi:n=>'Bonjour, '+n+' ! Je suis OKAPIZO. Je t’écoute et je te réponds.',bubble:'Bonjour ! Je suis OKAPIZO. Je t’écoute et je te réponds.',fabAria:'💛 Mon ami OKAPIZO',strip:'💛 Mon ami OKAPIZO',stripSub:'Aide, solutions et idées',listening:n=>n?('Je t’écoute, '+n+'…'):'Je t’écoute…',hint:'Dis par exemple : « OKAPIZO, je veux de l’eau » · « je veux aller aux toilettes » · « phrase du jour » · « parle comme une femme ». Même si tu le dis à ta façon, en babillant, je te comprends avec amour 💛',heard:'J’ai entendu :',answer:'OKAPIZO répond :',thinking:'Un moment…',again:'🎙️ Parler encore',stop:'⏹ Arrêter',close:'✕ Fermer',keep:'Continuer à écouter app ouverte',keepHint:'Comme Alexa : dis « OKAPIZO » et ta demande. Touche Arrêter ou Fermer quand tu veux.',wake:n=>n?('Dis-moi, '+n+'. Je t’écoute 💛'):'Dis-moi. Je t’écoute 💛',sayWake:'Dis « OKAPIZO » et ta demande…',denied:'Le micro est bloqué. Touche le cadenas 🔒 ou les trois points ⋮ du navigateur, ouvre Autorisations et autorise le micro pour okapizo.com.',nospeech:'Je ne t’ai pas entendu. Approche-toi, parle doucement et touche « Parler encore ».',network:'La voix a besoin d’internet dans ce navigateur. Vérifie ta connexion ou écris ta demande ci-dessous.',unsupported:'Ce navigateur ne peut pas écouter la voix. Essaie Chrome sur Android, ou écris ta demande ci-dessous 💛',writePh:'Ou écris : OKAPIZO, je veux de l’eau',send:'Demander',note:'J’écoute seulement app ouverte et après ton toucher. Ta voix n’est pas gardée dans OKAPIZO ; ton navigateur peut la transformer en texte.'},
+ it:{fab:'💛 Il mio amico OKAPIZO',chatTitle:n=>'💛 Il mio amico OKAPIZO',you:'Tu',quick:['🦸 Soccorso, supereroe!','🆘 Sono in crisi, aiuto','🔊 C’è troppo rumore','😨 Ho paura','🤕 Mi fa male','🌿 Voglio calma','💧 Voglio acqua','🚽 Voglio andare in bagno','🍎 Ricette per mio figlio','🌤️ Com’è il tempo?','🕐 Che ore sono?','📅 Che data è oggi?'],bubbleHi:n=>'Ciao, '+n+'! Sono OKAPIZO. Ti ascolto e ti rispondo.',bubble:'Ciao! Sono OKAPIZO. Ti ascolto e ti rispondo.',fabAria:'💛 Il mio amico OKAPIZO',strip:'💛 Il mio amico OKAPIZO',stripSub:'Aiuto, soluzioni e idee',listening:n=>n?('Ti ascolto, '+n+'…'):'Ti ascolto…',hint:'Di’ per esempio: «OKAPIZO, voglio acqua» · «voglio andare in bagno» · «frase del giorno» · «parla come una donna». Anche se lo dici a modo tuo, balbettando, ti capisco con amore 💛',heard:'Ho sentito:',answer:'OKAPIZO risponde:',thinking:'Un momento…',again:'🎙️ Parla ancora',stop:'⏹ Ferma',close:'✕ Chiudi',keep:'Continua ad ascoltare con l’app aperta',keepHint:'Come Alexa: di’ «OKAPIZO» e la tua richiesta. Tocca Ferma o Chiudi quando vuoi.',wake:n=>n?('Dimmi, '+n+'. Ti ascolto 💛'):'Dimmi. Ti ascolto 💛',sayWake:'Di’ «OKAPIZO» e la tua richiesta…',denied:'Il microfono è bloccato. Tocca il lucchetto 🔒 o i tre punti ⋮ del browser, apri Autorizzazioni e consenti il microfono per okapizo.com.',nospeech:'Non ti ho sentito. Avvicinati, parla piano e tocca «Parla ancora».',network:'La voce ha bisogno di internet in questo browser. Controlla la connessione o scrivi la richiesta sotto.',unsupported:'Questo browser non può ascoltare la voce. Prova Chrome su Android, o scrivi la richiesta sotto 💛',writePh:'O scrivi: OKAPIZO, voglio acqua',send:'Chiedi',note:'Ascolto solo con l’app aperta e dopo il tuo tocco. La tua voce non viene salvata in OKAPIZO; il browser può trasformarla in testo.'}
 };
 function asstt(){ return ASST_T[L()]||ASST_T.es; }
 let asstRec=null, asstOpen=false, asstKeep=false, asstWakeUntil=0, asstBusy=false, asstEchoNorm='', asstEchoUntil=0, lastDynamicText='', lastDynamicAt=0,
@@ -9579,7 +9574,7 @@ function initAssistant(){
   if(document.getElementById('asstFab')){ asstSync(); return; }
   const fab=document.createElement('button');
   fab.type='button'; fab.id='asstFab';
-  fab.innerHTML='<span class="chapa"><img src="okapizo-avatar-superheroe.webp" alt=""><span class="mic" aria-hidden="true">🎙️</span></span>';
+  fab.innerHTML='<span class="chapa"><img src="okapizo-avatar-oficial.webp" alt=""><span class="mic" aria-hidden="true">🎙️</span></span>';
   fab.addEventListener('click',()=>{ chapaSeen(); openAssistant(); });
   document.body.appendChild(fab);
   /* Bocadillo que ensena a tocar la chapa: se ve hasta el primer
@@ -9592,7 +9587,7 @@ function initAssistant(){
   if(!chapaDone){ bub.hidden=false; setTimeout(()=>{ bub.hidden=true; },14000); }
   const ov=document.createElement('div');
   ov.id='asstOverlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','OKAPIZO');
-  ov.innerHTML='<div class="asst-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
+  ov.innerHTML='<div class="asst-head"><img src="okapizo-avatar-oficial.webp" alt="">'
     +'<div class="asst-who"><b id="asstTitle">💛 Mi amigo OKAPIZO</b><p class="asst-status" id="asstStatus" aria-live="polite"></p></div>'
     +'<button type="button" class="asst-options-btn" id="asstOptionsBtn" aria-expanded="false"></button>'
     +'<button type="button" class="asst-close" id="asstClose"></button></div>'
@@ -9709,7 +9704,7 @@ function asstShow(id,label,txt){
   el.appendChild(sm); el.appendChild(document.createTextNode(txt)); el.classList.add('show');
 }
 /* Ventana de chat individual: burbujas con el avatar propio (foto de
-   padre/madre/nino/nina si la familia la creo) y el guardian OKAPIZO.
+   padre/madre/hijo/hija si la familia la creo) y el guardian OKAPIZO.
    Solo en esta sesion: no se guarda la conversacion. */
 function chatRole(){ try{ return okapizoVoice()||'madre'; }catch(e){ return 'madre'; } }
 let friendSpeakBtn=null;
@@ -9720,8 +9715,8 @@ function friendSpeakToggle(btn,txt){
   reset();
   friendSpeakBtn=btn; btn.textContent='⏹️'; btn.setAttribute('aria-pressed','true'); btn.setAttribute('aria-label',labels[1]);
   allowExplicitSpeech(120000);
-  /* Dice ESA respuesta exacta, voz calida elegida (nina->mujer,
-     nino->hombre en frase larga) o voz natural verificada; si no
+  /* Dice ESA respuesta exacta, voz calida elegida de mujer u
+     hombre, o voz natural verificada; si no
      hay, aviso honesto y queda escrita. Nunca otra frase. */
   const v=okapizoVoice(), adult=v;
   const fail=()=>{ reset(); try{toast({es:'💛 Esta respuesta aún no tiene voz grabada; te la dejo escrita aquí.',en:'💛 This answer has no recorded voice yet; it stays written here.',pt:'💛 Esta resposta ainda não tem voz gravada; fica escrita aqui.',fr:'💛 Cette réponse n’a pas encore de voix enregistrée ; elle reste écrite ici.',it:'💛 Questa risposta non ha ancora una voce registrata; resta scritta qui.'}[L()]||'💛');}catch(e){} };
@@ -9735,7 +9730,7 @@ function chatAdd(who,txt){
   const q=asstt(), name=asstName();
   const row=document.createElement('div'); row.className='chatrow'+(who==='me'?' me':'');
   const img=document.createElement('img'); img.alt='';
-  img.src=who==='me'?((typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-superheroe.webp'):'okapizo-avatar-superheroe.webp';
+  img.src=who==='me'?((typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-oficial.webp'):'okapizo-avatar-oficial.webp';
   const bub=document.createElement('div'); bub.className='chatbub';
   const sm=document.createElement('small'); sm.textContent=who==='me'?(name||q.you||'Tú'):'OKAPIZO';
   bub.appendChild(sm); bub.appendChild(document.createTextNode(txt));
@@ -10018,7 +10013,7 @@ function handleAsstFinal(raw,typed){
 }
 function asstStripHTML(){
   const q=asstt();
-  return '<button type="button" class="asst-strip" id="asstStrip"><img src="okapizo-avatar-superheroe.webp" alt="">'
+  return '<button type="button" class="asst-strip" id="asstStrip"><img src="okapizo-avatar-oficial.webp" alt="">'
     +'<span class="grow"><b>'+esc(q.strip)+'</b><span>'+esc(q.stripSub)+'</span></span>'
     +'<span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></span></button>';
 }
@@ -10073,7 +10068,7 @@ function chatEnsureCodes(d){
   return d;
 }
 function chatAvatarHTML(c){
-  if(!c)return '<span class="ava"><img src="okapizo-avatar-superheroe.webp" alt=""></span>';
+  if(!c)return '<span class="ava"><img src="okapizo-avatar-oficial.webp" alt=""></span>';
   return '<span class="ava" aria-hidden="true">'+esc(c.avatar||'💛')+'</span>';
 }
 function chatLastPreview(c){
@@ -10738,7 +10733,7 @@ async function chatPickContacts(){
 
 function chatStripHTML(){
   const q=chatt();
-  return '<button type="button" class="chat-strip" id="chatStrip"><img src="okapizo-avatar-superheroe.webp" alt="">'
+  return '<button type="button" class="chat-strip" id="chatStrip"><img src="okapizo-avatar-oficial.webp" alt="">'
     +'<span><b>'+esc(q.strip)+'</b><span>'+esc(q.stripSub)+'</span></span><span class="mic" aria-hidden="true">💬</span></button>';
 }
 function bindChatStrip(main){
@@ -11479,7 +11474,7 @@ function rcAvatarHTML(person,small){
   const name=(person&&person.name)||'OKAPIZO';const col=(person&&person.avatar_color)||'#0b4f8a';
   const url=person&&person.avatar_path?RC.avaSigned[person.avatar_path]:'';
   if(url)return '<span class="rc-pava'+(small?' sm':'')+'"><img alt="" src="'+esc(url)+'"></span>';
-  if(person&&person.avatar_emoji==='guardian')return '<span class="rc-pava'+(small?' sm':'')+'"><img alt="OKAPIZO" src="okapizo-avatar-cara.webp"></span>';
+  if(person&&person.avatar_emoji==='guardian')return '<span class="rc-pava'+(small?' sm':'')+'"><img alt="OKAPIZO" src="okapizo-avatar-oficial.webp"></span>';
   if(person&&person.avatar_emoji)return '<span class="rc-pava'+(small?' sm':'')+'" style="background:'+esc(col)+'">'+esc(person.avatar_emoji)+'</span>';
   return '<span class="rc-pava'+(small?' sm':'')+'" style="background:'+esc(col)+'">'+esc(String(name).trim().charAt(0).toUpperCase()||'O')+'</span>';
 }
@@ -11505,7 +11500,7 @@ function rcMyAvatarHTML(){
     +(draft?'<button type="button" class="rc-primary rc-ava-save" id="rcAvaSave" '+(RC.avaSaving?'disabled':'')+'>'+esc(RC.avaSaving?w.avaSaving:w.avaSave)+'</button>':'')
     +'<div class="rc-avaedit">'
     +['😊','💛','🌿','🦸','🌸','⭐'].map(e=>'<button type="button" data-rcavaemo="'+e+'" aria-label="'+e+'" class="'+(RC.profile.avatar_emoji===e?'on':'')+'">'+e+'</button>').join('')
-    +'<button type="button" data-rcavaemo="guardian" aria-label="OKAPIZO" class="'+(RC.profile.avatar_emoji==='guardian'?'on':'')+'"><img alt="" src="okapizo-avatar-cara.webp" style="width:30px;height:30px;border-radius:50%;object-fit:cover"></button>'
+    +'<button type="button" data-rcavaemo="guardian" aria-label="OKAPIZO" class="'+(RC.profile.avatar_emoji==='guardian'?'on':'')+'"><img alt="" src="okapizo-avatar-oficial.webp" style="width:30px;height:30px;border-radius:50%;object-fit:cover"></button>'
     +['#0b4f8a','#2e7d6b','#b7791f','#7a5aa6','#c25e7e'].map(c=>'<button type="button" data-rcavacol="'+c+'" style="background:'+c+'" aria-label="'+c+'" class="'+(RC.profile.avatar_color===c?'on':'')+'"></button>').join('')
     +'</div><p class="rc-set-empty">'+esc(t.avatarNote)+'</p></div>';
 }
@@ -11956,7 +11951,7 @@ function rcCallListenAll(){
 function rcCallOverlayHTML(video,peerName,incoming){
   const ct=rccall();const title=video?ct.videoTitle:ct.callTitle;
   const initial=String(peerName||'O').trim().charAt(0).toUpperCase()||'O';
-  return '<div class="rc-call-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
+  return '<div class="rc-call-head"><img src="okapizo-avatar-oficial.webp" alt="">'
     +'<div class="rc-call-brand">'+rcLogoHTML('rc-call-logo')+'<span class="rc-call-who">'+esc(peerName||title)+'</span></div>'
     +'<span class="rc-call-status" id="rcCallStatus">'+esc(incoming?ct.incoming:ct.calling)+'</span></div>'
     +'<div class="rc-call-stage" id="rcCallStage">'
@@ -12597,15 +12592,15 @@ function rcRender(keepScroll){
       +'</div><div class="rc-body rc-body-thread">';
   }else if(inApp){
     const viewTitle=RC.view==='contacts'?rcz().tabContacts:(RC.view==='settings'?rcz().tabSettings:'OKAPIZO Conecta');
-    h='<div class="rc-head">'+(RC.view==='chats'?'<img src="okapizo-avatar-superheroe.webp" alt="">':'')
+    h='<div class="rc-head">'+(RC.view==='chats'?'<img src="okapizo-avatar-oficial.webp" alt="">':'')
       +'<div class="who">'+(RC.view==='chats'?rcLogoHTML('rc-logo-head'):'<b>'+esc(viewTitle)+'</b>')+'</div>'
       +'<button type="button" class="rc-iconbtn" id="rcClose" aria-label="'+esc(t.close)+'">'+rcIcon('close')+'</button></div><div class="rc-body">';
   }else{
-    h='<div class="rc-head"><img src="okapizo-avatar-superheroe.webp" alt=""><div class="who">'+rcLogoHTML('rc-logo-head')+'</div><button type="button" class="rc-iconbtn" id="rcClose" aria-label="'+esc(t.close)+'">'+rcIcon('close')+'</button></div><div class="rc-body">';
+    h='<div class="rc-head"><img src="okapizo-avatar-oficial.webp" alt=""><div class="who">'+rcLogoHTML('rc-logo-head')+'</div><button type="button" class="rc-iconbtn" id="rcClose" aria-label="'+esc(t.close)+'">'+rcIcon('close')+'</button></div><div class="rc-body">';
   }
   const rcSplash=!RC.user&&(!RC.loaded||RC.entering);
   if(rcSplash){
-    h+='<div class="rc-splash"><img src="okapizo-avatar-superheroe.webp" alt="">'+rcLogoHTML('rc-logo-splash')+'<p>'+esc(t.loading)+'</p><span class="rc-spin" aria-hidden="true"></span></div></div>';
+    h+='<div class="rc-splash"><img src="okapizo-avatar-oficial.webp" alt="">'+rcLogoHTML('rc-logo-splash')+'<p>'+esc(t.loading)+'</p><span class="rc-spin" aria-hidden="true"></span></div></div>';
     ov.innerHTML=h;rcBind();return;
   }
   if(RC.busy&&RC.user)h+='<p class="rc-note">'+esc(t.loading)+'</p>';
@@ -12668,7 +12663,7 @@ function rcRender(keepScroll){
       if(visibleConvs.length){
         h+=visibleConvs.map(rcConvRowHTML).join('');
       }else{
-        h+='<div class="rc-empty-clean"><img src="okapizo-avatar-superheroe.webp" alt=""><h3>'+esc(t.emptyTitle)+'</h3><p>'+esc(rcy().emptyHint)+'</p><button type="button" class="rc-primary rc-newbig" data-rcchoice="whatsapp">'+esc(t.inviteWhats)+'</button></div>';
+        h+='<div class="rc-empty-clean"><img src="okapizo-avatar-oficial.webp" alt=""><h3>'+esc(t.emptyTitle)+'</h3><p>'+esc(rcy().emptyHint)+'</p><button type="button" class="rc-primary rc-newbig" data-rcchoice="whatsapp">'+esc(t.inviteWhats)+'</button></div>';
       }
       h+='<button type="button" class="rc-fab" id="rcFab" aria-label="'+esc(rcPlain(t.newChat))+'">'+rcIcon('plus')+'</button>';
     }
@@ -12690,7 +12685,7 @@ function rcRender(keepScroll){
     const q=String(RC.search||'').trim().toLowerCase();
     const shown=q?RC.msgs.filter(m=>String(m.body||'').toLowerCase().includes(q)||String(m.attachment_name||'').toLowerCase().includes(q)):RC.msgs;
     h+='<div class="rc-msgs" id="rcMsgs">';
-    if(!RC.msgs.length)h+='<div class="rc-thread-empty"><img src="okapizo-avatar-superheroe.webp" alt=""><h3>'+esc(rcConvTitle(curConv||{id:RC.current}))+'</h3><p>'+esc(t.empty)+'</p></div>';
+    if(!RC.msgs.length)h+='<div class="rc-thread-empty"><img src="okapizo-avatar-oficial.webp" alt=""><h3>'+esc(rcConvTitle(curConv||{id:RC.current}))+'</h3><p>'+esc(t.empty)+'</p></div>';
     else if(!shown.length)h+='<p class="rc-note center">'+esc(t.noResults)+'</p>';
     h+=shown.map(m=>{const me=m.sender_id===RC.user.id;const parent=m.reply_to?RC.msgs.find(x=>x.id===m.reply_to):null;
       const isGroup=(RC.members[RC.current]||[]).length>2;
@@ -13004,7 +12999,7 @@ function chatRender(){
   const status=contact?(chatRoleLabel(contact.role)+' · OKAPIZO'):friendSilentText();
   const msgs=contact?(contact.msgs||[]):d.msgs;
   const ot=chatoptt();
-  let h='<div class="chat-head">'+(contact?'<span class="head-ava" aria-hidden="true">'+esc(contact.avatar||'💛')+'</span>':'<img src="okapizo-avatar-superheroe.webp" alt="">')
+  let h='<div class="chat-head">'+(contact?'<span class="head-ava" aria-hidden="true">'+esc(contact.avatar||'💛')+'</span>':'<img src="okapizo-avatar-oficial.webp" alt="">')
     +'<div class="who"><b>'+esc(title)+'</b><small>'+esc(status)+'</small></div>'
      +'<button type="button" class="chat-options-btn" id="chatOptionsBtn" aria-expanded="'+chatOptionsOpen+'" aria-haspopup="true" aria-label="'+esc(ot.options)+'" title="'+esc(ot.options)+'"></button>'
     +'<button type="button" id="chatCloseBtn" aria-label="'+esc(q.close)+'">'+esc(q.close)+'</button></div>';
@@ -13066,7 +13061,7 @@ function chatRender(){
   h+=chatLocalBannerHTML(contact);
   h+='<div class="chat-msgs" id="chatMsgs">';
   if(!msgs.length)h+='<div class="chat-empty"><b>'+esc(q.emptyTitle)+'</b><p>'+esc(contact?q.contactNote:q.emptySub)+'</p></div>';
-  const meAva=(typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-superheroe.webp';
+  const meAva=(typeof avatarSrc==='function')?avatarSrc(chatRole()):'okapizo-avatar-oficial.webp';
   h+=msgs.map(m=>{
     let inner='';
     if(m.att){
@@ -13080,7 +13075,7 @@ function chatRender(){
     }
     if(m.text)inner+=esc(m.text);
     inner+='<small>'+esc(chatTime(m.at))+'</small>';
-    const ava=m.who==='me'?meAva:'okapizo-avatar-superheroe.webp';
+    const ava=m.who==='me'?meAva:'okapizo-avatar-oficial.webp';
     return '<div class="chat-row '+(m.who==='me'?'me':'ok')+'">'+(m.who==='me'?'':'<img class="chat-ava" src="'+esc(ava)+'" alt="">')+'<div class="chat-bub '+(m.who==='me'?'me':'ok')+'">'+inner+'</div>'+(m.who==='me'?'<img class="chat-ava" src="'+esc(ava)+'" alt="">':'')+'</div>';
   }).join('');
   h+='</div>';
@@ -13817,17 +13812,13 @@ function speakDynamic(text,explicit){
   if(!clean)return;
   lastDynamicText=clean; lastDynamicAt=Date.now(); try{ asstSetEcho(clean); }catch(e){}
   if(explicit)allowExplicitSpeech(60000);
-  /* v251: Escuchar dice SU frase o no dice otra. Nina/nino no tienen
-     clips largos grabados (plan, recetas 10-15, resumen sensorial):
-     suena la voz adulta verificada del mismo lado (nina->madre,
-     nino->padre), como ya hacian las guias largas. Si el telefono no
-     tiene voz natural verificada, queda escrito y se avisa: nunca un
-     saludo generico disfrazado de receta. */
+  /* v251: Escuchar dice SU frase o no dice otra, con la voz
+      elegida de mujer u hombre o voz natural verificada; si no
+      hay, aviso honesto y queda escrita. */
   const fallback=()=>{
     try{ toast({es:'💛 Esta frase aún no tiene voz grabada; te la dejo escrita aquí.',en:'💛 This phrase has no recorded voice yet; it stays written here.',pt:'💛 Esta frase ainda não tem voz gravada; fica escrita aqui.',fr:'💛 Cette phrase n’a pas encore de voix enregistrée ; elle reste écrite ici.',it:'💛 Questa frase non ha ancora una voce registrata; resta scritta qui.'}[L()]||'💛'); }catch(e){}
   };
-  const v251v=okapizoVoice();
-  const v251adult=(v251v==='nina')?'madre':((v251v==='nino')?'padre':v251v);
+  const v251adult=okapizoVoice();
   if(!speakWarmText(clean, v251adult, null, fallback)) fallback();
 }
 function recipeShow(opts){
@@ -13853,7 +13844,7 @@ function recipeShow(opts){
 function chatAddRecipeCard(){
   const box=document.getElementById('asstChat'); if(!box||!recipeChat)return;
   const row=document.createElement('div'); row.className='chatrow';
-  const img=document.createElement('img'); img.alt=''; img.src='okapizo-avatar-superheroe.webp';
+  const img=document.createElement('img'); img.alt=''; img.src='okapizo-avatar-oficial.webp';
   const bub=document.createElement('div'); bub.className='chatbub';
   bub.innerHTML='<small>OKAPIZO</small>'+recipeCardHTML().replace(' id="recipeCard"','');
   row.appendChild(img); row.appendChild(bub); box.appendChild(row);
@@ -14249,7 +14240,7 @@ function pageInicio(){
      OKAPIZO Conecta, SOS/Calma y la frase del día. Todo lo demás vive
      en sus secciones (menú y barra inferior), sin desorden visual. */
   return '<section class="page on page-inicio">'
-    + '<div class="home-clean-head"><img src="okapizo-avatar-superheroe.webp" alt="">'
+    + '<div class="home-clean-head"><img src="okapizo-avatar-oficial.webp" alt="">'
     + '<div><h1>'+esc(greetName ? ({es:'¡Hola, ',en:'Hello, ',pt:'Olá, ',fr:'Bonjour, ',it:'Ciao, '}[L()]||'¡Hola, ')+greetName+'!' : t('hello'))+'</h1>'
     + '<p>'+esc(ht().power)+'</p></div></div>'
     /* v231: la historia vive en su propia fila, centrada y completa
@@ -14311,7 +14302,7 @@ function pageHablar(){
   const favs = S.favorites.length
     ? S.favorites.map((f,i)=>'<button class="step" data-fav="'+i+'" data-words="'+esc(normTxt(f))+'"><span style="font-size:1.4rem">⭐</span><span class="lbl">'+esc(f)+'</span></button>').join('')
     : okEmptyHTML(vt().emptyFav);
-  return '<section class="page on page-hablar"><div class="talk-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(t('talkTitle'))+'</h2><p>'+esc(t('talkSub'))+'</p></div></div>'
+  return '<section class="page on page-hablar"><div class="talk-head"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><div><h2>'+esc(t('talkTitle'))+'</h2><p>'+esc(t('talkSub'))+'</p></div></div>'
     + searchBoxHTML('picSearch') + catChipsHTML() + picCatHeadHTML()
     + '<div class="picgrid" id="picGrid" aria-label="'+esc(srt().results)+'">'+pics+'</div>'
     + '<p class="noresults" id="picNoResults" role="status" style="display:none">'+esc(srt().none)+'</p>'
@@ -14320,7 +14311,7 @@ function pageHablar(){
     + '<button class="bigbtn soft" id="clearBuilt">'+esc(t('clear'))+'</button></div>'
     + '<button class="bigbtn gold" id="favBuilt">⭐ '+esc(t('addFav'))+'</button>'
     + '<div class="card" id="favCard"><h3>'+esc(t('favorites'))+'</h3>'+favs+'</div>'
-    + '<button class="bigbtn mivoz-soft" data-go="mivoz"><img src="okapizo-avatar-cara.webp" alt="" aria-hidden="true">'+esc(mvt().name)+'</button>'
+    + '<button class="bigbtn mivoz-soft" data-go="mivoz"><img src="okapizo-avatar-oficial.webp" alt="" aria-hidden="true">'+esc(mvt().name)+'</button>'
     + solveHTML() + creditsHTML() + '</section>';
 }
 
@@ -14842,7 +14833,7 @@ function adultFire(r,isTest){
   if(!ov){ ov=document.createElement('div'); ov.id='adultAlarmOverlay'; document.body.appendChild(ov); }
   const name=String((S.profile&&S.profile.name)||'').trim().split(/\s+/)[0]||'';
   ov.innerHTML='<div class="adult-alarm-card" role="alertdialog" aria-live="assertive" aria-label="'+esc(q.alarmKick)+': '+esc(r.title)+'">'
-    +'<img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">'
+    +'<img src="okapizo-avatar-oficial.webp" alt="OKAPIZO">'
     +'<p class="akick">⏰ '+esc(q.alarmKick)+'</p><h3>'+esc(r.icon)+' '+esc(r.title)+'</h3>'
     +'<p class="atime">'+esc(r.time)+(r.kind==='routine'?' · '+esc(adultDaysLabel(r)):'')+'</p>'
     +(r.steps&&r.steps.length?'<ul class="adult-alarm-steps">'+r.steps.map((st,i)=>'<li><label><input type="checkbox" data-alarm-step="'+i+'"><span>'+esc(st)+'</span></label></li>').join('')+'</ul>':'')
@@ -15688,7 +15679,7 @@ function foodCatHTML(i){ const c=FOOD_CAT_T[L()]||FOOD_CAT_T.es; return '<p clas
 function foodCardHTML(){
   const F=foodt(), H=foodHeroT();
   return '<div class="card food-card food-hero" id="foodCard">'
-    +'<div class="food-hero-head"><span class="food-avatar"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"></span>'
+    +'<div class="food-hero-head"><span class="food-avatar"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"></span>'
     +'<div><h3>'+esc(F.title)+'</h3><p class="food-tag">'+esc(H.tag)+'</p></div></div>'
     +'<div class="food-points">'
     +'<p><b>'+esc(H.what)+'</b><br>'+esc(H.whatTx)+'</p>'
@@ -15826,7 +15817,7 @@ function pageAprender(){
     + levelRowHTML('mem') + '<div class="picgrid" id="memGrid" style="grid-template-columns:repeat(3,1fr)"></div>'
     + '<button class="bigbtn gold" id="memStart">'+esc(t('start'))+'</button></div>'
     + '<div class="card center game-card accent-green"><h3>'+esc(gt('puzzle'))+'</h3><p class="muted">'+esc(gt('puzzleHint'))+'</p>'
-    + levelRowHTML('puz') + '<img class="puz-preview" src="okapizo-avatar-superheroe.webp" alt="OKAPIZO">' + '<div class="puzgrid" id="puzGrid"></div>'
+    + levelRowHTML('puz') + '<img class="puz-preview" src="okapizo-avatar-oficial.webp" alt="OKAPIZO">' + '<div class="puzgrid" id="puzGrid"></div>'
     + '<button class="bigbtn gold" id="puzShuffle">'+esc(gt('shuffle'))+'</button></div>'
     + '<div class="card center game-card accent-gold"><h3>'+esc(gt('word'))+'</h3><p class="muted">'+esc(gt('wordHint'))+'</p>'
     + levelRowHTML('ws') + '<div class="wordchips" id="wsWords"></div><div class="wsgrid" id="wsGrid"></div>'
@@ -16451,8 +16442,7 @@ function sensListenToggle(){
     box.scrollIntoView({block:'nearest',behavior:'smooth'}); }
   const done=()=>{ sensSpeaking=false;
     btns.forEach(b=>{ b.textContent=sensv251().listen; b.setAttribute('aria-pressed','false'); }); };
-  const v=okapizoVoice();
-  const adult=(v==='nina')?'madre':((v==='nino')?'padre':v);
+  const adult=okapizoVoice();
   sensSpeaking=true;
   btns.forEach(b=>{ b.textContent=q.stop; b.setAttribute('aria-pressed','true'); });
   const ok=speakWarmText(txt, adult, done, ()=>{ done(); try{ toast(q.written); }catch(e){} });
@@ -16698,7 +16688,7 @@ function importBackup(file){
 
 
 function guardHeadHTML(cls,title,sub){
-  return '<div class="guard-head '+cls+'"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(title)+'</h2>'
+  return '<div class="guard-head '+cls+'"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><div><h2>'+esc(title)+'</h2>'
     + (sub?'<p>'+esc(sub)+'</p>':'') + '</div></div>';
 }
 function stageIcon(k){
@@ -16809,7 +16799,8 @@ function pagePadres(){
     + subPath('acompPath5','needs',acompOpen[5],needsHTML())
     + subPath('acompPath4','summary',acompOpen[4],proSummaryHTML());
   const idioma = '<div class="card"><h3>'+esc(t('language'))+'</h3><div class="langrow" id="langRow2">'
-    + LANGS.map(l=>'<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('')+'</div></div>'
+    + LANGS.map(l=>'<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('')
+    + LANG_SOON.map(l=>'<button data-lang-soon="'+l+'" aria-disabled="true" class="soon" style="opacity:.55">'+LANG_NAMES[l]+' · '+(L()==='en'?'Coming soon in other languages':'Próximamente en otros idiomas')+'</button>').join('')+'</div></div>'
     + letterCardHTML();
   const modo = '<div class="card"><div class="seg">'
     + '<button data-mode="parents" aria-pressed="'+(S.settings.mode==='parents')+'" class="'+(S.settings.mode==='parents'?'on':'')+'">'+esc(t('parentMode'))+'</button>'
@@ -16829,7 +16820,7 @@ function pagePadres(){
     + creditsHTML());
   const regSub = isRegistered() ? regt().hello(regName())+' · '+regt().saved : (PARENT_REG_T[L()]||PARENT_REG_T.es);
   const regRow = '<details class="path parent-reg" id="parentRegPath"'+((parentsRegOpen||regOpen||regJustCreated)?' open':'')+'>'
-    + '<summary><span class="picon" aria-hidden="true"><img src="okapizo-avatar-cara.webp" alt=""></span>'
+    + '<summary><span class="picon" aria-hidden="true"><img src="okapizo-avatar-oficial.webp" alt=""></span>'
     + '<span>'+esc(quizt().title)+'<small>'+esc(regSub)+'</small></span><span class="chev" aria-hidden="true">›</span></summary>'
     + '<div class="pathbody">'+registerHTML()+'</div></details>';
   return '<section class="page on page-padres">'
@@ -17127,7 +17118,8 @@ function render(){
   const db=document.getElementById('drawerBigText'); if(db){db.textContent=BIGTEXT_LABEL[L()]||BIGTEXT_LABEL.es;db.setAttribute('aria-pressed',!!S.settings.bigText);db.style.background=S.settings.bigText?'#e8f0fe':'#fff';db.style.borderColor=S.settings.bigText?'#b9d2f2':'#f3f0e7';}
   const dk=document.querySelector('#drawerKid span'); if(dk) dk.textContent = S.settings.mode==='kid' ? t('parentMode') : t('kidMode');
   document.getElementById('langRow').innerHTML = LANGS.map(l=>
-    '<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('');
+    '<button data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+LANG_NAMES[l]+'</button>').join('')
+    + LANG_SOON.map(l=>'<button data-lang-soon="'+l+'" aria-disabled="true" class="soon" style="opacity:.55">'+LANG_NAMES[l]+' · '+(L()==='en'?'Coming soon in other languages':'Próximamente en otros idiomas')+'</button>').join('');
   document.getElementById('bottomNav').innerHTML = NAV.map((n,i)=>
     '<button data-page="'+n[0]+'" class="'+(page===n[0]?'on':'')+'" aria-label="'+esc(t('nav')[n[0]])+'"'+(page===n[0]?' aria-current="page"':'')+'><span class="emo" aria-hidden="true">'+NAVICONS[n[0]]+'</span>'+esc(t('nav')[n[0]])+'</button>'
     +(i===2?'<span class="nav-spacer" aria-hidden="true"></span>':'')).join('');
@@ -17158,6 +17150,10 @@ function render(){
   document.querySelectorAll('#bottomNav [data-page]').forEach(b=>b.addEventListener('click', ()=>go(b.dataset.page)));
   document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', ()=>{
     S.settings.lang = b.dataset.lang; S.settings.langFixed=true; store.set('okapizo:lang-fixed',b.dataset.lang); save(); render(); speakClip('saludo',0,t('hello'));
+  }));
+  document.querySelectorAll('[data-lang-soon]').forEach(b=>b.addEventListener('click', ()=>{
+    try{ store.set('okapizo:lang-interest',b.dataset.langSoon); }catch(e){}
+    toast(L()==='en' ? LANG_NAMES[b.dataset.langSoon]+' is coming soon. We saved your interest 💛' : LANG_NAMES[b.dataset.langSoon]+' estará próximamente en otros idiomas. Guardamos tu interés 💛');
   }));
   bindAvatar();
   bindVoiceSeg(main);
@@ -17434,9 +17430,8 @@ function bindPage(main){
     if(calmSpeakingKind){ try{stopAudio();}catch(e){} calmListenReset(); }
     btn.textContent = t('stop');
     /* v275 Respirar habla siempre: clip grabado guia-calma-breath en
-       la voz adulta correspondiente (nina->mujer, nino->hombre), en
-       bucle mientras el circulo respira. Antes speakWarmText por
-       fase devolvia false con nina/nino o sin voz natural: silencio. */
+        la voz elegida de mujer u hombre, en bucle mientras el
+        circulo respira. */
     const breathGuide=()=>{
       if(!breathInt)return;
       playCalmGuide('breath',()=>{ if(breathInt)setTimeout(breathGuide,600); },
@@ -18460,9 +18455,9 @@ var MT={
 function mt(k){return (MT[lang()]&&MT[lang()][k])||MT.es[k]||k;}
 function moodHTML(state,msg){
   var badge=state==='sad'?'💧':state==='celebrate'?'🎉':'👋';
-  return '<div class="ok-mood '+state+'" role="status"><span class="ok-mood-face"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">'+badge+'</span></span><span class="ok-mood-txt">'+esc(msg)+'</span></div>';
+  return '<div class="ok-mood '+state+'" role="status"><span class="ok-mood-face"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">'+badge+'</span></span><span class="ok-mood-txt">'+esc(msg)+'</span></div>';
 }
-function head(sub,state,bubble){return '<div class="ok-auth-head"><img src="okapizo-avatar-cara.webp" alt="OKAPIZO"><div><h2>'+esc(t('title'))+'</h2><p>'+esc(sub||t('sub'))+'</p></div></div>'+(bubble?moodHTML(state||'greet',bubble):'');}
+function head(sub,state,bubble){return '<div class="ok-auth-head"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><div><h2>'+esc(t('title'))+'</h2><p>'+esc(sub||t('sub'))+'</p></div></div>'+(bubble?moodHTML(state||'greet',bubble):'');}
 function status(msg,kind){return msg?'<div class="ok-auth-status '+(kind||'')+'" role="status">'+esc(msg)+'</div>':'';}
 function roleRow(){var r=role();return '<p class="ok-auth-note"><b>'+esc(t('role'))+'</b></p><div class="ok-role-row">'+[['parent',t('parent')],['child',t('child')],['caregiver',t('caregiver')]].map(function(x){return '<button type="button" data-ok-role="'+x[0]+'" class="'+(r===x[0]?'on':'')+'">'+esc(x[1])+'</button>';}).join('')+'</div>';}
 function bindRoles(root){root.querySelectorAll('[data-ok-role]').forEach(function(b){b.addEventListener('click',function(){var old=role(),next=b.dataset.okRole;if(old==='child'&&next!=='child')logUsage('exit','',true);setRole(next);if(next==='child'&&old!=='child')logChildEntry();if(root===overlay)openPanel();else if(root===lock)showLock();});});}
@@ -18772,7 +18767,7 @@ function introHTML(){
 function showIntro(){
   overlay.classList.add('open');
   overlay.innerHTML='<div class="ok-auth-card ok-welcome">'
-    +'<div class="ok-welcome-hero"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">👋</span></div>'
+    +'<div class="ok-welcome-hero"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">👋</span></div>'
     +'<h2>OKAPIZO</h2><p class="tag">'+esc(introT('title'))+'</p>'
     +(signedOut()?status(st('signedOut')):'')
     +'<div class="ok-lock-emergency"><button type="button" class="sos" id="okIntroSos">SOS</button><button type="button" class="calm" id="okIntroCalm">'+({es:'Calma',en:'Calm',pt:'Calma',fr:'Calme',it:'Calma'}[lang()]||'Calma')+'</button></div>' /* v251 SOS/Calma sin scroll */
@@ -18796,7 +18791,7 @@ function showWelcomeOptions(){
   var a=load(),cred=hasCred(a);
   overlay.classList.add('open');
   overlay.innerHTML='<div class="ok-auth-card ok-welcome">'
-    +'<div class="ok-welcome-hero"><img src="okapizo-avatar-superheroe.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">👋</span></div>'
+    +'<div class="ok-welcome-hero"><img src="okapizo-avatar-oficial.webp" alt="OKAPIZO"><span class="ok-mood-badge" aria-hidden="true">👋</span></div>'
     +'<h2>OKAPIZO</h2><p class="tag">'+esc(wt('tag'))+'</p>'
     +'<div class="ok-lock-emergency"><button type="button" class="sos" id="okWelcomeSos">SOS</button><button type="button" class="calm" id="okWelcomeCalm">'+({es:'Calma',en:'Calm',pt:'Calma',fr:'Calme',it:'Calma'}[lang()]||'Calma')+'</button></div>' /* v251 SOS/Calma sin scroll */
     +moodHTML('greet',signedOut()?st('signedOut'):mt('greet'))
@@ -18877,7 +18872,7 @@ function refreshDrawer(){
 }
 function sessionBarHTML(){
   var n=profileNames(),who=n.child||n.adult||accountHintOf()||load().email||'';
-  return '<div class="ok-session-bar"><img src="okapizo-avatar-cara.webp" alt=""><span class="who"><b>'+esc(who||st('guest'))+'</b><small>'+esc(st('who'))+'</small></span><button type="button" class="ok-close-btn" data-ok-close-session>'+esc(t('close'))+'</button></div>';
+  return '<div class="ok-session-bar"><img src="okapizo-avatar-oficial.webp" alt=""><span class="who"><b>'+esc(who||st('guest'))+'</b><small>'+esc(st('who'))+'</small></span><button type="button" class="ok-close-btn" data-ok-close-session>'+esc(t('close'))+'</button></div>';
 }
 function refreshSessionUI(){
   var main=document.getElementById('main');if(!main)return;
