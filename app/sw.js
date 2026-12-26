@@ -1,10 +1,10 @@
 /* OKAPIZO Familia TEA — service worker: usable sin internet.
    Precarga lo esencial (app, fuentes, avatar, saludos, calma/extra de
-   madre y padre en 5 idiomas, Mi voz niña/niño en español y ruidos de calma).
+   mujer y hombre en 5 idiomas y ruidos de calma).
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v280';
+const CACHE = 'okapizo-app-v281';
 const PACK_CACHE = 'okapizo-offline-pack-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -16,7 +16,7 @@ const ASSETS = [
   './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
 for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
-  for (const who of ['madre', 'padre', 'nina', 'nino']) {
+  for (const who of ['madre', 'padre']) {
     ASSETS.push('./audio/' + lang + '/' + who + '-saludo-01.mp3');
   }
   for (const who of ['madre', 'padre']) {
@@ -27,10 +27,7 @@ for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
     }
   }
 }
-for (const who of ['nina', 'nino']) {
-  for (let i = 1; i <= 40; i++) ASSETS.push('./audio/es/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
-}
-for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' + who + '-no.mp3');
+for (const who of ['madre', 'padre']) ASSETS.push('./audio/es/' + who + '-no.mp3');
 for (const who of ['madre', 'padre']) {
   ASSETS.push('./audio/es/' + who + '-guia-sos-generic.mp3');
 }
@@ -41,7 +38,7 @@ for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
     for (const k of ['crisis', 'music', 'breath']) ASSETS.push('./audio/' + lang + '/' + who + '-guia-calma-' + k + '.mp3');
   }
 }
-for (const who of ['madre', 'padre', 'nina', 'nino']) ASSETS.push('./audio/es/' + who + '-guia-mivoz.mp3');
+for (const who of ['madre', 'padre']) ASSETS.push('./audio/es/' + who + '-guia-mivoz.mp3');
 
 /* Todas las voces de un idioma. */
 function packAssets(lang) {
@@ -54,18 +51,14 @@ function packAssets(lang) {
       }
     }
   }
-  for (const who of ['nina', 'nino']) {
-    for (let i = 1; i <= 40; i++) list.push('./audio/' + lang + '/' + who + '-mando-' + String(i).padStart(2, '0') + '.mp3');
-    list.push('./audio/' + lang + '/' + who + '-saludo-01.mp3');
-  }
   for (const who of ['madre','padre']) for (const k of ['ahora-casa','ahora-clase','ahora-comedor','ahora-llegar','ahora-mochila','ahora-patio','ahora-recoger','despues-casa','despues-clase','despues-comedor','despues-llegar','despues-mochila','despues-patio','despues-recoger','hecho-casa','hecho-clase','hecho-comedor','hecho-llegar','hecho-mochila','hecho-patio','hecho-recoger','primero-casa','primero-clase','primero-comedor','primero-llegar','primero-mochila','primero-patio','primero-recoger','quiero-auxiliar','quiero-comedor','quiero-logopeda','quiero-patio','quiero-profesor','quiero-profesora','siento-0','siento-1','siento-2','siento-3','faltan-0','faltan-1','faltan-2','faltan-3','faltan-4','faltan-5','faltan-6','faltan-7','faltan-8','faltan-9']) list.push('./audio/'+lang+'/'+who+'-cole-'+k+'.mp3');
   /* v275-prep: sin audiolibro viejo en el pack offline. */
-  for (const who of ['madre', 'padre', 'nina', 'nino']) list.push('./audio/' + lang + '/' + who + '-no.mp3');
+  for (const who of ['madre', 'padre']) list.push('./audio/' + lang + '/' + who + '-no.mp3');
   for (const who of ['madre', 'padre']) {
     for (const k of ['ansiedad', 'ruido', 'oidos', 'llanto', 'gritos', 'pega', 'suelo', 'comida', 'ropa', 'luz', 'busca', 'noresponde', 'escapar', 'generic']) list.push('./audio/' + lang + '/' + who + '-guia-sos-' + k + '.mp3');
     for (const k of ['crisis', 'music', 'breath']) list.push('./audio/' + lang + '/' + who + '-guia-calma-' + k + '.mp3');
   }
-  for (const who of ['madre', 'padre', 'nina', 'nino']) {
+  for (const who of ['madre', 'padre']) {
     list.push('./audio/' + lang + '/' + who + '-guia-mivoz.mp3');
     list.push('./audio/' + lang + '/' + who + '-quiero-familia.mp3');
   }

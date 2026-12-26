@@ -1914,7 +1914,7 @@ button:active{transform:scale(.98)}
 .greet summary{cursor:pointer;font-size:16px;font-weight:700;color:#0b1f33;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px}
 .greet summary::-webkit-details-marker{display:none}
 .greet p{font-size:14.5px;line-height:1.45;color:#5b6b7c;margin:6px 0}
-.greetvoices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.greetvoices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
 .greetvoice{position:relative;background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:10px 2px;font:inherit;font-size:13.5px;font-weight:700;color:#0b1f33;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:96px}
 .greetvoice img{width:46px;height:46px;border-radius:50%;object-fit:cover}
 .greetvoice.on{border-color:#0b5fff;background:#eaf1ff}
@@ -2999,8 +2999,6 @@ footer.credits a{color:#7c8b9a!important;font-weight:600!important;text-decorati
 .kidseg .voicewave svg{width:22px;height:22px}
 .kidseg button[data-mvvoice="madre"] .voicewave{background:#fdeaf1;color:#a83e68}
 .kidseg button[data-mvvoice="padre"] .voicewave{background:#e9f1f7;color:#2f628a}
-.kidseg button[data-mvvoice="nina"] .voicewave{background:#f3eafd;color:#6d55b8}
-.kidseg button[data-mvvoice="nino"] .voicewave{background:#e7f4ec;color:#357a52}
 </style>
 <style id="ok-mivoz-type">
 /* Mi voz: Inter elegante, escala armoniosa y legible */
@@ -4248,7 +4246,7 @@ function defaultState(){
   return {
     settings:{lang:'es', voice:'mother', okapizoVoice:'madre', greetVoice:'madre', mode:'parents', bigText:false, contrast:false, registered:false, regDismissed:false, humanVoiceAlways:true, responseMode:'both', audioOn:true},
     profile:{name:'', childName:'', age:'', ageRange:'', interact:'', calmChoice:'', type:'', stage:'', spectrum:'unknown', communication:'verbal', sensory:'', likes:'', calms:''},
-    favorites:[], solFavs:[], customCmds:[], foodLog:[], foodAvoid:'', diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], adultRoutines:[], routineGroup:'', routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'nina',
+    favorites:[], solFavs:[], customCmds:[], foodLog:[], foodAvoid:'', diary:[], crisisLog:[], sosLog:[], routineDone:{}, customSteps:[], adultRoutines:[], routineGroup:'', routineOrder:[], routineHidden:[], routineDeleted:[], evaluations:[], evalDraft:null, sensoryProfiles:[], sensoryDiary:[], sensoryDraft:null, mivozFavs:[], customStories:[], customTips:[], learnOrder:{historia:[],consejo:[]}, learnHidden:{historia:[],consejo:[]}, learnDeleted:{historia:[],consejo:[]}, calmMusicFav:'', mivozVoice:'madre',
     crisisPlan:{signs:'', helps:[], helpsText:'', avoid:'', phrase:''}, terapiaLog:{}, picUse:{}, mvUse:{},
     people:{mode:'casa',names:{},custom:[]}, school:{open:false,done:{},first:'clase',then:'patio',left:3}, learn:{on:true, pages:{}, cats:{}, voices:{}, music:{}, pics:{}, groups:{}, hours:{}, visits:0}, homeHelp:{progress:{},phraseLiked:''}, proTasks:[]
   };
@@ -4290,13 +4288,14 @@ function loadState(user){
       if(typeof p.calmMusicFav==='string') d.calmMusicFav = p.calmMusicFav;
       if(typeof p.foodAvoid==='string') d.foodAvoid = p.foodAvoid.slice(0,300);
       if(['ninos','jovenes','adultos'].includes(p.routineGroup)) d.routineGroup = p.routineGroup;
-      if(p.mivozVoice==='nina'||p.mivozVoice==='nino') d.mivozVoice = p.mivozVoice;
-      { const okVoices=['madre','padre','nina','nino'];
+      if(p.mivozVoice==='madre'||p.mivozVoice==='padre') d.mivozVoice = p.mivozVoice; /* v281: niña/niño guardados migran a Mujer */
+      { const okVoices=['madre','padre'];
         let ov=d.settings.okapizoVoice;
+        if(ov==='nina'||ov==='nino') ov='madre'; /* v281 migración a Mujer */
         if(!okVoices.includes(ov)) ov=okVoices.includes(d.settings.greetVoice)?d.settings.greetVoice:(d.settings.voice==='father'?'padre':'madre');
         d.settings.okapizoVoice=ov; d.settings.greetVoice=ov;
-        d.settings.voice=(ov==='padre'||ov==='nino')?'father':'mother';
-        if(ov==='nina'||ov==='nino') d.mivozVoice=ov; }
+        d.settings.voice=(ov==='padre')?'father':'mother';
+        d.mivozVoice=ov; }
       if(p.crisisPlan && typeof p.crisisPlan==='object') d.crisisPlan = Object.assign(d.crisisPlan, p.crisisPlan);
       if(p.terapiaLog && typeof p.terapiaLog==='object') d.terapiaLog = p.terapiaLog;
       if(p.picUse && typeof p.picUse==='object') d.picUse = p.picUse;
@@ -4410,13 +4409,13 @@ function bindClips(root){
    frase exacta suena con la voz adulta del mismo lado (niña→madre,
    niño→padre) para no quedarse mudo ni decir otra cosa; todo lo
    demás sigue con la voz elegida. */
-const OKAPIZO_VOICES=['madre','padre','nina','nino'];
+const OKAPIZO_VOICES=['madre','padre']; /* v281: solo Mujer y Hombre */
 const VOICE_T={
- es:{title:'Cambiar la voz de OKAPIZO',listen:'▶ Escuchar ejemplo',saved:'Voz guardada 💛',labels:{madre:'Mujer',padre:'Hombre',nina:'Niña',nino:'Niño'},respTitle:'OKAPIZO responde',respSpeaking:'Hablando',respWritten:'Por escrito',respBoth:'Ambos',respHint:'Por escrito: no suena la voz, salvo SOS o Mi voz cuando los tocas. Hablando: responde con voz en el chat. Ambos: voz y texto.',human:'Voz humana siempre',humanHint:'Solo clips grabados de madre, padre, niña o niño. Tu nombre solo lo dice la grabación familiar o una voz natural verificada; nunca una voz robótica o genérica del móvil.',hint:'Toca una voz o di: «OKAPIZO, habla como niña».',example:'🎙️ OKAPIZO, habla como niña',answer:(n,l)=>'Claro'+(n?', '+n:'')+'. Ahora te hablo con voz de '+l.toLowerCase()+' 💛'},
- en:{title:'Change OKAPIZO’s voice',listen:'▶ Hear example',saved:'Voice saved 💛',labels:{madre:'Woman',padre:'Man',nina:'Girl',nino:'Boy'},respTitle:'OKAPIZO replies',respSpeaking:'Speaking',respWritten:'In writing',respBoth:'Both',respHint:'In writing: no voice sounds, except SOS or My voice when you tap them. Speaking: replies by voice in chat. Both: voice and text.',human:'Human voice always',humanHint:'Only recorded mother, father, girl or boy clips. Your name is spoken only by the family recording or a verified natural voice; never a robotic or generic phone voice.',hint:'Tap a voice or say: “OKAPIZO, talk like a girl”.',example:'🎙️ OKAPIZO, talk like a girl',answer:(n,l)=>'Of course'+(n?', '+n:'')+'. Now I will talk with a '+l.toLowerCase()+' voice 💛'},
- pt:{title:'Mudar a voz do OKAPIZO',listen:'▶ Ouvir exemplo',saved:'Voz guardada 💛',labels:{madre:'Mulher',padre:'Homem',nina:'Menina',nino:'Menino'},respTitle:'O OKAPIZO responde',respSpeaking:'A falar',respWritten:'Por escrito',respBoth:'Ambos',respHint:'Por escrito: a voz não soa, exceto SOS ou A minha voz quando tocas. A falar: responde com voz no chat. Ambos: voz e texto.',human:'Voz humana sempre',humanHint:'Só clips gravados de mãe, pai, menina ou menino. O teu nome só é dito pela gravação familiar ou por uma voz natural verificada; nunca uma voz robótica ou genérica do telemóvel.',hint:'Toca numa voz ou diz: «OKAPIZO, fala como menina».',example:'🎙️ OKAPIZO, fala como menina',answer:(n,l)=>'Claro'+(n?', '+n:'')+'. Agora falo contigo com voz de '+l.toLowerCase()+' 💛'},
- fr:{title:'Changer la voix d’OKAPIZO',listen:'▶ Écouter l’exemple',saved:'Voix enregistrée 💛',labels:{madre:'Femme',padre:'Homme',nina:'Fille',nino:'Garçon'},respTitle:'OKAPIZO répond',respSpeaking:'En parlant',respWritten:'Par écrit',respBoth:'Les deux',respHint:'Par écrit : aucune voix, sauf SOS ou Ma voix quand tu les touches. En parlant : réponse vocale dans le chat. Les deux : voix et texte.',human:'Voix humaine toujours',humanHint:'Uniquement les clips enregistrés maman, papa, fille ou garçon. Ton prénom est dit seulement par l’enregistrement familial ou une voix naturelle vérifiée ; jamais une voix robotique ou générique du téléphone.',hint:'Touche une voix ou dis : « OKAPIZO, parle comme une fille ».',example:'🎙️ OKAPIZO, parle comme une fille',answer:(n,l)=>'Bien sûr'+(n?', '+n:'')+'. Maintenant je te parle avec une voix de '+l.toLowerCase()+' 💛'},
- it:{title:'Cambia la voce di OKAPIZO',listen:'▶ Ascolta esempio',saved:'Voce salvata 💛',labels:{madre:'Donna',padre:'Uomo',nina:'Bambina',nino:'Bambino'},respTitle:'OKAPIZO risponde',respSpeaking:'Parlando',respWritten:'Per iscritto',respBoth:'Entrambi',respHint:'Per iscritto: nessuna voce, salvo SOS o La mia voce quando li tocchi. Parlando: risponde con la voce in chat. Entrambi: voce e testo.',human:'Voce umana sempre',humanHint:'Solo clip registrati di mamma, papà, bambina o bambino. Il tuo nome lo dice solo la registrazione familiare o una voce naturale verificata; mai una voce robotica o generica del telefono.',hint:'Tocca una voce o di’: «OKAPIZO, parla come una bambina».',example:'🎙️ OKAPIZO, parla come una bambina',answer:(n,l)=>'Certo'+(n?', '+n:'')+'. Ora ti parlo con voce da '+l.toLowerCase()+' 💛'}
+ es:{title:'Cambiar la voz de OKAPIZO',listen:'▶ Escuchar ejemplo',saved:'Voz guardada 💛',labels:{madre:'Mujer',padre:'Hombre'},respTitle:'OKAPIZO responde',respSpeaking:'Hablando',respWritten:'Por escrito',respBoth:'Ambos',respHint:'Por escrito: no suena la voz, salvo SOS o Mi voz cuando los tocas. Hablando: responde con voz en el chat. Ambos: voz y texto.',human:'Voz humana siempre',humanHint:'Solo clips grabados de mujer u hombre. Tu nombre solo lo dice la grabación familiar o una voz natural verificada; nunca una voz robótica o genérica del móvil.',hint:'Toca una voz o di: «OKAPIZO, habla como mujer».',example:'🎙️ OKAPIZO, habla como mujer',answer:(n,l)=>'Claro'+(n?', '+n:'')+'. Ahora te hablo con voz de '+l.toLowerCase()+' 💛'},
+ en:{title:'Change OKAPIZO’s voice',listen:'▶ Hear example',saved:'Voice saved 💛',labels:{madre:'Woman',padre:'Man'},respTitle:'OKAPIZO replies',respSpeaking:'Speaking',respWritten:'In writing',respBoth:'Both',respHint:'In writing: no voice sounds, except SOS or My voice when you tap them. Speaking: replies by voice in chat. Both: voice and text.',human:'Human voice always',humanHint:'Only recorded woman or man clips. Your name is spoken only by the family recording or a verified natural voice; never a robotic or generic phone voice.',hint:'Tap a voice or say: “OKAPIZO, talk like a woman”.',example:'🎙️ OKAPIZO, talk like a woman',answer:(n,l)=>'Of course'+(n?', '+n:'')+'. Now I will talk with a '+l.toLowerCase()+' voice 💛'},
+ pt:{title:'Mudar a voz do OKAPIZO',listen:'▶ Ouvir exemplo',saved:'Voz guardada 💛',labels:{madre:'Mulher',padre:'Homem'},respTitle:'O OKAPIZO responde',respSpeaking:'A falar',respWritten:'Por escrito',respBoth:'Ambos',respHint:'Por escrito: a voz não soa, exceto SOS ou A minha voz quando tocas. A falar: responde com voz no chat. Ambos: voz e texto.',human:'Voz humana sempre',humanHint:'Só clips gravados de mulher ou homem. O teu nome só é dito pela gravação familiar ou por uma voz natural verificada; nunca uma voz robótica ou genérica do telemóvel.',hint:'Toca numa voz ou diz: «OKAPIZO, fala como mulher».',example:'🎙️ OKAPIZO, fala como mulher',answer:(n,l)=>'Claro'+(n?', '+n:'')+'. Agora falo contigo com voz de '+l.toLowerCase()+' 💛'},
+ fr:{title:'Changer la voix d’OKAPIZO',listen:'▶ Écouter l’exemple',saved:'Voix enregistrée 💛',labels:{madre:'Femme',padre:'Homme'},respTitle:'OKAPIZO répond',respSpeaking:'En parlant',respWritten:'Par écrit',respBoth:'Les deux',respHint:'Par écrit : aucune voix, sauf SOS ou Ma voix quand tu les touches. En parlant : réponse vocale dans le chat. Les deux : voix et texte.',human:'Voix humaine toujours',humanHint:'Uniquement les clips enregistrés femme ou homme. Ton prénom est dit seulement par l’enregistrement familial ou une voix naturelle vérifiée ; jamais une voix robotique ou générique du téléphone.',hint:'Touche une voix ou dis : « OKAPIZO, parle comme une femme ».',example:'🎙️ OKAPIZO, parle comme une femme',answer:(n,l)=>'Bien sûr'+(n?', '+n:'')+'. Maintenant je te parle avec une voix de '+l.toLowerCase()+' 💛'},
+ it:{title:'Cambia la voce di OKAPIZO',listen:'▶ Ascolta esempio',saved:'Voce salvata 💛',labels:{madre:'Donna',padre:'Uomo'},respTitle:'OKAPIZO risponde',respSpeaking:'Parlando',respWritten:'Per iscritto',respBoth:'Entrambi',respHint:'Per iscritto: nessuna voce, salvo SOS o La mia voce quando li tocchi. Parlando: risponde con la voce in chat. Entrambi: voce e testo.',human:'Voce umana sempre',humanHint:'Solo clip registrati di donna o uomo. Il tuo nome lo dice solo la registrazione familiare o una voce naturale verificata; mai una voce robotica o generica del telefono.',hint:'Tocca una voce o di’: «OKAPIZO, parla come una donna».',example:'🎙️ OKAPIZO, parla come una donna',answer:(n,l)=>'Certo'+(n?', '+n:'')+'. Ora ti parlo con voce da '+l.toLowerCase()+' 💛'}
 };
 function voicet(){ return VOICE_T[L()]||VOICE_T.es; }
 function humanVoiceAlways(){ try{ return S.settings.humanVoiceAlways!==false; }catch(e){ return true; } }
@@ -4457,8 +4456,8 @@ function setOkapizoVoice(v,opts){
   if(!OKAPIZO_VOICES.includes(v)) return okapizoVoice();
   S.settings.okapizoVoice=v;
   S.settings.greetVoice=v;
-  S.settings.voice=(v==='padre'||v==='nino')?'father':'mother';
-  if(v==='nina'||v==='nino') S.mivozVoice=v;
+  S.settings.voice=(v==='padre')?'father':'mother';
+  S.mivozVoice=v;
   save();
   preloadVoiceClips(v);
   try{ learnEvent('voices',v); }catch(e){}
@@ -4494,22 +4493,21 @@ function bindVoiceExample(root){root.querySelectorAll('[data-voice-example]').fo
 function parseVoiceCommand(raw){
   const txt=normTxt(raw).replace(/\b(okapizo|ocapizo|okapiso|okapizzo|okapi|capizo|capiso|ocapi|apizo|apiso|okapito|capito)\b/g,' ').replace(/\s+/g,' ').trim();
   if(!txt) return null;
-  const alias='(madre|mama|mother|mom|mum|mae|maman|mamma|padre|papa|father|dad|pai|nina|girl|menina|fille|bambina|nino|boy|menino|garcon|bambino)';
+  const alias='(madre|mama|mother|mom|mum|mae|maman|mamma|padre|papa|father|dad|pai|mujer|woman|mulher|femme|donna|hombre|man|homem|homme|uomo)';
   const patterns=[
     new RegExp('\\b(?:voz|voice|voix|voce)\\s+(?:(?:de|del|da|do|of|di|d)\\s+)?(?:la\\s+|el\\s+|a\\s+|o\\s+|the\\s+)?'+alias+'\\b'),
     new RegExp('\\b'+alias+'\\s+(?:voice|voz|voix|voce)\\b'),
     new RegExp('\\b(?:habla|hablame|hables|hable|talk|speak|fala|fales|parle|parles|parla|parli)\\s+(?:(?:como|like|comme|come)\\s+)?(?:una\\s+|un\\s+|a\\s+|an\\s+|uma\\s+|um\\s+|une\\s+)?'+alias+'\\b'),
     new RegExp('\\b(?:cambia|cambiar|change|muda|mudar|changer|pon|poner|set|use|usar|usa|utilise|utiliser)(?:\\s+(?:la|el|a|o|the|voz|voice|voix|voce|de|del|da|do|of|di|para|pour|per|to)){0,4}\\s+'+alias+'\\b'),
     new RegExp('\\b(?:que hable|deja que hable|let)\\s+(?:la\\s+|el\\s+|a\\s+|o\\s+|the\\s+)?'+alias+'\\b'),
-    /^(?:quiero|quero|veux|voglio|want)\s+(?:una\s+|un\s+|a\s+|an\s+|uma\s+|um\s+|une\s+)?(nina|girl|menina|fille|bambina|nino|boy|menino|garcon|bambino)$/,
     new RegExp('^'+alias+'$')
   ];
   let m=null;
   for(const re of patterns){ m=txt.match(re); if(m) break; }
   if(!m) return null;
   const a=m[1];
-  const voice=/^(nina|girl|menina|fille|bambina)$/.test(a)?'nina'
-    :/^(nino|boy|menino|garcon|bambino)$/.test(a)?'nino'
+  const voice=/^(mujer|woman|mulher|femme|donna)$/.test(a)?'madre'
+    :/^(hombre|man|homem|homme|uomo)$/.test(a)?'padre'
     :/^(padre|papa|father|dad|pai)$/.test(a)?'padre':'madre';
   let rest=txt.replace(m[0],' ').replace(/\s+/g,' ').trim();
   rest=rest.replace(/^(y|and|e|et)\s+/,'').replace(/\b(por favor|please|per favore|s il te plait|faz favor)\b/g,' ').replace(/\s+/g,' ').trim();
@@ -4520,8 +4518,6 @@ function parseVoiceCommand(raw){
 const VOICE_CLIP_COUNTS={
   madre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:40,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
   padre:{actividad:18,calma:6,comida:16,consejo:4,extra:6,frase:14,historia:4,mando:40,picto:34,receta:9,rutina:7,saludo:1,terapia:6},
-  nina:{mando:40,saludo:1},
-  nino:{mando:40,saludo:1}
 };
 /* Pictograma -> frase de Mi voz equivalente ya grabada en niña/niño. */
 const CHILD_PIC_TO_MANDO={0:34,1:33,2:6,3:7,4:15,5:14,6:16,7:8,10:9,11:3,12:13,14:19,15:36,16:20,17:21,18:5,19:2,21:30,22:31,23:32,24:18,25:0,26:1,27:23,28:22,29:4,30:10,31:11,32:35,33:12};
@@ -4719,7 +4715,7 @@ function speakClips(list){
 /* v233 guías grabadas con voz cálida humana (madre/padre; niña→madre
    y niño→padre en guías largas, como el resto de frases largas).
    Sin TTS robótico en Calma, SOS ni Mi voz cuando hay clip. */
-function guideVoice(){ const v=okapizoVoice(); return (v==='padre'||v==='nino')?'padre':'madre'; }
+function guideVoice(){ const v=okapizoVoice(); return (v==='padre')?'padre':'madre'; }
 function playGuideClip(src,onDone,onError){
   allowExplicitSpeech(180000); stopAudio();
   /* v238 emergencia: elemento fresco y directo, sin WebAudio ni
@@ -4820,11 +4816,11 @@ function bindAvatar(){
 
 /* ===== Mi voz: mando para niños que no saben hablar ===== */
 const MIVOZ_T={
- es:{name:'Mi voz',girl:'Niña',boy:'Niño',q:'¿Qué necesitas?',back:'Atrás',again:'Otra vez',exit:'Salir',favs:'Mis favoritos',cats:['Tengo','Quiero','Necesito','Me siento'],catEmo:['🍎','🙋','🆘','😊']},
- en:{name:'My voice',girl:'Girl',boy:'Boy',q:'What do you need?',back:'Back',again:'Again',exit:'Exit',favs:'My favorites',cats:['I have','I want','I need','I feel'],catEmo:['🍎','🙋','🆘','😊']},
- pt:{name:'A minha voz',girl:'Menina',boy:'Menino',q:'O que precisas?',back:'Voltar',again:'Outra vez',exit:'Sair',favs:'Os meus favoritos',cats:['Tenho','Quero','Preciso','Sinto-me'],catEmo:['🍎','🙋','🆘','😊']},
- fr:{name:'Ma voix',girl:'Fille',boy:'Garçon',q:'De quoi as-tu besoin ?',back:'Retour',again:'Encore',exit:'Sortir',favs:'Mes favoris',cats:['J’ai','Je veux','J’ai besoin','Je me sens'],catEmo:['🍎','🙋','🆘','😊']},
- it:{name:'La mia voce',girl:'Bambina',boy:'Bambino',q:'Di cosa hai bisogno?',back:'Indietro',again:'Ancora',exit:'Esci',favs:'I miei preferiti',cats:['Ho','Voglio','Ho bisogno','Mi sento'],catEmo:['🍎','🙋','🆘','😊']}
+ es:{name:'Mi voz',q:'¿Qué necesitas?',back:'Atrás',again:'Otra vez',exit:'Salir',favs:'Mis favoritos',cats:['Tengo','Quiero','Necesito','Me siento'],catEmo:['🍎','🙋','🆘','😊']},
+ en:{name:'My voice',q:'What do you need?',back:'Back',again:'Again',exit:'Exit',favs:'My favorites',cats:['I have','I want','I need','I feel'],catEmo:['🍎','🙋','🆘','😊']},
+ pt:{name:'A minha voz',q:'O que precisas?',back:'Voltar',again:'Outra vez',exit:'Sair',favs:'Os meus favoritos',cats:['Tenho','Quero','Preciso','Sinto-me'],catEmo:['🍎','🙋','🆘','😊']},
+ fr:{name:'Ma voix',q:'De quoi as-tu besoin ?',back:'Retour',again:'Encore',exit:'Sortir',favs:'Mes favoris',cats:['J’ai','Je veux','J’ai besoin','Je me sens'],catEmo:['🍎','🙋','🆘','😊']},
+ it:{name:'La mia voce',q:'Di cosa hai bisogno?',back:'Indietro',again:'Ancora',exit:'Esci',favs:'I miei preferiti',cats:['Ho','Voglio','Ho bisogno','Mi sento'],catEmo:['🍎','🙋','🆘','😊']}
 };
 function mvt(){ return MIVOZ_T[L()]||MIVOZ_T.es; }
 const MIVOZ_COLORS=['#e08a2e','#2e9e6b','#2f7fc4','#7a6fd0'];
@@ -6147,13 +6143,14 @@ function registerHTML(){
    dispositivo (IndexedDB, como las historias) y suena al entrar.
    Sin grabacion suena el saludo calido pregrabado de esa voz. */
 const GREET_T={
- es:{title:'💛 Saludo con tu nombre',sub:'Madre, padre, niña o niño graban el saludo diciendo tu nombre. Al entrar, OKAPIZO te saludará con esa voz, con cariño. Solo en este dispositivo.',script:n=>'«¡Hola, '+n+'! ¡Hola, familia bonita! ¿Qué quieres hacer hoy? Qué alegría verte. Estoy aquí contigo, con mucho cariño.»',sayThis:'Lee esto con calma y amor:',voices:{madre:'Mujer',padre:'Hombre',nina:'Niña',nino:'Niño'},record:'🎙️ Grabar saludo',stop:'⏹️ Parar',play:'▶️ Escuchar',del:'🗑️ Borrar',listenNow:'🔊 Escuchar saludo ahora',on:'Saludarme al entrar',has:'Grabado 💛 Esta voz dirá tu nombre.',none:'Aún sin grabar: OKAPIZO dirá tu nombre despacio, frase a frase. Graba tu voz y sonará la tuya.',recording:'Grabando… di el nombre con amor 💛',saved:'Saludo guardado 💛',deleted:'Saludo borrado',micError:'No se pudo usar el micrófono. Revisa el permiso y prueba otra vez.',stale:'El nombre cambió: graba de nuevo para que diga el nombre nuevo.'},
- en:{title:'💛 Greeting with your name',sub:'Mother, father, girl or boy record the greeting saying your name. When you open the app, OKAPIZO will greet you with that voice, with love. Only on this device.',script:n=>'“Hello, '+n+'! Hello, beautiful family! What would you like to do today? I am so happy to see you. I am here with you, with lots of love.”',sayThis:'Read this calmly, with love:',voices:{madre:'Woman',padre:'Man',nina:'Girl',nino:'Boy'},record:'🎙️ Record greeting',stop:'⏹️ Stop',play:'▶️ Listen',del:'🗑️ Delete',listenNow:'🔊 Hear greeting now',on:'Greet me when I open the app',has:'Recorded 💛 This voice will say your name.',none:'Not recorded yet: the warm greeting of this voice will play.',recording:'Recording… say the name with love 💛',saved:'Greeting saved 💛',deleted:'Greeting deleted',micError:'The microphone could not be used. Check permission and try again.',stale:'The name changed: record again so it says the new name.'},
- pt:{title:'💛 Saudação com o teu nome',sub:'Mãe, pai, menina ou menino gravam a saudação a dizer o teu nome. Ao entrar, o OKAPIZO saúda-te com essa voz, com carinho. Só neste dispositivo.',script:n=>'«Olá, '+n+'! Olá, família bonita! O que queres fazer hoje? Que alegria ver-te. Estou aqui contigo, com muito carinho.»',sayThis:'Lê isto com calma e amor:',voices:{madre:'Mulher',padre:'Homem',nina:'Menina',nino:'Menino'},record:'🎙️ Gravar saudação',stop:'⏹️ Parar',play:'▶️ Ouvir',del:'🗑️ Apagar',listenNow:'🔊 Ouvir saudação agora',on:'Saudar-me ao entrar',has:'Gravado 💛 Esta voz dirá o teu nome.',none:'Ainda sem gravar: tocará a saudação calorosa desta voz.',recording:'A gravar… diz o nome com amor 💛',saved:'Saudação guardada 💛',deleted:'Saudação apagada',micError:'Não foi possível usar o microfone. Verifica a permissão e tenta outra vez.',stale:'O nome mudou: grava de novo para dizer o nome novo.'},
- fr:{title:'💛 Salut avec ton prénom',sub:'Maman, papa, fille ou garçon enregistrent le salut en disant ton prénom. À l’ouverture, OKAPIZO te saluera avec cette voix, avec tendresse. Seulement sur cet appareil.',script:n=>'« Bonjour, '+n+' ! Bonjour, belle famille ! Que veux-tu faire aujourd’hui ? Je suis si heureux de te voir. Je suis là avec toi, avec beaucoup d’amour. »',sayThis:'Lis ceci au calme, avec amour :',voices:{madre:'Femme',padre:'Homme',nina:'Fille',nino:'Garçon'},record:'🎙️ Enregistrer le salut',stop:'⏹️ Arrêter',play:'▶️ Écouter',del:'🗑️ Effacer',listenNow:'🔊 Écouter le salut',on:'Me saluer à l’ouverture',has:'Enregistré 💛 Cette voix dira ton prénom.',none:'Pas encore enregistré : le salut chaleureux de cette voix jouera.',recording:'Enregistrement… dis le prénom avec amour 💛',saved:'Salut enregistré 💛',deleted:'Salut effacé',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation et réessaie.',stale:'Le prénom a changé : enregistre à nouveau.'},
- it:{title:'💛 Saluto con il tuo nome',sub:'Mamma, papà, bambina o bambino registrano il saluto dicendo il tuo nome. All’apertura, OKAPIZO ti saluterà con quella voce, con affetto. Solo su questo dispositivo.',script:n=>'«Ciao, '+n+'! Ciao, bella famiglia! Cosa vuoi fare oggi? Che gioia vederti. Sono qui con te, con tanto affetto.»',sayThis:'Leggi questo con calma e amore:',voices:{madre:'Donna',padre:'Uomo',nina:'Bambina',nino:'Bambino'},record:'🎙️ Registra il saluto',stop:'⏹️ Ferma',play:'▶️ Ascolta',del:'🗑️ Cancella',listenNow:'🔊 Ascolta il saluto ora',on:'Salutami all’apertura',has:'Registrato 💛 Questa voce dirà il tuo nome.',none:'Non ancora registrato: suonerà il saluto caloroso di questa voce.',recording:'Registrazione… di’ il nome con amore 💛',saved:'Saluto salvato 💛',deleted:'Saluto cancellato',micError:'Non è stato possibile usare il microfono. Controlla il permesso e riprova.',stale:'Il nome è cambiato: registra di nuovo.'}};
+ es:{title:'💛 Saludo con tu nombre',sub:'Mujer u hombre graban el saludo diciendo tu nombre. Al entrar, OKAPIZO te saludará con esa voz, con cariño. Solo en este dispositivo.',script:n=>'«¡Hola, '+n+'! ¡Hola, familia bonita! ¿Qué quieres hacer hoy? Qué alegría verte. Estoy aquí contigo, con mucho cariño.»',sayThis:'Lee esto con calma y amor:',voices:{madre:'Mujer',padre:'Hombre'},record:'🎙️ Grabar saludo',stop:'⏹️ Parar',play:'▶️ Escuchar',del:'🗑️ Borrar',listenNow:'🔊 Escuchar saludo ahora',on:'Saludarme al entrar',has:'Grabado 💛 Esta voz dirá tu nombre.',none:'Aún sin grabar: OKAPIZO dirá tu nombre despacio, frase a frase. Graba tu voz y sonará la tuya.',recording:'Grabando… di el nombre con amor 💛',saved:'Saludo guardado 💛',deleted:'Saludo borrado',micError:'No se pudo usar el micrófono. Revisa el permiso y prueba otra vez.',stale:'El nombre cambió: graba de nuevo para que diga el nombre nuevo.'},
+ en:{title:'💛 Greeting with your name',sub:'Woman or man records the greeting saying your name. When you open the app, OKAPIZO will greet you with that voice, with love. Only on this device.',script:n=>'“Hello, '+n+'! Hello, beautiful family! What would you like to do today? I am so happy to see you. I am here with you, with lots of love.”',sayThis:'Read this calmly, with love:',voices:{madre:'Woman',padre:'Man'},record:'🎙️ Record greeting',stop:'⏹️ Stop',play:'▶️ Listen',del:'🗑️ Delete',listenNow:'🔊 Hear greeting now',on:'Greet me when I open the app',has:'Recorded 💛 This voice will say your name.',none:'Not recorded yet: the warm greeting of this voice will play.',recording:'Recording… say the name with love 💛',saved:'Greeting saved 💛',deleted:'Greeting deleted',micError:'The microphone could not be used. Check permission and try again.',stale:'The name changed: record again so it says the new name.'},
+ pt:{title:'💛 Saudação com o teu nome',sub:'Mulher ou homem grava a saudação a dizer o teu nome. Ao entrar, o OKAPIZO saúda-te com essa voz, com carinho. Só neste dispositivo.',script:n=>'«Olá, '+n+'! Olá, família bonita! O que queres fazer hoje? Que alegria ver-te. Estou aqui contigo, com muito carinho.»',sayThis:'Lê isto com calma e amor:',voices:{madre:'Mulher',padre:'Homem'},record:'🎙️ Gravar saudação',stop:'⏹️ Parar',play:'▶️ Ouvir',del:'🗑️ Apagar',listenNow:'🔊 Ouvir saudação agora',on:'Saudar-me ao entrar',has:'Gravado 💛 Esta voz dirá o teu nome.',none:'Ainda sem gravar: tocará a saudação calorosa desta voz.',recording:'A gravar… diz o nome com amor 💛',saved:'Saudação guardada 💛',deleted:'Saudação apagada',micError:'Não foi possível usar o microfone. Verifica a permissão e tenta outra vez.',stale:'O nome mudou: grava de novo para dizer o nome novo.'},
+ fr:{title:'💛 Salut avec ton prénom',sub:'Femme ou homme enregistre le salut en disant ton prénom. À l’ouverture, OKAPIZO te saluera avec cette voix, avec tendresse. Seulement sur cet appareil.',script:n=>'« Bonjour, '+n+' ! Bonjour, belle famille ! Que veux-tu faire aujourd’hui ? Je suis si heureux de te voir. Je suis là avec toi, avec beaucoup d’amour. »',sayThis:'Lis ceci au calme, avec amour :',voices:{madre:'Femme',padre:'Homme'},record:'🎙️ Enregistrer le salut',stop:'⏹️ Arrêter',play:'▶️ Écouter',del:'🗑️ Effacer',listenNow:'🔊 Écouter le salut',on:'Me saluer à l’ouverture',has:'Enregistré 💛 Cette voix dira ton prénom.',none:'Pas encore enregistré : le salut chaleureux de cette voix jouera.',recording:'Enregistrement… dis le prénom avec amour 💛',saved:'Salut enregistré 💛',deleted:'Salut effacé',micError:'Le microphone n’a pas pu être utilisé. Vérifie l’autorisation et réessaie.',stale:'Le prénom a changé : enregistre à nouveau.'},
+ it:{title:'💛 Saluto con il tuo nome',sub:'Donna o uomo registra il saluto dicendo il tuo nome. All’apertura, OKAPIZO ti saluterà con quella voce, con affetto. Solo su questo dispositivo.',script:n=>'«Ciao, '+n+'! Ciao, bella famiglia! Cosa vuoi fare oggi? Che gioia vederti. Sono qui con te, con tanto affetto.»',sayThis:'Leggi questo con calma e amore:',voices:{madre:'Donna',padre:'Uomo'},record:'🎙️ Registra il saluto',stop:'⏹️ Ferma',play:'▶️ Ascolta',del:'🗑️ Cancella',listenNow:'🔊 Ascolta il saluto ora',on:'Salutami all’apertura',has:'Registrato 💛 Questa voce dirà il tuo nome.',none:'Non ancora registrato: suonerà il saluto caloroso di questa voce.',recording:'Registrazione… di’ il nome con amore 💛',saved:'Saluto salvato 💛',deleted:'Saluto cancellato',micError:'Non è stato possibile usare il microfono. Controlla il permesso e riprova.',stale:'Il nome è cambiato: registra di nuovo.'}};
 function grt(){ return GREET_T[L()]||GREET_T.es; }
-const GREET_VOICES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp'],['nina','nina-okapizo.webp'],['nino','nino-okapizo.webp']];
+const GREET_VOICES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp']]; /* v281 saludo solo Mujer/Hombre */
+const FAMILY_ROLES=[['madre','madre-okapizo.webp'],['padre','padre-okapizo.webp'],['nina','nina-okapizo.webp'],['nino','nino-okapizo.webp']]; /* avatares familiares, no voces */
 let greetHas={}, greetRecState=null, greetOpen=false;
 function greetVoice(){ return okapizoVoice(); }
 function greetKey(v){ return currentUser+':saludo:'+v; }
@@ -6228,7 +6225,7 @@ function pickWarmVoice(v){
     if(!vs.length) return null;
     const female=/sabina|helena|paulina|m[oó]nica|lucia|lucía|elena|laura|maria|maría|zira|samantha|joana|alice|elsa|female|mujer|femminile|feminina/i;
     const male=/pablo|jorge|diego|carlos|david|joaquim|thomas|luca|male|hombre|masculina|maschile/i;
-    const wantMale=(v==='padre'||v==='nino');
+    const wantMale=(v==='padre');
     /* Voz natural VERIFICADA: solo si el propio nombre la declara
        natural/neural/premium/enhanced/wavenet/studio. Una voz generica
        tipo "Google espanol" o "Microsoft Sabina" a secas NO pasa con
@@ -6262,7 +6259,7 @@ function pickWarmVoice(v){
    que suenen seguidas con su pausa natural y avisa al terminar. Si la
    voz no arranca, avisa del fallo para que suene el clip grabado. */
 function speakWarmText(text, v, onDone, onFail, rate){
-  if(v==='nina'||v==='nino') return false; /* v250 nino/nina solo clip grabado, nunca adulto robotico */
+  
   if(!speechAllowed()) return false;
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return false;
   primeWarmVoices();
@@ -6299,7 +6296,7 @@ function speakWarmText(text, v, onDone, onFail, rate){
       try{ u.voice=voice; }catch(e){}
       /* Ritmo humano y tranquilo, sin forzar el tono: menos maquina. */
       u.rate=rate||0.92;
-      u.pitch=(v==='madre'||v==='nina')?1.03:0.98; u.volume=1;
+      u.pitch=(v==='madre')?1.03:0.98; u.volume=1;
       u.onstart=()=>{ started=true; if(av)av.classList.add('talking'); };
       /* Error en cualquier frase sin haber empezado = fallo ya, para
          que suene el clip grabado y no haya silencio. */
@@ -6449,7 +6446,7 @@ const AVATAR_STYLES=['photo','illustrated','corporate'];
 let customAvatarURLs={}, customAvatarHas={};
 let avatarOpen=false, avatarRole='madre', avatarStyle='illustrated';
 let avatarDraft=null, avatarAdjust={zoom:1,x:0,y:0}, avatarDirty=false, avatarLoadToken=0;
-function avatarDefault(role){ const x=GREET_VOICES.find(v=>v[0]===role); return x?x[1]:'okapizo-avatar-cara.webp'; }
+function avatarDefault(role){ const x=FAMILY_ROLES.find(v=>v[0]===role); return x?x[1]:'okapizo-avatar-cara.webp'; }
 function avatarSrc(role){ return customAvatarURLs[role]||avatarDefault(role); }
 function avatarImgHTML(role,cls){
   return '<img'+(cls?' class="'+esc(cls)+'"':'')+' src="'+esc(avatarSrc(role))+'" alt="" aria-hidden="true" loading="lazy" data-avatar-role="'+esc(role)+'">';
@@ -6460,19 +6457,19 @@ function clearCustomAvatarURLs(){
   customAvatarURLs={}; customAvatarHas={}; avatarDraft=null; avatarDirty=false;
 }
 async function refreshCustomAvatars(renderAfter){
-  const before=GREET_VOICES.map(x=>customAvatarHas[x[0]]?'1':'0').join('');
+  const before=FAMILY_ROLES.map(x=>customAvatarHas[x[0]]?'1':'0').join('');
   const nextURLs={}, nextHas={};
   try{
-    for(const x of GREET_VOICES){
+    for(const x of FAMILY_ROLES){
       const blob=await recOp('get',avatarKey(x[0]));
       if(blob && blob.size){ nextURLs[x[0]]=URL.createObjectURL(blob); nextHas[x[0]]=true; }
       else nextHas[x[0]]=false;
     }
-  }catch(e){ GREET_VOICES.forEach(x=>{ nextHas[x[0]]=false; }); }
+  }catch(e){ FAMILY_ROLES.forEach(x=>{ nextHas[x[0]]=false; }); }
   Object.values(customAvatarURLs).forEach(u=>{ try{URL.revokeObjectURL(u);}catch(e){} });
   customAvatarURLs=nextURLs; customAvatarHas=nextHas;
   S.settings.customAvatars=Object.assign({},nextHas); save();
-  const after=GREET_VOICES.map(x=>nextHas[x[0]]?'1':'0').join('');
+  const after=FAMILY_ROLES.map(x=>nextHas[x[0]]?'1':'0').join('');
   if(renderAfter && before!==after) render();
   return nextHas;
 }
@@ -6533,11 +6530,11 @@ function drawAvatarCanvas(canvas,source,w,h,adjust,style){
   return true;
 }
 function familyAvatarsHTML(){
-  const q=avt(), voices=grt().voices;
-  return '<details class="avatars" id="avatarBox"'+(avatarOpen?' open':'')+'><summary><span class="famfaces" aria-hidden="true">'+GREET_VOICES.map(x=>avatarImgHTML(x[0],'')).join('')+'</span><span class="famtitle">'+esc(q.title)+'</span><span class="famchev" aria-hidden="true">›</span></summary>'
+  const q=avt(), voices=Object.assign({},grt().voices,{nina:{es:'Niña',en:'Girl',pt:'Menina',fr:'Fille',it:'Bambina'}[L()],nino:{es:'Niño',en:'Boy',pt:'Menino',fr:'Garçon',it:'Bambino'}[L()]});
+  return '<details class="avatars" id="avatarBox"'+(avatarOpen?' open':'')+'><summary><span class="famfaces" aria-hidden="true">'+FAMILY_ROLES.map(x=>avatarImgHTML(x[0],'')).join('')+'</span><span class="famtitle">'+esc(q.title)+'</span><span class="famchev" aria-hidden="true">›</span></summary>'
     + '<p>'+esc(q.sub)+'</p>'
     + '<div class="avatarroles" role="radiogroup" aria-label="'+esc(q.title)+'">'
-    + GREET_VOICES.map(x=>'<button type="button" class="avatarrole'+(avatarRole===x[0]?' on':'')+'" data-avatar-role-btn="'+x[0]+'" role="radio" aria-checked="'+(avatarRole===x[0])+'">'
+    + FAMILY_ROLES.map(x=>'<button type="button" class="avatarrole'+(avatarRole===x[0]?' on':'')+'" data-avatar-role-btn="'+x[0]+'" role="radio" aria-checked="'+(avatarRole===x[0])+'">'
       + (avatarRole===x[0]?'<span class="acheck" aria-hidden="true">✓</span>':'')
       + avatarImgHTML(x[0],'')+esc(voices[x[0]])
       + '<small data-avatar-state="'+x[0]+'">'+esc(customAvatarHas[x[0]]?q.own:q.original)+'</small></button>').join('')
@@ -6614,7 +6611,7 @@ function bindAvatars(main){
       const old=x.querySelector('.acheck'); if(old)old.remove();
       if(on){ const c=document.createElement('span'); c.className='acheck'; c.setAttribute('aria-hidden','true'); c.textContent='✓'; x.prepend(c); }
     });
-    const canvas=document.getElementById('avatarPreview'); if(canvas)canvas.setAttribute('aria-label',grt().voices[avatarRole]);
+    const canvas=document.getElementById('avatarPreview'); if(canvas)canvas.setAttribute('aria-label',({madre:grt().voices.madre,padre:grt().voices.padre,nina:'Niña',nino:'Niño'})[avatarRole]||'');
     setAvatarStatus(avt().hint); loadCurrentAvatarDraft();
   }));
   main.querySelectorAll('[data-avatar-style]').forEach(b=>b.addEventListener('click',()=>{
@@ -9025,10 +9022,10 @@ const GUIDE_T={
   who:'Me creó Maikel Duran, fundador de OKAPIZO, junto a su familia, que vive el TEA. Nací para que nadie se quede sin ser escuchado 💛',
   can:'Puedo ayudarte con mucho, paso a paso 💛: pictogramas que hablan y Mi voz, SOS y Calma, rutinas y recordatorios por edad, recetas según textura, clima, hora, cuentas, búsquedas en internet, traducir, temporizador, juegos y aprender jugando. También te escucho si estás triste, cansado o quieres desahogarte. Pregúntame lo que necesites o toca una opción.',
   use:'Usarme es fácil 💛 Abajo tienes Inicio, Hablar, Calma, Rutinas, Aprender y Padres. Tócame en el centro para hablar conmigo, o escribe aquí tu pregunta. En Hablar, los pictogramas dicen la frase en voz alta. En Rutinas elige Niños, Jóvenes o Adultos. Si algo te agobia, SOS y Calma siempre están cerca. ¿Qué quieres probar primero?',
-  settings:'En Ajustes puedes cambiar: la voz de OKAPIZO (madre, padre, niña o niño) y si responde hablando, por escrito o ambos; el idioma (5 idiomas); letra grande y contraste; tu perfil y avatares; y borrar tus datos. Di «cambiar la voz» o «cambiar idioma» y te guío, o entra en Padres → Datos y configuración ⚙️',
-  voice:'Para cambiar mi voz di «habla como niña», «pon voz de padre»… o en el chat toca Opciones → Voz. También puedes activar o desactivar mi audio con el altavoz de arriba 🔊 Si no me oyes, sube el volumen multimedia y toca de nuevo.',
+  settings:'En Ajustes puedes cambiar: la voz de OKAPIZO (mujer u hombre) y si responde hablando, por escrito o ambos; el idioma (5 idiomas); letra grande y contraste; tu perfil y avatares; y borrar tus datos. Di «cambiar la voz» o «cambiar idioma» y te guío, o entra en Padres → Datos y configuración ⚙️',
+  voice:'Para cambiar mi voz di «habla como mujer», «pon voz de hombre»… o en el chat toca Opciones → Voz. También puedes activar o desactivar mi audio con el altavoz de arriba 🔊 Si no me oyes, sube el volumen multimedia y toca de nuevo.',
   lang:'Hablo 5 idiomas: español, inglés, portugués, francés e italiano 🌍 Cámbialo en Padres → Idioma y letra, o abre https://okapizo.com/app/?lang=en (en, pt, fr, it).',
-  sound:'Si no se oye mi voz 🔊: 1) sube el volumen multimedia, 2) mira que el altavoz del chat esté activado, 3) cierra y abre la app para actualizarla. Las voces de niña y niño suenan suaves a propósito. Si sigue igual, cuéntamelo en Padres → Tu opinión y lo solucionamos.',
+  sound:'Si no se oye mi voz 🔊: 1) sube el volumen multimedia, 2) mira que el altavoz del chat esté activado, 3) cierra y abre la app para actualizarla. Si sigue igual, cuéntamelo en Padres → Tu opinión y lo solucionamos.',
   mic:'Si el micrófono no escucha 🎙️: toca el micrófono dentro de la caja de escribir y permite el micrófono cuando el móvil lo pida. Hablo mejor con la app abierta y un poco de silencio. También puedes escribirme: te entiendo igual 💛',
   login:'Para entrar puedes crear sesión con clave o patrón, o con Google. Cerrar sesión no borra tus datos: vuelves a entrar y todo sigue en tu móvil 🔐',
   install:'Puedes instalarme gratis 📱: abre https://okapizo.com/app/ en Chrome, toca ⋮ → «Añadir a pantalla de inicio» o «Instalar app». Funciono en todo el mundo y también sin internet en lo esencial. Aún no estoy en Play Store: el enlace es la vía oficial.',
@@ -9053,7 +9050,7 @@ const GUIDE_T={
   can:'I can help with a lot, step by step 💛: talking pictures and My voice, SOS and Calm, routines and reminders by age, recipes by texture, weather, time, maths, internet searches, translation, timer, games and learning by playing. I also listen if you feel sad or tired. Ask me anything or tap an option.',
   use:'Using me is easy 💛 Below you have Home, Talk, Calm, Routines, Learn and Parents. Tap me in the centre to talk, or write your question here. In Routines choose Children, Young people or Adults. SOS and Calm are always near.',
   settings:'In Settings you can change my voice and reply mode, language (5 languages), large text and contrast, your profile and avatars, and delete your data. Say “change the voice” and I guide you ⚙️',
-  voice:'To change my voice say “talk like a girl” or tap Options → Voice in chat. The speaker icon turns my audio on or off 🔊',
+  voice:'To change my voice say “talk like a woman” or tap Options → Voice in chat. The speaker icon turns my audio on or off 🔊',
   lang:'I speak 5 languages 🌍 Change it in Parents → Language, or open https://okapizo.com/app/?lang=es',
   sound:'If you cannot hear my voice 🔊: raise the media volume, check the chat speaker is on, and reopen the app to update it.',
   mic:'If the microphone does not listen 🎙️: tap the microphone in the writing box and allow microphone permission. You can also write to me 💛',
@@ -9078,7 +9075,7 @@ const GUIDE_T={
   okapi:'O okapi é um animal real e especial da selva do Congo, com pernas às riscas, tímido e único 💛',who:'Fui criado por Maikel Duran, fundador do OKAPIZO, com a sua família 💛',
   can:'Posso ajudar em muito 💛: pictogramas que falam, SOS e Calma, rotinas, receitas, clima, contas, pesquisas, tradução, jogos e escuta com carinho.',
   use:'Em baixo tens Início, Falar, Calma, Rotinas, Aprender e Pais 💛 Toca em mim no centro para falar comigo.',
-  settings:'Nas Definições mudas voz, idioma, letra grande, perfil e apagas dados ⚙️',voice:'Diz «fala como menina» ou toca Opções → Voz 🔊',lang:'Falo 5 idiomas 🌍',
+  settings:'Nas Definições mudas voz, idioma, letra grande, perfil e apagas dados ⚙️',voice:'Diz «fala como mulher» ou toca Opções → Voz 🔊',lang:'Falo 5 idiomas 🌍',
   sound:'Se não ouves a minha voz 🔊 sobe o volume e reabre a app.',mic:'Toca no microfone e permite o acesso 🎙️ Também podes escrever.',
   login:'Entra com código, padrão ou Google 🔐',install:'Instala grátis em https://okapizo.com/app/ 📱',share:'Partilha https://okapizo.com/app/ 💛',
   contacts:'Toca no botão de contactos no topo do chat 📇',deleteChat:'Toca no caixote do lixo no topo do chat 🗑️',privacy:'Os teus dados ficam só no teu telemóvel 🔐',
@@ -9130,17 +9127,17 @@ const CORE_T={
   tea:'El TEA es el trastorno del espectro autista: una forma diferente de sentir, comunicarse y relacionarse con el mundo. Cada persona autista es única, y diferente no es menos: diferente es único 💛',
   sos:'SOS es el botón de ayuda urgente de OKAPIZO: sirve para pedir ayuda paso a paso cuando hay una crisis o mucho agobio. No lo he activado; solo te lo explico. Si lo necesitas, tócalo tú en Inicio 💛',
   calma:'Calma es el rincón tranquilo de OKAPIZO: respiración, sonidos suaves y pasos cortos para bajar el ruido de dentro y de fuera. No lo he abierto; solo te lo explico 💛',
-  mivoz:'Mi voz es tu voz en OKAPIZO: pictogramas grandes que hablan al tocarlos, con voz de mujer, hombre, niña o niño, para decir lo que necesitas sin escribir 💛'},
+  mivoz:'Mi voz es tu voz en OKAPIZO: pictogramas grandes que hablan al tocarlos, con voz de mujer u hombre, para decir lo que necesitas sin escribir 💛'},
  en:{name:'My name is OKAPIZO 🦸 I am your okapi guardian and your friend. I am here with you: tell me, how are you or what do you need?',
   tea:'ASD is autism spectrum disorder: a different way of sensing, communicating and relating to the world. Every autistic person is unique, and different is not less: different is unique 💛',
   sos:'SOS is the urgent-help button in OKAPIZO: step-by-step help when there is a crisis or too much overwhelm. I have not activated it; I am only explaining it. If you need it, tap it on Home 💛',
   calma:'Calm is the quiet corner of OKAPIZO: breathing, soft sounds and short steps to lower the noise inside and outside. I have not opened it; I am only explaining it 💛',
-  mivoz:'My voice is your voice in OKAPIZO: big pictures that speak when you tap them, in a woman, man, girl or boy voice, so you can say what you need without writing 💛'},
+  mivoz:'My voice is your voice in OKAPIZO: big pictures that speak when you tap them, in a woman or man voice, so you can say what you need without writing 💛'},
  pt:{name:'Chamo-me OKAPIZO 🦸 Sou o teu okapi guardião e o teu amigo. Estou aqui contigo: conta-me, como estás ou o que precisas?',
   tea:'O TEA é a perturbação do espetro do autismo: uma forma diferente de sentir, comunicar e relacionar-se com o mundo. Cada pessoa autista é única, e diferente não é menos: diferente é único 💛',
   sos:'SOS é o botão de ajuda urgente do OKAPIZO: ajuda passo a passo numa crise ou quando há demasiado. Não o ativei; só estou a explicar. Se precisares, toca nele no Início 💛',
   calma:'Calma é o cantinho tranquilo do OKAPIZO: respiração, sons suaves e passos curtos para baixar o ruído de dentro e de fora. Não o abri; só estou a explicar 💛',
-  mivoz:'A minha voz é a tua voz no OKAPIZO: pictogramas grandes que falam ao tocar, com voz de mulher, homem, menina ou menino, para dizeres o que precisas sem escrever 💛'},
+  mivoz:'A minha voz é a tua voz no OKAPIZO: pictogramas grandes que falam ao tocar, com voz de mulher ou homem, para dizeres o que precisas sem escrever 💛'},
  fr:{name:'Je m’appelle OKAPIZO 🦸 Je suis ton okapi gardien et ton ami. Je suis là avec toi : dis-moi, comment vas-tu ou de quoi as-tu besoin ?',
   tea:'Le TSA est le trouble du spectre de l’autisme : une façon différente de ressentir, de communiquer et d’être au monde. Chaque personne autiste est unique, et différent n’est pas moins : différent est unique 💛',
   sos:'SOS est le bouton d’aide urgente d’OKAPIZO : une aide pas à pas en cas de crise ou de trop-plein. Je ne l’ai pas activé ; je te l’explique seulement. Si tu en as besoin, touche-le sur l’Accueil 💛',
@@ -9150,7 +9147,7 @@ const CORE_T={
   tea:'Il TEA è il disturbo dello spettro autistico: un modo diverso di sentire, comunicare e stare nel mondo. Ogni persona autistica è unica, e diverso non è meno: diverso è unico 💛',
   sos:'SOS è il pulsante di aiuto urgente di OKAPIZO: aiuto passo dopo passo in una crisi o quando è troppo. Non l’ho attivato; te lo spiego soltanto. Se ti serve, toccalo in Home 💛',
   calma:'Calma è l’angolo tranquillo di OKAPIZO: respirazione, suoni morbidi e passi brevi per abbassare il rumore dentro e fuori. Non l’ho aperto; te lo spiego soltanto 💛',
-  mivoz:'La mia voce è la tua voce in OKAPIZO: grandi pittogrammi che parlano al tocco, con voce di donna, uomo, bambina o bambino, per dire ciò che ti serve senza scrivere 💛'}
+  mivoz:'La mia voce è la tua voce in OKAPIZO: grandi pittogrammi che parlano al tocco, con voce di donna o uomo, per dire ciò che ti serve senza scrivere 💛'}
 };
 function coreAnswerCommand(raw){
   const txt=normTxt(raw).replace(/\s+/g,' ').trim(); if(!txt)return false;
@@ -9726,7 +9723,7 @@ function friendSpeakToggle(btn,txt){
   /* Dice ESA respuesta exacta, voz calida elegida (nina->mujer,
      nino->hombre en frase larga) o voz natural verificada; si no
      hay, aviso honesto y queda escrita. Nunca otra frase. */
-  const v=okapizoVoice(), adult=(v==='nina')?'madre':((v==='nino')?'padre':v);
+  const v=okapizoVoice(), adult=v;
   const fail=()=>{ reset(); try{toast({es:'💛 Esta respuesta aún no tiene voz grabada; te la dejo escrita aquí.',en:'💛 This answer has no recorded voice yet; it stays written here.',pt:'💛 Esta resposta ainda não tem voz gravada; fica escrita aqui.',fr:'💛 Cette réponse n’a pas encore de voix enregistrée ; elle reste écrite ici.',it:'💛 Questa risposta non ha ancora una voce registrata; resta scritta qui.'}[L()]||'💛');}catch(e){} };
   try{
     if(!speakWarmText(txt,adult,reset,fail))fail();
