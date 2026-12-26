@@ -1,0 +1,43 @@
+name: v288 audios
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraer MP3 y borrar ZIP temporales
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          total = 0
+          for lang in ('es', 'en'):
+              zpath = Path(f'app/audio/audio-{lang}-v288.zip')
+              count = 0
+              with zipfile.ZipFile(zpath) as z:
+                  for info in z.infolist():
+                      if info.is_dir() or not info.filename.lower().endswith('.mp3'):
+                          continue
+                      parts = Path(info.filename).parts
+                      while parts and parts[0] in ('audio', lang, '.'):
+                          parts = parts[1:]
+                      dest = Path('app/audio') / lang / Path(*parts)
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      dest.write_bytes(z.read(info))
+                      count += 1
+              print(lang, count)
+              total += count
+              zpath.unlink()
+          print('total', total)
+          assert total == 328, total
+          PY
+      - name: Commit v288 audios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app/audio
+          git commit -m "v288 audios"
+          git push
