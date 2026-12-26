@@ -11,7 +11,7 @@ jobs:
       - name: Duplicar iconos y logo v290
         run: |
           mkdir -p app/icons-v290
-          cp app/icons/icon-180.png app/icons/icon-192.png app/icons/icon-512.png app/icons/maskable-512.png app/icons-v290/
+          cp app/icons/*.png app/icons-v290/
           for n in madre-okapizo.webp padre-okapizo.webp nina-okapizo.webp nino-okapizo.webp okapi-familia.webp okapizo-avatar-oficial.webp; do cp app/okapizo-logo-saludando-v290.webp "app/$n"; done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
