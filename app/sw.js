@@ -4,11 +4,11 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v302';
+const CACHE = 'okapizo-app-v303';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=302', './icons-v302/icon-192.png', './icons-v302/icon-512.png', './icons-v302/icon-maskable-512.png', './icons-v302/apple-touch-icon.png', './icons-v302/notification-192.png', './icons-v302/badge-96.png',
-  './okapizo-logo-saludando-v302.webp', './supabase.js?v=297',
+  './', './index.html', './manifest.webmanifest?v=302', './icons-v303/icon-192.png', './icons-v303/icon-512.png', './icons-v303/icon-maskable-512.png', './icons-v303/apple-touch-icon.png', './icons-v303/notification-192.png', './icons-v303/badge-96.png',
+  './okapizo-logo-saludando-v303.webp', './supabase.js?v=297',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
   './privacidad-app.html', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
@@ -41,11 +41,11 @@ function packAssets(lang) {
     for (const cat of Object.keys(cats)) for (let i=1;i<=cats[cat];i++) list.push('./audio/'+lang+'/'+who+'-'+cat+'-'+String(i).padStart(2,'0')+'.mp3');
     for (const x of singles.concat(cole)) list.push('./audio/'+lang+'/'+who+'-'+x+'.mp3');
   }
-  return [...new Set(list)]; /* v302: 468 por idioma, paquete offline completo */
+  return [...new Set(list)]; /* v303: 468 por idioma, paquete offline completo */
 }
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting(); /* v302: actualización inmediata, cero segunda pantalla con logo anterior */
+  self.skipWaiting(); /* v303: actualización inmediata, cero segunda pantalla con logo anterior */
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
@@ -254,13 +254,13 @@ self.addEventListener('push', (event) => {
     try { data = { body: event.data ? event.data.text() : '' }; } catch (e2) {}
   }
   const kind = data.kind || 'message';
-  if (kind==='call'||kind==='videocall') return; /* v302 solo mensajería */ /* v273 timbre caducado no suena */
+  if (kind==='call'||kind==='videocall') return; /* v303 solo mensajería */ /* v273 timbre caducado no suena */
   const isCall = kind === 'call' || kind === 'videocall';
   const title = data.title || 'OKAPIZO Conecta';
   const opts = {
     body: data.body || '',
-    icon: 'icons-v302/notification-192.png',
-    badge: 'icons-v302/badge-96.png',
+    icon: 'icons-v303/notification-192.png',
+    badge: 'icons-v303/badge-96.png',
     tag: data.tag || (isCall && data.callId ? 'okapizo-call-' + data.callId : 'okapizo-conecta'),
     renotify: true,
     silent: false,
