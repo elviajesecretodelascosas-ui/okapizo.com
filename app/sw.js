@@ -4,14 +4,13 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v288';
+const CACHE = 'okapizo-app-v289';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=288', './icons/icon-192.png?v=288', './icons/icon-512.png?v=288', './icons/icon-maskable-512.png?v=288', './icons/apple-touch-icon.png?v=288',
-  './okapizo-avatar-oficial.webp?v=288',
+  './', './index.html', './manifest.webmanifest?v=289', './icons/icon-192.png?v=289', './icons/icon-512.png?v=289', './icons/icon-maskable-512.png?v=289', './icons/apple-touch-icon.png?v=289',
+  './okapizo-avatar-oficial.webp?v=289', './supabase.js?v=289',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
-  './madre-okapizo.webp', './padre-okapizo.webp',
   './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
 for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
@@ -32,7 +31,7 @@ for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
 /* Todas las voces de un idioma. */
 function packAssets(lang) {
   const list = [];
-  const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 30, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 }; /* v287: mando 31-40 no existen en repo (salvo 34 ES, abajo) */
+  const cats = { actividad: 18, calma: 6, comida: 16, consejo: 4, extra: 6, frase: 14, historia: 4, mando: 40, picto: 34, receta: 9, rutina: 7, saludo: 1, terapia: 6 }; /* v287: mando 31-40 no existen en repo (salvo 34 ES, abajo) */
   for (const who of ['madre', 'padre']) {
     for (const cat of Object.keys(cats)) {
       for (let i = 1; i <= cats[cat]; i++) {
@@ -246,8 +245,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'OKAPIZO Conecta';
   const opts = {
     body: data.body || '',
-    icon: 'icons/icon-192.png?v=288',
-    badge: 'icons/icon-192.png?v=288',
+    icon: 'icons/icon-192.png?v=289',
+    badge: 'icons/icon-192.png?v=289',
     tag: data.tag || (isCall && data.callId ? 'okapizo-call-' + data.callId : 'okapizo-conecta'),
     renotify: true,
     silent: false,
