@@ -4,11 +4,11 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v287';
+const CACHE = 'okapizo-app-v288';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest',
-  './okapizo-avatar-oficial.webp',
+  './', './index.html', './manifest.webmanifest?v=288', './icons/icon-192.png?v=288', './icons/icon-512.png?v=288', './icons/icon-maskable-512.png?v=288', './icons/apple-touch-icon.png?v=288',
+  './okapizo-avatar-oficial.webp?v=288',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
   './madre-okapizo.webp', './padre-okapizo.webp',
@@ -246,8 +246,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'OKAPIZO Conecta';
   const opts = {
     body: data.body || '',
-    icon: 'okapizo-avatar-oficial.webp',
-    badge: 'okapizo-avatar-oficial.webp',
+    icon: 'icons/icon-192.png?v=288',
+    badge: 'icons/icon-192.png?v=288',
     tag: data.tag || (isCall && data.callId ? 'okapizo-call-' + data.callId : 'okapizo-conecta'),
     renotify: true,
     silent: false,
