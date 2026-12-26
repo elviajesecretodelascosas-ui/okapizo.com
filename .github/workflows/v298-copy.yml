@@ -15,15 +15,15 @@ jobs:
           set -e
           rm -rf app/icons-v298
           cp -r app/icons app/icons-v298
-          cp app/avatar-hombre.webp app/avatar-hombre-v298.webp
-          cp app/avatar-mujer.webp app/avatar-mujer-v298.webp
-          cp app/okapizo-logo-saludando.webp app/okapizo-logo-saludando-v298.webp
+          cp app/avatar-hombre-v297.webp app/avatar-hombre-v298.webp
+          cp app/avatar-mujer-v297.webp app/avatar-mujer-v298.webp
+          cp app/okapizo-logo-saludando-v297.webp app/okapizo-logo-saludando-v298.webp
           python3 - <<'PY'
           import re, os, pathlib
           text = pathlib.Path('app/index.html').read_text(encoding='utf-8', errors='ignore')
           keys = ['familia','frio','frío','calor','mando-39','mando-40']
           out = []
-          out.append('EXISTING ES')
+          out.append('EXISTING')
           for lang in ['es','en']:
               d = pathlib.Path(f'app/audio/{lang}')
               names = sorted(p.name for p in d.glob('*.mp3')) if d.exists() else []
