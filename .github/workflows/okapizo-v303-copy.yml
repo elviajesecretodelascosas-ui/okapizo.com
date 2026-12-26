@@ -1,0 +1,22 @@
+name: OKAPIZO v303 copy assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy v302 assets to v303 if missing
+        run: |
+          mkdir -p app/icons-v303
+          for f in apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png; do cp -n "app/icons-v302/$f" "app/icons-v303/$f"; done
+          cp -n app/avatar-hombre-v302.webp app/avatar-hombre-v303.webp
+          cp -n app/avatar-mujer-v302.webp app/avatar-mujer-v303.webp
+          cp -n app/okapizo-logo-saludando-v302.webp app/okapizo-logo-saludando-v303.webp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/icons-v303 app/avatar-hombre-v303.webp app/avatar-mujer-v303.webp app/okapizo-logo-saludando-v303.webp
+          git rm -q .github/workflows/okapizo-v303-copy.yml
+          git commit -m "OKAPIZO app v303 assets"
+          git push
