@@ -4,7 +4,7 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v285';
+const CACHE = 'okapizo-app-v286';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
@@ -184,6 +184,36 @@ self.addEventListener('fetch', (event) => {
         const cached = await caches.match(req, { ignoreSearch: true });
         if (cached) return rangeResponse(req, cached);
         throw e;
+      }
+    })());
+    return;
+  }
+
+  /* v286 audio: red primero y nunca servir una respuesta cacheada
+     que no sea audio (un 404/HTML guardado dejaba frases, pictogramas
+     y recetas mudos para siempre). Sin red, copia guardada valida. */
+  if (url.pathname.includes('/audio/') || url.pathname.endsWith('.mp3')) {
+    event.respondWith((async () => {
+      const validAudio = (res) => res && res.ok && /audio|octet-stream/.test(res.headers.get('Content-Type') || '');
+      try {
+        const net = await fetch(req);
+        if (validAudio(net) && net.status === 200) {
+          const copy = net.clone();
+          event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}));
+          return net;
+        }
+        if (net && net.status === 206) return net;
+        if (net && net.status >= 400) return net; /* 404 visible, el reproductor pasa a respaldo */
+        throw new Error('bad audio response ' + (net && net.status));
+      } catch (e) {
+        const cached = await caches.match(req, { ignoreSearch: true });
+        if (validAudio(cached)) return rangeResponse(req, cached);
+        if (cached) { /* copia mala: borrarla para no servirla nunca mas */
+          event.waitUntil((async () => {
+            for (const k of await caches.keys()) { const c = await caches.open(k); await c.delete(req, { ignoreSearch: true }); }
+          })().catch(() => {}));
+        }
+        return new Response('', { status: 504, statusText: 'Audio no disponible' });
       }
     })());
     return;

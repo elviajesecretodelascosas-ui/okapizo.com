@@ -4399,7 +4399,7 @@ let clipAudio = null, clipQueue = [], warmSpeakSeq = 0, pendingClipRetry = null;
 function bindClips(root){
   root.querySelectorAll('[data-clip]').forEach(b=>{
     if(b.dataset.clipBound) return; b.dataset.clipBound='1';
-    b.addEventListener('click',()=>{ allowExplicitSpeech(); const c=b.dataset.clip.split(':'); speakClip(c[0],+c[1],''); });
+    b.addEventListener('click',()=>{ ensureAudioOnForTap(); const c=b.dataset.clip.split(':'); const card=b.closest('.card,details,section,article,li'); const txt=((b.getAttribute('aria-label')||'').replace(/^[^:]{0,24}:/,'')+' '+((card&&card.innerText)||'')).replace(/\s+/g,' ').trim().slice(0,700); speakClip(c[0],+c[1],txt); });
   });
 }
 /* ===== Una sola voz de OKAPIZO, la que pide el usuario =====
@@ -4426,6 +4426,28 @@ let friendVoiceUntil=0;
 function friendSilentText(){ return ({es:'En silencio · toca Hablar',en:'Silent · tap Talk',pt:'Em silêncio · toca Falar',fr:'En silence · touche Parler',it:'In silenzio · tocca Parla'}[L()]||'En silencio · toca Hablar cuando quieras'); }
 function friendTalkText(){ return ({es:'Hablar',en:'Talk',pt:'Falar',fr:'Parler',it:'Parla'}[L()]||'Hablar'); }
 function allowExplicitSpeech(ms){ explicitSpeechUntil=Math.max(explicitSpeechUntil,Date.now()+(ms||6000)); }
+/* v286: tocar Escuchar/un pictograma es una orden explicita de oir.
+   Si el interruptor de audio quedo apagado, ese toque lo enciende:
+   nunca un boton de escucha mudo en silencio. */
+function ensureAudioOnForTap(){ allowExplicitSpeech(120000); try{ if(!audioOn()){ S.settings.audioOn=true; save(); try{toast(audiot().on);}catch(e){} } }catch(e){} }
+/* v286 respaldo final audible: si el MP3 no carga (404, cache mala,
+   red), se dice el texto con la voz del movil en su idioma. Mejor
+   una voz del sistema que silencio total en frase/picto/receta. */
+function ttsFallback(text){
+  const clean=String(text||'').replace(/\s+/g,' ').trim().slice(0,900);
+  if(!clean||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return false;
+  try{
+    const u=new SpeechSynthesisUtterance(clean);
+    u.lang=(typeof SPEECH_LANG!=='undefined'&&SPEECH_LANG[L()])||'es-ES';
+    u.rate=0.95; u.pitch=okapizoVoice()==='padre'?0.95:1.02; u.volume=1;
+    const vs=speechSynthesis.getVoices()||[];
+    const v=vs.find(x=>x.lang&&x.lang.toLowerCase().replace('_','-')===u.lang.toLowerCase())
+      ||vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(u.lang.slice(0,2)));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
 function audioOn(){ try{ return S.settings.audioOn!==false; }catch(e){ return true; } }
 function speechAllowed(){ const friendOpen=(typeof asstOpen!=='undefined'&&asstOpen)||(typeof chatOpenFlag!=='undefined'&&chatOpenFlag); if(friendOpen)return audioOn()&&Date.now()<Math.max(explicitSpeechUntil,friendVoiceUntil); return audioOn()&&(responseMode()!=='written'||Date.now()<explicitSpeechUntil); }
 /* OKAPIZO habla solo cuando se le pide: sin saludos automaticos con
@@ -4480,11 +4502,9 @@ function playVoiceExample(v){
   v=OKAPIZO_VOICES.includes(v)?v:okapizoVoice();
   try{toast('🔊 '+voiceLabel(v)+' 💛');}catch(e){}
   try{stopAudio();}catch(e){}
-  const a=preloadClip('audio/'+L()+'/'+v+'-saludo-01.mp3')||new Audio('audio/'+L()+'/'+v+'-saludo-01.mp3');clipAudio=a;
+  const a=new Audio('audio/'+L()+'/'+v+'-saludo-01.mp3?v=286');a.volume=1;a.muted=false;clipAudio=a;
   try{a.currentTime=0;}catch(e){}
-  boostClipVolume(a,'audio/'+L()+'/'+v+'-saludo-01.mp3').then(()=>{
-    const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{try{speakClip('saludo',0,voiceAnswer(v));}catch(e){}});
-  });
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{try{ttsFallback(voiceAnswer(v));}catch(e){}});
 }
 function voiceExampleBtnHTML(){return '<button type="button" class="voice-example-btn" data-voice-example>'+esc(voicet().listen)+' · '+esc(voiceLabel(okapizoVoice()))+'</button>';}
 function bindVoiceExample(root){root.querySelectorAll('[data-voice-example]').forEach(b=>b.addEventListener('click',()=>playVoiceExample(okapizoVoice())));}
@@ -4625,7 +4645,7 @@ function playClipQueue(){
   const item = clipQueue.shift();
   const av = document.querySelector('.avatar');
   if(clipQueue.length) preloadClip(clipQueue[0].src);
-  const a = item.direct?new Audio(item.src):(preloadClip(item.src)||new Audio(item.src)); clipAudio = a;
+  /* v286: elemento fresco y directo siempre. Reutilizar el precargado o rutarlo por WebAudio suspendido dejaba clips mudos aunque play() resolviera. */ if(/\.mp3($|\?)/.test(item.src)&&item.src.indexOf('?')<0)item.src+='?v=286'; const a=new Audio(item.src); a.volume=1; a.muted=false; clipAudio=a;
   try{ a.currentTime=0; }catch(e){}
   try{ a.playbackRate=item.rate||1; /* v250 sin time-stretch: sonaba robotico */ a.preservesPitch=true; }catch(e){} /* v237 FR/EN mas lentos, tono intacto */
   let done=false, watchdog=null;
@@ -4654,7 +4674,8 @@ function playClipQueue(){
       if(clipAudio===a) clipAudio=null;
       clipQueue.unshift(item); setTimeout(playClipQueue,350); return; }
     done=true;
-    if(failed&&item.onError)item.onError(); else if(!failed&&item.onDone)item.onDone();
+    if(failed&&item.text&&ttsFallback(item.text)){ if(item.onDone)item.onDone(); }
+    else if(failed&&item.onError)item.onError(); else if(!failed&&item.onDone)item.onDone();
     if(watchdog){ clearTimeout(watchdog); watchdog=null; }
     if(av) av.classList.remove('talking');
     if(clipAudio===a) clipAudio=null;
@@ -4698,17 +4719,16 @@ function playClipQueue(){
     }
     next(true);
   };
-  if(item.direct){ try{a.volume=1;}catch(e){} startPlay(); } else boostClipVolume(a,item.src).then(startPlay,startPlay);
+  try{a.volume=1;a.muted=false;}catch(e){} startPlay();
 }
 function speakClip(cat, idx, text){
-  if(!speechAllowed()){ stopAudio(); return; }
+  ensureAudioOnForTap();
   stopAudio();
-  /* v238: directo y fresco, sin WebAudio ni 404 precargado */
-  clipQueue = [{src:clipPath(cat,idx)+'?v=238', text:text||'', direct:true}];
+  clipQueue = [{src:clipPath(cat,idx)+'?v=286', text:text||'', direct:true}];
   playClipQueue();
 }
 function speakClips(list){
-  if(!speechAllowed()){ stopAudio(); return; }
+  ensureAudioOnForTap();
   stopAudio();
   clipQueue = list.map(x=>({src:clipPath(x[0],x[1]), text:x[2]||''}));
   playClipQueue();
@@ -4721,7 +4741,7 @@ function playGuideClip(src,onDone,onError){
   /* v238 emergencia: elemento fresco y directo, sin WebAudio ni
      precarga. Un contexto suspendido o un 404 precargado dejaban
      SOS/Mi voz/Calma mudos. ?v238 evita servir el 404 de caché. */
-  clipQueue=[{src:src+'?v=238',text:'',direct:true,onDone:onDone,onError:onError,onPlayBlocked:onError}];
+  ensureAudioOnForTap(); clipQueue=[{src:src+'?v=286',text:'',direct:true,onDone:onDone,onError:onError,onPlayBlocked:onError}];
   playClipQueue();
 }
 /* v275 Calma: guia crisis/musica/respirar suena a un toque en 5
@@ -4835,11 +4855,11 @@ function mivozSay(item){
   speakMivozClip(item.clip[1]);
 }
 function speakMivozClip(idx){
-  allowExplicitSpeech();
+  ensureAudioOnForTap();
   if(idx==null||idx<0){ /* Familia: clip grabado en la voz elegida, sin TTS */
-    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=266',text:'',direct:true}]; playClipQueue(); return; } /* v246 Familia clip humano directo */
+    stopAudio(); clipQueue=[{src:'audio/'+L()+'/'+okapizoVoice()+'-quiero-familia.mp3?v=286',text:(typeof mivozPhrase!=='undefined'?mivozPhrase:''),direct:true}]; playClipQueue(); return; }
   stopAudio();
-  clipQueue = [{src:clipPath('mando',idx), text:''}];
+  clipQueue = [{src:clipPath('mando',idx), text:(typeof mivozPhrase!=='undefined'?mivozPhrase:'')}];
   playClipQueue();
 }
 function mivozQuickHTML(){
@@ -13816,11 +13836,14 @@ function speakDynamic(text,explicit){
   const clean=String(text||'').replace(/\s+/g,' ').trim();
   if(!clean)return;
   lastDynamicText=clean; lastDynamicAt=Date.now(); try{ asstSetEcho(clean); }catch(e){}
-  if(explicit)allowExplicitSpeech(60000);
+  if(explicit)ensureAudioOnForTap();
   /* v251: Escuchar dice SU frase o no dice otra, con la voz
       elegida de mujer u hombre o voz natural verificada; si no
       hay, aviso honesto y queda escrita. */
   const fallback=()=>{
+    /* v286: sin voz natural verificada suena la voz del movil;
+       el aviso escrito solo si ni eso puede sonar. */
+    if(ttsFallback(clean))return;
     try{ toast({es:'💛 Esta frase aún no tiene voz grabada; te la dejo escrita aquí.',en:'💛 This phrase has no recorded voice yet; it stays written here.',pt:'💛 Esta frase ainda não tem voz gravada; fica escrita aqui.',fr:'💛 Cette phrase n’a pas encore de voix enregistrée ; elle reste écrite ici.',it:'💛 Questa frase non ha ancora una voce registrata; resta scritta qui.'}[L()]||'💛'); }catch(e){}
   };
   const v251adult=okapizoVoice();
