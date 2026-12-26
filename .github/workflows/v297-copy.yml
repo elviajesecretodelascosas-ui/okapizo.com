@@ -18,14 +18,10 @@ jobs:
           if [ ! -f app/icons-v297/favicon-32.png ]; then python3 -c "from PIL import Image; Image.open('app/icons-v297/icon-192.png').resize((32,32)).save('app/icons-v297/favicon-32.png')" || cp app/icons-v297/icon-192.png app/icons-v297/favicon-32.png; fi
           [ -f app/avatar-hombre-v297.webp ] || cp app/avatar-hombre-v296.webp app/avatar-hombre-v297.webp
           [ -f app/avatar-mujer-v297.webp ] || cp app/avatar-mujer-v296.webp app/avatar-mujer-v297.webp
-          [ -f app/avatar-madre-v297.webp ] || cp app/avatar-madre-v292.webp app/avatar-madre-v297.webp
-          [ -f app/avatar-nina-v297.webp ] || cp app/avatar-nina-v292.webp app/avatar-nina-v297.webp
-          [ -f app/avatar-nino-v297.webp ] || cp app/avatar-nino-v292.webp app/avatar-nino-v297.webp
-          [ -f app/avatar-padre-v297.webp ] || cp app/avatar-padre-v292.webp app/avatar-padre-v297.webp
           [ -f app/okapizo-logo-saludando-v297.webp ] || cp app/okapizo-logo-saludando-v293.webp app/okapizo-logo-saludando-v297.webp
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add app/icons-v297 app/avatar-hombre-v297.webp app/avatar-mujer-v297.webp app/avatar-madre-v297.webp app/avatar-nina-v297.webp app/avatar-nino-v297.webp app/avatar-padre-v297.webp app/okapizo-logo-saludando-v297.webp
+          git add app/icons-v297 app/avatar-hombre-v297.webp app/avatar-mujer-v297.webp app/okapizo-logo-saludando-v297.webp
           git diff --cached --quiet && exit 0
           git commit -m 'Add OKAPIZO v297 icons avatars logo'
           git push
