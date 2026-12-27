@@ -3879,7 +3879,7 @@ window.addEventListener('hashchange',onNav,true);
 window.addEventListener('popstate',function(){setTimeout(onNav,0)},true);
 document.addEventListener('DOMContentLoaded',function(){
  lock();
- if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v366');b.textContent='v366';document.body.appendChild(b)}
+ if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v367');b.textContent='v367';document.body.appendChild(b)}
  /* Envolver go() ya definido: ni legal sin aceptar ni Padres sin PIN. */
  if(typeof window.go==='function'&&!window.go.__v337){
   var _go=window.go;
@@ -3909,14 +3909,14 @@ a{color:var(--ok-navy)}
 :focus-visible{outline:3px solid var(--ok-gold)!important;outline-offset:2px}
 </style><style id="ok356">html,body{overflow-x:hidden!important}img[alt="OKAPIZO" i]{display:none!important}img[alt="OKAPIZO" i].ok356-logo{display:block!important;margin-left:auto!important;margin-right:auto!important}</style></head>
 <body>
-<style id="ok-v366-objetivo-css">
+<style id="ok-v367-objetivo-css">
 .obj350{background:#fff8e7;border:1.5px solid #d9a441;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-family:Inter,system-ui,sans-serif}
 .obj350 h3{margin:0 0 8px;color:#0b3556;font-size:17px}
 .obj350 p{margin:6px 0;line-height:1.55;color:#173f6e}
 .obj350 button{background:#0b3556;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:800 16px Inter,system-ui;cursor:pointer;margin-top:8px;min-height:48px}
 </style>
-<script id="ok-v366-objetivo">
-/* v366 cada parte: Objetivo + Funcion + que encontraras, VISIBLE escrito (no
+<script id="ok-v367-objetivo">
+/* v367 cada parte: Objetivo + Funcion + que encontraras, VISIBLE escrito (no
    enlace colapsado) y audio que dice exactamente eso. ES/EN mujer/hombre. */
 (function(){
 window.__ok350Objetivo=true;
@@ -3948,7 +3948,7 @@ document.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('[data-obj350-audio]');if(!b)return;
  try{document.querySelectorAll('audio').forEach(function(a){a.pause()})}catch(x){}
  if(audio){audio.pause()}
- audio=new Audio(BASE+'audio/secciones/'+b.dataset.obj350Audio+'-'+lang()+'-'+voice()+'.mp3?v=366');
+ audio=new Audio(BASE+'audio/secciones/'+b.dataset.obj350Audio+'-'+lang()+'-'+voice()+'.mp3?v=367');
  var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});
 },true);
 function visible(el){return !!(el.offsetParent||el.getClientRects().length)}
@@ -18286,7 +18286,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     okUpdating=true;
     try{ sessionStorage.setItem('okapizoUpdated','1'); }catch(e){}
     var pill=document.getElementById('updatePill'); if(pill)pill.remove();
-    /* v366: si hay SW en espera se activa y controllerchange recarga;
+    /* v367: si hay SW en espera se activa y controllerchange recarga;
        si ya se activo solo (sin waiting) se recarga igual. Antes, sin
        waiting el boton Actualizar no hacia nada. */
     if(reg&&reg.waiting){ reg.waiting.postMessage({type:'OKAPIZO_SKIP_WAITING'});
@@ -18294,7 +18294,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     } else { location.reload(); }
   }
   function showUpdatePill(reg){
-    if(!reg.waiting&&!reg.installing)return; /* v366 */
+    if(!reg.waiting&&!reg.installing)return; /* v367 */
     var chosen='es'; try{var roleState=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null'); chosen=(roleState&&roleState.lang)||localStorage.getItem('okapizo:lang-fixed')||L();}catch(e){try{chosen=L();}catch(_){}}
     var upd=chosen==='en'?{updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update'}:{updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar'};
     var existing=document.getElementById('updatePill');
@@ -18310,7 +18310,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
        chat abierto, alarma sonando ni escribiendo. */
     if(okAutoTimer)clearInterval(okAutoTimer);
     okAutoTimer=setInterval(function(){
-      if(!reg.waiting&&!reg.installing){ clearInterval(okAutoTimer); okAutoTimer=null; return; } /* v366 */
+      if(!reg.waiting&&!reg.installing){ clearInterval(okAutoTimer); okAutoTimer=null; return; } /* v367 */
       if(okCanAutoUpdate()){ clearInterval(okAutoTimer); okAutoTimer=null; okApplyUpdate(reg); }
     },4000);
   }
@@ -18331,7 +18331,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     checkUpdate();
     window.addEventListener('online',checkUpdate);
     document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkUpdate(); });
-    window.addEventListener('pageshow',checkUpdate); /* v366 */
+    window.addEventListener('pageshow',checkUpdate); /* v367 */
     setInterval(checkUpdate,900000);
   }).catch(()=>{});
   var okHadController=!!navigator.serviceWorker.controller, okReloaded=false;
@@ -20201,7 +20201,7 @@ function legalOk335(){try{var v=JSON.parse(localStorage.getItem('okapizo:legal:v
 var state=load()||{role:'',name:'',age:'',voice:'mujer',lang:'es',favs:['Agua','Baño','Mamá','Papá','Ayuda','No'],consent:false};try{var _sv=localStorage.getItem('okapizo:voice342');if(!load()&&(_sv==='hombre'||_sv==='mujer'))state.voice=_sv;var _sl=localStorage.getItem('okapizo:lang-fixed');if((_sl==='en'||_sl==='es')&&!state.lang)state.lang=_sl;if(state.voice!=='hombre')state.voice='mujer';if(state.lang!=='en')state.lang='es'}catch(e){}
 var root;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v366">v366</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
+function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v367">v367</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
 var ICON_PATHS={'💧':'<path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6Z"/>','🛁':'<path d="M10 34h44M14 34v8a10 10 0 0 0 10 10h16a10 10 0 0 0 10-10v-8M18 34V18a8 8 0 0 1 16 0"/>','👩':'<circle cx="32" cy="13" r="6"/><circle cx="32" cy="25" r="9"/><path d="M20 56l6-20h12l6 20Z"/><path d="M23 25a9 9 0 0 1 18 0"/>','👨':'<circle cx="32" cy="22" r="10"/><path d="M22 20a10 10 0 0 1 20 0Z"/><path d="M12 56c2-11 10-17 20-17s18 6 20 17Z"/><path d="M28 42h8l-4 8Z"/>','✋':'<path d="M22 34V16a5 5 0 0 1 10 0v-4a5 5 0 0 1 10 0v14c0 16-8 28-20 28S8 44 8 34l-2-8a5 5 0 0 1 9-3l7 8"/>','✕':'<path d="M18 18l28 28M46 18L18 46"/>','🍽️':'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/>','🤗':'<path d="M32 54S12 42 12 27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27Z"/>','💬':'<path d="M12 14h40v28H28l-12 10V14Z"/><path d="M22 28h20"/>','🌙':'<path d="M46 8a24 24 0 1 0 10 34A27 27 0 0 1 46 8Z"/>','☀️':'<circle cx="32" cy="32" r="12"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/>','🎵':'<path d="M26 48V14l28-6v34"/><circle cx="18" cy="48" r="8"/><circle cx="46" cy="42" r="8"/>','📖':'<path d="M14 10h20a6 6 0 0 1 6 6v38a6 6 0 0 0-6-6H14Z"/><path d="M50 10H34a6 6 0 0 0-6 6v38a6 6 0 0 1 6-6h16Z"/>','👥':'<circle cx="24" cy="24" r="9"/><path d="M8 54c2-11 8-16 16-16s14 5 16 16"/><circle cx="46" cy="26" r="7"/><path d="M44 40c7 1 12 6 13 14"/>','🗓️':'<rect x="10" y="14" width="44" height="40" rx="6"/><path d="M10 26h44M22 8v12M42 8v12"/>','⚙️':'<circle cx="32" cy="32" r="8"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/>','🎧':'<path d="M12 42v-8a20 20 0 0 1 40 0v8"/><rect x="8" y="38" width="12" height="18" rx="5"/><rect x="44" y="38" width="12" height="18" rx="5"/>','🌿':'<path d="M50 10C30 12 16 24 14 44c20-2 34-14 36-34Z"/><path d="M14 50C24 36 36 24 48 14"/>','😊':'<circle cx="32" cy="32" r="24"/><path d="M22 38c3 5 7 7 10 7s7-2 10-7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','😢':'<circle cx="32" cy="32" r="24"/><path d="M22 44c3-5 7-7 10-7s7 2 10 7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','🔊':'<path d="M12 26h10l18-14v40L22 38H12Z"/><path d="M48 24a12 12 0 0 1 0 16"/>','🧒':'<circle cx="32" cy="24" r="11"/><path d="M16 56c3-11 9-16 16-16s13 5 16 16"/>','👨‍👩‍👧':'<circle cx="22" cy="24" r="8"/><circle cx="44" cy="24" r="8"/><path d="M8 54c2-10 7-15 14-15s12 5 14 15M32 54c2-10 6-15 12-15s10 5 12 15"/>'};
 Object.assign(ICON_PATHS,{'😊':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 39a14 14 0 0 0 20 0"/>','😢':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 45a14 14 0 0 1 20 0"/><path d="M46 36c3 5 3 8 0 10-3-2-3-5 0-10Z"/>','🏠':'<path d="M10 32 32 12l22 20"/><path d="M17 28v26h30V28"/><path d="M27 54V40h10v14"/>','🏫':'<path d="M12 54V24l20-12 20 12v30"/><path d="M8 54h48M27 54V40h10v14"/><circle cx="32" cy="27" r="5"/>','🤕':'<circle cx="32" cy="32" r="22"/><path d="M20 20l24 24M44 20L20 44"/>','🚪':'<path d="M18 56V10h28v46"/><path d="M10 56h44"/><circle cx="40" cy="34" r="2"/>','🎧':'<path d="M14 40v-8a18 18 0 0 1 36 0v8"/><rect x="10" y="36" width="10" height="16" rx="4"/><rect x="44" y="36" width="10" height="16" rx="4"/>','🔋':'<rect x="10" y="20" width="38" height="24" rx="5"/><path d="M54 28v8M18 28v8M27 28v8"/>','🍎':'<path d="M32 22c-8-8-24-2-22 12 2 13 12 22 22 16 10 6 20-3 22-16 2-14-14-20-22-12Z"/><path d="M32 22c0-7 4-11 10-13"/>','💊':'<rect x="14" y="24" width="36" height="18" rx="9" transform="rotate(-35 32 33)"/><path d="M26 20l12 17"/>','🛏️':'<path d="M8 42V24M8 38h48v12M8 46h48"/><path d="M14 38v-4h16v4"/><path d="M34 38c5-6 14-6 22 0"/>','❓':'<path d="M24 22a9 9 0 1 1 12 8c-3 2-4 4-4 8"/><circle cx="32" cy="50" r="2"/>','⭐':'<path d="M32 8l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 26l17-2Z"/>','💡':'<path d="M24 46a14 14 0 1 1 16 0l-2 6H26Z"/><path d="M27 58h10"/>'});
 function elegantIcons(html){Object.keys(ICON_PATHS).forEach(function(e){html=html.split('<span>'+e+'</span>').join('<span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">'+ICON_PATHS[e]+'</svg></span>')});return html}
@@ -21029,7 +21029,7 @@ function render(keep){
  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t.title);
  o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#08244d;overflow:auto;padding:18px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;pointer-events:auto';
  o.innerHTML='<div style="max-width:560px;margin:0 auto;background:#fff;color:#10233f;border-radius:20px;padding:22px;line-height:1.5;position:relative">'
- +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v366</span>'
+ +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v367</span>'
  +'<button id="okLegal335Lang" type="button" style="float:right;padding:8px 14px;border-radius:999px;border:2px solid #0b2a5b;background:#fff;color:#0b2a5b;font-weight:700">'+t.lang+'</button>'
  +'<h1 style="font-size:24px;margin:0 0 6px">'+t.title+'</h1><p style="margin:0;color:#445"><b>'+t.ver+'</b></p>'
  +'<p>'+t.intro+'</p><p><b>'+t.holder+'</b></p><button id="okLegal343Listen" type="button" style="width:100%;padding:14px;border:2px solid #0b2a5b;border-radius:14px;background:#fdf6e0;color:#0b2a5b;font-size:17px;font-weight:800;margin:8px 0">🔊 '+(l==='en'?'Listen to the terms':'Escuchar términos')+'</button>'
@@ -21723,7 +21723,7 @@ document.addEventListener('click',function(e){
 },true);
 function clean349(){
  /* Version visible */
- document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v366'){el.textContent='v366';el.setAttribute('aria-label','Version v366')}});
+ document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v367'){el.textContent='v367';el.setAttribute('aria-label','Version v367')}});
  /* Selector con edades */
  var ages={nino:['','Ages 4 to 8'],joven:['','Ages 11 to 17'],adulto:['','Ages 18 and up'],padres:['','For the family']};
  document.querySelectorAll('.choice[data-role]').forEach(function(b){
@@ -21814,14 +21814,14 @@ window.__ok349={clean:clean349};
 #bottomNav [data-page="padres"]{touch-action:manipulation;min-height:56px}
 </style>
 
-<style id="ok-v366-cache-css">
-/* v366: aviso Actualizar siempre visible y tocable, encima de barra y capas */
+<style id="ok-v367-cache-css">
+/* v367: aviso Actualizar siempre visible y tocable, encima de barra y capas */
 #updatePill{z-index:99999!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;pointer-events:auto!important}
 #updatePill button{min-height:48px!important;min-width:120px!important;touch-action:manipulation}
 body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 </style>
-<script id="ok-v366-cache">
-/* v366 cache/actualizacion: la app nueva entra sin la antigua.
+<script id="ok-v367-cache">
+/* v367 cache/actualizacion: la app nueva entra sin la antigua.
    1) Al abrir, pide al SW activo barrer caches de versiones viejas y
       busca actualizacion sin esperar al intervalo.
    2) Si hay SW nuevo en espera y el aviso no salio, lo muestra aqui
@@ -21830,7 +21830,7 @@ body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))
       version distinta a la que corre, ofrece Actualizar y recarga
       con ?v= nueva para saltar cualquier resto de cache. */
 (function(){
-  var MINE='v366', tapped=false;
+  var MINE='v367', tapped=false;
   function lang(){ try{ var r=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null'); return (r&&r.lang)||localStorage.getItem('okapizo:lang-fixed')||'es'; }catch(e){ return 'es'; } }
   function showPill(onTap){
     if(document.getElementById('updatePill'))return;
@@ -21884,8 +21884,8 @@ body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))
   document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkVersion(); });
 })();
 </script>
-<style id="ok-v366-entrada-css">
-/* v366 entrada: presentacion inicial + terminos + selector de espacios,
+<style id="ok-v367-entrada-css">
+/* v367 entrada: presentacion inicial + terminos + selector de espacios,
    formato borrador (crema/azul/dorado, Inter, logo una vez, centrado).
    Tapa lo antiguo hasta elegir espacio; la puerta legal vieja no se
    duplica encima porque los terminos se aceptan aqui. */
@@ -21920,8 +21920,8 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
 #okEntrada350 .space small{display:block;font-size:14px;color:#7a8aa0;font-weight:700;margin-top:3px}
 #okEntrada350 .back{margin-top:16px;background:none;border:0;color:#0b3556;font:800 16px Inter,system-ui;cursor:pointer;min-height:48px}
 </style>
-<script id="ok-v366-entrada">
-/* v366 entrada inicial (orden Darwin 2026-12-27): al abrir la app se ve
+<script id="ok-v367-entrada">
+/* v367 entrada inicial (orden Darwin 2026-12-27): al abrir la app se ve
    PRIMERO la presentacion, despues los terminos y despues el selector
    Ninos/Jovenes/Adultos/Padres, en formato borrador. Antes, con terminos
    aceptados y rol guardado, start() entraba directo a la pagina antigua
@@ -21989,12 +21989,12 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
       +'<div class="lang"><button type="button" data-l="es" aria-pressed="'+(lang==='es')+'">Español</button><button type="button" data-l="en" aria-pressed="'+(lang==='en')+'">English</button></div>'
       +'<button class="btn light" type="button" id="ok350Listen">'+t.listen+'</button>'
       +'<button class="btn" type="button" id="ok350Start">'+t.start+'</button>'
-      +'<p class="ver">v366</p></div>';
+      +'<p class="ver">v367</p></div>';
     ov.querySelectorAll('[data-l]').forEach(function(b){ b.onclick=function(){ lang=b.dataset.l; st.lang=lang; save(st); try{document.documentElement.lang=lang;}catch(e){} step1(); }; });
     var lb=ov.querySelector('#ok350Listen');
     lb.onclick=function(){
       if(audio){ stopAudio(); lb.textContent=t.listen; return; }
-      audio=new Audio('audio/inicio/inicio-'+lang+'-'+voice+'.mp3?v=366');
+      audio=new Audio('audio/inicio/inicio-'+lang+'-'+voice+'.mp3?v=367');
       audio.onended=function(){ audio=null; lb.textContent=t.listen; };
       lb.textContent=t.stop;
       var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){ audio=null; lb.textContent=t.listen; });
@@ -22009,7 +22009,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
       +'<div class="terms"><p>'+t.tp+'</p><p><a href="privacidad-app.html?lang='+lang+'#terms" target="_blank" rel="noopener">'+t.tlink+'</a></p></div>'
       +t.checks.map(function(c,i){ return '<label class="chk"><input type="checkbox" id="ok350c'+i+'"'+chk+'><span>'+c+'</span></label>'; }).join('')
       +'<button class="btn" type="button" id="ok350Accept">'+t.accept+'</button>'
-      +'<button class="back" type="button" id="ok350Back">'+t.back+'</button><p class="ver">v366</p></div>';
+      +'<button class="back" type="button" id="ok350Back">'+t.back+'</button><p class="ver">v367</p></div>';
     var btn=ov.querySelector('#ok350Accept');
     function sync(){ var ok=true; for(var i=0;i<5;i++){ if(!ov.querySelector('#ok350c'+i).checked) ok=false; } btn.disabled=!ok; }
     ov.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.onchange=sync; }); sync();
@@ -22027,7 +22027,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
     stopAudio(); var t=T[lang];
     ov.innerHTML='<div class="in">'+head(t)+'<h1>'+t.ch+'</h1><p>'+t.cp+'</p><div class="grid">'
       +t.spaces.map(function(s){ return '<button class="space" type="button" data-ok350space="'+s[0]+'">'+avatar(s[0])+'<b>'+s[1]+'</b><small>'+s[2]+'</small></button>'; }).join('')
-      +'</div><button class="back" type="button" id="ok350Back3">'+t.back+'</button><p class="ver">v366</p></div>';
+      +'</div><button class="back" type="button" id="ok350Back3">'+t.back+'</button><p class="ver">v367</p></div>';
     ov.querySelector('#ok350Back3').onclick=step2;
     if(!ov.__ok350deleg){ ov.__ok350deleg=true;
       ov.addEventListener('click',function(ev){
@@ -22038,7 +22038,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
         try{localStorage.setItem('okapizo:welcome-seen','1');localStorage.removeItem('okapizo:signed-out');}catch(e){}
         /* Entrar ya en el espacio elegido (Padres pedira su PIN si lo tiene):
            navegacion limpia sin repetir la entrada en esta sesion. */
-        location.href=location.pathname+'?v=366#inicio';
+        location.href=location.pathname+'?v=367#inicio';
       });
     }
     ov.scrollTop=0;
@@ -22054,8 +22054,8 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
   mount();
 })();
 </script>
-<style id="ok-v366-separadas-css">
-/* v366: 4 apps en una, separadas sin mezcla. Cada espacio ve solo lo suyo. */
+<style id="ok-v367-separadas-css">
+/* v367: 4 apps en una, separadas sin mezcla. Cada espacio ve solo lo suyo. */
 html.ok-preentry body>#okPerfil350,html.ok-preentry body>#okCalma350{visibility:visible!important}
 #okPerfil350,#okCalma350{position:fixed;inset:0;z-index:100000;background:#fdf6e0;overflow:auto;font-family:Inter,system-ui,sans-serif;color:#0b3556}
 #okPerfil350 .in,#okCalma350 .in{max-width:520px;margin:0 auto;padding:28px 20px 48px;text-align:center}
@@ -22089,10 +22089,10 @@ body[data-ok350space="joven"] [data-games]:not([data-games="adolescente"]),
 body[data-ok350space="adulto"] [data-games]:not([data-games="adulto"]),
 body[data-ok350space="padres"] [data-games]:not([data-games="padres"]){display:none!important}
 </style>
-<script id="ok-v366-separadas">
+<script id="ok-v367-separadas">
 (function(){
 'use strict';
-/* v366 (orden Darwin 2026-12-27): 4 apps en una, separadas sin mezcla.
+/* v367 (orden Darwin 2026-12-27): 4 apps en una, separadas sin mezcla.
    Ninos: un padre/madre/cuidador arma el usuario del nino (nombre, edad,
    voz, PIN de padres). Jovenes, Adultos y Padres: cada uno su usuario.
    El perfil (nombre/edad/voz/favoritos) se guarda POR ESPACIO: al cambiar
@@ -22148,15 +22148,15 @@ function showGate(r){
   ov.innerHTML='<div class="in"><h1>'+esc(s.h)+'</h1><p>'+esc(s.p)+'</p>'
    +'<label>'+esc(s.name)+'</label><input type="text" id="ok350Name" autocomplete="off" placeholder="'+esc(s.name)+'">'
    +'<label>'+esc(s.age)+'</label><input type="number" id="ok350Age" inputmode="numeric" placeholder="'+esc(s.age)+'">'
-   +'<label>'+esc(t.voice)+'</label><div class="seg350"><button type="button" data-v366="mujer" class="'+(voice==='mujer'?'on':'')+'">'+esc(t.woman)+'</button><button type="button" data-v366="hombre" class="'+(voice==='hombre'?'on':'')+'">'+esc(t.man)+'</button></div>'
+   +'<label>'+esc(t.voice)+'</label><div class="seg350"><button type="button" data-v367="mujer" class="'+(voice==='mujer'?'on':'')+'">'+esc(t.woman)+'</button><button type="button" data-v367="hombre" class="'+(voice==='hombre'?'on':'')+'">'+esc(t.man)+'</button></div>'
    +(r==='nino'?'<label class="chk350"><input type="checkbox" id="ok350Chk"><span>'+esc(s.chk)+'</span></label>'
      +'<label>'+esc(s.pin)+'</label><input type="password" id="ok350Pin" inputmode="numeric" maxlength="4" placeholder="4">':'')
    +'<p class="err350" id="ok350Err"></p>'
    +'<button type="button" class="go350" id="ok350Go">'+esc(t.go)+'</button>'
    +'<br><button type="button" class="back350" id="ok350Back">'+esc(t.back)+'</button>'
-   +'<p>v366</p></div>';
+   +'<p>v367</p></div>';
   document.body.appendChild(ov);
-  ov.querySelectorAll('[data-v366]').forEach(function(b){b.onclick=function(){voice=b.dataset.v366;ov.querySelectorAll('[data-v366]').forEach(function(x){x.classList.toggle('on',x===b)})}});
+  ov.querySelectorAll('[data-v367]').forEach(function(b){b.onclick=function(){voice=b.dataset.v367;ov.querySelectorAll('[data-v367]').forEach(function(x){x.classList.toggle('on',x===b)})}});
   ov.querySelector('#ok350Back').onclick=function(){
     try{sessionStorage.removeItem('okapizo:entrada350')}catch(e){}
     var st2=load(); delete st2.role;
@@ -22231,12 +22231,12 @@ function showCalma(r){
    +'<div class="sonidos350"><button type="button" data-noise350="white">'+esc(t.white)+'</button><button type="button" data-noise350="pink">'+esc(t.pink)+'</button><button type="button" data-noise350="brown">'+esc(t.brown)+'</button></div>'
    +'<button type="button" class="go350" id="ok350CalmaStop">'+esc(t.stop)+'</button>'
    +'<br><button type="button" class="back350" id="ok350CalmaBack">'+esc(t.back)+'</button>'
-   +'<p>v366</p></div>';
+   +'<p>v367</p></div>';
   document.body.appendChild(ov); ov.scrollTop=0;
   ov.querySelector('#ok350CalmaListen').onclick=function(){
     var st=load(), v=st.voice==='hombre'?'hombre':'mujer', l=lang();
     try{if(calmaAudio){calmaAudio.pause();calmaAudio.currentTime=0}}catch(e){}
-    calmaAudio=new Audio('audio/secciones/calma-'+l+'-'+v+'.mp3?v=366');
+    calmaAudio=new Audio('audio/secciones/calma-'+l+'-'+v+'.mp3?v=367');
     var pr=calmaAudio.play(); if(pr&&pr.catch)pr.catch(function(){});
   };
   ov.querySelectorAll('[data-noise350]').forEach(function(b){b.onclick=function(){
@@ -22285,7 +22285,7 @@ var appliedFor='';
 function tick(){
   separate();
   var r=role(); if(!r) return;
-  /* La entrada v366 manda primero; el usuario de cada espacio, despues. */
+  /* La entrada v367 manda primero; el usuario de cada espacio, despues. */
   if(document.getElementById('okEntrada350')) return;
   var all=profiles();
   if(!all[r]){
@@ -22306,7 +22306,7 @@ window.OK_SEPARADAS350={role:role,profiles:profiles,showCalma:showCalma,applyPro
 })();
 </script>
 
-<style id="ok-v366-claves-css">
+<style id="ok-v367-claves-css">
 #okClave350{position:fixed;inset:0;z-index:2147483000;background:#fdf6e0;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
 #okClave350 .in{width:min(440px,100%);background:#fffdf6;border:2px solid #e8dcb8;border-radius:28px;padding:26px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,53,86,.14)}
 #okClave350 h1{color:#0b3556;font-size:26px;margin:6px 0 8px}
@@ -22319,10 +22319,10 @@ window.OK_SEPARADAS350={role:role,profiles:profiles,showCalma:showCalma,applyPro
 #okClave350 .back350{margin-top:16px;background:none;border:none;color:#0b3556;font:700 17px Inter,system-ui;cursor:pointer;padding:12px}
 #okSalir350{position:fixed;left:14px;bottom:92px;z-index:2147482000;background:#0b3556;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 18px;font:800 15px Inter,system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(11,53,86,.3);touch-action:manipulation}
 </style>
-<script id="ok-v366-claves">
+<script id="ok-v367-claves">
 (function(){
 'use strict';
-/* v366 (orden Darwin 2026-12-27): cada perfil su clave diferente.
+/* v367 (orden Darwin 2026-12-27): cada perfil su clave diferente.
    Ninos, Jovenes, Adultos y Padres: usuario individual con clave propia
    de 4 numeros, distinta de la de los demas espacios (no una generica).
    Salir bloquea ese espacio; volver a entrar pide su clave. Desbloquear
@@ -22387,7 +22387,7 @@ function showPad(r,mode){
      +'<div class="grid350">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(n){
         return '<button type="button" data-k350="'+n+'">'+n+'</button>'}).join('')+'</div>'
      +'<button type="button" class="back350" id="ok350ClaveBack">'+esc(t.back)+'</button>'
-     +'<p>v366</p></div>';
+     +'<p>v367</p></div>';
     ov.querySelectorAll('[data-k350]').forEach(function(b){b.onclick=function(){press(b.dataset.k350)}});
     ov.querySelector('#ok350ClaveBack').onclick=function(){leave(r)};
   }
@@ -22454,7 +22454,7 @@ function tick(){
   /* Primero la presentacion/terminos y el alta de usuario de cada espacio. */
   if(document.getElementById('okEntrada350')||document.getElementById('okPerfil350')) return;
   var all=profiles();
-  if(!all[r]) return; /* el alta v366 crea el usuario; luego su clave */
+  if(!all[r]) return; /* el alta v367 crea el usuario; luego su clave */
   adopt(r); all=profiles();
   if(!all[r].pinHash){showPad(r,'create');return}
   if(!unlocked(r)) showPad(r,'enter');
@@ -22465,8 +22465,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.OK_CLAVES350={role:role,unlocked:unlocked,leave:leave};
 })();
 </script>
-<style id="ok-v366-logo-sos-css">
-/* v366 (Darwin 2026-12-27): nunca dos logos en la misma pagina.
+<style id="ok-v367-logo-sos-css">
+/* v367 (Darwin 2026-12-27): nunca dos logos en la misma pagina.
    Un solo emblema centrado; el nombre no repite el logo. */
 #okRole306 .wrap>img.word,#okEntrada350 img.word{display:none!important}
 #okEntrada350 img.emb{display:block;margin:0 auto}
@@ -22476,9 +22476,9 @@ img[data-ok350-logo-dup="1"]{display:none!important}
    siempre a mano en emergencia, nunca en medio de la lista. */
 #okRole306 .btn.sos{position:fixed!important;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:auto!important;max-width:72vw;margin:0!important;padding:11px 18px!important;border-radius:999px!important;font-size:15px!important;font-weight:800;line-height:1.2;box-shadow:0 10px 24px rgba(180,20,20,.35);z-index:9990}
 </style>
-<script id="ok-v366-logo-sos">
+<script id="ok-v367-logo-sos">
 (function(){
-/* v366 logo unico global: las capas viejas pintaban su emblema y la capa
+/* v367 logo unico global: las capas viejas pintaban su emblema y la capa
    de espacios el suyo encima (dos logos en Ninos/Jovenes/Adultos/Padres
    y en el PIN). Se queda UN emblema: el del espacio/entrada abierto;
    cualquier otro emblema o nombre OKAPIZO visible se oculta. No toca
@@ -22511,8 +22511,8 @@ window.__ok350LogoSos={clean:clean};
 })();
 </script>
 
-<style id="ok-v366-logo-unico-css">
-/* v366 (orden Darwin 2026-12-27): logo unico, centrado y armonico.
+<style id="ok-v367-logo-unico-css">
+/* v367 (orden Darwin 2026-12-27): logo unico, centrado y armonico.
    Nunca dos logos en la misma pagina; en el PIN, un solo emblema
    centrado, sin segundo emblema ni nombre repetido debajo. */
 #okRole306 .wrap{text-align:center;position:relative}
@@ -22528,10 +22528,10 @@ body.ok-pin350u .topbar,body.ok-pin350u #drawer{display:none!important}
 .topbar .brand>img[src*="okapizo-emblem"]{width:34px!important;height:34px!important;flex:none!important;object-fit:contain!important}
 img[data-ok350u-dup="1"]{display:none!important}
 </style>
-<script id="ok-v366-logo-unico">
+<script id="ok-v367-logo-unico">
 (function(){
 'use strict';
-/* v366 logo unico: limpia duplicados de capas viejas en la pantalla
+/* v367 logo unico: limpia duplicados de capas viejas en la pantalla
    visible (PIN incluido). No toca portadas, tarjetas, avatares ni
    pictogramas. */
 var EXCLUDE='.book,[data-book],.card,.pic,.chat-ava,.chatrow,.chat-row,.rc-ava,.puz,.puz-preview,.recipecard,.okstory-dialog,figure,.avatar,.ok-mood-face,.regtypes,.choice,.parentHero,.pair,.tile,.fav,#asstFab';
@@ -22577,10 +22577,10 @@ window.__ok350LogoUnico={clean:clean};
 })();
 </script>
 
-<script id="ok-v366-ninos-audio">
+<script id="ok-v367-ninos-audio">
 (function(){
 'use strict';
-/* v366 (Mariangel: audio Ninos no funciona): pictogramas, Calma y
+/* v367 (Mariangel: audio Ninos no funciona): pictogramas, Calma y
    audiolibro de Ninos suenan con clip directo y sin competencia. */
 function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
 function isKid(){return st().role==='nino'}
@@ -22593,9 +22593,9 @@ var CANON351={'Yes':'Sí','No':'No','Water':'Agua','Eat':'Comer','Bathroom':'Ba�
 function clip351(label){
   var canon=CANON351[label]||label,l=lang(),v=voice();
   if(BOMBON351[canon]){var slug=BOMBON351[canon];
-    return l==='es'?('audio/clips/es/'+v+'/es-'+v+'-'+slug+'.mp3?v=366')
-                   :('audio/clips/en/'+(v==='hombre'?'man':'woman')+'/en-us-'+(v==='hombre'?'man':'woman')+'-'+BOMBON_EN351[slug]+'.mp3?v=366');}
-  if(EXTRA351[canon])return 'audio/clips-extra/'+l+'/'+v+'/'+EXTRA351[canon]+'.mp3?v=366';
+    return l==='es'?('audio/clips/es/'+v+'/es-'+v+'-'+slug+'.mp3?v=367')
+                   :('audio/clips/en/'+(v==='hombre'?'man':'woman')+'/en-us-'+(v==='hombre'?'man':'woman')+'-'+BOMBON_EN351[slug]+'.mp3?v=367');}
+  if(EXTRA351[canon])return 'audio/clips-extra/'+l+'/'+v+'/'+EXTRA351[canon]+'.mp3?v=367';
   return '';
 }
 var cur351=null;
@@ -22631,7 +22631,7 @@ document.addEventListener('click',function(e){
   if(!e.target.closest)return;
   var listen=e.target.closest('#ok350CalmaListen');
   if(listen){e.preventDefault();e.stopPropagation();
-    play351('audio/secciones/calma-'+lang()+'-'+voice()+'.mp3?v=366');return;}
+    play351('audio/secciones/calma-'+lang()+'-'+voice()+'.mp3?v=367');return;}
   var nb=e.target.closest('[data-noise350]');
   if(nb){e.preventDefault();e.stopPropagation();
     var ov=nb.closest('#okCalma350');
@@ -22670,16 +22670,16 @@ markDur351();
 window.__ok351={clip:clip351,play:play351,markDur:markDur351};
 })();
 </script>
-<style id="ok-v366-final-css">
-/* v366: la cabecera vieja y el flotante no repiten el emblema del espacio */
+<style id="ok-v367-final-css">
+/* v367: la cabecera vieja y el flotante no repiten el emblema del espacio */
 .topbar img[src*="okapizo-emblem"],#asstFab img[src*="okapizo-emblem"],#drawer img[src*="okapizo-emblem"]{display:none!important}
-/* v366: el wordmark no repite el logo bajo el emblema: un solo logo */
+/* v367: el wordmark no repite el logo bajo el emblema: un solo logo */
 img.word,img[src*="okapizo-wordmark"]{display:none!important}
 </style>
-<script id="ok-v366-final">
+<script id="ok-v367-final">
 (function(){
 'use strict';
-/* v366 final: UN solo emblema visible en toda la pantalla (publica v350
+/* v367 final: UN solo emblema visible en toda la pantalla (publica v350
    mostraba dos: cabecera vieja + espacio/PIN/presentacion). Las capas
    anteriores excluian .parentHero y solo limpiaban su propio ambito.
    Prioridad: presentacion > clave/perfil/calma > espacio > pagina.
@@ -22729,8 +22729,8 @@ window.__ok351Final={clean:clean};
 })();
 </script>
 
-<style id="ok-v366-sos-subespacio-css">
-/* v366 (Darwin 2026-12-27): el SOS incomoda en medio de la lista y no
+<style id="ok-v367-sos-subespacio-css">
+/* v367 (Darwin 2026-12-27): el SOS incomoda en medio de la lista y no
    tiene subespacio. Fuera de la lista: un solo boton circular pequeno,
    minimalista y estrategico, con su espacio reservado abajo para que
    nunca tape contenido ni estorbe entre las opciones. */
@@ -22746,7 +22746,7 @@ window.__ok351Final={clean:clean};
 #okSosFab351:active{transform:scale(.94)}
 body.ok-sos351-space #okRole306 .wrap,body.ok-sos351-space #main{padding-bottom:170px!important}
 </style>
-<script id="ok-v366-sos-subespacio">
+<script id="ok-v367-sos-subespacio">
 (function(){
 'use strict';
 /* SOS con subespacio propio: fuera de la lista, circular pequeno fijo
@@ -22799,7 +22799,7 @@ sync();
 window.__ok351Sos={sync:sync,fab:fab};
 })();
 </script>
-<style id="ok-v366-sensorial-css">
+<style id="ok-v367-sensorial-css">
 .sens351{font-family:Inter,system-ui,sans-serif;color:#173f6e;text-align:left}
 .sens351 .card{background:#fffdf6;border:1px solid #eee0b8;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(11,53,86,.07)}
 .sens351 h3{margin:0 0 6px;color:#0b3556;font-size:20px}
@@ -22820,8 +22820,8 @@ window.__ok351Sos={sync:sync,fab:fab};
 .to351 .act:first-of-type{border-top:0}
 .to351 strong{color:#0b3556}
 </style>
-<script id="ok-v366-sensorial">
-/* v366 Perfil sensorial Padres completo sentido por sentido (8 sentidos,
+<script id="ok-v367-sensorial">
+/* v367 Perfil sensorial Padres completo sentido por sentido (8 sentidos,
    preguntas rellenables, guardado solo en el telefono) + Calma Ninos con
    terapia ocupacional en casa. ES/EN. Orientativo: no diagnostica. */
 (function(){
@@ -22935,8 +22935,8 @@ sync();window.__ok351Sensorial={sync:sync,senses:SENSES.length};
 })();
 </script>
 
-<style id="ok-v366-frase-css">
-/* v366 frase del dia tal cual era (.home-phrase), primera al abrir
+<style id="ok-v367-frase-css">
+/* v367 frase del dia tal cual era (.home-phrase), primera al abrir
    cada perfil Niños/Jóvenes/Adultos/Padres: leer, escuchar, compartir. */
 #okRole306 .home-phrase{background:#fdf8ec;border:1px solid #f0e2bc;border-radius:18px;padding:10px 14px;margin:0 0 12px;text-align:left;font-family:Inter,system-ui,sans-serif}
 #okRole306 .home-phrase small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6d1f}
@@ -22945,7 +22945,7 @@ sync();window.__ok351Sensorial={sync:sync,senses:SENSES.length};
 #okRole306 .home-phrase button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ecd9a8;background:#fff;color:#173a56;font:650 14px Inter,system-ui,sans-serif;box-shadow:none;cursor:pointer}
 @media(max-width:400px){#okRole306 .home-phrase button{flex:1;white-space:nowrap;font-size:13.5px;padding:8px 10px}}
 </style>
-<script id="ok-v366-frase">
+<script id="ok-v367-frase">
 (function(){
 'use strict';
 function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
@@ -22961,7 +22961,7 @@ function listen(l,i,text){
  try{document.querySelectorAll('audio').forEach(function(a){try{a.pause()}catch(e){}})}catch(e){}
  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
  var who=st().voice==='hombre'?'padre':'madre';
- var src='audio/'+l+'/'+who+'-frase-'+String(i+1).padStart(2,'0')+'.mp3?v=366';
+ var src='audio/'+l+'/'+who+'-frase-'+String(i+1).padStart(2,'0')+'.mp3?v=367';
  try{if(audio){audio.pause();audio=null}audio=new Audio(src);audio.volume=1;
   var p=audio.play();if(p&&p.catch)p.catch(function(){});
  }catch(e){}
@@ -23019,15 +23019,15 @@ sync();window.__ok351Frase={sync:sync};
 })();
 </script>
 
-<style id="ok-v366-calma-rutas-css">
-/* v366 rutas Calma/Mi familia: la pantalla Calma por edad siempre
+<style id="ok-v367-calma-rutas-css">
+/* v367 rutas Calma/Mi familia: la pantalla Calma por edad siempre
    visible y tocable encima del inicio (debajo de la clave del espacio). */
 #okCalma350{z-index:2147482500!important;visibility:visible!important;pointer-events:auto!important}
 </style>
-<script id="ok-v366-calma-rutas">
+<script id="ok-v367-calma-rutas">
 (function(){
 'use strict';
-/* v366 (Darwin 2026-12-27): Calma no abria en ningun perfil y en Padres
+/* v367 (Darwin 2026-12-27): Calma no abria en ningun perfil y en Padres
    Mi familia entraba a Calma. Causa: la puerta antigua de sesion
    (ok-preentry + intro "Entrar sin sesion") seguia abierta tapando el
    inicio nuevo tras la presentacion: el toque a Calma caia en esa puerta
@@ -23077,7 +23077,7 @@ document.addEventListener('click',function(e){
 window.__ok351CalmaRutas={dismissOldAuth:dismissOldAuth};
 })();
 </script>
-<style id="ok-v366-parlante-css">
+<style id="ok-v367-parlante-css">
 .parl351{background:#fff8e7;border:1.5px solid #d9a441;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-family:Inter,system-ui,sans-serif}
 .parl351 h3{margin:0 0 8px;color:#0b3556;font-size:17px}
 .parl351 p{margin:6px 0;line-height:1.55;color:#173f6e}
@@ -23085,8 +23085,8 @@ window.__ok351CalmaRutas={dismissOldAuth:dismissOldAuth};
 .okParl351Mini{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:50%;border:1.5px solid #d9a441;background:#fff8e7;font-size:20px;cursor:pointer;margin:4px 0 4px 8px;vertical-align:middle;touch-action:manipulation}
 .okParl351Mini.on{background:#0b3556}
 </style>
-<script id="ok-v366-parlante">
-/* v366 parlante en todo texto: cada parte con su tarjeta escrita
+<script id="ok-v367-parlante">
+/* v367 parlante en todo texto: cada parte con su tarjeta escrita
    (Objetivo/Funcion/Aqui encontraras o texto exacto) y boton Escuchar con
    voz natural grabada ES/EN mujer/hombre; y parlante pequeno en cada texto
    explicativo largo, que reproduce el clip grabado de su seccion.
@@ -23125,8 +23125,8 @@ function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function visible(el){return !!(el&&(el.offsetParent||el.getClientRects().length))}
 function keyOf(txt){for(var i=0;i<MATCH.length;i++)if(MATCH[i][1].test(txt))return MATCH[i][0];return null}
 function urlFor(key){
- if(key==='inicio')return BASE+'audio/inicio/inicio-'+lang()+'-'+voice()+'.mp3?v=366';
- return BASE+'audio/secciones/'+key+'-'+lang()+'-'+voice()+'.mp3?v=366';}
+ if(key==='inicio')return BASE+'audio/inicio/inicio-'+lang()+'-'+voice()+'.mp3?v=367';
+ return BASE+'audio/secciones/'+key+'-'+lang()+'-'+voice()+'.mp3?v=367';}
 var audio=null,curBtn=null;
 function resetBtn(){if(curBtn){curBtn.classList.remove('on');
  curBtn.innerHTML=curBtn.dataset.parlLabel||'🔊';curBtn=null}}
@@ -23236,7 +23236,7 @@ var ticks=0,iv=setInterval(function(){queue();if(++ticks>10)clearInterval(iv)},5
 window.__ok351Parlante={scan:scan,play:play};
 })();
 </script>
-<style id="okapizo-v366-fix">html,body{overflow-x:hidden!important}img{max-width:100%!important}[class*="hero"],[class*="banner"]{overflow:hidden!important}[class*="hero"] img,[class*="banner"] img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block}</style><script id="okapizo-v366-fix-js">(function(){function fix(){var imgs=[].slice.call(document.images).filter(function(i){var s=((i.currentSrc||i.src||"")+" "+(i.alt||"")+" "+(i.className||"")).toLowerCase();return s.indexOf("logo")>-1||s.indexOf("okapizo")>-1;});var seen=false;imgs.forEach(function(i){var r=i.getBoundingClientRect();var vis=r.width>0&&r.height>0&&getComputedStyle(i).visibility!=="hidden";if(!vis&&!i.dataset.ok353)return;if(seen){i.dataset.ok353="1";var p=i.parentElement;if(p&&p.children.length===1&&!p.textContent.trim()){p.style.display="none";}else{i.style.display="none";}}else{seen=true;}});}setInterval(fix,600);document.addEventListener("click",function(){setTimeout(fix,60);setTimeout(fix,400);},true);window.addEventListener("hashchange",function(){setTimeout(fix,60);});fix();})();</script><script id="ok356-js">(function(){function cand(i){var e=i.parentElement;while(e&&e!==document.body){var c=getComputedStyle(e);if(c.display==="none"||c.visibility==="hidden")return false;if(e.tagName==="DIALOG"&&!e.open)return false;var r=e.getBoundingClientRect();if(r.width>0&&(r.right<=0||r.left>=innerWidth))return false;e=e.parentElement;}return true;}function speakers(){var bs=[].slice.call(document.querySelectorAll("button")).filter(function(b){return /🔊|🔈|escuchar/i.test(b.textContent+" "+(b.getAttribute("aria-label")||""));});var groups=new Map();bs.forEach(function(b){var e=b.parentElement,best=null;for(var n=0;e&&n<8;n++,e=e.parentElement){var t=(e.textContent||"");if(/sensorial/i.test(t)&&t.length<2500)best=e;}if(best){if(!groups.has(best))groups.set(best,[]);groups.get(best).push(b);}});groups.forEach(function(list){list.forEach(function(b,idx){if(idx>0)b.style.display="none";});});}function fix(){var logos=[].slice.call(document.querySelectorAll('img[alt="OKAPIZO" i]'));var chosen=null;logos.forEach(function(i){if(!chosen&&cand(i))chosen=i;});logos.forEach(function(i){i.classList.toggle("ok356-logo",i===chosen);});speakers();}new MutationObserver(function(){requestAnimationFrame(fix);}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["open","class","style","hidden"]});document.addEventListener("click",function(){setTimeout(fix,30);setTimeout(fix,300);},true);setInterval(fix,400);fix();})();</script><script id="ok357-js">(function(){function fix(){document.querySelectorAll("button,a").forEach(function(b){if(/Necesito ayuda ahora/i.test(b.textContent||"")){b.style.background="#fff1f2";b.style.color="#9f1239";b.style.border="2px solid #fda4af";b.style.borderRadius="18px";b.style.boxShadow="0 4px 14px rgba(159,18,57,.12)";b.style.fontWeight="700";}});}setInterval(fix,500);document.addEventListener("click",function(){setTimeout(fix,50);},true);fix();})();</script><style id="ok358-style">.ok358{font-family:system-ui,sans-serif;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:18px;margin:16px auto;max-width:680px;box-shadow:0 6px 24px rgba(0,0,0,.06);color:#1f2937}.ok358 h3{margin:0 0 6px;font-size:20px}.ok358 p{line-height:1.5}.ok358 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ok358 button{border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:600}.ok358 button.sel{background:#ecfeff;border-color:#06b6d4}.ok358 .sol{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:14px;margin-top:12px}.ok358 .src{font-size:12px;color:#6b7280}</style>
+<style id="okapizo-v367-fix">html,body{overflow-x:hidden!important}img{max-width:100%!important}[class*="hero"],[class*="banner"]{overflow:hidden!important}[class*="hero"] img,[class*="banner"] img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block}</style><script id="okapizo-v367-fix-js">(function(){function fix(){var imgs=[].slice.call(document.images).filter(function(i){var s=((i.currentSrc||i.src||"")+" "+(i.alt||"")+" "+(i.className||"")).toLowerCase();return s.indexOf("logo")>-1||s.indexOf("okapizo")>-1;});var seen=false;imgs.forEach(function(i){var r=i.getBoundingClientRect();var vis=r.width>0&&r.height>0&&getComputedStyle(i).visibility!=="hidden";if(!vis&&!i.dataset.ok353)return;if(seen){i.dataset.ok353="1";var p=i.parentElement;if(p&&p.children.length===1&&!p.textContent.trim()){p.style.display="none";}else{i.style.display="none";}}else{seen=true;}});}setInterval(fix,600);document.addEventListener("click",function(){setTimeout(fix,60);setTimeout(fix,400);},true);window.addEventListener("hashchange",function(){setTimeout(fix,60);});fix();})();</script><script id="ok356-js">(function(){function cand(i){var e=i.parentElement;while(e&&e!==document.body){var c=getComputedStyle(e);if(c.display==="none"||c.visibility==="hidden")return false;if(e.tagName==="DIALOG"&&!e.open)return false;var r=e.getBoundingClientRect();if(r.width>0&&(r.right<=0||r.left>=innerWidth))return false;e=e.parentElement;}return true;}function speakers(){var bs=[].slice.call(document.querySelectorAll("button")).filter(function(b){return /🔊|🔈|escuchar/i.test(b.textContent+" "+(b.getAttribute("aria-label")||""));});var groups=new Map();bs.forEach(function(b){var e=b.parentElement,best=null;for(var n=0;e&&n<8;n++,e=e.parentElement){var t=(e.textContent||"");if(/sensorial/i.test(t)&&t.length<2500)best=e;}if(best){if(!groups.has(best))groups.set(best,[]);groups.get(best).push(b);}});groups.forEach(function(list){list.forEach(function(b,idx){if(idx>0)b.style.display="none";});});}function fix(){var logos=[].slice.call(document.querySelectorAll('img[alt="OKAPIZO" i]'));var chosen=null;logos.forEach(function(i){if(!chosen&&cand(i))chosen=i;});logos.forEach(function(i){i.classList.toggle("ok356-logo",i===chosen);});speakers();}new MutationObserver(function(){requestAnimationFrame(fix);}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["open","class","style","hidden"]});document.addEventListener("click",function(){setTimeout(fix,30);setTimeout(fix,300);},true);setInterval(fix,400);fix();})();</script><script id="ok357-js">(function(){function fix(){document.querySelectorAll("button,a").forEach(function(b){if(/Necesito ayuda ahora/i.test(b.textContent||"")){b.style.background="#fff1f2";b.style.color="#9f1239";b.style.border="2px solid #fda4af";b.style.borderRadius="18px";b.style.boxShadow="0 4px 14px rgba(159,18,57,.12)";b.style.fontWeight="700";}});}setInterval(fix,500);document.addEventListener("click",function(){setTimeout(fix,50);},true);fix();})();</script><style id="ok358-style">.ok358{font-family:system-ui,sans-serif;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:18px;margin:16px auto;max-width:680px;box-shadow:0 6px 24px rgba(0,0,0,.06);color:#1f2937}.ok358 h3{margin:0 0 6px;font-size:20px}.ok358 p{line-height:1.5}.ok358 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ok358 button{border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:600}.ok358 button.sel{background:#ecfeff;border-color:#06b6d4}.ok358 .sol{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:14px;margin-top:12px}.ok358 .src{font-size:12px;color:#6b7280}</style>
 <script id="ok358-js">(function(){
 var S={"Oído":["Estás entrando en oído. Esto sirve para notar cómo afectan los sonidos y preparar apoyos.","Baja el volumen, avisa antes de ruidos, ofrece auriculares o un rincón tranquilo y alterna con pausas."],"Tacto":["Estás entrando en tacto. Esto sirve para conocer texturas, ropa y contacto que ayudan o molestan.","Ofrece opciones de textura, ropa cómoda, presión profunda si gusta y respeta el no al contacto."],"Vista":["Estás entrando en vista. Esto sirve para ajustar luz, colores y cantidad de estímulos visuales.","Reduce brillos, ordena el espacio, usa apoyos visuales claros y pausas de mirada."],"Gusto":["Estás entrando en gusto. Esto sirve para explorar sabores y texturas de comida sin presión.","Presenta alimentos conocidos junto a uno nuevo, en porciones pequeñas y sin obligar."],"Olfato":["Estás entrando en olfato. Esto sirve para detectar olores que calman o saturan.","Ventila, evita perfumes fuertes y ten un olor agradable de referencia si ayuda."],"Propiocepción":["Estás entrando en propiocepción. Esto sirve para sentir el cuerpo, la fuerza y la postura.","Propón empujar, cargar peso seguro, abrazos de presión si gustan y pausas de movimiento."],"Vestibular":["Estás entrando en vestibular. Esto sirve para el equilibrio y el movimiento.","Ofrece balanceo suave, giros controlados y parar si hay mareo; seguridad primero."],"Interocepción":["Estás entrando en interocepción. Esto sirve para notar hambre, sed, cansancio o ganas de ir al baño.","Usa rutinas y recordatorios amables para beber, comer, descansar e ir al baño."]};
 var age=localStorage.getItem("ok358-age")||"Hijo";var picks=JSON.parse(localStorage.getItem("ok358-picks")||"[]");
@@ -23273,10 +23273,10 @@ var contacts=JSON.parse(localStorage.getItem("ok360-contacts")||"[]");var msgs=J
 function save(){localStorage.setItem("ok360-contacts",JSON.stringify(contacts));localStorage.setItem("ok360-msgs",JSON.stringify(msgs));}
 function build(){if(document.getElementById("ok360"))return;var d=document.createElement("section");d.id="ok360";d.style.display="none";d.innerHTML="<div class='wrap'><div class='row'><button id='ok360-close'>← Volver</button><h2 style='margin:0'>Okapizo Conecta</h2></div><p>Chat de mensajería para personas adultas elegidas por ti. Sin llamadas.</p><div class='card'><label><input type='checkbox' id='ok360-adult'> Soy mayor de edad y elijo a mis contactos</label><p>Tu código: <strong>"+code+"</strong> <button id='ok360-sharecode'>Compartir código</button></p><label><input type='checkbox' id='ok360-notify'> Avisos de mensajes</label></div><div class='card'><h3>Contactos elegidos</h3><input type='text' id='ok360-name' placeholder='Nombre o código del contacto'><button class='primary' id='ok360-add'>Añadir contacto</button><div class='row' id='ok360-contacts' style='margin-top:10px'></div></div><div class='card'><h3 id='ok360-title'>Chat</h3><div id='ok360-thread'></div><input type='text' id='ok360-text' placeholder='Escribe un mensaje, enlace o código'><div class='row'><button class='primary' id='ok360-send'>Enviar</button><label>📎 Archivo/foto <input type='file' id='ok360-file' accept='image/*,.pdf,.txt,.doc,.docx' style='max-width:180px'></label><button id='ok360-link'>Compartir enlace</button></div><p style='color:#6b7280;font-size:13px'>Comparte solo con contactos elegidos. No compartas datos sensibles.</p></div></div>";document.body.appendChild(d);
 d.querySelector("#ok360-close").onclick=function(){d.style.display="none";history.replaceState(null,"","#inicio");};
-d.querySelector("#ok360-sharecode").onclick=function(){var t="Mi código Okapizo Conecta: "+code+" "+location.origin+"/app/?v=366#conecta-chat";if(navigator.share)navigator.share({title:"Okapizo Conecta",text:t});else if(navigator.clipboard){navigator.clipboard.writeText(t);alert("Código copiado.");}};
+d.querySelector("#ok360-sharecode").onclick=function(){var t="Mi código Okapizo Conecta: "+code+" "+location.origin+"/app/?v=367#conecta-chat";if(navigator.share)navigator.share({title:"Okapizo Conecta",text:t});else if(navigator.clipboard){navigator.clipboard.writeText(t);alert("Código copiado.");}};
 d.querySelector("#ok360-add").onclick=function(){if(!d.querySelector("#ok360-adult").checked){alert("Confirma que eres mayor de edad.");return;}var v=d.querySelector("#ok360-name").value.trim();if(!v)return;if(contacts.indexOf(v)<0)contacts.push(v);current=v;save();render();};
 d.querySelector("#ok360-send").onclick=function(){send(d.querySelector("#ok360-text").value);d.querySelector("#ok360-text").value="";};
-d.querySelector("#ok360-link").onclick=function(){send(location.origin+"/app/?v=366#conecta-chat");};
+d.querySelector("#ok360-link").onclick=function(){send(location.origin+"/app/?v=367#conecta-chat");};
 d.querySelector("#ok360-file").onchange=function(e){var f=e.target.files[0];if(!f)return;if(f.type.indexOf("image/")===0&&f.size<1500000){var r=new FileReader();r.onload=function(){send("📷 "+f.name,r.result);};r.readAsDataURL(f);}else send("📎 Archivo: "+f.name);};
 d.querySelector("#ok360-notify").onchange=function(e){if(e.target.checked&&window.Notification)Notification.requestPermission();};
 function send(t,img){if(!d.querySelector("#ok360-adult").checked){alert("Confirma que eres mayor de edad.");return;}if(!current){alert("Añade primero un contacto elegido.");return;}if(!t&&!img)return;msgs[current]=msgs[current]||[];msgs[current].push({t:t||"",img:img||"",at:new Date().toLocaleTimeString()});save();render();if(d.querySelector("#ok360-notify").checked&&window.Notification&&Notification.permission==="granted")new Notification("Okapizo Conecta",{body:"Mensaje guardado para "+current});}
