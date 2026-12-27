@@ -20550,7 +20550,7 @@ function playTitle(b){var n=b.getAttribute('data-bookn');var l=lang(),v=voice();
  if(key===lastBookKey&&now-lastBookAt<900)return true;lastBookKey=key;lastBookAt=now;
  try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(60000)}catch(e){}
  if(!n){speak328(visible);return true}
- try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=332');a.volume=1;
+ try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=333');a.volume=1;
   var done=false;function fail(){if(!done){done=true;speak328(visible)}}
   a.onerror=fail;var pr=a.play();if(pr&&pr.catch)pr.catch(fail);return true}catch(e){speak328(visible);return true}}
 document.addEventListener('click',function(ev){var t=ev.target;var b=t&&t.closest?t.closest('[data-book]'):null;if(!b)return;
@@ -20628,7 +20628,7 @@ function ttsFallback(text){try{var u=new SpeechSynthesisUtterance(text);u.lang=l
 function speak(text,topic){lastAnswer=text;lastClip=topic||'';
  stopClip();try{speechSynthesis.cancel()}catch(e){}
  if(topic){var r=role()||'adulto';
-  try{curClipAudio=new Audio('audio/amigo/'+r+'-'+topic+'-'+lang()+'-'+voice()+'.mp3?v=332');
+  try{curClipAudio=new Audio('audio/amigo/'+r+'-'+topic+'-'+lang()+'-'+voice()+'.mp3?v=333');
    var pr=curClipAudio.play();
    if(pr&&pr.catch)pr.catch(function(){ttsFallback(text)});
    curClipAudio.onerror=function(){ttsFallback(text)};
@@ -20694,7 +20694,7 @@ window.OK_FRIEND329={open:openFriend,answer:answer,ensureButton:ensureButton,tex
 
 
 <script id="okListen332">
-/* v332 Escuchar en inicio/selector y cada espacio: narra mision, vision,
+/* v333 Escuchar inicio corregido: contraste azul oscuro/texto blanco, clips inicio ES/EN mujer/hombre audibles, Parar visible. v332 Escuchar en inicio/selector y cada espacio: narra mision, vision,
    objetivo y por que fue creada, ES/EN, mujer/hombre, clips grabados. */
 (function(){'use strict';
 function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
@@ -20705,33 +20705,43 @@ var TXT={
  text:'Escucha OKAPIZO. Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla. Nuestra misión: que cada persona pueda decir lo que siente y necesita, y que cada familia tenga ayuda clara y tranquila cada día. Nuestra visión: un mundo donde cada corazón tiene su voz y cada familia es escuchada, comprendida e incluida. Nuestro objetivo: comunicar, calmar, organizar el día y crecer a su ritmo, con pictogramas y voces según la edad. Por qué fue creada OKAPIZO: nació de una familia que vive el TEA, para que nadie se sienta solo cuando faltan las palabras. Acompaña con amor; no diagnostica ni sustituye profesionales.'},
  en:{btn:'🔊 Listen to OKAPIZO',sub:'Mission, vision, goal and why it was created',stop:'⏹ Stop',playing:'🔊 Listening… tap to stop',
  text:'Listen to OKAPIZO. Every heart has a voice. OKAPIZO helps you hear it. Our mission: that every person can say what they feel and need, and every family has calm, clear help every day. Our vision: a world where every heart has a voice and every family is heard, understood and included. Our goal: communicate, calm, organise the day and grow at their own pace, with pictograms and voices by age. Why OKAPIZO was created: it was born from a family living with autism, so nobody feels alone when words are missing. It accompanies with love; it does not diagnose or replace professionals.'}};
-var audio=null,playing=false;
-function clip(){return 'audio/inicio/inicio-'+lang()+'-'+voice()+'.mp3?v=332'}
-function refresh(){var b=document.getElementById('okListen332Btn');if(!b)return;var t=TXT[lang()];
- b.innerHTML='<span style="font-size:23px">'+(playing?t.playing:t.btn)+'</span><small style="display:block;font-size:14px;font-weight:600;color:#dbe7ff;margin-top:2px">'+t.sub+'</small>';
- b.setAttribute('aria-label',playing?t.stop:t.btn);b.setAttribute('aria-pressed',playing?'true':'false');
- var sp=document.getElementById('okListen332Stop');if(sp){sp.textContent=t.stop;sp.style.display=playing?'block':'none'}}
+var audio=null,playing=false,lastKey='';
+function clipPath(){var dir=location.pathname;dir=dir.endsWith('/')?dir:dir.slice(0,dir.lastIndexOf('/')+1);if(!/\/app\/$/.test(dir))dir='/app/';return dir+'audio/inicio/inicio-'+lang()+'-'+voice()+'.mp3'}
+function clip(){return clipPath()+'?v=333'}
+function ensureCss(){if(document.getElementById('okListen333Css'))return;var c=document.createElement('style');c.id='okListen333Css';
+ c.textContent='#okListen332Btn{display:block!important;width:100%!important;box-sizing:border-box!important;margin:14px 0 8px!important;padding:18px!important;border-radius:22px!important;border:3px solid #d9a441!important;background:#0b2a5b!important;background-image:linear-gradient(145deg,#08244d,#123f7d)!important;color:#fff!important;font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;min-height:76px!important;cursor:pointer!important;text-align:center!important;opacity:1!important;visibility:visible!important}'
+ +'#okListen332Btn span,#okListen332Btn small{color:#fff!important;opacity:1!important;visibility:visible!important}'
+ +'#okListen332Btn small{color:#eaf2ff!important}'
+ +'#okListen332Stop{display:block!important;width:100%!important;box-sizing:border-box!important;margin:0 0 14px!important;padding:15px!important;border-radius:999px!important;border:2px solid #b42318!important;background:#fff!important;color:#b42318!important;font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;font-size:18px!important;min-height:56px!important;cursor:pointer!important;opacity:1!important;visibility:visible!important}'
+ +'#okListen332Stop[aria-disabled="true"]{opacity:.55!important}';
+ document.head.appendChild(c)}
+function refresh(){ensureCss();var b=document.getElementById('okListen332Btn');if(!b)return;var t=TXT[lang()];
+ var key=lang()+'|'+voice()+'|'+playing;var sp=document.getElementById('okListen332Stop');
+ if(sp){if(sp.textContent!==t.stop)sp.textContent=t.stop;sp.style.display='block';sp.setAttribute('aria-disabled',playing?'false':'true')}
+ if(key===lastKey)return;lastKey=key;
+ b.innerHTML='<span style="font-size:23px;color:#fff">'+(playing?t.playing:t.btn)+'</span><small style="display:block;font-size:14px;font-weight:600;color:#eaf2ff;margin-top:2px">'+t.sub+'</small>';
+ b.setAttribute('aria-label',playing?t.stop:t.btn);b.setAttribute('aria-pressed',playing?'true':'false')}
 function stop(){playing=false;if(audio){try{audio.pause();audio.currentTime=0}catch(e){}audio=null}
  try{speechSynthesis.cancel()}catch(e){}refresh()}
-function fallback(){try{var u=new SpeechSynthesisUtterance(TXT[lang()].text);u.lang=lang()==='en'?'en-US':'es-ES';u.rate=.92;u.pitch=voice()==='hombre'?.78:1.04;
- u.onend=function(){playing=false;refresh()};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){playing=false;refresh()}}
+function fallback(){try{var u=new SpeechSynthesisUtterance(TXT[lang()].text);u.lang=lang()==='en'?'en-US':'es-ES';u.rate=.92;u.pitch=voice()==='hombre'?.78:1.04;u.volume=1;
+ u.onend=function(){playing=false;refresh()};u.onerror=function(){playing=false;refresh()};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){playing=false;refresh()}}
 function play(){if(playing){stop();return}stop();playing=true;refresh();
- audio=new Audio(clip());audio.preload='auto';
- audio.onended=function(){playing=false;audio=null;refresh()};
- audio.onerror=function(){audio=null;if(playing)fallback()};
- var p=audio.play();if(p&&p.catch)p.catch(function(){if(playing)fallback()})}
+ var triedPlain=false;
+ function attempt(src){audio=new Audio(src);audio.preload='auto';audio.volume=1;audio.muted=false;try{audio.setAttribute('playsinline','')}catch(e){}
+  audio.onended=function(){playing=false;audio=null;refresh()};
+  audio.onerror=function(){if(!playing)return;audio=null;if(!triedPlain){triedPlain=true;attempt(clipPath())}else fallback()};
+  try{audio.load()}catch(e){}
+  var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){if(!playing)return;if(!triedPlain){triedPlain=true;attempt(clipPath())}else fallback()})}
+ attempt(clip())}
 function isStart(wrap){return !!(wrap.querySelector('.choice[data-role]')||wrap.querySelector('.parentHero')||wrap.querySelector('.grid .card')||wrap.querySelector('.row'))}
-function ensure(){var root=document.getElementById('okRole306');if(!root||root.style.display==='none')return;
+function ensure(){ensureCss();var root=document.getElementById('okRole306');if(!root||root.style.display==='none')return;
  var wrap=root.querySelector('.wrap');if(!wrap||!isStart(wrap))return;
  var old=document.getElementById('okListen332Btn');
  if(old&&wrap.contains(old)){refresh();return}
- if(old)old.remove();var oldStop=document.getElementById('okListen332Stop');if(oldStop)oldStop.remove();
+ if(old)old.remove();var oldStop=document.getElementById('okListen332Stop');if(oldStop)oldStop.remove();lastKey='';
  var b=document.createElement('button');b.id='okListen332Btn';b.type='button';
- b.style.cssText='display:block;width:100%;box-sizing:border-box;margin:14px 0 8px;padding:18px;border-radius:22px;border:3px solid #d9a441;background:linear-gradient(145deg,#0b2a5b,#123f7d);color:#fff;font-family:Inter,system-ui,sans-serif;font-weight:800;min-height:76px;cursor:pointer;text-align:center;box-shadow:0 10px 24px rgba(11,42,91,.25)';
- b.querySelectorAll; /* label refreshed below */
  b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();play()};
  var sp=document.createElement('button');sp.id='okListen332Stop';sp.type='button';
- sp.style.cssText='display:none;width:100%;box-sizing:border-box;margin:0 0 14px;padding:15px;border-radius:999px;border:2px solid #b42318;background:#fff;color:#b42318;font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:18px;min-height:56px;cursor:pointer';
  sp.onclick=function(ev){ev.preventDefault();ev.stopPropagation();stop()};
  var anchor=wrap.querySelector('.parentHero')||wrap.querySelector('h1')||wrap.querySelector('h2');
  if(anchor&&anchor.nextSibling){wrap.insertBefore(sp,anchor.nextSibling);wrap.insertBefore(b,sp)}
@@ -20740,6 +20750,7 @@ function ensure(){var root=document.getElementById('okRole306');if(!root||root.s
 try{new MutationObserver(function(){setTimeout(ensure,0)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 setInterval(ensure,1200);ensure();
 window.OK_LISTEN332={ensure:ensure,play:play,stop:stop,clip:clip,texts:TXT,lang:lang,voice:voice,isPlaying:function(){return playing}};
+window.OK_LISTEN333=window.OK_LISTEN332;
 })();
 </script>
 
