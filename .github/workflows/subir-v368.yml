@@ -1,0 +1,27 @@
+name: Subir v368
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auditoria Familia v368
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release download cookie-auditorias --pattern 'auditoria-visual-familia-para-chus.zip' --dir /tmp/aud
+          mkdir -p app/auditorias/familia
+          unzip -o /tmp/aud/auditoria-visual-familia-para-chus.zip -d app/auditorias/familia
+          find app/auditorias/familia -type f | sort
+          sed -i 's/v367/v368/g; s/?v=367/?v=368/g' app/index.html
+          sed -i 's/367/368/g' app/version.json app/sw.js 2>/dev/null || true
+          rm -rf .github/workflows/subir-v368.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A app .github
+          git commit -m 'Publish OKAPIZO app v368 auditoria familia' || echo 'Sin cambios'
+          git push
