@@ -3879,7 +3879,7 @@ window.addEventListener('hashchange',onNav,true);
 window.addEventListener('popstate',function(){setTimeout(onNav,0)},true);
 document.addEventListener('DOMContentLoaded',function(){
  lock();
- if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v381');b.textContent='v371';document.body.appendChild(b)}
+ if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v381');b.textContent='v381';document.body.appendChild(b)}
  /* Envolver go() ya definido: ni legal sin aceptar ni Padres sin PIN. */
  if(typeof window.go==='function'&&!window.go.__v337){
   var _go=window.go;
@@ -3909,14 +3909,14 @@ a{color:var(--ok-navy)}
 :focus-visible{outline:3px solid var(--ok-gold)!important;outline-offset:2px}
 </style><style id="ok356">html,body{overflow-x:hidden!important}img[alt="OKAPIZO" i]{display:none!important}img[alt="OKAPIZO" i].ok356-logo{display:block!important;margin-left:auto!important;margin-right:auto!important}</style></head>
 <body>
-<style id="ok-v371-objetivo-css">
+<style id="ok-v381-objetivo-css">
 .obj350{background:#fff8e7;border:1.5px solid #d9a441;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-family:Inter,system-ui,sans-serif}
 .obj350 h3{margin:0 0 8px;color:#0b3556;font-size:17px}
 .obj350 p{margin:6px 0;line-height:1.55;color:#173f6e}
 .obj350 button{background:#0b3556;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:800 16px Inter,system-ui;cursor:pointer;margin-top:8px;min-height:48px}
 </style>
-<script id="ok-v371-objetivo">
-/* v371 cada parte: Objetivo + Funcion + que encontraras, VISIBLE escrito (no
+<script id="ok-v381-objetivo">
+/* v381 cada parte: Objetivo + Funcion + que encontraras, VISIBLE escrito (no
    enlace colapsado) y audio que dice exactamente eso. ES/EN mujer/hombre. */
 (function(){
 window.__ok350Objetivo=true;
@@ -18286,7 +18286,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     okUpdating=true;
     try{ sessionStorage.setItem('okapizoUpdated','1'); }catch(e){}
     var pill=document.getElementById('updatePill'); if(pill)pill.remove();
-    /* v371: si hay SW en espera se activa y controllerchange recarga;
+    /* v381: si hay SW en espera se activa y controllerchange recarga;
        si ya se activo solo (sin waiting) se recarga igual. Antes, sin
        waiting el boton Actualizar no hacia nada. */
     if(reg&&reg.waiting){ reg.waiting.postMessage({type:'OKAPIZO_SKIP_WAITING'});
@@ -18294,7 +18294,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     } else { location.reload(); }
   }
   function showUpdatePill(reg){
-    if(!reg.waiting&&!reg.installing)return; /* v371 */
+    if(!reg.waiting&&!reg.installing)return; /* v381 */
     var chosen='es'; try{var roleState=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null'); chosen=(roleState&&roleState.lang)||localStorage.getItem('okapizo:lang-fixed')||L();}catch(e){try{chosen=L();}catch(_){}}
     var upd=chosen==='en'?{updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update'}:{updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar'};
     var existing=document.getElementById('updatePill');
@@ -18310,7 +18310,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
        chat abierto, alarma sonando ni escribiendo. */
     if(okAutoTimer)clearInterval(okAutoTimer);
     okAutoTimer=setInterval(function(){
-      if(!reg.waiting&&!reg.installing){ clearInterval(okAutoTimer); okAutoTimer=null; return; } /* v371 */
+      if(!reg.waiting&&!reg.installing){ clearInterval(okAutoTimer); okAutoTimer=null; return; } /* v381 */
       if(okCanAutoUpdate()){ clearInterval(okAutoTimer); okAutoTimer=null; okApplyUpdate(reg); }
     },4000);
   }
@@ -18331,7 +18331,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     checkUpdate();
     window.addEventListener('online',checkUpdate);
     document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkUpdate(); });
-    window.addEventListener('pageshow',checkUpdate); /* v371 */
+    window.addEventListener('pageshow',checkUpdate); /* v381 */
     setInterval(checkUpdate,900000);
   }).catch(()=>{});
   var okHadController=!!navigator.serviceWorker.controller, okReloaded=false;
@@ -21723,7 +21723,7 @@ document.addEventListener('click',function(e){
 },true);
 function clean349(){
  /* Version visible */
- document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v371'){el.textContent='v371';el.setAttribute('aria-label','Version v381')}});
+ document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v381'){el.textContent='v381';el.setAttribute('aria-label','Version v381')}});
  /* Selector con edades */
  var ages={nino:['','Ages 4 to 8'],joven:['','Ages 11 to 17'],adulto:['','Ages 18 and up'],padres:['','For the family']};
  document.querySelectorAll('.choice[data-role]').forEach(function(b){
@@ -21814,14 +21814,14 @@ window.__ok349={clean:clean349};
 #bottomNav [data-page="padres"]{touch-action:manipulation;min-height:56px}
 </style>
 
-<style id="ok-v371-cache-css">
-/* v371: aviso Actualizar siempre visible y tocable, encima de barra y capas */
+<style id="ok-v381-cache-css">
+/* v381: aviso Actualizar siempre visible y tocable, encima de barra y capas */
 #updatePill{z-index:99999!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;pointer-events:auto!important}
 #updatePill button{min-height:48px!important;min-width:120px!important;touch-action:manipulation}
 body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 </style>
-<script id="ok-v371-cache">
-/* v371 cache/actualizacion: la app nueva entra sin la antigua.
+<script id="ok-v381-cache">
+/* v381 cache/actualizacion: la app nueva entra sin la antigua.
    1) Al abrir, pide al SW activo barrer caches de versiones viejas y
       busca actualizacion sin esperar al intervalo.
    2) Si hay SW nuevo en espera y el aviso no salio, lo muestra aqui
@@ -21830,7 +21830,7 @@ body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))
       version distinta a la que corre, ofrece Actualizar y recarga
       con ?v= nueva para saltar cualquier resto de cache. */
 (function(){
-  var MINE='v371', tapped=false;
+  var MINE='v381', tapped=false;
   function lang(){ try{ var r=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null'); return (r&&r.lang)||localStorage.getItem('okapizo:lang-fixed')||'es'; }catch(e){ return 'es'; } }
   function showPill(onTap){
     if(document.getElementById('updatePill'))return;
@@ -21884,8 +21884,8 @@ body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))
   document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkVersion(); });
 })();
 </script>
-<style id="ok-v371-entrada-css">
-/* v371 entrada: presentacion inicial + terminos + selector de espacios,
+<style id="ok-v381-entrada-css">
+/* v381 entrada: presentacion inicial + terminos + selector de espacios,
    formato borrador (crema/azul/dorado, Inter, logo una vez, centrado).
    Tapa lo antiguo hasta elegir espacio; la puerta legal vieja no se
    duplica encima porque los terminos se aceptan aqui. */
@@ -21920,8 +21920,8 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
 #okEntrada350 .space small{display:block;font-size:14px;color:#7a8aa0;font-weight:700;margin-top:3px}
 #okEntrada350 .back{margin-top:16px;background:none;border:0;color:#0b3556;font:800 16px Inter,system-ui;cursor:pointer;min-height:48px}
 </style>
-<script id="ok-v371-entrada">
-/* v371 entrada inicial (orden Darwin 2026-12-27): al abrir la app se ve
+<script id="ok-v381-entrada">
+/* v381 entrada inicial (orden Darwin 2026-12-27): al abrir la app se ve
    PRIMERO la presentacion, despues los terminos y despues el selector
    Ninos/Jovenes/Adultos/Padres, en formato borrador. Antes, con terminos
    aceptados y rol guardado, start() entraba directo a la pagina antigua
@@ -22054,8 +22054,8 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
   mount();
 })();
 </script>
-<style id="ok-v371-separadas-css">
-/* v371: 4 apps en una, separadas sin mezcla. Cada espacio ve solo lo suyo. */
+<style id="ok-v381-separadas-css">
+/* v381: 4 apps en una, separadas sin mezcla. Cada espacio ve solo lo suyo. */
 html.ok-preentry body>#okPerfil350,html.ok-preentry body>#okCalma350{visibility:visible!important}
 #okPerfil350,#okCalma350{position:fixed;inset:0;z-index:100000;background:#fdf6e0;overflow:auto;font-family:Inter,system-ui,sans-serif;color:#0b3556}
 #okPerfil350 .in,#okCalma350 .in{max-width:520px;margin:0 auto;padding:28px 20px 48px;text-align:center}
@@ -22089,10 +22089,10 @@ body[data-ok350space="joven"] [data-games]:not([data-games="adolescente"]),
 body[data-ok350space="adulto"] [data-games]:not([data-games="adulto"]),
 body[data-ok350space="padres"] [data-games]:not([data-games="padres"]){display:none!important}
 </style>
-<script id="ok-v371-separadas">
+<script id="ok-v381-separadas">
 (function(){
 'use strict';
-/* v371 (orden Darwin 2026-12-27): 4 apps en una, separadas sin mezcla.
+/* v381 (orden Darwin 2026-12-27): 4 apps en una, separadas sin mezcla.
    Ninos: un padre/madre/cuidador arma el usuario del nino (nombre, edad,
    voz, PIN de padres). Jovenes, Adultos y Padres: cada uno su usuario.
    El perfil (nombre/edad/voz/favoritos) se guarda POR ESPACIO: al cambiar
@@ -22148,7 +22148,7 @@ function showGate(r){
   ov.innerHTML='<div class="in"><h1>'+esc(s.h)+'</h1><p>'+esc(s.p)+'</p>'
    +'<label>'+esc(s.name)+'</label><input type="text" id="ok350Name" autocomplete="off" placeholder="'+esc(s.name)+'">'
    +'<label>'+esc(s.age)+'</label><input type="number" id="ok350Age" inputmode="numeric" placeholder="'+esc(s.age)+'">'
-   +'<label>'+esc(t.voice)+'</label><div class="seg350"><button type="button" data-v371="mujer" class="'+(voice==='mujer'?'on':'')+'">'+esc(t.woman)+'</button><button type="button" data-v371="hombre" class="'+(voice==='hombre'?'on':'')+'">'+esc(t.man)+'</button></div>'
+   +'<label>'+esc(t.voice)+'</label><div class="seg350"><button type="button" data-v381="mujer" class="'+(voice==='mujer'?'on':'')+'">'+esc(t.woman)+'</button><button type="button" data-v381="hombre" class="'+(voice==='hombre'?'on':'')+'">'+esc(t.man)+'</button></div>'
    +(r==='nino'?'<label class="chk350"><input type="checkbox" id="ok350Chk"><span>'+esc(s.chk)+'</span></label>'
      +'<label>'+esc(s.pin)+'</label><input type="password" id="ok350Pin" inputmode="numeric" maxlength="4" placeholder="4">':'')
    +'<p class="err350" id="ok350Err"></p>'
@@ -22156,7 +22156,7 @@ function showGate(r){
    +'<br><button type="button" class="back350" id="ok350Back">'+esc(t.back)+'</button>'
    +'<p>v381</p></div>';
   document.body.appendChild(ov);
-  ov.querySelectorAll('[data-v371]').forEach(function(b){b.onclick=function(){voice=b.dataset.v371;ov.querySelectorAll('[data-v371]').forEach(function(x){x.classList.toggle('on',x===b)})}});
+  ov.querySelectorAll('[data-v381]').forEach(function(b){b.onclick=function(){voice=b.dataset.v381;ov.querySelectorAll('[data-v381]').forEach(function(x){x.classList.toggle('on',x===b)})}});
   ov.querySelector('#ok350Back').onclick=function(){
     try{sessionStorage.removeItem('okapizo:entrada350')}catch(e){}
     var st2=load(); delete st2.role;
@@ -22285,7 +22285,7 @@ var appliedFor='';
 function tick(){
   separate();
   var r=role(); if(!r) return;
-  /* La entrada v371 manda primero; el usuario de cada espacio, despues. */
+  /* La entrada v381 manda primero; el usuario de cada espacio, despues. */
   if(document.getElementById('okEntrada350')) return;
   var all=profiles();
   if(!all[r]){
@@ -22306,7 +22306,7 @@ window.OK_SEPARADAS350={role:role,profiles:profiles,showCalma:showCalma,applyPro
 })();
 </script>
 
-<style id="ok-v371-claves-css">
+<style id="ok-v381-claves-css">
 #okClave350{position:fixed;inset:0;z-index:2147483000;background:#fdf6e0;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
 #okClave350 .in{width:min(440px,100%);background:#fffdf6;border:2px solid #e8dcb8;border-radius:28px;padding:26px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,53,86,.14)}
 #okClave350 h1{color:#0b3556;font-size:26px;margin:6px 0 8px}
@@ -22319,10 +22319,10 @@ window.OK_SEPARADAS350={role:role,profiles:profiles,showCalma:showCalma,applyPro
 #okClave350 .back350{margin-top:16px;background:none;border:none;color:#0b3556;font:700 17px Inter,system-ui;cursor:pointer;padding:12px}
 #okSalir350{position:fixed;left:14px;bottom:92px;z-index:2147482000;background:#0b3556;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 18px;font:800 15px Inter,system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(11,53,86,.3);touch-action:manipulation}
 </style>
-<script id="ok-v371-claves">
+<script id="ok-v381-claves">
 (function(){
 'use strict';
-/* v371 (orden Darwin 2026-12-27): cada perfil su clave diferente.
+/* v381 (orden Darwin 2026-12-27): cada perfil su clave diferente.
    Ninos, Jovenes, Adultos y Padres: usuario individual con clave propia
    de 4 numeros, distinta de la de los demas espacios (no una generica).
    Salir bloquea ese espacio; volver a entrar pide su clave. Desbloquear
@@ -22454,7 +22454,7 @@ function tick(){
   /* Primero la presentacion/terminos y el alta de usuario de cada espacio. */
   if(document.getElementById('okEntrada350')||document.getElementById('okPerfil350')) return;
   var all=profiles();
-  if(!all[r]) return; /* el alta v371 crea el usuario; luego su clave */
+  if(!all[r]) return; /* el alta v381 crea el usuario; luego su clave */
   adopt(r); all=profiles();
   if(!all[r].pinHash){showPad(r,'create');return}
   if(!unlocked(r)) showPad(r,'enter');
@@ -22465,8 +22465,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.OK_CLAVES350={role:role,unlocked:unlocked,leave:leave};
 })();
 </script>
-<style id="ok-v371-logo-sos-css">
-/* v371 (Darwin 2026-12-27): nunca dos logos en la misma pagina.
+<style id="ok-v381-logo-sos-css">
+/* v381 (Darwin 2026-12-27): nunca dos logos en la misma pagina.
    Un solo emblema centrado; el nombre no repite el logo. */
 #okRole306 .wrap>img.word,#okEntrada350 img.word{display:none!important}
 #okEntrada350 img.emb{display:block;margin:0 auto}
@@ -22476,9 +22476,9 @@ img[data-ok350-logo-dup="1"]{display:none!important}
    siempre a mano en emergencia, nunca en medio de la lista. */
 #okRole306 .btn.sos{position:fixed!important;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:auto!important;max-width:72vw;margin:0!important;padding:11px 18px!important;border-radius:999px!important;font-size:15px!important;font-weight:800;line-height:1.2;box-shadow:0 10px 24px rgba(180,20,20,.35);z-index:9990}
 </style>
-<script id="ok-v371-logo-sos">
+<script id="ok-v381-logo-sos">
 (function(){
-/* v371 logo unico global: las capas viejas pintaban su emblema y la capa
+/* v381 logo unico global: las capas viejas pintaban su emblema y la capa
    de espacios el suyo encima (dos logos en Ninos/Jovenes/Adultos/Padres
    y en el PIN). Se queda UN emblema: el del espacio/entrada abierto;
    cualquier otro emblema o nombre OKAPIZO visible se oculta. No toca
@@ -22511,8 +22511,8 @@ window.__ok350LogoSos={clean:clean};
 })();
 </script>
 
-<style id="ok-v371-logo-unico-css">
-/* v371 (orden Darwin 2026-12-27): logo unico, centrado y armonico.
+<style id="ok-v381-logo-unico-css">
+/* v381 (orden Darwin 2026-12-27): logo unico, centrado y armonico.
    Nunca dos logos en la misma pagina; en el PIN, un solo emblema
    centrado, sin segundo emblema ni nombre repetido debajo. */
 #okRole306 .wrap{text-align:center;position:relative}
@@ -22528,10 +22528,10 @@ body.ok-pin350u .topbar,body.ok-pin350u #drawer{display:none!important}
 .topbar .brand>img[src*="okapizo-emblem"]{width:34px!important;height:34px!important;flex:none!important;object-fit:contain!important}
 img[data-ok350u-dup="1"]{display:none!important}
 </style>
-<script id="ok-v371-logo-unico">
+<script id="ok-v381-logo-unico">
 (function(){
 'use strict';
-/* v371 logo unico: limpia duplicados de capas viejas en la pantalla
+/* v381 logo unico: limpia duplicados de capas viejas en la pantalla
    visible (PIN incluido). No toca portadas, tarjetas, avatares ni
    pictogramas. */
 var EXCLUDE='.book,[data-book],.card,.pic,.chat-ava,.chatrow,.chat-row,.rc-ava,.puz,.puz-preview,.recipecard,.okstory-dialog,figure,.avatar,.ok-mood-face,.regtypes,.choice,.parentHero,.pair,.tile,.fav,#asstFab';
@@ -22577,10 +22577,10 @@ window.__ok350LogoUnico={clean:clean};
 })();
 </script>
 
-<script id="ok-v371-ninos-audio">
+<script id="ok-v381-ninos-audio">
 (function(){
 'use strict';
-/* v371 (Mariangel: audio Ninos no funciona): pictogramas, Calma y
+/* v381 (Mariangel: audio Ninos no funciona): pictogramas, Calma y
    audiolibro de Ninos suenan con clip directo y sin competencia. */
 function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
 function isKid(){return st().role==='nino'}
@@ -22670,16 +22670,16 @@ markDur351();
 window.__ok351={clip:clip351,play:play351,markDur:markDur351};
 })();
 </script>
-<style id="ok-v371-final-css">
-/* v371: la cabecera vieja y el flotante no repiten el emblema del espacio */
+<style id="ok-v381-final-css">
+/* v381: la cabecera vieja y el flotante no repiten el emblema del espacio */
 .topbar img[src*="okapizo-emblem"],#asstFab img[src*="okapizo-emblem"],#drawer img[src*="okapizo-emblem"]{display:none!important}
-/* v371: el wordmark no repite el logo bajo el emblema: un solo logo */
+/* v381: el wordmark no repite el logo bajo el emblema: un solo logo */
 img.word,img[src*="okapizo-wordmark"]{display:none!important}
 </style>
-<script id="ok-v371-final">
+<script id="ok-v381-final">
 (function(){
 'use strict';
-/* v371 final: UN solo emblema visible en toda la pantalla (publica v350
+/* v381 final: UN solo emblema visible en toda la pantalla (publica v350
    mostraba dos: cabecera vieja + espacio/PIN/presentacion). Las capas
    anteriores excluian .parentHero y solo limpiaban su propio ambito.
    Prioridad: presentacion > clave/perfil/calma > espacio > pagina.
@@ -22729,8 +22729,8 @@ window.__ok351Final={clean:clean};
 })();
 </script>
 
-<style id="ok-v371-sos-subespacio-css">
-/* v371 (Darwin 2026-12-27): el SOS incomoda en medio de la lista y no
+<style id="ok-v381-sos-subespacio-css">
+/* v381 (Darwin 2026-12-27): el SOS incomoda en medio de la lista y no
    tiene subespacio. Fuera de la lista: un solo boton circular pequeno,
    minimalista y estrategico, con su espacio reservado abajo para que
    nunca tape contenido ni estorbe entre las opciones. */
@@ -22746,7 +22746,7 @@ window.__ok351Final={clean:clean};
 #okSosFab351:active{transform:scale(.94)}
 body.ok-sos351-space #okRole306 .wrap,body.ok-sos351-space #main{padding-bottom:170px!important}
 </style>
-<script id="ok-v371-sos-subespacio">
+<script id="ok-v381-sos-subespacio">
 (function(){
 'use strict';
 /* SOS con subespacio propio: fuera de la lista, circular pequeno fijo
@@ -22799,7 +22799,7 @@ sync();
 window.__ok351Sos={sync:sync,fab:fab};
 })();
 </script>
-<style id="ok-v371-sensorial-css">
+<style id="ok-v381-sensorial-css">
 .sens351{font-family:Inter,system-ui,sans-serif;color:#173f6e;text-align:left}
 .sens351 .card{background:#fffdf6;border:1px solid #eee0b8;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(11,53,86,.07)}
 .sens351 h3{margin:0 0 6px;color:#0b3556;font-size:20px}
@@ -22820,8 +22820,8 @@ window.__ok351Sos={sync:sync,fab:fab};
 .to351 .act:first-of-type{border-top:0}
 .to351 strong{color:#0b3556}
 </style>
-<script id="ok-v371-sensorial">
-/* v371 Perfil sensorial Padres completo sentido por sentido (8 sentidos,
+<script id="ok-v381-sensorial">
+/* v381 Perfil sensorial Padres completo sentido por sentido (8 sentidos,
    preguntas rellenables, guardado solo en el telefono) + Calma Ninos con
    terapia ocupacional en casa. ES/EN. Orientativo: no diagnostica. */
 (function(){
@@ -22935,8 +22935,8 @@ sync();window.__ok351Sensorial={sync:sync,senses:SENSES.length};
 })();
 </script>
 
-<style id="ok-v371-frase-css">
-/* v371 frase del dia tal cual era (.home-phrase), primera al abrir
+<style id="ok-v381-frase-css">
+/* v381 frase del dia tal cual era (.home-phrase), primera al abrir
    cada perfil Niños/Jóvenes/Adultos/Padres: leer, escuchar, compartir. */
 #okRole306 .home-phrase{background:#fdf8ec;border:1px solid #f0e2bc;border-radius:18px;padding:10px 14px;margin:0 0 12px;text-align:left;font-family:Inter,system-ui,sans-serif}
 #okRole306 .home-phrase small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6d1f}
@@ -22945,7 +22945,7 @@ sync();window.__ok351Sensorial={sync:sync,senses:SENSES.length};
 #okRole306 .home-phrase button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ecd9a8;background:#fff;color:#173a56;font:650 14px Inter,system-ui,sans-serif;box-shadow:none;cursor:pointer}
 @media(max-width:400px){#okRole306 .home-phrase button{flex:1;white-space:nowrap;font-size:13.5px;padding:8px 10px}}
 </style>
-<script id="ok-v371-frase">
+<script id="ok-v381-frase">
 (function(){
 'use strict';
 function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
@@ -23019,15 +23019,15 @@ sync();window.__ok351Frase={sync:sync};
 })();
 </script>
 
-<style id="ok-v371-calma-rutas-css">
-/* v371 rutas Calma/Mi familia: la pantalla Calma por edad siempre
+<style id="ok-v381-calma-rutas-css">
+/* v381 rutas Calma/Mi familia: la pantalla Calma por edad siempre
    visible y tocable encima del inicio (debajo de la clave del espacio). */
 #okCalma350{z-index:2147482500!important;visibility:visible!important;pointer-events:auto!important}
 </style>
-<script id="ok-v371-calma-rutas">
+<script id="ok-v381-calma-rutas">
 (function(){
 'use strict';
-/* v371 (Darwin 2026-12-27): Calma no abria en ningun perfil y en Padres
+/* v381 (Darwin 2026-12-27): Calma no abria en ningun perfil y en Padres
    Mi familia entraba a Calma. Causa: la puerta antigua de sesion
    (ok-preentry + intro "Entrar sin sesion") seguia abierta tapando el
    inicio nuevo tras la presentacion: el toque a Calma caia en esa puerta
@@ -23077,7 +23077,7 @@ document.addEventListener('click',function(e){
 window.__ok351CalmaRutas={dismissOldAuth:dismissOldAuth};
 })();
 </script>
-<style id="ok-v371-parlante-css">
+<style id="ok-v381-parlante-css">
 .parl351{background:#fff8e7;border:1.5px solid #d9a441;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-family:Inter,system-ui,sans-serif}
 .parl351 h3{margin:0 0 8px;color:#0b3556;font-size:17px}
 .parl351 p{margin:6px 0;line-height:1.55;color:#173f6e}
@@ -23085,8 +23085,8 @@ window.__ok351CalmaRutas={dismissOldAuth:dismissOldAuth};
 .okParl351Mini{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:50%;border:1.5px solid #d9a441;background:#fff8e7;font-size:20px;cursor:pointer;margin:4px 0 4px 8px;vertical-align:middle;touch-action:manipulation}
 .okParl351Mini.on{background:#0b3556}
 </style>
-<script id="ok-v371-parlante">
-/* v371 parlante en todo texto: cada parte con su tarjeta escrita
+<script id="ok-v381-parlante">
+/* v381 parlante en todo texto: cada parte con su tarjeta escrita
    (Objetivo/Funcion/Aqui encontraras o texto exacto) y boton Escuchar con
    voz natural grabada ES/EN mujer/hombre; y parlante pequeno en cada texto
    explicativo largo, que reproduce el clip grabado de su seccion.
@@ -23236,7 +23236,7 @@ var ticks=0,iv=setInterval(function(){queue();if(++ticks>10)clearInterval(iv)},5
 window.__ok351Parlante={scan:scan,play:play};
 })();
 </script>
-<style id="okapizo-v371-fix">html,body{overflow-x:hidden!important}img{max-width:100%!important}[class*="hero"],[class*="banner"]{overflow:hidden!important}[class*="hero"] img,[class*="banner"] img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block}</style><script id="okapizo-v371-fix-js">(function(){function fix(){var imgs=[].slice.call(document.images).filter(function(i){var s=((i.currentSrc||i.src||"")+" "+(i.alt||"")+" "+(i.className||"")).toLowerCase();return s.indexOf("logo")>-1||s.indexOf("okapizo")>-1;});var seen=false;imgs.forEach(function(i){var r=i.getBoundingClientRect();var vis=r.width>0&&r.height>0&&getComputedStyle(i).visibility!=="hidden";if(!vis&&!i.dataset.ok353)return;if(seen){i.dataset.ok353="1";var p=i.parentElement;if(p&&p.children.length===1&&!p.textContent.trim()){p.style.display="none";}else{i.style.display="none";}}else{seen=true;}});}setInterval(fix,600);document.addEventListener("click",function(){setTimeout(fix,60);setTimeout(fix,400);},true);window.addEventListener("hashchange",function(){setTimeout(fix,60);});fix();})();</script><script id="ok356-js">(function(){function cand(i){var e=i.parentElement;while(e&&e!==document.body){var c=getComputedStyle(e);if(c.display==="none"||c.visibility==="hidden")return false;if(e.tagName==="DIALOG"&&!e.open)return false;var r=e.getBoundingClientRect();if(r.width>0&&(r.right<=0||r.left>=innerWidth))return false;e=e.parentElement;}return true;}function speakers(){var bs=[].slice.call(document.querySelectorAll("button")).filter(function(b){return /🔊|🔈|escuchar/i.test(b.textContent+" "+(b.getAttribute("aria-label")||""));});var groups=new Map();bs.forEach(function(b){var e=b.parentElement,best=null;for(var n=0;e&&n<8;n++,e=e.parentElement){var t=(e.textContent||"");if(/sensorial/i.test(t)&&t.length<2500)best=e;}if(best){if(!groups.has(best))groups.set(best,[]);groups.get(best).push(b);}});groups.forEach(function(list){list.forEach(function(b,idx){if(idx>0)b.style.display="none";});});}function fix(){var logos=[].slice.call(document.querySelectorAll('img[alt="OKAPIZO" i]'));var chosen=null;logos.forEach(function(i){if(!chosen&&cand(i))chosen=i;});logos.forEach(function(i){i.classList.toggle("ok356-logo",i===chosen);});speakers();}new MutationObserver(function(){requestAnimationFrame(fix);}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["open","class","style","hidden"]});document.addEventListener("click",function(){setTimeout(fix,30);setTimeout(fix,300);},true);setInterval(fix,400);fix();})();</script><script id="ok357-js">(function(){function fix(){document.querySelectorAll("button,a").forEach(function(b){if(/Necesito ayuda ahora/i.test(b.textContent||"")){b.style.background="#fff1f2";b.style.color="#9f1239";b.style.border="2px solid #fda4af";b.style.borderRadius="18px";b.style.boxShadow="0 4px 14px rgba(159,18,57,.12)";b.style.fontWeight="700";}});}setInterval(fix,500);document.addEventListener("click",function(){setTimeout(fix,50);},true);fix();})();</script><style id="ok358-style">.ok358{font-family:system-ui,sans-serif;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:18px;margin:16px auto;max-width:680px;box-shadow:0 6px 24px rgba(0,0,0,.06);color:#1f2937}.ok358 h3{margin:0 0 6px;font-size:20px}.ok358 p{line-height:1.5}.ok358 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ok358 button{border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:600}.ok358 button.sel{background:#ecfeff;border-color:#06b6d4}.ok358 .sol{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:14px;margin-top:12px}.ok358 .src{font-size:12px;color:#6b7280}</style>
+<style id="okapizo-v381-fix">html,body{overflow-x:hidden!important}img{max-width:100%!important}[class*="hero"],[class*="banner"]{overflow:hidden!important}[class*="hero"] img,[class*="banner"] img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block}</style><script id="okapizo-v381-fix-js">(function(){function fix(){var imgs=[].slice.call(document.images).filter(function(i){var s=((i.currentSrc||i.src||"")+" "+(i.alt||"")+" "+(i.className||"")).toLowerCase();return s.indexOf("logo")>-1||s.indexOf("okapizo")>-1;});var seen=false;imgs.forEach(function(i){var r=i.getBoundingClientRect();var vis=r.width>0&&r.height>0&&getComputedStyle(i).visibility!=="hidden";if(!vis&&!i.dataset.ok353)return;if(seen){i.dataset.ok353="1";var p=i.parentElement;if(p&&p.children.length===1&&!p.textContent.trim()){p.style.display="none";}else{i.style.display="none";}}else{seen=true;}});}setInterval(fix,600);document.addEventListener("click",function(){setTimeout(fix,60);setTimeout(fix,400);},true);window.addEventListener("hashchange",function(){setTimeout(fix,60);});fix();})();</script><script id="ok356-js">(function(){function cand(i){var e=i.parentElement;while(e&&e!==document.body){var c=getComputedStyle(e);if(c.display==="none"||c.visibility==="hidden")return false;if(e.tagName==="DIALOG"&&!e.open)return false;var r=e.getBoundingClientRect();if(r.width>0&&(r.right<=0||r.left>=innerWidth))return false;e=e.parentElement;}return true;}function speakers(){var bs=[].slice.call(document.querySelectorAll("button")).filter(function(b){return /🔊|🔈|escuchar/i.test(b.textContent+" "+(b.getAttribute("aria-label")||""));});var groups=new Map();bs.forEach(function(b){var e=b.parentElement,best=null;for(var n=0;e&&n<8;n++,e=e.parentElement){var t=(e.textContent||"");if(/sensorial/i.test(t)&&t.length<2500)best=e;}if(best){if(!groups.has(best))groups.set(best,[]);groups.get(best).push(b);}});groups.forEach(function(list){list.forEach(function(b,idx){if(idx>0)b.style.display="none";});});}function fix(){var logos=[].slice.call(document.querySelectorAll('img[alt="OKAPIZO" i]'));var chosen=null;logos.forEach(function(i){if(!chosen&&cand(i))chosen=i;});logos.forEach(function(i){i.classList.toggle("ok356-logo",i===chosen);});speakers();}new MutationObserver(function(){requestAnimationFrame(fix);}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["open","class","style","hidden"]});document.addEventListener("click",function(){setTimeout(fix,30);setTimeout(fix,300);},true);setInterval(fix,400);fix();})();</script><script id="ok357-js">(function(){function fix(){document.querySelectorAll("button,a").forEach(function(b){if(/Necesito ayuda ahora/i.test(b.textContent||"")){b.style.background="#fff1f2";b.style.color="#9f1239";b.style.border="2px solid #fda4af";b.style.borderRadius="18px";b.style.boxShadow="0 4px 14px rgba(159,18,57,.12)";b.style.fontWeight="700";}});}setInterval(fix,500);document.addEventListener("click",function(){setTimeout(fix,50);},true);fix();})();</script><style id="ok358-style">.ok358{font-family:system-ui,sans-serif;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:18px;margin:16px auto;max-width:680px;box-shadow:0 6px 24px rgba(0,0,0,.06);color:#1f2937}.ok358 h3{margin:0 0 6px;font-size:20px}.ok358 p{line-height:1.5}.ok358 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ok358 button{border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:600}.ok358 button.sel{background:#ecfeff;border-color:#06b6d4}.ok358 .sol{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:14px;margin-top:12px}.ok358 .src{font-size:12px;color:#6b7280}</style>
 <script id="ok358-js">(function(){
 var S={"Oído":["Estás entrando en oído. Esto sirve para notar cómo afectan los sonidos y preparar apoyos.","Baja el volumen, avisa antes de ruidos, ofrece auriculares o un rincón tranquilo y alterna con pausas."],"Tacto":["Estás entrando en tacto. Esto sirve para conocer texturas, ropa y contacto que ayudan o molestan.","Ofrece opciones de textura, ropa cómoda, presión profunda si gusta y respeta el no al contacto."],"Vista":["Estás entrando en vista. Esto sirve para ajustar luz, colores y cantidad de estímulos visuales.","Reduce brillos, ordena el espacio, usa apoyos visuales claros y pausas de mirada."],"Gusto":["Estás entrando en gusto. Esto sirve para explorar sabores y texturas de comida sin presión.","Presenta alimentos conocidos junto a uno nuevo, en porciones pequeñas y sin obligar."],"Olfato":["Estás entrando en olfato. Esto sirve para detectar olores que calman o saturan.","Ventila, evita perfumes fuertes y ten un olor agradable de referencia si ayuda."],"Propiocepción":["Estás entrando en propiocepción. Esto sirve para sentir el cuerpo, la fuerza y la postura.","Propón empujar, cargar peso seguro, abrazos de presión si gustan y pausas de movimiento."],"Vestibular":["Estás entrando en vestibular. Esto sirve para el equilibrio y el movimiento.","Ofrece balanceo suave, giros controlados y parar si hay mareo; seguridad primero."],"Interocepción":["Estás entrando en interocepción. Esto sirve para notar hambre, sed, cansancio o ganas de ir al baño.","Usa rutinas y recordatorios amables para beber, comer, descansar e ir al baño."]};
 var age=localStorage.getItem("ok358-age")||"Hijo";var picks=JSON.parse(localStorage.getItem("ok358-picks")||"[]");
