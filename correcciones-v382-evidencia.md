@@ -9,3 +9,4 @@ Cookie no da 100% por fallas: se corrigen las 12 una por una, cada una con versi
 - v387 | falla 05 | Mi amigo visible y responde | marcador ok-item05 | HTML OK | version en app y sw OK
 - v388 | falla 06 | Teclado y letras hablan | marcador ok-item06 | HTML OK | version en app y sw OK
 - v389 | falla 07 | Pictogramas hablan al tocar | marcador ok-item07 | HTML OK | version en app y sw OK
+- v390 | falla 08 | Rutinas visibles y con voz | marcador ok-item08 | HTML OK | version en app y sw OK
