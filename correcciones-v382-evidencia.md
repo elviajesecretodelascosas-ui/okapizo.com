@@ -6,3 +6,4 @@ Cookie no da 100% por fallas: se corrigen las 12 una por una, cada una con versi
 - v384 | falla 02 | Un solo idioma activo | marcador ok-item02 | HTML OK | version en app y sw OK
 - v385 | falla 03 | Voz es-ES no en-US | marcador ok-item03 | HTML OK | version en app y sw OK
 - v386 | falla 04 | SOS visible siempre | marcador ok-item04 | HTML OK | version en app y sw OK
+- v387 | falla 05 | Mi amigo visible y responde | marcador ok-item05 | HTML OK | version en app y sw OK
