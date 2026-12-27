@@ -3879,7 +3879,7 @@ window.addEventListener('hashchange',onNav,true);
 window.addEventListener('popstate',function(){setTimeout(onNav,0)},true);
 document.addEventListener('DOMContentLoaded',function(){
  lock();
- if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v371');b.textContent='v371';document.body.appendChild(b)}
+ if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v381');b.textContent='v371';document.body.appendChild(b)}
  /* Envolver go() ya definido: ni legal sin aceptar ni Padres sin PIN. */
  if(typeof window.go==='function'&&!window.go.__v337){
   var _go=window.go;
@@ -20201,7 +20201,7 @@ function legalOk335(){try{var v=JSON.parse(localStorage.getItem('okapizo:legal:v
 var state=load()||{role:'',name:'',age:'',voice:'mujer',lang:'es',favs:['Agua','Baño','Mamá','Papá','Ayuda','No'],consent:false};try{var _sv=localStorage.getItem('okapizo:voice342');if(!load()&&(_sv==='hombre'||_sv==='mujer'))state.voice=_sv;var _sl=localStorage.getItem('okapizo:lang-fixed');if((_sl==='en'||_sl==='es')&&!state.lang)state.lang=_sl;if(state.voice!=='hombre')state.voice='mujer';if(state.lang!=='en')state.lang='es'}catch(e){}
 var root;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v371">v371</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
+function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v381">v381</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
 var ICON_PATHS={'💧':'<path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6Z"/>','🛁':'<path d="M10 34h44M14 34v8a10 10 0 0 0 10 10h16a10 10 0 0 0 10-10v-8M18 34V18a8 8 0 0 1 16 0"/>','👩':'<circle cx="32" cy="13" r="6"/><circle cx="32" cy="25" r="9"/><path d="M20 56l6-20h12l6 20Z"/><path d="M23 25a9 9 0 0 1 18 0"/>','👨':'<circle cx="32" cy="22" r="10"/><path d="M22 20a10 10 0 0 1 20 0Z"/><path d="M12 56c2-11 10-17 20-17s18 6 20 17Z"/><path d="M28 42h8l-4 8Z"/>','✋':'<path d="M22 34V16a5 5 0 0 1 10 0v-4a5 5 0 0 1 10 0v14c0 16-8 28-20 28S8 44 8 34l-2-8a5 5 0 0 1 9-3l7 8"/>','✕':'<path d="M18 18l28 28M46 18L18 46"/>','🍽️':'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/>','🤗':'<path d="M32 54S12 42 12 27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27Z"/>','💬':'<path d="M12 14h40v28H28l-12 10V14Z"/><path d="M22 28h20"/>','🌙':'<path d="M46 8a24 24 0 1 0 10 34A27 27 0 0 1 46 8Z"/>','☀️':'<circle cx="32" cy="32" r="12"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/>','🎵':'<path d="M26 48V14l28-6v34"/><circle cx="18" cy="48" r="8"/><circle cx="46" cy="42" r="8"/>','📖':'<path d="M14 10h20a6 6 0 0 1 6 6v38a6 6 0 0 0-6-6H14Z"/><path d="M50 10H34a6 6 0 0 0-6 6v38a6 6 0 0 1 6-6h16Z"/>','👥':'<circle cx="24" cy="24" r="9"/><path d="M8 54c2-11 8-16 16-16s14 5 16 16"/><circle cx="46" cy="26" r="7"/><path d="M44 40c7 1 12 6 13 14"/>','🗓️':'<rect x="10" y="14" width="44" height="40" rx="6"/><path d="M10 26h44M22 8v12M42 8v12"/>','⚙️':'<circle cx="32" cy="32" r="8"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/>','🎧':'<path d="M12 42v-8a20 20 0 0 1 40 0v8"/><rect x="8" y="38" width="12" height="18" rx="5"/><rect x="44" y="38" width="12" height="18" rx="5"/>','🌿':'<path d="M50 10C30 12 16 24 14 44c20-2 34-14 36-34Z"/><path d="M14 50C24 36 36 24 48 14"/>','😊':'<circle cx="32" cy="32" r="24"/><path d="M22 38c3 5 7 7 10 7s7-2 10-7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','😢':'<circle cx="32" cy="32" r="24"/><path d="M22 44c3-5 7-7 10-7s7 2 10 7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','🔊':'<path d="M12 26h10l18-14v40L22 38H12Z"/><path d="M48 24a12 12 0 0 1 0 16"/>','🧒':'<circle cx="32" cy="24" r="11"/><path d="M16 56c3-11 9-16 16-16s13 5 16 16"/>','👨‍👩‍👧':'<circle cx="22" cy="24" r="8"/><circle cx="44" cy="24" r="8"/><path d="M8 54c2-10 7-15 14-15s12 5 14 15M32 54c2-10 6-15 12-15s10 5 12 15"/>'};
 Object.assign(ICON_PATHS,{'😊':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 39a14 14 0 0 0 20 0"/>','😢':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 45a14 14 0 0 1 20 0"/><path d="M46 36c3 5 3 8 0 10-3-2-3-5 0-10Z"/>','🏠':'<path d="M10 32 32 12l22 20"/><path d="M17 28v26h30V28"/><path d="M27 54V40h10v14"/>','🏫':'<path d="M12 54V24l20-12 20 12v30"/><path d="M8 54h48M27 54V40h10v14"/><circle cx="32" cy="27" r="5"/>','🤕':'<circle cx="32" cy="32" r="22"/><path d="M20 20l24 24M44 20L20 44"/>','🚪':'<path d="M18 56V10h28v46"/><path d="M10 56h44"/><circle cx="40" cy="34" r="2"/>','🎧':'<path d="M14 40v-8a18 18 0 0 1 36 0v8"/><rect x="10" y="36" width="10" height="16" rx="4"/><rect x="44" y="36" width="10" height="16" rx="4"/>','🔋':'<rect x="10" y="20" width="38" height="24" rx="5"/><path d="M54 28v8M18 28v8M27 28v8"/>','🍎':'<path d="M32 22c-8-8-24-2-22 12 2 13 12 22 22 16 10 6 20-3 22-16 2-14-14-20-22-12Z"/><path d="M32 22c0-7 4-11 10-13"/>','💊':'<rect x="14" y="24" width="36" height="18" rx="9" transform="rotate(-35 32 33)"/><path d="M26 20l12 17"/>','🛏️':'<path d="M8 42V24M8 38h48v12M8 46h48"/><path d="M14 38v-4h16v4"/><path d="M34 38c5-6 14-6 22 0"/>','❓':'<path d="M24 22a9 9 0 1 1 12 8c-3 2-4 4-4 8"/><circle cx="32" cy="50" r="2"/>','⭐':'<path d="M32 8l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 26l17-2Z"/>','💡':'<path d="M24 46a14 14 0 1 1 16 0l-2 6H26Z"/><path d="M27 58h10"/>'});
 function elegantIcons(html){Object.keys(ICON_PATHS).forEach(function(e){html=html.split('<span>'+e+'</span>').join('<span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">'+ICON_PATHS[e]+'</svg></span>')});return html}
@@ -21029,7 +21029,7 @@ function render(keep){
  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t.title);
  o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#08244d;overflow:auto;padding:18px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;pointer-events:auto';
  o.innerHTML='<div style="max-width:560px;margin:0 auto;background:#fff;color:#10233f;border-radius:20px;padding:22px;line-height:1.5;position:relative">'
- +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v371</span>'
+ +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v381</span>'
  +'<button id="okLegal335Lang" type="button" style="float:right;padding:8px 14px;border-radius:999px;border:2px solid #0b2a5b;background:#fff;color:#0b2a5b;font-weight:700">'+t.lang+'</button>'
  +'<h1 style="font-size:24px;margin:0 0 6px">'+t.title+'</h1><p style="margin:0;color:#445"><b>'+t.ver+'</b></p>'
  +'<p>'+t.intro+'</p><p><b>'+t.holder+'</b></p><button id="okLegal343Listen" type="button" style="width:100%;padding:14px;border:2px solid #0b2a5b;border-radius:14px;background:#fdf6e0;color:#0b2a5b;font-size:17px;font-weight:800;margin:8px 0">🔊 '+(l==='en'?'Listen to the terms':'Escuchar términos')+'</button>'
@@ -21723,7 +21723,7 @@ document.addEventListener('click',function(e){
 },true);
 function clean349(){
  /* Version visible */
- document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v371'){el.textContent='v371';el.setAttribute('aria-label','Version v371')}});
+ document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v371'){el.textContent='v371';el.setAttribute('aria-label','Version v381')}});
  /* Selector con edades */
  var ages={nino:['','Ages 4 to 8'],joven:['','Ages 11 to 17'],adulto:['','Ages 18 and up'],padres:['','For the family']};
  document.querySelectorAll('.choice[data-role]').forEach(function(b){
@@ -21989,7 +21989,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
       +'<div class="lang"><button type="button" data-l="es" aria-pressed="'+(lang==='es')+'">Español</button><button type="button" data-l="en" aria-pressed="'+(lang==='en')+'">English</button></div>'
       +'<button class="btn light" type="button" id="ok350Listen">'+t.listen+'</button>'
       +'<button class="btn" type="button" id="ok350Start">'+t.start+'</button>'
-      +'<p class="ver">v371</p></div>';
+      +'<p class="ver">v381</p></div>';
     ov.querySelectorAll('[data-l]').forEach(function(b){ b.onclick=function(){ lang=b.dataset.l; st.lang=lang; save(st); try{document.documentElement.lang=lang;}catch(e){} step1(); }; });
     var lb=ov.querySelector('#ok350Listen');
     lb.onclick=function(){
@@ -22009,7 +22009,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
       +'<div class="terms"><p>'+t.tp+'</p><p><a href="privacidad-app.html?lang='+lang+'#terms" target="_blank" rel="noopener">'+t.tlink+'</a></p></div>'
       +t.checks.map(function(c,i){ return '<label class="chk"><input type="checkbox" id="ok350c'+i+'"'+chk+'><span>'+c+'</span></label>'; }).join('')
       +'<button class="btn" type="button" id="ok350Accept">'+t.accept+'</button>'
-      +'<button class="back" type="button" id="ok350Back">'+t.back+'</button><p class="ver">v371</p></div>';
+      +'<button class="back" type="button" id="ok350Back">'+t.back+'</button><p class="ver">v381</p></div>';
     var btn=ov.querySelector('#ok350Accept');
     function sync(){ var ok=true; for(var i=0;i<5;i++){ if(!ov.querySelector('#ok350c'+i).checked) ok=false; } btn.disabled=!ok; }
     ov.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.onchange=sync; }); sync();
@@ -22027,7 +22027,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
     stopAudio(); var t=T[lang];
     ov.innerHTML='<div class="in">'+head(t)+'<h1>'+t.ch+'</h1><p>'+t.cp+'</p><div class="grid">'
       +t.spaces.map(function(s){ return '<button class="space" type="button" data-ok350space="'+s[0]+'">'+avatar(s[0])+'<b>'+s[1]+'</b><small>'+s[2]+'</small></button>'; }).join('')
-      +'</div><button class="back" type="button" id="ok350Back3">'+t.back+'</button><p class="ver">v371</p></div>';
+      +'</div><button class="back" type="button" id="ok350Back3">'+t.back+'</button><p class="ver">v381</p></div>';
     ov.querySelector('#ok350Back3').onclick=step2;
     if(!ov.__ok350deleg){ ov.__ok350deleg=true;
       ov.addEventListener('click',function(ev){
@@ -22154,7 +22154,7 @@ function showGate(r){
    +'<p class="err350" id="ok350Err"></p>'
    +'<button type="button" class="go350" id="ok350Go">'+esc(t.go)+'</button>'
    +'<br><button type="button" class="back350" id="ok350Back">'+esc(t.back)+'</button>'
-   +'<p>v371</p></div>';
+   +'<p>v381</p></div>';
   document.body.appendChild(ov);
   ov.querySelectorAll('[data-v371]').forEach(function(b){b.onclick=function(){voice=b.dataset.v371;ov.querySelectorAll('[data-v371]').forEach(function(x){x.classList.toggle('on',x===b)})}});
   ov.querySelector('#ok350Back').onclick=function(){
@@ -22231,7 +22231,7 @@ function showCalma(r){
    +'<div class="sonidos350"><button type="button" data-noise350="white">'+esc(t.white)+'</button><button type="button" data-noise350="pink">'+esc(t.pink)+'</button><button type="button" data-noise350="brown">'+esc(t.brown)+'</button></div>'
    +'<button type="button" class="go350" id="ok350CalmaStop">'+esc(t.stop)+'</button>'
    +'<br><button type="button" class="back350" id="ok350CalmaBack">'+esc(t.back)+'</button>'
-   +'<p>v371</p></div>';
+   +'<p>v381</p></div>';
   document.body.appendChild(ov); ov.scrollTop=0;
   ov.querySelector('#ok350CalmaListen').onclick=function(){
     var st=load(), v=st.voice==='hombre'?'hombre':'mujer', l=lang();
@@ -22387,7 +22387,7 @@ function showPad(r,mode){
      +'<div class="grid350">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(n){
         return '<button type="button" data-k350="'+n+'">'+n+'</button>'}).join('')+'</div>'
      +'<button type="button" class="back350" id="ok350ClaveBack">'+esc(t.back)+'</button>'
-     +'<p>v371</p></div>';
+     +'<p>v381</p></div>';
     ov.querySelectorAll('[data-k350]').forEach(function(b){b.onclick=function(){press(b.dataset.k350)}});
     ov.querySelector('#ok350ClaveBack').onclick=function(){leave(r)};
   }
