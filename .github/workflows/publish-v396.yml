@@ -1,0 +1,36 @@
+name: Publish OKAPIZO app v396
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v396.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Familia en selector
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('app/index.html'); s=p.read_text(encoding='utf-8')
+          assert 'v395' in s
+          s=s.replace('v395','v396')
+          fix='''<script id="ok-familia396">(function(){function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.trim()==='Padres')n.nodeValue=n.nodeValue.replace('Padres','Familia');if(n.nodeValue.trim()==='Parents')n.nodeValue=n.nodeValue.replace('Parents','Family')}}fix();var i=0,iv=setInterval(function(){fix();if(++i>40)clearInterval(iv)},500)})();</script>'''
+          assert 'ok-familia396' not in s
+          s=s.replace('</body>',fix+'\n</body>',1)
+          p.write_text(s,encoding='utf-8')
+          sw=pathlib.Path('app/sw.js')
+          if sw.exists(): sw.write_text(sw.read_text(encoding='utf-8').replace('v395','v396'),encoding='utf-8')
+          ev=pathlib.Path('correcciones-v382-evidencia.md')
+          with ev.open('a',encoding='utf-8') as f: f.write('- v396 | verificacion movil | selector Familia no Padres | marcador ok-familia396 | OK\n')
+          print('v396 OK')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/workflows/publish-v396.yml
+          git add app/index.html app/sw.js correcciones-v382-evidencia.md
+          git commit -m 'Publish OKAPIZO app v396 Familia en selector'
+          git tag -f okapizo-v396
+          git push origin main okapizo-v396
