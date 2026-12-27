@@ -20550,7 +20550,7 @@ function playTitle(b){var n=b.getAttribute('data-bookn');var l=lang(),v=voice();
  if(key===lastBookKey&&now-lastBookAt<900)return true;lastBookKey=key;lastBookAt=now;
  try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(60000)}catch(e){}
  if(!n){speak328(visible);return true}
- try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=328');a.volume=1;
+ try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=329');a.volume=1;
   var done=false;function fail(){if(!done){done=true;speak328(visible)}}
   a.onerror=fail;var pr=a.play();if(pr&&pr.catch)pr.catch(fail);return true}catch(e){speak328(visible);return true}}
 document.addEventListener('click',function(ev){var t=ev.target;var b=t&&t.closest?t.closest('[data-book]'):null;if(!b)return;
@@ -20560,6 +20560,104 @@ function wrap(){if(typeof runCommand==='function'&&!runCommand.__ok328){var prev
   var wrapped=function(raw){try{if(handle328(raw))return}catch(e){}return prev.apply(this,arguments)};
   wrapped.__ok328=true;try{runCommand=wrapped}catch(e){}return true}return false}
 if(!wrap()){var iv=setInterval(function(){if(wrap())clearInterval(iv)},300);setTimeout(function(){clearInterval(iv)},15000)}
+})();
+</script>
+
+
+<script id="okFriend329">
+/* v329 Mi amigo OKAPIZO accesible desde cada espacio por edad.
+   Boton claro en Niños/Jóvenes/Adultos/Padres; abre conversacion
+   resolutiva segun edad, en el idioma elegido y con la voz elegida
+   audible (mujer/hombre). Motor local, no IA en la nube. */
+(function(){
+'use strict';
+function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
+function lang(){return st().lang==='en'?'en':'es'}
+function voice(){return st().voice==='hombre'?'hombre':'mujer'}
+function role(){var r=String(st().role||'').toLowerCase();if(/nino|child|kid/.test(r))return 'nino';if(/joven|teen|young|adolescente/.test(r))return 'joven';if(/padre|parent|familia/.test(r))return 'padres';if(/adulto|adult/.test(r))return 'adulto';return ''}
+var TXT={
+ es:{btn:'💛 Mi amigo OKAPIZO',sub:'Te escucho y te ayudo, paso a paso',close:'Cerrar',send:'Enviar',ph:'Escribe aquí lo que necesitas…',hear:'Escuchar otra vez',
+  greet:{nino:'Hola, soy tu amigo OKAPIZO. Estoy contigo. Cuéntame o toca una idea: te ayudo paso a paso.',
+   joven:'Hola, soy tu amigo OKAPIZO. Aquí puedes hablar sin juicio: buscamos juntos una salida real.',
+   adulto:'Hola, soy tu amigo OKAPIZO. Cuéntame qué necesitas y lo resolvemos a tu ritmo, sin pena.',
+   padres:'Hola. De padre a padre: cuéntame qué te preocupa y buscamos juntos el siguiente paso, con verdad y sin falsas esperanzas.'},
+  chips:{nino:['Estoy triste','Me da vergüenza hablar','Necesito el baño','Hay mucho ruido'],
+   joven:['Estoy deprimido','Me hacen bullying','No quiero contarlo a mis padres','Me siento solo'],
+   adulto:['Estoy deprimido','Me siento solo, sin pareja','Me cuesta comunicarme','Estoy saturado en el trabajo'],
+   padres:['Mi hijo está triste y no lo cuenta','No sé cómo ayudarle','Estoy agotado como padre','Problemas en el cole']},
+  generic:{nino:'Te escucho. Vamos paso a paso: respira conmigo, toca Calma si lo necesitas y dime con una palabra o un pictograma qué quieres. Si es importante, buscamos a un adulto de confianza.',
+   joven:'Te escucho y te creo. Hagamos esto manejable: dime qué es lo más pesado ahora y buscamos un paso concreto hoy, con apoyo real si hace falta.',
+   adulto:'Te escucho sin juzgar. Ordenemos esto: qué necesitas hoy, qué puede esperar y qué ajuste concreto pedimos. Un paso a la vez.',
+   padres:'De padre a padre: no tienes que resolverlo todo hoy. Dime qué te quita el sueño y lo convertimos en un paso claro, con red y sin culpas.'}},
+ en:{btn:'💛 My friend OKAPIZO',sub:'I listen and help you, step by step',close:'Close',send:'Send',ph:'Write what you need here…',hear:'Listen again',
+  greet:{nino:'Hello, I am your friend OKAPIZO. I am with you. Tell me or tap an idea: I help you step by step.',
+   joven:'Hello, I am your friend OKAPIZO. You can talk here without judgement: together we find a real way forward.',
+   adulto:'Hello, I am your friend OKAPIZO. Tell me what you need and we solve it at your pace, without shame.',
+   padres:'Hello. Parent to parent: tell me what worries you and together we find the next step, with truth and no false hopes.'},
+  chips:{nino:['I feel sad','I feel ashamed to speak','I need the bathroom','It is too noisy'],
+   joven:['I feel depressed','I am being bullied','I do not want to tell my parents','I feel lonely'],
+   adulto:['I feel depressed','I feel lonely, no partner','Communicating is hard for me','I feel overwhelmed at work'],
+   padres:['My child is sad and will not tell','I do not know how to help','I am exhausted as a parent','Problems at school']},
+  generic:{nino:'I hear you. Step by step: breathe with me, tap Calm if you need it and tell me with one word or a picture what you want. If it matters, we find a trusted adult.',
+   joven:'I hear you and I believe you. Let us make this manageable: tell me the heaviest part now and we find one concrete step today, with real support if needed.',
+   adulto:'I hear you without judging. Let us sort this: what you need today, what can wait and what concrete adjustment we ask for. One step at a time.',
+   padres:'Parent to parent: you do not have to solve everything today. Tell me what keeps you awake and we turn it into one clear step, with support and no blame.'}}
+};
+var lastAnswer='';
+function speak(text){lastAnswer=text;
+ if(window.OK_FRIEND328&&OK_FRIEND328.speak)return OK_FRIEND328.speak(text);
+ try{var u=new SpeechSynthesisUtterance(text);u.lang=lang()==='en'?'en-US':'es-ES';u.pitch=voice()==='hombre'?0.78:1.04;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+function answer(raw){var r=role()||'adulto',l=lang(),txt=null;
+ try{if(window.OK_FRIEND328&&OK_FRIEND328.topic&&OK_FRIEND328.topic(raw))txt=OK_FRIEND328.answer(raw,r,l)}catch(e){}
+ if(!txt){try{if(window.OK_FRIEND325&&OK_FRIEND325.should(raw))txt=OK_FRIEND325.answer(raw,r,l)}catch(e){}}
+ if(!txt)txt=TXT[l].generic[r];
+ return txt}
+function openFriend(){var r=role();if(!r)return false;var l=lang(),t=TXT[l];
+ var old=document.getElementById('okFriend329Panel');if(old)old.remove();
+ var panel=document.createElement('div');panel.id='okFriend329Panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label',t.btn);
+ panel.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(11,42,91,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box';
+ panel.innerHTML='<div style="background:#fffdf4;color:#173a5e;border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.3)">'
+  +'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font-size:24px">'+t.btn+'</h2>'
+  +'<button type="button" id="okF329Close" aria-label="'+t.close+'" style="min-width:44px;min-height:44px;border-radius:999px;border:1px solid #d9b45b;background:#fff;font-size:20px;cursor:pointer">✕</button></div>'
+  +'<p style="margin:6px 0 14px;color:#5b6f8c">'+t.sub+' · '+(l==='en'?(voice()==='hombre'?'Man voice':'Woman voice'):(voice()==='hombre'?'Voz de hombre':'Voz de mujer'))+'</p>'
+  +'<div id="okF329Log" aria-live="polite" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>'
+  +'<div id="okF329Chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>'
+  +'<div style="display:flex;gap:8px"><input id="okF329Input" type="text" placeholder="'+t.ph+'" autocomplete="off" style="flex:1;min-height:48px;border-radius:14px;border:1px solid #c9d4e6;padding:0 14px;font:inherit;min-width:0">'
+  +'<button type="button" id="okF329Send" style="min-height:48px;border-radius:14px;border:0;background:#0b2a5b;color:#fff;padding:0 18px;font:inherit;font-weight:700;cursor:pointer">'+t.send+'</button></div>'
+  +'<button type="button" id="okF329Hear" style="margin-top:10px;min-height:44px;border-radius:999px;border:1px solid #d9b45b;background:#fff8e6;color:#173a5e;padding:0 16px;font:inherit;font-weight:700;cursor:pointer">🔊 '+t.hear+'</button></div>';
+ document.body.appendChild(panel);
+ var log=panel.querySelector('#okF329Log');
+ function bubble(text,mine){var d=document.createElement('div');d.textContent=text;
+  d.style.cssText='padding:12px 14px;border-radius:18px;line-height:1.45;max-width:92%;'+(mine?'align-self:flex-end;background:#0b2a5b;color:#fff':'align-self:flex-start;background:#eef4ff;color:#173a5e');
+  log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+ function ask(raw){raw=String(raw||'').trim();if(!raw)return;bubble(raw,true);var a=answer(raw);bubble(a,false);speak(a)}
+ var chips=panel.querySelector('#okF329Chips');
+ t.chips[r].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;
+  b.style.cssText='min-height:44px;border-radius:999px;border:1px solid #d9b45b;background:#fff;color:#173a5e;padding:8px 14px;font:inherit;cursor:pointer';
+  b.onclick=function(){ask(c)};chips.appendChild(b)});
+ var input=panel.querySelector('#okF329Input');
+ panel.querySelector('#okF329Send').onclick=function(){ask(input.value);input.value='';input.focus()};
+ input.addEventListener('keydown',function(e){if(e.key==='Enter'){ask(input.value);input.value=''}});
+ panel.querySelector('#okF329Hear').onclick=function(){if(lastAnswer)speak(lastAnswer)};
+ panel.querySelector('#okF329Close').onclick=function(){try{speechSynthesis.cancel()}catch(e){}panel.remove()};
+ bubble(t.greet[r],false);speak(t.greet[r]);
+ setTimeout(function(){try{input.focus()}catch(e){}},80);
+ return true}
+function isHome(wrap){return !!(wrap.querySelector('.parentHero')||wrap.querySelector('.grid .card')||wrap.querySelector('.row'))}
+function ensureButton(){var s=st();if(!s.termsAccepted||!role())return;
+ var root=document.getElementById('okRole306');if(!root||root.style.display==='none')return;
+ var wrap=root.querySelector('.wrap');if(!wrap||!isHome(wrap))return;
+ if(wrap.querySelector('#okFriend329Btn'))return;
+ var l=lang(),t=TXT[l];
+ var b=document.createElement('button');b.id='okFriend329Btn';b.type='button';
+ b.setAttribute('aria-label',t.btn);
+ b.innerHTML='<span style="font-size:22px">'+t.btn+'</span><small style="display:block;font-size:14px;font-weight:600;color:#5b6f8c;margin-top:2px">'+t.sub+'</small>';
+ b.style.cssText='display:block;width:100%;box-sizing:border-box;margin:14px 0;padding:16px;border-radius:20px;border:2px solid #d9b45b;background:#fff8e6;color:#0b2a5b;font-family:Inter,system-ui,sans-serif;font-weight:800;min-height:64px;cursor:pointer;text-align:center';
+ b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();openFriend()};
+ var h=wrap.querySelector('h1');if(h&&h.nextSibling)wrap.insertBefore(b,h.nextSibling);else wrap.appendChild(b)}
+try{new MutationObserver(function(){setTimeout(ensureButton,0)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+setInterval(ensureButton,1200);ensureButton();
+window.OK_FRIEND329={open:openFriend,answer:answer,ensureButton:ensureButton,texts:TXT,role:role,lang:lang,voice:voice};
 })();
 </script>
 
