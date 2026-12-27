@@ -1,0 +1,27 @@
+name: okapizo-v342
+on:
+  push:
+    paths:
+      - 'okapizo-v342-upload.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir v342 en app
+        run: |
+          set -e
+          rm -rf /tmp/v342 && mkdir -p /tmp/v342
+          unzip -q -o okapizo-v342-upload.zip -d /tmp/v342
+          test -f /tmp/v342/app/index.html
+          rm -rf app
+          cp -a /tmp/v342/app app
+          rm -f okapizo-v342-upload.zip .github/workflows/okapizo-v342.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app okapizo-v342-upload.zip .github/workflows/okapizo-v342.yml
+          git status --short | head -100
+          git commit -m "OKAPIZO app v342 audios humanos"
+          git push
