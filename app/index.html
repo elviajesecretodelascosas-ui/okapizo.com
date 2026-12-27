@@ -20053,14 +20053,14 @@ var curAudio=null;
 function voiceFile(){return state.voice==='hombre'?'padre':'madre'}
 function playFile(src,fallback){playChain([src],fallback)}
 function playChain(srcs,fallback){var list=(srcs||[]).filter(Boolean);function next(i){if(i>=list.length){if(fallback)tts(fallback);return}try{if(curAudio)curAudio.pause();curAudio=new Audio(list[i]);curAudio.volume=1;var done=false;function fail(){if(!done){done=true;next(i+1)}}curAudio.onerror=fail;var pr=curAudio.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){next(i+1)}}next(0)}
-function clipSrc(lang,cat,n){return 'audio/'+lang+'/'+voiceFile()+'-'+cat+'-'+String(n).padStart(2,'0')+'.mp3?v=324'}
+function clipSrc(lang,cat,n){return 'audio/'+lang+'/'+voiceFile()+'-'+cat+'-'+String(n).padStart(2,'0')+'.mp3?v=325'}
 function tts(text){try{var lang=state.lang==='en'?'en':'es';var u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'es-ES';u.rate=.92;u.volume=1;u.pitch=state.voice==='hombre'?.75:1.05;var vs=speechSynthesis.getVoices().filter(function(v){return lang==='en'?/^en/i.test(v.lang):/^es/i.test(v.lang)});var pref=vs.filter(function(v){return state.voice==='hombre'?/male|david|daniel|jorge|pablo|guy|christopher/i.test(v.name):/female|zira|samantha|karen|moira|lucia|paulina|monica|aria|jenny/i.test(v.name)});if(pref.length)u.voice=pref[0];else if(vs.length)u.voice=vs[0];speechSynthesis.cancel();speechSynthesis.resume();setTimeout(function(){speechSynthesis.resume();speechSynthesis.speak(u)},60)}catch(e){}}
 var CLIPS={'Agua':7,'Baño':16,'Mamá':11,'Papá':12,'Ayuda':15,'Comer':8,'Abrazo':10};
 var PIC={'No':1,'Agua':3,'Comer':4,'Baño':5,'Ayuda':6,'Calma':7,'Jugar':8,'Abrazo':11,'Estoy bien':17,'Me siento triste':18,'Estoy triste':18,'Hay mucho ruido':19,'Mucho ruido':19,'Necesito ayuda':6};
 var CANON={'Water':'Agua','Bathroom':'Baño','Mom':'Mamá','Dad':'Papá','Help':'Ayuda','Eat':'Comer','Hug':'Abrazo','Now':'Ahora','Later':'Después','I need a moment':'Necesito un momento','It is too noisy':'Hay mucho ruido','I need help':'Necesito ayuda','I am okay':'Estoy bien','I feel sad':'Me siento triste'};
 var SAY_EN={'Agua':'I want water','Water':'I want water','Baño':'I need the bathroom','Bathroom':'I need the bathroom','Mamá':'Mom','Mom':'Mom','Papá':'Dad','Dad':'Dad','Ayuda':'I need help','Help':'I need help','Comer':'I want to eat','Eat':'I want to eat','Abrazo':'I want a hug','Hug':'I want a hug','Ahora':'Now','Now':'Now','Después':'Later','Later':'Later','Necesito un momento':'I need a moment','Hay mucho ruido':'It is too noisy','Necesito ayuda':'I need help','Estoy bien':'I am okay','Me siento triste':'I feel sad','No':'No','Calma':'Calm','Jugar':'Play','Hola':'Hello'};
 var PHRASE={6:['Hay mucho ruido','It is too noisy'],15:['Necesito ayuda','I need help'],17:['Necesito un momento','I need a moment'],21:['Estoy bien','I am okay'],22:['Me siento triste','I feel sad']};
-function speak(text){var raw=String(text||'').trim();var label=raw.replace(/^Quiero /i,'').trim();label=label.charAt(0).toUpperCase()+label.slice(1);var canon=CANON[label]||CANON[raw]||label;var lang=state.lang==='en'?'en':'es';var BOOK_EN={'OKAPIZO y la trampa que hacía ruido':'OKAPIZO and the trap that made noise','OKAPIZO. No me callo más: mi voz también cuenta':'OKAPIZO. I will not stay silent anymore: my voice counts too','Dejé de fingir normal':'I stopped pretending to be normal','La ciudad donde nadie sobra':'The city where nobody is left out','La carta que nunca quise escribir':'The letter I never wanted to write','Dos sillas en la ventana':'Two chairs by the window'};var fb=lang==='en'?(BOOK_EN[raw]||SAY_EN[canon]||SAY_EN[raw]||raw):canon;var srcs=[];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));if(CLIPS[canon])srcs.push(clipSrc(lang,'mando',CLIPS[canon]));if(canon==='No')srcs.push('audio/'+lang+'/'+voiceFile()+'-no.mp3?v=324');if(canon==='Hola')srcs.push(clipSrc(lang,'saludo',1));if(srcs.length){playChain(srcs,fb);return}tts(fb)}
+function speak(text){var raw=String(text||'').trim();var label=raw.replace(/^Quiero /i,'').trim();label=label.charAt(0).toUpperCase()+label.slice(1);var canon=CANON[label]||CANON[raw]||label;var lang=state.lang==='en'?'en':'es';var BOOK_EN={'OKAPIZO y la trampa que hacía ruido':'OKAPIZO and the trap that made noise','OKAPIZO. No me callo más: mi voz también cuenta':'OKAPIZO. I will not stay silent anymore: my voice counts too','Dejé de fingir normal':'I stopped pretending to be normal','La ciudad donde nadie sobra':'The city where nobody is left out','La carta que nunca quise escribir':'The letter I never wanted to write','Dos sillas en la ventana':'Two chairs by the window'};var fb=lang==='en'?(BOOK_EN[raw]||SAY_EN[canon]||SAY_EN[raw]||raw):canon;var srcs=[];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));if(CLIPS[canon])srcs.push(clipSrc(lang,'mando',CLIPS[canon]));if(canon==='No')srcs.push('audio/'+lang+'/'+voiceFile()+'-no.mp3?v=325');if(canon==='Hola')srcs.push(clipSrc(lang,'saludo',1));if(srcs.length){playChain(srcs,fb);return}tts(fb)}
 function speakClip(n){var ph=PHRASE[n]||['',''];var lang=state.lang==='en'?'en':'es';var fb=lang==='en'?(ph[1]||'I need help'):(ph[0]||'Necesito ayuda');var srcs=[];var canon=ph[0];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));srcs.push(clipSrc(lang,'mando',n));playChain(srcs,fb)}
 function termsScreen(next){show(head(false)+'<h1>Términos y condiciones</h1>'+langBar()+'<p>Léelos con calma. Son claros y sin letra pequeña escondida.</p>'
 +'<div class="terms"><h3>Qué es OKAPIZO</h3><p>Una app de apoyo para comunicar, calmar y organizar el día. Acompaña, pero no diagnostica ni sustituye a médicos, terapeutas ni otros profesionales.</p>'
@@ -20195,6 +20195,272 @@ root.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){spe
 }
 function start(){syncLang();if(!state.termsAccepted)termsScreen();else if(state.role)home();else welcome()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,50);setInterval(function(){if(!root||root.style.display==='none'&&!document.getElementById('okRoleSpaceBtn'))start()},1200)});else setTimeout(start,50);setInterval(function(){if(!root||root.style.display==='none'&&!document.getElementById('okRoleSpaceBtn'))start()},1200);
+})();
+</script>
+
+
+<script id="okFriend325">
+/* v325 Mi amigo OKAPIZO resolutivo por edad.
+   Motor local en el dispositivo: no es IA en la nube, no diagnostica
+   y no sustituye profesionales. Responde según el espacio elegido,
+   con soluciones concretas y variantes que rotan para no repetir. */
+(function(){
+'use strict';
+function norm325(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function role325(){
+  try{var st=JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{};
+    var r=String(st.role||'').toLowerCase();
+    if(/nino|child|kid/.test(r))return 'nino';
+    if(/joven|teen|young|adolescente/.test(r))return 'joven';
+    if(/padre|parent|familia/.test(r))return 'padres';
+    if(/adulto|adult/.test(r))return 'adulto';
+  }catch(e){}
+  return 'adulto';
+}
+function state325(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
+function lang325(){var st=state325(); if(st.lang==='en'||st.lang==='es')return st.lang; try{return (typeof L==='function'&&L()==='en')?'en':'es'}catch(e){return 'es'}}
+var T={
+es:{
+nino:{
+toilet:['Vamos al baño. Toca el pictograma Baño. Llamemos a mamá o a papá para que te ayude.','Baño, paso a paso. Toca Baño en Mi voz y busca a mamá o a papá. Yo te acompaño.','Te entendí: baño. Muestra el pictograma Baño a un adulto. Vamos despacio.'],
+water:['¿Agua? Toca el pictograma Agua. Pide ayuda a mamá o a papá. Bebe despacio.','Vamos por agua. Toca Agua en Mi voz. Un adulto te la da.','Agua, sí. Muestra el pictograma Agua. Bebe poquito a poquito.'],
+food:['¿Comer? Toca el pictograma Comer. Llamemos a mamá o a papá.','Vamos a comer. Muestra Comer en Mi voz. Elige con un adulto.','Te entendí: comida. Toca Comer y busca a un adulto.'],
+noise:['Mucho ruido. Tapemos los oídos. Vamos a un lugar tranquilo. Toca Calma.','El ruido molesta. Busquemos silencio. Respira conmigo: entra… sale…','Vamos lejos del ruido. Pide ayuda a mamá o a papá. Toca Calma.'],
+sad:['Estás triste. Estoy contigo. ¿Quieres un abrazo o Calma? Toca el pictograma.','Te creo. No estás solo. Busquemos a mamá o a papá.','Llora si lo necesitas. Yo me quedo. Respiramos despacio juntos.'],
+angry:['Estás enfadado. Está bien sentirlo. Aprieta un cojín. Respira conmigo.','Mucho enfado. Manos quietas. Vamos a Calma, paso a paso.','Te entiendo. Busquemos un rincón tranquilo y a un adulto.'],
+scared:['Tienes miedo. Estoy aquí. Llamemos a mamá o a papá.','No estás solo. Respira despacio. Busquemos a un adulto de confianza.','Miedo, sí. Quédate cerca de un adulto. Toca Ayuda en Mi voz.'],
+pain:['Te duele. Toca el pictograma Dolor. Díselo a mamá, a papá o a tu profesora.','Dolor: busca a un adulto ahora. Muestra dónde duele.','Te creo. Un adulto debe ayudarte. Toca Ayuda en Mi voz.'],
+tired:['Estás cansado. Descansemos. Luz bajita y Calma.','Tu cuerpo pide pausa. Siéntate. Bebe agua con un adulto.','Cansancio, sí. Vamos a un lugar tranquilo. Respira despacio.'],
+bullying:['Eso no está bien. Aléjate y busca a un adulto. Toca Ayuda.','Nadie debe pegarte ni burlarse. Díselo a tu profesora y a mamá o papá.','Estoy contigo. Busca un adulto ahora. No te quedes solo.'],
+calm:['Vamos a Calma. Respira con el círculo: entra… sale…','Calma, paso a paso. Hombros abajo. Aire despacio.','Estoy contigo. Escuchemos un sonido suave en Calma.'],
+school:['En el cole, busca a tu profesora. Toca el pictograma Escuela o Ayuda.','Paso a paso en clase. Si algo molesta, muestra Ayuda a tu profesora.','Te ayudo: primero respira, después pide ayuda con un pictograma.'],
+play:['¡A jugar! Elige Jugar. Un juego tranquilo, a tu ritmo.','Jugar, sí. Toca Jugar y elige lo que te gusta.','Vamos a jugar despacio. Tú eliges el juego.'],
+generic:['Estoy contigo. Toca un pictograma y te entiendo. ¿Agua, baño, ayuda o calma?','Cuéntamelo con un dibujo en Mi voz. Yo te ayudo paso a paso.','Te escucho. Elige: Mi voz, Calma o llamar a mamá o papá.'],
+advice:['Haz esto: respira, toca el pictograma que necesitas y busca a un adulto.','Un paso: Calma. Otro paso: Mi voz. Después, mamá o papá.','Mi consejo: pide ayuda con un pictograma. No tienes que hacerlo solo.'],
+opinion:['Yo pienso que lo estás haciendo bien. Pedir ayuda es valiente.','Mi opinión: tu voz importa. Muéstrala con un pictograma.','Creo en ti. Vamos despacio, un paso cada vez.']},
+joven:{
+bullying:['Eso es acoso y no es tu culpa. Guarda pruebas sin responder con insultos, bloquea si es en línea y cuéntaselo hoy a un adulto de confianza y al centro. Si hay amenazas o golpes, pide ayuda inmediata.','No tienes que aguantarlo solo. Anota qué pasó, cuándo y quién estaba; guarda capturas y díselo a un adulto de confianza. En el centro, pide que quede registrado y que te digan qué harán.','Mi consejo claro: aléjate de quien te daña, no borres las pruebas y busca hoy a un adulto que actúe. Si te sientes en peligro, llama al 112.'],
+existential:['Preguntarte quién eres y para qué estás aquí no te hace raro: te hace humano. Hoy no necesitas resolver tu vida entera; elige una cosa pequeña que te dé sentido esta semana y háblalo con alguien de confianza.','Esa crisis existencial pesa, y merece ser escuchada sin burla. Escribe qué te duele, qué te importa y qué te gustaría probar. Si el vacío se vuelve desesperanza, busca apoyo profesional.','Mi opinión: tu valor no depende de encajar. Construye identidad desde lo que te importa, a tu ritmo, y no cargues solo con las preguntas grandes.'],
+sad:['Siento que estés así. Baja el ruido, come e hidrátate si puedes, y cuéntaselo a una persona de confianza hoy. Si la tristeza dura o te quita las ganas de todo, pide apoyo profesional.','No minimices lo que sientes. Elige un paso pequeño: ducha, paseo corto, mensaje a alguien seguro. Y si necesitas, vamos a Calma un minuto.','Estoy contigo. No tienes que explicarlo perfecto: empieza con «no estoy bien y necesito apoyo» a un adulto de confianza.'],
+angry:['Tu enfado dice algo importante. Aléjate unos minutos, suelta tensión sin dañar a nadie y después escribe qué necesitas decir, en frío.','Antes de responder, pausa: agua, aire y distancia. Luego habla claro: qué pasó, cómo te afectó y qué pides.','Enfadarte no te hace malo. Lo que hacemos con el enfado sí importa: protege tu cuerpo y busca un lugar seguro.'],
+noise:['Si el ruido te satura, sal si puedes, usa auriculares y busca un rincón con menos luz. No es debilidad: es cuidar tu sistema nervioso.','Plan rápido: distancia del sonido, respiración lenta y avisar «necesito un momento». Tu límite es válido.','Reduce estímulos ahora: pantalla fuera, luz baja, sonido suave en Calma. Después decides el siguiente paso.'],
+school:['En el cole, divide el problema: ¿es ruido, cambios, personas o tareas? Pide el ajuste concreto a tu tutor y, si hace falta, que lo sepa tu familia.','Si una clase te supera, pide salir un momento y acordar una señal con el profesor. Pedir ajustes no es pedir privilegios.','Para estudiar: bloques cortos, una tarea visible y pausa real entre bloques. Empieza por lo más fácil para arrancar.'],
+family:['Con la familia, habla en un momento tranquilo y con frases cortas: qué necesitas, qué te duele y qué propones. Si no te escuchan, busca otro adulto aliado.','No tienes que ganar la discusión hoy. Pide una pausa y retoma cuando todos estéis más calmados.','Tu voz en casa también cuenta. Escríbelo antes si hablar en directo te bloquea.'],
+sleep:['Para dormir mejor: luz baja una hora antes, móvil fuera de la cama y misma hora de levantarte. Si la cabeza no para, anota los pensamientos y déjalos para mañana.','Esta noche, rutina corta y repetida: ducha, pijama, Calma. Sin pantallas brillantes en la cama.','Si llevas semanas durmiendo mal y afecta a tu día, coméntalo con un profesional de salud.'],
+generic:['Te escucho y te tomo en serio. Dime qué pesa más ahora y lo convertimos en un paso concreto, sin frases vacías.','Vamos por partes: qué pasó, qué necesitas y quién puede ayudarte hoy. Empieza por lo que más duele.','No estás solo en esto. Elige: desahogarte, buscar una solución o ir a Calma un minuto.'],
+advice:['Mi consejo: un paso pequeño hoy, una persona de confianza avisada y nada de decidirlo todo en crisis.','Hazlo simple: escribe el problema en una frase, elige la acción más segura y pide apoyo para hacerla.','Prioriza seguridad y descanso. Después, con la cabeza más clara, atacamos el problema.'],
+opinion:['Mi opinión honesta: mereces respeto tal como eres, y pedir ayuda es estrategia, no debilidad.','Creo que no necesitas fingir normalidad para valer. Necesitas entornos y personas que te respeten.','Pienso que tu sensibilidad también es información valiosa: úsala para poner límites a tiempo.']},
+adulto:{
+work:['En el trabajo, pide ajustes concretos y por escrito si puedes: instrucciones claras, menos interrupciones, pausas sensoriales y prioridades una a una. No tienes que justificar tu valor, solo tu forma de funcionar.','Divide la jornada: tarea principal, bloques con pausa y cierre con lista para mañana. Si el ambiente te satura, busca un rincón de recuperación antes de llegar al límite.','Si hay conflicto laboral, documenta hechos y fechas, habla en frío y busca apoyo: persona de confianza, sindicato o asesoría laboral según tu caso.'],
+routine:['Rutina que sostiene: hora fija de levantarte, tres prioridades máximo y una pausa real. Lo demás es extra, no obligación.','Ordena el día en bloques visibles: ahora, después y terminado. Ver el avance baja la ansiedad.','Si el día se rompe, no intentes recuperarlo todo: elige una sola cosa importante y suelta el resto sin culpa.'],
+tired:['Descansar no es rendirse: es mantenimiento. Baja estímulos, hidrátate y protege tu sueño esta noche.','Tu cuerpo está poniendo un límite. Escúchalo antes de que te pare él: pausa, comida, luz suave.','Hoy, versión mínima viable de ti: lo esencial, bien hecho, y descanso sin negociar.'],
+noise:['Reduce carga sensorial: auriculares, distancia, luz baja y una pausa fuera del ruido. Tu límite es información, no capricho.','Plan de saturación: salir, respirar, agua y volver solo si puedes. Avisar «necesito un momento» es profesional.','No esperes al colapso para cuidarte: micro-pausas sensoriales durante el día.'],
+sad:['Siento que estés así. Cuida lo básico hoy y habla con alguien de confianza. Si la tristeza persiste o te impide funcionar, busca apoyo profesional: pedirlo es cuidarte.','No tienes que poder con todo. Un paso pequeño, una persona avisada y descanso real.','Tu dolor merece atención, no solo aguante. ¿Quieres que ordenemos juntos el siguiente paso?'],
+angry:['Pausa antes de responder: distancia, agua y respiración. Después, mensaje claro y breve, sin atacar.','Tu enfado puede señalar un límite cruzado. Nómbralo y pide el cambio concreto.','Suelta tensión de forma segura y decide en frío. Hoy no firmes ni envíes nada en caliente.'],
+family:['En familia, acuerdos claros y por escrito ayudan: quién hace qué, cuándo hay pausa y cómo pedir espacio sin herir.','Habla desde tu necesidad, no desde la culpa: «necesito esto para estar bien» abre más que reprochar.','Cuidar a otros sin cuidarte no se sostiene. Tu descanso también es parte del cuidado familiar.'],
+sleep:['Protege el sueño como una cita: misma hora, luz baja, pantallas fuera y mente en papel antes de acostarte.','Si despiertas saturado, revisa ruido, luz y carga del día anterior: a veces el descanso empieza horas antes.','Dormir mal de forma continuada merece consulta profesional, sin aguantar meses en silencio.'],
+generic:['Te escucho como adulto, sin infantilizarte. Dime qué pesa más y lo convertimos en decisión y paso concreto.','Vamos a lo práctico: problema, opciones reales y primer paso hoy. ¿Por dónde empezamos?','Estoy contigo. Elige: desahogo, plan de acción o Calma para bajar revoluciones.'],
+advice:['Mi consejo: protege energía, pide ajustes concretos y decide una sola prioridad por día.','Hazlo sostenible: menos frentes, más claridad y pausas antes del límite.','Documenta, pide por escrito y busca aliados. No cargues solo con lo que es del entorno.'],
+opinion:['Mi opinión: no necesitas fingir normalidad para ser competente. Necesitas condiciones que te permitan rendir sin romperte.','Creo que tu forma de percibir el mundo aporta valor real, también en el trabajo.','Pienso que poner límites a tiempo es profesionalidad, no debilidad.']},
+padres:{
+generic:['Te hablo de padre a padre, sin humo: hoy no necesitas resolver toda la vida de tu hijo. Necesitas un paso seguro, una persona aliada y descanso para seguir.','Directo: tu cansancio es real y no te hace mal padre ni mala madre. Ordenemos qué urge hoy y qué puede esperar.','Estoy contigo. Sin falsas promesas: acompañar bien es observar, ajustar el entorno y pedir ayuda profesional cuando toca.'],
+sad:['Duele, y ese dolor no se arregla con frases bonitas. Llora si lo necesitas, busca tu red y mañana un paso concreto. Tu hijo necesita un padre o una madre sostenido, no perfecto.','Hay días de duelo por la vida que imaginaste. Eso no borra el amor por tu hijo real. Permítete sentirlo y busca apoyo.','No cargues solo. Una llamada hoy a alguien que entienda puede cambiar la noche.'],
+school:['Con el cole, pide reunión y deja por escrito: qué observas, qué necesita tu hijo y qué ajuste concreto pides. Hechos, fechas y seguimiento.','No aceptes un «ya se acostumbrará» sin plan. Pide objetivos, responsables y fecha de revisión.','Tu conocimiento de tu hijo vale en esa mesa. Llévalo ordenado: fortalezas, detonantes y qué funciona en casa.'],
+crisis:['En crisis, seguridad primero: menos palabras, menos estímulos, espacio seguro y un solo adulto guiando. Después, ya calmados, se analiza qué lo disparó.','Durante la crisis no se enseña ni se negocia: se protege. Tu calma prestada es la herramienta principal.','Anota después detonante, hora y qué ayudó. Ese registro vale oro para prevenir la siguiente.'],
+sleep:['Si no duerme, tú tampoco, y eso hay que tomarlo en serio: rutina nocturna predecible, baja estimulación y consulta profesional si persiste.','Turnaos si podéis. Un padre o madre sin dormir meses no puede sostener a nadie.','Revisa luz, ruido, pantallas y horarios antes de culparos: a veces el ajuste es ambiental.'],
+food:['Con la comida, sin batallas: alimentos seguros siempre disponibles, exposición suave sin forzar y registro de texturas aceptadas. Si hay riesgo nutricional, profesional.','No conviertas la mesa en campo de guerra. Seguridad alimentaria primero, variedad después y muy poco a poco.','Observa patrón: textura, color, olor o marca. Ese mapa te dice por dónde avanzar.'],
+diagnosis:['No puedo diagnosticar, y desconfía de quien lo haga por chat. Lo que sí hacemos: preparar observaciones claras y preguntas para el profesional que lo conoce.','Un diagnóstico no define a tu hijo; orienta apoyos. Busca evaluación seria y segunda opinión si algo no encaja.','Sin falsas esperanzas ni alarmismo: información, apoyos tempranos y seguimiento. Eso sí cambia trayectorias.'],
+tired:['Estás agotado porque sostienes mucho, no porque falles. Hoy: relevo si existe, lo mínimo en casa y dormir en cuanto puedas.','El cuidado del cuidador no es lujo: es la base de todo lo demás. Pide ayuda concreta, no genérica.','Baja el listón hoy sin culpa. Casa imperfecta, hijo seguro y tú respirando: suficiente.'],
+advice:['Mi consejo de padre a padre: registra, pide por escrito, construye red y protege tu descanso. Eso sostiene años.','Prioriza tres frentes: seguridad, comunicación y sueño. Lo demás, por capas.','Busca comunidad de familias que lo vivan: entender sin explicar todo alivia muchísimo.'],
+opinion:['Mi opinión clara: tu hijo no necesita que lo arreglen; necesita apoyos, respeto y un entorno que lo entienda. Y tú, sostén real.','Creo que estás haciendo más de lo que ves. El progreso a veces es silencioso, pero existe.','Pienso que la verdad con amor ayuda más que la esperanza vacía: paso a paso, con profesionales y red.']}
+},
+en:{
+nino:{
+toilet:['Toilet time. Tap the Bathroom picture. Let us call Mom or Dad to help you.','Bathroom, step by step. Tap Bathroom in My voice and find Mom or Dad.','I understood: bathroom. Show the Bathroom picture to a grown-up. Slowly.'],
+water:['Water? Tap the Water picture. Ask Mom or Dad for help. Drink slowly.','Let us get water. Tap Water in My voice. A grown-up will give it to you.','Water, yes. Show the Water picture. Small sips.'],
+food:['Eat? Tap the Eat picture. Let us call Mom or Dad.','Time to eat. Show Eat in My voice. Choose with a grown-up.','I understood: food. Tap Eat and find a grown-up.'],
+noise:['Too much noise. Cover your ears. Let us find a quiet place. Tap Calm.','Noise hurts. Let us find quiet. Breathe with me: in… out…','Away from the noise. Ask Mom or Dad for help. Tap Calm.'],
+sad:['You feel sad. I am with you. Hug or Calm? Tap the picture.','I believe you. You are not alone. Let us find Mom or Dad.','Cry if you need to. I will stay. We breathe slowly together.'],
+angry:['You feel angry. That is okay. Squeeze a cushion. Breathe with me.','Big anger. Quiet hands. Let us go to Calm, step by step.','I understand. Let us find a quiet corner and a grown-up.'],
+scared:['You feel scared. I am here. Let us call Mom or Dad.','You are not alone. Breathe slowly. Let us find a trusted grown-up.','Scared, yes. Stay close to a grown-up. Tap Help in My voice.'],
+pain:['It hurts. Tap the Pain picture. Tell Mom, Dad or your teacher.','Pain: find a grown-up now. Show where it hurts.','I believe you. A grown-up must help you. Tap Help in My voice.'],
+tired:['You are tired. Let us rest. Low light and Calm.','Your body asks for a pause. Sit down. Drink water with a grown-up.','Tired, yes. Let us find a quiet place. Breathe slowly.'],
+bullying:['That is not okay. Move away and find a grown-up. Tap Help.','Nobody should hit you or mock you. Tell your teacher and Mom or Dad.','I am with you. Find a grown-up now. Do not stay alone.'],
+calm:['Let us go to Calm. Breathe with the circle: in… out…','Calm, step by step. Shoulders down. Slow air.','I am with you. Let us listen to a soft sound in Calm.'],
+school:['At school, find your teacher. Tap the School or Help picture.','Step by step in class. If something bothers you, show Help to your teacher.','I help you: first breathe, then ask for help with a picture.'],
+play:['Let us play! Choose Play. A calm game, at your pace.','Play, yes. Tap Play and choose what you like.','Let us play slowly. You choose the game.'],
+generic:['I am with you. Tap a picture and I understand. Water, bathroom, help or calm?','Tell me with a picture in My voice. I help you step by step.','I hear you. Choose: My voice, Calm, or call Mom or Dad.'],
+advice:['Do this: breathe, tap the picture you need and find a grown-up.','One step: Calm. Another step: My voice. Then Mom or Dad.','My advice: ask for help with a picture. You do not have to do it alone.'],
+opinion:['I think you are doing well. Asking for help is brave.','My opinion: your voice matters. Show it with a picture.','I believe in you. Slowly, one step at a time.']},
+joven:{
+bullying:['That is bullying and it is not your fault. Save evidence without insulting back, block if it is online, and tell a trusted adult and the school today. If there are threats or hits, get help immediately.','You do not have to endure it alone. Note what happened, when and who was there; save screenshots and tell a trusted adult. At school, ask for it to be recorded and what they will do.','My clear advice: move away from who harms you, do not delete evidence and find an adult who acts today. If you feel in danger, call 112.'],
+existential:['Asking who you are and what you are here for does not make you strange: it makes you human. You do not need to solve your whole life today; choose one small thing that gives meaning this week and talk to someone you trust.','That existential crisis weighs, and it deserves to be heard without mockery. Write what hurts, what matters and what you would like to try. If emptiness becomes hopelessness, seek professional support.','My opinion: your worth does not depend on fitting in. Build identity from what matters to you, at your pace, and do not carry the big questions alone.'],
+sad:['I am sorry you feel this way. Lower the noise, eat and hydrate if you can, and tell a trusted person today. If sadness lasts or takes away your drive, seek professional support.','Do not minimise what you feel. Choose one small step: shower, short walk, message someone safe. And if you need, let us go to Calm for a minute.','I am with you. You do not have to explain it perfectly: start with “I am not okay and I need support” to a trusted adult.'],
+angry:['Your anger says something important. Step away for a few minutes, release tension without harming anyone, then write what you need to say, calmly.','Before replying, pause: water, air and distance. Then speak clearly: what happened, how it affected you and what you ask.','Being angry does not make you bad. What we do with anger matters: protect your body and find a safe place.'],
+noise:['If noise saturates you, leave if you can, use headphones and find a corner with less light. It is not weakness: it is caring for your nervous system.','Quick plan: distance from sound, slow breathing and say “I need a moment”. Your limit is valid.','Reduce stimuli now: screen away, low light, soft sound in Calm. Then decide the next step.'],
+school:['At school, split the problem: is it noise, changes, people or tasks? Ask your tutor for the concrete adjustment and, if needed, let your family know.','If a class overwhelms you, ask to step out for a moment and agree a signal with the teacher. Asking for adjustments is not asking for privileges.','To study: short blocks, one visible task and a real break between blocks. Start with the easiest to get going.'],
+family:['With family, talk at a calm moment in short sentences: what you need, what hurts and what you propose. If they do not listen, find another adult ally.','You do not have to win the argument today. Ask for a pause and return when everyone is calmer.','Your voice at home counts too. Write it first if speaking live blocks you.'],
+sleep:['To sleep better: low light an hour before, phone out of bed and same wake-up time. If your head will not stop, note thoughts and leave them for tomorrow.','Tonight, a short repeated routine: shower, pyjamas, Calm. No bright screens in bed.','If you have slept badly for weeks and it affects your day, tell a health professional.'],
+generic:['I hear you and I take you seriously. Tell me what weighs most now and we turn it into a concrete step, no empty phrases.','Step by step: what happened, what you need and who can help today. Start with what hurts most.','You are not alone in this. Choose: vent, find a solution or go to Calm for a minute.'],
+advice:['My advice: one small step today, one trusted person told, and no deciding everything in crisis.','Keep it simple: write the problem in one sentence, choose the safest action and ask for support to do it.','Prioritise safety and rest. Then, with a clearer head, we tackle the problem.'],
+opinion:['My honest opinion: you deserve respect as you are, and asking for help is strategy, not weakness.','I believe you do not need to pretend to be normal to have worth. You need environments and people who respect you.','I think your sensitivity is also valuable information: use it to set limits in time.']},
+adulto:{
+work:['At work, ask for concrete adjustments, in writing if you can: clear instructions, fewer interruptions, sensory breaks and priorities one by one. You do not have to justify your worth, only how you function.','Split the day: main task, blocks with breaks and a closing list for tomorrow. If the environment saturates you, find a recovery corner before reaching your limit.','If there is workplace conflict, document facts and dates, speak calmly and seek support: trusted person, union or labour advice as fits your case.'],
+routine:['A routine that holds: fixed wake-up time, three priorities maximum and one real break. The rest is extra, not obligation.','Order the day in visible blocks: now, next and done. Seeing progress lowers anxiety.','If the day breaks, do not try to recover everything: choose one important thing and release the rest without guilt.'],
+tired:['Resting is not giving up: it is maintenance. Lower stimuli, hydrate and protect your sleep tonight.','Your body is setting a limit. Listen before it stops you: pause, food, soft light.','Today, minimum viable version of you: the essentials, well done, and rest without negotiation.'],
+noise:['Reduce sensory load: headphones, distance, low light and a break away from noise. Your limit is information, not a whim.','Saturation plan: leave, breathe, water and return only if you can. Saying “I need a moment” is professional.','Do not wait for collapse to care for yourself: sensory micro-breaks during the day.'],
+sad:['I am sorry you feel this way. Care for the basics today and talk to someone you trust. If sadness persists or stops you functioning, seek professional support: asking is self-care.','You do not have to handle everything. One small step, one person told and real rest.','Your pain deserves attention, not just endurance. Shall we order the next step together?'],
+angry:['Pause before replying: distance, water and breathing. Then a clear, short message, without attacking.','Your anger may signal a crossed limit. Name it and ask for the concrete change.','Release tension safely and decide calmly. Do not sign or send anything in heat today.'],
+family:['In family, clear written agreements help: who does what, when there is a break and how to ask for space without hurting.','Speak from your need, not blame: “I need this to be well” opens more than reproach.','Caring for others without caring for yourself does not hold. Your rest is part of family care.'],
+sleep:['Protect sleep like an appointment: same time, low light, screens away and mind on paper before bed.','If you wake saturated, review noise, light and previous day load: sometimes rest starts hours earlier.','Continued poor sleep deserves professional consultation, without enduring months in silence.'],
+generic:['I hear you as an adult, without infantilising you. Tell me what weighs most and we turn it into a decision and concrete step.','Let us be practical: problem, real options and first step today. Where do we start?','I am with you. Choose: vent, action plan or Calm to lower the revs.'],
+advice:['My advice: protect energy, ask for concrete adjustments and decide one priority per day.','Make it sustainable: fewer fronts, more clarity and breaks before the limit.','Document, ask in writing and find allies. Do not carry alone what belongs to the environment.'],
+opinion:['My opinion: you do not need to pretend to be normal to be competent. You need conditions that let you perform without breaking.','I believe your way of perceiving the world brings real value, also at work.','I think setting limits in time is professionalism, not weakness.']},
+padres:{
+generic:['Parent to parent, no smoke: today you do not need to solve your child’s whole life. You need one safe step, one ally and rest to keep going.','Straight: your tiredness is real and does not make you a bad parent. Let us order what is urgent today and what can wait.','I am with you. No false promises: good support is observing, adjusting the environment and seeking professional help when needed.'],
+sad:['It hurts, and that pain is not fixed with pretty phrases. Cry if you need, find your network and tomorrow one concrete step. Your child needs a supported parent, not a perfect one.','There are grief days for the life you imagined. That does not erase love for your real child. Let yourself feel it and seek support.','Do not carry it alone. One call today to someone who understands can change the night.'],
+school:['With school, ask for a meeting and put it in writing: what you observe, what your child needs and the concrete adjustment you request. Facts, dates and follow-up.','Do not accept “they will get used to it” without a plan. Ask for goals, owners and a review date.','Your knowledge of your child counts at that table. Bring it ordered: strengths, triggers and what works at home.'],
+crisis:['In crisis, safety first: fewer words, fewer stimuli, safe space and one adult guiding. Afterwards, calm, analyse what triggered it.','During crisis we do not teach or negotiate: we protect. Your borrowed calm is the main tool.','Note afterwards trigger, time and what helped. That record is gold to prevent the next one.'],
+sleep:['If they do not sleep, neither do you, and that must be taken seriously: predictable night routine, low stimulation and professional consultation if it persists.','Take turns if you can. A parent without sleep for months cannot sustain anyone.','Review light, noise, screens and schedules before blaming yourselves: sometimes the adjustment is environmental.'],
+food:['With food, no battles: safe foods always available, gentle exposure without forcing and a record of accepted textures. If there is nutritional risk, professional help.','Do not turn the table into a battlefield. Food safety first, variety later and very slowly.','Observe the pattern: texture, colour, smell or brand. That map tells you where to advance.'],
+diagnosis:['I cannot diagnose, and distrust whoever does it by chat. What we can do: prepare clear observations and questions for the professional who knows them.','A diagnosis does not define your child; it guides support. Seek serious assessment and a second opinion if something does not fit.','No false hope and no alarmism: information, early support and follow-up. That does change trajectories.'],
+tired:['You are exhausted because you carry a lot, not because you fail. Today: relief if it exists, minimum at home and sleep when you can.','Caregiver care is not luxury: it is the base of everything else. Ask for concrete help, not generic.','Lower the bar today without guilt. Imperfect house, safe child and you breathing: enough.'],
+advice:['Parent-to-parent advice: record, ask in writing, build a network and protect your rest. That sustains years.','Prioritise three fronts: safety, communication and sleep. The rest, in layers.','Find a community of families who live it: being understood without explaining everything relieves a lot.'],
+opinion:['My clear opinion: your child does not need fixing; they need support, respect and an environment that understands them. And you, real support.','I believe you are doing more than you see. Progress is sometimes silent, but it exists.','I think truth with love helps more than empty hope: step by step, with professionals and network.']}
+}};
+var SAFETY={
+es:['Siento mucho que te sientas así. Tu vida importa muchísimo. Díselo ahora a un adulto de confianza o llama al 112. Quédate con alguien y vamos a SOS juntos, paso a paso.','Gracias por decirlo. No te quedes solo con esto: busca ahora a un adulto de confianza o llama al 112 si puedes hacerte daño. Yo me quedo contigo y abrimos SOS.','Escúchame: mereces ayuda inmediata y real. Aléjate de cualquier medio de daño, avisa a un adulto de confianza y, si hay riesgo, llama al 112 ahora.'],
+en:['I am so sorry you feel this way. Your life matters enormously. Tell a trusted adult now or call 112. Stay with someone and let us go to SOS together, step by step.','Thank you for saying it. Do not stay alone with this: find a trusted adult now or call 112 if you might harm yourself. I stay with you and we open SOS.','Listen to me: you deserve immediate, real help. Move away from any means of harm, tell a trusted adult and, if there is risk, call 112 now.']};
+var lastPick={};
+function pick325(list,key){
+  if(!Array.isArray(list)||!list.length)return '';
+  var i=(lastPick[key]==null?-1:lastPick[key])+1;
+  if(i>=list.length)i=0;
+  lastPick[key]=i; return list[i];
+}
+function topic325(t){
+  if(/quiero morirme|no quiero vivir|quitarme la vida|suicid|hacerme dano|autolesion|want to die|kill myself|hurt myself|self harm/.test(t))return 'safety';
+  if(/bullying|bully|bullied|acoso|se burlan|me pegan|me insultan|me excluyen|mock|hit me|exclude me/.test(t))return 'bullying';
+  if(/existencial|sentido de la vida|para que estoy aqui|quien soy|no encajo|meaning of life|who am i|do not fit in|dont fit in/.test(t))return 'existential';
+  if(/bano|toilet|bathroom|pipi|caca|pee|poop/.test(t))return 'toilet';
+  if(/\bagua\b|water|sed|thirst/.test(t))return 'water';
+  if(/comer|comida|hambre|eat|food|hungry/.test(t))return 'food';
+  if(/ruido|noise|noisy|loud|mucho sonido/.test(t))return 'noise';
+  if(/triste|\bsad\b|llorar|\bcry\b|deprim/.test(t))return 'sad';
+  if(/enfad|enoj|rabia|angry|mad\b/.test(t))return 'angry';
+  if(/miedo|scared|afraid|fear/.test(t))return 'scared';
+  if(/duele|dolor|\bpain\b|\bhurt\b/.test(t))return 'pain';
+  if(/cansad|tired|agotad|exhaust/.test(t))return 'tired';
+  if(/dormir|sueno|sleep|insomnio/.test(t))return 'sleep';
+  if(/trabajo|jefe|empleo|work|job|boss/.test(t))return 'work';
+  if(/cole|escuela|clase|profesor|school|teacher|class/.test(t))return 'school';
+  if(/crisis|meltdown|desbord|overwhelm/.test(t))return 'crisis';
+  if(/diagnostico|diagnosis|es autismo|is it autism/.test(t))return 'diagnosis';
+  if(/rutina|routine|organiza|organize|mi dia|my day/.test(t))return 'routine';
+  if(/familia|hijo|hija|family|son|daughter|child/.test(t))return 'family';
+  if(/calma|calm|respir|breathe|ansiedad|anxiety|nervios/.test(t))return 'calm';
+  if(/jugar|juego|play|game/.test(t))return 'play';
+  if(/que opinas|tu opinion|what do you think|your opinion/.test(t))return 'opinion';
+  if(/consejo|que hago|como puedo|que puedo hacer|advice|what can i do|how can i|help me decide/.test(t))return 'advice';
+  return 'generic';
+}
+function answer325(raw,role,lang){
+  role=role||role325(); lang=(lang==='en')?'en':'es';
+  var topic=topic325(norm325(raw));
+  if(topic==='safety')return pick325(SAFETY[lang],'safety-'+lang);
+  var byRole=(T[lang]&&T[lang][role])||T[lang].adulto;
+  var list=byRole[topic]||byRole.generic||T[lang].adulto.generic;
+  return pick325(list,lang+'-'+role+'-'+topic);
+}
+function should325(raw){
+  var t=norm325(raw); if(!t)return false;
+  if(/receta|recipe|clima|weather|que hora|what time|fecha|date|cuanto es|how much is|busca en internet|search the internet|habla como|talk like|voz de|voice of|perfiles de ayuda|help profiles/.test(t))return false;
+  var topic=topic325(t);
+  if(topic!=='generic')return true;
+  return t.split(' ').length>=4||/\?/.test(String(raw||''));
+}
+function sync325(){
+  var st=state325(), lang=lang325();
+  try{localStorage.setItem('okapizo:lang-fixed',lang);document.documentElement.lang=lang;}catch(e){}
+  try{if(typeof S!=='undefined'&&S.settings){S.settings.lang=lang;if(typeof save==='function')save();}}catch(e){}
+  try{if(typeof setOkapizoVoice==='function')setOkapizoVoice(st.voice==='hombre'?'padre':'madre',{announce:false});}catch(e){}
+  return {lang:lang,voice:st.voice==='hombre'?'hombre':'mujer',role:role325()};
+}
+function speak325(text){
+  var ctx=sync325();
+  try{
+    if(!('speechSynthesis' in window))return false;
+    var u=new SpeechSynthesisUtterance(String(text||'').replace(/[💛🦸🌿🆘🔊]/g,''));
+    u.lang=ctx.lang==='en'?'en-US':'es-ES';
+    u.rate=ctx.role==='nino'?0.88:0.94; u.volume=1;
+    u.pitch=ctx.voice==='hombre'?0.78:1.04;
+    var vs=speechSynthesis.getVoices().filter(function(v){return ctx.lang==='en'?/^en/i.test(v.lang):/^es/i.test(v.lang)});
+    var pref=vs.filter(function(v){return ctx.voice==='hombre'?/male|david|daniel|jorge|pablo|guy|christopher|thomas/i.test(v.name):/female|zira|samantha|karen|moira|lucia|paulina|monica|aria|jenny|elena/i.test(v.name)});
+    if(pref.length)u.voice=pref[0]; else if(vs.length)u.voice=vs[0];
+    speechSynthesis.cancel(); speechSynthesis.resume();
+    setTimeout(function(){try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}},60);
+    return true;
+  }catch(e){return false}
+}
+var last325='';
+function say325(text){
+  last325=text; sync325();
+  try{homeAnswer=text;var box=document.getElementById('cmdAnswer');if(box){box.textContent=text;box.classList.add('show')}}catch(e){}
+  try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(60000)}catch(e){}
+  speak325(text);
+  return true;
+}
+function handle325(raw){
+  if(!should325(raw))return false;
+  var ctx=sync325();
+  var text=answer325(raw,ctx.role,ctx.lang);
+  if(topic325(norm325(raw))==='safety'){try{if(typeof go==='function')go('sos')}catch(e){}}
+  return say325(text);
+}
+window.OK_FRIEND325={answer:answer325,topic:topic325,should:should325,handle:handle325,speak:speak325,role:role325,lang:lang325,texts:T,safety:SAFETY,last:function(){return last325}};
+try{
+  if(typeof runCommand==='function'&&!runCommand.__ok325){
+    var origRun=runCommand, busy=false;
+    var wrapped=function(raw){
+      if(!busy&&handle325(raw))return;
+      busy=true; try{return origRun(raw)}finally{busy=false}
+    };
+    wrapped.__ok325=true; runCommand=wrapped; window.runCommand=wrapped;
+  }
+}catch(e){}
+try{
+  if(typeof friendFluid==='function'&&!friendFluid.__ok325){
+    var origFluid=friendFluid;
+    var wrappedFluid=function(raw){ if(handle325(raw))return true; return origFluid(raw); };
+    wrappedFluid.__ok325=true; friendFluid=wrappedFluid; window.friendFluid=wrappedFluid;
+  }
+}catch(e){}
+try{
+  if(typeof asstSpeakAnswer==='function'&&!asstSpeakAnswer.__ok325){
+    var origSpeak=asstSpeakAnswer;
+    var wrappedSpeak=function(ans,clean){
+      if(ans&&last325&&String(ans).indexOf(last325)>=0){speak325(last325);return;}
+      return origSpeak(ans,clean);
+    };
+    wrappedSpeak.__ok325=true; asstSpeakAnswer=wrappedSpeak; window.asstSpeakAnswer=wrappedSpeak;
+  }
+}catch(e){}
+try{
+  if(typeof friendSpeakToggle==='function'&&!friendSpeakToggle.__ok325){
+    var speakingBtn=null;
+    var wrappedToggle=function(btn,txt){
+      var lang=lang325();
+      if(speakingBtn===btn){try{speechSynthesis.cancel()}catch(e){} btn.textContent='🔊';btn.setAttribute('aria-pressed','false');speakingBtn=null;return;}
+      if(speakingBtn){speakingBtn.textContent='🔊';speakingBtn.setAttribute('aria-pressed','false');}
+      speakingBtn=btn; btn.textContent='⏹️'; btn.setAttribute('aria-pressed','true');
+      btn.setAttribute('aria-label',lang==='en'?'Stop':'Parar');
+      try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(120000)}catch(e){}
+      speak325(txt);
+      setTimeout(function(){if(speakingBtn===btn){btn.textContent='🔊';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label',lang==='en'?'Listen to answer':'Escuchar respuesta');speakingBtn=null;}},Math.min(60000,2500+String(txt||'').length*75));
+    };
+    wrappedToggle.__ok325=true; friendSpeakToggle=wrappedToggle; window.friendSpeakToggle=wrappedToggle;
+  }
+}catch(e){}
 })();
 </script>
 
