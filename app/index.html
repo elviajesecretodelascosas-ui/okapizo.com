@@ -20550,7 +20550,7 @@ function playTitle(b){var n=b.getAttribute('data-bookn');var l=lang(),v=voice();
  if(key===lastBookKey&&now-lastBookAt<900)return true;lastBookKey=key;lastBookAt=now;
  try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(60000)}catch(e){}
  if(!n){speak328(visible);return true}
- try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=331');a.volume=1;
+ try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=332');a.volume=1;
   var done=false;function fail(){if(!done){done=true;speak328(visible)}}
   a.onerror=fail;var pr=a.play();if(pr&&pr.catch)pr.catch(fail);return true}catch(e){speak328(visible);return true}}
 document.addEventListener('click',function(ev){var t=ev.target;var b=t&&t.closest?t.closest('[data-book]'):null;if(!b)return;
@@ -20628,7 +20628,7 @@ function ttsFallback(text){try{var u=new SpeechSynthesisUtterance(text);u.lang=l
 function speak(text,topic){lastAnswer=text;lastClip=topic||'';
  stopClip();try{speechSynthesis.cancel()}catch(e){}
  if(topic){var r=role()||'adulto';
-  try{curClipAudio=new Audio('audio/amigo/'+r+'-'+topic+'-'+lang()+'-'+voice()+'.mp3?v=331');
+  try{curClipAudio=new Audio('audio/amigo/'+r+'-'+topic+'-'+lang()+'-'+voice()+'.mp3?v=332');
    var pr=curClipAudio.play();
    if(pr&&pr.catch)pr.catch(function(){ttsFallback(text)});
    curClipAudio.onerror=function(){ttsFallback(text)};
@@ -20689,6 +20689,57 @@ function ensureButton(){var s=st();if(!s.termsAccepted||!role())return;
 try{new MutationObserver(function(){setTimeout(ensureButton,0)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 setInterval(ensureButton,1200);ensureButton();
 window.OK_FRIEND329={open:openFriend,answer:answer,ensureButton:ensureButton,texts:TXT,role:role,lang:lang,voice:voice};
+})();
+</script>
+
+
+<script id="okListen332">
+/* v332 Escuchar en inicio/selector y cada espacio: narra mision, vision,
+   objetivo y por que fue creada, ES/EN, mujer/hombre, clips grabados. */
+(function(){'use strict';
+function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
+function lang(){return st().lang==='en'?'en':'es'}
+function voice(){return st().voice==='hombre'?'hombre':'mujer'}
+var TXT={
+ es:{btn:'🔊 Escuchar OKAPIZO',sub:'Misión, visión, objetivo y por qué fue creada',stop:'⏹ Parar',playing:'🔊 Escuchando… toca para parar',
+ text:'Escucha OKAPIZO. Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla. Nuestra misión: que cada persona pueda decir lo que siente y necesita, y que cada familia tenga ayuda clara y tranquila cada día. Nuestra visión: un mundo donde cada corazón tiene su voz y cada familia es escuchada, comprendida e incluida. Nuestro objetivo: comunicar, calmar, organizar el día y crecer a su ritmo, con pictogramas y voces según la edad. Por qué fue creada OKAPIZO: nació de una familia que vive el TEA, para que nadie se sienta solo cuando faltan las palabras. Acompaña con amor; no diagnostica ni sustituye profesionales.'},
+ en:{btn:'🔊 Listen to OKAPIZO',sub:'Mission, vision, goal and why it was created',stop:'⏹ Stop',playing:'🔊 Listening… tap to stop',
+ text:'Listen to OKAPIZO. Every heart has a voice. OKAPIZO helps you hear it. Our mission: that every person can say what they feel and need, and every family has calm, clear help every day. Our vision: a world where every heart has a voice and every family is heard, understood and included. Our goal: communicate, calm, organise the day and grow at their own pace, with pictograms and voices by age. Why OKAPIZO was created: it was born from a family living with autism, so nobody feels alone when words are missing. It accompanies with love; it does not diagnose or replace professionals.'}};
+var audio=null,playing=false;
+function clip(){return 'audio/inicio/inicio-'+lang()+'-'+voice()+'.mp3?v=332'}
+function refresh(){var b=document.getElementById('okListen332Btn');if(!b)return;var t=TXT[lang()];
+ b.innerHTML='<span style="font-size:23px">'+(playing?t.playing:t.btn)+'</span><small style="display:block;font-size:14px;font-weight:600;color:#dbe7ff;margin-top:2px">'+t.sub+'</small>';
+ b.setAttribute('aria-label',playing?t.stop:t.btn);b.setAttribute('aria-pressed',playing?'true':'false');
+ var sp=document.getElementById('okListen332Stop');if(sp){sp.textContent=t.stop;sp.style.display=playing?'block':'none'}}
+function stop(){playing=false;if(audio){try{audio.pause();audio.currentTime=0}catch(e){}audio=null}
+ try{speechSynthesis.cancel()}catch(e){}refresh()}
+function fallback(){try{var u=new SpeechSynthesisUtterance(TXT[lang()].text);u.lang=lang()==='en'?'en-US':'es-ES';u.rate=.92;u.pitch=voice()==='hombre'?.78:1.04;
+ u.onend=function(){playing=false;refresh()};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){playing=false;refresh()}}
+function play(){if(playing){stop();return}stop();playing=true;refresh();
+ audio=new Audio(clip());audio.preload='auto';
+ audio.onended=function(){playing=false;audio=null;refresh()};
+ audio.onerror=function(){audio=null;if(playing)fallback()};
+ var p=audio.play();if(p&&p.catch)p.catch(function(){if(playing)fallback()})}
+function isStart(wrap){return !!(wrap.querySelector('.choice[data-role]')||wrap.querySelector('.parentHero')||wrap.querySelector('.grid .card')||wrap.querySelector('.row'))}
+function ensure(){var root=document.getElementById('okRole306');if(!root||root.style.display==='none')return;
+ var wrap=root.querySelector('.wrap');if(!wrap||!isStart(wrap))return;
+ var old=document.getElementById('okListen332Btn');
+ if(old&&wrap.contains(old)){refresh();return}
+ if(old)old.remove();var oldStop=document.getElementById('okListen332Stop');if(oldStop)oldStop.remove();
+ var b=document.createElement('button');b.id='okListen332Btn';b.type='button';
+ b.style.cssText='display:block;width:100%;box-sizing:border-box;margin:14px 0 8px;padding:18px;border-radius:22px;border:3px solid #d9a441;background:linear-gradient(145deg,#0b2a5b,#123f7d);color:#fff;font-family:Inter,system-ui,sans-serif;font-weight:800;min-height:76px;cursor:pointer;text-align:center;box-shadow:0 10px 24px rgba(11,42,91,.25)';
+ b.querySelectorAll; /* label refreshed below */
+ b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();play()};
+ var sp=document.createElement('button');sp.id='okListen332Stop';sp.type='button';
+ sp.style.cssText='display:none;width:100%;box-sizing:border-box;margin:0 0 14px;padding:15px;border-radius:999px;border:2px solid #b42318;background:#fff;color:#b42318;font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:18px;min-height:56px;cursor:pointer';
+ sp.onclick=function(ev){ev.preventDefault();ev.stopPropagation();stop()};
+ var anchor=wrap.querySelector('.parentHero')||wrap.querySelector('h1')||wrap.querySelector('h2');
+ if(anchor&&anchor.nextSibling){wrap.insertBefore(sp,anchor.nextSibling);wrap.insertBefore(b,sp)}
+ else{wrap.appendChild(b);wrap.appendChild(sp)}
+ refresh()}
+try{new MutationObserver(function(){setTimeout(ensure,0)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+setInterval(ensure,1200);ensure();
+window.OK_LISTEN332={ensure:ensure,play:play,stop:stop,clip:clip,texts:TXT,lang:lang,voice:voice,isPlaying:function(){return playing}};
 })();
 </script>
 
