@@ -1,0 +1,19 @@
+name: Subir v344
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir v344 en app
+        run: |
+          unzip -o okapizo-v344-upload.zip -d .
+          rm okapizo-v344-upload.zip .github/workflows/subir-v344.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "OKAPIZO app v344 audio principal"
+          git push
+
