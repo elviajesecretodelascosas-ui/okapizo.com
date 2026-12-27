@@ -1,0 +1,39 @@
+name: Subir v365
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rutas y Calma por edad v365
+        run: |
+          set -e
+          cat > /tmp/ok365.html <<'HTML'
+          <script id="ok365-js">(function(){
+          var calmaText={"Niños":"Calma para Niños: respira como soplando una vela, abraza tu peluche y mira el círculo crecer y bajar.","Jóvenes":"Calma para Jóvenes: pausa, baja el volumen del mundo, respira 4-4-6 y elige tu sonido suave.","Adultos":"Calma para Adultos: suelta hombros y mandíbula, respira lento y deja que el cuerpo descanse un minuto.","Padres":"Calma para Padres: primero tu calma, luego acompaña. Respira, baja el ritmo y habla suave y corto."};
+          function space(){var s=localStorage.getItem("ok365-space")||"";if(calmaText[s])return s;var t=document.body.textContent;return "Adultos";}
+          function show(id){document.querySelectorAll("dialog[open]").forEach(function(d){try{d.close();}catch(e){}});["ok360","ok362-calma","ok362-rutinas"].forEach(function(x){var e=document.getElementById(x);if(e)e.style.display=x===id?"block":"none";});if(id==="ok362-calma"){var el=document.getElementById(id);if(el&&!document.getElementById("ok365-calma-age")){var p=document.createElement("p");p.id="ok365-calma-age";p.style.cssText="background:#fff;border-radius:14px;padding:12px;max-width:680px;margin:12px auto";el.querySelector(".wrap").appendChild(p);}var ageEl=document.getElementById("ok365-calma-age");if(ageEl)ageEl.textContent=calmaText[space()];}}
+          document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a,[role=button]");if(!b)return;var t=(b.textContent||"").trim();if(/^(niños|jóvenes|adultos|padres)$/i.test(t)){var s=t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();localStorage.setItem("ok365-space",s);}if(b.closest("#ok360,#ok362-calma,#ok362-rutinas"))return;if(/conecta/i.test(t)&&t.length<60){e.stopPropagation();setTimeout(function(){show("ok360");},150);}else if(/^calma$/i.test(t)){e.stopPropagation();setTimeout(function(){show("ok362-calma");},150);}else if(/^rutinas$/i.test(t)){e.stopPropagation();setTimeout(function(){show("ok362-rutinas");},150);}},true);
+          })();</script>
+          HTML
+          python3 - <<'PY'
+          import pathlib
+          add=pathlib.Path('/tmp/ok365.html').read_text()
+          for p in pathlib.Path('app').rglob('*'):
+              if p.suffix.lower() not in ('.html','.js','.json') or not p.is_file(): continue
+              t=p.read_text(encoding='utf-8',errors='ignore'); o=t
+              if p.name=='index.html' and 'id="ok365-js"' not in t: t=t.replace('</body>',add+'</body>',1)
+              t=t.replace('?v=364','?v=365').replace('v364','v365')
+              if p.name in ('version.json','sw.js'): t=t.replace('364','365')
+              if t!=o: p.write_text(t,encoding='utf-8'); print('patched',p)
+          PY
+          grep -q 'ok365-js' app/index.html
+          rm -rf .github/workflows/subir-v365.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A app .github
+          git commit -m 'Publish OKAPIZO app v365' || echo 'Sin cambios'
+          git push
