@@ -1,0 +1,38 @@
+name: Publish v398
+on:
+  push:
+    paths: ['.github/workflows/publish-v398.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch v398
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,json
+          app=pathlib.Path('app/index.html');s=app.read_text(encoding='utf-8',errors='ignore')
+          for m in re.finditer(r'dialog',s):
+              print('DIALOGCTX',s[max(0,m.start()-160):m.start()+260].replace(chr(10),' ')[:420])
+              if m.start()>200000:break
+          s=s.replace('v397','v398').replace('okapizo-logo-v398.png','okapizo-logo-v397.png')
+          s=re.sub(r'<!--V398-->.*?<!--/V398-->','',s,flags=re.S)
+          css="dialog[open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(94vw,560px)!important;height:fit-content!important;max-height:92dvh!important;overflow:auto!important;background:#fff!important;color:#14213d!important;opacity:1!important;visibility:visible!important;transform:none!important;scale:1!important;translate:none!important;rotate:none!important;clip-path:none!important;filter:none!important;pointer-events:auto!important;z-index:99999!important;border-radius:24px!important;padding:20px!important;box-shadow:0 24px 80px rgba(0,0,0,.45)!important}dialog:not([open]){display:none!important}dialog::backdrop{background:rgba(24,12,48,.62)!important;opacity:1!important}dialog *{opacity:1!important;visibility:visible!important}"
+          js="""(function(){var acted={};function go(){document.querySelectorAll('dialog[open]').forEach(function(d){['display','position','inset','margin','opacity','visibility','transform','scale','background','z-index'].forEach(function(p){try{d.style.setProperty(p,{display:'block',position:'fixed',inset:'0',margin:'auto',opacity:'1',visibility:'visible',transform:'none',scale:'1',background:'#fff','z-index':'99999'}[p],'important');}catch(e){}});var t=d.textContent||'';if(t.includes('Ya los aceptaste')&&!acted.terms){acted.terms=1;var b=[...d.querySelectorAll('button')].find(function(x){return x.textContent.includes('Aceptar y continuar');});if(b)setTimeout(function(){b.click();},150);}if(t.includes('Bienvenido a OKAPIZO')&&sessionStorage.getItem('ok398-terms')){var e=[...d.querySelectorAll('button')].find(function(x){return x.textContent.trim().startsWith('Empezar');});if(e&&!acted.start){acted.start=1;setTimeout(function(){e.click();},150);}}if(t.includes('Ya los aceptaste'))sessionStorage.setItem('ok398-terms','1');});}
+          new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['open','style','class']});setInterval(go,700);go();})();"""
+          inj='<!--V398--><style>'+css+'</style><script>'+js+'</script><!--/V398-->'
+          s=s.replace('</body>',inj+'</body>',1) if '</body>' in s else s+inj;app.write_text(s,encoding='utf-8')
+          vp=pathlib.Path('app/version.json');v=json.loads(vp.read_text());v.update({'version':'v398','build':398,'cache':'okapizo-v398'});vp.write_text(json.dumps(v,ensure_ascii=False,indent=2))
+          swp=pathlib.Path('app/sw.js');sw=re.sub(r'okapizo-v\d+','okapizo-v398',swp.read_text());swp.write_text(sw)
+          print('v398 ok')
+          PY
+          rm .github/workflows/publish-v398.yml
+      - name: Commit v398
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'v398 dialogos visibles entrada automatica' || echo 'sin cambios'
+          git push
