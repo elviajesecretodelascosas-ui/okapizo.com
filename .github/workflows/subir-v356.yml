@@ -8,13 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Un solo logo y publicar v356
+      - name: Un solo logo, una bocina sensorial, v356
         run: |
           set -e
           python3 - <<'PY'
           import re, pathlib
           style='<style id="ok356">html,body{overflow-x:hidden!important}img[alt="OKAPIZO" i]{display:none!important}img[alt="OKAPIZO" i].ok356-logo{display:block!important;margin-left:auto!important;margin-right:auto!important}</style>'
-          script='''<script id="ok356-js">(function(){function cand(i){var e=i.parentElement;while(e&&e!==document.body){var c=getComputedStyle(e);if(c.display==="none"||c.visibility==="hidden")return false;if(e.tagName==="DIALOG"&&!e.open)return false;var r=e.getBoundingClientRect();if(r.width>0&&(r.right<=0||r.left>=innerWidth))return false;e=e.parentElement;}return true;}function fix(){var logos=[].slice.call(document.querySelectorAll('img[alt="OKAPIZO" i]'));var chosen=null;logos.forEach(function(i){if(!chosen&&cand(i))chosen=i;});logos.forEach(function(i){i.classList.toggle("ok356-logo",i===chosen);});}new MutationObserver(function(){requestAnimationFrame(fix);}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["open","class","style","hidden"]});document.addEventListener("click",function(){setTimeout(fix,30);setTimeout(fix,300);},true);setInterval(fix,400);fix();})();</script>'''
+          script='''<script id="ok356-js">(function(){function cand(i){var e=i.parentElement;while(e&&e!==document.body){var c=getComputedStyle(e);if(c.display==="none"||c.visibility==="hidden")return false;if(e.tagName==="DIALOG"&&!e.open)return false;var r=e.getBoundingClientRect();if(r.width>0&&(r.right<=0||r.left>=innerWidth))return false;e=e.parentElement;}return true;}function speakers(){var bs=[].slice.call(document.querySelectorAll("button")).filter(function(b){return /🔊|🔈|escuchar/i.test(b.textContent+" "+(b.getAttribute("aria-label")||""));});var groups=new Map();bs.forEach(function(b){var e=b.parentElement,best=null;for(var n=0;e&&n<8;n++,e=e.parentElement){var t=(e.textContent||"");if(/sensorial/i.test(t)&&t.length<2500)best=e;}if(best){if(!groups.has(best))groups.set(best,[]);groups.get(best).push(b);}});groups.forEach(function(list){list.forEach(function(b,idx){if(idx>0)b.style.display="none";});});}function fix(){var logos=[].slice.call(document.querySelectorAll('img[alt="OKAPIZO" i]'));var chosen=null;logos.forEach(function(i){if(!chosen&&cand(i))chosen=i;});logos.forEach(function(i){i.classList.toggle("ok356-logo",i===chosen);});speakers();}new MutationObserver(function(){requestAnimationFrame(fix);}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["open","class","style","hidden"]});document.addEventListener("click",function(){setTimeout(fix,30);setTimeout(fix,300);},true);setInterval(fix,400);fix();})();</script>'''
           for p in pathlib.Path('app').rglob('*'):
               if p.suffix.lower() not in ('.html','.js','.json') or not p.is_file(): continue
               t=p.read_text(encoding='utf-8',errors='ignore'); o=t
