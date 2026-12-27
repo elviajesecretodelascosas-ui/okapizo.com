@@ -20550,7 +20550,7 @@ function playTitle(b){var n=b.getAttribute('data-bookn');var l=lang(),v=voice();
  if(key===lastBookKey&&now-lastBookAt<900)return true;lastBookKey=key;lastBookAt=now;
  try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(60000)}catch(e){}
  if(!n){speak328(visible);return true}
- try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=330');a.volume=1;
+ try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=331');a.volume=1;
   var done=false;function fail(){if(!done){done=true;speak328(visible)}}
   a.onerror=fail;var pr=a.play();if(pr&&pr.catch)pr.catch(fail);return true}catch(e){speak328(visible);return true}}
 document.addEventListener('click',function(ev){var t=ev.target;var b=t&&t.closest?t.closest('[data-book]'):null;if(!b)return;
@@ -20566,7 +20566,7 @@ if(!wrap()){var iv=setInterval(function(){if(wrap())clearInterval(iv)},300);setT
 
 <style id="okFriend330Css">#okFriend329Panel{position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important}#okFriend329Panel *{pointer-events:auto}</style>
 <script id="okFriend329">
-/* v330 Mi amigo OKAPIZO accesible desde cada espacio por edad.
+/* v331 Mi amigo clips grabados; v330 Mi amigo OKAPIZO accesible desde cada espacio por edad.
    Boton claro en Niños/Jóvenes/Adultos/Padres; abre conversacion
    resolutiva segun edad, en el idioma elegido y con la voz elegida
    audible (mujer/hombre). Motor local, no IA en la nube. */
@@ -20604,11 +20604,38 @@ var TXT={
    adulto:'I hear you without judging. Let us sort this: what you need today, what can wait and what concrete adjustment we ask for. One step at a time.',
    padres:'Parent to parent: you do not have to solve everything today. Tell me what keeps you awake and we turn it into one clear step, with support and no blame.'}}
 };
-var lastAnswer='';
-function speak(text){lastAnswer=text;
- if(window.OK_FRIEND328&&OK_FRIEND328.speak)return OK_FRIEND328.speak(text);
- try{var u=new SpeechSynthesisUtterance(text);u.lang=lang()==='en'?'en-US':'es-ES';u.pitch=voice()==='hombre'?0.78:1.04;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+var lastAnswer='';var lastClip='';var curClipAudio=null;
+var CLIP331={"nino": {"saludo": {"es": "Hola, soy tu amigo OKAPIZO. Estoy contigo. Cuéntame o toca una idea: te ayudo paso a paso.", "en": "Hello, I am your friend OKAPIZO. I am with you. Tell me or tap an idea: I help you step by step."}, "tristeza": {"es": "Estoy contigo. No tienes que contarlo todo hoy. Respira conmigo, toca Calma y, cuando puedas, dile a un adulto de confianza: estoy triste y necesito ayuda. Yo te ayudo a decirlo.", "en": "I am with you. You do not have to tell everything today. Breathe with me, tap Calm and, when you can, tell a trusted adult: I feel sad and I need help. I help you say it."}, "verguenza": {"es": "No tienes que avergonzarte por sentir. Eres valioso tal como eres. Toca el pictograma que necesitas y yo digo las palabras contigo, despacio.", "en": "You do not have to feel ashamed for feeling. You are valuable just as you are. Tap the picture you need and I say the words with you, slowly."}, "bano": {"es": "Vamos al baño, paso a paso. Toca el pictograma Baño en Mi voz o llama a mamá, papá o tu profe para que te acompañen. Estoy contigo.", "en": "Let us go to the bathroom, step by step. Tap the Bathroom picture in My voice or call mum, dad or your teacher to go with you. I am with you."}, "ruido": {"es": "Hay mucho ruido y eso cansa. Busquemos un rincón tranquilo, ponte los auriculares si los tienes y respira conmigo. Toca Calma: yo te acompaño.", "en": "It is too noisy and that is tiring. Let us find a quiet corner, put on headphones if you have them and breathe with me. Tap Calm: I stay with you."}}, "joven": {"saludo": {"es": "Hola, soy tu amigo OKAPIZO. Aquí puedes hablar sin juicio: buscamos juntos una salida real.", "en": "Hello, I am your friend OKAPIZO. You can talk here without judgement: together we find a real way forward."}, "depresion": {"es": "Te creo y no voy a minimizarlo. Hoy el paso es pequeño: agua, luz, respirar y decirle a una persona de confianza: no estoy bien. Si dura días, busca ayuda profesional. No cargues esto solo.", "en": "I believe you and I will not minimise it. Today's step is small: water, light, breathe and tell a trusted person: I am not okay. If it lasts for days, seek professional help. Do not carry this alone."}, "bullying": {"es": "Lo que te hacen no es tu culpa y no tienes que aguantarlo. Guarda pruebas, bloquea si es en línea y cuéntalo a un adulto de confianza y al centro. Si hay peligro, llama al 112.", "en": "What they do to you is not your fault and you do not have to put up with it. Save evidence, block if it is online and tell a trusted adult and the school. If there is danger, call 112."}, "soledad": {"es": "Sentirse solo duele de verdad. Busca un espacio donde puedas ser tú: una actividad, un grupo, una persona. Aquí tienes un amigo que te escucha sin juzgar.", "en": "Feeling lonely truly hurts. Find a space where you can be yourself: an activity, a group, one person. Here you have a friend who listens without judging."}, "secreto": {"es": "No tienes que contarlo todo a tus padres de golpe, pero no lo lleves solo. Elige a un adulto de confianza y empieza con una frase: necesito hablar de algo que me está pesando.", "en": "You do not have to tell your parents everything at once, but do not carry it alone. Choose a trusted adult and start with: I need to talk about something that is weighing on me."}}, "adulto": {"saludo": {"es": "Hola, soy tu amigo OKAPIZO. Cuéntame qué necesitas y lo resolvemos a tu ritmo, sin pena.", "en": "Hello, I am your friend OKAPIZO. Tell me what you need and we solve it at your pace, without shame."}, "depresion": {"es": "Te escucho sin juzgar. La depresión no es flojera. Hoy: luz, agua, una tarea mínima y contacta a una persona o profesional. Si hay riesgo de hacerte daño, llama al 112 ahora.", "en": "I hear you without judging. Depression is not laziness. Today: light, water, one tiny task and contact a person or professional. If you might hurt yourself, call 112 now."}, "soledad": {"es": "La soledad adulta duele y casi nadie la nombra. No es un fracaso, ni necesitas pareja para valer. Busquemos conexión a tu ritmo: comunidad, una actividad o retomar un contacto.", "en": "Adult loneliness hurts and almost nobody names it. It is not a failure, and you do not need a partner to have worth. Let us find connection at your pace: community, an activity or an old contact."}, "comunicacion": {"es": "Si comunicarte te cuesta o te da pena, usemos herramientas: frases preparadas, Mi voz o texto. Tu mensaje merece llegar. Practiquemos aquí lo que quieres decir.", "en": "If communicating is hard or embarrassing, let us use tools: prepared phrases, My voice or text. Your message deserves to arrive. Let us practise here what you want to say."}, "saturado": {"es": "Estás saturado y necesitas bajar el ritmo. Pausa, agua y un rincón tranquilo. Después pedimos por escrito un ajuste concreto: tiempo, claridad o menos ruido. Un paso a la vez.", "en": "You feel overwhelmed and need to slow down. Pause, water and a quiet corner. Then we ask in writing for one concrete adjustment: time, clarity or less noise. One step at a time."}}, "padres": {"saludo": {"es": "Hola. De padre a padre: cuéntame qué te preocupa y buscamos juntos el siguiente paso, con verdad y sin falsas esperanzas.", "en": "Hello. Parent to parent: tell me what worries you and together we find the next step, with truth and no false hopes."}, "hijo-triste": {"es": "De padre a padre: ver a tu hijo apagado parte el alma. No fuerces la confesión; crea presencia, observa sueño y apetito, y busca valoración profesional si persiste. Tu constancia es su red.", "en": "Parent to parent: seeing your child switched off breaks your soul. Do not force a confession; be present, watch sleep and appetite, and seek professional assessment if it persists. Your constancy is their net."}, "ayuda": {"es": "No necesitas todas las respuestas hoy. Escucha sin corregir de inmediato, ofrece otros canales como escribir o Mi voz, y mantén red profesional y familiar. Eso ya es muchísimo.", "en": "You do not need every answer today. Listen without correcting at once, offer other channels like writing or My voice, and keep a professional and family network. That is already a great deal."}, "agotamiento": {"es": "Estás agotado y también mereces apoyo. Descansa sin culpa, pide relevo a tu red y baja la exigencia hoy a lo esencial. Un padre sostenido sostiene mejor a su hijo.", "en": "You are exhausted and you also deserve support. Rest without guilt, ask your network for relief and lower today to the essentials. A supported parent supports their child better."}, "cole": {"es": "En el cole, pide ajustes por escrito y guarda registro de cada reunión. Una pregunta clara, un acuerdo concreto y seguimiento. Defender su voz también es esto.", "en": "At school, ask for adjustments in writing and keep a record of every meeting. One clear question, one concrete agreement and follow-up. Defending their voice is also this."}}};
+function topic331(raw){var r=role()||'adulto';var t=String(raw||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ var has=function(k){return CLIP331[r]&&CLIP331[r][k]};
+ if(/bullying|acoso|me pegan|se burlan|bullied|bully/.test(t)&&has('bullying'))return 'bullying';
+ if(/bano|bathroom|toilet|pipi|pis\b/.test(t)&&has('bano'))return 'bano';
+ if(/ruido|noisy|noise|mucho ruido/.test(t)&&has('ruido'))return 'ruido';
+ if(/agotad|exhausted|no puedo mas|cansad.*padre|padre.*cansad/.test(t)&&has('agotamiento'))return 'agotamiento';
+ if(/cole|escuela|school|profesor|teacher/.test(t)&&has('cole'))return 'cole';
+ if(/hijo.*triste|child is sad|no lo cuenta|will not tell|no cuenta/.test(t)&&has('hijo-triste'))return 'hijo-triste';
+ if(/como ayudar|how to help|no se que hacer|do not know how/.test(t)&&has('ayuda'))return 'ayuda';
+ if(/deprim|depresion|depressed|depression/.test(t)&&has('depresion'))return 'depresion';
+ if(/solo|soledad|lonely|sin pareja|no partner|sin amigos/.test(t)&&has('soledad'))return 'soledad';
+ if(/verguenza|pena hablar|ashamed|embarrass/.test(t)&&has('verguenza'))return 'verguenza';
+ if(/contarlo a mis padres|tell my parents|no quiero contar/.test(t)&&has('secreto'))return 'secreto';
+ if(/comunicar|communicat|cuesta hablar|hard to speak/.test(t)&&has('comunicacion'))return 'comunicacion';
+ if(/saturad|overwhelmed|trabajo|work|estres|stress/.test(t)&&has('saturado'))return 'saturado';
+ if(/triste|sad|llorar|deprim/.test(t)&&has('tristeza'))return 'tristeza';
+ return ''}
+function stopClip(){try{if(curClipAudio){curClipAudio.pause();curClipAudio=null}}catch(e){}}
+function ttsFallback(text){try{var u=new SpeechSynthesisUtterance(text);u.lang=lang()==='en'?'en-US':'es-ES';u.pitch=voice()==='hombre'?0.78:1.04;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+function speak(text,topic){lastAnswer=text;lastClip=topic||'';
+ stopClip();try{speechSynthesis.cancel()}catch(e){}
+ if(topic){var r=role()||'adulto';
+  try{curClipAudio=new Audio('audio/amigo/'+r+'-'+topic+'-'+lang()+'-'+voice()+'.mp3?v=331');
+   var pr=curClipAudio.play();
+   if(pr&&pr.catch)pr.catch(function(){ttsFallback(text)});
+   curClipAudio.onerror=function(){ttsFallback(text)};
+   return true}catch(e){}}
+ return ttsFallback(text)}
 function answer(raw){var r=role()||'adulto',l=lang(),txt=null;
+ var tp=topic331(raw);if(tp&&CLIP331[r][tp])return CLIP331[r][tp][l];
  try{if(window.OK_FRIEND328&&OK_FRIEND328.topic&&OK_FRIEND328.topic(raw))txt=OK_FRIEND328.answer(raw,r,l)}catch(e){}
  if(!txt){try{if(window.OK_FRIEND325&&OK_FRIEND325.should(raw))txt=OK_FRIEND325.answer(raw,r,l)}catch(e){}}
  if(!txt)txt=TXT[l].generic[r];
@@ -20631,7 +20658,7 @@ function openFriend(){var r=role();if(!r)return false;var l=lang(),t=TXT[l];
  function bubble(text,mine){var d=document.createElement('div');d.textContent=text;
   d.style.cssText='padding:12px 14px;border-radius:18px;line-height:1.45;max-width:92%;'+(mine?'align-self:flex-end;background:#0b2a5b;color:#fff':'align-self:flex-start;background:#eef4ff;color:#173a5e');
   log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
- function ask(raw){raw=String(raw||'').trim();if(!raw)return;bubble(raw,true);var a=answer(raw);bubble(a,false);speak(a)}
+ function ask(raw){raw=String(raw||'').trim();if(!raw)return;bubble(raw,true);var a=answer(raw);bubble(a,false);speak(a,topic331(raw))}
  var chips=panel.querySelector('#okF329Chips');
  t.chips[r].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;
   b.style.cssText='min-height:44px;border-radius:999px;border:1px solid #d9b45b;background:#fff;color:#173a5e;padding:8px 14px;font:inherit;cursor:pointer';
@@ -20639,12 +20666,12 @@ function openFriend(){var r=role();if(!r)return false;var l=lang(),t=TXT[l];
  var input=panel.querySelector('#okF329Input');
  panel.querySelector('#okF329Send').onclick=function(){ask(input.value);input.value='';input.focus()};
  input.addEventListener('keydown',function(e){if(e.key==='Enter'){ask(input.value);input.value=''}});
- panel.querySelector('#okF329Hear').onclick=function(){if(lastAnswer)speak(lastAnswer)};
- function closeFriend(){try{speechSynthesis.cancel()}catch(e){}panel.remove();var rt=document.getElementById('okRole306');if(rt)rt.style.display='block';var fb=document.getElementById('okFriend329Btn');if(fb)try{fb.focus()}catch(e){}}
+ panel.querySelector('#okF329Hear').onclick=function(){if(lastAnswer)speak(lastAnswer,lastClip)};
+ function closeFriend(){stopClip();try{speechSynthesis.cancel()}catch(e){}panel.remove();var rt=document.getElementById('okRole306');if(rt)rt.style.display='block';var fb=document.getElementById('okFriend329Btn');if(fb)try{fb.focus()}catch(e){}}
  panel.querySelector('#okF329Close').onclick=closeFriend;
  panel.addEventListener('click',function(e){if(e.target===panel)closeFriend()});
  panel.addEventListener('keydown',function(e){if(e.key==='Escape')closeFriend()});
- bubble(t.greet[r],false);speak(t.greet[r]);
+ bubble(CLIP331[r].saludo[l],false);speak(CLIP331[r].saludo[l],'saludo');
  setTimeout(function(){try{input.focus()}catch(e){}},80);
  return true}
 function isHome(wrap){return !!(wrap.querySelector('.parentHero')||wrap.querySelector('.grid .card')||wrap.querySelector('.row'))}
