@@ -4,25 +4,25 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v357';
+const CACHE = 'okapizo-app-v358';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=357', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
-  './okapizo-emblem-v304.webp', './okapizo-logo-v304.webp', './okapizo-wordmark-v304.webp', './supabase.js?v=357',
+  './', './index.html', './manifest.webmanifest?v=358', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
+  './okapizo-emblem-v304.webp', './okapizo-logo-v304.webp', './okapizo-wordmark-v304.webp', './supabase.js?v=358',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
-  './privacidad-app.html', './juegos/index.html', './audio/inicio/inicio-es-mujer.mp3?v=357', './audio/inicio/inicio-es-hombre.mp3?v=357', './audio/inicio/inicio-en-mujer.mp3?v=357', './audio/inicio/inicio-en-hombre.mp3?v=357', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3', './audio/amigo/seguridad-abuso-es-mujer.mp3?v=357', './audio/amigo/seguridad-abuso-es-hombre.mp3?v=357', './audio/amigo/seguridad-abuso-en-mujer.mp3?v=357', './audio/amigo/seguridad-abuso-en-hombre.mp3?v=357', './audio/amigo/seguridad-autolesion-es-mujer.mp3?v=357', './audio/amigo/seguridad-autolesion-es-hombre.mp3?v=357', './audio/amigo/seguridad-autolesion-en-mujer.mp3?v=357', './audio/amigo/seguridad-autolesion-en-hombre.mp3?v=357'
+  './privacidad-app.html', './juegos/index.html', './audio/inicio/inicio-es-mujer.mp3?v=358', './audio/inicio/inicio-es-hombre.mp3?v=358', './audio/inicio/inicio-en-mujer.mp3?v=358', './audio/inicio/inicio-en-hombre.mp3?v=358', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3', './audio/amigo/seguridad-abuso-es-mujer.mp3?v=358', './audio/amigo/seguridad-abuso-es-hombre.mp3?v=358', './audio/amigo/seguridad-abuso-en-mujer.mp3?v=358', './audio/amigo/seguridad-abuso-en-hombre.mp3?v=358', './audio/amigo/seguridad-autolesion-es-mujer.mp3?v=358', './audio/amigo/seguridad-autolesion-es-hombre.mp3?v=358', './audio/amigo/seguridad-autolesion-en-mujer.mp3?v=358', './audio/amigo/seguridad-autolesion-en-hombre.mp3?v=358'
 ];
-/* v357: pictogramas basicos Ninos + Calma precargados (audio infantil sin red) */
+/* v358: pictogramas basicos Ninos + Calma precargados (audio infantil sin red) */
 for (const lang of ['es', 'en']) {
   for (const who of ['mujer', 'hombre']) {
-    ASSETS.push('./audio/secciones/calma-' + lang + '-' + who + '.mp3?v=357');
+    ASSETS.push('./audio/secciones/calma-' + lang + '-' + who + '.mp3?v=358');
     for (const slug of ['si', 'familia', 'me-duele', 'dormir', 'terminado']) {
-      ASSETS.push('./audio/clips-extra/' + lang + '/' + who + '/' + slug + '.mp3?v=357');
+      ASSETS.push('./audio/clips-extra/' + lang + '/' + who + '/' + slug + '.mp3?v=358');
     }
     const bombon = lang === 'es'
-      ? ['no','quiero-agua','quiero-comer','necesito-el-bano','necesito-ayuda','quiero-un-abrazo','mama','papa','estoy-bien','estoy-triste','hay-mucho-ruido'].map(x => './audio/clips/es/' + who + '/es-' + who + '-' + x + '.mp3?v=357')
-      : ['no','i-want-water','i-want-to-eat','i-need-the-bathroom','i-need-help','i-want-a-hug','mom','dad','i-am-okay','i-feel-sad','it-is-too-noisy'].map(x => './audio/clips/en/' + (who === 'hombre' ? 'man' : 'woman') + '/en-us-' + (who === 'hombre' ? 'man' : 'woman') + '-' + x + '.mp3?v=357');
+      ? ['no','quiero-agua','quiero-comer','necesito-el-bano','necesito-ayuda','quiero-un-abrazo','mama','papa','estoy-bien','estoy-triste','hay-mucho-ruido'].map(x => './audio/clips/es/' + who + '/es-' + who + '-' + x + '.mp3?v=358')
+      : ['no','i-want-water','i-want-to-eat','i-need-the-bathroom','i-need-help','i-want-a-hug','mom','dad','i-am-okay','i-feel-sad','it-is-too-noisy'].map(x => './audio/clips/en/' + (who === 'hombre' ? 'man' : 'woman') + '/en-us-' + (who === 'hombre' ? 'man' : 'woman') + '-' + x + '.mp3?v=358');
     ASSETS.push(...bombon);
   }
 }
@@ -58,7 +58,7 @@ function packAssets(lang) {
 }
 
 self.addEventListener('install', (event) => {
-  /* v357: SIN skipWaiting. Antes el SW nuevo se activaba solo al instante,
+  /* v358: SIN skipWaiting. Antes el SW nuevo se activaba solo al instante,
      nunca quedaba 'waiting', el aviso «Actualizar» no tenia nada que aplicar
      (okApplyUpdate exige reg.waiting) y la pagina vieja seguia viva en
      memoria mezclada con piezas nuevas. Ahora espera: la app muestra el
@@ -68,7 +68,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.allSettled(ASSETS.map(async (a) => {
-        /* v357: precarga con cache:'reload' — cache.add() usaba la cache
+        /* v358: precarga con cache:'reload' — cache.add() usaba la cache
            HTTP del navegador y podia guardar el index ANTIGUO dentro de la
            cache NUEVA: la app vieja entraba disfrazada de nueva. */
         const res = await fetch(a, { cache: 'reload' });
@@ -93,7 +93,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   const data = event.data || {};
   if (data.type === 'OKAPIZO_SKIP_WAITING') { self.skipWaiting(); return; }
-  if (data.type === 'OKAPIZO_CLEAR_OLD') { /* v357: la pagina pide barrer caches de versiones anteriores */
+  if (data.type === 'OKAPIZO_CLEAR_OLD') { /* v358: la pagina pide barrer caches de versiones anteriores */
     event.waitUntil(caches.keys().then((keys) => Promise.all(
       keys.filter((k) => k !== CACHE && k !== PACK_CACHE).map((k) => caches.delete(k))
     )).catch(() => {}));
@@ -160,7 +160,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       try {
         const net = await Promise.race([
-          fetch(req.url, { cache: 'no-store' }), /* v357: nunca el HTML viejo de la cache HTTP (GitHub Pages cachea 10 min) */
+          fetch(req.url, { cache: 'no-store' }), /* v358: nunca el HTML viejo de la cache HTTP (GitHub Pages cachea 10 min) */
           new Promise((_, reject) => setTimeout(reject, 3500))
         ]);
         if (net && net.ok) {
