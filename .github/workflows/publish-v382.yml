@@ -1,0 +1,119 @@
+name: Publish OKAPIZO app v382
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v382.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corregir botones de entrada en móvil y publicar v382
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('app/index.html')
+          s = p.read_text(encoding='utf-8')
+          assert 'v381' in s, 'no se encontró v381'
+          assert 'ok350Listen' in s and 'ok350Start' in s, 'no se encontraron los botones de entrada'
+          for i, line in enumerate(s.splitlines(), 1):
+              if any(k in line for k in ('ok350Listen','ok350Start','okEntrada350','ok349Install')):
+                  print(i, line[:300])
+          s = s.replace('v381', 'v382')
+          fix = '''<style id="ok-v382-entrada-movil-css">
+          #okEntrada350{z-index:2147482000!important;pointer-events:auto!important;visibility:visible!important;touch-action:manipulation!important}
+          #okEntrada350 .card{pointer-events:auto!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+          #okEntrada350 button{pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:3!important;min-height:52px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+          </style>
+          <script id="ok-v382-entrada-movil">
+          (function(){
+            function entrada(){return document.getElementById('okEntrada350');}
+            function desbloquear(){
+              var ov=entrada(); if(!ov) return;
+              var r=ov.getBoundingClientRect();
+              if(r.width===0||r.height===0||getComputedStyle(ov).display==='none') return;
+              ov.style.setProperty('pointer-events','auto','important');
+              ov.style.setProperty('z-index','2147482000','important');
+              ['ok349Install','okAuthOverlay','okLockOverlay','okLegalOverlay','okUpdateBanner'].forEach(function(id){
+                var el=document.getElementById(id);
+                if(el&&el!==ov){el.style.setProperty('pointer-events','none','important');}
+              });
+              ['ok350Listen','ok350Start'].forEach(function(id){
+                var b=document.getElementById(id); if(!b) return;
+                b.disabled=false; b.removeAttribute('disabled');
+                b.style.setProperty('pointer-events','auto','important');
+                var br=b.getBoundingClientRect(); if(br.width===0) return;
+                var cx=br.left+br.width/2, cy=br.top+br.height/2;
+                if(cx<0||cy<0||cx>innerWidth||cy>innerHeight) return;
+                var top=document.elementFromPoint(cx,cy);
+                var guard=0;
+                while(top&&top!==b&&!b.contains(top)&&!ov.contains(top)&&guard<8){
+                  top.style.setProperty('pointer-events','none','important');
+                  top=document.elementFromPoint(cx,cy); guard++;
+                }
+              });
+            }
+            var ultimoClic={};
+            document.addEventListener('click',function(e){
+              var b=e.target&&e.target.closest?e.target.closest('#ok350Listen,#ok350Start'):null;
+              if(!b) return;
+              ultimoClic[b.id]=Date.now();
+              if(b.id==='ok350Listen'){
+                var antes=b.textContent;
+                setTimeout(function(){
+                  var hablando=window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending);
+                  if(hablando||b.textContent!==antes) return;
+                  try{
+                    var ov=entrada();
+                    var texto=ov?ov.innerText.replace(/Escuchar OKAPIZO|Empezar|v382/g,' ').replace(/\s+/g,' ').trim():'';
+                    if(!texto) texto='Bienvenido a OKAPIZO.';
+                    var u=new SpeechSynthesisUtterance(texto);
+                    u.lang=document.documentElement.lang||'es-ES'; u.rate=0.95;
+                    speechSynthesis.cancel(); speechSynthesis.speak(u);
+                    b.setAttribute('aria-pressed','true');
+                    u.onend=u.onerror=function(){b.removeAttribute('aria-pressed');};
+                  }catch(err){}
+                },350);
+              }else{
+                setTimeout(function(){
+                  var ov=entrada();
+                  if(!ov||!document.getElementById('ok350Start')) return;
+                  try{sessionStorage.setItem('ok350Entered','1');}catch(err){}
+                  document.documentElement.classList.remove('ok-preentry');
+                  ov.style.setProperty('display','none','important');
+                  ov.remove();
+                },600);
+              }
+            },true);
+            document.addEventListener('pointerup',function(e){
+              var b=e.target&&e.target.closest?e.target.closest('#ok350Listen,#ok350Start'):null;
+              if(!b) return;
+              var t=Date.now();
+              setTimeout(function(){if(!ultimoClic[b.id]||ultimoClic[b.id]<t) b.click();},400);
+            },true);
+            desbloquear();
+            var n=0, iv=setInterval(function(){desbloquear(); if(++n>60) clearInterval(iv);},500);
+            document.addEventListener('DOMContentLoaded',desbloquear);
+          })();
+          </script>'''
+          assert 'ok-v382-entrada-movil' not in s
+          assert '</body>' in s
+          s = s.replace('</body>', fix + '\n</body>', 1)
+          p.write_text(s, encoding='utf-8')
+          sw = pathlib.Path('app/sw.js')
+          if sw.exists():
+              t = sw.read_text(encoding='utf-8')
+              print('sw v381:', t.count('v381'))
+              sw.write_text(t.replace('v381','v382'), encoding='utf-8')
+          print('v382 aplicada')
+          PY
+      - name: Commit y push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/workflows/publish-v382.yml
+          git add app/index.html app/sw.js
+          git commit -m 'Publish OKAPIZO app v382 botones entrada móvil'
+          git push
