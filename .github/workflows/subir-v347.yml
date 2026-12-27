@@ -1,0 +1,27 @@
+name: Subir v347
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y descomprimir
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download v347-upload -p 'okapizo-v347-upload.zip'
+          rm -rf app
+          unzip -q okapizo-v347-upload.zip -d .
+          rm okapizo-v347-upload.zip .github/workflows/subir-v347.yml
+          ls app | head -30
+          grep -o 'v34[0-9]' app/index.html | head -3
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'OKAPIZO app v347'
+          git push
