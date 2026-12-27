@@ -3966,7 +3966,7 @@ function audiobookCardHTML(){
   return '<div class="card story-card audiobooks"><h3>'+esc(q.title)+'</h3>'
     +'<p class="muted ab-intro">'+esc(q.intro)+'</p>'
     +'<p class="ab-intro"><b>'+esc(q.choose)+'</b></p>'
-    +'<div class="ab-voices" role="group" aria-label="Idioma / Language">'+['es','en'].map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+(l==='es'?'Español':'English')+(L()===l?' ✓':'')+'</button>').join('')+'</div>'
+    +'<div class="ab-voices" role="group" aria-label="'+(L()==='en'?'Language':'Idioma')+'">'+['es','en'].map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="'+(L()===l)+'" class="'+(L()===l?'on':'')+'">'+(l==='es'?'Español':'English')+(L()===l?' ✓':'')+'</button>').join('')+'</div>'
     +'<p class="muted ab-intro">'+(L()==='en'?'Coming soon in other languages':'Próximamente en otros idiomas')+'</p>'
     +'<div class="ab-voices" role="group" aria-label="'+esc(q.choose)+'">'+voices+'</div>'
     +'<small class="muted ab-saved">'+esc(q.saved)+'</small>'
@@ -5628,9 +5628,10 @@ function bindVoiceSeg(root){
   bindResponseMode(root);
 }
 function creditsHTML(){
-  return '<footer class="credits"><p><b>Fundador y CEO: Maikel Duran</b> · Autor del libro: Maikel Duran</p>'
+  const en=L()==='en';
+  return '<footer class="credits"><p><b>'+(en?'Founder and CEO: Maikel Duran':'Fundador y CEO: Maikel Duran')+'</b> · '+(en?'Book author: Maikel Duran':'Autor del libro: Maikel Duran')+'</p>'
     + '<p>'+esc(familyLine())+'</p>'
-    + '<p>© OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez</p>'
+    + '<p>© OKAPIZO. '+(en?'All rights reserved to Maikel Darwin Duran Lopez':'Todos los derechos reservados a Maikel Darwin Duran Lopez')+'</p>'
     + '<p><a href="https://okapizo.com" target="_blank" rel="noopener">okapizo.com</a></p></footer>';
 }
 
@@ -18140,10 +18141,14 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   }
   function showUpdatePill(reg){
     if(!reg.waiting)return;
-    if(!document.getElementById('updatePill')){
+    var chosen='es'; try{var roleState=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null'); chosen=(roleState&&roleState.lang)||localStorage.getItem('okapizo:lang-fixed')||L();}catch(e){try{chosen=L();}catch(_){}}
+    var upd=chosen==='en'?{updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update'}:{updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar'};
+    var existing=document.getElementById('updatePill');
+    if(existing){var et=existing.querySelector('span'),eb=existing.querySelector('button'); if(et)et.textContent=upd.updateReady; if(eb)eb.textContent=upd.updateBtn;}
+    if(!existing){
       var pill=document.createElement('div'); pill.id='updatePill'; pill.setAttribute('role','status');
-      var txt=document.createElement('span'); txt.textContent=inst().updateReady;
-      var btn=document.createElement('button'); btn.type='button'; btn.textContent=inst().updateBtn;
+      var txt=document.createElement('span'); txt.textContent=upd.updateReady;
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent=upd.updateBtn;
       btn.addEventListener('click',function(){ okApplyUpdate(reg); });
       pill.appendChild(txt); pill.appendChild(btn); document.body.appendChild(pill);
     }
@@ -18534,10 +18539,7 @@ function phraseVoice(){var items=[['🌿','Necesito un momento',17],['🔊','Hay
 show(head(true)+'<h2>Mi voz</h2><p>Toca una frase y OKAPIZO la dice con tu voz elegida.</p><div class="grid">'+items.map(function(x){return '<button class="card fav" data-clip="'+x[2]+'"><span>'+x[0]+'</span>'+x[1]+'</button>'}).join('')+'</div></div>')}
 function calmScreen(){show(head(true)+'<h2>Calma</h2><p>Respira con el círculo. Inhala, sostén, exhala.</p><div class="breath">Respira</div><button class="btn" data-noise="ruido-white.mp3">Ruido blanco</button><button class="btn" data-noise="ruido-pink.mp3">Ruido rosa</button><button class="btn" data-noise="ruido-brown.mp3">Ruido marrón</button><button class="btn light" data-act="calmStop">Parar sonido</button></div>')}
 function dayScreen(){show(head(true)+'<h2>'+(state.role==='adulto'?'Rutinas':'Mi día')+'</h2><p>Ahora y después, sin ruido.</p><div class="grid"><button class="card" data-say="Ahora"><span>☀️</span>Ahora</button><button class="card" data-say="Después"><span>🌙</span>Después</button></div><button class="btn light" data-page="rutinas">Ver mis rutinas completas</button></div>')}
-function learnScreen(){var books={'nino':[['OKAPIZO y la trampa que hacía ruido','Para niños']],'joven':[['OKAPIZO. No me callo más: mi voz también cuenta','Para jóvenes'],['La ciudad donde nadie sobra','Para la comunidad']],'adulto':[['Dejé de fingir normal','Para adultos'],['La ciudad donde nadie sobra','Para la comunidad']],'padres':[['La carta que nunca quise escribir','Para padres'],['Dos sillas en la ventana','Para padres'],['La ciudad donde nadie sobra','Para la comunidad']]}[state.role]||[];
-show(head(true)+'<h2>'+(state.role==='nino'?'Jugar':(state.role==='adulto'||state.role==='padres')?'Colección':'Aprender')+'</h2><p>Historias, juegos y audiolibros a tu ritmo.</p>'
-+books.map(function(b){return  '<button class="book" data-book="'+b[0]+'"><img src="okapizo-emblem-v304.webp" alt=""><div><strong>'+b[0]+'</strong><small>'+b[1]+' · Audiolibro · Mujer / Hombre</small></div></button>'}).join('')
-+'</div>')}
+function learnScreen(){var en=state.lang==='en';var books={'nino':[['OKAPIZO y la trampa que hacía ruido','OKAPIZO and the Trap That Made Noise','Para niños','For children']],'joven':[['OKAPIZO. No me callo más: mi voz también cuenta','OKAPIZO. I Won’t Stay Quiet: My Voice Counts Too','Para jóvenes','For young people'],['La ciudad donde nadie sobra','The City Where Nobody Is Left Out','Para la comunidad','For the community']],'adulto':[['Dejé de fingir normal','I Stopped Pretending to Be Normal','Para adultos','For adults'],['La ciudad donde nadie sobra','The City Where Nobody Is Left Out','Para la comunidad','For the community']],'padres':[['La carta que nunca quise escribir','The Letter I Never Wanted to Write','Para padres','For parents'],['Dos sillas en la ventana','Two Chairs by the Window','Para padres','For parents'],['La ciudad donde nadie sobra','The City Where Nobody Is Left Out','Para la comunidad','For the community']]}[state.role]||[];var title=state.role==='nino'?(en?'Play':'Jugar'):(state.role==='adulto'||state.role==='padres')?(en?'Collection':'Colección'):(en?'Learn':'Aprender');show(head(true)+'<h2>'+title+'</h2><p>'+(en?'Stories, games and audiobooks at your pace. Tap a cover to hear its title.':'Historias, juegos y audiolibros a tu ritmo. Toca una portada para escuchar su título.')+'</p>'+books.map(function(b){var visible=en?b[1]:b[0];var audience=en?b[3]:b[2];return '<button type="button" class="book" data-book="'+esc(b[0])+'" aria-label="'+esc(visible)+'"><img src="okapizo-emblem-v304.webp" alt=""><div><strong>'+esc(visible)+'</strong><small>'+esc(audience)+' · '+(en?'Audiobook · Woman / Man':'Audiolibro · Mujer / Hombre')+'</small></div></button>'}).join('')+'</div>')}
 function conectaScreen(){show(head(true)+'<h2>Conecta</h2><p>Solo personas que tú eliges. Sin feed público.</p><button class="btn" data-act="conecta">Abrir Conecta</button></div>')}
 function rowPage(e,t,d,pg){return '<button class="row" data-page="'+pg+'"><span>'+e+'</span><span><strong>'+t+'</strong><small>'+d+'</small></span></button>'}function rowAct(e,t,d,a){return '<button class="row" data-act="'+a+'"><span>'+e+'</span><span><strong>'+t+'</strong><small>'+d+'</small></span></button>'}function row(id,ico,title,sub,badge){return '<button type="button" class="ok-auth-row" id="'+id+'"><span class="ico">'+ico+'</span><span><b>'+esc(title)+(badge?'<span class="ok-auth-badge">'+esc(badge)+'</span>':'')+'</b><small>'+esc(sub)+'</small></span><span class="go">›</span></button>';}
 function openPanel(msg,kind){
@@ -20048,19 +20050,19 @@ function show(html){html=translateEN(elegantIcons(html));if(!root){root=document
 function hide(){if(root)root.style.display='none';document.body.style.overflow='';document.body.classList.toggle('ok-child-lock',state.role==='nino');spaceBtn()}
 function spaceBtn(){if(document.getElementById('okRoleSpaceBtn'))return;var b=document.createElement('button');b.id='okRoleSpaceBtn';b.textContent='⌂ Mi espacio';b.onclick=function(){home()};document.body.appendChild(b)}
 function syncLang(){try{localStorage.setItem('okapizo:lang-fixed',state.lang);document.documentElement.lang=state.lang;if(typeof S!=='undefined'&&S.settings){S.settings.lang=state.lang;S.settings.langFixed=true}}catch(e){}}
-function goPage(p){syncLang();hide();try{if(typeof go==='function'){go(p);if(typeof render==='function')render();return}}catch(e){}location.hash='#'+p}
+function goPage(p){syncLang();hide();try{if(typeof go==='function'){go(p);if(typeof render==='function')render();if(window.__ok326FixLang)window.__ok326FixLang();return}}catch(e){}location.hash='#'+p}
 var curAudio=null;
 function voiceFile(){return state.voice==='hombre'?'padre':'madre'}
 function playFile(src,fallback){playChain([src],fallback)}
 function playChain(srcs,fallback){var list=(srcs||[]).filter(Boolean);function next(i){if(i>=list.length){if(fallback)tts(fallback);return}try{if(curAudio)curAudio.pause();curAudio=new Audio(list[i]);curAudio.volume=1;var done=false;function fail(){if(!done){done=true;next(i+1)}}curAudio.onerror=fail;var pr=curAudio.play();if(pr&&pr.catch)pr.catch(fail)}catch(e){next(i+1)}}next(0)}
-function clipSrc(lang,cat,n){return 'audio/'+lang+'/'+voiceFile()+'-'+cat+'-'+String(n).padStart(2,'0')+'.mp3?v=325'}
+function clipSrc(lang,cat,n){return 'audio/'+lang+'/'+voiceFile()+'-'+cat+'-'+String(n).padStart(2,'0')+'.mp3?v=326'}
 function tts(text){try{var lang=state.lang==='en'?'en':'es';var u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'es-ES';u.rate=.92;u.volume=1;u.pitch=state.voice==='hombre'?.75:1.05;var vs=speechSynthesis.getVoices().filter(function(v){return lang==='en'?/^en/i.test(v.lang):/^es/i.test(v.lang)});var pref=vs.filter(function(v){return state.voice==='hombre'?/male|david|daniel|jorge|pablo|guy|christopher/i.test(v.name):/female|zira|samantha|karen|moira|lucia|paulina|monica|aria|jenny/i.test(v.name)});if(pref.length)u.voice=pref[0];else if(vs.length)u.voice=vs[0];speechSynthesis.cancel();speechSynthesis.resume();setTimeout(function(){speechSynthesis.resume();speechSynthesis.speak(u)},60)}catch(e){}}
 var CLIPS={'Agua':7,'Baño':16,'Mamá':11,'Papá':12,'Ayuda':15,'Comer':8,'Abrazo':10};
 var PIC={'No':1,'Agua':3,'Comer':4,'Baño':5,'Ayuda':6,'Calma':7,'Jugar':8,'Abrazo':11,'Estoy bien':17,'Me siento triste':18,'Estoy triste':18,'Hay mucho ruido':19,'Mucho ruido':19,'Necesito ayuda':6};
 var CANON={'Water':'Agua','Bathroom':'Baño','Mom':'Mamá','Dad':'Papá','Help':'Ayuda','Eat':'Comer','Hug':'Abrazo','Now':'Ahora','Later':'Después','I need a moment':'Necesito un momento','It is too noisy':'Hay mucho ruido','I need help':'Necesito ayuda','I am okay':'Estoy bien','I feel sad':'Me siento triste'};
 var SAY_EN={'Agua':'I want water','Water':'I want water','Baño':'I need the bathroom','Bathroom':'I need the bathroom','Mamá':'Mom','Mom':'Mom','Papá':'Dad','Dad':'Dad','Ayuda':'I need help','Help':'I need help','Comer':'I want to eat','Eat':'I want to eat','Abrazo':'I want a hug','Hug':'I want a hug','Ahora':'Now','Now':'Now','Después':'Later','Later':'Later','Necesito un momento':'I need a moment','Hay mucho ruido':'It is too noisy','Necesito ayuda':'I need help','Estoy bien':'I am okay','Me siento triste':'I feel sad','No':'No','Calma':'Calm','Jugar':'Play','Hola':'Hello'};
 var PHRASE={6:['Hay mucho ruido','It is too noisy'],15:['Necesito ayuda','I need help'],17:['Necesito un momento','I need a moment'],21:['Estoy bien','I am okay'],22:['Me siento triste','I feel sad']};
-function speak(text){var raw=String(text||'').trim();var label=raw.replace(/^Quiero /i,'').trim();label=label.charAt(0).toUpperCase()+label.slice(1);var canon=CANON[label]||CANON[raw]||label;var lang=state.lang==='en'?'en':'es';var BOOK_EN={'OKAPIZO y la trampa que hacía ruido':'OKAPIZO and the trap that made noise','OKAPIZO. No me callo más: mi voz también cuenta':'OKAPIZO. I will not stay silent anymore: my voice counts too','Dejé de fingir normal':'I stopped pretending to be normal','La ciudad donde nadie sobra':'The city where nobody is left out','La carta que nunca quise escribir':'The letter I never wanted to write','Dos sillas en la ventana':'Two chairs by the window'};var fb=lang==='en'?(BOOK_EN[raw]||SAY_EN[canon]||SAY_EN[raw]||raw):canon;var srcs=[];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));if(CLIPS[canon])srcs.push(clipSrc(lang,'mando',CLIPS[canon]));if(canon==='No')srcs.push('audio/'+lang+'/'+voiceFile()+'-no.mp3?v=325');if(canon==='Hola')srcs.push(clipSrc(lang,'saludo',1));if(srcs.length){playChain(srcs,fb);return}tts(fb)}
+function speak(text){var raw=String(text||'').trim();var label=raw.replace(/^Quiero /i,'').trim();label=label.charAt(0).toUpperCase()+label.slice(1);var canon=CANON[label]||CANON[raw]||label;var lang=state.lang==='en'?'en':'es';var BOOK_EN={'OKAPIZO y la trampa que hacía ruido':'OKAPIZO and the Trap That Made Noise','OKAPIZO. No me callo más: mi voz también cuenta':'OKAPIZO. I Won’t Stay Quiet: My Voice Counts Too','Dejé de fingir normal':'I Stopped Pretending to Be Normal','La ciudad donde nadie sobra':'The City Where Nobody Is Left Out','La carta que nunca quise escribir':'The Letter I Never Wanted to Write','Dos sillas en la ventana':'Two Chairs by the Window'};var fb=lang==='en'?(BOOK_EN[raw]||SAY_EN[canon]||SAY_EN[raw]||raw):canon;var srcs=[];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));if(CLIPS[canon])srcs.push(clipSrc(lang,'mando',CLIPS[canon]));if(canon==='No')srcs.push('audio/'+lang+'/'+voiceFile()+'-no.mp3?v=326');if(canon==='Hola')srcs.push(clipSrc(lang,'saludo',1));if(srcs.length){playChain(srcs,fb);return}tts(fb)}
 function speakClip(n){var ph=PHRASE[n]||['',''];var lang=state.lang==='en'?'en':'es';var fb=lang==='en'?(ph[1]||'I need help'):(ph[0]||'Necesito ayuda');var srcs=[];var canon=ph[0];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));srcs.push(clipSrc(lang,'mando',n));playChain(srcs,fb)}
 function termsScreen(next){show(head(false)+'<h1>Términos y condiciones</h1>'+langBar()+'<p>Léelos con calma. Son claros y sin letra pequeña escondida.</p>'
 +'<div class="terms"><h3>Qué es OKAPIZO</h3><p>Una app de apoyo para comunicar, calmar y organizar el día. Acompaña, pero no diagnostica ni sustituye a médicos, terapeutas ni otros profesionales.</p>'
@@ -20464,5 +20466,21 @@ try{
 })();
 </script>
 
+
+<script id="ok-v326-lang-guard">
+/* v326: aviso de actualización y pantallas antiguas Aprender/SOS sin mezcla ES/EN. Solo textos exactos de la app; no toca texto escrito por la familia. */
+(function(){
+'use strict';
+var EN={'✨ Hay una versión nueva de OKAPIZO':'✨ A new version of OKAPIZO is ready','Hay una versión nueva de OKAPIZO':'A new version of OKAPIZO is ready','Actualizar':'Update','Aprender jugando, sin prisa':'Learning through play, no rush','Aprender':'Learn','Terapias en casa':'Therapies at home','Historias sociales':'Social stories','Juegos tranquilos':'Calm games','Consejos con amor':'Tips with love','Cuento y audiolibro':'Story and audiobook','En preparación':'In preparation','Capítulos en preparación':'Chapters in preparation','Escuchar':'Listen','🔊 Escuchar':'🔊 Listen','Idioma / Language':'Language','Fundador y CEO: Maikel Duran':'Founder and CEO: Maikel Duran','Autor del libro: Maikel Duran':'Book author: Maikel Duran','© OKAPIZO. Todos los derechos reservados a Maikel Darwin Duran Lopez':'© OKAPIZO. All rights reserved to Maikel Darwin Duran Lopez','Todos los derechos reservados a Maikel Darwin Duran Lopez':'All rights reserved to Maikel Darwin Duran Lopez','Colección OKAPIZO':'OKAPIZO Collection','🎧 Colección OKAPIZO':'🎧 OKAPIZO Collection','Elige la voz que narra':'Choose the narrating voice','Tu voz queda guardada en este dispositivo 💛':'Your voice is saved on this device 💛','Próximamente en otros idiomas':'Coming soon in other languages','SOS · Ayuda rápida':'SOS · Quick help','SOS · Ayuda inmediata':'SOS · Immediate help','Ayuda rápida':'Quick help','Ayuda inmediata':'Immediate help','Escuchar ayuda ahora':'Listen: help now','🔊 Escuchar ayuda ahora':'🔊 Listen: help now','Escuchar qué hacer':'Listen: what to do','🔊 Escuchar qué hacer':'🔊 Listen: what to do','Parar':'Stop','⏹ Parar':'⏹ Stop','Volver':'Back','← Volver':'← Back','Inicio':'Home','Hablar':'Talk','Calma':'Calm','Rutinas':'Routines','Padres':'Parents','Mi voz':'My voice','Comer con calma':'Eating calmly','Selectividad alimentaria sin forzar':'Food selectivity without forcing','Actividades guiadas en casa':'Guided activities at home','Para preparar momentos del día':'To prepare everyday moments','Aprender jugando, a su ritmo':'Learning through play, at their pace','El cuento de OKAPIZO para escuchar':'The OKAPIZO story to listen to','Ideas breves para cada día':'Short ideas for every day','Empezar':'Start','Mezclar':'Shuffle','Siguiente':'Next','Nivel':'Level','Memoria de emociones':'Emotion memory','Rompecabezas':'Puzzle','Sopa de letras':'Word search'};
+var busy=false;
+function chosenLang(){try{var st=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null');if(st&&(st.lang==='en'||st.lang==='es'))return st.lang;}catch(e){}try{var fixed=localStorage.getItem('okapizo:lang-fixed');if(fixed==='en'||fixed==='es')return fixed;}catch(e){}return (document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';}
+function fixUpdate(lang){var pill=document.getElementById('updatePill');if(!pill)return;var span=pill.querySelector('span'),btn=pill.querySelector('button');var ready=lang==='en'?'✨ A new version of OKAPIZO is ready':'✨ Hay una versión nueva de OKAPIZO';var label=lang==='en'?'Update':'Actualizar';if(span&&span.textContent!==ready)span.textContent=ready;if(btn&&btn.textContent!==label)btn.textContent=label;}
+function fixOldPage(){var page=document.body&&document.body.dataset?document.body.dataset.page:'';if(page!=='aprender'&&page!=='sos')return;var main=document.getElementById('main');if(!main)return;var walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);var nodes=[];var current;while((current=walker.nextNode()))nodes.push(current);nodes.forEach(function(node){var raw=node.nodeValue||'';var key=raw.trim();if(EN[key]){var next=raw.replace(key,EN[key]);if(next!==raw)node.nodeValue=next;}});main.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function(el){['placeholder','aria-label','title'].forEach(function(attr){var v=el.getAttribute(attr);if(v&&EN[v.trim()])el.setAttribute(attr,EN[v.trim()]);});});}
+function fix(){if(busy)return;busy=true;try{var lang=chosenLang();fixUpdate(lang);if(lang==='en')fixOldPage();}catch(e){}busy=false;}
+window.__ok326FixLang=fix;
+try{new MutationObserver(function(){setTimeout(fix,0);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}catch(e){}
+setInterval(fix,900);fix();
+})();
+</script>
 </body>
 </html>
