@@ -4,14 +4,14 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v349';
+const CACHE = 'okapizo-app-v350';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=341', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
-  './okapizo-emblem-v304.webp', './okapizo-logo-v304.webp', './okapizo-wordmark-v304.webp', './supabase.js?v=297',
+  './', './index.html', './manifest.webmanifest?v=350', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
+  './okapizo-emblem-v304.webp', './okapizo-logo-v304.webp', './okapizo-wordmark-v304.webp', './supabase.js?v=350',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
-  './privacidad-app.html', './juegos/index.html', './audio/inicio/inicio-es-mujer.mp3?v=341', './audio/inicio/inicio-es-hombre.mp3?v=341', './audio/inicio/inicio-en-mujer.mp3?v=341', './audio/inicio/inicio-en-hombre.mp3?v=341', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3', './audio/amigo/seguridad-abuso-es-mujer.mp3?v=341', './audio/amigo/seguridad-abuso-es-hombre.mp3?v=341', './audio/amigo/seguridad-abuso-en-mujer.mp3?v=341', './audio/amigo/seguridad-abuso-en-hombre.mp3?v=341', './audio/amigo/seguridad-autolesion-es-mujer.mp3?v=341', './audio/amigo/seguridad-autolesion-es-hombre.mp3?v=341', './audio/amigo/seguridad-autolesion-en-mujer.mp3?v=341', './audio/amigo/seguridad-autolesion-en-hombre.mp3?v=341'
+  './privacidad-app.html', './juegos/index.html', './audio/inicio/inicio-es-mujer.mp3?v=350', './audio/inicio/inicio-es-hombre.mp3?v=350', './audio/inicio/inicio-en-mujer.mp3?v=350', './audio/inicio/inicio-en-hombre.mp3?v=350', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3', './audio/amigo/seguridad-abuso-es-mujer.mp3?v=350', './audio/amigo/seguridad-abuso-es-hombre.mp3?v=350', './audio/amigo/seguridad-abuso-en-mujer.mp3?v=350', './audio/amigo/seguridad-abuso-en-hombre.mp3?v=350', './audio/amigo/seguridad-autolesion-es-mujer.mp3?v=350', './audio/amigo/seguridad-autolesion-es-hombre.mp3?v=350', './audio/amigo/seguridad-autolesion-en-mujer.mp3?v=350', './audio/amigo/seguridad-autolesion-en-hombre.mp3?v=350'
 ];
 for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
   for (const who of ['madre', 'padre']) {
@@ -45,11 +45,23 @@ function packAssets(lang) {
 }
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting(); /* v304: actualización inmediata, cero segunda pantalla con logo anterior */
+  /* v350: SIN skipWaiting. Antes el SW nuevo se activaba solo al instante,
+     nunca quedaba 'waiting', el aviso «Actualizar» no tenia nada que aplicar
+     (okApplyUpdate exige reg.waiting) y la pagina vieja seguia viva en
+     memoria mezclada con piezas nuevas. Ahora espera: la app muestra el
+     aviso, al tocar Actualizar llega OKAPIZO_SKIP_WAITING, se activa,
+     borra las caches viejas y la pagina se recarga una vez ya en la nueva.
+     Primera instalacion (sin SW anterior): activa al momento igual. */
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => Promise.allSettled(ASSETS.map((a) => cache.add(a))))
-      .catch(() => {}) /* v250: activa al momento; la pagina se recarga sola una vez */
+      .then((cache) => Promise.allSettled(ASSETS.map(async (a) => {
+        /* v350: precarga con cache:'reload' — cache.add() usaba la cache
+           HTTP del navegador y podia guardar el index ANTIGUO dentro de la
+           cache NUEVA: la app vieja entraba disfrazada de nueva. */
+        const res = await fetch(a, { cache: 'reload' });
+        if (res && res.ok) await cache.put(a, res);
+      })))
+      .catch(() => {})
   );
 });
 self.addEventListener('activate', (event) => {
@@ -68,6 +80,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   const data = event.data || {};
   if (data.type === 'OKAPIZO_SKIP_WAITING') { self.skipWaiting(); return; }
+  if (data.type === 'OKAPIZO_CLEAR_OLD') { /* v350: la pagina pide barrer caches de versiones anteriores */
+    event.waitUntil(caches.keys().then((keys) => Promise.all(
+      keys.filter((k) => k !== CACHE && k !== PACK_CACHE).map((k) => caches.delete(k))
+    )).catch(() => {}));
+    return;
+  }
   if (data.type !== 'OKAPIZO_OFFLINE_PACK') return;
   const lang = ['es', 'en'].includes(data.lang) ? data.lang : 'es';
   const client = event.source;
@@ -129,7 +147,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       try {
         const net = await Promise.race([
-          fetch(req),
+          fetch(req.url, { cache: 'no-store' }), /* v350: nunca el HTML viejo de la cache HTTP (GitHub Pages cachea 10 min) */
           new Promise((_, reject) => setTimeout(reject, 3500))
         ]);
         if (net && net.ok) {
@@ -209,7 +227,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (['document','manifest','image','script','style'].includes(req.destination) || /\.(?:html|webmanifest|webp|png|jpg|jpeg|svg|js|css)$/.test(url.pathname)) {
+  if (['document','manifest','image','script','style'].includes(req.destination) || /\.(?:html|webmanifest|webp|png|jpg|jpeg|svg|js|css|json)$/.test(url.pathname)) {
     event.respondWith((async () => {
       try {
         const net = await fetch(req, { cache: 'no-store' });
