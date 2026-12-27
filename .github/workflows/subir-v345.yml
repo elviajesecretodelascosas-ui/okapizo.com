@@ -1,0 +1,22 @@
+name: Subir v345
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir v345
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v345-upload --pattern 'okapizo-v345-upload.zip' --clobber
+          unzip -o okapizo-v345-upload.zip -d .
+          rm -f okapizo-v345-upload.zip .github/workflows/subir-v345.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "OKAPIZO app v345" || exit 0
+          git push
+          gh release delete v345-upload --yes --cleanup-tag
