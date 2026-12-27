@@ -15,3 +15,4 @@ Cookie no da 100% por fallas: se corrigen las 12 una por una, cada una con versi
 - v393 | falla 11 | Familia no Padres | marcador ok-item11 | HTML OK | version en app y sw OK
 - v394 | falla 12 | Ayuda visible y segundo nivel por edad PIN | marcador ok-item12 | HTML OK | version en app y sw OK
 - v395 | verificacion movil | Familia no Padres, SOS y Ayuda visibles | marcador ok-v395 | OK
+- v396 | verificacion movil | selector Familia no Padres | marcador ok-familia396 | OK
