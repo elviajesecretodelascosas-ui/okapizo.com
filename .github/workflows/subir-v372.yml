@@ -1,0 +1,35 @@
+name: Subir v372
+on:
+  push:
+    paths:
+      - '.github/workflows/subir-v372.yml'
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y publicar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release download cookie-restantes --pattern 'auditoria-funcionalidad-familia-para-chus.zip' --dir /tmp/descarga
+          mkdir -p /tmp/zip
+          unzip -o /tmp/descarga/auditoria-funcionalidad-familia-para-chus.zip -d /tmp/zip
+          find /tmp/zip -maxdepth 3 | head -n 100
+          if [ -d /tmp/zip/app ]; then SRC=/tmp/zip/app; elif ls -d /tmp/zip/app-* >/dev/null 2>&1; then SRC=$(ls -d /tmp/zip/app-* | head -n 1); else SRC=/tmp/zip; fi
+          echo "SRC=$SRC"
+          rm -rf app-*
+          cp -R "$SRC"/. .
+          rm -f .github/workflows/subir-v372.yml
+          sed -i -E "s/okapizo-v[0-9]+/okapizo-v372/g" app/sw.js
+          sed -i -E "s/Versión [0-9]+/Versión 372/g" app/index.html
+          grep -o "okapizo-v372" app/sw.js | head -1
+          grep -o "Versión 372" app/index.html | head -1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish OKAPIZO app v372 funcionalidad familia"
+          git push
