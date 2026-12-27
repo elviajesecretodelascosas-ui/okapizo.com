@@ -1,0 +1,24 @@
+name: Corregir v381b
+on:
+  push:
+    paths:
+      - '.github/workflows/corregir-v381b.yml'
+permissions:
+  contents: write
+jobs:
+  corregir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corregir insignia de version
+        run: |
+          set -e
+          grep -o "v371" app/index.html | wc -l
+          sed -i "s/v371/v381/g" app/index.html
+          grep -o "v381" app/index.html | wc -l
+          rm -f .github/workflows/corregir-v381b.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish OKAPIZO app v381 version badge completa"
+          git push
