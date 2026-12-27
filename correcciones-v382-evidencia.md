@@ -13,3 +13,4 @@ Cookie no da 100% por fallas: se corrigen las 12 una por una, cada una con versi
 - v391 | falla 09 | Calma audio un solo nodo | marcador ok-item09 | HTML OK | version en app y sw OK
 - v392 | falla 10 | Nucleo 5 por espacio | marcador ok-item10 | HTML OK | version en app y sw OK
 - v393 | falla 11 | Familia no Padres | marcador ok-item11 | HTML OK | version en app y sw OK
+- v394 | falla 12 | Ayuda visible y segundo nivel por edad PIN | marcador ok-item12 | HTML OK | version en app y sw OK
