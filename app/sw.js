@@ -4,14 +4,14 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v333';
+const CACHE = 'okapizo-app-v334';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=333', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
+  './', './index.html', './manifest.webmanifest?v=334', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
   './okapizo-emblem-v304.webp', './okapizo-logo-v304.webp', './okapizo-wordmark-v304.webp', './supabase.js?v=297',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
-  './privacidad-app.html', './audio/inicio/inicio-es-mujer.mp3?v=333', './audio/inicio/inicio-es-hombre.mp3?v=333', './audio/inicio/inicio-en-mujer.mp3?v=333', './audio/inicio/inicio-en-hombre.mp3?v=333', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
+  './privacidad-app.html', './audio/inicio/inicio-es-mujer.mp3?v=334', './audio/inicio/inicio-es-hombre.mp3?v=334', './audio/inicio/inicio-en-mujer.mp3?v=334', './audio/inicio/inicio-en-hombre.mp3?v=334', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3'
 ];
 for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
   for (const who of ['madre', 'padre']) {
