@@ -3863,8 +3863,7 @@ function hashPage(){var h=(location.hash||'').replace('#','');return PAGES.index
 function toInicio(){try{history.replaceState(history.state,'',location.pathname+location.search+'#inicio')}catch(e){try{location.hash='#inicio'}catch(_){}}}
 function lock(){document.documentElement.classList.toggle('ok-legal-locked337',!accepted())}
 window.__okLegalAccepted337=accepted;
-window.__okParentsUnlocked337=false;
-try{sessionStorage.removeItem('okapizo:parentsUnlocked335')}catch(e){}
+try{window.__okParentsUnlocked337=sessionStorage.getItem('okapizo:parentsUnlocked345')==='1'}catch(e){window.__okParentsUnlocked337=false}
 lock();
 /* Carga o recarga directa: ningun hash abre contenido sin aceptar,
    y #padres nunca entra directo (ni aceptado): primero el espacio y su PIN. */
@@ -3880,7 +3879,7 @@ window.addEventListener('hashchange',onNav,true);
 window.addEventListener('popstate',function(){setTimeout(onNav,0)},true);
 document.addEventListener('DOMContentLoaded',function(){
  lock();
- if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v346');b.textContent='v346';document.body.appendChild(b)}
+ if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v347');b.textContent='v347';document.body.appendChild(b)}
  /* Envolver go() ya definido: ni legal sin aceptar ni Padres sin PIN. */
  if(typeof window.go==='function'&&!window.go.__v337){
   var _go=window.go;
@@ -3896,7 +3895,19 @@ document.addEventListener('DOMContentLoaded',function(){
  }
 });
 })();
-</script></head>
+</script><style id="okapizo-harmony-v346">
+:root{--ok-navy:#0b3556;--ok-gold:#d9a441;--ok-cream:#fdf6e0;--ok-card:#fffefa;--ok-text:#0b1f33;--ok-muted:#52677c;--ok-border:#ecd9a8;--ok-radius:20px}
+html,body{background:var(--ok-cream)!important;color:var(--ok-text)!important;font-family:Inter,system-ui,sans-serif!important}
+body *,button,input,select,textarea{font-family:Inter,system-ui,sans-serif!important}
+h1,h2,h3{color:var(--ok-text)!important;letter-spacing:-.02em}
+p,small,.muted,.subtitle{color:var(--ok-muted)}
+.card,.row,.tile,.panel,.box,.item,.option,.choice,.game-card,.mission-card,.recipe-card,.pictogram,.space-card,details,section>article{background:var(--ok-card)!important;border:1px solid var(--ok-border)!important;border-radius:var(--ok-radius)!important;box-shadow:0 4px 18px rgba(11,53,86,.06)!important}
+button,.btn,a.btn{border-radius:16px!important}
+button.primary,.btn-primary,.primary,.cta{background:var(--ok-navy)!important;color:#fff!important;border:1px solid var(--ok-gold)!important}
+input,select,textarea{background:#fff!important;border:1px solid var(--ok-border)!important;border-radius:14px!important;color:var(--ok-text)!important}
+a{color:var(--ok-navy)}
+:focus-visible{outline:3px solid var(--ok-gold)!important;outline-offset:2px}
+</style></head>
 <body>
 <header class="topbar">
   <button class="iconbtn" id="menuBtn" aria-label="Menú">☰</button>
@@ -20089,7 +20100,7 @@ function legalOk335(){try{var v=JSON.parse(localStorage.getItem('okapizo:legal:v
 var state=load()||{role:'',name:'',age:'',voice:'mujer',lang:'es',favs:['Agua','Baño','Mamá','Papá','Ayuda','No'],consent:false};try{var _sv=localStorage.getItem('okapizo:voice342');if(!load()&&(_sv==='hombre'||_sv==='mujer'))state.voice=_sv;var _sl=localStorage.getItem('okapizo:lang-fixed');if((_sl==='en'||_sl==='es')&&!state.lang)state.lang=_sl;if(state.voice!=='hombre')state.voice='mujer';if(state.lang!=='en')state.lang='es'}catch(e){}
 var root;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v346">v346</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
+function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v347">v347</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
 var ICON_PATHS={'💧':'<path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6Z"/>','🛁':'<path d="M10 34h44M14 34v8a10 10 0 0 0 10 10h16a10 10 0 0 0 10-10v-8M18 34V18a8 8 0 0 1 16 0"/>','👩':'<circle cx="32" cy="13" r="6"/><circle cx="32" cy="25" r="9"/><path d="M20 56l6-20h12l6 20Z"/><path d="M23 25a9 9 0 0 1 18 0"/>','👨':'<circle cx="32" cy="22" r="10"/><path d="M22 20a10 10 0 0 1 20 0Z"/><path d="M12 56c2-11 10-17 20-17s18 6 20 17Z"/><path d="M28 42h8l-4 8Z"/>','✋':'<path d="M22 34V16a5 5 0 0 1 10 0v-4a5 5 0 0 1 10 0v14c0 16-8 28-20 28S8 44 8 34l-2-8a5 5 0 0 1 9-3l7 8"/>','✕':'<path d="M18 18l28 28M46 18L18 46"/>','🍽️':'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/>','🤗':'<path d="M32 54S12 42 12 27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27Z"/>','💬':'<path d="M12 14h40v28H28l-12 10V14Z"/><path d="M22 28h20"/>','🌙':'<path d="M46 8a24 24 0 1 0 10 34A27 27 0 0 1 46 8Z"/>','☀️':'<circle cx="32" cy="32" r="12"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/>','🎵':'<path d="M26 48V14l28-6v34"/><circle cx="18" cy="48" r="8"/><circle cx="46" cy="42" r="8"/>','📖':'<path d="M14 10h20a6 6 0 0 1 6 6v38a6 6 0 0 0-6-6H14Z"/><path d="M50 10H34a6 6 0 0 0-6 6v38a6 6 0 0 1 6-6h16Z"/>','👥':'<circle cx="24" cy="24" r="9"/><path d="M8 54c2-11 8-16 16-16s14 5 16 16"/><circle cx="46" cy="26" r="7"/><path d="M44 40c7 1 12 6 13 14"/>','🗓️':'<rect x="10" y="14" width="44" height="40" rx="6"/><path d="M10 26h44M22 8v12M42 8v12"/>','⚙️':'<circle cx="32" cy="32" r="8"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/>','🎧':'<path d="M12 42v-8a20 20 0 0 1 40 0v8"/><rect x="8" y="38" width="12" height="18" rx="5"/><rect x="44" y="38" width="12" height="18" rx="5"/>','🌿':'<path d="M50 10C30 12 16 24 14 44c20-2 34-14 36-34Z"/><path d="M14 50C24 36 36 24 48 14"/>','😊':'<circle cx="32" cy="32" r="24"/><path d="M22 38c3 5 7 7 10 7s7-2 10-7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','😢':'<circle cx="32" cy="32" r="24"/><path d="M22 44c3-5 7-7 10-7s7 2 10 7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','🔊':'<path d="M12 26h10l18-14v40L22 38H12Z"/><path d="M48 24a12 12 0 0 1 0 16"/>','🧒':'<circle cx="32" cy="24" r="11"/><path d="M16 56c3-11 9-16 16-16s13 5 16 16"/>','👨‍👩‍👧':'<circle cx="22" cy="24" r="8"/><circle cx="44" cy="24" r="8"/><path d="M8 54c2-10 7-15 14-15s12 5 14 15M32 54c2-10 6-15 12-15s10 5 12 15"/>'};
 Object.assign(ICON_PATHS,{'😊':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 39a14 14 0 0 0 20 0"/>','😢':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 45a14 14 0 0 1 20 0"/><path d="M46 36c3 5 3 8 0 10-3-2-3-5 0-10Z"/>','🏠':'<path d="M10 32 32 12l22 20"/><path d="M17 28v26h30V28"/><path d="M27 54V40h10v14"/>','🏫':'<path d="M12 54V24l20-12 20 12v30"/><path d="M8 54h48M27 54V40h10v14"/><circle cx="32" cy="27" r="5"/>','🤕':'<circle cx="32" cy="32" r="22"/><path d="M20 20l24 24M44 20L20 44"/>','🚪':'<path d="M18 56V10h28v46"/><path d="M10 56h44"/><circle cx="40" cy="34" r="2"/>','🎧':'<path d="M14 40v-8a18 18 0 0 1 36 0v8"/><rect x="10" y="36" width="10" height="16" rx="4"/><rect x="44" y="36" width="10" height="16" rx="4"/>','🔋':'<rect x="10" y="20" width="38" height="24" rx="5"/><path d="M54 28v8M18 28v8M27 28v8"/>','🍎':'<path d="M32 22c-8-8-24-2-22 12 2 13 12 22 22 16 10 6 20-3 22-16 2-14-14-20-22-12Z"/><path d="M32 22c0-7 4-11 10-13"/>','💊':'<rect x="14" y="24" width="36" height="18" rx="9" transform="rotate(-35 32 33)"/><path d="M26 20l12 17"/>','🛏️':'<path d="M8 42V24M8 38h48v12M8 46h48"/><path d="M14 38v-4h16v4"/><path d="M34 38c5-6 14-6 22 0"/>','❓':'<path d="M24 22a9 9 0 1 1 12 8c-3 2-4 4-4 8"/><circle cx="32" cy="50" r="2"/>','⭐':'<path d="M32 8l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 26l17-2Z"/>','💡':'<path d="M24 46a14 14 0 1 1 16 0l-2 6H26Z"/><path d="M27 58h10"/>'});
 function elegantIcons(html){Object.keys(ICON_PATHS).forEach(function(e){html=html.split('<span>'+e+'</span>').join('<span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">'+ICON_PATHS[e]+'</svg></span>')});return html}
@@ -20284,10 +20295,10 @@ root.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){var
 if(a==='welcomeListen'){playFile('audio/bienvenida-'+(state.lang==='en'?'en':'es')+'-mujer.mp3?v=343')}else if(a==='calmListen'){playFile(state.lang==='en'?('audio/clips/en/'+(state.voice==='hombre'?'man':'woman')+'/en-us-'+(state.voice==='hombre'?'man':'woman')+'-breathe-with-the-circle.mp3?v=343'):('audio/clips/es/'+state.voice+'/es-'+state.voice+'-respira-con-el-circulo.mp3?v=343'))}else if(a==='phrase')phraseVoice();else if(a==='calm')calmScreen();else if(a==='day')dayScreen();else if(a==='learn')learnScreen();else if(a==='conectaScreen')conectaScreen();else if(a==='conecta'){hide();try{openRealChat()}catch(e){goPage('inicio')}}else if(a==='calmSound'){playFile('ruido-pink.mp3')}else if(a==='calmStop'){if(curAudio)curAudio.pause()}else if(a==='termsOk'){var _ids=['tTerms','tPrivacy','tHealth','tParental','tNotice'];if(!_ids.every(function(id){var e=document.getElementById(id);return e&&e.checked})){alert(state.lang==='en'?'Check all five boxes: Terms, Privacy, health data, parental consent and Legal Notice.':'Marca las cinco casillas: Términos, Privacidad, datos de salud, consentimiento parental y Aviso legal.');return}try{localStorage.setItem('okapizo:legal:v335',JSON.stringify({version:'1.2',date:'2026-12-27',acceptedAt:new Date().toISOString(),lang:state.lang,terms:true,privacy:true,health:true,parental:true,notice:true}))}catch(e){}state.termsAccepted=true;state.consent=true;save(state);var _o=document.getElementById('okLegal335Overlay');if(_o)_o.remove();if(state.role)home();else welcome()}else if(a==='terms')termsScreen();else if(a==='choose')choose();else if(a==='home')home();else if(a==='back')home();else if(a==='childVoice')childVoice();else if(a==='pictos')pictogramScreen();else if(a==='recipes346')recipes346();else if(a==='mission346')purposeScreen('mission');else if(a==='vision346')purposeScreen('vision');else if(a==='goal346')purposeScreen('goal');else if(a==='why346')purposeScreen('why');else if(a==='parentSettings')parentSettings();else if(a==='parentProfile')profile();else if(a==='parentAuth'){hide();try{if(window.OKAPIZO_AUTH&&OKAPIZO_AUTH.open)OKAPIZO_AUTH.open();else goPage('padres')}catch(e){goPage('padres')}}
 else if(a==='consentOk'){if(!document.getElementById('c1').checked||!document.getElementById('c2').checked||!document.getElementById('c3').checked){alert(state.lang==='en'?'Check all three boxes to continue.':'Marca las tres casillas para continuar.');return}state.consent=true;save(state);profile()}
 else if(a==='profileOk'){state.name=document.getElementById('rName').value.trim();state.age=document.getElementById('rAge').value.trim();var pin=document.getElementById('rPin');if(pin&&pin.value&&!/^\d{4}$/.test(pin.value)){alert(state.lang==='en'?'Enter a 4-digit PIN, or leave it blank to keep the current one.':'Escribe un PIN de 4 números, o déjalo en blanco para conservar el actual.');return}if(pin&&!pin.value&&!state.pin&&(state.role==='padres'||state.role==='nino')){alert(state.lang==='en'?'Enter a 4-digit Parent PIN.':'Escribe un PIN de padres de 4 números.');return}if(pin&&pin.value){state.pin=pin.value;if(state.role==='padres')setParentsUnlocked337(true)}save(state);if(state.role==='nino'||state.role==='padres')favorites();else home()}
-else if(a==='sos345'){sosScreen()}else if(a==='parentFamily'){parentFamily()}else if(a==='parentSensory'){parentSensory()}else if(a==='parentsLock'){if(state.pin){pinPad()}else{state.role='padres';save(state);consent()}}
+else if(a==='sos345'){sosScreen()}else if(a==='parentFamily'){parentFamily()}else if(a==='parentSensory'){parentSensory()}else if(a==='parentsLock'){if(state.pin&&!parentsUnlocked335()){pinPad()}else{state.role='padres';save(state);home()}}
 }});
 root.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){state.lang=b.dataset.lang;save(state);syncLang();if(legalOk335())welcome();else termsScreen()}});
-root.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){if(b.dataset.role==='padres'&&state.pin){pinPad();return}state.role=b.dataset.role;save(state);if(state.role==='padres')consent();else profile()}});
+root.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){if(b.dataset.role==='padres'&&state.pin&&!parentsUnlocked335()){pinPad();return}state.role=b.dataset.role;save(state);if(state.role==='padres')home();else profile()}});
 root.querySelectorAll('[data-page]').forEach(function(b){b.onclick=function(){goPage(b.dataset.page)}});
 root.querySelectorAll('[data-voice]').forEach(function(b){b.onclick=function(){state.voice=b.dataset.voice;save(state);profile()}});
 root.querySelectorAll('[data-setlang]').forEach(function(b){b.onclick=function(){state.lang=b.dataset.setlang;save(state);syncLang();parentSettings()}});
@@ -20906,7 +20917,7 @@ function render(keep){
  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t.title);
  o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#08244d;overflow:auto;padding:18px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;pointer-events:auto';
  o.innerHTML='<div style="max-width:560px;margin:0 auto;background:#fff;color:#10233f;border-radius:20px;padding:22px;line-height:1.5;position:relative">'
- +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v346</span>'
+ +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v347</span>'
  +'<button id="okLegal335Lang" type="button" style="float:right;padding:8px 14px;border-radius:999px;border:2px solid #0b2a5b;background:#fff;color:#0b2a5b;font-weight:700">'+t.lang+'</button>'
  +'<h1 style="font-size:24px;margin:0 0 6px">'+t.title+'</h1><p style="margin:0;color:#445"><b>'+t.ver+'</b></p>'
  +'<p>'+t.intro+'</p><p><b>'+t.holder+'</b></p><button id="okLegal343Listen" type="button" style="width:100%;padding:14px;border:2px solid #0b2a5b;border-radius:14px;background:#fdf6e0;color:#0b2a5b;font-size:17px;font-weight:800;margin:8px 0">🔊 '+(l==='en'?'Listen to the terms':'Escuchar términos')+'</button>'
@@ -20999,7 +21010,7 @@ function playSafety(k,text,stored){var l=stored?stored.lang:lang(),v=stored?stor
   safetyAudio.onerror=fail;var pr=safetyAudio.play();if(pr&&pr.catch)pr.catch(fail);return true}catch(e){return speak(text)}}
 function replaySafety(){var s=window.__okSafety338;if(!s)return false;return playSafety(s.kind,s.text,s)}
 function openSOS(){var p=document.getElementById('okFriend329Panel');if(p)p.remove();
- var root=document.getElementById('okRole306');if(root)root.style.display='none';
+ var root=document.getElementById('okRole306');if(root)root.style.display='';var b347=document.querySelector('[data-act="sos345"]');if(b347){b347.click();return true}
  try{if(typeof window.go==='function'){window.go('sos');if(typeof window.render==='function')window.render();return true}}catch(e){}
  location.hash='#sos';return true}
 function bubble(panel,text,mine){var log=panel.querySelector('#okF329Log');if(!log)return null;
@@ -21157,7 +21168,7 @@ document.addEventListener('click',function(ev){
 
 /* okPin338: Parents PIN en todas las rutas y Back; PIN no cambiable sin el actual; puerta unica. */
 function pinStored(){var s=st();if(/^\d{4}$/.test(s.pin||''))return s.pin;try{var p=localStorage.getItem('okapizo:parentPin:v336')||'';return /^\d{4}$/.test(p)?p:''}catch(e){return ''}}
-function parentsLocked(){return !!pinStored()&&!window.__okParentsUnlocked337}
+function parentsLocked(){if(!pinStored())return false;try{if(sessionStorage.getItem('okapizo:parentsUnlocked345')==='1'){window.__okParentsUnlocked337=true;return false}}catch(e){}return !window.__okParentsUnlocked337}
 var lastPinGo=0;
 function goPin(){var now=Date.now();if(now-lastPinGo<800)return;lastPinGo=now;
  var b=document.querySelector('[data-act="parentsLock"]')||document.querySelector('[data-role="padres"]')||document.getElementById('okRoleSpaceBtn');
@@ -21307,7 +21318,7 @@ function bookFrom(el){if(!el)return 0;var n=+el.getAttribute('data-bookn');if(BO
  var txt=((el.getAttribute('data-book')||'')+' '+(el.textContent||'')).toLowerCase();
  for(var k in TITLES){if(txt.indexOf(k)>=0)return TITLES[k]}return 0}
 window.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;
- var g=t.closest('[data-games]');if(g){try{sessionStorage.setItem('okapizo:gamesSpace',g.getAttribute('data-games'));sessionStorage.setItem('okapizo:gamesAt',String(Date.now()))}catch(e){}return}
+ var g=t.closest('[data-games]');if(g){try{sessionStorage.setItem('okapizo:gamesSpace',g.getAttribute('data-games'));sessionStorage.setItem('okapizo:gamesAt',String(Date.now()))}catch(e){}ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();location.href=g.href;return}
  var b=t.closest('[data-book],[data-ab-play],[data-ab-card]');if(!b)return;var n=bookFrom(b);if(!n)return;
  ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();open(n)},true);
 /* Titulos finales en cualquier capa antigua que aun pinte el viejo. */
@@ -21330,8 +21341,8 @@ window.OK_BOOKS339=window.OK_BOOKS340;
 function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
 function lang(){return st().lang==='en'?'en':'es'}
 function pin(){var x=st();if(/^\d{4}$/.test(x.pin||''))return x.pin;try{var y=localStorage.getItem('okapizo:parentPin:v336')||'';return /^\d{4}$/.test(y)?y:''}catch(e){return ''}}
-function locked(){return !!pin()&&!window.__okParentsUnlocked337}
-function relock(){window.__okParentsUnlocked337=false;try{sessionStorage.removeItem('okapizo:parentsUnlocked335')}catch(e){}}
+function locked(){if(!pin())return false;try{if(sessionStorage.getItem('okapizo:parentsUnlocked345')==='1'){window.__okParentsUnlocked337=true;return false}}catch(e){}return !window.__okParentsUnlocked337}
+function relock(){window.__okParentsUnlocked337=false;try{sessionStorage.removeItem('okapizo:parentsUnlocked345');sessionStorage.removeItem('okapizo:parentsUnlocked335')}catch(e){}}
 function clearParentsRole(){try{var x=st();if(x.role==='padres'){x.role='';localStorage.setItem('ok_role_space_v306',JSON.stringify(x))}}catch(e){}relock()}
 window.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;
  if(t.closest('#okLegal335Btn')){var ok=[1,2,3,4,5].every(function(i){var e=document.getElementById('okLegal335C'+i);return e&&e.checked});if(ok)clearParentsRole();return}
@@ -21349,9 +21360,8 @@ function forcePin(){var now=Date.now();if(now-forcing<1500)return;forcing=now;re
  var lock=document.querySelector('[data-act="parentsLock"],[data-role="padres"]');
  if(lock){lock.click();return}
  location.reload()}
-window.addEventListener('pageshow',function(e){if(e.persisted){relock();var d=document.getElementById('okSos336');if(d)d.remove();
- if(st().role==='padres'&&pin())location.reload()}});
-window.addEventListener('popstate',function(){relock();setTimeout(tick,60)});
+window.addEventListener('pageshow',function(e){if(e.persisted){var d=document.getElementById('okSos336');if(d)d.remove();setTimeout(tick,60)}});
+window.addEventListener('popstate',function(){setTimeout(tick,60)});
 window.addEventListener('hashchange',function(){setTimeout(tick,60)});
 function listenGate(){var o=document.getElementById('okLegal335Overlay');if(!o||document.getElementById('okLegalListen339'))return;
  var en=lang()==='en';var box=o.firstElementChild;if(!box)return;
