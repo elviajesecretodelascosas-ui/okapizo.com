@@ -18527,6 +18527,12 @@ function head(sub,state,bubble){return '<div class="ok-auth-head"><img src="okap
 function status(msg,kind){return msg?'<div class="ok-auth-status '+(kind||'')+'" role="status">'+esc(msg)+'</div>':'';}
 function roleRow(){var r=role();return '<p class="ok-auth-note"><b>'+esc(t('role'))+'</b></p><div class="ok-role-row">'+[['parent',t('parent')],['child',t('child')],['caregiver',t('caregiver')]].map(function(x){return '<button type="button" data-ok-role="'+x[0]+'" class="'+(r===x[0]?'on':'')+'">'+esc(x[1])+'</button>';}).join('')+'</div>';}
 function bindRoles(root){root.querySelectorAll('[data-ok-role]').forEach(function(b){b.addEventListener('click',function(){var old=role(),next=b.dataset.okRole;if(old==='child'&&next!=='child')logUsage('exit','',true);setRole(next);if(next==='child'&&old!=='child')logChildEntry();if(root===overlay)openPanel();else if(root===lock)showLock();});});}
+function phraseVoice(){var items=[['🌿','Necesito un momento',17],['🔊','Hay mucho ruido',6],['✋','Necesito ayuda',15],['😊','Estoy bien',21],['😢','Me siento triste',22],['✕','No',0]];
+show(head(true)+'<h2>Mi voz</h2><p>Toca una frase y OKAPIZO la dice con tu voz elegida.</p><div class="grid">'+items.map(function(x){return '<button class="card fav" data-clip="'+x[2]+'"><span>'+x[0]+'</span>'+x[1]+'</button>'}).join('')+'</div></div>')}
+function calmScreen(){show(head(true)+'<h2>Calma</h2><p>Respira con el círculo. Inhala, sostén, exhala.</p><div class="breath">Respira</div><button class="btn" data-act="calmSound">▶ Escuchar calma</button><button class="btn light" data-act="calmStop">Parar sonido</button></div>')}
+function dayScreen(){show(head(true)+'<h2>'+(state.role==='adulto'?'Rutinas':'Mi día')+'</h2><p>Ahora y después, sin ruido.</p><div class="grid"><button class="card" data-say="Ahora"><span>☀️</span>Ahora</button><button class="card" data-say="Después"><span>🌙</span>Después</button></div><button class="btn light" data-page="rutinas">Ver mis rutinas completas</button></div>')}
+function learnScreen(){show(head(true)+'<h2>'+(state.role==='nino'?'Jugar':state.role==='adulto'?'Colección':'Aprender')+'</h2><p>Historias, juegos y audiolibros a tu ritmo.</p><button class="btn" data-page="aprender">Entrar</button></div>')}
+function conectaScreen(){show(head(true)+'<h2>Conecta</h2><p>Solo personas que tú eliges. Sin feed público.</p><button class="btn" data-act="conecta">Abrir Conecta</button></div>')}
 function row(id,ico,title,sub,badge){return '<button type="button" class="ok-auth-row" id="'+id+'"><span class="ico">'+ico+'</span><span><b>'+esc(title)+(badge?'<span class="ok-auth-badge">'+esc(badge)+'</span>':'')+'</b><small>'+esc(sub)+'</small></span><span class="go">›</span></button>';}
 function openPanel(msg,kind){
   var a=load();overlay.classList.add('open');
@@ -19997,13 +20003,14 @@ img{max-width:100%}
 #okRole306 input,#okRole306 select{width:100%;padding:15px;border:2px solid #e4d5a8;border-radius:16px;font:16px Inter,system-ui;background:#fff;color:#12315e}
 #okRole306 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#okRole306 .seg button{padding:14px;border-radius:999px;border:2px solid #d8c690;background:#fff;font:700 16px Inter;color:#12315e}
 #okRole306 .seg button.on{background:#0b2a5b;color:#fff}
-#okRole306 .fav{padding:18px 6px;min-height:118px}#okRole306 .fav.on{border-color:#0b2a5b;background:#eef4ff}
+#okRole306 .fav{padding:18px 6px;min-height:118px}#okRole306 .fav.on{border-color:#0b2a5b;background:#eef4ff;box-shadow:inset 0 0 0 3px #d9a441}#okRole306 .fav.on::after{content:' ✓';color:#0b2a5b;font-weight:900}
 #okRole306 .check{display:flex;gap:12px;text-align:left;background:#fff;border:2px solid #eee0b8;border-radius:22px;padding:16px;margin:11px 0;font-size:16px;line-height:1.4}
 #okRole306 .check input{width:24px;height:24px;flex:none}
 #okRole306 .sos{background:#b42318!important}#okRole306 .lock{margin-top:18px;background:none;border:0;font-size:26px;cursor:pointer;color:#5b6f8c}
 #okRole306 .back{float:left;background:#fff;border:2px solid #eee0b8;border-radius:50%;width:46px;height:46px;font-size:22px;color:#12315e;cursor:pointer}
 body.ok-child-lock #bottomNav,body.ok-child-lock #menuBtn,body.ok-child-lock #asstFab,body.ok-child-lock #calmQuick{display:none!important}
 #okRole306 .pinDots{font-size:34px;letter-spacing:14px;margin:18px 0}#okRole306 .pinGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}#okRole306 .pinGrid button{padding:18px;border-radius:50%;border:2px solid #eee0b8;background:#fff;font:700 24px Inter;color:#12315e;cursor:pointer}
+#okRole306 .breath{width:210px;height:210px;margin:26px auto;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d9a441);display:flex;align-items:center;justify-content:center;font:700 24px Inter;color:#0b2a5b;animation:okBreath 8s ease-in-out infinite}@keyframes okBreath{0%,100%{transform:scale(.82)}50%{transform:scale(1.08)}}
 #okRoleSpaceBtn{position:fixed;right:14px;bottom:86px;z-index:99980;border:2px solid #d8c690;background:#fff;color:#0b2a5b;border-radius:999px;padding:10px 14px;font:700 14px Inter,system-ui;box-shadow:0 8px 24px rgba(11,42,91,.18);cursor:pointer}
 </style>
 <script id="okRole306Js">
@@ -20019,7 +20026,15 @@ function show(html){if(!root){root=document.createElement('div');root.id='okRole
 function hide(){if(root)root.style.display='none';document.body.classList.toggle('ok-child-lock',state.role==='nino');spaceBtn()}
 function spaceBtn(){if(document.getElementById('okRoleSpaceBtn'))return;var b=document.createElement('button');b.id='okRoleSpaceBtn';b.textContent='⌂ Mi espacio';b.onclick=function(){home()};document.body.appendChild(b)}
 function goPage(p){hide();try{if(typeof go==='function'){go(p);return}}catch(e){}location.hash='#'+p}
-function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang='es-ES';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+var CLIPS={'Agua':7,'Baño':16,'Mamá':11,'Papá':12,'Ayuda':15,'Comer':8,'Abrazo':10};
+var curAudio=null;
+function voiceFile(){return state.voice==='hombre'?'padre':'madre'}
+function playFile(src){try{if(curAudio)curAudio.pause();curAudio=new Audio(src);curAudio.volume=1;var pr=curAudio.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+function speak(text){var label=text.replace(/^Quiero /,'').replace(/^quiero /,'');label=label.charAt(0).toUpperCase()+label.slice(1);
+if(label==='No'){playFile('audio/es/'+voiceFile()+'-no.mp3?v=308');return}
+if(CLIPS[label]){playFile('audio/es/'+voiceFile()+'-mando-'+String(CLIPS[label]).padStart(2,'0')+'.mp3?v=308');return}
+try{var u=new SpeechSynthesisUtterance(text);u.lang='es-ES';u.rate=.92;u.pitch=state.voice==='hombre'?.75:1.05;var vs=speechSynthesis.getVoices().filter(function(v){return /^es/i.test(v.lang)});if(vs.length)u.voice=vs[0];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speakClip(n){playFile('audio/es/'+voiceFile()+'-mando-'+String(n).padStart(2,'0')+'.mp3?v=308')}
 function welcome(){show(head(false)+'<p><b>Cada corazón tiene su voz.</b><br>OKAPIZO te ayuda a escucharla.</p><h1>Bienvenido a tu espacio</h1><p>Primero dinos quién va a usar la app. Cada persona tendrá su lugar, sin todo mezclado.</p><button class="btn" data-act="choose">Empezar</button>'+(state.role?'<button class="btn light" data-act="home">Ya tengo mi espacio</button>':'')+'</div>')}
 function choose(){show(head(true)+'<h2>¿Quién va a usar OKAPIZO?</h2><p>Elige una opción. Podrás cambiarla desde Mi espacio.</p>'
 +'<button class="choice" data-role="nino"><span>🧒</span><div>Niño<small>Botones enormes, sin bulla visual</small></div></button>'
@@ -20041,13 +20056,13 @@ function favorites(){var items=[['💧','Agua'],['🛁','Baño'],['👩','Mamá'
 show(head(true)+'<h2>Elige tus favoritos</h2><p>Podrás cambiarlos cuando quieras.</p><div class="grid">'+items.map(function(x){return '<button class="card fav '+(state.favs.indexOf(x[1])>=0?'on':'')+'" data-fav="'+x[1]+'"><span>'+x[0]+'</span>'+x[1]+'</button>'}).join('')+'</div><button class="btn" data-act="home">Listo</button></div>')}
 function childVoice(){if(!state.favs||!state.favs.length)state.favs=['Agua','Baño','Mamá','Papá','Ayuda','No'];var icons={'Agua':'💧','Baño':'🛁','Mamá':'👩','Papá':'👨','Ayuda':'✋','No':'✕','Comer':'🍽️','Abrazo':'🤗'};
 show(head(true)+'<h2>Mi voz</h2><p>Toca una imagen y OKAPIZO lo dice.</p><div class="grid">'+state.favs.map(function(f){return '<button class="card fav" data-say="'+esc(f)+'"><span>'+(icons[f]||'💛')+'</span>'+esc(f)+'</button>'}).join('')+'</div><button class="btn light" data-page="hablar">Ver todo Mi voz</button></div>')}
-function row(icon,title,sub,page){return '<button class="row" data-page="'+page+'"><span>'+icon+'</span><div>'+title+'<small>'+sub+'</small></div></button>'}
+function row(icon,title,sub,page){var act={'hablar':'phrase','calma':'calm','rutinas':'day','aprender':'learn','inicio':'conectaScreen'}[page];return '<button class="row" '+(act?'data-act="'+act+'"':'data-page="'+page+'"')+'><span>'+icon+'</span><div>'+title+'<small>'+sub+'</small></div></button>'}
 function home(){save(state);document.body.classList.toggle('ok-child-lock',state.role==='nino');var name=state.name?(', '+esc(state.name)):'';
 if(state.role==='nino'){show(head(false)+'<h1>Hola'+name+'</h1><div class="grid">'
 +'<button class="card" data-act="childVoice"><span>💬</span>Mi voz</button>'
-+'<button class="card" data-page="calma"><span>🌙</span>Calma</button>'
-+'<button class="card" data-page="rutinas"><span>☀️</span>Mi día</button>'
-+'<button class="card" data-page="aprender"><span>🎵</span>Jugar</button></div>'
++'<button class="card" data-act="calm"><span>🌙</span>Calma</button>'
++'<button class="card" data-act="day"><span>☀️</span>Mi día</button>'
++'<button class="card" data-act="learn"><span>🎵</span>Jugar</button></div>'
 +'<button class="lock" data-act="parentsLock" aria-label="Padres">🔒</button><p>Padres</p></div>');return}
 if(state.role==='joven'){show(head(false)+'<h1>Hola'+name+'</h1><p>¿Qué necesitas hoy?</p>'
 +row('💬','Mi voz','Expresa lo que sientes','hablar')+row('🌙','Calma','Respira y siéntete bien','calma')+row('☀️','Mi día','Organiza tu momento','rutinas')+row('📖','Aprender','Explora a tu ritmo','aprender')+row('👥','Conecta','Comunica con confianza','inicio')
@@ -20065,7 +20080,7 @@ var back=root.querySelector('[data-act="back"]');if(back)back.onclick=function()
 draw()}
 function bind(){
 root.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){var a=b.dataset.act;
-if(a==='choose')choose();else if(a==='home')home();else if(a==='back')welcome();else if(a==='childVoice')childVoice();
+if(a==='phrase')phraseVoice();else if(a==='calm')calmScreen();else if(a==='day')dayScreen();else if(a==='learn')learnScreen();else if(a==='conectaScreen')conectaScreen();else if(a==='conecta'){hide();try{openRealChat()}catch(e){goPage('inicio')}}else if(a==='calmSound'){playFile('ruido-pink.mp3')}else if(a==='calmStop'){if(curAudio)curAudio.pause()}else if(a==='choose')choose();else if(a==='home')home();else if(a==='back')welcome();else if(a==='childVoice')childVoice();
 else if(a==='consentOk'){if(!document.getElementById('c1').checked||!document.getElementById('c2').checked||!document.getElementById('c3').checked){alert('Marca las tres casillas para continuar.');return}state.consent=true;save(state);profile()}
 else if(a==='profileOk'){state.name=document.getElementById('rName').value.trim();state.age=document.getElementById('rAge').value.trim();var pin=document.getElementById('rPin');if(pin&&pin.value)state.pin=pin.value;save(state);if(state.role==='nino'||state.role==='padres')favorites();else home()}
 else if(a==='parentsLock'){if(state.pin){pinPad()}else{state.role='padres';save(state);home()}}
@@ -20074,6 +20089,7 @@ root.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){st
 root.querySelectorAll('[data-page]').forEach(function(b){b.onclick=function(){goPage(b.dataset.page)}});
 root.querySelectorAll('[data-voice]').forEach(function(b){b.onclick=function(){state.voice=b.dataset.voice;save(state);profile()}});
 root.querySelectorAll('[data-fav]').forEach(function(b){b.onclick=function(){var f=b.dataset.fav,i=state.favs.indexOf(f);if(i>=0)state.favs.splice(i,1);else state.favs.push(f);save(state);favorites()}});
+root.querySelectorAll('[data-clip]').forEach(function(b){b.onclick=function(){var n=+b.dataset.clip;if(n===0)speak('No');else speakClip(n)}});
 root.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){speak(b.dataset.say==='No'?'No':('Quiero '+b.dataset.say.toLowerCase()))}});
 }
 function start(){if(state.role)home();else welcome()}
