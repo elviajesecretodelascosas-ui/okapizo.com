@@ -1,0 +1,31 @@
+name: Subir v352
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y publicar app v352
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release download v352-upload --pattern 'okapizo-v352-upload.zip' --dir /tmp/okapizo
+          
+          rm -rf /tmp/okapizo/extraido app
+          mkdir -p /tmp/okapizo/extraido app
+          unzip -q /tmp/okapizo/okapizo-v352-upload.zip -d /tmp/okapizo/extraido
+          if [ -d /tmp/okapizo/extraido/app ]; then
+            cp -a /tmp/okapizo/extraido/app/. app/
+          else
+            cp -a /tmp/okapizo/extraido/. app/
+          fi
+          rm -rf app/app .github/workflows/subir-v352.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A app .github
+          git commit -m 'Publish OKAPIZO app v352' || echo 'Sin cambios'
+          git push
