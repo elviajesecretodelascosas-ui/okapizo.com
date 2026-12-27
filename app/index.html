@@ -20002,6 +20002,8 @@ img{max-width:100%}
 #okRole306 .check input{width:24px;height:24px;flex:none}
 #okRole306 .sos{background:#b42318!important}#okRole306 .lock{margin-top:18px;background:none;border:0;font-size:26px;cursor:pointer;color:#5b6f8c}
 #okRole306 .back{float:left;background:#fff;border:2px solid #eee0b8;border-radius:50%;width:46px;height:46px;font-size:22px;color:#12315e;cursor:pointer}
+body.ok-child-lock #bottomNav,body.ok-child-lock #menuBtn,body.ok-child-lock #asstFab,body.ok-child-lock #calmQuick{display:none!important}
+#okRole306 .pinDots{font-size:34px;letter-spacing:14px;margin:18px 0}#okRole306 .pinGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}#okRole306 .pinGrid button{padding:18px;border-radius:50%;border:2px solid #eee0b8;background:#fff;font:700 24px Inter;color:#12315e;cursor:pointer}
 #okRoleSpaceBtn{position:fixed;right:14px;bottom:86px;z-index:99980;border:2px solid #d8c690;background:#fff;color:#0b2a5b;border-radius:999px;padding:10px 14px;font:700 14px Inter,system-ui;box-shadow:0 8px 24px rgba(11,42,91,.18);cursor:pointer}
 </style>
 <script id="okRole306Js">
@@ -20014,7 +20016,7 @@ var root;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function head(back){return '<div class="wrap">'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
 function show(html){if(!root){root=document.createElement('div');root.id='okRole306';document.body.appendChild(root)}root.style.display='block';root.innerHTML=html;root.scrollTop=0;bind()}
-function hide(){if(root)root.style.display='none';spaceBtn()}
+function hide(){if(root)root.style.display='none';document.body.classList.toggle('ok-child-lock',state.role==='nino');spaceBtn()}
 function spaceBtn(){if(document.getElementById('okRoleSpaceBtn'))return;var b=document.createElement('button');b.id='okRoleSpaceBtn';b.textContent='⌂ Mi espacio';b.onclick=function(){home()};document.body.appendChild(b)}
 function goPage(p){hide();try{if(typeof go==='function'){go(p);return}}catch(e){}location.hash='#'+p}
 function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang='es-ES';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -20037,10 +20039,10 @@ function profile(){var title=state.role==='padres'?'Crear perfil del niño':'Per
 +'<button class="btn" data-act="profileOk">Guardar</button></div>')}
 function favorites(){var items=[['💧','Agua'],['🛁','Baño'],['👩','Mamá'],['👨','Papá'],['✋','Ayuda'],['✕','No'],['🍽️','Comer'],['🤗','Abrazo']];
 show(head(true)+'<h2>Elige tus favoritos</h2><p>Podrás cambiarlos cuando quieras.</p><div class="grid">'+items.map(function(x){return '<button class="card fav '+(state.favs.indexOf(x[1])>=0?'on':'')+'" data-fav="'+x[1]+'"><span>'+x[0]+'</span>'+x[1]+'</button>'}).join('')+'</div><button class="btn" data-act="home">Listo</button></div>')}
-function childVoice(){var icons={'Agua':'💧','Baño':'🛁','Mamá':'👩','Papá':'👨','Ayuda':'✋','No':'✕','Comer':'🍽️','Abrazo':'🤗'};
+function childVoice(){if(!state.favs||!state.favs.length)state.favs=['Agua','Baño','Mamá','Papá','Ayuda','No'];var icons={'Agua':'💧','Baño':'🛁','Mamá':'👩','Papá':'👨','Ayuda':'✋','No':'✕','Comer':'🍽️','Abrazo':'🤗'};
 show(head(true)+'<h2>Mi voz</h2><p>Toca una imagen y OKAPIZO lo dice.</p><div class="grid">'+state.favs.map(function(f){return '<button class="card fav" data-say="'+esc(f)+'"><span>'+(icons[f]||'💛')+'</span>'+esc(f)+'</button>'}).join('')+'</div><button class="btn light" data-page="hablar">Ver todo Mi voz</button></div>')}
 function row(icon,title,sub,page){return '<button class="row" data-page="'+page+'"><span>'+icon+'</span><div>'+title+'<small>'+sub+'</small></div></button>'}
-function home(){save(state);var name=state.name?(', '+esc(state.name)):'';
+function home(){save(state);document.body.classList.toggle('ok-child-lock',state.role==='nino');var name=state.name?(', '+esc(state.name)):'';
 if(state.role==='nino'){show(head(false)+'<h1>Hola'+name+'</h1><div class="grid">'
 +'<button class="card" data-act="childVoice"><span>💬</span>Mi voz</button>'
 +'<button class="card" data-page="calma"><span>🌙</span>Calma</button>'
@@ -20057,12 +20059,16 @@ if(state.role==='padres'){show(head(false)+'<h1>Padres</h1><p>Un espacio para ac
 +row('👨‍👩‍👧','Mi familia','Perfiles y vínculos','padres')+row('🗓️','Rutinas','Horarios y hábitos','rutinas')+row('🖐️','Perfil sensorial','Preferencias y apoyos','padres')+row('📖','Colección','Recursos personalizados','aprender')+row('👥','Conecta','Acompañar mejor','inicio')+row('⚙️','Ajustes','Configuración de la app','padres')
 +'<button class="btn" data-act="choose">Cambiar espacio</button></div>');return}
 welcome()}
+function pinPad(){var entered='';function draw(msg){show(head(true)+'<h2>PIN de padres</h2><p>'+(msg||'Escribe tu PIN para entrar.')+'</p><div class="pinDots">'+('●'.repeat(entered.length)+'○'.repeat(Math.max(0,4-entered.length)))+'</div><div class="pinGrid">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(n){return '<button data-pin="'+n+'">'+n+'</button>'}).join('')+'</div></div>');
+root.querySelectorAll('[data-pin]').forEach(function(b){b.onclick=function(){var n=b.dataset.pin;if(n==='⌫')entered=entered.slice(0,-1);else if(n!==''&&entered.length<4)entered+=n;if(entered.length===4){if(entered===state.pin){state.role='padres';save(state);home();return}entered='';draw('PIN incorrecto. Inténtalo otra vez.');return}draw()}});
+var back=root.querySelector('[data-act="back"]');if(back)back.onclick=function(){home()}}
+draw()}
 function bind(){
 root.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){var a=b.dataset.act;
 if(a==='choose')choose();else if(a==='home')home();else if(a==='back')welcome();else if(a==='childVoice')childVoice();
 else if(a==='consentOk'){if(!document.getElementById('c1').checked||!document.getElementById('c2').checked||!document.getElementById('c3').checked){alert('Marca las tres casillas para continuar.');return}state.consent=true;save(state);profile()}
 else if(a==='profileOk'){state.name=document.getElementById('rName').value.trim();state.age=document.getElementById('rAge').value.trim();var pin=document.getElementById('rPin');if(pin&&pin.value)state.pin=pin.value;save(state);if(state.role==='nino'||state.role==='padres')favorites();else home()}
-else if(a==='parentsLock'){if(state.pin){var p=prompt('PIN de padres');if(p!==state.pin){alert('PIN incorrecto');return}}state.role='padres';save(state);home()}
+else if(a==='parentsLock'){if(state.pin){pinPad()}else{state.role='padres';save(state);home()}}
 }});
 root.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){state.role=b.dataset.role;save(state);if(state.role==='padres')consent();else profile()}});
 root.querySelectorAll('[data-page]').forEach(function(b){b.onclick=function(){goPage(b.dataset.page)}});
