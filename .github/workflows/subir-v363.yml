@@ -1,0 +1,41 @@
+name: Subir v363
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audiolibros y logo completo v363
+        run: |
+          set -e
+          cat > /tmp/ok363.html <<'HTML'
+          <style id="ok363-style">img[alt="OKAPIZO" i]{object-fit:contain!important;height:auto!important;max-height:180px!important;width:auto!important;max-width:82vw!important;margin:14px auto!important;overflow:visible!important}header{overflow:visible!important;padding-top:10px!important}.ok363{max-width:680px;margin:14px auto;font-family:system-ui}.ok363 article{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:15px;margin:11px 0}.ok363 button{border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer;margin:4px}</style>
+          <script id="ok363-js">(function(){
+          function speak(t,gender){var u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=.93;u.pitch=gender==="mujer"?1.15:.85;var vs=speechSynthesis.getVoices().filter(function(v){return /^es/i.test(v.lang);});var pick=vs.filter(function(v){return gender==="mujer"?/female|mujer|zira|samantha|lucia|lucía|elena|laura/i.test(v.name):/male|hombre|david|jorge|pablo|daniel/i.test(v.name);})[0]||vs[0];if(pick)u.voice=pick;speechSynthesis.speak(u);}
+          var books=[1,2,3,4,5,6].map(function(n){return ["Dejé de fingir normal · Libro "+n,"Libro "+n+". Dejé de fingir normal. Una historia para reconocerte sin máscara, a tu ritmo, con calma y verdad. Pulsa Escuchar y sigue la narración en esta misma pantalla, sin esperar descargas."];});
+          function panel(){if(document.getElementById("ok363"))return;var heads=[].slice.call(document.querySelectorAll("h1,h2,h3"));var h=heads.filter(function(x){return /audiolibros/i.test(x.textContent);})[0];if(!h)return;var box=document.createElement("section");box.id="ok363";box.className="ok363";books.forEach(function(b){var a=document.createElement("article");a.innerHTML="<h3>📚 "+b[0]+"</h3><p>Escucha inmediata, sin carga larga.</p>";["mujer","hombre"].forEach(function(g){var btn=document.createElement("button");btn.textContent="🔊 Escuchar "+g;btn.onclick=function(){speak(b[1],g);};a.appendChild(btn);});var stop=document.createElement("button");stop.textContent="⏹ Parar";stop.onclick=function(){speechSynthesis.cancel();};a.appendChild(stop);box.appendChild(a);});h.parentElement.insertBefore(box,h.nextSibling);}
+          function broken(){document.querySelectorAll("img").forEach(function(i){if(i.complete&&i.naturalWidth===0)i.style.setProperty("display","none","important");i.onerror=function(){i.style.setProperty("display","none","important");};});}
+          if(window.speechSynthesis)speechSynthesis.getVoices();
+          setInterval(function(){panel();broken();},700);panel();broken();})();</script>
+          HTML
+          python3 - <<'PY'
+          import pathlib
+          add=pathlib.Path('/tmp/ok363.html').read_text()
+          for p in pathlib.Path('app').rglob('*'):
+              if p.suffix.lower() not in ('.html','.js','.json') or not p.is_file(): continue
+              t=p.read_text(encoding='utf-8',errors='ignore'); o=t
+              if p.name=='index.html' and 'id="ok363-js"' not in t: t=t.replace('</body>',add+'</body>',1)
+              t=t.replace('?v=362','?v=363').replace('v362','v363')
+              if p.name in ('version.json','sw.js'): t=t.replace('362','363')
+              if t!=o: p.write_text(t,encoding='utf-8'); print('patched',p)
+          PY
+          grep -q 'ok363-js' app/index.html
+          rm -rf .github/workflows/subir-v363.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A app .github
+          git commit -m 'Publish OKAPIZO app v363' || echo 'Sin cambios'
+          git push
