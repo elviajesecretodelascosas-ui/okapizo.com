@@ -1,0 +1,33 @@
+name: Subir v350
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Descargar y descomprimir v350 en app/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v350-upload --pattern 'okapizo-v350-upload.zip' --dir /tmp
+          rm -rf app
+          mkdir -p app
+          unzip -q /tmp/okapizo-v350-upload.zip -d app
+          ls -la app | head -50
+          test -f app/index.html
+      - name: Commit a main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm -f .github/workflows/subir-v350.yml
+          git add -A
+          git commit -m 'OKAPIZO app v350 en app/'
+          git push origin main
