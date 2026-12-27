@@ -19977,5 +19977,103 @@ img{max-width:100%}
  document.addEventListener('DOMContentLoaded',clean);clean();
 })();
 </script>
+<style id="okRole306Css">
+#okRole306{position:fixed;inset:0;z-index:99990;background:#fdf6e0;color:#12315e;font-family:Inter,system-ui,sans-serif;overflow:auto;padding:22px 18px 34px;box-sizing:border-box}
+#okRole306 *{box-sizing:border-box}#okRole306 .wrap{max-width:460px;margin:0 auto;text-align:center}
+#okRole306 .emb{width:104px;height:104px;object-fit:cover;border-radius:26px;background:#0b2a5b}
+#okRole306 .word{width:190px;max-width:62vw;height:auto;display:block;margin:8px auto 4px}
+#okRole306 h1{font-size:34px;line-height:1.08;margin:16px 0 8px}#okRole306 h2{font-size:28px;margin:14px 0 8px}
+#okRole306 p{font-size:17px;line-height:1.45;color:#425b7d;margin:8px 0 18px}
+#okRole306 .btn{display:block;width:100%;border:0;border-radius:999px;padding:17px 20px;margin:12px 0;background:#0b2a5b;color:#fff;font:700 18px Inter,system-ui;cursor:pointer}
+#okRole306 .btn.light{background:#fff;color:#0b2a5b;border:2px solid #d8c690}
+#okRole306 .choice{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:2px solid #eee0b8;border-radius:26px;padding:18px;margin:12px 0;font:700 22px Inter,system-ui;color:#12315e;cursor:pointer}
+#okRole306 .choice span{font-size:38px}#okRole306 .choice small{display:block;font-size:15px;font-weight:500;color:#5b6f8c;margin-top:3px}
+#okRole306 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+#okRole306 .card{background:#fff;border:2px solid #eee0b8;border-radius:28px;padding:24px 10px;font:700 21px Inter,system-ui;color:#12315e;cursor:pointer;min-height:150px}
+#okRole306 .card span{display:block;font-size:52px;margin-bottom:10px}
+#okRole306 .row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid #eee0b8;border-radius:24px;padding:17px;margin:11px 0;font:700 19px Inter,system-ui;color:#12315e;cursor:pointer}
+#okRole306 .row span{font-size:30px}#okRole306 .row small{display:block;font-weight:500;color:#5b6f8c;font-size:14px;margin-top:2px}
+#okRole306 label{display:block;text-align:left;font-weight:700;margin:16px 0 7px}
+#okRole306 input,#okRole306 select{width:100%;padding:15px;border:2px solid #e4d5a8;border-radius:16px;font:16px Inter,system-ui;background:#fff;color:#12315e}
+#okRole306 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#okRole306 .seg button{padding:14px;border-radius:999px;border:2px solid #d8c690;background:#fff;font:700 16px Inter;color:#12315e}
+#okRole306 .seg button.on{background:#0b2a5b;color:#fff}
+#okRole306 .fav{padding:18px 6px;min-height:118px}#okRole306 .fav.on{border-color:#0b2a5b;background:#eef4ff}
+#okRole306 .check{display:flex;gap:12px;text-align:left;background:#fff;border:2px solid #eee0b8;border-radius:22px;padding:16px;margin:11px 0;font-size:16px;line-height:1.4}
+#okRole306 .check input{width:24px;height:24px;flex:none}
+#okRole306 .sos{background:#b42318!important}#okRole306 .lock{margin-top:18px;background:none;border:0;font-size:26px;cursor:pointer;color:#5b6f8c}
+#okRole306 .back{float:left;background:#fff;border:2px solid #eee0b8;border-radius:50%;width:46px;height:46px;font-size:22px;color:#12315e;cursor:pointer}
+#okRoleSpaceBtn{position:fixed;right:14px;bottom:86px;z-index:99980;border:2px solid #d8c690;background:#fff;color:#0b2a5b;border-radius:999px;padding:10px 14px;font:700 14px Inter,system-ui;box-shadow:0 8px 24px rgba(11,42,91,.18);cursor:pointer}
+</style>
+<script id="okRole306Js">
+(function(){
+var KEY='ok_role_space_v306';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+var state=load()||{role:'',name:'',age:'',voice:'mujer',favs:['Agua','Baño','Mamá','Papá','Ayuda','No'],consent:false};
+var root;
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function head(back){return '<div class="wrap">'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
+function show(html){if(!root){root=document.createElement('div');root.id='okRole306';document.body.appendChild(root)}root.style.display='block';root.innerHTML=html;root.scrollTop=0;bind()}
+function hide(){if(root)root.style.display='none';spaceBtn()}
+function spaceBtn(){if(document.getElementById('okRoleSpaceBtn'))return;var b=document.createElement('button');b.id='okRoleSpaceBtn';b.textContent='⌂ Mi espacio';b.onclick=function(){home()};document.body.appendChild(b)}
+function goPage(p){hide();try{if(typeof go==='function'){go(p);return}}catch(e){}location.hash='#'+p}
+function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang='es-ES';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function welcome(){show(head(false)+'<p><b>Cada corazón tiene su voz.</b><br>OKAPIZO te ayuda a escucharla.</p><h1>Bienvenido a tu espacio</h1><p>Primero dinos quién va a usar la app. Cada persona tendrá su lugar, sin todo mezclado.</p><button class="btn" data-act="choose">Empezar</button>'+(state.role?'<button class="btn light" data-act="home">Ya tengo mi espacio</button>':'')+'</div>')}
+function choose(){show(head(true)+'<h2>¿Quién va a usar OKAPIZO?</h2><p>Elige una opción. Podrás cambiarla desde Mi espacio.</p>'
++'<button class="choice" data-role="nino"><span>🧒</span><div>Niño<small>Botones enormes, sin bulla visual</small></div></button>'
++'<button class="choice" data-role="joven"><span>🎧</span><div>Adolescente<small>Moderno, atractivo y a tu ritmo</small></div></button>'
++'<button class="choice" data-role="adulto"><span>🌿</span><div>Adulto<small>Elegante, claro y sin infantilizar</small></div></button>'
++'<button class="choice" data-role="padres"><span>👨‍👩‍👧</span><div>Padres<small>Consentimiento, perfil y control con PIN</small></div></button></div>')}
+function consent(){show(head(true)+'<h2>Consentimiento claro</h2><p>Tu confianza, nuestro compromiso.</p>'
++'<label class="check"><input type="checkbox" id="c1"><span><b>Soy padre, madre o cuidador</b><br>Confirmo que soy mayor de edad.</span></label>'
++'<label class="check"><input type="checkbox" id="c2"><span><b>Acepto la privacidad</b><br>Tratamos los datos con cuidado.</span></label>'
++'<label class="check"><input type="checkbox" id="c3"><span><b>OKAPIZO acompaña</b><br>No sustituye profesionales ni es un diagnóstico.</span></label>'
++'<p>Puedes cambiar o retirar tu consentimiento cuando quieras.</p><button class="btn" data-act="consentOk">Aceptar y continuar</button></div>')}
+function profile(){var title=state.role==='padres'?'Crear perfil del niño':'Perfil de uso';show(head(true)+'<h2>'+title+'</h2><p>Para personalizar su experiencia.</p>'
++'<label>Nombre</label><input id="rName" value="'+esc(state.name)+'" placeholder="Nombre" autocomplete="off">'
++'<label>Edad</label><input id="rAge" value="'+esc(state.age)+'" placeholder="Edad" inputmode="numeric">'
++'<label>Voz</label><div class="seg"><button data-voice="mujer" class="'+(state.voice!=='hombre'?'on':'')+'">Mujer</button><button data-voice="hombre" class="'+(state.voice==='hombre'?'on':'')+'">Hombre</button></div>'
++(state.role==='padres'||state.role==='nino'?'<label>PIN de padres</label><input id="rPin" type="password" inputmode="numeric" maxlength="4" placeholder="4 números">':'')
++'<button class="btn" data-act="profileOk">Guardar</button></div>')}
+function favorites(){var items=[['💧','Agua'],['🛁','Baño'],['👩','Mamá'],['👨','Papá'],['✋','Ayuda'],['✕','No'],['🍽️','Comer'],['🤗','Abrazo']];
+show(head(true)+'<h2>Elige tus favoritos</h2><p>Podrás cambiarlos cuando quieras.</p><div class="grid">'+items.map(function(x){return '<button class="card fav '+(state.favs.indexOf(x[1])>=0?'on':'')+'" data-fav="'+x[1]+'"><span>'+x[0]+'</span>'+x[1]+'</button>'}).join('')+'</div><button class="btn" data-act="home">Listo</button></div>')}
+function childVoice(){var icons={'Agua':'💧','Baño':'🛁','Mamá':'👩','Papá':'👨','Ayuda':'✋','No':'✕','Comer':'🍽️','Abrazo':'🤗'};
+show(head(true)+'<h2>Mi voz</h2><p>Toca una imagen y OKAPIZO lo dice.</p><div class="grid">'+state.favs.map(function(f){return '<button class="card fav" data-say="'+esc(f)+'"><span>'+(icons[f]||'💛')+'</span>'+esc(f)+'</button>'}).join('')+'</div><button class="btn light" data-page="hablar">Ver todo Mi voz</button></div>')}
+function row(icon,title,sub,page){return '<button class="row" data-page="'+page+'"><span>'+icon+'</span><div>'+title+'<small>'+sub+'</small></div></button>'}
+function home(){save(state);var name=state.name?(', '+esc(state.name)):'';
+if(state.role==='nino'){show(head(false)+'<h1>Hola'+name+'</h1><div class="grid">'
++'<button class="card" data-act="childVoice"><span>💬</span>Mi voz</button>'
++'<button class="card" data-page="calma"><span>🌙</span>Calma</button>'
++'<button class="card" data-page="rutinas"><span>☀️</span>Mi día</button>'
++'<button class="card" data-page="aprender"><span>🎵</span>Jugar</button></div>'
++'<button class="lock" data-act="parentsLock" aria-label="Padres">🔒</button><p>Padres</p></div>');return}
+if(state.role==='joven'){show(head(false)+'<h1>Hola'+name+'</h1><p>¿Qué necesitas hoy?</p>'
++row('💬','Mi voz','Expresa lo que sientes','hablar')+row('🌙','Calma','Respira y siéntete bien','calma')+row('☀️','Mi día','Organiza tu momento','rutinas')+row('📖','Aprender','Explora a tu ritmo','aprender')+row('👥','Conecta','Comunica con confianza','inicio')
++'<button class="btn sos" data-page="sos">SOS · Ayuda rápida</button><button class="btn light" data-act="choose">Cambiar espacio</button></div>');return}
+if(state.role==='adulto'){show(head(false)+'<h1>Hola'+name+'</h1><p>Tu espacio, a tu ritmo.</p>'
++row('💬','Mi voz','Comunica tus necesidades','hablar')+row('🌙','Calma','Encuentra tu equilibrio','calma')+row('🗓️','Rutinas','Tu día, más simple','rutinas')+row('📖','Colección','Tus recursos favoritos','aprender')+row('👥','Conecta','Compartir y entender','inicio')
++'<button class="btn sos" data-page="sos">SOS · Ayuda inmediata</button><button class="btn light" data-act="choose">Cambiar espacio</button></div>');return}
+if(state.role==='padres'){show(head(false)+'<h1>Padres</h1><p>Un espacio para acompañar.</p>'
++row('👨‍👩‍👧','Mi familia','Perfiles y vínculos','padres')+row('🗓️','Rutinas','Horarios y hábitos','rutinas')+row('🖐️','Perfil sensorial','Preferencias y apoyos','padres')+row('📖','Colección','Recursos personalizados','aprender')+row('👥','Conecta','Acompañar mejor','inicio')+row('⚙️','Ajustes','Configuración de la app','padres')
++'<button class="btn" data-act="choose">Cambiar espacio</button></div>');return}
+welcome()}
+function bind(){
+root.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){var a=b.dataset.act;
+if(a==='choose')choose();else if(a==='home')home();else if(a==='back')welcome();else if(a==='childVoice')childVoice();
+else if(a==='consentOk'){if(!document.getElementById('c1').checked||!document.getElementById('c2').checked||!document.getElementById('c3').checked){alert('Marca las tres casillas para continuar.');return}state.consent=true;save(state);profile()}
+else if(a==='profileOk'){state.name=document.getElementById('rName').value.trim();state.age=document.getElementById('rAge').value.trim();var pin=document.getElementById('rPin');if(pin&&pin.value)state.pin=pin.value;save(state);if(state.role==='nino'||state.role==='padres')favorites();else home()}
+else if(a==='parentsLock'){if(state.pin){var p=prompt('PIN de padres');if(p!==state.pin){alert('PIN incorrecto');return}}state.role='padres';save(state);home()}
+}});
+root.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){state.role=b.dataset.role;save(state);if(state.role==='padres')consent();else profile()}});
+root.querySelectorAll('[data-page]').forEach(function(b){b.onclick=function(){goPage(b.dataset.page)}});
+root.querySelectorAll('[data-voice]').forEach(function(b){b.onclick=function(){state.voice=b.dataset.voice;save(state);profile()}});
+root.querySelectorAll('[data-fav]').forEach(function(b){b.onclick=function(){var f=b.dataset.fav,i=state.favs.indexOf(f);if(i>=0)state.favs.splice(i,1);else state.favs.push(f);save(state);favorites()}});
+root.querySelectorAll('[data-say]').forEach(function(b){b.onclick=function(){speak(b.dataset.say==='No'?'No':('Quiero '+b.dataset.say.toLowerCase()))}});
+}
+function start(){if(state.role)home();else welcome()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,350)});else setTimeout(start,350);
+})();
+</script>
+
 </body>
 </html>
