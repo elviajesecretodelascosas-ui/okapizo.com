@@ -1,0 +1,26 @@
+name: Subir v348
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Descargar y descomprimir v348
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v348-upload --pattern 'okapizo-v348-upload.zip' --dir /tmp
+          rm -rf app
+          mkdir -p app
+          unzip -q /tmp/okapizo-v348-upload.zip -d app
+          ls app | head -30
+          rm -f .github/workflows/subir-v348.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'OKAPIZO app v348'
+          git push origin main
