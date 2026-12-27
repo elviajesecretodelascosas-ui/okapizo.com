@@ -4,10 +4,10 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v326';
+const CACHE = 'okapizo-app-v327';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=326', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
+  './', './index.html', './manifest.webmanifest?v=327', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
   './okapizo-emblem-v304.webp', './okapizo-logo-v304.webp', './okapizo-wordmark-v304.webp', './supabase.js?v=297',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
