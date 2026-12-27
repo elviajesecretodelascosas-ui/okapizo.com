@@ -1,0 +1,26 @@
+name: Inspeccionar correcciones v382
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-v382.yml'
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Listar y mostrar contenido del ZIP
+        run: |
+          unzip -l correcciones-v382-para-chus.zip
+          mkdir -p /tmp/c382
+          unzip -o correcciones-v382-para-chus.zip -d /tmp/c382
+          find /tmp/c382 -type f -print
+          for f in $(find /tmp/c382 -type f | sort); do echo "===== $f ====="; head -c 30000 "$f"; echo; done
+      - name: Retirar workflow de inspección
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/workflows/inspect-v382.yml
+          git commit -m 'Retirar inspección correcciones v382'
+          git push
