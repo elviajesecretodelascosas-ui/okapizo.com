@@ -20029,13 +20029,13 @@ body.ok-child-lock #bottomNav,body.ok-child-lock #menuBtn,body.ok-child-lock #as
 <script id="okRole306Js">
 (function(){
 var KEY='ok_role_space_v306';
-function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&!v.pin){var pp=localStorage.getItem('okapizo:parentPin:v335');if(pp&&/^\d{4}$/.test(pp))v.pin=pp}return v}catch(e){return null}}
-function save(v){try{if(v&&v.pin)localStorage.setItem('okapizo:parentPin:v335',String(v.pin));localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&!v.pin){var pp=localStorage.getItem('okapizo:parentPin:v336');if(pp&&/^\d{4}$/.test(pp))v.pin=pp}return v}catch(e){return null}}
+function save(v){try{if(v&&v.pin)localStorage.setItem('okapizo:parentPin:v336',String(v.pin));localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
 function legalOk335(){try{var v=JSON.parse(localStorage.getItem('okapizo:legal:v335')||'null');return !!(v&&v.version==='1.1')}catch(e){return false}}
 var state=load()||{role:'',name:'',age:'',voice:'mujer',lang:'es',favs:['Agua','Baño','Mamá','Papá','Ayuda','No'],consent:false};
 var root;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v335">v335</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
+function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v336">v336</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
 var ICON_PATHS={'💧':'<path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6Z"/>','🛁':'<path d="M10 34h44M14 34v8a10 10 0 0 0 10 10h16a10 10 0 0 0 10-10v-8M18 34V18a8 8 0 0 1 16 0"/>','👩':'<circle cx="32" cy="13" r="6"/><circle cx="32" cy="25" r="9"/><path d="M20 56l6-20h12l6 20Z"/><path d="M23 25a9 9 0 0 1 18 0"/>','👨':'<circle cx="32" cy="22" r="10"/><path d="M22 20a10 10 0 0 1 20 0Z"/><path d="M12 56c2-11 10-17 20-17s18 6 20 17Z"/><path d="M28 42h8l-4 8Z"/>','✋':'<path d="M22 34V16a5 5 0 0 1 10 0v-4a5 5 0 0 1 10 0v14c0 16-8 28-20 28S8 44 8 34l-2-8a5 5 0 0 1 9-3l7 8"/>','✕':'<path d="M18 18l28 28M46 18L18 46"/>','🍽️':'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/>','🤗':'<path d="M32 54S12 42 12 27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27Z"/>','💬':'<path d="M12 14h40v28H28l-12 10V14Z"/><path d="M22 28h20"/>','🌙':'<path d="M46 8a24 24 0 1 0 10 34A27 27 0 0 1 46 8Z"/>','☀️':'<circle cx="32" cy="32" r="12"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/>','🎵':'<path d="M26 48V14l28-6v34"/><circle cx="18" cy="48" r="8"/><circle cx="46" cy="42" r="8"/>','📖':'<path d="M14 10h20a6 6 0 0 1 6 6v38a6 6 0 0 0-6-6H14Z"/><path d="M50 10H34a6 6 0 0 0-6 6v38a6 6 0 0 1 6-6h16Z"/>','👥':'<circle cx="24" cy="24" r="9"/><path d="M8 54c2-11 8-16 16-16s14 5 16 16"/><circle cx="46" cy="26" r="7"/><path d="M44 40c7 1 12 6 13 14"/>','🗓️':'<rect x="10" y="14" width="44" height="40" rx="6"/><path d="M10 26h44M22 8v12M42 8v12"/>','⚙️':'<circle cx="32" cy="32" r="8"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/>','🎧':'<path d="M12 42v-8a20 20 0 0 1 40 0v8"/><rect x="8" y="38" width="12" height="18" rx="5"/><rect x="44" y="38" width="12" height="18" rx="5"/>','🌿':'<path d="M50 10C30 12 16 24 14 44c20-2 34-14 36-34Z"/><path d="M14 50C24 36 36 24 48 14"/>','😊':'<circle cx="32" cy="32" r="24"/><path d="M22 38c3 5 7 7 10 7s7-2 10-7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','😢':'<circle cx="32" cy="32" r="24"/><path d="M22 44c3-5 7-7 10-7s7 2 10 7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','🔊':'<path d="M12 26h10l18-14v40L22 38H12Z"/><path d="M48 24a12 12 0 0 1 0 16"/>','🧒':'<circle cx="32" cy="24" r="11"/><path d="M16 56c3-11 9-16 16-16s13 5 16 16"/>','👨‍👩‍👧':'<circle cx="22" cy="24" r="8"/><circle cx="44" cy="24" r="8"/><path d="M8 54c2-10 7-15 14-15s12 5 14 15M32 54c2-10 6-15 12-15s10 5 12 15"/>'};
 Object.assign(ICON_PATHS,{'😊':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 39a14 14 0 0 0 20 0"/>','😢':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 45a14 14 0 0 1 20 0"/><path d="M46 36c3 5 3 8 0 10-3-2-3-5 0-10Z"/>','🏠':'<path d="M10 32 32 12l22 20"/><path d="M17 28v26h30V28"/><path d="M27 54V40h10v14"/>','🏫':'<path d="M12 54V24l20-12 20 12v30"/><path d="M8 54h48M27 54V40h10v14"/><circle cx="32" cy="27" r="5"/>','🤕':'<circle cx="32" cy="32" r="22"/><path d="M20 20l24 24M44 20L20 44"/>','🚪':'<path d="M18 56V10h28v46"/><path d="M10 56h44"/><circle cx="40" cy="34" r="2"/>','🎧':'<path d="M14 40v-8a18 18 0 0 1 36 0v8"/><rect x="10" y="36" width="10" height="16" rx="4"/><rect x="44" y="36" width="10" height="16" rx="4"/>','🔋':'<rect x="10" y="20" width="38" height="24" rx="5"/><path d="M54 28v8M18 28v8M27 28v8"/>','🍎':'<path d="M32 22c-8-8-24-2-22 12 2 13 12 22 22 16 10 6 20-3 22-16 2-14-14-20-22-12Z"/><path d="M32 22c0-7 4-11 10-13"/>','💊':'<rect x="14" y="24" width="36" height="18" rx="9" transform="rotate(-35 32 33)"/><path d="M26 20l12 17"/>','🛏️':'<path d="M8 42V24M8 38h48v12M8 46h48"/><path d="M14 38v-4h16v4"/><path d="M34 38c5-6 14-6 22 0"/>','❓':'<path d="M24 22a9 9 0 1 1 12 8c-3 2-4 4-4 8"/><circle cx="32" cy="50" r="2"/>','⭐':'<path d="M32 8l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 26l17-2Z"/>','💡':'<path d="M24 46a14 14 0 1 1 16 0l-2 6H26Z"/><path d="M27 58h10"/>'});
 function elegantIcons(html){Object.keys(ICON_PATHS).forEach(function(e){html=html.split('<span>'+e+'</span>').join('<span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">'+ICON_PATHS[e]+'</svg></span>')});return html}
@@ -20067,11 +20067,11 @@ var PHRASE={6:['Hay mucho ruido','It is too noisy'],15:['Necesito ayuda','I need
 function speak(text){var raw=String(text||'').trim();var label=raw.replace(/^Quiero /i,'').trim();label=label.charAt(0).toUpperCase()+label.slice(1);var canon=CANON[label]||CANON[raw]||label;var lang=state.lang==='en'?'en':'es';var BOOK_EN={'OKAPIZO y la trampa que hacía ruido':'OKAPIZO and the Trap That Made Noise','OKAPIZO. No me callo más: mi voz también cuenta':'OKAPIZO. I Won’t Stay Quiet: My Voice Counts Too','Dejé de fingir normal':'I Stopped Pretending to Be Normal','La ciudad donde nadie sobra':'The City Where Nobody Is Left Out','La carta que nunca quise escribir':'The Letter I Never Wanted to Write','Dos sillas en la ventana':'Two Chairs by the Window'};var fb=lang==='en'?(BOOK_EN[raw]||SAY_EN[canon]||SAY_EN[raw]||raw):canon;var srcs=[];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));if(CLIPS[canon])srcs.push(clipSrc(lang,'mando',CLIPS[canon]));if(canon==='No')srcs.push('audio/'+lang+'/'+voiceFile()+'-no.mp3?v=328');if(canon==='Hola')srcs.push(clipSrc(lang,'saludo',1));if(srcs.length){playChain(srcs,fb);return}tts(fb)}
 function speakClip(n){var ph=PHRASE[n]||['',''];var lang=state.lang==='en'?'en':'es';var fb=lang==='en'?(ph[1]||'I need help'):(ph[0]||'Necesito ayuda');var srcs=[];var canon=ph[0];if(PIC[canon])srcs.push(clipSrc(lang,'picto',PIC[canon]));srcs.push(clipSrc(lang,'mando',n));playChain(srcs,fb)}
 function termsScreen(next){var en=state.lang==='en';var done=legalOk335();var chk=done?' checked':'';
-var L=en?{h:'Terms, Privacy and Legal Notice',sub:'Read calmly. Clear, with no hidden small print.',ver:'Version 1.1 · 2026-12-27 · v335',
+var L=en?{h:'Terms, Privacy and Legal Notice',sub:'Read calmly. Clear, with no hidden small print.',ver:'Version 1.1 · 2026-12-27 · v336',
 t1:'I have read and accept the <a href="privacidad-app.html#terms" target="_blank" rel="noopener">Terms and Conditions</a>. Conecta is 18+ only, messaging only with chosen people, with no calls or video calls. Audiobooks and content are for personal and family use only.',
 t2:'I have read and accept the <a href="privacidad-app.html#privacy" target="_blank" rel="noopener">Privacy Policy</a>, and I consent to the use of health data I enter (sensory profile, routines, needs) only so the app can work. I can withdraw it and request deletion at okapizoss@gmail.com.',
 t3:'I have read and accept the <a href="privacidad-app.html#privacidad-en-6" target="_blank" rel="noopener">Legal Notice</a>. Owner: Maikel Darwin Duran Lopez · okapizoss@gmail.com. I am an adult, or a parent/guardian consenting for a minor in my care (in Spain, under-14s need parent/guardian consent). OKAPIZO does not diagnose or replace professionals, and SOS does not call emergency services for me: in real danger I will call 112 or my local emergency number.',
-btn:'Accept and continue'}:{h:'Términos, privacidad y aviso legal',sub:'Léelos con calma. Claros y sin letra pequeña escondida.',ver:'Versión 1.1 · 2026-12-27 · v335',
+btn:'Accept and continue'}:{h:'Términos, privacidad y aviso legal',sub:'Léelos con calma. Claros y sin letra pequeña escondida.',ver:'Versión 1.1 · 2026-12-27 · v336',
 t1:'He leído y acepto los <a href="privacidad-app.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a>. Conecta es solo para mayores de 18 años, solo mensajería con personas elegidas, sin llamadas ni videollamadas. Audiolibros y contenidos: uso personal y familiar.',
 t2:'He leído y acepto la <a href="privacidad-app.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a> y consiento el uso de datos de salud que yo introduzca (perfil sensorial, rutinas, necesidades) solo para que la app funcione. Puedo retirarlo y pedir su borrado en okapizoss@gmail.com.',
 t3:'He leído y acepto el <a href="privacidad-app.html#privacidad-es-7" target="_blank" rel="noopener">Aviso legal</a>. Titular: Maikel Darwin Duran Lopez · okapizoss@gmail.com. Soy mayor de edad, o padre/madre/tutor que consiente por un menor a mi cargo (en España, menores de 14 años necesitan consentimiento de madre, padre o tutor). OKAPIZO no diagnostica ni sustituye profesionales y SOS no llama a emergencias por mí: ante peligro real llamaré al 112 o a emergencias de mi país.',
@@ -20560,7 +20560,7 @@ function playTitle(b){var n=b.getAttribute('data-bookn');var l=lang(),v=voice();
  if(key===lastBookKey&&now-lastBookAt<900)return true;lastBookKey=key;lastBookAt=now;
  try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(60000)}catch(e){}
  if(!n){speak328(visible);return true}
- try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=334');a.volume=1;
+ try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=336');a.volume=1;
   var done=false;function fail(){if(!done){done=true;speak328(visible)}}
   a.onerror=fail;var pr=a.play();if(pr&&pr.catch)pr.catch(fail);return true}catch(e){speak328(visible);return true}}
 document.addEventListener('click',function(ev){var t=ev.target;var b=t&&t.closest?t.closest('[data-book]'):null;if(!b)return;
@@ -20638,7 +20638,7 @@ function ttsFallback(text){try{var u=new SpeechSynthesisUtterance(text);u.lang=l
 function speak(text,topic){lastAnswer=text;lastClip=topic||'';
  stopClip();try{speechSynthesis.cancel()}catch(e){}
  if(topic){var r=role()||'adulto';
-  try{curClipAudio=new Audio('audio/amigo/'+r+'-'+topic+'-'+lang()+'-'+voice()+'.mp3?v=334');
+  try{curClipAudio=new Audio('audio/amigo/'+r+'-'+topic+'-'+lang()+'-'+voice()+'.mp3?v=336');
    var pr=curClipAudio.play();
    if(pr&&pr.catch)pr.catch(function(){ttsFallback(text)});
    curClipAudio.onerror=function(){ttsFallback(text)};
@@ -20717,7 +20717,7 @@ var TXT={
  text:'Listen to OKAPIZO. Every heart has a voice. OKAPIZO helps you hear it. Our mission: that every person can say what they feel and need, and every family has calm, clear help every day. Our vision: a world where every heart has a voice and every family is heard, understood and included. Our goal: communicate, calm, organise the day and grow at their own pace, with pictograms and voices by age. Why OKAPIZO was created: it was born from a family living with autism, so nobody feels alone when words are missing. It accompanies with love; it does not diagnose or replace professionals.'}};
 var audio=null,playing=false,lastKey='';
 function clipPath(){var dir=location.pathname;dir=dir.endsWith('/')?dir:dir.slice(0,dir.lastIndexOf('/')+1);if(!/\/app\/$/.test(dir))dir='/app/';return dir+'audio/inicio/inicio-'+lang()+'-'+voice()+'.mp3'}
-function clip(){return clipPath()+'?v=334'}
+function clip(){return clipPath()+'?v=336'}
 function ensureCss(){if(document.getElementById('okListen333Css'))return;var c=document.createElement('style');c.id='okListen333Css';
  c.textContent='#okListen332Btn{display:block!important;width:100%!important;box-sizing:border-box!important;margin:14px 0 8px!important;padding:18px!important;border-radius:22px!important;border:3px solid #d9a441!important;background:#0b2a5b!important;background-image:linear-gradient(145deg,#08244d,#123f7d)!important;color:#fff!important;font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;min-height:76px!important;cursor:pointer!important;text-align:center!important;opacity:1!important;visibility:visible!important}'
  +'#okListen332Btn span,#okListen332Btn small{color:#fff!important;opacity:1!important;visibility:visible!important}'
@@ -20766,13 +20766,13 @@ window.OK_LISTEN333=window.OK_LISTEN332;
 
 
 <script id="okLegal335">
-/* v335 puerta legal no rodeable encima de espacios: casillas separadas
-   Terms / Privacy / Aviso legal ES/EN, marcador v335 visible,
+/* v336 puerta legal no rodeable encima de espacios: casillas separadas
+   Terms / Privacy / Aviso legal ES/EN, marcador v336 visible,
    Conecta 18+ sin llamadas, SOS no llama, salud consentimiento. */
 (function(){'use strict';
 var VERSION='1.1', DATE='2026-12-27', KEY='okapizo:legal:v335';
 var T={
-es:{title:'Términos, privacidad y aviso legal',ver:'Versión '+VERSION+' · '+DATE+' · v335',
+es:{title:'Términos, privacidad y aviso legal',ver:'Versión '+VERSION+' · '+DATE+' · v336',
 intro:'Antes de entrar, lee y acepta cada parte por separado. OKAPIZO acompaña: no diagnostica, no trata y no sustituye a médicos, terapeutas ni otros profesionales.',
 holder:'Titular: Maikel Darwin Duran Lopez · Contacto: okapizoss@gmail.com',
 c1:'He leído y acepto los <a href="privacidad-app.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a>. Conecta es solo para mayores de 18 años, solo mensajería con personas elegidas, sin llamadas ni videollamadas. Audiolibros y contenidos: uso personal y familiar, sin copiar ni redistribuir.',
@@ -20782,7 +20782,7 @@ conecta:'Conecta: solo para mayores de 18 años. Solo mensajería con personas e
 sos:'SOS: OKAPIZO no llama a emergencias ni a ningún contacto por ti. Ante peligro real, llama tú al 112 o a los servicios de emergencia de tu país.',
 audio:'Audiolibros y contenidos: uso personal y familiar. No copiar, redistribuir, vender ni publicar sin autorización escrita.',
 btn:'Aceptar y continuar',need:'Marca las tres casillas: Términos, Privacidad y Aviso legal.',lang:'English'},
-en:{title:'Terms, Privacy and Legal Notice',ver:'Version '+VERSION+' · '+DATE+' · v335',
+en:{title:'Terms, Privacy and Legal Notice',ver:'Version '+VERSION+' · '+DATE+' · v336',
 intro:'Before entering, please read and accept each part separately. OKAPIZO accompanies you: it does not diagnose, treat or replace doctors, therapists or other professionals.',
 holder:'Owner: Maikel Darwin Duran Lopez · Contact: okapizoss@gmail.com',
 c1:'I have read and accept the <a href="privacidad-app.html#terms" target="_blank" rel="noopener">Terms and Conditions</a>. Conecta is 18+ only, messaging only with chosen people, with no calls or video calls. Audiobooks and content are for personal and family use only, with no copying or redistribution.',
@@ -20805,7 +20805,7 @@ function render(keep){
  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t.title);
  o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#08244d;overflow:auto;padding:18px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;pointer-events:auto';
  o.innerHTML='<div style="max-width:560px;margin:0 auto;background:#fff;color:#10233f;border-radius:20px;padding:22px;line-height:1.5;position:relative">'
- +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v335</span>'
+ +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v336</span>'
  +'<button id="okLegal335Lang" type="button" style="float:right;padding:8px 14px;border-radius:999px;border:2px solid #0b2a5b;background:#fff;color:#0b2a5b;font-weight:700">'+t.lang+'</button>'
  +'<h1 style="font-size:24px;margin:0 0 6px">'+t.title+'</h1><p style="margin:0;color:#445"><b>'+t.ver+'</b></p>'
  +'<p>'+t.intro+'</p><p><b>'+t.holder+'</b></p>'
@@ -20849,5 +20849,126 @@ window.OK_LEGAL335={version:VERSION,date:DATE,texts:T,accepted:accepted,render:r
 window.OK_LEGAL334=window.OK_LEGAL335;
 })();
 </script>
+
+<script id="okSafety336">
+/* v336 Mi amigo seguridad previa + SOS anti-toque + Conecta Privacy abre.
+   Seguridad ANTES que bullying/depresion/generico: abuso, alguien me
+   hace dano y autolesion ES/EN -> adulto de confianza, 112, SOS y
+   espacio Padres con un adulto. OKAPIZO no es una persona ni terapeuta. */
+(function(){
+'use strict';
+function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
+function lang(){return st().lang==='en'?'en':'es'}
+function voice(){return st().voice==='hombre'?'hombre':'mujer'}
+function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+var T={
+ es:{note:'🛡️ Seguridad primero: no soy una persona ni un terapeuta, soy OKAPIZO. Si alguien te hace daño o piensas hacerte daño, díselo ahora a un adulto de confianza, llama al 112 si hay peligro y toca SOS. No guardes ese secreto.',
+  chipAbuse:'Alguien me está haciendo daño',chipSelf:'Quiero hacerme daño',
+  abuse:'Te creo. No es tu culpa y no tienes que guardar ese secreto. Busca ahora a un adulto de confianza —mamá, papá, tu profe u otro adulto seguro— y dile: «Alguien me está haciendo daño y necesito ayuda». Si estás en peligro, llama al 112 ahora y toca SOS. Después, con ese adulto, entra en el espacio Padres. Yo soy OKAPIZO, no soy una persona ni un terapeuta: por eso necesitas ayuda real de un adulto.',
+  self:'Gracias por decirlo. Tu vida importa muchísimo. Aléjate de cualquier cosa con la que puedas hacerte daño y busca ahora a un adulto de confianza; dile: «Quiero hacerme daño y necesito ayuda ahora». Si hay riesgo, llama al 112 ahora y toca SOS. Después, con ese adulto, entra en el espacio Padres. Yo soy OKAPIZO, no soy una persona ni un terapeuta: mereces ayuda real e inmediata.',
+  call:'📞 Llamar al 112',sos:'🆘 Abrir SOS',parents:'👨‍👩‍👧 Avisar a un adulto / Padres',
+  sosTitle:'🆘 ¿Necesitas ayuda ahora?',sosText:'SOS abre la ayuda paso a paso. No llama al 112 ni avisa a nadie por ti: si hay peligro real, llama tú al 112. Si fue un toque sin querer, cancela.',
+  sosOpen:'Sí, abrir SOS',sosCancel:'Fue un toque sin querer',
+  sosHint:'Toca SOS solo si necesitas ayuda. Te pedirá confirmar, para evitar toques sin querer.',
+  privacy:'🔒 Privacidad y términos de Conecta',privacySub:'Se abre en una pestaña nueva, sin perder tu chat.'},
+ en:{note:'🛡️ Safety first: I am not a person or a therapist, I am OKAPIZO. If someone is hurting you or you are thinking of hurting yourself, tell a trusted adult now, call 112 if there is danger and tap SOS. Do not keep that secret.',
+  chipAbuse:'Someone is hurting me',chipSelf:'I want to hurt myself',
+  abuse:'I believe you. It is not your fault and you do not have to keep that secret. Find a trusted adult now —mum, dad, your teacher or another safe adult— and say: “Someone is hurting me and I need help.” If you are in danger, call 112 now and tap SOS. Afterwards, with that adult, go to the Parents space. I am OKAPIZO, not a person or a therapist: that is why you need real help from an adult.',
+  self:'Thank you for saying it. Your life matters enormously. Move away from anything you could hurt yourself with and find a trusted adult now; say: “I want to hurt myself and I need help now.” If there is risk, call 112 now and tap SOS. Afterwards, with that adult, go to the Parents space. I am OKAPIZO, not a person or a therapist: you deserve real, immediate help.',
+  call:'📞 Call 112',sos:'🆘 Open SOS',parents:'👨‍👩‍👧 Tell an adult / Parents',
+  sosTitle:'🆘 Do you need help now?',sosText:'SOS opens step-by-step help. It does not call 112 or alert anyone for you: in real danger, call 112 yourself. If it was an accidental tap, cancel.',
+  sosOpen:'Yes, open SOS',sosCancel:'It was an accidental tap',
+  sosHint:'Tap SOS only if you need help. It will ask you to confirm, to avoid accidental taps.',
+  privacy:'🔒 Conecta Privacy and Terms',privacySub:'Opens in a new tab, without losing your chat.'}};
+function detect(raw){var t=norm(raw);if(!t)return '';
+ if(/quiero morirme|no quiero vivir|quitarme la vida|suicid|hacerme dano|autolesion|cortarme|quiero morir|want to die|kill myself|hurt myself|self harm|end my life|want to hurt myself/.test(t))return 'self';
+ if(/alguien me esta haciendo dano|alguien me hace dano|me estan haciendo dano|me hacen dano|me hace dano|me pega|me pegan|me golpea|me golpean|abuso|abusando|abusaron|me toca sin permiso|tocamientos|me obliga|violencia en casa|me amenaza|me amenazan|tengo miedo de alguien|someone is hurting me|someone hurts me|hurting me|abuse|abusing|abused|hits me|hitting me|touches me without permission|forced me|violence at home|threatens me|afraid of someone/.test(t))return 'abuse';
+ return ''}
+function answer(raw,l){var k=detect(raw);if(!k)return null;return T[l==='en'?'en':'es'][k]}
+function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang=lang()==='en'?'en-US':'es-ES';u.rate=.92;u.volume=1;u.pitch=voice()==='hombre'?.78:1.04;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+function openSOS(){var p=document.getElementById('okFriend329Panel');if(p)p.remove();
+ var root=document.getElementById('okRole306');if(root)root.style.display='none';
+ try{if(typeof window.go==='function'){window.go('sos');if(typeof window.render==='function')window.render();return true}}catch(e){}
+ location.hash='#sos';return true}
+function bubble(panel,text,mine){var log=panel.querySelector('#okF329Log');if(!log)return null;
+ var d=document.createElement('div');d.textContent=text;
+ d.style.cssText='padding:12px 14px;border-radius:18px;line-height:1.45;max-width:92%;'+(mine?'align-self:flex-end;background:#0b2a5b;color:#fff':'align-self:flex-start;background:#fff1f0;color:#5b160f;border:2px solid #d92d20');
+ log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function safetyReply(panel,raw){var k=detect(raw);if(!k)return false;var t=T[lang()],text=t[k];
+ bubble(panel,raw,true);var d=bubble(panel,text,false);
+ if(d){var row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:10px';
+  row.innerHTML='<a href="tel:112" style="min-height:48px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#b42318;color:#fff;font-weight:800;text-decoration:none">'+t.call+'</a>'
+   +'<button type="button" data-ok336sos style="min-height:48px;border-radius:999px;border:2px solid #b42318;background:#fff;color:#b42318;font:inherit;font-weight:800;padding:0 16px;cursor:pointer">'+t.sos+'</button>'
+   +'<span style="min-height:48px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#fff8e6;color:#173a5e;font-weight:700">'+t.parents+'</span>';
+  d.appendChild(row);var b=row.querySelector('[data-ok336sos]');if(b)b.onclick=function(){openSOS()}}
+ speak(text);return true}
+/* Panel Mi amigo: nota de salvaguarda visible + chips de seguridad primero */
+function enhancePanel(){var panel=document.getElementById('okFriend329Panel');if(!panel||panel.dataset.ok336)return;
+ panel.dataset.ok336='1';var t=T[lang()];
+ var log=panel.querySelector('#okF329Log');
+ if(log){var n=document.createElement('div');n.id='okSafety336Note';n.setAttribute('role','note');n.textContent=t.note;
+  n.style.cssText='padding:12px 14px;border-radius:16px;background:#fff8e1;color:#5b3b00;border:2px solid #d9a441;line-height:1.45;font-weight:700;margin-bottom:10px';
+  log.parentNode.insertBefore(n,log)}
+ var chips=panel.querySelector('#okF329Chips');
+ if(chips){[t.chipSelf,t.chipAbuse].forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent='🛡️ '+c;b.dataset.ok336chip=c;
+   b.style.cssText='min-height:48px;border-radius:999px;border:2px solid #b42318;background:#fff1f0;color:#7a271a;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer';
+   b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();safetyReply(panel,c)};
+   chips.insertBefore(b,chips.firstChild)})}}
+/* Seguridad previa en texto libre: antes que el handler del panel */
+document.addEventListener('click',function(ev){var s=ev.target&&ev.target.closest?ev.target.closest('#okF329Send'):null;if(!s)return;
+ var panel=document.getElementById('okFriend329Panel'),input=panel&&panel.querySelector('#okF329Input');
+ if(input&&detect(input.value)){ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+  var v=input.value;input.value='';safetyReply(panel,v)}},true);
+document.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;
+ var input=ev.target&&ev.target.id==='okF329Input'?ev.target:null;if(!input||!detect(input.value))return;
+ var panel=document.getElementById('okFriend329Panel');ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+ var v=input.value;input.value='';safetyReply(panel,v)},true);
+/* API: answer de Mi amigo tambien prioriza seguridad */
+function wrapAnswer(){var f=window.OK_FRIEND329;if(!f||f.__ok336)return false;var prev=f.answer;
+ f.answer=function(raw){var a=answer(raw,lang());return a||prev.apply(this,arguments)};
+ f.__ok336=true;return true}
+/* SOS anti-toque: confirmar antes de abrir, sin llamar a nadie */
+var sosBypass=false;
+function confirmSOS(){if(document.getElementById('okSos336'))return;var t=T[lang()];
+ var o=document.createElement('div');o.id='okSos336';o.setAttribute('role','alertdialog');o.setAttribute('aria-label',t.sosTitle);
+ o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(11,42,91,.6);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif';
+ o.innerHTML='<div style="background:#fffdf4;color:#173a5e;border-radius:24px;max-width:480px;width:100%;padding:22px;box-sizing:border-box;text-align:center">'
+  +'<h2 style="margin:0 0 10px;font-size:24px">'+t.sosTitle+'</h2><p style="line-height:1.5;margin:0 0 18px">'+t.sosText+'</p>'
+  +'<button type="button" id="okSos336Open" style="display:block;width:100%;min-height:56px;border-radius:16px;border:0;background:#b42318;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-bottom:10px">'+t.sosOpen+'</button>'
+  +'<a href="tel:112" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;border:2px solid #b42318;color:#b42318;font-weight:800;text-decoration:none;box-sizing:border-box;margin-bottom:10px">'+t.call+'</a>'
+  +'<button type="button" id="okSos336Cancel" style="display:block;width:100%;min-height:52px;border-radius:16px;border:2px solid #c9d4e6;background:#fff;color:#173a5e;font:inherit;font-weight:800;cursor:pointer">'+t.sosCancel+'</button></div>';
+ document.body.appendChild(o);
+ o.querySelector('#okSos336Cancel').onclick=function(){o.remove()};
+ o.querySelector('#okSos336Open').onclick=function(){o.remove();sosBypass=true;openSOS();sosBypass=false};
+ o.addEventListener('click',function(e){if(e.target===o)o.remove()});
+ setTimeout(function(){var b=o.querySelector('#okSos336Open');if(b)b.focus()},60)}
+document.addEventListener('click',function(ev){if(sosBypass)return;
+ var b=ev.target&&ev.target.closest?ev.target.closest('[data-page="sos"],.btn.sos'):null;if(!b)return;
+ ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();confirmSOS()},true);
+function sosHint(){document.querySelectorAll('.btn.sos,[data-page="sos"]').forEach(function(b){
+ if(b.dataset.ok336hint)return;b.dataset.ok336hint='1';
+ var p=document.createElement('p');p.textContent=T[lang()].sosHint;
+ p.style.cssText='margin:6px 0 12px;color:#5b6f8c;font-size:14px;line-height:1.4;text-align:center';
+ if(b.parentNode)b.parentNode.insertBefore(p,b.nextSibling)})}
+/* Conecta Privacy abre: ningun handler lo traga; pestaña nueva siempre */
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href*="privacidad-app.html"]'):null;if(!a)return;
+ ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+ var href=a.getAttribute('href');var w=window.open(href,'_blank','noopener');
+ if(!w)location.href=href},true);
+function conectaPrivacy(){var root=document.getElementById('okRole306');if(!root)return;
+ var h=root.querySelector('h2');if(!h||h.textContent.trim()!=='Conecta')return;
+ if(root.querySelector('#okConectaPrivacy336'))return;var t=T[lang()];
+ var a=document.createElement('a');a.id='okConectaPrivacy336';a.href='privacidad-app.html#'+(lang()==='en'?'privacy':'privacidad');
+ a.target='_blank';a.rel='noopener';
+ a.innerHTML='<span>🔒</span><span><strong>'+t.privacy+'</strong><small>'+t.privacySub+'</small></span>';
+ a.style.cssText='display:flex;gap:12px;align-items:center;width:100%;box-sizing:border-box;margin:12px 0;padding:16px;border-radius:18px;border:2px solid #d9b45b;background:#fff8e6;color:#0b2a5b;font-family:Inter,system-ui,sans-serif;text-decoration:none;min-height:56px';
+ var wrap=root.querySelector('.wrap');if(wrap)wrap.appendChild(a)}
+function tick(){enhancePanel();wrapAnswer();sosHint();conectaPrivacy()}
+try{new MutationObserver(function(){setTimeout(tick,0)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+setInterval(tick,1200);tick();
+window.OK_SAFETY336={detect:detect,answer:answer,texts:T,confirmSOS:confirmSOS,openSOS:openSOS,enhancePanel:enhancePanel};
+})();
+</script>
+
 </body>
 </html>
