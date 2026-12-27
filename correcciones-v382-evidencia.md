@@ -3,3 +3,4 @@
 Cookie no da 100% por fallas: se corrigen las 12 una por una, cada una con version estable y comprobacion.
 
 - v383 | falla 01 | Cookie banner actualizacion entrada visibles y clicables | marcador ok-item01 | HTML OK | version en app y sw OK
+- v384 | falla 02 | Un solo idioma activo | marcador ok-item02 | HTML OK | version en app y sw OK
