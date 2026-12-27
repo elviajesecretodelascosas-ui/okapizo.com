@@ -20550,7 +20550,7 @@ function playTitle(b){var n=b.getAttribute('data-bookn');var l=lang(),v=voice();
  if(key===lastBookKey&&now-lastBookAt<900)return true;lastBookKey=key;lastBookAt=now;
  try{if(typeof allowExplicitSpeech==='function')allowExplicitSpeech(60000)}catch(e){}
  if(!n){speak328(visible);return true}
- try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=329');a.volume=1;
+ try{var a=new Audio('audio/titulos/titulo-'+n+'-'+l+'-'+v+'.mp3?v=330');a.volume=1;
   var done=false;function fail(){if(!done){done=true;speak328(visible)}}
   a.onerror=fail;var pr=a.play();if(pr&&pr.catch)pr.catch(fail);return true}catch(e){speak328(visible);return true}}
 document.addEventListener('click',function(ev){var t=ev.target;var b=t&&t.closest?t.closest('[data-book]'):null;if(!b)return;
@@ -20564,8 +20564,9 @@ if(!wrap()){var iv=setInterval(function(){if(wrap())clearInterval(iv)},300);setT
 </script>
 
 
+<style id="okFriend330Css">#okFriend329Panel{position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important}#okFriend329Panel *{pointer-events:auto}</style>
 <script id="okFriend329">
-/* v329 Mi amigo OKAPIZO accesible desde cada espacio por edad.
+/* v330 Mi amigo OKAPIZO accesible desde cada espacio por edad.
    Boton claro en Niños/Jóvenes/Adultos/Padres; abre conversacion
    resolutiva segun edad, en el idioma elegido y con la voz elegida
    audible (mujer/hombre). Motor local, no IA en la nube. */
@@ -20615,7 +20616,7 @@ function answer(raw){var r=role()||'adulto',l=lang(),txt=null;
 function openFriend(){var r=role();if(!r)return false;var l=lang(),t=TXT[l];
  var old=document.getElementById('okFriend329Panel');if(old)old.remove();
  var panel=document.createElement('div');panel.id='okFriend329Panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label',t.btn);
- panel.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(11,42,91,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box';
+ panel.style.cssText='position:fixed;inset:0;z-index:2147483647;pointer-events:auto;visibility:visible;opacity:1;background:rgba(11,42,91,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box';
  panel.innerHTML='<div style="background:#fffdf4;color:#173a5e;border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.3)">'
   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font-size:24px">'+t.btn+'</h2>'
   +'<button type="button" id="okF329Close" aria-label="'+t.close+'" style="min-width:44px;min-height:44px;border-radius:999px;border:1px solid #d9b45b;background:#fff;font-size:20px;cursor:pointer">✕</button></div>'
@@ -20625,7 +20626,7 @@ function openFriend(){var r=role();if(!r)return false;var l=lang(),t=TXT[l];
   +'<div style="display:flex;gap:8px"><input id="okF329Input" type="text" placeholder="'+t.ph+'" autocomplete="off" style="flex:1;min-height:48px;border-radius:14px;border:1px solid #c9d4e6;padding:0 14px;font:inherit;min-width:0">'
   +'<button type="button" id="okF329Send" style="min-height:48px;border-radius:14px;border:0;background:#0b2a5b;color:#fff;padding:0 18px;font:inherit;font-weight:700;cursor:pointer">'+t.send+'</button></div>'
   +'<button type="button" id="okF329Hear" style="margin-top:10px;min-height:44px;border-radius:999px;border:1px solid #d9b45b;background:#fff8e6;color:#173a5e;padding:0 16px;font:inherit;font-weight:700;cursor:pointer">🔊 '+t.hear+'</button></div>';
- document.body.appendChild(panel);
+ var host=document.getElementById('okRole306');(host||document.body).appendChild(panel);
  var log=panel.querySelector('#okF329Log');
  function bubble(text,mine){var d=document.createElement('div');d.textContent=text;
   d.style.cssText='padding:12px 14px;border-radius:18px;line-height:1.45;max-width:92%;'+(mine?'align-self:flex-end;background:#0b2a5b;color:#fff':'align-self:flex-start;background:#eef4ff;color:#173a5e');
@@ -20639,7 +20640,10 @@ function openFriend(){var r=role();if(!r)return false;var l=lang(),t=TXT[l];
  panel.querySelector('#okF329Send').onclick=function(){ask(input.value);input.value='';input.focus()};
  input.addEventListener('keydown',function(e){if(e.key==='Enter'){ask(input.value);input.value=''}});
  panel.querySelector('#okF329Hear').onclick=function(){if(lastAnswer)speak(lastAnswer)};
- panel.querySelector('#okF329Close').onclick=function(){try{speechSynthesis.cancel()}catch(e){}panel.remove()};
+ function closeFriend(){try{speechSynthesis.cancel()}catch(e){}panel.remove();var rt=document.getElementById('okRole306');if(rt)rt.style.display='block';var fb=document.getElementById('okFriend329Btn');if(fb)try{fb.focus()}catch(e){}}
+ panel.querySelector('#okF329Close').onclick=closeFriend;
+ panel.addEventListener('click',function(e){if(e.target===panel)closeFriend()});
+ panel.addEventListener('keydown',function(e){if(e.key==='Escape')closeFriend()});
  bubble(t.greet[r],false);speak(t.greet[r]);
  setTimeout(function(){try{input.focus()}catch(e){}},80);
  return true}
