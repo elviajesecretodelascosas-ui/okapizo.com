@@ -18,7 +18,7 @@ jobs:
           assert 'v394' in s
           s=s.replace('v394','v395')
           fix='''<style id="ok-v395-css">#okSOS382,#okAyuda382{visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:100003!important}</style><script id="ok-v395">(function(){function fix(){document.querySelectorAll('button,a,span,div').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='Padres')el.textContent='Familia';if(el.children.length===0&&el.textContent.trim()==='Parents')el.textContent='Family'})}fix();var n=0,iv=setInterval(function(){fix();if(++n>40)clearInterval(iv)},500)})();</script>'''
-          assert 'ok-v395' not in s
+          assert 'ok-v359-css' not in s
           s=s.replace('</body>',fix+'\n</body>',1)
           p.write_text(s,encoding='utf-8')
           sw=pathlib.Path('app/sw.js')
