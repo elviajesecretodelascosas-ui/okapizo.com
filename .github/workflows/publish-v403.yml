@@ -1,0 +1,33 @@
+name: Publish v403
+on:
+  push:
+    paths: ['.github/workflows/publish-v403.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch v403
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,json
+          app=pathlib.Path('app/index.html');s=app.read_text(encoding='utf-8',errors='ignore')
+          s=s.replace('v402','v403');s=re.sub(r'<!--V403-->.*?<!--/V403-->','',s,flags=re.S)
+          js="""(function(){function go(){document.querySelectorAll('dialog').forEach(function(d){var t=d.textContent||'';if(t.includes('¿Quién va a usar')||t.includes('Bienvenido a OKAPIZO')){try{if(d.open)d.close();}catch(e){}d.removeAttribute('open');}});document.querySelectorAll('[inert]').forEach(function(el){if(!el.closest('#v402space'))el.removeAttribute('inert');});}
+          new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});setInterval(go,400);go();})();"""
+          inj='<!--V403--><script>'+js+'</script><!--/V403-->'
+          idx=s.rfind('</body>');s=s[:idx]+inj+s[idx:] if idx>=0 else s+inj;app.write_text(s,encoding='utf-8')
+          vp=pathlib.Path('app/version.json');v=json.loads(vp.read_text());v.update({'version':'v403','build':403,'cache':'okapizo-v403'});vp.write_text(json.dumps(v,ensure_ascii=False,indent=2))
+          swp=pathlib.Path('app/sw.js');swp.write_text(re.sub(r'okapizo-v\d+','okapizo-v403',swp.read_text()))
+          print('v403 ok')
+          PY
+          rm .github/workflows/publish-v403.yml
+      - name: Commit v403
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'v403 cerrar modal transparente selector visible' || echo 'sin cambios'
+          git push
