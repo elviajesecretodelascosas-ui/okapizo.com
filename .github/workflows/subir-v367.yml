@@ -1,0 +1,27 @@
+name: Subir v367
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auditoria Jovenes Adultos v367
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release download cookie-auditorias --pattern 'auditoria-visual-elite-jovenes-adultos-para-chus.zip' --dir /tmp/aud
+          mkdir -p app/auditorias/jovenes-adultos
+          unzip -o /tmp/aud/auditoria-visual-elite-jovenes-adultos-para-chus.zip -d app/auditorias/jovenes-adultos
+          find app/auditorias/jovenes-adultos -type f | sort
+          sed -i 's/v366/v367/g; s/?v=366/?v=367/g' app/index.html
+          sed -i 's/366/367/g' app/version.json app/sw.js 2>/dev/null || true
+          rm -rf .github/workflows/subir-v367.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A app .github
+          git commit -m 'Publish OKAPIZO app v367 auditoria jovenes adultos' || echo 'Sin cambios'
+          git push
