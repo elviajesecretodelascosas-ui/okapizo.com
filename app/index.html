@@ -3879,7 +3879,7 @@ window.addEventListener('hashchange',onNav,true);
 window.addEventListener('popstate',function(){setTimeout(onNav,0)},true);
 document.addEventListener('DOMContentLoaded',function(){
  lock();
- if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v350');b.textContent='v350';document.body.appendChild(b)}
+ if(!document.getElementById('okVer337')){var b=document.createElement('span');b.id='okVer337';b.setAttribute('aria-label','Version v352');b.textContent='v352';document.body.appendChild(b)}
  /* Envolver go() ya definido: ni legal sin aceptar ni Padres sin PIN. */
  if(typeof window.go==='function'&&!window.go.__v337){
   var _go=window.go;
@@ -3909,14 +3909,14 @@ a{color:var(--ok-navy)}
 :focus-visible{outline:3px solid var(--ok-gold)!important;outline-offset:2px}
 </style></head>
 <body>
-<style id="ok-v350-objetivo-css">
+<style id="ok-v352-objetivo-css">
 .obj350{background:#fff8e7;border:1.5px solid #d9a441;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-family:Inter,system-ui,sans-serif}
 .obj350 h3{margin:0 0 8px;color:#0b3556;font-size:17px}
 .obj350 p{margin:6px 0;line-height:1.55;color:#173f6e}
 .obj350 button{background:#0b3556;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:800 16px Inter,system-ui;cursor:pointer;margin-top:8px;min-height:48px}
 </style>
-<script id="ok-v350-objetivo">
-/* v350 cada parte: Objetivo + Funcion + que encontraras, VISIBLE escrito (no
+<script id="ok-v352-objetivo">
+/* v352 cada parte: Objetivo + Funcion + que encontraras, VISIBLE escrito (no
    enlace colapsado) y audio que dice exactamente eso. ES/EN mujer/hombre. */
 (function(){
 window.__ok350Objetivo=true;
@@ -3948,7 +3948,7 @@ document.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('[data-obj350-audio]');if(!b)return;
  try{document.querySelectorAll('audio').forEach(function(a){a.pause()})}catch(x){}
  if(audio){audio.pause()}
- audio=new Audio(BASE+'audio/secciones/'+b.dataset.obj350Audio+'-'+lang()+'-'+voice()+'.mp3?v=350');
+ audio=new Audio(BASE+'audio/secciones/'+b.dataset.obj350Audio+'-'+lang()+'-'+voice()+'.mp3?v=351');
  var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});
 },true);
 function visible(el){return !!(el.offsetParent||el.getClientRects().length)}
@@ -18286,7 +18286,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     okUpdating=true;
     try{ sessionStorage.setItem('okapizoUpdated','1'); }catch(e){}
     var pill=document.getElementById('updatePill'); if(pill)pill.remove();
-    /* v350: si hay SW en espera se activa y controllerchange recarga;
+    /* v352: si hay SW en espera se activa y controllerchange recarga;
        si ya se activo solo (sin waiting) se recarga igual. Antes, sin
        waiting el boton Actualizar no hacia nada. */
     if(reg&&reg.waiting){ reg.waiting.postMessage({type:'OKAPIZO_SKIP_WAITING'});
@@ -18294,7 +18294,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     } else { location.reload(); }
   }
   function showUpdatePill(reg){
-    if(!reg.waiting&&!reg.installing)return; /* v350 */
+    if(!reg.waiting&&!reg.installing)return; /* v352 */
     var chosen='es'; try{var roleState=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null'); chosen=(roleState&&roleState.lang)||localStorage.getItem('okapizo:lang-fixed')||L();}catch(e){try{chosen=L();}catch(_){}}
     var upd=chosen==='en'?{updateReady:'✨ A new version of OKAPIZO is ready',updateBtn:'Update'}:{updateReady:'✨ Hay una versión nueva de OKAPIZO',updateBtn:'Actualizar'};
     var existing=document.getElementById('updatePill');
@@ -18310,7 +18310,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
        chat abierto, alarma sonando ni escribiendo. */
     if(okAutoTimer)clearInterval(okAutoTimer);
     okAutoTimer=setInterval(function(){
-      if(!reg.waiting&&!reg.installing){ clearInterval(okAutoTimer); okAutoTimer=null; return; } /* v350 */
+      if(!reg.waiting&&!reg.installing){ clearInterval(okAutoTimer); okAutoTimer=null; return; } /* v352 */
       if(okCanAutoUpdate()){ clearInterval(okAutoTimer); okAutoTimer=null; okApplyUpdate(reg); }
     },4000);
   }
@@ -18331,7 +18331,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     checkUpdate();
     window.addEventListener('online',checkUpdate);
     document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkUpdate(); });
-    window.addEventListener('pageshow',checkUpdate); /* v350 */
+    window.addEventListener('pageshow',checkUpdate); /* v352 */
     setInterval(checkUpdate,900000);
   }).catch(()=>{});
   var okHadController=!!navigator.serviceWorker.controller, okReloaded=false;
@@ -20201,7 +20201,7 @@ function legalOk335(){try{var v=JSON.parse(localStorage.getItem('okapizo:legal:v
 var state=load()||{role:'',name:'',age:'',voice:'mujer',lang:'es',favs:['Agua','Baño','Mamá','Papá','Ayuda','No'],consent:false};try{var _sv=localStorage.getItem('okapizo:voice342');if(!load()&&(_sv==='hombre'||_sv==='mujer'))state.voice=_sv;var _sl=localStorage.getItem('okapizo:lang-fixed');if((_sl==='en'||_sl==='es')&&!state.lang)state.lang=_sl;if(state.voice!=='hombre')state.voice='mujer';if(state.lang!=='en')state.lang='es'}catch(e){}
 var root;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v350">v350</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
+function head(back){return '<div class="wrap"><span class="okVer335" aria-label="Version v352">v352</span>'+(back?'<button class="back" data-act="back" aria-label="Volver">←</button>':'')+'<img class="emb" src="okapizo-emblem-v304.webp" alt="OKAPIZO"><img class="word" src="okapizo-wordmark-v304.webp" alt="okapizo">'}
 var ICON_PATHS={'💧':'<path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6Z"/>','🛁':'<path d="M10 34h44M14 34v8a10 10 0 0 0 10 10h16a10 10 0 0 0 10-10v-8M18 34V18a8 8 0 0 1 16 0"/>','👩':'<circle cx="32" cy="13" r="6"/><circle cx="32" cy="25" r="9"/><path d="M20 56l6-20h12l6 20Z"/><path d="M23 25a9 9 0 0 1 18 0"/>','👨':'<circle cx="32" cy="22" r="10"/><path d="M22 20a10 10 0 0 1 20 0Z"/><path d="M12 56c2-11 10-17 20-17s18 6 20 17Z"/><path d="M28 42h8l-4 8Z"/>','✋':'<path d="M22 34V16a5 5 0 0 1 10 0v-4a5 5 0 0 1 10 0v14c0 16-8 28-20 28S8 44 8 34l-2-8a5 5 0 0 1 9-3l7 8"/>','✕':'<path d="M18 18l28 28M46 18L18 46"/>','🍽️':'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/>','🤗':'<path d="M32 54S12 42 12 27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27Z"/>','💬':'<path d="M12 14h40v28H28l-12 10V14Z"/><path d="M22 28h20"/>','🌙':'<path d="M46 8a24 24 0 1 0 10 34A27 27 0 0 1 46 8Z"/>','☀️':'<circle cx="32" cy="32" r="12"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/>','🎵':'<path d="M26 48V14l28-6v34"/><circle cx="18" cy="48" r="8"/><circle cx="46" cy="42" r="8"/>','📖':'<path d="M14 10h20a6 6 0 0 1 6 6v38a6 6 0 0 0-6-6H14Z"/><path d="M50 10H34a6 6 0 0 0-6 6v38a6 6 0 0 1 6-6h16Z"/>','👥':'<circle cx="24" cy="24" r="9"/><path d="M8 54c2-11 8-16 16-16s14 5 16 16"/><circle cx="46" cy="26" r="7"/><path d="M44 40c7 1 12 6 13 14"/>','🗓️':'<rect x="10" y="14" width="44" height="40" rx="6"/><path d="M10 26h44M22 8v12M42 8v12"/>','⚙️':'<circle cx="32" cy="32" r="8"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/>','🎧':'<path d="M12 42v-8a20 20 0 0 1 40 0v8"/><rect x="8" y="38" width="12" height="18" rx="5"/><rect x="44" y="38" width="12" height="18" rx="5"/>','🌿':'<path d="M50 10C30 12 16 24 14 44c20-2 34-14 36-34Z"/><path d="M14 50C24 36 36 24 48 14"/>','😊':'<circle cx="32" cy="32" r="24"/><path d="M22 38c3 5 7 7 10 7s7-2 10-7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','😢':'<circle cx="32" cy="32" r="24"/><path d="M22 44c3-5 7-7 10-7s7 2 10 7"/><circle cx="23" cy="27" r="1.5"/><circle cx="41" cy="27" r="1.5"/>','🔊':'<path d="M12 26h10l18-14v40L22 38H12Z"/><path d="M48 24a12 12 0 0 1 0 16"/>','🧒':'<circle cx="32" cy="24" r="11"/><path d="M16 56c3-11 9-16 16-16s13 5 16 16"/>','👨‍👩‍👧':'<circle cx="22" cy="24" r="8"/><circle cx="44" cy="24" r="8"/><path d="M8 54c2-10 7-15 14-15s12 5 14 15M32 54c2-10 6-15 12-15s10 5 12 15"/>'};
 Object.assign(ICON_PATHS,{'😊':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 39a14 14 0 0 0 20 0"/>','😢':'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="27" r="2"/><circle cx="40" cy="27" r="2"/><path d="M22 45a14 14 0 0 1 20 0"/><path d="M46 36c3 5 3 8 0 10-3-2-3-5 0-10Z"/>','🏠':'<path d="M10 32 32 12l22 20"/><path d="M17 28v26h30V28"/><path d="M27 54V40h10v14"/>','🏫':'<path d="M12 54V24l20-12 20 12v30"/><path d="M8 54h48M27 54V40h10v14"/><circle cx="32" cy="27" r="5"/>','🤕':'<circle cx="32" cy="32" r="22"/><path d="M20 20l24 24M44 20L20 44"/>','🚪':'<path d="M18 56V10h28v46"/><path d="M10 56h44"/><circle cx="40" cy="34" r="2"/>','🎧':'<path d="M14 40v-8a18 18 0 0 1 36 0v8"/><rect x="10" y="36" width="10" height="16" rx="4"/><rect x="44" y="36" width="10" height="16" rx="4"/>','🔋':'<rect x="10" y="20" width="38" height="24" rx="5"/><path d="M54 28v8M18 28v8M27 28v8"/>','🍎':'<path d="M32 22c-8-8-24-2-22 12 2 13 12 22 22 16 10 6 20-3 22-16 2-14-14-20-22-12Z"/><path d="M32 22c0-7 4-11 10-13"/>','💊':'<rect x="14" y="24" width="36" height="18" rx="9" transform="rotate(-35 32 33)"/><path d="M26 20l12 17"/>','🛏️':'<path d="M8 42V24M8 38h48v12M8 46h48"/><path d="M14 38v-4h16v4"/><path d="M34 38c5-6 14-6 22 0"/>','❓':'<path d="M24 22a9 9 0 1 1 12 8c-3 2-4 4-4 8"/><circle cx="32" cy="50" r="2"/>','⭐':'<path d="M32 8l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 26l17-2Z"/>','💡':'<path d="M24 46a14 14 0 1 1 16 0l-2 6H26Z"/><path d="M27 58h10"/>'});
 function elegantIcons(html){Object.keys(ICON_PATHS).forEach(function(e){html=html.split('<span>'+e+'</span>').join('<span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">'+ICON_PATHS[e]+'</svg></span>')});return html}
@@ -20232,8 +20232,8 @@ function tts(text){try{var lang=state.lang==='en'?'en':'es';var u=(()=>{throw ne
    Me siento triste se alinea a Estoy triste. Sin TTS si hay clip. */
 var BOMBON={'Quiero agua':'quiero-agua','Agua':'quiero-agua','Necesito el baño':'necesito-el-bano','Baño':'necesito-el-bano','Mamá':'mama','Papá':'papa','Necesito ayuda':'necesito-ayuda','Ayuda':'necesito-ayuda','Quiero comer':'quiero-comer','Comer':'quiero-comer','Quiero un abrazo':'quiero-un-abrazo','Abrazo':'quiero-un-abrazo','No':'no','Necesito un momento':'necesito-un-momento','Hay mucho ruido':'hay-mucho-ruido','Mucho ruido':'hay-mucho-ruido','Estoy bien':'estoy-bien','Estoy triste':'estoy-triste','Estoy triste':'estoy-triste','Mi voz':'mi-voz','Calma':'calma','Mi día':'mi-dia','Jugar':'jugar','Aprender':'aprender','Colección':'coleccion','Rutinas':'rutinas','Conecta':'conecta','SOS ayuda rápida':'sos-ayuda-rapida','SOS · Ayuda rápida':'sos-ayuda-rapida','SOS · Ayuda inmediata':'sos-ayuda-rapida','Respira con el círculo':'respira-con-el-circulo','Ruido blanco':'ruido-blanco','Ruido rosa':'ruido-rosa','Ruido marrón':'ruido-marron','Parar sonido':'parar-sonido'};
 var BOMBON_EN={'quiero-agua':'i-want-water','necesito-el-bano':'i-need-the-bathroom','mama':'mom','papa':'dad','necesito-ayuda':'i-need-help','quiero-comer':'i-want-to-eat','quiero-un-abrazo':'i-want-a-hug','no':'no','necesito-un-momento':'i-need-a-moment','hay-mucho-ruido':'it-is-too-noisy','estoy-bien':'i-am-okay','estoy-triste':'i-feel-sad','mi-voz':'my-voice','calma':'calm','mi-dia':'my-day','jugar':'play','aprender':'learn','coleccion':'collection','rutinas':'routines','conecta':'conecta','sos-ayuda-rapida':'sos-quick-help','respira-con-el-circulo':'breathe-with-the-circle','ruido-blanco':'white-noise','ruido-rosa':'pink-noise','ruido-marron':'brown-noise','parar-sonido':'stop-sound'};
-var EXTRA={'Feliz':'feliz','Triste':'triste','Dolor':'dolor','Dormir':'dormir','Casa':'casa','Escuela':'escuela','Terminado':'terminado','Quiero salir':'quiero-salir','Necesito espacio':'necesito-espacio','Estoy cansado':'estoy-cansado','Tengo hambre':'tengo-hambre','Tengo sed':'tengo-sed','No entiendo':'no-entiendo','Música':'musica','Quiero ir a casa':'quiero-ir-a-casa','Tengo dolor':'tengo-dolor','Necesito descansar':'necesito-descansar','Necesito mi medicina':'necesito-mi-medicina','Ahora':'ahora','Después':'despues','Hola':'hola'};
-var CANON={'Water':'Agua','I want water':'Quiero agua','Bathroom':'Baño','I need the bathroom':'Necesito el baño','Mom':'Mamá','Dad':'Papá','Help':'Ayuda','I need help':'Necesito ayuda','Eat':'Comer','I want to eat':'Quiero comer','Hug':'Abrazo','I want a hug':'Quiero un abrazo','Now':'Ahora','Later':'Después','I need a moment':'Necesito un momento','It is too noisy':'Hay mucho ruido','I am okay':'Estoy bien','I feel sad':'Estoy triste','My voice':'Mi voz','Calm':'Calma','My day':'Mi día','Play':'Jugar','Learn':'Aprender','Collection':'Colección','Routines':'Rutinas','Hello':'Hola'};
+var EXTRA={'Sí':'si','Familia':'familia','Me duele':'me-duele','Feliz':'feliz','Triste':'triste','Dolor':'dolor','Dormir':'dormir','Casa':'casa','Escuela':'escuela','Terminado':'terminado','Quiero salir':'quiero-salir','Necesito espacio':'necesito-espacio','Estoy cansado':'estoy-cansado','Tengo hambre':'tengo-hambre','Tengo sed':'tengo-sed','No entiendo':'no-entiendo','Música':'musica','Quiero ir a casa':'quiero-ir-a-casa','Tengo dolor':'tengo-dolor','Necesito descansar':'necesito-descansar','Necesito mi medicina':'necesito-mi-medicina','Ahora':'ahora','Después':'despues','Hola':'hola'};
+var CANON={'Yes':'Sí','Family':'Familia','It hurts':'Me duele','Water':'Agua','I want water':'Quiero agua','Bathroom':'Baño','I need the bathroom':'Necesito el baño','Mom':'Mamá','Dad':'Papá','Help':'Ayuda','I need help':'Necesito ayuda','Eat':'Comer','I want to eat':'Quiero comer','Hug':'Abrazo','I want a hug':'Quiero un abrazo','Now':'Ahora','Later':'Después','I need a moment':'Necesito un momento','It is too noisy':'Hay mucho ruido','I am okay':'Estoy bien','I feel sad':'Estoy triste','My voice':'Mi voz','Calm':'Calma','My day':'Mi día','Play':'Jugar','Learn':'Aprender','Collection':'Colección','Routines':'Rutinas','Hello':'Hola'};
 function clipFor(text){var canon=CANON[text]||text;var lang=state.lang==='en'?'en':'es';var v=state.voice==='hombre'?'hombre':'mujer';
  if(BOMBON[canon]){var slug=BOMBON[canon];return lang==='es'?('audio/clips/es/'+v+'/es-'+v+'-'+slug+'.mp3?v=343'):('audio/clips/en/'+(v==='hombre'?'man':'woman')+'/en-us-'+(v==='hombre'?'man':'woman')+'-'+BOMBON_EN[slug]+'.mp3?v=343')}
  if(EXTRA[canon])return 'audio/clips-extra/'+lang+'/'+v+'/'+EXTRA[canon]+'.mp3?v=343';
@@ -20315,6 +20315,7 @@ var bodyS=encodeURIComponent(en?'Hello OKAPIZO team,\n\nMy suggestion:\n':'Hola 
 var bodyR=encodeURIComponent(en?'Hello OKAPIZO team,\n\nMy rating (1 to 5 stars):\nWhat I liked:\nWhat we can improve:\n':'Hola equipo OKAPIZO,\n\nMi clasificación (1 a 5 estrellas):\nLo que me gustó:\nLo que podemos mejorar:\n');
 show(head(false)
 +'<section class="parentHero">'+pairAvatar('padres')+'<h1>'+(en?'Parents':'Padres')+'</h1></section>'
+ +rowAct('🌙',en?'Calm for parents':'Calma para padres',en?'Breathe first, then accompany':'Respira primero, después acompaña','calm').replace('<button','<button data-calma350="padres"')
 +rowAct('👨‍👩‍👧',en?'My family':'Mi familia',en?'Profiles and links':'Perfiles y vínculos','parentFamily')
 +rowAct('🗓️',en?'Routines':'Rutinas','','day')+rowAct('🍎',en?'Recipes':'Recetas','','recipes346')
 +rowAct('✋',en?'Sensory profile':'Perfil sensorial',en?'Preferences and supports':'Preferencias y apoyos','parentSensory')
@@ -20334,7 +20335,7 @@ vision:['🌍',en?'Our vision':'Nuestra visión',en?'A world where every heart h
 goal:['🎯',en?'Our goal':'Nuestro objetivo',en?'Communicate, calm, organise the day and grow at their own pace, with pictograms and voices by age.':'Comunicar, calmar, organizar el día y crecer a su ritmo, con pictogramas y voces según la edad.'],
 why:['❤️',en?'Why OKAPIZO was created':'Por qué fue creada OKAPIZO',en?'It was born from a family living with autism, so nobody feels alone when words are missing. It accompanies with love; it does not diagnose or replace professionals.':'Nació de una familia que vive el TEA, para que nadie se sienta solo cuando faltan las palabras. Acompaña con amor; no diagnostica ni sustituye profesionales.']}[kind]||[];
 show(head(true)+'<h2>'+data[0]+' '+data[1]+'</h2><article style="background:#fff;border:2px solid #eee0b8;border-radius:24px;padding:20px;margin:14px 0;text-align:left"><p style="font-size:19px;line-height:1.55">'+data[2]+'</p></article><button class="btn" data-purpose-listen>🔊 '+(en?'Listen':'Escuchar')+'</button></div>');
-var b=root.querySelector('[data-purpose-listen]');if(b)b.onclick=function(){playFile('audio/inicio/inicio-'+(en?'en':'es')+'-mujer.mp3?v=346')};bind()}
+var b=root.querySelector('[data-purpose-listen]');if(b)b.onclick=function(){playFile('audio/secciones/'+({mission:'mision',vision:'vision',goal:'objetivo'}[kind]||'mision')+'-'+(en?'en':'es')+'-'+(state.voice==='hombre'?'hombre':'mujer')+'.mp3?v=352')};bind()}
 function recipes346(){var en=state.lang==='en';var list=(typeof RECIPES!=='undefined'?RECIPES:[]).slice(0,15);show(head(true)+'<h2>'+(en?'Recipes':'Recetas')+'</h2>'+welcome348('recetas')+'<div class="grid">'+list.map(function(r,i){var d=r[4][en?'en':'es'];return '<button class="card" data-recipe346="'+i+'"><span>'+r[0]+'</span>'+esc(d[0])+'</button>'}).join('')+'</div><div id="recipe346Detail"></div></div>');root.querySelectorAll('[data-recipe346]').forEach(function(b){b.onclick=function(){var i=+b.dataset.recipe346,r=list[i],d=r[4][en?'en':'es'];var det=document.getElementById('recipe346Detail');det.innerHTML='<article style="background:#fff;border:2px solid #eee0b8;border-radius:24px;padding:18px;margin:14px 0;text-align:left"><h3>'+r[0]+' '+esc(d[0])+'</h3>'+'<p><b>'+(en?'Time':'Tiempo')+':</b> '+esc(r[3])+'</p>'+'<p><b>'+(en?'Ingredients':'Ingredientes')+':</b> '+esc(d[1])+'</p>'+'<p><b>'+(en?'Steps':'Pasos')+':</b></p><ol style="line-height:1.6;padding-left:22px">'+d[2].split('. ').filter(Boolean).map(function(x){return '<li>'+esc(x.replace(/\.$/,''))+'.</li>'}).join('')+'</ol>'+(d[3]?'<p><b>'+(en?'If needed':'Si hace falta')+':</b> '+esc(d[3])+'</p>':'')+'<button class="btn" id="recipe346Listen">🔊 '+(en?'Listen':'Escuchar')+'</button></article>';det.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('recipe346Listen').onclick=function(){playFile('audio/recetas/'+(en?'en':'es')+'-'+state.voice+'-'+i+'.mp3?v=346')};playFile('audio/recetas/'+(en?'en':'es')+'-'+state.voice+'-'+i+'.mp3?v=346')}})}
 function parentSettings(){var en=state.lang==='en';
 var subj=en?'OKAPIZO suggestion':'Sugerencia OKAPIZO',rate=en?'Rate OKAPIZO':'Clasificación OKAPIZO';
@@ -21028,7 +21029,7 @@ function render(keep){
  o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t.title);
  o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#08244d;overflow:auto;padding:18px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;pointer-events:auto';
  o.innerHTML='<div style="max-width:560px;margin:0 auto;background:#fff;color:#10233f;border-radius:20px;padding:22px;line-height:1.5;position:relative">'
- +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v350</span>'
+ +'<span style="position:absolute;right:14px;bottom:10px;background:#0b2a5b;color:#fff;border-radius:999px;padding:3px 10px;font:700 12px Inter,system-ui">v352</span>'
  +'<button id="okLegal335Lang" type="button" style="float:right;padding:8px 14px;border-radius:999px;border:2px solid #0b2a5b;background:#fff;color:#0b2a5b;font-weight:700">'+t.lang+'</button>'
  +'<h1 style="font-size:24px;margin:0 0 6px">'+t.title+'</h1><p style="margin:0;color:#445"><b>'+t.ver+'</b></p>'
  +'<p>'+t.intro+'</p><p><b>'+t.holder+'</b></p><button id="okLegal343Listen" type="button" style="width:100%;padding:14px;border:2px solid #0b2a5b;border-radius:14px;background:#fdf6e0;color:#0b2a5b;font-size:17px;font-weight:800;margin:8px 0">🔊 '+(l==='en'?'Listen to the terms':'Escuchar términos')+'</button>'
@@ -21690,7 +21691,7 @@ document.addEventListener('touchstart',unlock349,true);
 var prevPlay=HTMLAudioElement.prototype.play;
 HTMLAudioElement.prototype.play=function(){var el=this;try{el.muted=false;if(!el.volume)el.volume=1}catch(e){}
  var r;try{r=prevPlay.apply(el,arguments)}catch(e){r=null}
- if(r&&r.catch){r.catch(function(){try{el.load();var r2=prevPlay.call(el);if(r2&&r2.catch)r2.catch(function(){say349(lang349()==='en'?'🔊 Tap again to hear':'🔊 Toca otra vez para escuchar',3000)})}catch(e){say349(lang349()==='en'?'🔊 Tap again to hear':'🔊 Toca otra vez para escuchar',3000)}})}
+ if(r&&r.catch){r.catch(function(err){if(err&&(err.name==='AbortError'||err.name==='NotAllowedError'))return;try{var r2=prevPlay.call(el);if(r2&&r2.catch)r2.catch(function(e2){if(!e2||(e2.name!=='AbortError'&&e2.name!=='NotAllowedError'))say349(lang349()==='en'?'🔊 Tap again to hear':'🔊 Toca otra vez para escuchar',3000)})}catch(e){say349(lang349()==='en'?'🔊 Tap again to hear':'🔊 Toca otra vez para escuchar',3000)}})}
  el.addEventListener('playing',function(){say349(lang349()==='en'?'🔊 Playing':'🔊 Sonando',1400)},{once:true});
  return r};
 /* Sin sondas de duracion: cargar metadatos de audiolibros enormes competia
@@ -21722,7 +21723,7 @@ document.addEventListener('click',function(e){
 },true);
 function clean349(){
  /* Version visible */
- document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v350'){el.textContent='v350';el.setAttribute('aria-label','Version v350')}});
+ document.querySelectorAll('.okVer335').forEach(function(el){if(el.textContent.trim()!=='v352'){el.textContent='v352';el.setAttribute('aria-label','Version v352')}});
  /* Selector con edades */
  var ages={nino:['4 a 8 años','Ages 4 to 8'],joven:['11 a 17 años','Ages 11 to 17'],adulto:['18 años en adelante','Ages 18 and up'],padres:['Para la familia','For the family']};
  document.querySelectorAll('.choice[data-role]').forEach(function(b){
@@ -21813,14 +21814,14 @@ window.__ok349={clean:clean349};
 #bottomNav [data-page="padres"]{touch-action:manipulation;min-height:56px}
 </style>
 
-<style id="ok-v350-cache-css">
-/* v350: aviso Actualizar siempre visible y tocable, encima de barra y capas */
+<style id="ok-v352-cache-css">
+/* v352: aviso Actualizar siempre visible y tocable, encima de barra y capas */
 #updatePill{z-index:99999!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;pointer-events:auto!important}
 #updatePill button{min-height:48px!important;min-width:120px!important;touch-action:manipulation}
 body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 </style>
-<script id="ok-v350-cache">
-/* v350 cache/actualizacion: la app nueva entra sin la antigua.
+<script id="ok-v352-cache">
+/* v352 cache/actualizacion: la app nueva entra sin la antigua.
    1) Al abrir, pide al SW activo barrer caches de versiones viejas y
       busca actualizacion sin esperar al intervalo.
    2) Si hay SW nuevo en espera y el aviso no salio, lo muestra aqui
@@ -21829,7 +21830,7 @@ body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))
       version distinta a la que corre, ofrece Actualizar y recarga
       con ?v= nueva para saltar cualquier resto de cache. */
 (function(){
-  var MINE='v350', tapped=false;
+  var MINE='v352', tapped=false;
   function lang(){ try{ var r=JSON.parse(localStorage.getItem('ok_role_space_v306')||'null'); return (r&&r.lang)||localStorage.getItem('okapizo:lang-fixed')||'es'; }catch(e){ return 'es'; } }
   function showPill(onTap){
     if(document.getElementById('updatePill'))return;
@@ -21883,8 +21884,8 @@ body.ok-kid349-nobar #updatePill{bottom:calc(20px + env(safe-area-inset-bottom))
   document.addEventListener('visibilitychange',function(){ if(!document.hidden)checkVersion(); });
 })();
 </script>
-<style id="ok-v350-entrada-css">
-/* v350 entrada: presentacion inicial + terminos + selector de espacios,
+<style id="ok-v352-entrada-css">
+/* v352 entrada: presentacion inicial + terminos + selector de espacios,
    formato borrador (crema/azul/dorado, Inter, logo una vez, centrado).
    Tapa lo antiguo hasta elegir espacio; la puerta legal vieja no se
    duplica encima porque los terminos se aceptan aqui. */
@@ -21919,8 +21920,8 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
 #okEntrada350 .space small{display:block;font-size:14px;color:#7a8aa0;font-weight:700;margin-top:3px}
 #okEntrada350 .back{margin-top:16px;background:none;border:0;color:#0b3556;font:800 16px Inter,system-ui;cursor:pointer;min-height:48px}
 </style>
-<script id="ok-v350-entrada">
-/* v350 entrada inicial (orden Darwin 2026-12-27): al abrir la app se ve
+<script id="ok-v352-entrada">
+/* v352 entrada inicial (orden Darwin 2026-12-27): al abrir la app se ve
    PRIMERO la presentacion, despues los terminos y despues el selector
    Ninos/Jovenes/Adultos/Padres, en formato borrador. Antes, con terminos
    aceptados y rol guardado, start() entraba directo a la pagina antigua
@@ -21928,7 +21929,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
    guarda y se entra; recargar dentro de la sesion no repite la entrada. */
 (function(){
   'use strict';
-  try{ if(sessionStorage.getItem('okapizo:entrada350')==='1') return; }catch(e){}
+  try{ var _ent=+sessionStorage.getItem('okapizo:entrada350'); if(_ent&&Date.now()-_ent<120000) return; }catch(e){}
   if(/[?&]conecta=/.test(location.search)) return; /* enlace directo a un chat */
   var KEY='ok_role_space_v306', LEGAL='okapizo:legal:v335';
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
@@ -21988,12 +21989,12 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
       +'<div class="lang"><button type="button" data-l="es" aria-pressed="'+(lang==='es')+'">Español</button><button type="button" data-l="en" aria-pressed="'+(lang==='en')+'">English</button></div>'
       +'<button class="btn light" type="button" id="ok350Listen">'+t.listen+'</button>'
       +'<button class="btn" type="button" id="ok350Start">'+t.start+'</button>'
-      +'<p class="ver">v350</p></div>';
+      +'<p class="ver">v352</p></div>';
     ov.querySelectorAll('[data-l]').forEach(function(b){ b.onclick=function(){ lang=b.dataset.l; st.lang=lang; save(st); try{document.documentElement.lang=lang;}catch(e){} step1(); }; });
     var lb=ov.querySelector('#ok350Listen');
     lb.onclick=function(){
       if(audio){ stopAudio(); lb.textContent=t.listen; return; }
-      audio=new Audio('audio/inicio/inicio-'+lang+'-'+voice+'.mp3?v=350');
+      audio=new Audio('audio/inicio/inicio-'+lang+'-'+voice+'.mp3?v=351');
       audio.onended=function(){ audio=null; lb.textContent=t.listen; };
       lb.textContent=t.stop;
       var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){ audio=null; lb.textContent=t.listen; });
@@ -22008,7 +22009,7 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
       +'<div class="terms"><p>'+t.tp+'</p><p><a href="privacidad-app.html?lang='+lang+'#terms" target="_blank" rel="noopener">'+t.tlink+'</a></p></div>'
       +t.checks.map(function(c,i){ return '<label class="chk"><input type="checkbox" id="ok350c'+i+'"'+chk+'><span>'+c+'</span></label>'; }).join('')
       +'<button class="btn" type="button" id="ok350Accept">'+t.accept+'</button>'
-      +'<button class="back" type="button" id="ok350Back">'+t.back+'</button><p class="ver">v350</p></div>';
+      +'<button class="back" type="button" id="ok350Back">'+t.back+'</button><p class="ver">v352</p></div>';
     var btn=ov.querySelector('#ok350Accept');
     function sync(){ var ok=true; for(var i=0;i<5;i++){ if(!ov.querySelector('#ok350c'+i).checked) ok=false; } btn.disabled=!ok; }
     ov.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.onchange=sync; }); sync();
@@ -22026,17 +22027,18 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
     stopAudio(); var t=T[lang];
     ov.innerHTML='<div class="in">'+head(t)+'<h1>'+t.ch+'</h1><p>'+t.cp+'</p><div class="grid">'
       +t.spaces.map(function(s){ return '<button class="space" type="button" data-ok350space="'+s[0]+'">'+avatar(s[0])+'<b>'+s[1]+'</b><small>'+s[2]+'</small></button>'; }).join('')
-      +'</div><button class="back" type="button" id="ok350Back3">'+t.back+'</button><p class="ver">v350</p></div>';
+      +'</div><button class="back" type="button" id="ok350Back3">'+t.back+'</button><p class="ver">v352</p></div>';
     ov.querySelector('#ok350Back3').onclick=step2;
     if(!ov.__ok350deleg){ ov.__ok350deleg=true;
       ov.addEventListener('click',function(ev){
         var b=ev.target&&ev.target.closest?ev.target.closest('[data-ok350space]'):null;
         if(!b||!ov.contains(b))return;
         st=load(); st.lang=lang; st.role=b.dataset.ok350space; st.termsAccepted=true; st.consent=true; save(st);
-        try{ sessionStorage.setItem('okapizo:entrada350','1'); }catch(e){}
+        try{ sessionStorage.setItem('okapizo:entrada350',String(Date.now())); }catch(e){}
+        try{localStorage.setItem('okapizo:welcome-seen','1');localStorage.removeItem('okapizo:signed-out');}catch(e){}
         /* Entrar ya en el espacio elegido (Padres pedira su PIN si lo tiene):
            navegacion limpia sin repetir la entrada en esta sesion. */
-        location.href=location.pathname+'?v=350#inicio';
+        location.href=location.pathname+'?v=351#inicio';
       });
     }
     ov.scrollTop=0;
@@ -22052,8 +22054,8 @@ body.ok350-entrada #okAuthOverlay,body.ok350-entrada #okLockOverlay{display:none
   mount();
 })();
 </script>
-<style id="ok-v350-separadas-css">
-/* v350: 4 apps en una, separadas sin mezcla. Cada espacio ve solo lo suyo. */
+<style id="ok-v352-separadas-css">
+/* v352: 4 apps en una, separadas sin mezcla. Cada espacio ve solo lo suyo. */
 html.ok-preentry body>#okPerfil350,html.ok-preentry body>#okCalma350{visibility:visible!important}
 #okPerfil350,#okCalma350{position:fixed;inset:0;z-index:100000;background:#fdf6e0;overflow:auto;font-family:Inter,system-ui,sans-serif;color:#0b3556}
 #okPerfil350 .in,#okCalma350 .in{max-width:520px;margin:0 auto;padding:28px 20px 48px;text-align:center}
@@ -22087,10 +22089,10 @@ body[data-ok350space="joven"] [data-games]:not([data-games="adolescente"]),
 body[data-ok350space="adulto"] [data-games]:not([data-games="adulto"]),
 body[data-ok350space="padres"] [data-games]:not([data-games="padres"]){display:none!important}
 </style>
-<script id="ok-v350-separadas">
+<script id="ok-v352-separadas">
 (function(){
 'use strict';
-/* v350 (orden Darwin 2026-12-27): 4 apps en una, separadas sin mezcla.
+/* v352 (orden Darwin 2026-12-27): 4 apps en una, separadas sin mezcla.
    Ninos: un padre/madre/cuidador arma el usuario del nino (nombre, edad,
    voz, PIN de padres). Jovenes, Adultos y Padres: cada uno su usuario.
    El perfil (nombre/edad/voz/favoritos) se guarda POR ESPACIO: al cambiar
@@ -22146,15 +22148,15 @@ function showGate(r){
   ov.innerHTML='<div class="in"><h1>'+esc(s.h)+'</h1><p>'+esc(s.p)+'</p>'
    +'<label>'+esc(s.name)+'</label><input type="text" id="ok350Name" autocomplete="off" placeholder="'+esc(s.name)+'">'
    +'<label>'+esc(s.age)+'</label><input type="number" id="ok350Age" inputmode="numeric" placeholder="'+esc(s.age)+'">'
-   +'<label>'+esc(t.voice)+'</label><div class="seg350"><button type="button" data-v350="mujer" class="'+(voice==='mujer'?'on':'')+'">'+esc(t.woman)+'</button><button type="button" data-v350="hombre" class="'+(voice==='hombre'?'on':'')+'">'+esc(t.man)+'</button></div>'
+   +'<label>'+esc(t.voice)+'</label><div class="seg350"><button type="button" data-v352="mujer" class="'+(voice==='mujer'?'on':'')+'">'+esc(t.woman)+'</button><button type="button" data-v352="hombre" class="'+(voice==='hombre'?'on':'')+'">'+esc(t.man)+'</button></div>'
    +(r==='nino'?'<label class="chk350"><input type="checkbox" id="ok350Chk"><span>'+esc(s.chk)+'</span></label>'
      +'<label>'+esc(s.pin)+'</label><input type="password" id="ok350Pin" inputmode="numeric" maxlength="4" placeholder="4">':'')
    +'<p class="err350" id="ok350Err"></p>'
    +'<button type="button" class="go350" id="ok350Go">'+esc(t.go)+'</button>'
    +'<br><button type="button" class="back350" id="ok350Back">'+esc(t.back)+'</button>'
-   +'<p>v350</p></div>';
+   +'<p>v352</p></div>';
   document.body.appendChild(ov);
-  ov.querySelectorAll('[data-v350]').forEach(function(b){b.onclick=function(){voice=b.dataset.v350;ov.querySelectorAll('[data-v350]').forEach(function(x){x.classList.toggle('on',x===b)})}});
+  ov.querySelectorAll('[data-v352]').forEach(function(b){b.onclick=function(){voice=b.dataset.v352;ov.querySelectorAll('[data-v352]').forEach(function(x){x.classList.toggle('on',x===b)})}});
   ov.querySelector('#ok350Back').onclick=function(){
     try{sessionStorage.removeItem('okapizo:entrada350')}catch(e){}
     var st2=load(); delete st2.role;
@@ -22205,7 +22207,7 @@ function stopNoise(){try{if(noiseNode){noiseNode.disconnect();noiseNode=null}}ca
 function playNoise(kind){
   stopNoise();
   try{
-    noiseCtx=noiseCtx||new (window.AudioContext||window.webkitAudioContext)();
+    noiseCtx=noiseCtx||new (window.AudioContext||window.webkitAudioContext)(); if(noiseCtx.state==='suspended')noiseCtx.resume(); window.__ok351NoiseState=function(){return noiseCtx?noiseCtx.state:'none'};
     var len=noiseCtx.sampleRate*2, buf=noiseCtx.createBuffer(1,len,noiseCtx.sampleRate), d=buf.getChannelData(0), last=0;
     for(var i=0;i<len;i++){var w=Math.random()*2-1;
       if(kind==='pink'){last=(last+0.02*w)/1.02;d[i]=last*3.2}
@@ -22229,12 +22231,12 @@ function showCalma(r){
    +'<div class="sonidos350"><button type="button" data-noise350="white">'+esc(t.white)+'</button><button type="button" data-noise350="pink">'+esc(t.pink)+'</button><button type="button" data-noise350="brown">'+esc(t.brown)+'</button></div>'
    +'<button type="button" class="go350" id="ok350CalmaStop">'+esc(t.stop)+'</button>'
    +'<br><button type="button" class="back350" id="ok350CalmaBack">'+esc(t.back)+'</button>'
-   +'<p>v350</p></div>';
+   +'<p>v352</p></div>';
   document.body.appendChild(ov); ov.scrollTop=0;
   ov.querySelector('#ok350CalmaListen').onclick=function(){
     var st=load(), v=st.voice==='hombre'?'hombre':'mujer', l=lang();
     try{if(calmaAudio){calmaAudio.pause();calmaAudio.currentTime=0}}catch(e){}
-    calmaAudio=new Audio('audio/secciones/calma-'+l+'-'+v+'.mp3?v=350');
+    calmaAudio=new Audio('audio/secciones/calma-'+l+'-'+v+'.mp3?v=351');
     var pr=calmaAudio.play(); if(pr&&pr.catch)pr.catch(function(){});
   };
   ov.querySelectorAll('[data-noise350]').forEach(function(b){b.onclick=function(){
@@ -22283,7 +22285,7 @@ var appliedFor='';
 function tick(){
   separate();
   var r=role(); if(!r) return;
-  /* La entrada v350 manda primero; el usuario de cada espacio, despues. */
+  /* La entrada v352 manda primero; el usuario de cada espacio, despues. */
   if(document.getElementById('okEntrada350')) return;
   var all=profiles();
   if(!all[r]){
@@ -22304,7 +22306,7 @@ window.OK_SEPARADAS350={role:role,profiles:profiles,showCalma:showCalma,applyPro
 })();
 </script>
 
-<style id="ok-v350-claves-css">
+<style id="ok-v352-claves-css">
 #okClave350{position:fixed;inset:0;z-index:2147483000;background:#fdf6e0;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
 #okClave350 .in{width:min(440px,100%);background:#fffdf6;border:2px solid #e8dcb8;border-radius:28px;padding:26px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,53,86,.14)}
 #okClave350 h1{color:#0b3556;font-size:26px;margin:6px 0 8px}
@@ -22317,10 +22319,10 @@ window.OK_SEPARADAS350={role:role,profiles:profiles,showCalma:showCalma,applyPro
 #okClave350 .back350{margin-top:16px;background:none;border:none;color:#0b3556;font:700 17px Inter,system-ui;cursor:pointer;padding:12px}
 #okSalir350{position:fixed;left:14px;bottom:92px;z-index:2147482000;background:#0b3556;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 18px;font:800 15px Inter,system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(11,53,86,.3);touch-action:manipulation}
 </style>
-<script id="ok-v350-claves">
+<script id="ok-v352-claves">
 (function(){
 'use strict';
-/* v350 (orden Darwin 2026-12-27): cada perfil su clave diferente.
+/* v352 (orden Darwin 2026-12-27): cada perfil su clave diferente.
    Ninos, Jovenes, Adultos y Padres: usuario individual con clave propia
    de 4 numeros, distinta de la de los demas espacios (no una generica).
    Salir bloquea ese espacio; volver a entrar pide su clave. Desbloquear
@@ -22385,7 +22387,7 @@ function showPad(r,mode){
      +'<div class="grid350">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(n){
         return '<button type="button" data-k350="'+n+'">'+n+'</button>'}).join('')+'</div>'
      +'<button type="button" class="back350" id="ok350ClaveBack">'+esc(t.back)+'</button>'
-     +'<p>v350</p></div>';
+     +'<p>v352</p></div>';
     ov.querySelectorAll('[data-k350]').forEach(function(b){b.onclick=function(){press(b.dataset.k350)}});
     ov.querySelector('#ok350ClaveBack').onclick=function(){leave(r)};
   }
@@ -22452,7 +22454,7 @@ function tick(){
   /* Primero la presentacion/terminos y el alta de usuario de cada espacio. */
   if(document.getElementById('okEntrada350')||document.getElementById('okPerfil350')) return;
   var all=profiles();
-  if(!all[r]) return; /* el alta v350 crea el usuario; luego su clave */
+  if(!all[r]) return; /* el alta v352 crea el usuario; luego su clave */
   adopt(r); all=profiles();
   if(!all[r].pinHash){showPad(r,'create');return}
   if(!unlocked(r)) showPad(r,'enter');
@@ -22463,8 +22465,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.OK_CLAVES350={role:role,unlocked:unlocked,leave:leave};
 })();
 </script>
-<style id="ok-v350-logo-sos-css">
-/* v350 (Darwin 2026-12-27): nunca dos logos en la misma pagina.
+<style id="ok-v352-logo-sos-css">
+/* v352 (Darwin 2026-12-27): nunca dos logos en la misma pagina.
    Un solo emblema centrado; el nombre no repite el logo. */
 #okRole306 .wrap>img.word,#okEntrada350 img.word{display:none!important}
 #okEntrada350 img.emb{display:block;margin:0 auto}
@@ -22474,9 +22476,9 @@ img[data-ok350-logo-dup="1"]{display:none!important}
    siempre a mano en emergencia, nunca en medio de la lista. */
 #okRole306 .btn.sos{position:fixed!important;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:auto!important;max-width:72vw;margin:0!important;padding:11px 18px!important;border-radius:999px!important;font-size:15px!important;font-weight:800;line-height:1.2;box-shadow:0 10px 24px rgba(180,20,20,.35);z-index:9990}
 </style>
-<script id="ok-v350-logo-sos">
+<script id="ok-v352-logo-sos">
 (function(){
-/* v350 logo unico global: las capas viejas pintaban su emblema y la capa
+/* v352 logo unico global: las capas viejas pintaban su emblema y la capa
    de espacios el suyo encima (dos logos en Ninos/Jovenes/Adultos/Padres
    y en el PIN). Se queda UN emblema: el del espacio/entrada abierto;
    cualquier otro emblema o nombre OKAPIZO visible se oculta. No toca
@@ -22509,8 +22511,8 @@ window.__ok350LogoSos={clean:clean};
 })();
 </script>
 
-<style id="ok-v350-logo-unico-css">
-/* v350 (orden Darwin 2026-12-27): logo unico, centrado y armonico.
+<style id="ok-v352-logo-unico-css">
+/* v352 (orden Darwin 2026-12-27): logo unico, centrado y armonico.
    Nunca dos logos en la misma pagina; en el PIN, un solo emblema
    centrado, sin segundo emblema ni nombre repetido debajo. */
 #okRole306 .wrap{text-align:center;position:relative}
@@ -22526,10 +22528,10 @@ body.ok-pin350u .topbar,body.ok-pin350u #drawer{display:none!important}
 .topbar .brand>img[src*="okapizo-emblem"]{width:34px!important;height:34px!important;flex:none!important;object-fit:contain!important}
 img[data-ok350u-dup="1"]{display:none!important}
 </style>
-<script id="ok-v350-logo-unico">
+<script id="ok-v352-logo-unico">
 (function(){
 'use strict';
-/* v350 logo unico: limpia duplicados de capas viejas en la pantalla
+/* v352 logo unico: limpia duplicados de capas viejas en la pantalla
    visible (PIN incluido). No toca portadas, tarjetas, avatares ni
    pictogramas. */
 var EXCLUDE='.book,[data-book],.card,.pic,.chat-ava,.chatrow,.chat-row,.rc-ava,.puz,.puz-preview,.recipecard,.okstory-dialog,figure,.avatar,.ok-mood-face,.regtypes,.choice,.parentHero,.pair,.tile,.fav,#asstFab';
@@ -22572,6 +22574,666 @@ document.addEventListener('DOMContentLoaded',clean);
 window.addEventListener('load',clean);
 clean();
 window.__ok350LogoUnico={clean:clean};
+})();
+</script>
+
+<script id="ok-v352-ninos-audio">
+(function(){
+'use strict';
+/* v352 (Mariangel: audio Ninos no funciona): pictogramas, Calma y
+   audiolibro de Ninos suenan con clip directo y sin competencia. */
+function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
+function isKid(){return st().role==='nino'}
+function lang(){return st().lang==='en'?'en':'es'}
+function voice(){return st().voice==='hombre'?'hombre':'mujer'}
+var BOMBON351={'No':'no','Agua':'quiero-agua','Comer':'quiero-comer','Baño':'necesito-el-bano','Ayuda':'necesito-ayuda','Abrazo':'quiero-un-abrazo','Mamá':'mama','Papá':'papa','Estoy bien':'estoy-bien','Estoy triste':'estoy-triste','Mucho ruido':'hay-mucho-ruido','Jugar':'jugar'};
+var BOMBON_EN351={'no':'no','quiero-agua':'i-want-water','quiero-comer':'i-want-to-eat','necesito-el-bano':'i-need-the-bathroom','necesito-ayuda':'i-need-help','quiero-un-abrazo':'i-want-a-hug','mama':'mom','papa':'dad','estoy-bien':'i-am-okay','estoy-triste':'i-feel-sad','hay-mucho-ruido':'it-is-too-noisy','jugar':'play'};
+var EXTRA351={'Sí':'si','Familia':'familia','Me duele':'me-duele','Dormir':'dormir','Terminado':'terminado','Feliz':'feliz','Triste':'triste','Dolor':'dolor','Casa':'casa','Escuela':'escuela'};
+var CANON351={'Yes':'Sí','No':'No','Water':'Agua','Eat':'Comer','Bathroom':'Baño','Help':'Ayuda','Hug':'Abrazo','Mom':'Mamá','Dad':'Papá','Family':'Familia','I am okay':'Estoy bien','I feel sad':'Estoy triste','Too noisy':'Mucho ruido','It is too noisy':'Mucho ruido','It hurts':'Me duele','Sleep':'Dormir','Finished':'Terminado'};
+function clip351(label){
+  var canon=CANON351[label]||label,l=lang(),v=voice();
+  if(BOMBON351[canon]){var slug=BOMBON351[canon];
+    return l==='es'?('audio/clips/es/'+v+'/es-'+v+'-'+slug+'.mp3?v=351')
+                   :('audio/clips/en/'+(v==='hombre'?'man':'woman')+'/en-us-'+(v==='hombre'?'man':'woman')+'-'+BOMBON_EN351[slug]+'.mp3?v=351');}
+  if(EXTRA351[canon])return 'audio/clips-extra/'+l+'/'+v+'/'+EXTRA351[canon]+'.mp3?v=351';
+  return '';
+}
+var cur351=null;
+function play351(src){
+  try{if(cur351){cur351.pause();cur351.currentTime=0}}catch(e){}
+  cur351=new Audio(src);cur351.volume=1;cur351.muted=false;
+  var el=cur351,tried=false;
+  el.addEventListener('error',function(){
+    if(tried||el!==cur351)return;tried=true;
+    el.src=src+(src.indexOf('?')>-1?'&':'?')+'r=1';
+    var p2;try{p2=el.play()}catch(e){p2=null}if(p2&&p2.catch)p2.catch(function(){});
+  });
+  var pr;try{pr=el.play()}catch(e){pr=null}
+  if(pr&&pr.catch)pr.catch(function(){});
+  return el;
+}
+/* Pictogramas Ninos: toque = clip grabado, una sola vez, sin TTS. */
+document.addEventListener('click',function(e){
+  if(!isKid()||!e.target.closest)return;
+  var b=e.target.closest('#okRole306 [data-say],.page-hablar.kid349 [data-pic]');
+  if(!b)return;
+  var label=b.dataset.say||((b.querySelector('.lbl')||{}).textContent||'').trim();
+  var src=clip351(label);
+  if(!src)return;
+  e.preventDefault();e.stopPropagation();
+  play351(src);
+},true);
+/* Calma Ninos: Escuchar directo y ruidos con contexto reanudado. */
+var noiseCtx351=null,noiseNode351=null;
+function stopNoise351(){try{if(noiseNode351){noiseNode351.disconnect();noiseNode351=null}}catch(e){}}
+window.__ok351NoiseState=function(){return noiseCtx351?noiseCtx351.state:'none'};
+document.addEventListener('click',function(e){
+  if(!e.target.closest)return;
+  var listen=e.target.closest('#ok350CalmaListen');
+  if(listen){e.preventDefault();e.stopPropagation();
+    play351('audio/secciones/calma-'+lang()+'-'+voice()+'.mp3?v=351');return;}
+  var nb=e.target.closest('[data-noise350]');
+  if(nb){e.preventDefault();e.stopPropagation();
+    var ov=nb.closest('#okCalma350');
+    if(ov)ov.querySelectorAll('[data-noise350]').forEach(function(x){x.classList.toggle('on',x===nb)});
+    stopNoise351();
+    try{
+      noiseCtx351=noiseCtx351||new (window.AudioContext||window.webkitAudioContext)();
+      if(noiseCtx351.state==='suspended')noiseCtx351.resume();
+      var kind=nb.dataset.noise350,len=noiseCtx351.sampleRate*2,
+          buf=noiseCtx351.createBuffer(1,len,noiseCtx351.sampleRate),
+          d=buf.getChannelData(0),last=0;
+      for(var i=0;i<len;i++){var w=Math.random()*2-1;
+        if(kind==='pink'){last=(last+0.02*w)/1.02;d[i]=last*3.2}
+        else if(kind==='brown'){last=(last+0.02*w)/1.02;d[i]=last*3.5}
+        else d[i]=w*0.35;}
+      var src=noiseCtx351.createBufferSource();src.buffer=buf;src.loop=true;
+      var g=noiseCtx351.createGain();g.gain.value=0.16;
+      src.connect(g);g.connect(noiseCtx351.destination);src.start();
+      noiseNode351=src;
+    }catch(err){}
+    return;}
+  if(e.target.closest('#ok350CalmaStop,#ok350CalmaBack'))stopNoise351();
+},true);
+/* Audiolibros: duracion conocida sin sondas de metadatos (v348) que
+   competian con pictogramas/Calma y con el propio libro en el movil. */
+var DUR351={'1':24,'2':73,'3':94,'4':196,'5':45,'6':32};
+function markDur351(){
+  document.querySelectorAll('[data-dur348]').forEach(function(d){
+    var n=d.getAttribute('data-dur348');
+    if(DUR351[n]){var txt=(lang()==='en'?'Duration: about ':'Duración: unos ')+DUR351[n]+' min';
+      if(d.dataset.done!=='1'||d.textContent!==txt){d.dataset.done='1';d.textContent=txt;}}
+  });
+}
+var durT351=0;try{new MutationObserver(function(){var now=Date.now();if(now-durT351<600)return;durT351=now;markDur351()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+markDur351();
+window.__ok351={clip:clip351,play:play351,markDur:markDur351};
+})();
+</script>
+<style id="ok-v352-final-css">
+/* v352: la cabecera vieja y el flotante no repiten el emblema del espacio */
+.topbar img[src*="okapizo-emblem"],#asstFab img[src*="okapizo-emblem"],#drawer img[src*="okapizo-emblem"]{display:none!important}
+/* v352: el wordmark no repite el logo bajo el emblema: un solo logo */
+img.word,img[src*="okapizo-wordmark"]{display:none!important}
+</style>
+<script id="ok-v352-final">
+(function(){
+'use strict';
+/* v352 final: UN solo emblema visible en toda la pantalla (publica v350
+   mostraba dos: cabecera vieja + espacio/PIN/presentacion). Las capas
+   anteriores excluian .parentHero y solo limpiaban su propio ambito.
+   Prioridad: presentacion > clave/perfil/calma > espacio > pagina.
+   No toca portadas, tarjetas, pictogramas, avatares de chat ni juegos. */
+var EXC='.book,[data-book],.card,.pic,.pic349,.chat-ava,.chatrow,.chat-row,.rc-ava,.puz,.puz-preview,.recipecard,figure,.avatar,.ok-mood-face,.choice,.pair,.tile,.fav,.asst-head,.okstory-dialog';
+function vis(el){if(!el)return false;var st=getComputedStyle(el);
+  if(st.display==='none'||st.visibility==='hidden'||+st.opacity===0)return false;
+  var r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function kind(img){var src=img.getAttribute('src')||'';
+  if(src.indexOf('okapizo-wordmark')>-1)return 'word';
+  if(src.indexOf('okapizo-emblem')>-1||src.indexOf('okapizo-logo')>-1)return 'emb';
+  return ''}
+function scopeRank(img){
+  if(img.closest('#okEntrada350'))return 0;
+  if(img.closest('#okClave350,#okPerfil350,#okCalma350,#okAuthOverlay.open,#okLockOverlay.open'))return 1;
+  if(img.closest('#okRole306'))return 2;
+  return 3}
+function clean(){
+  var imgs=[].slice.call(document.querySelectorAll('img')).filter(function(i){
+    return kind(i)&&!(i.closest&&i.closest(EXC))});
+  ['emb','word'].forEach(function(k){
+    var pool=imgs.filter(function(i){return kind(i)===k&&(vis(i)||i.dataset.ok351Dup==='1')});
+    if(!pool.length)return;
+    pool.sort(function(a,b){return scopeRank(a)-scopeRank(b)});
+    var keep=null;
+    for(var i=0;i<pool.length;i++){if(vis(pool[i])||pool[i].dataset.ok351Dup==='1'){keep=pool[i];break}}
+    pool.forEach(function(img){
+      if(img===keep){
+        if(img.dataset.ok351Dup==='1'){delete img.dataset.ok351Dup;
+          img.style.removeProperty('display');img.removeAttribute('aria-hidden')}
+        return}
+      if(img.dataset.ok351Dup!=='1'){img.dataset.ok351Dup='1';
+        img.style.setProperty('display','none','important');img.setAttribute('aria-hidden','true')}
+    });
+  });
+}
+var q=false;
+function queue(){if(q)return;q=true;requestAnimationFrame(function(){q=false;clean()})}
+try{new MutationObserver(queue).observe(document.documentElement,
+  {childList:true,subtree:true})}catch(e){}
+document.addEventListener('DOMContentLoaded',clean);
+window.addEventListener('load',clean);
+window.addEventListener('pageshow',clean);
+clean();
+document.addEventListener('click',function(){setTimeout(clean,30);setTimeout(clean,300)},true);
+window.__ok351Final={clean:clean};
+})();
+</script>
+
+<style id="ok-v352-sos-subespacio-css">
+/* v352 (Darwin 2026-12-27): el SOS incomoda en medio de la lista y no
+   tiene subespacio. Fuera de la lista: un solo boton circular pequeno,
+   minimalista y estrategico, con su espacio reservado abajo para que
+   nunca tape contenido ni estorbe entre las opciones. */
+.btn.sos,.card.sos,[data-act="sos345"]:not(#okSosFab351),
+.row.sos,[data-page="sos"]:not(#okSosFab351){display:none!important}
+#okSosFab351{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));
+ width:56px;height:56px;min-width:56px;border-radius:50%;border:2px solid #fff;
+ background:#c62828;color:#fff;font:800 14px Inter,system-ui,sans-serif;
+ letter-spacing:.5px;box-shadow:0 8px 20px rgba(180,20,20,.35);z-index:9990;
+ display:none;align-items:center;justify-content:center;cursor:pointer;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#okSosFab351.on{display:flex}
+#okSosFab351:active{transform:scale(.94)}
+body.ok-sos351-space #okRole306 .wrap,body.ok-sos351-space #main{padding-bottom:170px!important}
+</style>
+<script id="ok-v352-sos-subespacio">
+(function(){
+'use strict';
+/* SOS con subespacio propio: fuera de la lista, circular pequeno fijo
+   sobre la barra inferior. Al tocarlo abre su pantalla SOS de siempre
+   (ayuda inmediata, calma, persona de confianza, emergencias pais). */
+var fab=document.createElement('button');
+fab.id='okSosFab351';fab.type='button';fab.textContent='SOS';
+fab.setAttribute('aria-label','SOS · Ayuda inmediata');
+document.body.appendChild(fab);
+function vis(el){if(!el)return false;var st=getComputedStyle(el);
+ if(st.display==='none'||st.visibility==='hidden')return false;
+ var r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function inSos(){
+ var h=document.querySelector('#okRole306 h2');
+ return !!(h&&/SOS/.test(h.textContent||''));
+}
+function blocked(){
+ /* No en presentacion, terminos, selector ni clave: solo dentro de un espacio */
+ if(document.querySelector('#okEntrada350')&&vis(document.querySelector('#okEntrada350')))return true;
+ if(document.querySelector('#okClave350,#okPerfil350')&&
+    (vis(document.querySelector('#okClave350'))||vis(document.querySelector('#okPerfil350'))))return true;
+ var pin=document.querySelector('#okRole306 .pinDots');if(pin&&vis(pin))return true;
+ var ch=document.querySelector('.choice[data-role]');if(ch&&vis(ch)&&ch.closest('#okEntrada350,#okRole306'))return true;
+ return false;
+}
+function inside(){
+ var role=document.getElementById('okRole306');
+ if(role&&vis(role)&&role.querySelector('.wrap'))return true;
+ var main=document.querySelector('#main .page.on');
+ return !!(main&&vis(main));
+}
+function sync(){
+ var show=inside()&&!blocked()&&!inSos();
+ fab.classList.toggle('on',show);
+ document.body.classList.toggle('ok-sos351-space',show);
+}
+fab.onclick=function(){
+ var b=document.querySelector('[data-act="sos345"]:not(#okSosFab351)');
+ if(b){b.click();setTimeout(sync,60);return}
+ if(window.OK_SAFETY336&&window.OK_SAFETY336.openSOS)window.OK_SAFETY336.openSOS();
+ setTimeout(sync,60);
+};
+var q=false;
+function queue(){if(q)return;q=true;requestAnimationFrame(function(){q=false;sync()})}
+try{new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('DOMContentLoaded',sync);
+window.addEventListener('load',sync);window.addEventListener('pageshow',sync);
+document.addEventListener('click',function(){setTimeout(sync,80)},true);
+sync();
+window.__ok351Sos={sync:sync,fab:fab};
+})();
+</script>
+<style id="ok-v352-sensorial-css">
+.sens351{font-family:Inter,system-ui,sans-serif;color:#173f6e;text-align:left}
+.sens351 .card{background:#fffdf6;border:1px solid #eee0b8;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(11,53,86,.07)}
+.sens351 h3{margin:0 0 6px;color:#0b3556;font-size:20px}
+.sens351 h4{margin:16px 0 8px;color:#0b3556;font-size:16px;line-height:1.45}
+.sens351 p{margin:6px 0;line-height:1.55}
+.sens351 .desc{color:#4a6a8a}
+.sens351 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.sens351 .opt{border:2px solid #d9c98a;background:#fdf6e0;color:#0b3556;border-radius:999px;padding:10px 14px;font:700 14px Inter,system-ui;cursor:pointer;min-height:44px}
+.sens351 .opt.on{background:#0b3556;color:#fff;border-color:#d9a441}
+.sens351 textarea{width:100%;box-sizing:border-box;border:1px solid #d9c98a;border-radius:16px;padding:12px;font:400 15px Inter,system-ui;color:#173f6e;background:#fff;margin-top:6px}
+.sens351 label{display:block;font-weight:800;color:#0b3556;margin-top:14px}
+.sens351 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sens351 .acts button{background:#0b3556;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:800 15px Inter,system-ui;cursor:pointer;min-height:48px}
+.sens351 .acts button.light{background:#fdf6e0;color:#0b3556;border:2px solid #d9a441}
+.sens351 .saved{color:#1d7a3a;font-weight:800;min-height:22px}
+.sens351 .prog{font-weight:800;color:#0b3556}
+.to351 .act{border-top:1px solid #eee0b8;padding:12px 0}
+.to351 .act:first-of-type{border-top:0}
+.to351 strong{color:#0b3556}
+</style>
+<script id="ok-v352-sensorial">
+/* v352 Perfil sensorial Padres completo sentido por sentido (8 sentidos,
+   preguntas rellenables, guardado solo en el telefono) + Calma Ninos con
+   terapia ocupacional en casa. ES/EN. Orientativo: no diagnostica. */
+(function(){
+var KEY='okapizo:sensorial351';
+var OPTS={es:[['cuesta','Le cuesta mucho'],['aveces','A veces'],['busca','Lo busca / le gusta'],['bien','Sin problema'],['nose','No lo sé']],
+en:[['cuesta','Very hard for them'],['aveces','Sometimes'],['busca','Seeks it / likes it'],['bien','No problem'],['nose',"I don't know"]]};
+var SENSES=[
+{id:'vista',icon:'👀',es:['Vista','Cómo le afectan la luz, los colores y lo que ve.'],en:['Sight','How light, colours and what they see affect them.'],
+ q:{es:['La luz fuerte o el sol','Pantallas o luces que parpadean','Lugares con mucha gente, colores o movimiento'],en:['Bright light or sun','Screens or flickering lights','Places with many people, colours or movement']}},
+{id:'oido',icon:'👂',es:['Oído','Cómo le afectan los sonidos.'],en:['Hearing','How sounds affect them.'],
+ q:{es:['Ruidos fuertes o repentinos (timbre, aspiradora, globos)','Mucha gente hablando a la vez','Sonidos concretos (secador, sirenas, masticar, llanto)'],en:['Loud or sudden noises (doorbell, vacuum, balloons)','Many people talking at once','Specific sounds (hair dryer, sirens, chewing, crying)']}},
+{id:'tacto',icon:'✋',es:['Tacto','Cómo siente la ropa, el contacto y las texturas en la piel.'],en:['Touch','How clothes, contact and textures feel on their skin.'],
+ q:{es:['Etiquetas, costuras o cierta ropa','Que le toquen o abracen sin avisar','Manos sucias, arena, masa o agua en la cara'],en:['Labels, seams or certain clothes','Being touched or hugged without warning','Dirty hands, sand, dough or water on the face']}},
+{id:'gusto',icon:'👅',es:['Gusto','Cómo siente los sabores y las texturas al comer.'],en:['Taste','How flavours and textures feel when eating.'],
+ q:{es:['Texturas de la comida (blando, mezclado, grumoso)','Sabores nuevos o comidas mezcladas','Comida muy caliente o muy fría'],en:['Food textures (soft, mixed, lumpy)','New flavours or mixed foods','Very hot or very cold food']}},
+{id:'olfato',icon:'👃',es:['Olfato','Cómo le afectan los olores.'],en:['Smell','How smells affect them.'],
+ q:{es:['Olores de comida','Perfumes o productos de limpieza','Lugares nuevos por su olor'],en:['Food smells','Perfumes or cleaning products','New places because of their smell']}},
+{id:'propio',icon:'💪',es:['Propiocepción','La presión y la posición del cuerpo: abrazos fuertes, empujar, saltar, saber dónde está su cuerpo sin mirar.'],en:['Proprioception','Body pressure and position: strong hugs, pushing, jumping, knowing where their body is without looking.'],
+ q:{es:['Busca abrazos fuertes, apretarse o empujar','Choca, tropieza o calcula mal su fuerza','Le calma el peso: manta, cojines, saltar o empujar'],en:['Seeks strong hugs, squeezing or pushing','Bumps, trips or misjudges their strength','Weight calms them: blanket, cushions, jumping or pushing']}},
+{id:'vestibular',icon:'🎠',es:['Vestibular (equilibrio)','El movimiento y el equilibrio: girar, columpiarse, marearse.'],en:['Vestibular (balance)','Movement and balance: spinning, swinging, feeling dizzy.'],
+ q:{es:['Columpios, girar o dar vueltas','Viajar en coche (mareo)','Alturas y escaleras, o busca trepar mucho'],en:['Swings, spinning or turning','Travelling by car (sickness)','Heights and stairs, or seeks climbing a lot']}},
+{id:'intero',icon:'💛',es:['Interocepción','Las señales de dentro del cuerpo: hambre, sed, baño, cansancio, dolor, calor o frío.'],en:['Interoception','Signals from inside the body: hunger, thirst, toilet, tiredness, pain, heat or cold.'],
+ q:{es:['Nota cuándo tiene hambre o sed','Nota a tiempo que necesita ir al baño','Nota cansancio, dolor, calor o frío (o se da cuenta tarde)'],en:['Notices when they are hungry or thirsty','Notices in time they need the toilet','Notices tiredness, pain, heat or cold (or notices late)']}}
+];
+var T={es:{intro:'💛 Perfil sensorial completo, sentido por sentido',p1:'Rellénalo con calma, observando a tu hijo en el día a día. No es un examen ni un diagnóstico: es una guía para ayudarle mejor en casa y compartirla con su colegio o su terapeuta ocupacional si quieres.',p2:'En cada sentido marca lo que más se parece a tu hijo y escribe qué le ayuda. Se guarda solo en este teléfono.',prog:function(a,b){return 'Respondidas '+a+' de '+b+' preguntas'},note:'¿Qué le ayuda en este sentido? (opcional)',notePh:'Ej.: auriculares, avisar antes, su manta…',final:'💛 Para cerrar',calm:'Lo que mejor le calma',calmPh:'Ej.: rincón tranquilo, abrazo fuerte, su peluche…',signs:'Señales de que se está saturando',signsPh:'Ej.: se tapa los oídos, llora, se va…',save:'💾 Guardar perfil',saved:'Guardado 💛 Solo en este teléfono.',copy:'📋 Copiar resumen para el colegio / terapeuta',copied:'Resumen copiado 💛 Pégalo donde quieras compartirlo.',del:'Borrar perfil',delAsk:'¿Borrar todo el perfil sensorial guardado en este teléfono?',warn:'Esto orienta y acompaña: no diagnostica ni sustituye la valoración de un profesional. Si algo te preocupa, coméntalo con su pediatra o terapeuta ocupacional.',sumTitle:'Perfil sensorial OKAPIZO'},
+en:{intro:'💛 Complete sensory profile, sense by sense',p1:'Fill it in calmly, watching your child day to day. It is not a test or a diagnosis: it is a guide to help them better at home and to share with their school or occupational therapist if you wish.',p2:'For each sense, mark what fits your child best and write what helps them. It is saved only on this phone.',prog:function(a,b){return 'Answered '+a+' of '+b+' questions'},note:'What helps them with this sense? (optional)',notePh:'E.g.: headphones, warning first, their blanket…',final:'💛 To finish',calm:'What calms them best',calmPh:'E.g.: quiet corner, strong hug, their soft toy…',signs:'Signs they are becoming overloaded',signsPh:'E.g.: covers ears, cries, walks away…',save:'💾 Save profile',saved:'Saved 💛 Only on this phone.',copy:'📋 Copy summary for school / therapist',copied:'Summary copied 💛 Paste it wherever you want to share it.',del:'Delete profile',delAsk:'Delete the whole sensory profile saved on this phone?',warn:'This guides and supports: it does not diagnose or replace a professional assessment. If something worries you, talk to their paediatrician or occupational therapist.',sumTitle:'OKAPIZO sensory profile'}};
+function lang(){try{var l=localStorage.getItem('okapizo:lang-fixed');if(l==='en'||l==='es')return l;var r=JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}');if(r.lang==='en')return 'en'}catch(e){}return 'es'}
+function role(){try{var r=JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}');return r.role||r.space||''}catch(e){return ''}}
+function vis(el){if(!el)return false;var st=getComputedStyle(el);if(st.display==='none'||st.visibility==='hidden')return false;var b=el.getBoundingClientRect();return b.width>0&&b.height>0}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function store(d){d.updated=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+ /* compatibilidad con lo que ya leian recetas/otras pantallas */
+ try{var old=JSON.parse(localStorage.getItem('okapizo:sensory345')||'{}');var a=d.answers||{};
+ old.noise=(a['oido-0']==='cuesta'||a['oido-1']==='cuesta');old.light=(a['vista-0']==='cuesta');old.touch=(a['tacto-1']==='cuesta');
+ localStorage.setItem('okapizo:sensory345',JSON.stringify(old))}catch(e){}}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function summary(l,d){var t=T[l],lines=[t.sumTitle];SENSES.forEach(function(s){lines.push('');lines.push(s.icon+' '+s[l][0]);
+ s.q[l].forEach(function(q,i){var v=(d.answers||{})[s.id+'-'+i];var o=OPTS[l].filter(function(x){return x[0]===v})[0];if(o)lines.push('- '+q+': '+o[1])});
+ var n=(d.notes||{})[s.id];if(n)lines.push((l==='en'?'What helps: ':'Qué le ayuda: ')+n)});
+ if(d.calm){lines.push('');lines.push(t.calm+': '+d.calm)}if(d.signs)lines.push(t.signs+': '+d.signs);return lines.join('\n')}
+function buildSensory(h){
+ var l=lang(),t=T[l],d=load();d.answers=d.answers||{};d.notes=d.notes||{};
+ var wrap=h.closest('.wrap')||h.parentElement;if(!wrap||document.getElementById('okSens351'))return;
+ wrap.querySelectorAll('[data-sensory]').forEach(function(b){b.style.display='none'});
+ var total=SENSES.length*3;
+ var answered=Object.keys(d.answers).filter(function(k){return d.answers[k]}).length;
+ var html='<div class="sens351" id="okSens351"><div class="card"><h3>'+t.intro+'</h3><p>'+t.p1+'</p><p>'+t.p2+'</p><p class="prog" id="sensProg351">'+t.prog(answered,total)+'</p></div>';
+ SENSES.forEach(function(s){html+='<div class="card"><h3>'+s.icon+' '+s[l][0]+'</h3><p class="desc">'+s[l][1]+'</p>';
+  s.q[l].forEach(function(q,i){var key=s.id+'-'+i;html+='<h4>'+q+'</h4><div class="opts" data-q="'+key+'">'+OPTS[l].map(function(o){return '<button type="button" class="opt'+(d.answers[key]===o[0]?' on':'')+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'});
+  html+='<label>'+t.note+'<textarea data-note="'+s.id+'" rows="2" placeholder="'+esc(t.notePh)+'">'+esc(d.notes[s.id])+'</textarea></label></div>'});
+ html+='<div class="card"><h3>'+t.final+'</h3>'
+  +'<label>'+t.calm+'<textarea id="sensCalm351" rows="2" placeholder="'+esc(t.calmPh)+'">'+esc(d.calm)+'</textarea></label>'
+  +'<label>'+t.signs+'<textarea id="sensSigns351" rows="2" placeholder="'+esc(t.signsPh)+'">'+esc(d.signs)+'</textarea></label>'
+  +'<div class="acts"><button type="button" id="sensSave351">'+t.save+'</button><button type="button" class="light" id="sensCopy351">'+t.copy+'</button><button type="button" class="light" id="sensDel351">'+t.del+'</button></div>'
+  +'<p class="saved" id="sensSaved351"></p><p class="desc">'+t.warn+'</p></div></div>';
+ var anchor=wrap.querySelector('.obj350')||h;anchor.insertAdjacentHTML('afterend',html);
+ var root=document.getElementById('okSens351');
+ function prog(){var a=Object.keys(d.answers).filter(function(k){return d.answers[k]}).length;var p=document.getElementById('sensProg351');if(p)p.textContent=t.prog(a,total)}
+ function collect(){root.querySelectorAll('[data-note]').forEach(function(x){d.notes[x.dataset.note]=x.value.trim()});
+  d.calm=(document.getElementById('sensCalm351')||{}).value||'';d.signs=(document.getElementById('sensSigns351')||{}).value||'';d.calm=d.calm.trim();d.signs=d.signs.trim()}
+ root.querySelectorAll('.opts').forEach(function(g){g.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+  var key=g.dataset.q;d.answers[key]=(d.answers[key]===b.dataset.v)?'':b.dataset.v;
+  g.querySelectorAll('.opt').forEach(function(x){x.classList.toggle('on',x.dataset.v===d.answers[key])});
+  collect();store(d);prog()}})});
+ root.querySelectorAll('textarea').forEach(function(x){x.addEventListener('change',function(){collect();store(d)})});
+ document.getElementById('sensSave351').onclick=function(){collect();store(d);document.getElementById('sensSaved351').textContent=t.saved};
+ document.getElementById('sensCopy351').onclick=function(){collect();store(d);var txt=summary(l,d);
+  function done(){document.getElementById('sensSaved351').textContent=t.copied}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){prompt(t.copy,txt)})}else prompt(t.copy,txt)};
+ document.getElementById('sensDel351').onclick=function(){if(confirm(t.delAsk)){try{localStorage.removeItem(KEY)}catch(e){}var el=document.getElementById('okSens351');if(el)el.remove();buildSensory(h)}};
+}
+/* ---- Calma Ninos: terapia ocupacional en casa ---- */
+var TO={es:{h:'✋ Terapia ocupacional en casa',p:'Actividades sensoriales seguras para calmar el cuerpo, siempre con un adulto cerca. Si no le gusta, se para: nunca obligar.',
+ acts:[['👐 Masas y pinzas','Amasar plastilina o masa, pasar bolitas con pinzas o trasvasar agua y arroz de un vaso a otro.','Manos ocupadas y presión suave: baja la inquietud.'],
+ ['🤗 Presión que abraza','Abrazo fuerte si lo pide, manta o cojines encima de las piernas, o empujar la pared con las manos.','La presión profunda (propiocepción) ayuda a sentir el cuerpo y calmarse.'],
+ ['🧱 Camino de cojines','Caminar despacio sobre cojines en el suelo, de la mano de un adulto.','Equilibrio (vestibular) a su ritmo, sin miedo.'],
+ ['🫧 Soplar despacio','Burbujas o soplar una vela sin apagarla, como en el círculo de respiración.','Soplar largo y despacio ayuda a soltar el aire y bajar el ritmo.'],
+ ['📦 Caja sensorial','Una caja con arroz, lentejas o arena y juguetes escondidos para buscar con las manos.','Tacto a su manera: él decide cuánto toca.'],
+ ['🎠 Balanceo suave','Mecerse despacio en una silla mecedora, hamaca o en brazos, si le gusta.','Movimiento rítmico y predecible que suele calmar.']],
+ warn:'Esto acompaña en casa y no sustituye a su terapeuta ocupacional. Ante dudas, pregúntale a su profesional de confianza.'},
+en:{h:'✋ Occupational therapy at home',p:'Safe sensory activities to calm the body, always with an adult nearby. If they do not like it, stop: never force.',
+ acts:[['👐 Dough and tweezers','Knead play dough, move small balls with tweezers, or pour water and rice from cup to cup.','Busy hands and gentle pressure: eases restlessness.'],
+ ['🤗 Hugging pressure','A strong hug if they ask for it, a blanket or cushions over their legs, or pushing the wall with their hands.','Deep pressure (proprioception) helps them feel their body and calm down.'],
+ ['🧱 Cushion path','Walk slowly over cushions on the floor, holding an adult hand.','Balance (vestibular) at their pace, without fear.'],
+ ['🫧 Blow slowly','Bubbles, or blow a candle without putting it out, like the breathing circle.','Long, slow blowing helps release air and slow down.'],
+ ['📦 Sensory box','A box with rice, lentils or sand and hidden toys to find with their hands.','Touch their way: they decide how much to touch.'],
+ ['🎠 Gentle rocking','Rock slowly in a rocking chair, hammock or in arms, if they like it.','Rhythmic, predictable movement that usually calms.']],
+ warn:'This supports at home and does not replace their occupational therapist. If in doubt, ask their trusted professional.'}};
+function buildTO(h){
+ if(document.getElementById('okTO351'))return;
+ var wrap=h.closest('.wrap')||h.parentElement;if(!wrap)return;
+ var l=lang(),t=TO[l];
+ var html='<div class="sens351 to351" id="okTO351"><div class="card"><h3>'+t.h+'</h3><p>'+t.p+'</p>'
+  +t.acts.map(function(a){return '<div class="act"><strong>'+a[0]+'</strong><p>'+a[1]+'</p><p class="desc">💛 '+a[2]+'</p></div>'}).join('')
+  +'<p class="desc">'+t.warn+'</p></div></div>';
+ wrap.insertAdjacentHTML('beforeend',html);
+}
+function sync(){
+ document.querySelectorAll('h1,h2').forEach(function(h){
+  if(!vis(h))return;var tx=(h.textContent||'').trim();
+  if(/^(✋\s*)?(Perfil sensorial|Sensory profile)$/.test(tx))buildSensory(h);
+  if(/Calma para niños|Calm for children/.test(tx))buildTO(h);
+  else if(role()==='nino'&&/^(🌙\s*)?(Calma|Calm)$/.test(tx))buildTO(h);
+ });
+}
+var q=false;function queue(){if(q)return;q=true;requestAnimationFrame(function(){q=false;sync()})}
+try{new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('click',function(){setTimeout(sync,90)},true);
+document.addEventListener('DOMContentLoaded',sync);window.addEventListener('load',sync);window.addEventListener('pageshow',sync);
+sync();window.__ok351Sensorial={sync:sync,senses:SENSES.length};
+})();
+</script>
+
+<style id="ok-v352-frase-css">
+/* v352 frase del dia tal cual era (.home-phrase), primera al abrir
+   cada perfil Niños/Jóvenes/Adultos/Padres: leer, escuchar, compartir. */
+#okRole306 .home-phrase{background:#fdf8ec;border:1px solid #f0e2bc;border-radius:18px;padding:10px 14px;margin:0 0 12px;text-align:left;font-family:Inter,system-ui,sans-serif}
+#okRole306 .home-phrase small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6d1f}
+#okRole306 .home-phrase p{font-size:15.5px;font-weight:600;line-height:1.4;color:#173a56;margin:3px 0 8px}
+#okRole306 .home-phrase .hp-row{display:flex;gap:8px}
+#okRole306 .home-phrase button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ecd9a8;background:#fff;color:#173a56;font:650 14px Inter,system-ui,sans-serif;box-shadow:none;cursor:pointer}
+@media(max-width:400px){#okRole306 .home-phrase button{flex:1;white-space:nowrap;font-size:13.5px;padding:8px 10px}}
+</style>
+<script id="ok-v352-frase">
+(function(){
+'use strict';
+function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
+function lang(){return st().lang==='en'?'en':'es'}
+function vis(e){if(!e)return false;var c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&r.width>0&&r.height>0}
+function idx(){try{if(typeof phraseIndex==='function')return phraseIndex()}catch(e){}
+ var d=new Date(),days=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+ return ((days*4+Math.floor(d.getHours()/6))%14+14)%14}
+function phrase(l,i){try{if(typeof PHRASES!=='undefined'&&PHRASES[l]&&PHRASES[l][i])return PHRASES[l][i]}catch(e){}
+ return l==='en'?'Every heart has a voice. OKAPIZO helps you hear it.':'Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla.'}
+var audio=null;
+function listen(l,i,text){
+ try{document.querySelectorAll('audio').forEach(function(a){try{a.pause()}catch(e){}})}catch(e){}
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ var who=st().voice==='hombre'?'padre':'madre';
+ var src='audio/'+l+'/'+who+'-frase-'+String(i+1).padStart(2,'0')+'.mp3?v=351';
+ try{if(audio){audio.pause();audio=null}audio=new Audio(src);audio.volume=1;
+  var p=audio.play();if(p&&p.catch)p.catch(function(){});
+ }catch(e){}
+}
+function share(l,text,btn){
+ var txt='💛 '+text+'\n— OKAPIZO',url='https://okapizo.com/app/';
+ function copied(){var old=btn.textContent;btn.textContent=l==='en'?'💛 Copied':'💛 Copiada';
+  setTimeout(function(){btn.textContent=old},2200)}
+ if(navigator.share){navigator.share({title:l==='en'?'Phrase of the day':'Frase del día',text:txt,url:url}).catch(function(e){
+  if(e&&e.name==='AbortError')return;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt+'\n'+url).then(copied).catch(function(){})});return}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt+'\n'+url).then(copied).catch(function(){});
+}
+function homeWrap(){
+ var root=document.getElementById('okRole306');if(!root||!vis(root))return null;
+ var role=st().role;if(['nino','joven','adulto','padres'].indexOf(role)<0)return null;
+ var wrap=root.querySelector('.wrap');if(!wrap||!vis(wrap))return null;
+ if(wrap.querySelector('.pinDots')||wrap.querySelector('.choice[data-role]'))return null;
+ var isHome=false;
+ if(role==='nino')isHome=!!wrap.querySelector('.kid349-main');
+ else if(role==='padres')isHome=!!wrap.querySelector('.parentHero');
+ else isHome=!!(wrap.querySelector('[data-act="phrase"]')&&wrap.querySelector('[data-act="calm"]')&&wrap.querySelector('[data-act="choose"]'));
+ return isHome?wrap:null;
+}
+function sync(){
+ var wrap=homeWrap();if(!wrap)return;
+ var l=lang(),i=idx(),text=phrase(l,i);
+ var card=wrap.querySelector(':scope > .home-phrase[data-frase351]');
+ if(card&&card.dataset.lang===l&&+card.dataset.idx===i)return;
+ if(card)card.remove();
+ card=document.createElement('section');card.className='home-phrase';card.dataset.frase351='1';
+ card.dataset.lang=l;card.dataset.idx=i;
+ card.setAttribute('aria-label',l==='en'?'Phrase of the day':'Frase del día');
+ var small=document.createElement('small');small.textContent='💛 '+(l==='en'?'Phrase of the day':'Frase del día');
+ var p=document.createElement('p');p.textContent=text;
+ var row=document.createElement('div');row.className='hp-row';
+ var b1=document.createElement('button');b1.type='button';
+ b1.textContent=l==='en'?'🔊 Listen to the phrase':'🔊 Escuchar la frase';
+ b1.addEventListener('click',function(){listen(l,i,text)});
+ var b2=document.createElement('button');b2.type='button';
+ b2.textContent='💛 '+(l==='en'?'Share':'Compartir');
+ b2.addEventListener('click',function(){share(l,text,b2)});
+ row.appendChild(b1);row.appendChild(b2);
+ card.appendChild(small);card.appendChild(p);card.appendChild(row);
+ var anchor=wrap.querySelector(':scope > .parentHero, :scope > h1, :scope > h2');
+ if(anchor)wrap.insertBefore(card,anchor);else wrap.insertBefore(card,wrap.firstChild);
+}
+var q=false;function queue(){if(q)return;q=true;requestAnimationFrame(function(){q=false;sync()})}
+try{new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('click',function(){setTimeout(sync,90)},true);
+document.addEventListener('DOMContentLoaded',sync);window.addEventListener('load',sync);
+window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+setInterval(sync,60000);
+sync();window.__ok351Frase={sync:sync};
+})();
+</script>
+
+<style id="ok-v352-calma-rutas-css">
+/* v352 rutas Calma/Mi familia: la pantalla Calma por edad siempre
+   visible y tocable encima del inicio (debajo de la clave del espacio). */
+#okCalma350{z-index:2147482500!important;visibility:visible!important;pointer-events:auto!important}
+</style>
+<script id="ok-v352-calma-rutas">
+(function(){
+'use strict';
+/* v352 (Darwin 2026-12-27): Calma no abria en ningun perfil y en Padres
+   Mi familia entraba a Calma. Causa: la puerta antigua de sesion
+   (ok-preentry + intro "Entrar sin sesion") seguia abierta tapando el
+   inicio nuevo tras la presentacion: el toque a Calma caia en esa puerta
+   y el toque a Mi familia caia en su boton Calma. La presentacion nueva
+   con terminos y clave por espacio ES la entrada: la puerta antigua se
+   cierra al entrar a un espacio y no vuelve a tapar las rutas. */
+var SPACES=['nino','joven','adulto','padres'];
+function role(){try{var r=(JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}).role;return SPACES.indexOf(r)>=0?r:''}catch(e){return ''}}
+function legal(){try{return !!localStorage.getItem('okapizo:legal:v335')}catch(e){return false}}
+function entradaReciente(){try{var t=+sessionStorage.getItem('okapizo:entrada350');return !!(t&&Date.now()-t<600000)}catch(e){return false}}
+function dismissOldAuth(){
+  if(!role()||!legal())return;
+  var seen=false;try{seen=localStorage.getItem('okapizo:welcome-seen')==='1'}catch(e){}
+  if(seen&&!entradaReciente())return; /* cierre de sesion deliberado: no reabrir */
+  try{localStorage.setItem('okapizo:welcome-seen','1');localStorage.removeItem('okapizo:signed-out')}catch(e){}
+  document.documentElement.classList.remove('ok-preentry');
+  ['okAuthOverlay','okLockOverlay'].forEach(function(id){
+    var o=document.getElementById(id);
+    if(o&&o.classList.contains('open')){o.classList.remove('open');o.innerHTML='';o.style.display='none'}
+  });
+}
+dismissOldAuth();
+document.addEventListener('DOMContentLoaded',dismissOldAuth);
+window.addEventListener('load',dismissOldAuth);
+window.addEventListener('pageshow',dismissOldAuth);
+setInterval(dismissOldAuth,800);
+/* Mi familia va a Mi familia: nunca a Calma. */
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('[data-act="parentFamily"]');
+  if(!el)return;
+  dismissOldAuth();
+  var c=document.getElementById('okCalma350');if(c)c.remove();
+},true);
+/* Calma abre siempre la de tu edad, en los 4 perfiles. */
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('[data-act="calm"],[data-page="calma"],a[href="#calma"]');
+  if(!el)return;
+  dismissOldAuth();
+  setTimeout(function(){
+    if(document.getElementById('okCalma350'))return;
+    if(document.querySelector('#okClave350,#okPerfil350,#okEntrada350'))return;
+    if(window.OK_SEPARADAS350&&window.OK_SEPARADAS350.showCalma){
+      window.OK_SEPARADAS350.showCalma(role()||document.body.dataset.space350||'adulto');
+    }
+  },60);
+},true);
+window.__ok351CalmaRutas={dismissOldAuth:dismissOldAuth};
+})();
+</script>
+<style id="ok-v352-parlante-css">
+.parl351{background:#fff8e7;border:1.5px solid #d9a441;border-radius:18px;padding:14px 16px;margin:12px 0;text-align:left;font-family:Inter,system-ui,sans-serif}
+.parl351 h3{margin:0 0 8px;color:#0b3556;font-size:17px}
+.parl351 p{margin:6px 0;line-height:1.55;color:#173f6e}
+.okParl351Btn{background:#0b3556;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:800 16px Inter,system-ui;cursor:pointer;margin-top:8px;min-height:48px;touch-action:manipulation}
+.okParl351Mini{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;border-radius:50%;border:1.5px solid #d9a441;background:#fff8e7;font-size:20px;cursor:pointer;margin:4px 0 4px 8px;vertical-align:middle;touch-action:manipulation}
+.okParl351Mini.on{background:#0b3556}
+</style>
+<script id="ok-v352-parlante">
+/* v352 parlante en todo texto: cada parte con su tarjeta escrita
+   (Objetivo/Funcion/Aqui encontraras o texto exacto) y boton Escuchar con
+   voz natural grabada ES/EN mujer/hombre; y parlante pequeno en cada texto
+   explicativo largo, que reproduce el clip grabado de su seccion.
+   Sin TTS robotizado del movil. */
+(function(){
+'use strict';
+var DATA={"terapia": {"es": ["Hola, bienvenido a Terapia ocupacional", "ayudarte a aplicar en casa, con calma y sin forzar, lo que tu hijo necesita para su cuerpo y sus sentidos.", "ejercicios sencillos paso a paso para el tacto, el movimiento, la fuerza y la coordinación, pensados para padres. Cada ejercicio dice para qué sirve, cómo hacerlo y cuándo parar.", "actividades cortas y seguras para hacer en familia, con botón Escuchar en cada texto. No sustituye a su terapeuta: acompaña lo que ya trabajan."], "en": ["Hello, welcome to Occupational therapy", "to help you apply at home, calmly and with no forcing, what your child needs for their body and senses.", "simple step-by-step exercises for touch, movement, strength and coordination, made for parents. Each exercise says what it is for, how to do it and when to stop.", "short, safe activities to do as a family, with a Listen button on every text. It does not replace their therapist: it supports what you already work on."]}, "fono": {"es": ["Hola, bienvenido a Ayudas fonoaudiológicas", "apoyar la comunicación de tu hijo en casa, a su ritmo, para que cada vez pueda decir más de lo que siente y necesita.", "ejercicios suaves de respiración, soplo, sonidos, palabras y frases, paso a paso y sin presión. Si hoy no sale, se intenta mañana: sin castigo y sin prisa.", "actividades cortas para practicar jugando en familia, con botón Escuchar en cada texto. No sustituye a su fonoaudiólogo: acompaña su trabajo."], "en": ["Hello, welcome to Speech and language support", "to support your child's communication at home, at their pace, so they can say more of what they feel and need.", "gentle breathing, blowing, sounds, words and phrases exercises, step by step and with no pressure. If it does not come today, try tomorrow: no punishment, no rush.", "short activities to practise through play as a family, with a Listen button on every text. It does not replace their speech therapist: it supports their work."]}, "terminos": {"es": ["Hola, estos son los Términos y condiciones", "que sepas con claridad qué es OKAPIZO, qué hace y qué no hace, sin letra pequeña.", "OKAPIZO acompaña a tu familia: no diagnostica, no sustituye a médicos ni terapeutas, y SOS no llama por ti a emergencias. Tus datos se guardan en este teléfono y no se venden.", "las reglas completas escritas para leerlas con calma, y este botón Escuchar para oírlas en tu idioma."], "en": ["Hello, these are the Terms and conditions", "so you know clearly what OKAPIZO is, what it does and what it does not do, with no small print.", "OKAPIZO supports your family: it does not diagnose, it does not replace doctors or therapists, and SOS does not call emergency services for you. Your data stays on this phone and is never sold.", "the full rules written down to read calmly, and this Listen button to hear them in your language."]}, "sugerencia": {"es": ["Hola, esto es Sugerencia", "escucharte a ti, porque OKAPIZO crece con lo que las familias de verdad necesitan.", "nos escribes qué mejorar, qué falta o qué no se entiende, y tu mensaje llega a nuestro correo para leerlo y trabajar en ello.", "un espacio corto y claro para escribir, con botón Escuchar en cada texto."], "en": ["Hello, this is Suggestion", "to listen to you, because OKAPIZO grows with what families truly need.", "you write to us what to improve, what is missing or what is not clear, and your message reaches our email so we can read it and work on it.", "a short, clear space to write, with a Listen button on every text."]}, "clasificacion": {"es": ["Hola, esto es Clasificación", "saber cómo lo estamos haciendo para ti y tu familia, con tu opinión honesta.", "nos cuentas qué te ayuda, qué te gusta y qué debemos corregir. Tu respuesta nos ayuda a mejorar OKAPIZO para todas las familias.", "una forma sencilla de opinar, con botón Escuchar en cada texto."], "en": ["Hello, this is Rating", "to know how we are doing for you and your family, with your honest opinion.", "you tell us what helps you, what you like and what we must fix. Your answer helps us improve OKAPIZO for every family.", "a simple way to share your opinion, with a Listen button on every text."]}, "familia": {"es": ["Hola, bienvenido a Mi familia", "Aquí guardas a tu gente con foto y nombre. Al tocar a una persona, OKAPIZO dice cuánto la quieres. Todo queda solo en este teléfono."], "en": ["Hello, welcome to My family", "Here you keep your people with a photo and a name. When you tap a person, OKAPIZO says how much you love them. Everything stays only on this phone."]}, "configuracion": {"es": ["Hola, bienvenido a Configuración", "Aquí configuras todo, una cosa cada vez. Idioma: español o inglés para toda la app. Voz: mujer u hombre para que OKAPIZO te hable. PIN de padres: tu clave de 4 números para proteger el espacio de padres. Google o correo: enlaza tu cuenta. Términos y condiciones: las reglas claras, sin letra pequeña. Sugerencia: escríbenos qué mejorar. Clasificación: cuéntanos cómo lo estamos haciendo. Tus datos quedan protegidos en este teléfono."], "en": ["Hello, welcome to Settings", "Here you set everything up, one thing at a time. Language: Spanish or English for the whole app. Voice: woman or man, so OKAPIZO speaks to you. Parent PIN: your 4-digit key to protect the parent space. Google or email: link your account. Terms and Conditions: the clear rules, with no small print. Suggestion: write to us about what to improve. Rating: tell us how we are doing. Your data stays protected on this phone."]}, "mivoz": {"es": ["Hola, bienvenido a Mi voz", "Aquí dices lo que necesitas sin tener que hablar. Toca una imagen o una frase y OKAPIZO lo dice en voz alta, en tu idioma y con la voz que elegiste. También puedes guardar tus favoritos y a tu familia."], "en": ["Hello, welcome to My voice", "Here you say what you need without having to speak. Tap a picture or a phrase and OKAPIZO says it out loud, in your language and with your chosen voice. You can also save favourites and your family."]}};
+var BASE=/\/juegos\//.test(location.pathname)?'../':'';
+var MATCH=[
+ ['terapia',/Terapia ocupacional|Occupational therapy/i],
+ ['fono',/Fonoaudiolog|Speech and language|Speech therapy/i],
+ ['terminos',/T[ée]rminos y condiciones|Terms and conditions/i],
+ ['sugerencia',/^Sugerencia$|^Suggestion$/i],
+ ['clasificacion',/^Clasificaci[óo]n$|^Rating$/i],
+ ['familia',/Mi familia|My family/i],
+ ['configuracion',/Configuraci[óo]n f[áa]cil|^Configuraci[óo]n$|^Settings$/i],
+ ['mivoz',/Mi voz|My voice|^Pictogramas$|^Pictograms$/i],
+ ['perfil',/Perfil sensorial|Sensory profile/i],
+ ['recetas',/Recetas|Recipes/i],
+ ['rutinas',/Rutinas|Routines|Armar mi d[ií]a|Build my day/i],
+ ['coleccion',/Audiolibros|Audiobooks|Colecci[oó]n|Collection/i],
+ ['conecta',/^Conecta/i],
+ ['juegos',/^Juegos|^Games|Juegos en familia|Family games|Aprender jugando|Learn by playing/i],
+ ['calma',/^Calma|^Calm/i],
+ ['sos',/SOS/],
+ ['inicio',/Nuestra misi[óo]n|Our mission|Misi[óo]n, visi[óo]n|Mission, vision/i]];
+var HASH={'#calma':'calma','#sos':'sos','#aprender':'juegos','#rutinas':'rutinas',
+ '#recetas':'recetas','#perfil':'perfil','#conecta':'conecta','#audiolibros':'coleccion',
+ '#coleccion':'coleccion','#hablar':'mivoz'};
+function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')}catch(e){return{}}}
+function lang(){var s=st();if(s.lang)return s.lang==='en'?'en':'es';
+ try{return localStorage.getItem('okapizo:lang-fixed')==='en'?'en':'es'}catch(e){return'es'}}
+function voice(){var s=st();if(s.voice)return s.voice==='hombre'?'hombre':'mujer';
+ try{return localStorage.getItem('okapizo:voice342')==='hombre'?'hombre':'mujer'}catch(e){return'mujer'}}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function visible(el){return !!(el&&(el.offsetParent||el.getClientRects().length))}
+function keyOf(txt){for(var i=0;i<MATCH.length;i++)if(MATCH[i][1].test(txt))return MATCH[i][0];return null}
+function urlFor(key){
+ if(key==='inicio')return BASE+'audio/inicio/inicio-'+lang()+'-'+voice()+'.mp3?v=351';
+ return BASE+'audio/secciones/'+key+'-'+lang()+'-'+voice()+'.mp3?v=351';}
+var audio=null,curBtn=null;
+function resetBtn(){if(curBtn){curBtn.classList.remove('on');
+ curBtn.innerHTML=curBtn.dataset.parlLabel||'🔊';curBtn=null}}
+function play(key,btn){
+ var en=lang()==='en';
+ if(audio&&curBtn===btn&&!audio.paused){audio.pause();resetBtn();return}
+ try{document.querySelectorAll('audio').forEach(function(a){a.pause()})}catch(x){}
+ if(audio)audio.pause();
+ resetBtn();
+ audio=new Audio(urlFor(key));audio.volume=1;curBtn=btn;
+ btn.classList.add('on');
+ if(btn.dataset.parlLabel)btn.innerHTML='⏸ '+(en?'Stop':'Parar');
+ audio.onended=resetBtn;
+ var tried=false;
+ function go(){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){
+   if(!tried){tried=true;setTimeout(go,250);return}
+   resetBtn();if(btn.dataset.parlLabel)btn.innerHTML='🔊 '+(en?'Tap again to listen':'Toca otra vez para escuchar');});}
+ go();
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-parl351]');
+ if(!b)return;e.preventDefault();e.stopPropagation();play(b.dataset.parl351,b);
+},true);
+function card(key){
+ var en=lang()==='en',d=DATA[key][en?'en':'es'];
+ var L=en?['Goal','What it does','Here you will find','Listen']:['Objetivo','Función','Aquí encontrarás','Escuchar'];
+ var el=document.createElement('section');el.className='parl351';el.dataset.parlCard=key;
+ var html='<h3>💛 '+esc(d[0])+'</h3>';
+ if(d.length===2){html+='<p>'+esc(d[1])+'</p>'}
+ else{html+='<p><b>'+L[0]+':</b> '+esc(d[1])+'</p><p><b>'+L[1]+':</b> '+esc(d[2])+'</p><p><b>'+L[2]+':</b> '+esc(d[3])+'</p>'}
+ html+='<button type="button" class="okParl351Btn" data-parl351="'+key+'" data-parl-label="🔊 '+L[3]+'">🔊 '+L[3]+'</button>';
+ el.innerHTML=html;return el;
+}
+var SPACEKEY=[['familia',/^Padres$|^Parents$/i],['mivoz',/^Ni[ñn]os$|^Children$/i],
+ ['juegos',/^J[óo]venes$|^Young people$|^Teens$/i],['calma',/^Adultos$|^Adults$/i]];
+function spaceKeyOf(txt){for(var i=0;i<SPACEKEY.length;i++)if(SPACEKEY[i][1].test(txt))return SPACEKEY[i][0];return null}
+var cachedKey=null,cachedAt=0;
+function screenKey(el){
+ var now=Date.now();
+ if(cachedKey&&now-cachedAt<1500)return cachedKey;
+ var hs=document.querySelectorAll('h1,h2');
+ for(var i=0;i<hs.length;i++){if(!hs[i].offsetParent)continue;
+  var t=(hs[i].textContent||'').trim();
+  var k=keyOf(t)||spaceKeyOf(t);if(k){cachedKey=k;cachedAt=now;return k}}
+ if(HASH[location.hash])return HASH[location.hash];
+ if(BASE)return 'juegos';
+ return null;
+}
+function scan(){
+ /* tarjetas escritas+parlante en las partes que aun no la tenian */
+ document.querySelectorAll('details.welcome348').forEach(function(dt){
+  var b=dt.querySelector('[data-welcome348]');
+  if(b&&DATA[b.dataset.welcome348]&&dt.style.display!=='none')dt.style.display='none';});
+ document.querySelectorAll('h1,h2').forEach(function(h){
+  var txt=(h.textContent||'').trim();if(!txt||!visible(h))return;
+  if(h.closest('#okEntrada350,#okLegal335Overlay,.obj350,.parl351'))return;
+  var key=keyOf(txt)||spaceKeyOf(txt);if(!key)return;
+  var box=h.parentElement;if(!box)return;
+  if(box.querySelector(':scope > .parl351,:scope > .obj350'))return;
+  if(DATA[key]&&keyOf(txt)){
+   if(key==='mivoz'&&st().role==='nino')return; /* ninos: pictogramas ya hablan, sin ruido */
+   h.insertAdjacentElement('afterend',card(key));return}
+  /* pantalla sin tarjeta: pildora parlante tras el titulo si no hay Escuchar */
+  if(box.querySelector('[data-parl351]'))return;
+  var hasListen=[].some.call(box.querySelectorAll('button'),function(b){
+   return /Escuchar|Listen/.test(b.textContent||'')&&visible(b)});
+  if(hasListen)return;
+  var en=lang()==='en',pill=document.createElement('button');
+  pill.type='button';pill.className='okParl351Btn';pill.dataset.parl351=key;
+  pill.dataset.parlLabel='🔊 '+(en?'Listen':'Escuchar');
+  pill.textContent=pill.dataset.parlLabel;
+  h.insertAdjacentElement('afterend',pill);
+ });
+ /* parlante pequeno en cada texto explicativo largo sin Escuchar propio */
+ var budget=60;
+ document.querySelectorAll('p').forEach(function(p){
+  if(budget<=0||p.dataset.parl351Done)return;
+  var txt=(p.textContent||'').trim();
+  if(txt.length<70)return;
+  if(p.closest('.obj350,.parl351,button,a,nav,#okEntrada350,#okLegal335Overlay'))return;
+  if(p.querySelector('button,input,textarea,select'))return;
+  if(!p.offsetParent)return;
+  var key=screenKey(p);if(!key)return;
+  budget--;p.dataset.parl351Done='1';
+  var en=lang()==='en';
+  var b=document.createElement('button');b.type='button';b.className='okParl351Mini';
+  b.dataset.parl351=key;b.textContent='🔊';
+  b.setAttribute('aria-label',en?'Listen':'Escuchar');
+  b.title=en?'Listen':'Escuchar';
+  p.appendChild(b);
+ });
+}
+var t=null,scanning=false,obs=null;
+function queue(){if(t)return;t=setTimeout(function(){t=null;
+ if(scanning)return;scanning=true;
+ if(obs)obs.disconnect();
+ try{scan()}catch(e){}
+ scanning=false;
+ if(obs)try{obs.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+},300)}
+try{obs=new MutationObserver(queue);obs.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+document.addEventListener('DOMContentLoaded',queue);
+window.addEventListener('load',queue);window.addEventListener('pageshow',queue);
+document.addEventListener('click',function(){setTimeout(queue,120)},true);
+queue();
+var ticks=0,iv=setInterval(function(){queue();if(++ticks>10)clearInterval(iv)},5000);
+window.__ok351Parlante={scan:scan,play:play};
 })();
 </script>
 </body>
