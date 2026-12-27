@@ -4,14 +4,14 @@
    El paquete completo de voces del idioma elegido se guarda
    solo cuando la familia toca «Descargar todo para usar sin internet»,
    en una caché aparte que no se borra al actualizar la app. */
-const CACHE = 'okapizo-app-v339';
+const CACHE = 'okapizo-app-v340';
 const PACK_CACHE = 'okapizo-offline-pack-v3';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest?v=339', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
+  './', './index.html', './manifest.webmanifest?v=340', './icons-v304/icon-192.png', './icons-v304/icon-512.png', './icons-v304/icon-maskable-512.png', './icons-v304/apple-touch-icon.png', './icons-v304/notification-192.png', './icons-v304/badge-96.png',
   './okapizo-emblem-v304.webp', './okapizo-logo-v304.webp', './okapizo-wordmark-v304.webp', './supabase.js?v=297',
   '../fonts/inter-400.woff2', '../fonts/inter-500.woff2', '../fonts/inter-600.woff2',
   '../fonts/inter-700.woff2', '../fonts/inter-800.woff2',
-  './privacidad-app.html', './audio/inicio/inicio-es-mujer.mp3?v=339', './audio/inicio/inicio-es-hombre.mp3?v=339', './audio/inicio/inicio-en-mujer.mp3?v=339', './audio/inicio/inicio-en-hombre.mp3?v=339', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3', './audio/amigo/seguridad-abuso-es-mujer.mp3?v=339', './audio/amigo/seguridad-abuso-es-hombre.mp3?v=339', './audio/amigo/seguridad-abuso-en-mujer.mp3?v=339', './audio/amigo/seguridad-abuso-en-hombre.mp3?v=339', './audio/amigo/seguridad-autolesion-es-mujer.mp3?v=339', './audio/amigo/seguridad-autolesion-es-hombre.mp3?v=339', './audio/amigo/seguridad-autolesion-en-mujer.mp3?v=339', './audio/amigo/seguridad-autolesion-en-hombre.mp3?v=339'
+  './privacidad-app.html', './juegos/index.html', './audio/inicio/inicio-es-mujer.mp3?v=340', './audio/inicio/inicio-es-hombre.mp3?v=340', './audio/inicio/inicio-en-mujer.mp3?v=340', './audio/inicio/inicio-en-hombre.mp3?v=340', './ruido-white.mp3', './ruido-pink.mp3', './ruido-brown.mp3', './audio/amigo/seguridad-abuso-es-mujer.mp3?v=340', './audio/amigo/seguridad-abuso-es-hombre.mp3?v=340', './audio/amigo/seguridad-abuso-en-mujer.mp3?v=340', './audio/amigo/seguridad-abuso-en-hombre.mp3?v=340', './audio/amigo/seguridad-autolesion-es-mujer.mp3?v=340', './audio/amigo/seguridad-autolesion-es-hombre.mp3?v=340', './audio/amigo/seguridad-autolesion-en-mujer.mp3?v=340', './audio/amigo/seguridad-autolesion-en-hombre.mp3?v=340'
 ];
 for (const lang of ['es', 'en']) /* v282 ES/EN primero */ {
   for (const who of ['madre', 'padre']) {
@@ -59,6 +59,7 @@ self.addEventListener('activate', (event) => {
         .filter((k) => k !== CACHE && k !== PACK_CACHE)
         .map((k) => caches.delete(k))))
       .catch(() => {})
+      .then(async () => { try { for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) { if (new URL(r.url).pathname.includes('/audio/libros/')) await c.delete(r); } } } catch (e) {} })
       .then(() => self.clients.claim())
   );
 });
@@ -133,12 +134,14 @@ self.addEventListener('fetch', (event) => {
         ]);
         if (net && net.ok) {
           const copy = net.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+          const key = url.pathname.includes('/juegos/') ? './juegos/index.html' : (url.pathname.endsWith('privacidad-app.html') ? './privacidad-app.html' : './index.html');
+          caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
           return net;
         }
         throw new Error('bad response');
       } catch (e) {
-        const cached = await caches.match('./index.html', { ignoreSearch: true });
+        const fb = url.pathname.includes('/juegos/') ? './juegos/index.html' : (url.pathname.endsWith('privacidad-app.html') ? './privacidad-app.html' : './index.html');
+        const cached = await caches.match(fb, { ignoreSearch: true });
         return cached || fetch(req);
       }
     })());
@@ -165,6 +168,14 @@ self.addEventListener('fetch', (event) => {
         throw e;
       }
     })());
+    return;
+  }
+
+  /* v340 audiolibros grandes: passthrough total, sin cache ni clone.
+     Clonar/cachear partes de 21 MB rompia el streaming (libros 2 y 4
+     no cargaban). Range lo sirve el servidor tal cual. */
+  if (url.pathname.includes('/audio/libros/')) {
+    event.respondWith(fetch(req));
     return;
   }
 
