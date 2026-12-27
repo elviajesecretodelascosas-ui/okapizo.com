@@ -1,0 +1,28 @@
+name: Corregir v348
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  corregir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Descomprimir v348 en app/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v348-upload --pattern 'okapizo-v348-upload.zip' --dir /tmp
+          rm -rf /tmp/extract app
+          mkdir -p /tmp/extract app
+          unzip -q /tmp/okapizo-v348-upload.zip -d /tmp/extract
+          if [ -d /tmp/extract/app ]; then cp -a /tmp/extract/app/. app/; else cp -a /tmp/extract/. app/; fi
+          ls app | head -30
+          test -f app/index.html
+          rm -f .github/workflows/corregir-v348.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'OKAPIZO app v348 en app/'
+          git push origin main
