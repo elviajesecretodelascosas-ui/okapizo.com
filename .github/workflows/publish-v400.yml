@@ -1,0 +1,33 @@
+name: Publish v400
+on:
+  push:
+    paths: ['.github/workflows/publish-v400.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch v400
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,json
+          app=pathlib.Path('app/index.html');s=app.read_text(encoding='utf-8',errors='ignore')
+          s=s.replace('v399','v400');s=re.sub(r'<!--V400-->.*?<!--/V400-->','',s,flags=re.S)
+          js="""(function(){function go(){document.querySelectorAll('[role=dialog][aria-modal=true]:not([aria-hidden=true]),dialog[open]').forEach(function(d){if(d.parentElement!==document.body)document.body.appendChild(d);var st={display:'block',position:'fixed',inset:'0',margin:'auto',width:'min(94vw,560px)',height:'fit-content','max-height':'92dvh',overflow:'auto',background:'#ffffff',color:'#14213d',opacity:'1',visibility:'visible',transform:'none',scale:'1',translate:'none','clip-path':'none',filter:'none','pointer-events':'auto','z-index':'2147483000','border-radius':'24px',padding:'20px'};Object.keys(st).forEach(function(p){try{d.style.setProperty(p,st[p],'important');}catch(e){}});d.querySelectorAll('*').forEach(function(el){try{el.style.setProperty('opacity','1','important');el.style.setProperty('visibility','visible','important');}catch(e){}});});}
+          new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['open','aria-hidden','class']});setInterval(go,600);go();})();"""
+          inj='<!--V400--><script>'+js+'</script><!--/V400-->'
+          s=s.replace('</body>',inj+'</body>',1) if '</body>' in s else s+inj;app.write_text(s,encoding='utf-8')
+          vp=pathlib.Path('app/version.json');v=json.loads(vp.read_text());v.update({'version':'v400','build':400,'cache':'okapizo-v400'});vp.write_text(json.dumps(v,ensure_ascii=False,indent=2))
+          swp=pathlib.Path('app/sw.js');swp.write_text(re.sub(r'okapizo-v\d+','okapizo-v400',swp.read_text()))
+          print('v400 ok')
+          PY
+          rm .github/workflows/publish-v400.yml
+      - name: Commit v400
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'v400 dialogo al body visible' || echo 'sin cambios'
+          git push
