@@ -21161,18 +21161,27 @@ window.OK_V339={menuFix:menuFix,youngProfile:youngProfile,parentsLocked:parentsL
 <script id="okBooks339">
 /* v339: 12 audiolibros ES completos por categoria, reproductor
    mujer/hombre con pausa, progreso, adelanto y reanudacion.
+   Libros 2, 3 y 4 van en partes (cada archivo <24 MB) a la misma
+   calidad 56 kbps; el reproductor las encadena como un solo libro
+   con progreso y reanudacion globales. 1, 5 y 6: archivo unico.
    EN completo aun no: se etiqueta edicion en espanol. */
 (function(){
 'use strict';
 var BOOKS={1:['OKAPIZO y la trampa que hacía ruido','Para niños','For children'],2:['OKAPIZO. No me callo más: mi voz también cuenta','Para jóvenes','For young people'],3:['Dejé de fingir normal','Para adultos','For adults'],4:['La ciudad donde nadie sobra','Para la comunidad','For the community'],5:['La carta que nunca quise escribir','Para padres','For parents'],6:['Dos sillas en la ventana','Para padres','For parents']};
-var audio=null,curN=null,curVoice='mujer';
+/* Duracion de cada parte en segundos, medida con ffprobe. */
+var DUR={'1-mujer':[1436.842],'1-hombre':[1440.478],'2-mujer':[3000.006,1338.196],'2-hombre':[3000.006,1411.972],'3-mujer':[3000.006,2568.323],'3-hombre':[3000.006,2668.953],'4-mujer':[3000.006,2999.988,2999.988,2713.369],'4-hombre':[3000.006,2999.988,2999.988,2988.084],'5-mujer':[2645.216],'5-hombre':[2686.832],'6-mujer':[1889.943],'6-hombre':[1935.423]};
+var audio=null,curN=null,curVoice='mujer',curPart=1,curDurs=[],curOffsets=[0],curTotal=0,preloadedPart=0;
 function st(){try{return JSON.parse(localStorage.getItem('ok_role_space_v306')||'{}')||{}}catch(e){return{}}}
 function lang(){return st().lang==='en'?'en':'es'}
 function fmt(t){if(!isFinite(t)||t<0)t=0;t=Math.floor(t);var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':':'')+(h&&m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function setupParts(){curDurs=DUR[curN+'-'+curVoice]||[0];curOffsets=[0];curTotal=0;for(var i=0;i<curDurs.length;i++){curTotal+=curDurs[i];curOffsets.push(curTotal)}}
+function srcFor(p){return 'audio/libros/libro-'+curN+'-es-'+curVoice+(curDurs.length>1?'-p'+p:'')+'.mp3?v=339'}
+function partFor(g){var p=1;while(p<curDurs.length&&g>=curOffsets[p])p++;return p}
+function globalNow(){return (curOffsets[curPart-1]||0)+(audio?audio.currentTime||0:0)}
+function savePos(){if(!audio||!curN)return;var g=globalNow();if(g>5&&(!curTotal||g<curTotal-5)){try{localStorage.setItem('okapizo:bookpos:'+curN+':'+curVoice,String(Math.floor(g)))}catch(e){}}}
 function close(){if(audio){savePos();audio.pause()}var o=document.getElementById('okBook339');if(o)o.remove()}
-function savePos(){if(audio&&curN&&audio.currentTime>5){try{localStorage.setItem('okapizo:bookpos:'+curN+':'+curVoice,String(Math.floor(audio.currentTime)))}catch(e){}}}
 function open(n){
- close();curN=n;var en=lang()==='en';curVoice=st().voice==='hombre'?'hombre':'mujer';
+ close();curN=n;var en=lang()==='en';curVoice=st().voice==='hombre'?'hombre':'mujer';setupParts();curPart=1;
  var o=document.createElement('div');o.id='okBook339';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
  o.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(6,25,52,.72);display:grid;place-items:center;padding:16px';
  o.innerHTML='<div style="background:#fffaf0;color:#0b2a5b;border-radius:28px;max-width:460px;width:100%;padding:22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)">'
@@ -21194,26 +21203,35 @@ function open(n){
  audio=new Audio();audio.preload='metadata';
  var play=o.querySelector('#okBookPlay339'),seek=o.querySelector('#okBookSeek339'),now=o.querySelector('#okBookNow339'),dur=o.querySelector('#okBookDur339'),msg=o.querySelector('#okBookMsg339');
  function paintVoice(){o.querySelectorAll('[data-bv]').forEach(function(b){var on=b.getAttribute('data-bv')===curVoice;b.style.background=on?'#0b2a5b':'#fff';b.style.color=on?'#fff':'#0b2a5b';b.setAttribute('aria-pressed',on?'true':'false')})}
- function load(autoplay){savePos();audio.src='audio/libros/libro-'+curN+'-es-'+curVoice+'.mp3?v=339';paintVoice();
-  var saved=0;try{saved=+localStorage.getItem('okapizo:bookpos:'+curN+':'+curVoice)||0}catch(e){}
-  audio.onloadedmetadata=function(){dur.textContent=fmt(audio.duration);if(saved>5&&saved<audio.duration-10){audio.currentTime=saved;msg.textContent=(en?'Resuming at ':'Continúa en ')+fmt(saved)}};
+ function paintPos(g){now.textContent=fmt(g);if(curTotal)seek.value=Math.round(g/curTotal*1000)}
+ function loadAt(g,autoplay){setupParts();g=Math.max(0,Math.min(g,Math.max(0,curTotal-1)));curPart=partFor(g);preloadedPart=0;var local=g-curOffsets[curPart-1];
+  audio.src=srcFor(curPart);try{audio.currentTime=local}catch(e){}paintVoice();dur.textContent=fmt(curTotal);paintPos(g);
+  audio.onloadedmetadata=function(){dur.textContent=fmt(curTotal);if(local>0.5){try{audio.currentTime=local}catch(e){}}};
   if(autoplay)audio.play().catch(function(){msg.textContent=en?'Tap Listen to start.':'Toca Escuchar para empezar.'})}
- o.querySelectorAll('[data-bv]').forEach(function(b){b.onclick=function(){var was=!audio.paused;curVoice=b.getAttribute('data-bv');load(was)}});
- play.onclick=function(){if(audio.paused){audio.play().catch(function(){msg.textContent=en?'Could not start audio. Check connection.':'No se pudo iniciar el audio. Revisa la conexión.'})}else{audio.pause();savePos()}};
+ function load(autoplay){setupParts();var saved=0;try{saved=+localStorage.getItem('okapizo:bookpos:'+curN+':'+curVoice)||0}catch(e){}
+  if(saved>5&&saved<curTotal-10){loadAt(saved,autoplay);msg.textContent=(en?'Resuming at ':'Continúa en ')+fmt(saved)}else{loadAt(0,autoplay)}}
+ function goTo(g,autoplay){setupParts();g=Math.max(0,Math.min(g,Math.max(0,curTotal-1)));
+  if(partFor(g)===curPart&&audio.src){try{audio.currentTime=g-curOffsets[curPart-1]}catch(e){}paintPos(g);if(autoplay&&audio.paused)audio.play().catch(function(){})}
+  else loadAt(g,autoplay)}
+ o.querySelectorAll('[data-bv]').forEach(function(b){b.onclick=function(){var was=!audio.paused;savePos();curVoice=b.getAttribute('data-bv');load(was)}});
+ play.onclick=function(){if(audio.paused){if(curTotal&&globalNow()>=curTotal-1){loadAt(0,true);return}audio.play().catch(function(){msg.textContent=en?'Could not start audio. Check connection.':'No se pudo iniciar el audio. Revisa la conexión.'})}else{audio.pause();savePos()}};
  audio.onplay=function(){play.textContent='⏸ '+(en?'Pause':'Pausar')};
- audio.onpause=function(){play.textContent='▶ '+(en?'Keep listening':'Seguir escuchando')};
- audio.ontimeupdate=function(){now.textContent=fmt(audio.currentTime);if(audio.duration)seek.value=Math.round(audio.currentTime/audio.duration*1000);if(Math.floor(audio.currentTime)%10===0)savePos()};
- audio.onended=function(){try{localStorage.removeItem('okapizo:bookpos:'+curN+':'+curVoice)}catch(e){}seek.value=1000};
+ audio.onpause=function(){if(!(curPart===curDurs.length&&audio.ended))play.textContent='▶ '+(en?'Keep listening':'Seguir escuchando')};
+ audio.ontimeupdate=function(){var g=globalNow();paintPos(g);if(Math.floor(g)%10===0)savePos();
+  if(curPart<curDurs.length&&audio.duration&&audio.duration-audio.currentTime<45&&preloadedPart!==curPart+1){preloadedPart=curPart+1;var a=new Audio();a.preload='auto';a.src=srcFor(preloadedPart)}};
+ audio.onended=function(){if(curPart<curDurs.length){var next=curPart+1;msg.textContent=(en?'Part ':'Parte ')+next+' '+(en?'of':'de')+' '+curDurs.length;loadAt(curOffsets[next-1],true)}
+  else{try{localStorage.removeItem('okapizo:bookpos:'+curN+':'+curVoice)}catch(e){}seek.value=1000;now.textContent=fmt(curTotal);play.textContent='▶ '+(en?'Listen again':'Escuchar otra vez')}};
  audio.onerror=function(){msg.textContent=en?'Audio could not load.':'No se pudo cargar el audio.'};
- seek.oninput=function(){if(audio.duration){audio.currentTime=seek.value/1000*audio.duration;now.textContent=fmt(audio.currentTime)}};
- o.querySelector('#okBookBack339').onclick=function(){audio.currentTime=Math.max(0,audio.currentTime-15)};
- o.querySelector('#okBookFwd339').onclick=function(){audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+15)};
+ seek.oninput=function(){var g=seek.value/1000*curTotal;now.textContent=fmt(g);if(partFor(g)===curPart&&audio.src){try{audio.currentTime=g-curOffsets[curPart-1]}catch(e){}}};
+ seek.onchange=function(){goTo(seek.value/1000*curTotal,!audio.paused)};
+ o.querySelector('#okBookBack339').onclick=function(){goTo(globalNow()-15,!audio.paused)};
+ o.querySelector('#okBookFwd339').onclick=function(){goTo(globalNow()+15,!audio.paused)};
  o.querySelector('#okBookClose339').onclick=close;
  o.addEventListener('click',function(e){if(e.target===o)close()});
  load(false);play.focus();
 }
 window.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest?ev.target.closest('[data-book]'):null;if(!b)return;var n=+b.getAttribute('data-bookn');if(!BOOKS[n])return;ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();open(n)},true);
-window.OK_BOOKS339={open:open,close:close,books:BOOKS};
+window.OK_BOOKS339={open:open,close:close,books:BOOKS,durations:DUR};
 })();
 </script>
 
