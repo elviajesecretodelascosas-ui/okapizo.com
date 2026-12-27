@@ -292,4 +292,113 @@ document.addEventListener('click',function(e){
 window.__ok348Games={praise:praise};
 })();
 </script>
+
+<style id="ok-v348-logo-css">
+/* v348: logo OKAPIZO una sola vez por pantalla, sin sobreponer duplicado */
+#okRole306 .wrap>img.emb{width:104px!important;height:104px!important;max-width:104px!important;max-height:104px!important;object-fit:contain!important;display:block;margin:0 auto}
+#okRole306 .wrap>img.word{width:190px!important;max-width:62vw!important;height:auto!important;max-height:64px!important;object-fit:contain!important;display:block;margin:8px auto 4px}
+#okRole306 .wrap>img.emb~img.emb,#okRole306 .wrap>img.word~img.word{display:none!important}
+img[data-ok348-logo-dup="1"]{display:none!important}
+/* El boton flotante de Mi amigo no repite el logo sobre la pantalla: queda corazon */
+#asstFab .chapa img{display:none!important}
+#asstFab .chapa::after{content:'💛';font-size:30px;line-height:1}
+.brand-emblem{width:min(112px,42vw)!important;height:auto!important;max-height:128px!important;object-fit:contain!important}
+.brand-wordmark{width:min(230px,78vw)!important;height:auto!important;max-height:72px!important;object-fit:contain!important}
+</style>
+<script id="ok-v348-logo">
+(function(){
+/* v348 logo unico: un emblema + un nombre (una sola presentacion) por pantalla.
+   No toca portadas de libros, tarjetas de juego, avatares de chat ni pictogramas. */
+var EXCLUDE='.book,[data-book],.card,.pic,.chat-ava,.chatrow,.chat-row,.rc-ava,.puz,.puz-preview,.recipecard,.okstory-dialog,figure,.avatar,.ok-mood-face,.regtypes,.choice,.parentHero,.pair';
+function visible(el){if(!el)return false;var s=getComputedStyle(el);if(s.display==='none'||s.visibility==='hidden')return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function kind(img){var src=img.getAttribute('src')||'';if(src.indexOf('okapizo-wordmark')>-1)return 'word';if(src.indexOf('okapizo-emblem')>-1)return 'emb';return ''}
+function candidate(img){
+  var k=kind(img);if(!k)return false;
+  if(img.closest&&img.closest(EXCLUDE))return false;
+  if(img.classList.contains('emb')||img.classList.contains('word')||img.classList.contains('brand-emblem')||img.classList.contains('brand-wordmark')||img.classList.contains('brand-wordmark'))return true;
+  if(img.closest&&img.closest('.brand,.topbar,.brand-lockup,.brand-header,.ok-auth-head,.ok-welcome-hero,.guard-head,.talk-head,.home-clean-head,.herohead,.asst-head,.chat-head,.rc-head,.rc-splash,.companion-head,.learn-head,.home-head,.food-hero-head,.reghead,.regwho,.drawer .who'))return true;
+  var r=img.getBoundingClientRect();
+  return r.width>=72&&r.height>=72;
+}
+function dedupe(scopes){
+  var seen={emb:false,word:false};
+  scopes.forEach(function(scope){
+    if(!scope)return;
+    scope.querySelectorAll('img').forEach(function(img){
+      if(!candidate(img))return;
+      if(!visible(img)&&img.dataset.ok348LogoDup!=='1')return;
+      var k=kind(img);
+      if(seen[k]){img.dataset.ok348LogoDup='1';img.style.setProperty('display','none','important');img.setAttribute('aria-hidden','true')}
+      else{seen[k]=true;if(img.dataset.ok348LogoDup==='1'){delete img.dataset.ok348LogoDup;img.style.removeProperty('display')}}
+    });
+  });
+}
+function clean(){
+  var role=document.getElementById('okRole306');
+  if(role&&visible(role)){dedupe([role]);return}
+  var overlay=document.querySelector('#okAuthOverlay.open,#okLockOverlay.open,#asstOverlay[style*="block"],.okstory-dialog');
+  if(overlay&&visible(overlay)){dedupe([overlay]);return}
+  var page=document.querySelector('#main .page.on')||document.getElementById('main');
+  dedupe([document.querySelector('.topbar'),page]);
+}
+var queued=false;
+function queue(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;clean()})}
+new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',clean);
+window.addEventListener('load',clean);
+clean();
+window.__ok348Logo={clean:clean};
+})();
+</script>
+<style id="ok-v349-juegos-css">
+.ok349game{margin:10px 0 4px;padding:12px 14px;background:#fff8e7;border:1.5px solid #eee0b8;border-radius:18px;text-align:left;font:600 15px/1.55 Inter,system-ui;color:#0b3556}
+.ok349game img{width:44px;height:44px;object-fit:contain;float:left;margin:0 10px 4px 0}
+.ok349game b{color:#8a6a1f}
+#ok349Reward{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999999;background:#0b3556;color:#fff;border:2px solid #d9a441;border-radius:24px;padding:12px 20px;font:800 16px Inter,system-ui;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#ok349Reward img{width:40px;height:40px;object-fit:contain}
+</style>
+<script id="ok-v349-juegos">
+(function(){
+/* v349 juegos: beneficio, solucion y recompensa con imagen en cada juego */
+function lang349(){try{var p=new URLSearchParams(location.search);if(p.get('lang')==='en')return 'en';return localStorage.getItem('okapizo:lang-fixed')==='en'?'en':'es'}catch(e){return 'es'}}
+var TXT={
+ es:{b:'Beneficio:',bt:'practicas calma, atención y decisiones a tu ritmo, sin castigo.',
+     s:'Solución:',st:'si te atascas, OKAPIZO te aconseja el siguiente paso y puedes intentarlo otra vez.',
+     r:'Recompensa:',rt:'una estrella ⭐ por cada avance. ¡Vas bien!'},
+ en:{b:'Benefit:',bt:'you practise calm, focus and decisions at your pace, with no punishment.',
+     s:'Solution:',st:'if you get stuck, OKAPIZO advises your next step and you can try again.',
+     r:'Reward:',rt:'one star ⭐ for every step forward. You are doing well!'}};
+function stars349(){try{return +localStorage.getItem('ok349stars')||0}catch(e){return 0}}
+function reward349(){var n=stars349()+1;try{localStorage.setItem('ok349stars',String(n))}catch(e){}
+ var en=lang349()==='en';var d=document.getElementById('ok349Reward');
+ if(!d){d=document.createElement('div');d.id='ok349Reward';document.body.appendChild(d)}
+ d.innerHTML='<img src="../okapizo-emblem-v304.webp" alt=""><span>⭐ '+(en?'Well done! +1 star · ':'¡Vas bien! +1 estrella · ')+n+'</span>';
+ d.style.display='flex';clearTimeout(d._t);d._t=setTimeout(function(){d.style.display='none'},2600)}
+function clean349(){
+ var en=lang349()==='en',t=TXT[en?'en':'es'];
+ document.querySelectorAll('.card').forEach(function(card){
+  if(card.querySelector('.ok349game'))return;
+  if(!card.querySelector('button'))return;
+  var d=document.createElement('div');d.className='ok349game';
+  d.innerHTML='<img src="../okapizo-emblem-v304.webp" alt="">'
+   +'<div><b>'+t.b+'</b> '+t.bt+'</div>'
+   +'<div><b>'+t.s+'</b> '+t.st+'</div>'
+   +'<div><b>'+t.r+'</b> '+t.rt+' <span class="ok349stars">⭐ '+stars349()+'</span></div>';
+  card.appendChild(d)});
+ document.querySelectorAll('.ok349stars').forEach(function(s){s.textContent='⭐ '+stars349()});
+}
+/* Recompensa visible al jugar: cualquier opcion dentro de un juego suma estrella */
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button');
+ if(!b)return;
+ if(b.closest('.card')&&b.classList.contains('logo'))return;
+ if(b.closest('#ok349Reward'))return;
+ if(document.querySelector('.card')&&!b.closest('nav,.topbar,header'))reward349();
+},true);
+var q=false;function queue349(){if(q)return;q=true;requestAnimationFrame(function(){q=false;clean349()})}
+new MutationObserver(queue349).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',clean349);clean349();
+window.__ok349Juegos={clean:clean349,reward:reward349};
+})();
+</script>
 </body></html>
