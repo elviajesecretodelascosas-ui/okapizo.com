@@ -149,7 +149,13 @@ button:active{transform:scale(.985)}
 /* Calma / juegos / sensorial / recetas */
 .breath{width:196px;height:196px;background:radial-gradient(circle at 50% 42%,#fffdf7,#fdf3d7 55%,#e8eef8);border:1px solid var(--line)}
 .chip{border:1px solid var(--line);background:var(--card);box-shadow:none}
-.chip.on{background:var(--navy);border-color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.busy{background:#c99700;border-color:#c99700;color:#fff;opacity:1}
+.chip.err{background:#fff1f0;border-color:#d64541;color:#a61c14}
+.chip:disabled{cursor:wait}
+.avisos-status{margin:10px 0 2px;padding:11px 13px;border-radius:14px;background:#eef4fb;color:var(--navy);font-weight:700;line-height:1.35}
+.avisos-status.ok{background:#e7f6ec;color:#14632f}
+.avisos-status.err{background:#fff1f0;color:#a61c14}
 .opts button{border:1px solid var(--line);background:var(--card);box-shadow:none;min-height:52px}
 .opts button.on{background:var(--navy)}
 .sense .sic,.recipe .plate{background:#fdf3d7}
@@ -949,19 +955,43 @@ ${fold(es?'Profesionales verificados':'Verified professionals',`
 <p>${es?'Si ya conoces a un profesional, puedes agregarlo tú en Agregar contacto con el rol Profesional. No aparecerá como verificado hasta completar su verificación.':'If you already know a professional, you can add them yourself in Add contact with the Professional role. They will not appear as verified until verification is complete.'}</p><div id="verifiedPros"></div>`)}
 ${fold(es?'Avisos':'Notifications',`
 <div class="switchrow"><span class="grow"><strong>${es?'Avisarme de mensajes nuevos':'Tell me about new messages'}</strong><br><small class="muted">${es?'Toca Activar y permite notificaciones: te avisará con el logo de OKAPIZO fuera de la app.':'Tap Turn on and allow notifications: OKAPIZO will alert you with its logo outside the app.'}</small></span>
-<button class="chip ${avisos?'on':''}" onclick="toggleAvisos(this)">${avisos?(es?'Activados':'On'):(es?'Activar':'Turn on')}</button></div>
+<button id="avisosBtn" class="chip ${avisos?'on':''}" aria-pressed="${avisos?'true':'false'}" onclick="toggleAvisos(this)">${avisos?(es?'✓ Activados':'✓ On'):(es?'Activar':'Turn on')}</button></div><p id="avisosStatus" class="avisos-status ${avisos?'ok':''}" role="status" aria-live="polite">${avisos?(es?'✓ Avisos activados en este móvil. Toca Probar aviso para ver el logo OKAPIZO.':'✓ Alerts on on this phone. Tap Test alert to see the OKAPIZO logo.'):(es?'Todavía no están activados. Toca Activar: el botón cambiará de color al instante.':'Not on yet. Tap Turn on: the button will change colour instantly.')}</p>
 <div class="switchrow"><span class="grow"><small class="muted">${es?'Toca Probar aviso y mira la pantalla de tu teléfono: debe salir el logo de OKAPIZO.':'Tap Test alert and look at your phone screen: the OKAPIZO logo should appear.'}</small></span>
-<button class="chip" onclick="probarAviso(this)">${es?'Probar aviso':'Test alert'}</button></div>
+<button id="probarAvisoBtn" class="chip" onclick="probarAviso(this)">${es?'Probar aviso':'Test alert'}</button></div>
 <div class="soundrow" role="group" aria-label="${es?'Sonido del aviso':'Notification sound'}">${[['suave',es?'Suave':'Soft'],['campana',es?'Campana':'Bell'],['silencio',es?'Silencio':'Silent']].map(o=>`<button class="${sonido===o[0]?'on':''}" onclick="setAvisoSonido('${o[0]}',this)">${o[1]}</button>`).join('')}</div><button class="ghost" onclick="this.closest('details').open=false">${es?'Cerrar':'Close'}</button>`)}
 </div>
 <p id="conectaNotice" class="notice" hidden></p>
 <p class="honestline">${realOn?(es?'Tu sesión queda guardada en este móvil: entras directo a tus contactos, sin clave ni código. La prueba entre móviles reales aún está pendiente.':'Your session stays saved on this phone: you go straight to your contacts, with no password or code. The real-phone test is still pending.'):(es?'En este borrador los mensajes se guardan solo en este móvil: aún no viajan entre móviles ni llegan avisos.':'In this draft messages are saved only on this phone: they do not yet travel between phones and no notifications arrive.')}</p>`);refreshConectaRemote()}
-async function toggleAvisos(el){let on=localStorage.getItem('ok-avisos')==='1'&&('Notification'in window)&&Notification.permission==='granted';
-if(on){if(window.OKConectaDisablePush)await window.OKConectaDisablePush();el.classList.remove('on');el.textContent=lang==='es'?'Activar':'Turn on';conectaSay(lang==='es'?'Avisos desactivados en este móvil.':'Alerts turned off on this phone.');return}
-let ok=window.OKConectaEnablePush?await window.OKConectaEnablePush():false;
-if(!ok){conectaSay(lang==='es'?'No se pudo activar el aviso. Toca Activar y elige Permitir notificaciones; si ya lo bloqueaste, actívalo en los ajustes del sitio en Chrome.':'Could not turn alerts on. Tap Turn on and choose Allow notifications; if you blocked them, enable them in Chrome site settings.');return}
-el.classList.add('on');el.textContent=lang==='es'?'Activados':'On';conectaSay(lang==='es'?'Avisos activados: te llegará el logo de OKAPIZO fuera de la app. Toca Probar aviso para verlo ahora.':'Alerts on: the OKAPIZO logo will reach you outside the app. Tap Test alert to see it now.')}
-async function probarAviso(el){let ok=window.OKConectaTestPush?await window.OKConectaTestPush():false;conectaSay(ok?(lang==='es'?'Aviso enviado a tu pantalla: mira arriba, debe salir el logo de OKAPIZO.':'Alert sent to your screen: look at the top, the OKAPIZO logo should appear.'):(lang==='es'?'No salió el aviso: toca Activar y elige Permitir notificaciones.':'The alert did not appear: tap Turn on and choose Allow notifications.'))}
+function avisosStatus(msg,kind){let n=$('#avisosStatus');if(n){n.textContent=msg;n.className='avisos-status '+(kind||'')}conectaSay(msg)}
+async function toggleAvisos(el){let es=lang==='es';if(el.disabled)return;
+let on=localStorage.getItem('ok-avisos')==='1'&&('Notification'in window)&&Notification.permission==='granted';
+el.disabled=true;el.classList.remove('on','err');el.classList.add('busy');el.textContent=on?(es?'Desactivando…':'Turning off…'):(es?'Activando…':'Turning on…');
+avisosStatus(on?(es?'Desactivando avisos en este móvil…':'Turning alerts off on this phone…'):(es?'Activando… Si Chrome pregunta, toca Permitir notificaciones.':'Turning on… If Chrome asks, tap Allow notifications.'),'');
+try{
+ if(on){if(window.OKConectaDisablePush)await window.OKConectaDisablePush();localStorage.setItem('ok-avisos','0');el.classList.remove('busy');el.setAttribute('aria-pressed','false');el.textContent=es?'Activar':'Turn on';avisosStatus(es?'Avisos desactivados en este móvil.':'Alerts turned off on this phone.','');return}
+ if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window))throw new Error('unsupported');
+ let ok=window.OKConectaEnablePush?await window.OKConectaEnablePush():false;
+ if(!ok)throw new Error(window.OKConectaPushLastError||'subscribe');
+ el.classList.remove('busy');el.classList.add('on');el.setAttribute('aria-pressed','true');el.textContent=es?'✓ Activados':'✓ On';
+ avisosStatus(es?'✓ Avisos activados y suscripción verificada. Ahora toca Probar aviso: saldrá el logo OKAPIZO en tu pantalla.':'✓ Alerts on and subscription verified. Now tap Test alert: the OKAPIZO logo will appear on your screen.','ok');
+}catch(e){el.classList.remove('busy','on');el.classList.add('err');el.setAttribute('aria-pressed','false');el.textContent=es?'Intentar otra vez':'Try again';
+ let code=String(e&&e.message||e||'');
+ let msg=code==='denied'?(es?'✕ No se activó: las notificaciones están bloqueadas. En Chrome toca el candado junto a okapizo.com → Permisos → Notificaciones → Permitir, y vuelve a tocar Intentar otra vez.':'✕ Not turned on: notifications are blocked. In Chrome tap the lock by okapizo.com → Permissions → Notifications → Allow, then tap Try again.')
+ :code==='no-session'?(es?'✕ Falta entrar en Conecta: abre Mi cuenta, entra una vez y vuelve a tocar Intentar otra vez.':'✕ Sign in to Connect first: open My account, sign in once, then tap Try again.')
+ :code==='unsupported'?(es?'✕ Este navegador no permite avisos push. Abre la beta en Chrome actualizado.':'✕ This browser does not support push alerts. Open the beta in up-to-date Chrome.')
+ :(es?'✕ No se pudo verificar la suscripción de avisos. Revisa tu conexión y toca Intentar otra vez; si Chrome pregunta, elige Permitir.':'✕ The alert subscription could not be verified. Check your connection and tap Try again; if Chrome asks, choose Allow.');
+ avisosStatus(msg,'err');
+}finally{el.disabled=false}}
+async function probarAviso(el){let es=lang==='es';if(el.disabled)return;el.disabled=true;el.classList.remove('on','err');el.classList.add('busy');el.textContent=es?'Enviando aviso…':'Sending alert…';
+avisosStatus(es?'Enviando aviso de prueba… mira la parte de arriba de tu pantalla.':'Sending test alert… look at the top of your screen.','');
+try{let ok=window.OKConectaTestPush?await window.OKConectaTestPush():false;
+ if(!ok)throw new Error(window.OKConectaPushLastError||'test');
+ el.classList.remove('busy');el.classList.add('on');el.textContent=es?'✓ Aviso enviado':'✓ Alert sent';
+ avisosStatus(es?'✓ Aviso enviado: debe salir el logo OKAPIZO arriba en tu pantalla. Si no lo ves, desliza desde arriba para ver notificaciones.':'✓ Alert sent: the OKAPIZO logo should appear at the top of your screen. If you do not see it, swipe down to view notifications.','ok');
+ let b=$('#avisosBtn');if(b&&Notification.permission==='granted'){b.classList.remove('err','busy');b.classList.add('on');b.setAttribute('aria-pressed','true');b.textContent=es?'✓ Activados':'✓ On'}
+}catch(e){el.classList.remove('busy','on');el.classList.add('err');el.textContent=es?'Probar otra vez':'Test again';
+ avisosStatus(es?'✕ No salió el aviso. Toca Activar arriba y elige Permitir notificaciones; luego Probar otra vez.':'✕ The alert did not appear. Tap Turn on above and choose Allow notifications; then test again.','err');
+}finally{el.disabled=false}}
 function setAvisoSonido(v,el){localStorage.setItem('ok-avisos-sonido',v);let row=el.parentElement;if(row)[...row.children].forEach(b=>b.classList.toggle('on',b===el));conectaSay(lang==='es'?'Sonido guardado. El aviso fuera de la app sigue pendiente de prueba entre móviles reales.':'Sound saved. Outside-app notifications are still pending real-phone testing.')}
 async function refreshConectaRemote(){if(!window.OKConecta||!OKConecta.configured||window.__conectaRefreshing)return;window.__conectaRefreshing=true;let __gen=conectaViewGen;let __stillList=()=>__gen===conectaViewGen&&!conectaCurrent&&section==='conecta'&&!$('#cmsg');
 try{let s=await OKConecta.session();let st=$('#conectaAccountState');let mode=$('#conectaMode');if(!s&&localStorage.getItem('ok-conecta-invite-pending')&&(localStorage.getItem('ok-conecta-name')||'').trim()&&!window.__conectaAutoSign){window.__conectaAutoSign=true;try{await OKConecta.signInAnonymous(localStorage.getItem('ok-conecta-name').trim(),space,'familia');s=await OKConecta.session()}catch(e){}}
@@ -1373,7 +1403,7 @@ async function notify(c){try{if(!('Notification'in window)||Notification.permiss
 async function tick(){if(busy||!window.OKConecta||!OKConecta.configured)return;busy=true;try{let sess=await OKConecta.session();if(!sess)return;let cs=await OKConecta.listContacts();for(let c of cs){let key=c.conversationId,stamp=c.lastCreatedAt||'';if(c.lastFrom==='them'&&c.unread>0&&seen[key]!==stamp){if(document.visibilityState!=='visible'||typeof conectaCurrent==='undefined'||conectaCurrent!==c.name)notify(c);if(typeof loadRemoteChat==='function')loadRemoteChat(c)}seen[key]=stamp}if(typeof section!=='undefined'&&section==='conecta'&&!conectaCurrent&&typeof refreshConectaRemote==='function')refreshConectaRemote()}catch(e){}finally{busy=false}}
 function start(){if(started)return;started=true;if('serviceWorker'in navigator)navigator.serviceWorker.register('/beta/sw.js',{scope:'/beta/'}).catch(()=>{});tick();setInterval(tick,1500);document.addEventListener('visibilitychange',tick);addEventListener('focus',tick);addEventListener('online',tick);if(window.OKConecta&&OKConecta.subscribeInbox)OKConecta.subscribeInbox(tick);if('Notification'in window&&Notification.permission==='granted'&&window.OKConecta&&OKConecta.subscribePush)OKConecta.subscribePush().then(ok=>{if(ok)localStorage.setItem('ok-avisos','1')});else if('Notification'in window&&Notification.permission!=='granted')localStorage.setItem('ok-avisos','0')}
 addEventListener('load',()=>setTimeout(start,500));setTimeout(start,2500);
-window.OKConectaEnablePush=async function(){if(!('Notification'in window))return false;let p=await Notification.requestPermission();if(p!=='granted')return false;start();if(!(window.OKConecta&&OKConecta.subscribePush))return false;let ok=await OKConecta.subscribePush();if(ok)localStorage.setItem('ok-avisos','1');return !!ok};
+window.OKConectaEnablePush=async function(){window.OKConectaPushLastError='';if(!('Notification'in window)||!('serviceWorker'in navigator)||!('PushManager'in window)){window.OKConectaPushLastError='unsupported';return false}let p;try{p=await Notification.requestPermission()}catch(e){window.OKConectaPushLastError='denied';return false}if(p!=='granted'){window.OKConectaPushLastError='denied';localStorage.setItem('ok-avisos','0');return false}start();if(!(window.OKConecta&&OKConecta.subscribePush&&OKConecta.session)){window.OKConectaPushLastError='subscribe';return false}let sess=null;try{sess=await OKConecta.session()}catch(e){}if(!sess){window.OKConectaPushLastError='no-session';return false}let ok=false;try{ok=await OKConecta.subscribePush()}catch(e){ok=false}if(ok){localStorage.setItem('ok-avisos','1')}else{window.OKConectaPushLastError='subscribe'}return !!ok};
 window.OKConectaDisablePush=async function(){localStorage.setItem('ok-avisos','0');if(window.OKConecta&&OKConecta.disablePush)await OKConecta.disablePush();return true};
 window.OKConectaTestPush=async function(){if(!('Notification'in window))return false;if(Notification.permission!=='granted'){let ok=await window.OKConectaEnablePush();if(!ok)return false}start();try{let reg=await navigator.serviceWorker.getRegistration('/beta/')||await navigator.serviceWorker.ready;await reg.showNotification('OKAPIZO',{body:'Prueba de aviso: así te llegará el mensaje nuevo.',tag:'conecta-prueba',renotify:true,icon:'/okapizo-logo-perfil.png',badge:'/okapizo-logo-perfil.png',vibrate:[90,50,90],data:{url:'/beta/'}});return true}catch(e){return false}};
 })();
