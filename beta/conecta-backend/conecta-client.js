@@ -375,7 +375,48 @@
 
   var inboxChannel=null;
   function subscribeInbox(onChange){loadClient().then(function(sb){if(!sb||inboxChannel)return;inboxChannel=sb.channel('conecta-inbox-'+Math.random().toString(36).slice(2)).on('postgres_changes',{event:'*',schema:'public',table:'messages'},function(){onChange&&onChange()}).subscribe(function(st){if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){inboxChannel=null;setTimeout(function(){subscribeInbox(onChange)},1000)}})}).catch(function(){})}
-  async function subscribePush(){try{var sb=await loadClient();var s=await session();if(!sb||!s||!('serviceWorker'in navigator)||!cfg.pushVapidPublicKey)return false;var reg=await navigator.serviceWorker.register('sw.js');var key=Uint8Array.from(atob(cfg.pushVapidPublicKey.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-cfg.pushVapidPublicKey.length%4)%4)),function(ch){return ch.charCodeAt(0)});var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});var j=sub.toJSON();await sb.from('push_subscriptions').upsert({user_id:s.user.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});return true}catch(e){return false}}
+  function vapidKey(){var s=cfg.pushVapidPublicKey.replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length%4)s+='=';var raw=atob(s);var key=new Uint8Array(raw.length);
+    for(var i=0;i<raw.length;i++)key[i]=raw.charCodeAt(i);return key}
+  async function pushRegistration(){if(!('serviceWorker'in navigator))return null;
+    try{return await navigator.serviceWorker.register('/beta/sw.js',{scope:'/beta/'})}
+    catch(e){return await navigator.serviceWorker.register('sw.js')}}
+  async function subscribePush(){try{
+    var sb=await loadClient();var s=await session();
+    if(!sb||!s||!cfg.pushVapidPublicKey||!('PushManager'in window))return false;
+    if(!('Notification'in window)||Notification.permission!=='granted')return false;
+    var reg=await pushRegistration();if(!reg)return false;
+    await navigator.serviceWorker.ready;
+    var key=vapidKey();
+    var sub=await reg.pushManager.getSubscription();
+    if(sub&&sub.options&&sub.options.applicationServerKey){
+      var cur=new Uint8Array(sub.options.applicationServerKey);
+      var same=cur.length===key.length&&cur.every(function(v,i){return v===key[i]});
+      if(!same){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    var j=sub.toJSON();
+    var up=await sb.from('push_subscriptions').upsert(
+      {user_id:s.user.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},
+      {onConflict:'endpoint'});
+    if(up.error)return false;
+    var chk=await sb.from('push_subscriptions').select('endpoint')
+      .eq('endpoint',j.endpoint).eq('user_id',s.user.id).maybeSingle();
+    return !!(chk.data&&chk.data.endpoint===j.endpoint);
+  }catch(e){return false}}
+  async function disablePush(){try{
+    var sb=await loadClient();var reg=await pushRegistration();
+    var sub=reg&&await reg.pushManager.getSubscription();
+    if(sub){if(sb)await sb.from('push_subscriptions').delete().eq('endpoint',sub.endpoint);
+      await sub.unsubscribe()}
+    return true}catch(e){return false}}
+  async function pushState(){try{
+    if(!('Notification'in window))return 'unsupported';
+    if(Notification.permission==='denied')return 'denied';
+    if(Notification.permission!=='granted')return 'default';
+    var reg=await pushRegistration();
+    var sub=reg&&await reg.pushManager.getSubscription();
+    return sub?'subscribed':'granted-no-subscription';
+  }catch(e){return 'error'}}
   window.OKConecta = {
     configured: configured,
     session: session,
@@ -397,6 +438,6 @@
     updateAvatar: updateAvatar,
     sendDocument: sendDocument,
     createGroup: createGroup,
-    sendAttachment: sendAttachment, subscribeInbox: subscribeInbox, subscribePush: subscribePush
+    sendAttachment: sendAttachment, subscribeInbox: subscribeInbox, subscribePush: subscribePush, disablePush: disablePush, pushState: pushState
   };
 })();
