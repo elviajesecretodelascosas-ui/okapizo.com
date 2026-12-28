@@ -162,6 +162,16 @@ button:active{transform:scale(.985)}
 .avisos-quick .primary{width:100%;min-height:56px;font-size:1.05rem}
 .avisos-quick .primary.busy{background:#c99700;color:#fff}
 .avisos-quick .primary.err{background:#fff1f0;color:#a61c14;border:1.5px solid #d64541}
+.guia-avisos{border:2px solid var(--navy,#0b3556);background:#fff;border-radius:20px;padding:16px;margin:12px 0;text-align:left}
+.guia-avisos h3{margin:0 0 4px;color:var(--navy,#0b3556);font-size:1.15rem}
+.guia-avisos .guia-sub{margin:0 0 12px;color:#445}
+.guia-paso{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #e8eef5}
+.guia-num{flex:0 0 40px;height:40px;border-radius:50%;background:#c99700;color:#fff;font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.guia-ico{flex:0 0 52px;height:52px;border-radius:14px;background:#0b3556;color:#fff;font-size:1.7rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.guia-paso p{margin:0;font-size:1.05rem;line-height:1.35;color:#123}
+.guia-paso b{color:#0b3556}
+.guia-avisos .primary{width:100%;min-height:56px;font-size:1.05rem;margin-top:12px}
+
 .opts button{border:1px solid var(--line);background:var(--card);box-shadow:none;min-height:52px}
 .opts button.on{background:var(--navy)}
 .sense .sic,.recipe .plate{background:#fdf3d7}
@@ -967,10 +977,24 @@ ${fold(es?'Avisos':'Notifications',`
 <div class="soundrow" role="group" aria-label="${es?'Sonido del aviso':'Notification sound'}">${[['suave',es?'Suave':'Soft'],['campana',es?'Campana':'Bell'],['silencio',es?'Silencio':'Silent']].map(o=>`<button class="${sonido===o[0]?'on':''}" onclick="setAvisoSonido('${o[0]}',this)">${o[1]}</button>`).join('')}</div><button class="ghost" onclick="this.closest('details').open=false">${es?'Cerrar':'Close'}</button>`)}
 </div>
 <p id="conectaNotice" class="notice" hidden></p>
-<p class="honestline">${realOn?(es?'Tu sesión queda guardada en este móvil: entras directo a tus contactos, sin clave ni código. La prueba entre móviles reales aún está pendiente.':'Your session stays saved on this phone: you go straight to your contacts, with no password or code. The real-phone test is still pending.'):(es?'En este borrador los mensajes se guardan solo en este móvil: aún no viajan entre móviles ni llegan avisos.':'In this draft messages are saved only on this phone: they do not yet travel between phones and no notifications arrive.')}</p>`);refreshConectaRemote();avisosAuto()}
+<p class="honestline">${realOn?(es?'Tu sesión queda guardada en este móvil: entras directo a tus contactos, sin clave ni código. La prueba entre móviles reales aún está pendiente.':'Your session stays saved on this phone: you go straight to your contacts, with no password or code. The real-phone test is still pending.'):(es?'En este borrador los mensajes se guardan solo en este móvil: aún no viajan entre móviles ni llegan avisos.':'In this draft messages are saved only on this phone: they do not yet travel between phones and no notifications arrive.')}</p>`);refreshConectaRemote();avisosAuto();if('Notification'in window&&Notification.permission==='denied'&&!avisos)mostrarGuiaAvisos(es)}
 async function avisosAuto(){if(window.__avisosAutoBusy||!('Notification'in window)||Notification.permission!=='granted'||localStorage.getItem('ok-avisos')==='1')return;window.__avisosAutoBusy=true;try{let ok=window.OKConectaEnablePush?await window.OKConectaEnablePush():false;if(ok){let q=$('#avisosQuick');if(q)q.remove();syncAvisosButtons(lang==='es'?'✓ Avisos activados':'✓ Alerts on','on',true,false)}}catch(e){}finally{window.__avisosAutoBusy=false}}
 function avisosStatus(msg,kind){document.querySelectorAll('#avisosStatus,#avisosQuickStatus').forEach(n=>{n.textContent=msg;n.hidden=false;n.className='avisos-status '+(kind||'')});conectaSay(msg)}
 function syncAvisosButtons(text,cls,pressed,disabled){document.querySelectorAll('#avisosBtn,#avisosQuickBtn').forEach(b=>{b.disabled=!!disabled;b.classList.remove('on','busy','err');if(cls)b.classList.add(cls);b.setAttribute('aria-pressed',pressed?'true':'false');b.textContent=text})}
+
+function guiaAvisosHTML(es){let pasos=es?[
+['⋮','Toca los <b>tres puntos ⋮</b> arriba a la derecha de Chrome.'],
+['⚙','Baja el menú y toca <b>Configuración</b>.'],
+['🔔','Toca <b>Configuración de sitios</b> y luego <b>Notificaciones</b>.'],
+['✓','Baja hasta <b>okapizo.com</b>, tócalo y elige <b>Permitir</b>. Vuelve aquí y toca <b>Activar avisos</b>.']]
+:[['⋮','Tap the <b>three dots ⋮</b> at the top right of Chrome.'],
+['⚙','Scroll the menu down and tap <b>Settings</b>.'],
+['🔔','Tap <b>Site settings</b>, then <b>Notifications</b>.'],
+['✓','Scroll down to <b>okapizo.com</b>, tap it and choose <b>Allow</b>. Come back here and tap <b>Turn on alerts</b>.']];
+return `<section id="guiaAvisos" class="guia-avisos" aria-label="${es?'Guía fácil para permitir avisos':'Easy guide to allow alerts'}"><h3>${es?'Chrome bloqueó el aviso. Se arregla en 4 toques:':'Chrome blocked the alert. Fix it in 4 taps:'}</h3><p class="guia-sub">${es?'Sin prisa. Sigue los dibujos, uno por uno. Solo se hace una vez en este móvil.':'No rush. Follow the pictures, one by one. You only do this once on this phone.'}</p>${pasos.map((x,i)=>`<div class="guia-paso"><span class="guia-num">${i+1}</span><span class="guia-ico" aria-hidden="true">${x[0]}</span><p>${x[1]}</p></div>`).join('')}<button class="primary" onclick="escucharGuiaAvisos()">${es?'🔊 Escuchar los pasos':'🔊 Listen to the steps'}</button></section>`}
+function mostrarGuiaAvisos(es){if(document.querySelector('#guiaAvisos'))return;let anchor=document.querySelector('#avisosQuick')||document.querySelector('#avisosBtn');if(!anchor)return;let host=anchor.closest('section,details')||anchor;host.insertAdjacentHTML('afterend',guiaAvisosHTML(es));let g=document.querySelector('#guiaAvisos');if(g)g.scrollIntoView({behavior:'smooth',block:'center'})}
+function escucharGuiaAvisos(){let es=lang==='es';let t=es?'Chrome bloqueó el aviso. Se arregla en cuatro toques. Uno: toca los tres puntos arriba a la derecha de Chrome. Dos: baja el menú y toca Configuración. Tres: toca Configuración de sitios y luego Notificaciones. Cuatro: baja hasta okapizo punto com, tócalo y elige Permitir. Vuelve aquí y toca Activar avisos. Solo se hace una vez en este móvil.':'Chrome blocked the alert. Fix it in four taps. One: tap the three dots at the top right of Chrome. Two: scroll the menu down and tap Settings. Three: tap Site settings, then Notifications. Four: scroll down to okapizo dot com, tap it and choose Allow. Come back here and tap Turn on alerts. You only do this once on this phone.';try{let u=new SpeechSynthesisUtterance(t);u.lang=es?'es-ES':'en-US';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){conectaSay(t)}}
+
 async function toggleAvisos(el){let es=lang==='es';if(el.disabled)return;
 let on=localStorage.getItem('ok-avisos')==='1'&&('Notification'in window)&&Notification.permission==='granted';
 syncAvisosButtons(on?(es?'Desactivando…':'Turning off…'):(es?'Activando…':'Turning on…'),'busy',on,true);
@@ -984,11 +1008,11 @@ try{
  avisosStatus(es?'✓ Avisos activados y suscripción verificada. Ahora toca Probar aviso: saldrá el logo OKAPIZO en tu pantalla.':'✓ Alerts on and subscription verified. Now tap Test alert: the OKAPIZO logo will appear on your screen.','ok');
 }catch(e){syncAvisosButtons(es?'Intentar otra vez':'Try again','err',false,true);
  let code=String(e&&e.message||e||'');
- let msg=code==='denied'?(es?'✕ No se activó: las notificaciones están bloqueadas. En Chrome toca el icono de ajustes a la izquierda de la dirección okapizo.com/beta/ (no toques la dirección) → Permisos → Notificaciones → Permitir, y vuelve a tocar Intentar otra vez.':'✕ Not turned on: notifications are blocked. In Chrome tap the settings icon to the left of the okapizo.com/beta/ address (do not tap the address) → Permissions → Notifications → Allow, then tap Try again.')
+ let msg=code==='denied'?(es?'Chrome bloqueó el aviso. Abajo tienes la guía con dibujos: 4 toques y queda activado para siempre en este móvil.':'Chrome blocked the alert. The picture guide below shows 4 taps and it stays on for good on this phone.')
  :code==='no-session'?(es?'✕ Falta entrar en Conecta: abre Mi cuenta, entra una vez y vuelve a tocar Intentar otra vez.':'✕ Sign in to Connect first: open My account, sign in once, then tap Try again.')
  :code==='unsupported'?(es?'✕ Este navegador no permite avisos push. Abre la beta en Chrome actualizado.':'✕ This browser does not support push alerts. Open the beta in up-to-date Chrome.')
  :(es?'✕ No se pudo verificar la suscripción de avisos. Revisa tu conexión y toca Intentar otra vez; si Chrome pregunta, elige Permitir.':'✕ The alert subscription could not be verified. Check your connection and tap Try again; if Chrome asks, choose Allow.');
- avisosStatus(msg,'err');
+ avisosStatus(msg,code==='denied'?'':'err');if(code==='denied'){syncAvisosButtons(es?'Activar avisos':'Turn on alerts','',false,true);mostrarGuiaAvisos(es)}
 }finally{document.querySelectorAll('#avisosBtn,#avisosQuickBtn').forEach(b=>b.disabled=false)}}
 async function probarAviso(el){let es=lang==='es';if(el.disabled)return;el.disabled=true;el.classList.remove('on','err');el.classList.add('busy');el.textContent=es?'Enviando aviso…':'Sending alert…';
 avisosStatus(es?'Enviando aviso de prueba… mira la parte de arriba de tu pantalla.':'Sending test alert… look at the top of your screen.','');
