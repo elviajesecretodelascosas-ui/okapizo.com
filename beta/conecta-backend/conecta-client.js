@@ -206,7 +206,16 @@
     (members.data || []).forEach(function (row) {
       if (s && row.user_id !== s.user.id) otherRead = row.last_read_at;
     });
-    return (r.data || []).map(function (msg) {
+    var seenMsg = [];
+    var deduped = (r.data || []).filter(function (msg) {
+      var dup = seenMsg.some(function (x) {
+        return x.sender_id === msg.sender_id && x.body === msg.body &&
+          Math.abs(new Date(x.created_at) - new Date(msg.created_at)) < 15000;
+      });
+      if (!dup) seenMsg.push(msg);
+      return !dup;
+    });
+    return deduped.map(function (msg) {
       var mine = s && msg.sender_id === s.user.id;
       return {
         id: msg.id, msg: msg.body || '', kind: msg.kind || 'texto',
@@ -229,11 +238,19 @@
           var n = Math.random() * 16 | 0;
           return (ch === 'x' ? n : (n & 0x3 | 0x8)).toString(16);
         });
-    // Envía text (vivo) y body (aditivo) para compatibilidad total.
-    var payload = { conversation_id: conversationId, sender_id: s.user.id, body: clean }; // kind vivo por defecto 'text'; 'texto/ayuda' viola check
-    var r = await sb.from('messages').insert(payload).select().single();
-    if (r.error) throw r.error;
-    return r.data;
+    // Duplicados: enviar a TODOS los hilos fusionados del contacto. Así la
+    // respuesta llega por un hilo donde esta sesión sí es miembro (antes la
+    // otra persona respondía en un duplicado invisible para esta sesión).
+    var ids = Array.isArray(conversationId) ? conversationId : [conversationId];
+    var first = null, lastError = null;
+    for (var i = 0; i < ids.length; i++) {
+      var r = await sb.from('messages')
+        .insert({ conversation_id: ids[i], sender_id: s.user.id, body: clean })
+        .select().single();
+      if (r.error) lastError = r.error; else if (!first) first = r.data;
+    }
+    if (!first) throw lastError || new Error('No se pudo enviar.');
+    return first;
   }
 
   async function markRead(conversationId) {
@@ -248,20 +265,20 @@
     unsubscribe();
     return loadClient().then(function (sb) {
       if (!sb) return null;
-      channel = sb.channel('conecta-' + conversationId)
-        .on('postgres_changes',
-          { event: 'INSERT', schema: 'public', table: 'messages',
-            filter: 'conversation_id=eq.' + conversationId },
-          function () { onChange && onChange(); })
-        .on('postgres_changes',
-          { event: 'UPDATE', schema: 'public', table: 'messages',
-            filter: 'conversation_id=eq.' + conversationId },
-          function () { onChange && onChange(); })
-        .on('postgres_changes',
-          { event: 'UPDATE', schema: 'public', table: 'conversation_members',
-            filter: 'conversation_id=eq.' + conversationId },
-          function () { onChange && onChange(); })
-        .subscribe();
+      var ids = Array.isArray(conversationId) ? conversationId : [conversationId];
+      channel = sb.channel('conecta-' + ids.join('-').slice(0, 60));
+      ids.forEach(function (id) {
+        channel
+          .on('postgres_changes',
+            { event: 'INSERT', schema: 'public', table: 'messages',
+              filter: 'conversation_id=eq.' + id },
+            function () { onChange && onChange(); })
+          .on('postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'messages',
+              filter: 'conversation_id=eq.' + id },
+            function () { onChange && onChange(); });
+      });
+      channel.subscribe();
       return channel;
     });
   }
