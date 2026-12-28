@@ -924,7 +924,7 @@ if(s){await OKConecta.ensureProfile($('#conectaName')?$('#conectaName').value:''
 let pendingInvite=localStorage.getItem('ok-conecta-invite-pending');
 if(pendingInvite&&!window.__conectaInviteRedeeming){window.__conectaInviteRedeeming=true;
 try{await OKConecta.redeemInvite(pendingInvite,'otro','confianza');localStorage.removeItem('ok-conecta-invite-pending');window.__conectaSyncing=false;conecta();conectaSay(lang==='es'?'Invitación aceptada. Ya está en tus contactos: tócalo y habla, sin código otra vez.':'Invitation accepted. They are now in your contacts: tap them and talk, with no code again.');return}
-catch(e){localStorage.removeItem('ok-conecta-invite-pending')}}
+catch(e){conectaSay(lang==='es'?'Tu invitación aún no se pudo aceptar. Revisa tu conexión y vuelve a abrir Conecta: lo intentaremos otra vez.':'Your invitation could not be accepted yet. Check your connection and reopen Connect: we will try again.')}}
 if(st)st.textContent=lang==='es'?'Sesión guardada en este móvil. Entras directo, sin clave ni código.':'Session saved on this phone. You come straight in, with no password or code.';
 let intro=$('#conectaAccountIntro');if(intro)intro.textContent=lang==='es'?'Ya estás dentro. Tu sesión queda guardada en este móvil y tus contactos se abren con un toque. Solo cerrarías sesión si cambias de teléfono.':'You are already in. Your session stays saved on this phone and your contacts open with one tap. You would only sign out if you change phones.';
 let signBtn=$('#conectaSignInBtn');if(signBtn)signBtn.hidden=true;let outBtn=$('#conectaSignOutBtn');if(outBtn)outBtn.hidden=false;
@@ -996,11 +996,11 @@ function shareMyCode(el){let es=lang==='es';let text=inviteText(el.dataset.code)
 if(navigator.share)navigator.share({title:'OKAPIZO Conecta',text}).catch(()=>{});else copyMyCode(el)}
 function inviteLink(code){let base=location.href.split('#')[0].split('?')[0];return code?base+'?conecta='+encodeURIComponent(code):base}
 function inviteText(code){let es=lang==='es';return (es?'Te invito a OKAPIZO Conecta, nuestro chat tranquilo de familia. Entra una vez con este enlace y ya quedamos en contacto, sin códigos cada vez: ':'I invite you to OKAPIZO Connect, our calm family chat. Join once with this link and we stay in contact, with no codes every time: ')+inviteLink(code)}
-async function makeInviteCode(){if(window.OKConecta&&OKConecta.configured){try{let s=await OKConecta.session();if(s)return await OKConecta.createInvite('otro','confianza')}catch(e){}}return ''}
-async function shareInviteWhatsApp(){let es=lang==='es';let code=await makeInviteCode();
+async function makeInviteCode(){if(window.OKConecta&&OKConecta.configured){let s=await OKConecta.session();if(!s)throw new Error('sin sesion');await OKConecta.ensureProfile(localStorage.getItem('ok-conecta-name')||'',space,'familia');return await OKConecta.createInvite('otro','confianza')}throw new Error('sin configura')}
+async function shareInviteWhatsApp(){let es=lang==='es';let code='';try{code=await makeInviteCode()}catch(e){conectaSay(es?'Primero entra en Mi cuenta con Probar ahora y escribe tu nombre. Luego invita por WhatsApp.':'First sign in in My account and write your name. Then invite via WhatsApp.');return}
 window.open('https://wa.me/?text='+encodeURIComponent(inviteText(code)),'_blank');
 conectaSay(code?(es?'Se abre WhatsApp con tu enlace de invitación. El código va dentro del enlace y solo sirve la primera vez.':'WhatsApp opens with your invitation link. The code is inside the link and only works the first time.'):(es?'Se abre WhatsApp con tu invitación. Cuando Conecta real esté activo, el enlace llevará tu código dentro y solo servirá la primera vez.':'WhatsApp opens with your invitation. When real Connect is active, the link will carry your code inside and only work the first time.'))}
-async function shareInvite(){let es=lang==='es';let code=await makeInviteCode();let text=inviteText(code);
+async function shareInvite(){let es=lang==='es';let code='';try{code=await makeInviteCode()}catch(e){conectaSay(es?'Primero entra en Mi cuenta con Probar ahora y escribe tu nombre. Luego comparte la invitación.':'First sign in in My account and write your name. Then share the invitation.');return}let text=inviteText(code);
 if(navigator.share){try{await navigator.share({title:'OKAPIZO Conecta',text,url:inviteLink(code)});return}catch(e){}}
 if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text).catch(()=>{});
 conectaSay(es?'Invitación copiada. Pégala en WhatsApp o donde quieras: entra una vez y ya queda en tus contactos.':'Invitation copied. Paste it into WhatsApp or wherever you like: they join once and stay in your contacts.')}

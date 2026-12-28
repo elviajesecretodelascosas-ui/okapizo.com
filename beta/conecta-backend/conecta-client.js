@@ -85,16 +85,8 @@
       return existing.data || null;
     }
     // Modelo vivo: profiles puede usar username y space nullable.
-    var payload = {
-      id: s.user.id, display_name: name,
-      username: name.toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || ('okapizo_' + s.user.id.slice(0, 8)),
-      space: sp, role: role || pending.role || 'familia'
-    };
+    var payload = { id: s.user.id, display_name: name, role: role || pending.role || 'familia', lang: 'es', is_adult: true, space: sp };
     var r = await sb.from('profiles').upsert(payload, { onConflict: 'id' }).select().single();
-    if (r.error) {
-      delete payload.username;
-      r = await sb.from('profiles').upsert(payload, { onConflict: 'id' }).select().single();
-    }
     if (r.error) throw r.error;
     return r.data;
   }
@@ -106,21 +98,28 @@
 
   async function createInvite(roleLabel, trust) {
     var sb = need(await loadClient());
-    var r = await sb.rpc('create_invite', {
-      p_role_label: roleLabel || 'otro', p_trust: trust || 'confianza'
-    });
+    var s = await session();
+    if (!s) throw new Error('Inicia sesión primero.');
+    await ensureProfile('', '', 'familia');
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(ch){var n=Math.random()*16|0;return (ch==='x'?n:(n&0x3|0x8)).toString(16);});
+    var c = await sb.from('conversations').insert({id:id,kind:'family_group',title:'',created_by:s.user.id});
+    if (c.error) throw c.error;
+    var m = await sb.from('conversation_members').insert({conversation_id:id,user_id:s.user.id,member_role:'admin'});
+    if (m.error) throw m.error;
+    var r = await sb.rpc('create_invite', { conv: id, ttl_days: 30, uses_max: 10 });
+    if (r.error) r = await sb.rpc('create_invite', { conv: id });
     if (r.error) throw r.error;
-    return r.data; // código OKA-XXXXXX, caduca en 7 días, un solo uso
+    return r.data;
   }
 
   async function redeemInvite(code, roleLabel, trust) {
     var sb = need(await loadClient());
-    var r = await sb.rpc('redeem_invite', {
-      p_code: String(code || '').trim().toUpperCase(),
-      p_role_label: roleLabel || 'otro', p_trust: trust || 'confianza'
-    });
+    await ensureProfile('', '', 'familia');
+    var clean = String(code || '').trim();
+    var r = await sb.rpc('accept_invite', { code: clean });
+    if (r.error) r = await sb.rpc('redeem_invite', { p_code: clean.toUpperCase(), p_role_label: roleLabel || 'otro', p_trust: trust || 'confianza' });
     if (r.error) throw r.error;
-    return r.data; // conversation_id
+    return r.data;
   }
 
   // Contactos con su conversación 1-1
@@ -128,68 +127,24 @@
     var sb = need(await loadClient());
     var s = await session();
     if (!s) return [];
-    var c = await sb.from('contacts')
-      .select('contact_id, role_label, trust, profiles:contact_id(id, display_name, username, role, avatar_url, is_professional, professional_verified, last_seen_at)')
-      .eq('owner_id', s.user.id);
-    if (c.error) {
-      c = await sb.from('contacts')
-        .select('contact_id, role_label, trust, profiles:contact_id(id, display_name, username, role, avatar_url, is_professional, professional_verified)')
-        .eq('owner_id', s.user.id);
+    var convs = await sb.from('conversations').select('*').order('created_at',{ascending:false});
+    if (convs.error) throw convs.error;
+    var out = [];
+    for (var i=0;i<(convs.data||[]).length;i++) {
+      var conv = convs.data[i];
+      var ms = await sb.from('conversation_members').select('user_id,member_role,left_at,deleted_at,last_read_at').eq('conversation_id',conv.id);
+      if (ms.error) ms = await sb.from('conversation_members').select('user_id,member_role,left_at,deleted_at').eq('conversation_id',conv.id);
+      var alive = (ms.data||[]).filter(function(x){return !x.left_at && !x.deleted_at;});
+      var other = alive.filter(function(x){return x.user_id!==s.user.id;})[0];
+      if (!other) continue;
+      var pr = await sb.from('profiles').select('id,display_name,role,avatar_url,professional_verified').eq('id',other.user_id).maybeSingle();
+      var p = pr.data || {};
+      var msgs = await sb.from('messages').select('sender_id,body,kind,created_at,read_at').eq('conversation_id',conv.id).order('created_at',{ascending:false}).limit(50);
+      var last = msgs.data && msgs.data[0];
+      var unread = (msgs.data||[]).filter(function(x){return x.sender_id!==s.user.id && !x.read_at;}).length;
+      out.push({remoteId:other.user_id,conversationId:conv.id,name:p.display_name||conv.title||'Contacto',homeName:'',specialty:'',role:p.role||'familia',trust:'confianza',photo:p.avatar_url||'',professionalVerified:!!p.professional_verified,presence:'',lastMessage:last?last.body:'',lastFrom:last?(last.sender_id===s.user.id?'me':'them'):'',lastCreatedAt:last?last.created_at:'',lastAt:last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'',lastStatus:last&&last.sender_id===s.user.id?(last.read_at?'leido':'enviado'):'',unread:unread});
     }
-    if (c.error) throw c.error;
-    var m = await sb.from('conversation_members')
-      .select('conversation_id, user_id, last_read_at');
-    if (m.error) throw m.error;
-    var mine = {}, theirs = {};
-    (m.data || []).forEach(function (row) {
-      if (row.user_id === s.user.id) mine[row.conversation_id] = row;
-      else theirs[row.user_id] = row;
-    });
-    var convIds = Object.keys(mine);
-    var lastByConv = {}, unreadByConv = {};
-    if (convIds.length) {
-      var msgs = await sb.from('messages')
-        .select('conversation_id, sender_id, body, text, created_at')
-        .in('conversation_id', convIds)
-        .order('created_at', { ascending: false })
-        .limit(500);
-      if (!msgs.error) {
-        (msgs.data || []).forEach(function (msg) {
-          if (!lastByConv[msg.conversation_id]) lastByConv[msg.conversation_id] = msg;
-          var myRead = mine[msg.conversation_id] && mine[msg.conversation_id].last_read_at;
-          if (msg.sender_id !== s.user.id && (!myRead || new Date(msg.created_at) > new Date(myRead))) {
-            unreadByConv[msg.conversation_id] = (unreadByConv[msg.conversation_id] || 0) + 1;
-          }
-        });
-      }
-    }
-    return (c.data || []).map(function (row) {
-      var p = row.profiles || {};
-      var conv = theirs[row.contact_id] && mine[theirs[row.contact_id].conversation_id]
-        ? theirs[row.contact_id].conversation_id : null;
-      var last = conv ? lastByConv[conv] : null;
-      var theirRead = theirs[row.contact_id] && theirs[row.contact_id].last_read_at;
-      var lastSeen = p.last_seen_at ? new Date(p.last_seen_at).getTime() : 0;
-      return {
-        remoteId: row.contact_id,
-        conversationId: conv,
-        name: p.display_name || p.username || 'Contacto',
-        homeName: p.home_name || '',
-        specialty: p.specialty || '',
-        role: row.role_label || p.role || 'otro',
-        trust: row.trust || 'confianza',
-        photo: p.avatar_url || '',
-        professionalVerified: !!p.professional_verified,
-        presence: lastSeen && (Date.now() - lastSeen < 5 * 60 * 1000) ? 'online' : '',
-        lastMessage: last ? (last.body || last.text || '') : '',
-        lastFrom: last ? (last.sender_id === s.user.id ? 'me' : 'them') : '',
-        lastCreatedAt: last ? last.created_at : '',
-        lastAt: last ? new Date(last.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
-        lastStatus: last && last.sender_id === s.user.id
-          ? (theirRead && new Date(theirRead) >= new Date(last.created_at) ? 'leido' : 'enviado') : '',
-        unread: conv ? (unreadByConv[conv] || 0) : 0
-      };
-    });
+    return out;
   }
 
   async function listMessages(conversationId) {
@@ -197,13 +152,13 @@
     var s = await session();
     // Modelo vivo usa messages.text; migración aditiva añadió body/kind.
     var r = await sb.from('messages')
-      .select('id, conversation_id, sender_id, kind, body, text, created_at')
+      .select('id, conversation_id, sender_id, kind, body, created_at, read_at')
       .eq('conversation_id', conversationId)
       .order('created_at', { ascending: true })
       .limit(200);
     if (r.error) {
       r = await sb.from('messages')
-        .select('id, conversation_id, sender_id, text, created_at')
+        .select('id, conversation_id, sender_id, body, created_at')
         .eq('conversation_id', conversationId)
         .order('created_at', { ascending: true })
         .limit(200);
@@ -218,12 +173,11 @@
     return (r.data || []).map(function (msg) {
       var mine = s && msg.sender_id === s.user.id;
       return {
-        id: msg.id, msg: msg.body || msg.text || '', kind: msg.kind || 'texto',
+        id: msg.id, msg: msg.body || '', kind: msg.kind || 'texto',
         from: mine ? 'me' : 'them',
         at: new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         createdAt: msg.created_at,
-        status: !mine ? 'recibido'
-          : (otherRead && new Date(otherRead) >= new Date(msg.created_at) ? 'leido' : 'enviado')
+        status: !mine ? 'recibido' : (msg.read_at || (otherRead && new Date(otherRead) >= new Date(msg.created_at)) ? 'leido' : 'enviado')
       };
     });
   }
@@ -240,14 +194,9 @@
           return (ch === 'x' ? n : (n & 0x3 | 0x8)).toString(16);
         });
     // Envía text (vivo) y body (aditivo) para compatibilidad total.
-    var payload = {
-      conversation_id: conversationId, sender_id: s.user.id,
-      kind: ['texto', 'emoticono', 'ayuda'].indexOf(kind) >= 0 ? kind : 'texto',
-      body: clean, text: clean, client_id: cid
-    };
+    var payload = { conversation_id: conversationId, sender_id: s.user.id, kind: ['texto','emoticono','ayuda'].indexOf(kind)>=0?kind:'texto', body: clean };
     var r = await sb.from('messages').insert(payload).select().single();
-    if (r.error) { delete payload.body; delete payload.kind; delete payload.client_id;
-      r = await sb.from('messages').insert(payload).select().single(); }
+    if (r.error) { delete payload.kind; r = await sb.from('messages').insert(payload).select().single(); }
     if (r.error) throw r.error;
     return r.data;
   }
@@ -256,9 +205,8 @@
     var sb = await loadClient();
     var s = await session();
     if (!sb || !s) return;
-    await sb.from('conversation_members')
-      .update({ last_read_at: new Date().toISOString() })
-      .eq('conversation_id', conversationId).eq('user_id', s.user.id);
+    var r = await sb.rpc('mark_read', { conv: conversationId });
+    if (r.error) await sb.from('conversation_members').update({ last_read_at: new Date().toISOString() }).eq('conversation_id', conversationId).eq('user_id', s.user.id);
   }
 
   function subscribeMessages(conversationId, onChange) {
@@ -312,12 +260,12 @@
     var sb = await loadClient();
     if (!sb) return [];
     var r = await sb.from('profiles')
-      .select('id, display_name, username, role, avatar_url, last_seen_at')
+      .select('id, display_name, role, avatar_url')
       .eq('professional_verified', true)
       .order('display_name');
     if (r.error) {
       r = await sb.from('profiles')
-        .select('id, display_name, username, role, avatar_url')
+        .select('id, display_name, role, avatar_url')
         .eq('professional_verified', true)
         .order('display_name');
     }
