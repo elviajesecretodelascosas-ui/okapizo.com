@@ -7,4 +7,11 @@ if(key)e.waitUntil(self.registration.pushManager.subscribe({userVisibleOnly:true
 self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'/beta/';
 e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(let c of cs){if(c.url.includes('/beta')&&'focus'in c)return c.focus()}return clients.openWindow(url)}))});
 
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
+const OK_CACHE='okapizo-beta-calma-1';
+const OK_SHELL=['/beta/','/beta/manifest.webmanifest','/beta/icono-corporativo-192.svg','/beta/icono-corporativo-512.svg','/beta/conecta-backend/conecta-config.js','/beta/conecta-backend/supabase.js','/beta/conecta-backend/conecta-client.js'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(OK_CACHE).then(c=>c.addAll(OK_SHELL)).catch(()=>{}))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==OK_CACHE).map(k=>caches.delete(k)))))} );
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;let u;try{u=new URL(e.request.url)}catch(_){return}if(u.origin!==self.location.origin||!u.pathname.startsWith('/beta/'))return;
+e.respondWith(caches.open(OK_CACHE).then(async c=>{let hit=await c.match(e.request,{ignoreSearch:true});
+let net=fetch(e.request).then(r=>{if(r&&r.ok)c.put(e.request,r.clone());return r}).catch(()=>hit);
+if(hit){e.waitUntil(net.catch(()=>{}));return hit}return net}))});
