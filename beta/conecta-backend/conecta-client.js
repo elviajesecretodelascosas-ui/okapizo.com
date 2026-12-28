@@ -66,6 +66,8 @@
     var sb = need(await loadClient());
     if (space !== 'adultos' && space !== 'padres') throw new Error('Conecta solo está abierto en Adultos y Padres.');
     try { localStorage.setItem('ok-conecta-pending-profile', JSON.stringify({displayName: displayName || '', space: space, role: role || 'familia'})); } catch(e) {}
+    var existing = await session();
+    if (existing) return true;
     var r = await sb.auth.signInAnonymously();
     if (r.error) throw r.error;
     return true;
@@ -140,7 +142,12 @@
       var unread = (msgs.data||[]).filter(function(x){return x.sender_id!==s.user.id && !x.read_at;}).length;
       out.push({remoteId:other.user_id,conversationId:conv.id,name:p.display_name||conv.title||'Contacto',homeName:'',specialty:'',role:p.role||'familia',trust:'confianza',photo:p.avatar_url||'',professionalVerified:!!p.professional_verified,presence:'',lastMessage:last?last.body:'',lastFrom:last?(last.sender_id===s.user.id?'me':'them'):'',lastCreatedAt:last?last.created_at:'',lastAt:last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'',lastStatus:last&&last.sender_id===s.user.id?(last.read_at?'leido':'enviado'):'',unread:unread});
     }
-    return out;
+    var byRemote = {};
+    out.forEach(function (c) {
+      var prev = byRemote[c.remoteId];
+      if (!prev || (!prev.lastMessage && c.lastMessage)) byRemote[c.remoteId] = c;
+    });
+    return Object.keys(byRemote).map(function (k) { return byRemote[k]; });
   }
 
   async function listMessages(conversationId) {
