@@ -101,13 +101,10 @@
     var s = await session();
     if (!s) throw new Error('Inicia sesión primero.');
     await ensureProfile('', '', 'familia');
-    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(ch){var n=Math.random()*16|0;return (ch==='x'?n:(n&0x3|0x8)).toString(16);});
-    var c = await sb.from('conversations').insert({id:id,kind:'family_group',title:'',created_by:s.user.id});
-    if (c.error) throw c.error;
-    var m = await sb.from('conversation_members').insert({conversation_id:id,user_id:s.user.id,member_role:'admin'});
-    if (m.error) throw m.error;
-    var r = await sb.rpc('create_invite', { conv: id, ttl_days: 30, uses_max: 10 });
-    if (r.error) r = await sb.rpc('create_invite', { conv: id });
+    // Ruta viva probada 2026-12-28: RPC security definer crea invitación;
+    // redeem crea contactos mutuos + conversación. No insertar conversación
+    // directa (RLS lo bloquea para sesión anónima adulta).
+    var r = await sb.rpc('create_invite', { p_role_label: roleLabel || 'familia', p_trust: trust || 'confianza' });
     if (r.error) throw r.error;
     return r.data;
   }
@@ -116,8 +113,7 @@
     var sb = need(await loadClient());
     await ensureProfile('', '', 'familia');
     var clean = String(code || '').trim();
-    var r = await sb.rpc('accept_invite', { code: clean });
-    if (r.error) r = await sb.rpc('redeem_invite', { p_code: clean.toUpperCase(), p_role_label: roleLabel || 'otro', p_trust: trust || 'confianza' });
+    var r = await sb.rpc('redeem_invite', { p_code: clean.toUpperCase(), p_role_label: roleLabel || 'familia', p_trust: trust || 'confianza' });
     if (r.error) throw r.error;
     return r.data;
   }
@@ -194,9 +190,8 @@
           return (ch === 'x' ? n : (n & 0x3 | 0x8)).toString(16);
         });
     // Envía text (vivo) y body (aditivo) para compatibilidad total.
-    var payload = { conversation_id: conversationId, sender_id: s.user.id, kind: ['texto','emoticono','ayuda'].indexOf(kind)>=0?kind:'texto', body: clean };
+    var payload = { conversation_id: conversationId, sender_id: s.user.id, body: clean }; // kind vivo por defecto 'text'; 'texto/ayuda' viola check
     var r = await sb.from('messages').insert(payload).select().single();
-    if (r.error) { delete payload.kind; r = await sb.from('messages').insert(payload).select().single(); }
     if (r.error) throw r.error;
     return r.data;
   }
