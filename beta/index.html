@@ -10,7 +10,7 @@
 .potato .nose{top:128px;font-size:2.2rem}.potato .mouth{top:168px;font-size:2.6rem}
 .potato .armL{left:-58px;right:auto;top:120px;font-size:3rem;transform:rotate(-18deg)}
 .potato .armR{right:-58px;left:auto;top:120px;font-size:3rem;transform:rotate(18deg)}
-.gamemenu .gameopt:nth-child(8){background:linear-gradient(135deg,#b45309,#f59e0b)}
+.gamemenu .gameopt:nth-child(8){background:linear-gradient(135deg,#b45309,#f59e0b)}.gamemenu .gameopt:nth-child(9){background:linear-gradient(135deg,#16a34a,#facc15)}.plate{width:240px;height:240px;margin:14px auto;border-radius:50%;background:radial-gradient(circle,#fff 58%,#dbeafe 60%,#fff 72%);box-shadow:0 18px 34px #0b2a5b26;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;font-size:3rem;gap:6px;padding:34px;box-sizing:border-box}.ing{font-size:2.4rem;min-height:96px}.ing small{display:block;font-size:1rem;font-weight:700}
 
 </style>
 <title>OKAPIZO · Familia TEA</title><link rel="manifest" href="manifest.webmanifest?v=20261228-instalar"><link rel="icon" type="image/svg+xml" sizes="192x192" href="/beta/icono-corporativo-192.svg?v=20261228-instalar"><link rel="apple-touch-icon" sizes="192x192" href="/beta/icono-corporativo-192.svg?v=20261228-instalar"><meta name="theme-color" content="#0b3556"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla.">
@@ -725,13 +725,13 @@ if(space==='ninos'||space==='jovenes'||space==='adultos'){let items=space==='nin
 [es?'Sumar estrellas':'Add the stars',es?'Cuenta y suma en calma':'Count and add calmly','startGame(1)'],
 [es?'Restar con el ábaco':'Subtract with the abacus',es?'Quita bolitas y cuenta':'Take beads away and count','startGame(2)'],
 [es?'Contar con los dedos':'Count with fingers',es?'Cuenta uno a uno':'Count one by one','startGame(3)'],
-[es?'Encuentra el igual':'Find the match',es?'Mira y compara dibujos':'Look and compare pictures','startGame(4)'],[es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?',es?'Huevos de colores que se mueven: adivina':'Coloured eggs that move: guess','eggGame()'],[es?'La papa divertida':'The funny potato',es?'Ponle sombrero, ojos y brazos':'Give it a hat, eyes and arms','potatoGame()']]:[
+[es?'Encuentra el igual':'Find the match',es?'Mira y compara dibujos':'Look and compare pictures','startGame(4)'],[es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?',es?'Huevos de colores que se mueven: adivina':'Coloured eggs that move: guess','eggGame()'],[es?'La papa divertida':'The funny potato',es?'Ponle sombrero, ojos y brazos':'Give it a hat, eyes and arms','potatoGame()'],[es?'Cocina feliz':'Happy kitchen',es?'Prepara un plato saludable':'Make a healthy plate','kitchenGame()']]:[
 [es?'Rompecabezas del okapi':'Okapi puzzle',es?'Arma la imagen tocando dos piezas':'Build the picture by tapping two pieces','puzzleGame()'],
 [es?'Sopa de letras':'Word search',es?'Encuentra las palabras escondidas':'Find the hidden words','wordGame()'],
 [es?'Emociones':'Emotions',es?'Reconoce cómo te sientes':'Recognise how you feel','startGame(1)'],
 [es?'Sigue la serie':'Continue the sequence',es?'Descubre el patrón':'Spot the pattern','startGame(2)'],
 [es?'Ordena tu día':'Order your day',es?'Qué viene después':'What comes next','startGame(3)'],
-[es?'Elige tu calma':'Choose your calm',es?'Qué te ayuda con el ruido':'What helps with noise','startGame(4)'],[es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?',es?'Huevos de colores que se mueven: adivina':'Coloured eggs that move: guess','eggGame()'],[es?'La papa divertida':'The funny potato',es?'Ponle sombrero, ojos y brazos':'Give it a hat, eyes and arms','potatoGame()']];
+[es?'Elige tu calma':'Choose your calm',es?'Qué te ayuda con el ruido':'What helps with noise','startGame(4)'],[es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?',es?'Huevos de colores que se mueven: adivina':'Coloured eggs that move: guess','eggGame()'],[es?'La papa divertida':'The funny potato',es?'Ponle sombrero, ojos y brazos':'Give it a hat, eyes and arms','potatoGame()'],[es?'Cocina feliz':'Happy kitchen',es?'Prepara un plato saludable':'Make a healthy plate','kitchenGame()']];
 menu=`<div class="grid gamemenu">${items.map(i=>`<button class="gameopt" onclick="${i[2]}"><strong>${i[0]}</strong><br><small class="muted">${i[1]}</small></button>`).join('')}</div>`}
 shell('jugar',`<section class="card guide"><img src="${SPACES[space].img}" alt=""><div class="bubble"><h3 style="text-align:left;margin-top:0">${es?'¡Hola! Juego contigo, en calma':'Hello! I play with you, calmly'}</h3>
 ${fold(es?'Objetivo y cómo jugar':'Goal and how to play',`<p><strong>${es?'Objetivo':'Goal'}:</strong> ${es?'elige el juego que quieras. Todos están aquí, sin prisa y sin perder.':'choose any game you like. They are all here, no hurry and no losing.'}</p><p><strong>${es?'Cómo jugar':'How to play'}:</strong> ${es?'toca un juego grande y yo te guío y te animo. Cada juego explica para qué sirve.':'tap a big game and I guide and encourage you. Each game explains what it is for.'}</p>`)}
@@ -762,29 +762,54 @@ drawEggs(true);let gd=$('#guide');gd.hidden=false;let c=eggState.cols[eggState.w
 gd.textContent=i===eggState.who?(es?`¡Lo encontraste! OKAPIZO estaba en el huevo ${c}. ¡Muy bien!`:`You found it! OKAPIZO was in the ${c} egg. Well done!`):(es?`Casi. OKAPIZO estaba en el huevo ${c}. Míralo ahí. Toca «Jugar otra vez».`:`Almost. OKAPIZO was in the ${c} egg. Look, there it is. Tap “Play again”.`);
 let m=$('#eggMsg');if(m)m.textContent=es?'¡Ahí está OKAPIZO!':'There is OKAPIZO!'}
 let potatoState=null;
-function potatoGame(){let es=lang==='es';potatoState={hat:0,eyes:0,mouth:0,arms:0};
+function potatoGame(){let es=lang==='es';potatoState={hat:0,eyes:0,nose:0,mouth:0,arms:0};
 shell('jugar',`<section class="card center">${gameFold(es?'La papa divertida':'The funny potato',es?'poner y quitar piezas, nombrar sombrero, ojos, boca y brazos, e imitar la cara. Juego original de OKAPIZO, sin marcas.':'add and remove pieces, name hat, eyes, mouth and arms, and copy the face. An original OKAPIZO game, no brands.',es?'toca Sombrero, Ojos, Boca o Brazos y mira cómo cambia la papa. Toca otra vez para cambiar la pieza.':'tap Hat, Eyes, Mouth or Arms and watch the potato change. Tap again to change the piece.')}
 <h3>${es?'La papa divertida':'The funny potato'}</h3><p>${es?'Viste a la papa como quieras.':'Dress the potato however you like.'}</p>
 <div class="potato" id="potato"></div>
 <div class="grid">
 <button class="gameopt" onclick="potatoTap('hat')">🎩 ${es?'Sombrero':'Hat'}</button>
 <button class="gameopt" onclick="potatoTap('eyes')">👀 ${es?'Ojos':'Eyes'}</button>
+<button class="gameopt" onclick="potatoTap('nose')">👃 ${es?'Nariz':'Nose'}</button>
 <button class="gameopt" onclick="potatoTap('mouth')">👄 ${es?'Boca':'Mouth'}</button>
 <button class="gameopt" onclick="potatoTap('arms')">🙌 ${es?'Brazos':'Arms'}</button>
+<button class="gameopt" onclick="potatoOutfit('cowboy')">🤠 ${es?'Vaquero':'Cowboy'}</button>
+<button class="gameopt" onclick="potatoOutfit('cook')">🧑‍🍳 ${es?'Cocinero':'Cook'}</button>
 </div>
 <p id="guide" class="notice" hidden></p>
 <div class="row"><button class="primary" onclick="jugar()">${es?'Elegir otro juego':'Choose another game'}</button></div></section>`);
 drawPotato()}
 function potatoParts(){let es=lang==='es';return{
-hat:[['🎩',es?'sombrero elegante':'smart hat'],['🧢',es?'gorra':'cap'],['👑',es?'corona':'crown'],['🎓',es?'sombrero de graduado':'graduation hat'],['🌸',es?'flor':'flower']],
+hat:[['🎩',es?'sombrero elegante':'smart hat'],['🧢',es?'gorra':'cap'],['👑',es?'corona':'crown'],['🎓',es?'sombrero de graduado':'graduation hat'],['🌸',es?'flor':'flower'],['🤠',es?'sombrero vaquero':'cowboy hat'],['🧑‍🍳',es?'gorro de cocinero':'chef hat']],
 eyes:[['👀',es?'ojos grandes':'big eyes'],['😎',es?'gafas de sol':'sunglasses'],['🤩',es?'ojos de estrella':'star eyes'],['😴',es?'ojos de sueño':'sleepy eyes']],
+nose:[['👃',es?'nariz grande':'big nose'],['🔴',es?'nariz roja de payaso':'red clown nose'],['🥕',es?'nariz de zanahoria':'carrot nose'],['⭐',es?'nariz de estrella':'star nose']],
 mouth:[['😀',es?'sonrisa grande':'big smile'],['😮',es?'boca de sorpresa':'surprised mouth'],['😋',es?'boca rica':'yummy mouth'],['🤫',es?'boca en silencio':'quiet mouth']],
 arms:[['🙌',es?'brazos arriba':'arms up'],['💪',es?'brazos fuertes':'strong arms'],['👏',es?'manos que aplauden':'clapping hands'],['🤗',es?'brazos de abrazo':'hugging arms']]}}
 function drawPotato(){let box=$('#potato');if(!box||!potatoState)return;let P=potatoParts();
-box.innerHTML=`<span class="armL">${P.arms[potatoState.arms][0]}</span><span class="armR">${P.arms[potatoState.arms][0]}</span><span class="hat">${P.hat[potatoState.hat][0]}</span><span class="eyes">${P.eyes[potatoState.eyes][0]}</span><span class="nose">👃</span><span class="mouth">${P.mouth[potatoState.mouth][0]}</span>`}
+box.innerHTML=`<span class="armL">${P.arms[potatoState.arms][0]}</span><span class="armR">${P.arms[potatoState.arms][0]}</span><span class="hat">${P.hat[potatoState.hat][0]}</span><span class="eyes">${P.eyes[potatoState.eyes][0]}</span><span class="nose">${P.nose[potatoState.nose][0]}</span><span class="mouth">${P.mouth[potatoState.mouth][0]}</span>`}
 function potatoTap(part){if(!potatoState)return;let es=lang==='es';let P=potatoParts();
 potatoState[part]=(potatoState[part]+1)%P[part].length;drawPotato();
 let gd=$('#guide');gd.hidden=false;gd.textContent=(es?'¡Mira! Ahora tiene ':'Look! Now it has ')+P[part][potatoState[part]][1]+'. '+(es?'Imita su cara.':'Copy its face.')}
+
+function potatoOutfit(kind){if(!potatoState)return;let es=lang==='es';
+if(kind==='cowboy'){potatoState={hat:5,eyes:1,nose:0,mouth:0,arms:1}}else{potatoState={hat:6,eyes:0,nose:0,mouth:2,arms:2}}
+drawPotato();let gd=$('#guide');gd.hidden=false;
+gd.textContent=kind==='cowboy'?(es?'¡Vaquero! Sombrero vaquero, gafas y brazos fuertes. Di: ¡hola, vaquero!':'Cowboy! Cowboy hat, glasses and strong arms. Say: hello, cowboy!'):(es?'¡Cocinero! Gorro de cocinero y boca rica. Ahora juega a Cocina feliz y prepara un plato saludable.':'Cook! Chef hat and yummy mouth. Now play Happy kitchen and make a healthy plate.')}
+let kitchenState=null;
+function kitchenGame(){let es=lang==='es';kitchenState={plate:[]};
+let ings=[['🍎',es?'Manzana':'Apple'],['🥕',es?'Zanahoria':'Carrot'],['🥦',es?'Brócoli':'Broccoli'],['🥚',es?'Huevo':'Egg'],['🍗',es?'Pollo':'Chicken'],['🍚',es?'Arroz':'Rice'],['🍌',es?'Banana':'Banana'],['💧',es?'Agua':'Water']];
+kitchenState.ings=ings;
+shell('jugar',`<section class="card center">${gameFold(es?'Cocina feliz':'Happy kitchen',es?'conocer alimentos, elegir colores variados y preparar un plato saludable paso a paso, sin perder.':'learn foods, choose varied colours and make a healthy plate step by step, with no losing.',es?'toca los alimentos para ponerlos en el plato. Pon varios colores. Después toca «¡Plato listo!».':'tap foods to put them on the plate. Add several colours. Then tap “Plate ready!”.')}
+<h3>🧑‍🍳 ${es?'Cocina feliz':'Happy kitchen'}</h3><p>${es?'Prepara tu plato saludable. Toca un alimento y va al plato.':'Make your healthy plate. Tap a food and it goes on the plate.'}</p>
+<div class="plate" id="plate"><span style="font-size:1.1rem" class="muted">${es?'Tu plato está vacío':'Your plate is empty'}</span></div>
+<div class="grid">${ings.map((x,i)=>`<button class="gameopt ing" onclick="kitchenTap(${i})">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>
+<p id="guide" class="notice" hidden></p>
+<div class="row"><button onclick="kitchenGame()">${es?'Plato nuevo':'New plate'}</button><button class="primary" onclick="kitchenDone()">${es?'¡Plato listo!':'Plate ready!'}</button><button onclick="jugar()">${es?'Elegir otro juego':'Choose another game'}</button></div></section>`)}
+function kitchenTap(i){if(!kitchenState)return;let es=lang==='es';let x=kitchenState.ings[i];
+if(!kitchenState.plate.includes(i))kitchenState.plate.push(i);
+let pl=$('#plate');pl.innerHTML=kitchenState.plate.map(j=>kitchenState.ings[j][0]).join('');
+let gd=$('#guide');gd.hidden=false;gd.textContent=(es?'Pusiste ':'You added ')+x[1]+'. '+(es?`Llevas ${kitchenState.plate.length} alimento(s). Pon varios colores.`:`You have ${kitchenState.plate.length} food(s). Add several colours.`)}
+function kitchenDone(){if(!kitchenState)return;let es=lang==='es';let gd=$('#guide');gd.hidden=false;let n=kitchenState.plate.length;
+gd.textContent=n===0?(es?'Tu plato está vacío. Toca un alimento para empezar, en calma.':'Your plate is empty. Tap a food to start, calmly.'):n<3?(es?'¡Qué rico! Pon un alimento más de otro color y tu plato queda más completo.':'Yummy! Add one more food of another colour and your plate will be more complete.'):(es?'¡Plato saludable listo! Tiene varios colores y alimentos que dan energía. ¡Buen provecho, cocinero!':'Healthy plate ready! It has several colours and foods that give you energy. Enjoy your meal, cook!')}
 
 function startGame(mode){game={score:0,round:mode-1,limit:mode};nextGame()}
 function okapiImg(){let l=document.querySelector('.brand .logo,.logo');return l?l.src:''}
