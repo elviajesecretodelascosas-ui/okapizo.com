@@ -214,6 +214,10 @@
             filter: 'conversation_id=eq.' + conversationId },
           function () { onChange && onChange(); })
         .on('postgres_changes',
+          { event: 'UPDATE', schema: 'public', table: 'messages',
+            filter: 'conversation_id=eq.' + conversationId },
+          function () { onChange && onChange(); })
+        .on('postgres_changes',
           { event: 'UPDATE', schema: 'public', table: 'conversation_members',
             filter: 'conversation_id=eq.' + conversationId },
           function () { onChange && onChange(); })
