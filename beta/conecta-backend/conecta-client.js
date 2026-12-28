@@ -360,6 +360,10 @@
     return sendMessage(conversationId, label + file.name + ' — ' + signed.data.signedUrl);
   }
 
+
+  var inboxChannel=null;
+  function subscribeInbox(onChange){loadClient().then(function(sb){if(!sb||inboxChannel)return;inboxChannel=sb.channel('conecta-inbox-'+Math.random().toString(36).slice(2)).on('postgres_changes',{event:'*',schema:'public',table:'messages'},function(){onChange&&onChange()}).subscribe(function(st){if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){inboxChannel=null;setTimeout(function(){subscribeInbox(onChange)},1000)}})}).catch(function(){})}
+  async function subscribePush(){try{var sb=await loadClient();var s=await session();if(!sb||!s||!('serviceWorker'in navigator)||!cfg.pushVapidPublicKey)return false;var reg=await navigator.serviceWorker.register('sw.js');var key=Uint8Array.from(atob(cfg.pushVapidPublicKey.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-cfg.pushVapidPublicKey.length%4)%4)),function(ch){return ch.charCodeAt(0)});var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});var j=sub.toJSON();await sb.from('push_subscriptions').upsert({user_id:s.user.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});return true}catch(e){return false}}
   window.OKConecta = {
     configured: configured,
     session: session,
@@ -381,6 +385,6 @@
     updateAvatar: updateAvatar,
     sendDocument: sendDocument,
     createGroup: createGroup,
-    sendAttachment: sendAttachment
+    sendAttachment: sendAttachment, subscribeInbox: subscribeInbox, subscribePush: subscribePush
   };
 })();
