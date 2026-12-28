@@ -398,6 +398,18 @@
   async function pushRegistration(){if(!('serviceWorker'in navigator))return null;
     try{return await navigator.serviceWorker.register('/beta/sw.js',{scope:'/beta/'})}
     catch(e){return await navigator.serviceWorker.register('sw.js')}}
+  function pushKeyBase64Url(buffer){
+    var bytes=new Uint8Array(buffer||[]),binary='';
+    for(var i=0;i<bytes.length;i+=0x8000)
+      binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+    return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function subscriptionKeys(sub){
+    var j=sub.toJSON(),p256dh='',auth='';
+    try{p256dh=pushKeyBase64Url(sub.getKey('p256dh'))}catch(e){}
+    try{auth=pushKeyBase64Url(sub.getKey('auth'))}catch(e){}
+    if(p256dh.length!==87&&j.keys&&j.keys.p256dh)p256dh=j.keys.p256dh;
+    if(auth.length!==22&&j.keys&&j.keys.auth)auth=j.keys.auth;
+    return {endpoint:j.endpoint||sub.endpoint,p256dh:p256dh,auth:auth}}
   async function subscribePush(){try{
     var sb=await loadClient();var s=await session();
     if(!sb||!s||!cfg.pushVapidPublicKey||!('PushManager'in window))return false;
@@ -411,14 +423,21 @@
       var same=cur.length===key.length&&cur.every(function(v,i){return v===key[i]});
       if(!same){await sub.unsubscribe();sub=null}}
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-    var j=sub.toJSON();
+    var j=subscriptionKeys(sub);
+    if(j.p256dh.length!==87||j.auth.length!==22){
+      await sub.unsubscribe();
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+      j=subscriptionKeys(sub)}
+    if(!j.endpoint||j.p256dh.length!==87||j.auth.length!==22)return false;
     var up=await sb.from('push_subscriptions').upsert(
-      {user_id:s.user.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},
+      {user_id:s.user.id,endpoint:j.endpoint,p256dh:j.p256dh,auth:j.auth},
       {onConflict:'endpoint'});
     if(up.error)return false;
-    var chk=await sb.from('push_subscriptions').select('endpoint')
+    var chk=await sb.from('push_subscriptions').select('endpoint,p256dh,auth')
       .eq('endpoint',j.endpoint).eq('user_id',s.user.id).maybeSingle();
-    return !!(chk.data&&chk.data.endpoint===j.endpoint);
+    return !!(chk.data&&chk.data.endpoint===j.endpoint&&
+      chk.data.p256dh===j.p256dh&&chk.data.auth===j.auth&&
+      chk.data.p256dh.length===87&&chk.data.auth.length===22);
   }catch(e){return false}}
   async function disablePush(){try{
     var sb=await loadClient();var reg=await pushRegistration();
