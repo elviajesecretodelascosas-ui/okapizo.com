@@ -21,9 +21,9 @@
   function loadClient() {
     if (!configured) return Promise.resolve(null);
     if (!clientPromise) {
-      clientPromise = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
-        .then(function (mod) {
-          return mod.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+      clientPromise = Promise.resolve().then(function () {
+          if (!window.supabase || !window.supabase.createClient) throw new Error('Biblioteca Conecta no cargada');
+          return window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
             auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
           });
         })
