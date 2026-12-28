@@ -315,6 +315,51 @@
     return r.data;
   }
 
+  // Documento seguro: solo PDF/texto/Word/ODT/RTF, máximo 5 MB.
+  // Sin fotos, vídeos ni audio. Bucket privado 'conecta-documentos'
+  // (ver grupos-y-documentos.sql); enlace firmado 7 días en el mensaje.
+  async function sendDocument(conversationId, file) {
+    var sb = need(await loadClient());
+    var s = await session();
+    if (!s) throw new Error('Inicia sesión primero.');
+    if (!/\.(pdf|txt|doc|docx|odt|rtf)$/i.test(file.name)) throw new Error('Solo documentos.');
+    if (file.size > 5 * 1024 * 1024) throw new Error('Máximo 5 MB.');
+    var safe = file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
+    var path = conversationId + '/' + Date.now() + '-' + safe;
+    var up = await sb.storage.from('conecta-documentos').upload(path, file, { contentType: file.type || 'application/octet-stream' });
+    if (up.error) throw up.error;
+    var signed = await sb.storage.from('conecta-documentos').createSignedUrl(path, 7 * 24 * 3600);
+    if (signed.error) throw signed.error;
+    return sendMessage(conversationId, 'Documento: ' + file.name + ' — ' + signed.data.signedUrl);
+  }
+
+  // Grupo familiar 2-6+ personas (RPC en grupos-y-documentos.sql).
+  async function createGroup(title, memberIds) {
+    var sb = need(await loadClient());
+    var r = await sb.rpc('create_group', { p_title: title || 'Familia', p_members: memberIds || [] });
+    if (r.error) throw r.error;
+    return r.data;
+  }
+
+  // Galería: foto/vídeo YA guardado en el teléfono (sin cámara) o documento.
+  async function sendAttachment(conversationId, file) {
+    var sb = need(await loadClient());
+    var s = await session();
+    if (!s) throw new Error('Inicia sesión primero.');
+    var isDoc = /\.(pdf|txt|doc|docx|odt|rtf)$/i.test(file.name);
+    var isMedia = /^(image|video)\//.test(file.type || '');
+    if (!isDoc && !isMedia) throw new Error('Solo foto, vídeo o documento.');
+    if (file.size > 10 * 1024 * 1024) throw new Error('Máximo 10 MB.');
+    var safe = file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
+    var path = conversationId + '/' + Date.now() + '-' + safe;
+    var up = await sb.storage.from('conecta-documentos').upload(path, file, { contentType: file.type || 'application/octet-stream' });
+    if (up.error) throw up.error;
+    var signed = await sb.storage.from('conecta-documentos').createSignedUrl(path, 7 * 24 * 3600);
+    if (signed.error) throw signed.error;
+    var label = isDoc ? 'Documento: ' : (/^video\//.test(file.type) ? 'Vídeo: ' : 'Foto: ');
+    return sendMessage(conversationId, label + file.name + ' — ' + signed.data.signedUrl);
+  }
+
   window.OKConecta = {
     configured: configured,
     session: session,
@@ -333,6 +378,9 @@
     blockUser: blockUser,
     reportUser: reportUser,
     listVerifiedProfessionals: listVerifiedProfessionals,
-    updateAvatar: updateAvatar
+    updateAvatar: updateAvatar,
+    sendDocument: sendDocument,
+    createGroup: createGroup,
+    sendAttachment: sendAttachment
   };
 })();
