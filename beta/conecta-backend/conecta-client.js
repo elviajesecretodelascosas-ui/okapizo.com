@@ -73,6 +73,26 @@
     return true;
   }
 
+  // Sesión automática (2026-12-28): en la app instalada la sesión de Chrome
+  // puede no venir; nadie debe ir a Mi cuenta a entrar otra vez. Si hay
+  // nombre guardado se recrea la sesión anónima sola, una vez, y queda
+  // guardada en este móvil. Sin nombre también entra (perfil al escribirlo).
+  async function ensureSession() {
+    var s = await session();
+    if (s) return s;
+    var name = '', sp = 'padres';
+    try {
+      name = (localStorage.getItem('ok-conecta-name') || '').trim();
+      var pending = JSON.parse(localStorage.getItem('ok-conecta-pending-profile') || '{}');
+      if (!name && pending.displayName) name = String(pending.displayName).trim();
+      if (pending.space === 'adultos' || pending.space === 'padres') sp = pending.space;
+      else if (localStorage.getItem('ok-last-space') === 'adultos') sp = 'adultos';
+    } catch (e) {}
+    await signInAnonymous(name, sp, 'familia');
+    if (name) { try { await ensureProfile(name, sp, 'familia'); } catch (e) {} }
+    return await session();
+  }
+
   async function ensureProfile(displayName, space, role) {
     var sb = need(await loadClient());
     var s = await session();
@@ -396,7 +416,7 @@
     while(s.length%4)s+='=';var raw=atob(s);var key=new Uint8Array(raw.length);
     for(var i=0;i<raw.length;i++)key[i]=raw.charCodeAt(i);return key}
   async function pushRegistration(){if(!('serviceWorker'in navigator))return null;
-    try{return await navigator.serviceWorker.register('/beta/sw.js',{scope:'/beta/'})}
+    try{return await navigator.serviceWorker.register('/beta/sw.js',{scope:'/beta/',updateViaCache:'none'})}
     catch(e){return await navigator.serviceWorker.register('sw.js')}}
   function pushKeyBase64Url(buffer){
     var bytes=new Uint8Array(buffer||[]),binary='';
@@ -411,7 +431,7 @@
     if(auth.length!==22&&j.keys&&j.keys.auth)auth=j.keys.auth;
     return {endpoint:j.endpoint||sub.endpoint,p256dh:p256dh,auth:auth}}
   async function subscribePush(){try{
-    var sb=await loadClient();var s=await session();
+    var sb=await loadClient();var s=await session();if(sb&&!s){try{s=await ensureSession()}catch(e){}}
     if(!sb||!s||!cfg.pushVapidPublicKey||!('PushManager'in window))return false;
     if(!('Notification'in window)||Notification.permission!=='granted')return false;
     var reg=await pushRegistration();if(!reg)return false;
@@ -456,6 +476,7 @@
   window.OKConecta = {
     configured: configured,
     session: session,
+    ensureSession: ensureSession,
     signInWithEmail: signInWithEmail,
     signInAnonymous: signInAnonymous,
     ensureProfile: ensureProfile,
