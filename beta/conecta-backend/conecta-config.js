@@ -4,5 +4,5 @@
 window.OKAPIZO_CONECTA_CONFIG = {
   supabaseUrl: 'https://uqihdroemunlxdoctbqz.supabase.co',
   supabaseAnonKey: 'sb_publishable_ETlsa7r4wUyPLuJPx6muag_XAZB-Bk2',
-  pushVapidPublicKey: 'BB-sPUxjQ37s-PnTwBNF01OxX4EbkfS2wl_5LplQtfzXOfgdc6CT2dO3wI2HGfrH1hiR2PmN6I4JbUF9X-ahYLo'
+  pushVapidPublicKey: 'BJGDZFbcuiOOcJ-exAOn8y0fXR_ypIpJ2x81JeL1UO7xyDBi1XD-ryfmDqMAZmhDcR9MXkwgo7y_ufl5BJI8n5w'
 };
