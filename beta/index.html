@@ -1,6 +1,17 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style id="ok-calm">html,body{margin:0;background:#fffaf0}#ok-splash{position:fixed;inset:0;z-index:9998;background:linear-gradient(180deg,#fffaf0,#fffdf7 240px);text-align:center;font-family:system-ui,sans-serif;color:#0b2a5b;padding:12px 16px 0;box-sizing:border-box}#ok-splash img{display:block;margin:6px auto;width:118px;height:118px;border-radius:28px;object-fit:cover}#ok-splash .w{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;line-height:1.15}#ok-splash .l{font-size:1.08rem;font-style:italic;line-height:1.5;margin:.3em 6px .7em}#app{visibility:hidden}body.ok-ready #app{visibility:visible}body.ok-ready #ok-splash{display:none}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:330px;margin:14px auto}.puzzle button{padding:0;min-height:104px;border-radius:16px;overflow:hidden;background-size:300% 300%;border:3px solid transparent}.puzzle button.sel{border-color:#c9a227;outline:3px solid #0b3556}.puzzle button.ok{border-color:#2e7d5b}.wordgrid{display:grid;gap:6px;max-width:360px;margin:14px auto}.wordgrid button{min-height:52px;padding:0;font-size:1.35rem;font-weight:800;border-radius:14px}.wordgrid button.sel{background:#fdf3d7;border-color:#c9a227}.wordgrid button.found{background:#dcefe4;color:#14532d}.gamemenu .gameopt{min-height:118px}
 .gamemenu .gameopt{border:0;color:#fff;text-align:left;position:relative;overflow:hidden;box-shadow:0 14px 30px #0b2a5b26}.gamemenu .gameopt strong{font-size:1.22rem}.gamemenu .gameopt small{color:#ffffffdd}.gamemenu .gameopt:nth-child(1){background:linear-gradient(135deg,#0b5fa5,#12b5a5)}.gamemenu .gameopt:nth-child(2){background:linear-gradient(135deg,#7c3aed,#ec4899)}.gamemenu .gameopt:nth-child(3){background:linear-gradient(135deg,#f59e0b,#ef4444)}.gamemenu .gameopt:nth-child(4){background:linear-gradient(135deg,#059669,#84cc16)}.gamemenu .gameopt:nth-child(5){background:linear-gradient(135deg,#2563eb,#06b6d4)}.gamemenu .gameopt:nth-child(6){background:linear-gradient(135deg,#db2777,#f97316)}.wordgrid button{background:linear-gradient(145deg,#eef6ff,#fff7e6);border:2px solid #dbeafe}.puzzle button{box-shadow:0 8px 18px #0b2a5b22}
-.egg{width:190px;height:240px;margin:18px auto;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:linear-gradient(145deg,#fff,#ffe3f1 45%,#c7f0ff);border:0;box-shadow:0 20px 40px #0b2a5b2b,inset -18px -22px 0 #0000000d;font-size:4.6rem}.gamemenu .gameopt:nth-child(7){background:linear-gradient(135deg,#06b6d4,#a855f7)}
+.egg{width:190px;height:240px;margin:18px auto;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:linear-gradient(145deg,#fff,#ffe3f1 45%,#c7f0ff);border:0;box-shadow:0 20px 40px #0b2a5b2b,inset -18px -22px 0 #0000000d;font-size:4.6rem}.gamemenu .gameopt:nth-child(7){background:linear-gradient(135deg,#06b6d4,#a855f7)}.eggs{position:relative;height:190px;max-width:430px;margin:16px auto}
+.eggs button{position:absolute;top:34px;width:21%;height:128px;border:0;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;box-shadow:0 16px 28px #0b2a5b2b,inset -10px -14px 0 #00000014;transition:left .62s ease-in-out,top .4s;font-size:2rem;padding:0}
+.eggs button.up{top:0}
+.eggs .who{position:absolute;bottom:0;width:21%;text-align:center;font-size:2.6rem}
+.potato{position:relative;width:210px;height:260px;margin:34px auto 14px;background:radial-gradient(circle at 35% 30%,#e8b06a,#c47f3d 70%);border-radius:48% 52% 50% 50%/56% 58% 42% 44%;box-shadow:0 20px 36px #0b2a5b2b,inset -16px -20px 0 #00000012}
+.potato span{position:absolute;left:0;right:0;text-align:center;line-height:1}
+.potato .hat{top:-42px;font-size:4.2rem}.potato .eyes{top:74px;font-size:3rem;letter-spacing:.35em;text-indent:.35em}
+.potato .nose{top:128px;font-size:2.2rem}.potato .mouth{top:168px;font-size:2.6rem}
+.potato .armL{left:-58px;right:auto;top:120px;font-size:3rem;transform:rotate(-18deg)}
+.potato .armR{right:-58px;left:auto;top:120px;font-size:3rem;transform:rotate(18deg)}
+.gamemenu .gameopt:nth-child(8){background:linear-gradient(135deg,#b45309,#f59e0b)}
+
 </style>
 <title>OKAPIZO · Familia TEA</title><link rel="manifest" href="manifest.webmanifest?v=20261228-instalar"><link rel="icon" type="image/svg+xml" sizes="192x192" href="/beta/icono-corporativo-192.svg?v=20261228-instalar"><link rel="apple-touch-icon" sizes="192x192" href="/beta/icono-corporativo-192.svg?v=20261228-instalar"><meta name="theme-color" content="#0b3556"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla.">
 <style>
@@ -714,28 +725,66 @@ if(space==='ninos'||space==='jovenes'||space==='adultos'){let items=space==='nin
 [es?'Sumar estrellas':'Add the stars',es?'Cuenta y suma en calma':'Count and add calmly','startGame(1)'],
 [es?'Restar con el ábaco':'Subtract with the abacus',es?'Quita bolitas y cuenta':'Take beads away and count','startGame(2)'],
 [es?'Contar con los dedos':'Count with fingers',es?'Cuenta uno a uno':'Count one by one','startGame(3)'],
-[es?'Encuentra el igual':'Find the match',es?'Mira y compara dibujos':'Look and compare pictures','startGame(4)'],[es?'Huevo sorpresa':'Surprise egg',es?'Toca y descubre un disfraz':'Tap and discover a costume','eggGame()']]:[
+[es?'Encuentra el igual':'Find the match',es?'Mira y compara dibujos':'Look and compare pictures','startGame(4)'],[es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?',es?'Huevos de colores que se mueven: adivina':'Coloured eggs that move: guess','eggGame()'],[es?'La papa divertida':'The funny potato',es?'Ponle sombrero, ojos y brazos':'Give it a hat, eyes and arms','potatoGame()']]:[
 [es?'Rompecabezas del okapi':'Okapi puzzle',es?'Arma la imagen tocando dos piezas':'Build the picture by tapping two pieces','puzzleGame()'],
 [es?'Sopa de letras':'Word search',es?'Encuentra las palabras escondidas':'Find the hidden words','wordGame()'],
 [es?'Emociones':'Emotions',es?'Reconoce cómo te sientes':'Recognise how you feel','startGame(1)'],
 [es?'Sigue la serie':'Continue the sequence',es?'Descubre el patrón':'Spot the pattern','startGame(2)'],
 [es?'Ordena tu día':'Order your day',es?'Qué viene después':'What comes next','startGame(3)'],
-[es?'Elige tu calma':'Choose your calm',es?'Qué te ayuda con el ruido':'What helps with noise','startGame(4)'],[es?'Huevo sorpresa':'Surprise egg',es?'Toca y descubre un disfraz':'Tap and discover a costume','eggGame()']];
+[es?'Elige tu calma':'Choose your calm',es?'Qué te ayuda con el ruido':'What helps with noise','startGame(4)'],[es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?',es?'Huevos de colores que se mueven: adivina':'Coloured eggs that move: guess','eggGame()'],[es?'La papa divertida':'The funny potato',es?'Ponle sombrero, ojos y brazos':'Give it a hat, eyes and arms','potatoGame()']];
 menu=`<div class="grid gamemenu">${items.map(i=>`<button class="gameopt" onclick="${i[2]}"><strong>${i[0]}</strong><br><small class="muted">${i[1]}</small></button>`).join('')}</div>`}
 shell('jugar',`<section class="card guide"><img src="${SPACES[space].img}" alt=""><div class="bubble"><h3 style="text-align:left;margin-top:0">${es?'¡Hola! Juego contigo, en calma':'Hello! I play with you, calmly'}</h3>
 ${fold(es?'Objetivo y cómo jugar':'Goal and how to play',`<p><strong>${es?'Objetivo':'Goal'}:</strong> ${es?'elige el juego que quieras. Todos están aquí, sin prisa y sin perder.':'choose any game you like. They are all here, no hurry and no losing.'}</p><p><strong>${es?'Cómo jugar':'How to play'}:</strong> ${es?'toca un juego grande y yo te guío y te animo. Cada juego explica para qué sirve.':'tap a big game and I guide and encourage you. Each game explains what it is for.'}</p>`)}
 ${menu?menu:`<div class="row"><button class="primary" onclick="nextGame()">${es?'Jugar':'Play'}</button></div>`}</div></section>
 <div id="game"></div><p class="stars" id="stars"></p>`)}
 
-let eggState={n:0};
-function eggGame(){let es=lang==='es';eggState={n:0};
-shell('jugar',`<section class="card center">${gameFold(es?'Huevo sorpresa':'Surprise egg',es?'descubrir con calma, esperar la sorpresa y nombrar sombrero, ojos y brazos. Juego original de OKAPIZO, sin marcas.':'discover calmly, wait for the surprise and name hat, eyes and arms. An original OKAPIZO game, no brands.',es?'toca el huevo grande y mira qué disfraz sale. Tócalo otra vez para otro disfraz.':'tap the big egg and see which costume appears. Tap again for another costume.')}
-<h3>${es?'Huevo sorpresa':'Surprise egg'}</h3><p>${es?'Toca el huevo. ¿Qué disfraz saldrá?':'Tap the egg. Which costume will appear?'}</p>
-<button class="egg" id="eggBtn" aria-label="${es?'Abrir huevo sorpresa':'Open surprise egg'}" onclick="eggTap()">🥚</button>
+let eggState=null;
+function eggGame(){let es=lang==='es';
+let cols=[['#22c55e',es?'verde':'green'],['#ef4444',es?'rojo':'red'],['#3b82f6',es?'azul':'blue'],['#ffffff',es?'blanco':'white']];
+eggState={cols,pos:[0,1,2,3],who:Math.floor(Math.random()*4),phase:'show',busy:true};
+shell('jugar',`<section class="card center">${gameFold(es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?',es?'mirar, seguir con los ojos y adivinar dónde se escondió el personaje. Sin perder: si no aciertas, se muestra y juegas otra vez.':'watch, follow with your eyes and guess where the character hid. No losing: if you miss, it shows itself and you play again.',es?'mira en qué huevo se esconde OKAPIZO. Los huevos se mueven y se entrecruzan. Después toca el huevo donde crees que está.':'watch which egg OKAPIZO hides in. The eggs move and cross over. Then tap the egg where you think it is.')}
+<h3>${es?'¿Dónde está OKAPIZO?':'Where is OKAPIZO?'}</h3><p id="eggMsg">${es?'Mira: OKAPIZO se esconde…':'Look: OKAPIZO is hiding…'}</p>
+<div class="eggs" id="eggs"></div>
 <p id="guide" class="notice" hidden></p>
-<div class="row"><button class="primary" onclick="jugar()">${es?'Elegir otro juego':'Choose another game'}</button></div></section>`)}
-function eggTap(){let es=lang==='es';let looks=[['🎩','👀','🙌',es?'¡Sombrero, ojos grandes y brazos arriba! Saluda con los brazos.':'Hat, big eyes and arms up! Wave your arms.'],['🧢','😎','💪',es?'¡Gorra, gafas y brazos fuertes!':'Cap, glasses and strong arms!'],['👑','🤩','👐',es?'¡Corona, ojos de estrella y manos abiertas!':'Crown, star eyes and open hands!'],['🎓','👀','👏',es?'¡Sombrero de graduado, ojos atentos y aplausos!':'Graduation hat, attentive eyes and applause!']];
-let l=looks[eggState.n%looks.length];eggState.n++;let b=$('#eggBtn');b.textContent=l[0]+l[1];b.style.fontSize='3.4rem';let gd=$('#guide');gd.hidden=false;gd.textContent=l[2]+' '+l[3]+' '+(es?'Toca otra vez para otra sorpresa.':'Tap again for another surprise.')}
+<div class="row"><button onclick="eggGame()">${es?'Jugar otra vez':'Play again'}</button><button class="primary" onclick="jugar()">${es?'Elegir otro juego':'Choose another game'}</button></div></section>`);
+drawEggs(true);
+setTimeout(()=>{if(!eggState||!$('#eggs'))return;drawEggs(false);$('#eggMsg').textContent=es?'¡Se mueven los huevos! Síguelos con los ojos…':'The eggs are moving! Follow them with your eyes…';eggShuffle(6)},1600)}
+function drawEggs(show){let box=$('#eggs');if(!box||!eggState)return;let es=lang==='es';
+box.innerHTML=eggState.cols.map((c,i)=>{let slot=eggState.pos[i];let up=show&&i===eggState.who;
+return `${up?`<div class="who" style="left:${slot*26.3}%"><img src="${okapiImg()}" alt="OKAPIZO" style="width:64px;height:64px;border-radius:18px;object-fit:cover"></div>`:''}<button class="${up?'up':''}" aria-label="${es?'Huevo':'Egg'} ${c[1]}" style="left:${slot*26.3}%;background:linear-gradient(145deg,#ffffff88,${c[0]} 45%,${c[0]})" onclick="eggPick(${i})"></button>`}).join('')}
+function eggShuffle(n){if(!eggState||!$('#eggs'))return;let es=lang==='es';
+if(n<=0){eggState.phase='guess';eggState.busy=false;let m=$('#eggMsg');if(m)m.textContent=es?'¿En qué huevo está OKAPIZO? Toca un huevo: verde, rojo, azul o blanco.':'Which egg is OKAPIZO in? Tap an egg: green, red, blue or white.';return}
+let a=Math.floor(Math.random()*4),b;do{b=Math.floor(Math.random()*4)}while(b===a);
+[eggState.pos[a],eggState.pos[b]]=[eggState.pos[b],eggState.pos[a]];drawEggs(false);
+setTimeout(()=>eggShuffle(n-1),680)}
+function eggPick(i){if(!eggState||eggState.busy||eggState.phase!=='guess')return;let es=lang==='es';eggState.phase='done';
+drawEggs(true);let gd=$('#guide');gd.hidden=false;let c=eggState.cols[eggState.who][1];
+gd.textContent=i===eggState.who?(es?`¡Lo encontraste! OKAPIZO estaba en el huevo ${c}. ¡Muy bien!`:`You found it! OKAPIZO was in the ${c} egg. Well done!`):(es?`Casi. OKAPIZO estaba en el huevo ${c}. Míralo ahí. Toca «Jugar otra vez».`:`Almost. OKAPIZO was in the ${c} egg. Look, there it is. Tap “Play again”.`);
+let m=$('#eggMsg');if(m)m.textContent=es?'¡Ahí está OKAPIZO!':'There is OKAPIZO!'}
+let potatoState=null;
+function potatoGame(){let es=lang==='es';potatoState={hat:0,eyes:0,mouth:0,arms:0};
+shell('jugar',`<section class="card center">${gameFold(es?'La papa divertida':'The funny potato',es?'poner y quitar piezas, nombrar sombrero, ojos, boca y brazos, e imitar la cara. Juego original de OKAPIZO, sin marcas.':'add and remove pieces, name hat, eyes, mouth and arms, and copy the face. An original OKAPIZO game, no brands.',es?'toca Sombrero, Ojos, Boca o Brazos y mira cómo cambia la papa. Toca otra vez para cambiar la pieza.':'tap Hat, Eyes, Mouth or Arms and watch the potato change. Tap again to change the piece.')}
+<h3>${es?'La papa divertida':'The funny potato'}</h3><p>${es?'Viste a la papa como quieras.':'Dress the potato however you like.'}</p>
+<div class="potato" id="potato"></div>
+<div class="grid">
+<button class="gameopt" onclick="potatoTap('hat')">🎩 ${es?'Sombrero':'Hat'}</button>
+<button class="gameopt" onclick="potatoTap('eyes')">👀 ${es?'Ojos':'Eyes'}</button>
+<button class="gameopt" onclick="potatoTap('mouth')">👄 ${es?'Boca':'Mouth'}</button>
+<button class="gameopt" onclick="potatoTap('arms')">🙌 ${es?'Brazos':'Arms'}</button>
+</div>
+<p id="guide" class="notice" hidden></p>
+<div class="row"><button class="primary" onclick="jugar()">${es?'Elegir otro juego':'Choose another game'}</button></div></section>`);
+drawPotato()}
+function potatoParts(){let es=lang==='es';return{
+hat:[['🎩',es?'sombrero elegante':'smart hat'],['🧢',es?'gorra':'cap'],['👑',es?'corona':'crown'],['🎓',es?'sombrero de graduado':'graduation hat'],['🌸',es?'flor':'flower']],
+eyes:[['👀',es?'ojos grandes':'big eyes'],['😎',es?'gafas de sol':'sunglasses'],['🤩',es?'ojos de estrella':'star eyes'],['😴',es?'ojos de sueño':'sleepy eyes']],
+mouth:[['😀',es?'sonrisa grande':'big smile'],['😮',es?'boca de sorpresa':'surprised mouth'],['😋',es?'boca rica':'yummy mouth'],['🤫',es?'boca en silencio':'quiet mouth']],
+arms:[['🙌',es?'brazos arriba':'arms up'],['💪',es?'brazos fuertes':'strong arms'],['👏',es?'manos que aplauden':'clapping hands'],['🤗',es?'brazos de abrazo':'hugging arms']]}}
+function drawPotato(){let box=$('#potato');if(!box||!potatoState)return;let P=potatoParts();
+box.innerHTML=`<span class="armL">${P.arms[potatoState.arms][0]}</span><span class="armR">${P.arms[potatoState.arms][0]}</span><span class="hat">${P.hat[potatoState.hat][0]}</span><span class="eyes">${P.eyes[potatoState.eyes][0]}</span><span class="nose">👃</span><span class="mouth">${P.mouth[potatoState.mouth][0]}</span>`}
+function potatoTap(part){if(!potatoState)return;let es=lang==='es';let P=potatoParts();
+potatoState[part]=(potatoState[part]+1)%P[part].length;drawPotato();
+let gd=$('#guide');gd.hidden=false;gd.textContent=(es?'¡Mira! Ahora tiene ':'Look! Now it has ')+P[part][potatoState[part]][1]+'. '+(es?'Imita su cara.':'Copy its face.')}
 
 function startGame(mode){game={score:0,round:mode-1,limit:mode};nextGame()}
 function okapiImg(){let l=document.querySelector('.brand .logo,.logo');return l?l.src:''}
