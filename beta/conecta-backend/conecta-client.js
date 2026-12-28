@@ -86,10 +86,23 @@
       var existing = await sb.from('profiles').select('*').eq('id', s.user.id).maybeSingle();
       return existing.data || null;
     }
-    // Modelo vivo: profiles puede usar username y space nullable.
+    // Identidad única: si el perfil ya existe no se sobrescribe en cada
+    // refresco ni cambia de espacio (Adultos/Padres comparten contactos).
+    var ex = await sb.from('profiles').select('*').eq('id', s.user.id).maybeSingle();
+    if (ex.data) {
+      if (name && ex.data.display_name !== name) {
+        var up = await sb.from('profiles').update({ display_name: name }).eq('id', s.user.id).select().single();
+        if (!up.error) return up.data;
+      }
+      return ex.data;
+    }
     var payload = { id: s.user.id, display_name: name, role: role || pending.role || 'familia', lang: 'es', is_adult: true, space: sp };
-    var r = await sb.from('profiles').upsert(payload, { onConflict: 'id' }).select().single();
-    if (r.error) throw r.error;
+    var r = await sb.from('profiles').insert(payload).select().single();
+    if (r.error) {
+      var again = await sb.from('profiles').select('*').eq('id', s.user.id).maybeSingle();
+      if (again.data) return again.data;
+      throw r.error;
+    }
     return r.data;
   }
 
@@ -116,7 +129,15 @@
     await ensureProfile('', '', 'familia');
     var clean = String(code || '').trim();
     var r = await sb.rpc('redeem_invite', { p_code: clean.toUpperCase(), p_role_label: roleLabel || 'familia', p_trust: trust || 'confianza' });
-    if (r.error) throw r.error;
+    if (r.error) {
+      // Idempotente en esta sesión: si el enlace ya se aceptó aquí y ya
+      // hay conversación, reabrirlo no es un error.
+      try {
+        var cs = await listContacts();
+        if (cs.length) return cs[0].conversationId;
+      } catch (e) {}
+      throw r.error;
+    }
     return r.data;
   }
 
