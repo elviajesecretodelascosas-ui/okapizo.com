@@ -163,23 +163,35 @@
       var unread = (msgs.data||[]).filter(function(x){return x.sender_id!==s.user.id && !x.read_at;}).length;
       out.push({remoteId:other.user_id,conversationId:conv.id,name:p.display_name||conv.title||'Contacto',homeName:'',specialty:'',role:p.role||'familia',trust:'confianza',photo:p.avatar_url||'',professionalVerified:!!p.professional_verified,presence:'',lastMessage:last?last.body:'',lastFrom:last?(last.sender_id===s.user.id?'me':'them'):'',lastCreatedAt:last?last.created_at:'',lastAt:last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'',lastStatus:last&&last.sender_id===s.user.id?(last.read_at?'leido':'enviado'):'',unread:unread});
     }
-    var byRemote = {};
+    // Sesiones duplicadas crean perfiles/conversaciones duplicadas con el
+    // mismo nombre: se fusionan todas y se leen todos sus hilos. El envío
+    // va al hilo con actividad más reciente (donde la otra persona está).
+    var groups = {};
     out.forEach(function (c) {
-      var prev = byRemote[c.remoteId];
-      if (!prev || (!prev.lastMessage && c.lastMessage)) byRemote[c.remoteId] = c;
+      var key = String(c.name || c.remoteId).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var g = groups[key];
+      if (!g) { c.conversationIds = [c.conversationId]; c.remoteIds = [c.remoteId]; groups[key] = c; return; }
+      if (g.conversationIds.indexOf(c.conversationId) < 0) g.conversationIds.push(c.conversationId);
+      if (g.remoteIds.indexOf(c.remoteId) < 0) g.remoteIds.push(c.remoteId);
+      g.unread = (g.unread || 0) + (c.unread || 0);
+      if (String(c.lastCreatedAt || '') > String(g.lastCreatedAt || '')) {
+        var ids = g.conversationIds, rids = g.remoteIds, un = g.unread;
+        Object.assign(g, c); g.conversationIds = ids; g.remoteIds = rids; g.unread = un;
+      }
     });
-    return Object.keys(byRemote).map(function (k) { return byRemote[k]; });
+    return Object.values(groups);
   }
 
   async function listMessages(conversationId) {
+    var convIds = Array.isArray(conversationId) ? conversationId : [conversationId];
     var sb = need(await loadClient());
     var s = await session();
     // Modelo vivo usa messages.text; migración aditiva añadió body/kind.
     var r = await sb.from('messages')
       .select('id, conversation_id, sender_id, kind, body, created_at, read_at')
-      .eq('conversation_id', conversationId)
+      .in('conversation_id', convIds)
       .order('created_at', { ascending: true })
-      .limit(200);
+      .limit(400);
     if (r.error) {
       r = await sb.from('messages')
         .select('id, conversation_id, sender_id, body, created_at')
@@ -189,7 +201,7 @@
     }
     if (r.error) throw r.error;
     var members = await sb.from('conversation_members')
-      .select('user_id, last_read_at').eq('conversation_id', conversationId);
+      .select('user_id, last_read_at').in('conversation_id', convIds);
     var otherRead = null;
     (members.data || []).forEach(function (row) {
       if (s && row.user_id !== s.user.id) otherRead = row.last_read_at;
@@ -228,8 +240,8 @@
     var sb = await loadClient();
     var s = await session();
     if (!sb || !s) return;
-    var r = await sb.rpc('mark_read', { conv: conversationId });
-    if (r.error) await sb.from('conversation_members').update({ last_read_at: new Date().toISOString() }).eq('conversation_id', conversationId).eq('user_id', s.user.id);
+    var ids = Array.isArray(conversationId) ? conversationId : [conversationId];
+    for (var i = 0; i < ids.length; i++) { var r = await sb.rpc('mark_read', { conv: ids[i] }); if (r.error) await sb.from('conversation_members').update({ last_read_at: new Date().toISOString() }).eq('conversation_id', ids[i]).eq('user_id', s.user.id); }
   }
 
   function subscribeMessages(conversationId, onChange) {
