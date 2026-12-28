@@ -878,6 +878,7 @@ ${fold(es?'Mi cuenta · entra una vez':'My account · sign in once',`
 <p id="myPhotoState" class="small muted"></p>
 <button class="primary" id="conectaSignInBtn" onclick="conectaSignIn()">${es?'Entrar una vez con enlace seguro':'Sign in once with a secure link'}</button>
 <p id="conectaAccountState" class="small muted"></p>
+<button class="ghost" onclick="conectaSignInAnonymous()">${es?'Probar ahora en este móvil sin correo':'Test now on this phone without email'}</button>
 <button class="ghost" onclick="home()">${es?'Volver a la página principal':'Back to home'}</button>
 <button class="ghost" id="conectaSignOutBtn" hidden onclick="conectaSignOut()">${es?'Cerrar sesión en este móvil':'Sign out on this phone'}</button>`)}
 
@@ -947,6 +948,7 @@ localStorage.setItem('ok-conecta-name',name.trim());localStorage.setItem('ok-con
 let btn=$('#conectaSignInBtn');if(btn){btn.disabled=true;btn.textContent=es?'Enviando enlace seguro…':'Sending secure link…'}
 try{await OKConecta.signInWithEmail(email.trim(),name.trim(),space,'familia');home();let n=document.createElement('p');n.className='notice';n.textContent=es?'Revisa tu correo en este móvil y toca el enlace seguro. Después entrarás directo, sin clave ni código.':'Check your email on this phone and tap the secure link. After that you will come straight in, with no password or code.';$('#app').prepend(n);window.scrollTo(0,0)}
 catch(e){if(btn){btn.disabled=false;btn.textContent=es?'Entrar una vez con enlace seguro':'Sign in once with a secure link'}let m=String(e&&e.message||e||'');let detail=/rate|too many|security purposes/i.test(m)?(es?' Espera un minuto y vuelve a intentarlo: el correo tiene un límite de envíos.':' Wait a minute and try again: email sending is rate-limited.'):/not authorized|not allowed|smtp/i.test(m)?(es?' El envío de correo aún no está autorizado para este correo en el servidor.':' Email sending is not yet authorised for this address on the server.'):'';conectaSay((es?'No se pudo enviar el enlace.':'The link could not be sent.')+detail)}}
+async function conectaSignInAnonymous(){let es=lang==='es';let name=($('#conectaName')||{}).value||'';if(!name.trim()){conectaSay(es?'Escribe tu nombre para que tus contactos te reconozcan.':'Write your name so contacts recognise you.');return}localStorage.setItem('ok-conecta-name',name.trim());try{await OKConecta.signInAnonymous(name.trim(),space,'familia');conecta();conectaSay(es?'Ya estás dentro en este móvil para probar Conecta. Tu sesión queda guardada aquí.':'You are in on this phone to test Connect. Your session stays saved here.')}catch(e){conectaSay(es?'No se pudo entrar ahora. Revisa tu conexión e inténtalo otra vez.':'Could not sign in now. Check your connection and try again.')}}
 async function conectaSignOut(){if(window.OKConecta)await OKConecta.signOut();conecta();
 conectaSay(lang==='es'?'Sesión cerrada en este móvil. Para volver, entra una vez con el enlace seguro.':'Signed out on this phone. To come back, sign in once with the secure link.')}
 function msgStatusLabel(d,contactName){let es=lang==='es';

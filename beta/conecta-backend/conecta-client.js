@@ -62,6 +62,15 @@
     return true;
   }
 
+  async function signInAnonymous(displayName, space, role) {
+    var sb = need(await loadClient());
+    if (space !== 'adultos' && space !== 'padres') throw new Error('Conecta solo está abierto en Adultos y Padres.');
+    try { localStorage.setItem('ok-conecta-pending-profile', JSON.stringify({displayName: displayName || '', space: space, role: role || 'familia'})); } catch(e) {}
+    var r = await sb.auth.signInAnonymously();
+    if (r.error) throw r.error;
+    return true;
+  }
+
   async function ensureProfile(displayName, space, role) {
     var sb = need(await loadClient());
     var s = await session();
@@ -335,6 +344,7 @@
     configured: configured,
     session: session,
     signInWithEmail: signInWithEmail,
+    signInAnonymous: signInAnonymous,
     ensureProfile: ensureProfile,
     signOut: signOut,
     createInvite: createInvite,
