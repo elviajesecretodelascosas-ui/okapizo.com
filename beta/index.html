@@ -1651,12 +1651,12 @@ function essHead(back){let es=lang==='es';return `<div class="row" style="margin
 /* Tocar = la app lo dice. Voz del dispositivo mujer/hombre según ajuste;
    las voces grabadas finales de Bombón sustituirán esta capa sin cambiar
    posiciones ni colores. Lo esencial nunca se silencia con la bocina general. */
-function essSay(text){let el=document.querySelector('#essSaid');if(el)el.textContent=text;
+function essSay(text,clipKey){let el=document.querySelector('#essSaid');if(el)el.textContent=text;
  /* Cero voz robotizada (Darwin 2026-12-29): solo clips humanos aprobados
     mujer/hombre ES/EN del paquete 240. Si no hay clip exacto, se muestra
     la frase grande y el aviso honesto; no suena robot ni otra frase. */
  let low=String(text||'').toLowerCase();
- let MAP=[[/me duele|it hurts|duele/, 'picto-me-duele'],[/necesito ayuda|i need help|ayúdame|help me|ayuda ahora/, 'picto-ayuda'],
+ let MAP=[[/^(me duele|me duele aquí|duele|it hurts|it hurts here)\.?$/, 'picto-me-duele'],[/necesito ayuda|i need help|ayúdame|help me|ayuda ahora/, 'picto-ayuda'],
  [/quiero agua|i want water/, 'picto-agua'],[/baño|bathroom/, 'picto-bano'],[/necesito calma|i need calm|plan de calma|calm plan/, 'picto-calma'],
  [/auriculares|headphones/, 'picto-auriculares'],[/mi familia|my family|quiero a mi familia/, 'picto-mi-familia'],
  [/mi colegio|my school/, 'picto-mi-colegio'],[/quiero ir a casa|i want to go home/, 'picto-casa'],
@@ -1666,9 +1666,12 @@ function essSay(text){let el=document.querySelector('#essSaid');if(el)el.textCon
  [/gracias|thank you/, 'picto-gracias'],[/esperar|wait/, 'picto-esperar'],[/mucho ruido|too much noise/, 'picto-mucho-ruido'],
  [/necesito un momento|i need a moment/, 'picto-jovenes-necesito-momento'],[/quiero hablar|i want to talk/, 'picto-jovenes-quiero-hablar'],
  [/yo puedo|i can do it/, 'repetidor-yo-puedo'],[/^no\b/, 'picto-no'],[/^sí|^si,|yes, i want/, 'picto-si-quiero']];
- let hit=MAP.find(m=>m[0].test(low));
- if(typeof bocinaSet==='function')bocinaSet(text,text+(lang==='es'?'. Toca la bocina otra vez para repetirla.':'. Tap the speaker again to repeat it.'),hit?'audio/bocinas/'+lang+'-'+voice+'-'+hit[1]+'.mp3':null);
- if(hit){playFile('audio/bocinas/'+lang+'-'+voice+'-'+hit[1]+'.mp3',text);return}
+ let hit=clipKey?null:MAP.find(m=>m[0].test(low.trim()));
+ let keys=clipKey?(Array.isArray(clipKey)?clipKey:[clipKey]):(hit?[hit[1]]:[]);
+ let srcs=keys.map(k=>'audio/bocinas/'+lang+'-'+voice+'-'+k+'.mp3');
+ if(typeof bocinaSet==='function')bocinaSet(text,text+(lang==='es'?'. Toca la bocina otra vez para repetirla.':'. Tap the speaker again to repeat it.'),srcs[0]||null,srcs);
+ if(srcs.length&&window.__OK_BETA_INDEX&&srcs.some(x=>!(x in window.__OK_BETA_INDEX))){stopAudio();let n=document.querySelector('#essNotice');if(!n){n=document.createElement('p');n.id='essNotice';n.className='notice';n.setAttribute('role','status');let host=document.querySelector('#app');if(host)host.appendChild(n)}n.textContent=(lang==='es'?'Frase lista para mostrar: «':'Phrase ready to show: “')+text+(lang==='es'?'». Su audio exacto con voz humana está pendiente de grabación; no suena otra frase ni voz robotizada.':'”. Its exact human-voice audio is pending recording; no other phrase or robotic voice plays.');n.hidden=false;return}
+ if(srcs.length){let i=0;let next=()=>{if(i>=srcs.length)return;playFile(srcs[i++],text);let iv=setInterval(()=>{if(audioState==='idle'||audioState==='error'){clearInterval(iv);if(audioState==='idle')next()}},250)};next();return}
  stopAudio();let n=document.querySelector('#essNotice');
  if(!n){n=document.createElement('p');n.id='essNotice';n.className='notice';n.setAttribute('role','status');
   let host=document.querySelector('#app');if(host)host.appendChild(n)}
@@ -1841,12 +1844,13 @@ function essBodyPhrase(){
 function essBodySummary(){
  let es=lang==='es',nec=essBody.necesita?'. '+(es?'Necesito ':'I need ')+essBody.necesita.toLowerCase()+'.':'';
  return essBodyPhrase()+nec}
+function essBodyClip(){return essBody.zona?[(essBody.tipo==='golpe'?'golpe-':'duele-')+essBody.zona].concat(essBody.nivel?['duele-nivel-'+({'Un poco':'poco','Bastante':'bastante','Mucho':'mucho','A little':'poco','Quite a lot':'bastante','A lot':'mucho'}[essBody.nivel]||'')]:[]).concat(['te-escuche']):null}
 function essBodyPick(key){essBody.zona=key;essBody.escuchado=true;essCuerpo();
- essSay(essBodyPhrase()+' '+(lang==='es'?'Te escuché.':'I heard you.'))}
+ essSay(essBodyPhrase()+' '+(lang==='es'?'Te escuché.':'I heard you.'),essBodyClip())}
 function essBodyType(tipo){essBody.tipo=tipo;essCuerpo();
  essSay(essBody.zona?essBodyPhrase()+' '+(lang==='es'?'Te escuché.':'I heard you.')
   :(tipo==='golpe'?(lang==='es'?'Me caí. Toca dónde fue el golpe.':'I fell. Tap where you bumped yourself.')
-                  :(lang==='es'?'Toca donde te duele.':'Tap where it hurts.')))}
+                  :(lang==='es'?'Toca donde te duele.':'Tap where it hurts.')),essBody.zona?essBodyClip():(tipo==='golpe'?'me-cai-toca-golpe':'toca-donde-duele'))}
 function essCuerpo(){let es=lang==='es';section='esencial';screen='section';
  let zonas=essBodyZones(es),extra=essBodyExtra(es);
  let niveles=es?[['Un poco','Me duele un poco'],['Bastante','Me duele bastante'],['Mucho','Me duele mucho']]
@@ -1878,11 +1882,11 @@ ${essBodyPhoto()?`<div class="row"><button class="${essBodyPhotoOn()?'gold':''}"
  ${zonas.map(x=>`<button class="nvzone ${essBody.zona===x[0]?'on':''}" style="left:${x[4]}%;top:${x[5]}%;width:${x[6]}%;height:${x[7]}%;transform:translate(-50%,-50%)" aria-label="${x[1]}" aria-pressed="${essBody.zona===x[0]}" onclick="essBodyPick('${x[0]}')"></button>`).join('')}</div>
  </div>
  ${heard?`<div class="ess-listened" role="status"><span class="heart">♥</span>${es?'Te escuché':'I heard you'}</div>
- <section class="ess-care-summary" aria-label="${es?'Resumen para quien me cuida':'Summary for my caregiver'}"><small>${es?'Para quien me cuida':'For my caregiver'}</small><strong>${esc(essBodySummary())}</strong><button class="gold" onclick="essSay('${essBodySummary().replace(/'/g,"\\'")}')">${es?'Escuchar resumen':'Listen to summary'}</button></section>`:''}
+ <section class="ess-care-summary" aria-label="${es?'Resumen para quien me cuida':'Summary for my caregiver'}"><small>${es?'Para quien me cuida':'For my caregiver'}</small><strong>${esc(essBodySummary())}</strong><button class="gold" onclick="essSay('${essBodySummary().replace(/'/g,"\\'")}',essBodyClip())">${es?'Escuchar resumen':'Listen to summary'}</button></section>`:''}
  <div class="ess-extra-zones">${extra.map(x=>`<button class="${essBody.zona===x[0]?'on':''}" aria-pressed="${essBody.zona===x[0]}" onclick="essBodyPick('${x[0]}')">${x[1]}</button>`).join('')}</div>
- <button class="nvpic" style="width:100%;border-radius:24px;--c:#7a6fc4;--bg:#efedfb;margin-top:8px" onclick="essSay('${es?'Me duele una zona privada. Necesito ayuda de un adulto de confianza.':'A private area hurts. I need help from a trusted adult.'}')"><span>${essArt('familia')}</span><small>${es?'Zona privada · ayuda de un adulto':'Private area · adult help'}</small></button>
+ <button class="nvpic" style="width:100%;border-radius:24px;--c:#7a6fc4;--bg:#efedfb;margin-top:8px" onclick="essSay('${es?'Me duele una zona privada. Necesito ayuda de un adulto de confianza.':'A private area hurts. I need help from a trusted adult.'}','duele-zona-privada')"><span>${essArt('familia')}</span><small>${es?'Zona privada · ayuda de un adulto':'Private area · adult help'}</small></button>
  <h3 class="nvh">${es?'¿Cuánto duele?':'How much does it hurt?'}</h3>
- <div class="nvfaces">${niveles.map((n,i)=>`<button class="nvface ${essBody.nivel===n[0]?'on':''}" style="--c:${['#2e9e6b','#d9a441','#d64545'][i]};--bg:${['#e7f5ee','#fdf3d7','#fdecec'][i]}" aria-pressed="${essBody.nivel===n[0]}" onclick="essBody.nivel='${n[0]}';essCuerpo();essSay('${n[1]}. ${es?'Te escuché.':'I heard you.'}')">${essFace(i)}${n[0]}<span class="nvdots" aria-hidden="true">${'∞'.repeat(i+1)}${'○'.repeat(2-i)}</span></button>`).join('')}</div>
+ <div class="nvfaces">${niveles.map((n,i)=>`<button class="nvface ${essBody.nivel===n[0]?'on':''}" style="--c:${['#2e9e6b','#d9a441','#d64545'][i]};--bg:${['#e7f5ee','#fdf3d7','#fdecec'][i]}" aria-pressed="${essBody.nivel===n[0]}" onclick="essBody.nivel='${n[0]}';essCuerpo();essSay(essBody.zona?essBodyPhrase()+' ${es?'Te escuché.':'I heard you.'}':'${n[1]}. ${es?'Te escuché.':'I heard you.'}',essBody.zona?essBodyClip():['duele-nivel-${['poco','bastante','mucho'][i]}','te-escuche'])">${essFace(i)}${n[0]}<span class="nvdots" aria-hidden="true">${'∞'.repeat(i+1)}${'○'.repeat(2-i)}</span></button>`).join('')}</div>
  <h3 class="nvh">${es?'Necesito':'I need'}</h3>
  <div class="nvneed">${nec.map(n=>nvPic(n[0],n[1],n[2],n[3],n[4],essBody.necesita===n[1],`;essBody.necesita='${n[1]}';essCuerpo();essSay('${n[2]}. ${es?'Te escuché.':'I heard you.'}')`)).join('')}</div>
  <div class="row"><button class="gold" onclick="essShowBig()">${es?'Mostrar en grande':'Show big'}</button><button onclick="sos()">SOS</button></div>
@@ -2178,7 +2182,7 @@ function bocinaLeer(){bocinaEnsure();if(!bocinaCtx)bocinaDerive(bocinaLastLabel,
  if(!bocinaNotice.hidden&&bocinaNotice.dataset.title===c.title){bocinaNotice.hidden=true;bocinaLeerBtn.setAttribute('aria-expanded','false');return}
  bocinaNotice.dataset.title=c.title;bocinaNotice.hidden=false;bocinaLeerBtn.setAttribute('aria-expanded','true');
  bocinaNotice.innerHTML='<strong>'+esc(c.title)+'</strong><span>'+esc(c.text)+'</span>';}
-function bocinaSet(title,text,src){bocinaCtx={title:title,text:text,src:src||null};bocinaEnsure();if(bocinaNotice)bocinaNotice.hidden=true}
+function bocinaSet(title,text,src,srcs){bocinaCtx={title:title,text:text,src:src||null,srcs:srcs||null};bocinaEnsure();if(bocinaNotice)bocinaNotice.hidden=true}
 /* Bocina inteligente (Darwin 2026-12-29): en Recetas, Rutinas/Mi día y Perfil
    sensorial, Escuchar lee SOLO la tarjeta/paso/opción abierta o tocada.
    Leer muestra ese mismo texto. Sin clip de Bombón para ese contenido exacto,
@@ -2206,7 +2210,7 @@ function bocinaTap(){if(audioKind==='bocina'&&audioState==='playing'){stopAudio(
     Leer abre el texto y se recoge al tocar otra vez. Sin clip grabado no
     suena otra cosa ni robot: solo pulso visual breve en el botón. */
  bocinaBtn.classList.remove('bocina-pulse');void bocinaBtn.offsetWidth;bocinaBtn.classList.add('bocina-pulse');
- if(c.src)playFile(c.src,c.title,'bocina');
+ if(c.srcs&&c.srcs.length>1){let i=0;let nx=()=>{if(i>=c.srcs.length)return;playFile(c.srcs[i++],c.title,'bocina');let iv=setInterval(()=>{if(audioState==='idle'||audioState==='error'){clearInterval(iv);if(audioState==='idle')nx()}},250)};nx()}else if(c.src)playFile(c.src,c.title,'bocina');
  else bocinaBtn.setAttribute('aria-label',es?'Escuchar: audio con voz humana pendiente de grabación':'Listen: human-voice audio pending recording');
 }
 function bocinaFoldText(){let f=document.querySelector('#app details.fold .fbody');return f?f.textContent.replace(/\s+/g,' ').trim():''}
