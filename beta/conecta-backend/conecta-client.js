@@ -149,15 +149,7 @@
     await ensureProfile('', '', 'familia');
     var clean = String(code || '').trim();
     var r = await sb.rpc('redeem_invite', { p_code: clean.toUpperCase(), p_role_label: roleLabel || 'familia', p_trust: trust || 'confianza' });
-    if (r.error) {
-      // Idempotente en esta sesión: si el enlace ya se aceptó aquí y ya
-      // hay conversación, reabrirlo no es un error.
-      try {
-        var cs = await listContacts();
-        if (cs.length) return cs[0].conversationId;
-      } catch (e) {}
-      throw r.error;
-    }
+    if (r.error) throw r.error;
     return r.data;
   }
 
@@ -181,14 +173,14 @@
       var msgs = await sb.from('messages').select('sender_id,body,kind,created_at,read_at').eq('conversation_id',conv.id).order('created_at',{ascending:false}).limit(50);
       var last = msgs.data && msgs.data[0];
       var unread = (msgs.data||[]).filter(function(x){return x.sender_id!==s.user.id && !x.read_at;}).length;
-      out.push({remoteId:other.user_id,conversationId:conv.id,name:p.display_name||conv.title||'Contacto',homeName:'',specialty:'',role:p.role||'familia',trust:'confianza',photo:p.avatar_url||'',professionalVerified:!!p.professional_verified,presence:'',lastMessage:last?last.body:'',lastFrom:last?(last.sender_id===s.user.id?'me':'them'):'',lastCreatedAt:last?last.created_at:'',lastAt:last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'',lastStatus:last&&last.sender_id===s.user.id?(last.read_at?'leido':'enviado'):'',unread:unread});
+      out.push({remoteId:other.user_id,conversationId:conv.id,isGroup:!!(conv.kind==='group'||conv.title),name:(conv.kind==='group'||conv.title)?(conv.title||'Grupo'):(p.display_name||'Contacto'),homeName:'',specialty:'',role:p.role||'familia',trust:'confianza',photo:p.avatar_url||'',professionalVerified:!!p.professional_verified,presence:'',lastMessage:last?String(last.body||'').replace(/https?:\/\/\S+/g,'').replace(/\s+—\s*$/,'').trim()||'Adjunto':'',lastFrom:last?(last.sender_id===s.user.id?'me':'them'):'',lastCreatedAt:last?last.created_at:'',lastAt:last?new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'',lastStatus:last&&last.sender_id===s.user.id?(last.read_at?'leido':'enviado'):'',unread:unread});
     }
     // Sesiones duplicadas crean perfiles/conversaciones duplicadas con el
     // mismo nombre: se fusionan todas y se leen todos sus hilos. El envío
     // va al hilo con actividad más reciente (donde la otra persona está).
     var groups = {};
     out.forEach(function (c) {
-      var key = String(c.name || c.remoteId).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var key = c.isGroup ? ('group:'+c.conversationId) : ('user:'+c.remoteId);
       var g = groups[key];
       if (!g) { c.conversationIds = [c.conversationId]; c.remoteIds = [c.remoteId]; groups[key] = c; return; }
       if (g.conversationIds.indexOf(c.conversationId) < 0) g.conversationIds.push(c.conversationId);
@@ -210,7 +202,7 @@
     var r = await sb.from('messages')
       .select('id, conversation_id, sender_id, kind, body, created_at, read_at')
       .in('conversation_id', convIds)
-      .order('created_at', { ascending: true })
+      .order('created_at', { ascending: false })
       .limit(400);
     if (r.error) {
       r = await sb.from('messages')
@@ -227,7 +219,7 @@
       if (s && row.user_id !== s.user.id) otherRead = row.last_read_at;
     });
     var seenMsg = [];
-    var deduped = (r.data || []).filter(function (msg) {
+    var deduped = (r.data || []).slice().reverse().filter(function (msg) {
       var dup = seenMsg.some(function (x) {
         return x.sender_id === msg.sender_id && x.body === msg.body &&
           Math.abs(new Date(x.created_at) - new Date(msg.created_at)) < 15000;
@@ -416,8 +408,7 @@
     while(s.length%4)s+='=';var raw=atob(s);var key=new Uint8Array(raw.length);
     for(var i=0;i<raw.length;i++)key[i]=raw.charCodeAt(i);return key}
   async function pushRegistration(){if(!('serviceWorker'in navigator))return null;
-    try{return await navigator.serviceWorker.register('/beta/sw.js',{scope:'/beta/',updateViaCache:'none'})}
-    catch(e){return await navigator.serviceWorker.register('sw.js')}}
+    try{return await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})}catch(e){return await navigator.serviceWorker.register('sw.js')}}
   function pushKeyBase64Url(buffer){
     var bytes=new Uint8Array(buffer||[]),binary='';
     for(var i=0;i<bytes.length;i+=0x8000)
