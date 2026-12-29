@@ -126,6 +126,31 @@
     return r.data;
   }
 
+
+  async function signUpPassword(email, password, displayName) {
+    var sb = need(await loadClient());
+    try { localStorage.setItem('ok-conecta-name', displayName || '');
+      localStorage.setItem('ok-conecta-pending-profile', JSON.stringify({displayName: displayName || '', space: 'padres', role: 'familia'})); } catch(e) {}
+    var r = await sb.auth.signUp({ email: email, password: password,
+      options: { data: { display_name: displayName || '' },
+        emailRedirectTo: window.location.href.split('#')[0].split('?')[0] } });
+    if (r.error) throw r.error;
+    return r.data;
+  }
+  async function signInPassword(email, password) {
+    var sb = need(await loadClient());
+    var r = await sb.auth.signInWithPassword({ email: email, password: password });
+    if (r.error) throw r.error;
+    return r.data;
+  }
+  async function resetPassword(email) {
+    var sb = need(await loadClient());
+    var r = await sb.auth.resetPasswordForEmail(email,
+      { redirectTo: window.location.href.split('#')[0].split('?')[0] });
+    if (r.error) throw r.error;
+    return true;
+  }
+
   async function signOut() {
     var sb = await loadClient();
     if (sb) await sb.auth.signOut();
@@ -472,6 +497,9 @@
     signInAnonymous: signInAnonymous,
     ensureProfile: ensureProfile,
     signOut: signOut,
+    signUpPassword: signUpPassword,
+    signInPassword: signInPassword,
+    resetPassword: resetPassword,
     createInvite: createInvite,
     redeemInvite: redeemInvite,
     listContacts: listContacts,
