@@ -9,7 +9,7 @@ function loadChunk(n){if(!loaded[n])loaded[n]=(async()=>{
 function bytes(b64){const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
 self.addEventListener('install',e=>{e.waitUntil(self.skipWaiting())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const ks=await caches.keys();
- await Promise.all(ks.filter(k=>k.indexOf('okapizo-beta')!==0).map(k=>caches.delete(k)));
+ await Promise.all(ks.map(k=>caches.delete(k))); /* correcciones3: sin residuos de betas anteriores */
  await self.clients.claim()})())});
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){d={body:e.data&&e.data.text()}}
  e.waitUntil(self.registration.showNotification(d.title||'OKAPIZO',{body:d.body||'Mensaje nuevo',tag:d.tag||'conecta',renotify:true,icon:'assets/emblema.png',badge:'assets/emblema.png',vibrate:[90,50,90],data:{url:d.url||'./'}}))});
