@@ -1,5 +1,5 @@
-<!doctype html><html lang="es"><head><script>/* correcciones20: SW temprano para que emblema/avatares/pictogramas (viven en datos) no salgan rotos en la primera visita; al tomar control, reintenta imagenes rotas sin recargar. */
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?c=20').then(function(r){r.update()}).catch(function(){});
+<!doctype html><html lang="es"><head><script>/* correcciones21: SW temprano para que emblema/avatares/pictogramas (viven en datos) no salgan rotos en la primera visita; al tomar control, reintenta imagenes rotas sin recargar. */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?c=21').then(function(r){r.update()}).catch(function(){});
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(document.fonts&&document.fonts.load){['400 16px Inter','700 16px Inter','700 16px "Plus Jakarta Sans"','800 16px "Plus Jakarta Sans"'].forEach(function(f){document.fonts.load(f).catch(function(){})})}document.querySelectorAll('img').forEach(function(i){if(i.complete&&i.naturalWidth===0){var src=i.getAttribute('src');if(src&&src.indexOf('data:')!==0){i.src=src+(src.indexOf('?')<0?'?':'&')+'r=18'}}})})}</script><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OKAPIZO</title><link rel="icon" href="assets/emblema.png"><meta name="description" content="Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla.">
 
@@ -7,10 +7,8 @@ navigator.serviceWorker.addEventListener('controllerchange',function(){if(docume
 
 
 
-<!-- capa corporativa retirada correcciones3: manda borrador familiar -->
-<script id="corporativo-space">new MutationObserver(()=>{try{document.body.dataset.space=(typeof space!=='undefined'&&space)||''}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true});</script>
-<style id="okapizo-css-correcciones20">
-/* correcciones20: CSS consolidado en un solo bloque, mismo orden de cascada que los 22 bloques anteriores. */
+<style id="okapizo-css-correcciones21">
+/* correcciones21: CSS consolidado en un solo bloque limpio. */
 
 @font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format('woff2');font-weight:400}@font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format('woff2');font-weight:600}@font-face{font-family:Inter;src:url(fonts/inter-700.woff2) format('woff2');font-weight:700}@font-face{font-family:Inter;src:url(fonts/inter-800.woff2) format('woff2');font-weight:800}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7ecd9;color:#0b2a5b;font-size:18px;line-height:1.45}
@@ -506,7 +504,7 @@ details.fold>summary{padding:11px 14px;min-height:46px;font-size:.98rem}
 #app{padding-bottom:118px}.pro-value{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.pro-value div{background:#fff;border:1px solid #eadfc8;border-radius:20px;padding:14px 10px;text-align:center;font-weight:800}.pro-value small{display:block;color:#52627d;font-weight:600;margin-top:4px}.consent-one{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #eadfc8;border-radius:20px;padding:16px;margin:14px 0}.consent-one input{width:26px;height:26px;flex:0 0 auto;margin-top:2px}
 .bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(255,250,240,.97);border-top:1px solid #e5dcc8;padding:8px 10px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}.bottomnav button{min-height:58px;border-radius:16px;box-shadow:none;background:transparent;font-weight:800;font-size:.92rem;padding:6px 2px}.bottomnav button .bico{display:block;width:26px;height:26px;margin:0 auto 2px}.bottomnav button.on{background:#0b2a5b;color:#fff}.bottomnav button.on svg{stroke:#fff}
 .gamegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.gamecard{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:center;background:#fff;border:1px solid #eadfc8}.gamecard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#fdf3d7}.gamecard .gtext{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 10px 14px;min-height:74px}.gamecard strong{font-size:1.12rem;line-height:1.15}.gamecard small{color:#52627d;font-weight:650;line-height:1.2}.gameframe{width:100%;height:min(78dvh,760px);border:0;border-radius:24px;background:#fff;box-shadow:0 8px 30px #0b2a5b18}.gamebar{display:flex;gap:10px;margin:12px 0}.gamebar>*{flex:1}
-/* Correcciones13 (Darwin 2026-12-29): Rutinas ordenadas y encuadradas en todos los espacios.
+/* Rutinas (Darwin 2026-12-29): Rutinas ordenadas y encuadradas en todos los espacios.
    Una sola capa: sin tarjetas dentro de tarjetas ni pildoras sobrepuestas. */
 .ok-lineico{width:1.15em;height:1.15em;vertical-align:-.22em;flex:0 0 auto}
 .editdot .ok-lineico{width:16px;height:16px;vertical-align:0;stroke:#f0a818}
@@ -817,7 +815,7 @@ h2{font-size:clamp(20px,5.5vw,24px)!important;line-height:1.25!important;font-we
 button{font-weight:700;overflow-wrap:break-word}
 p,li,label,input,textarea,select{font-family:Inter,system-ui,sans-serif}
 /*jakarta360*/@media(max-width:360px){button{font-size:13px!important;padding-left:6px!important;padding-right:6px!important;min-width:0}.big{padding:10px 6px!important}#bottom{gap:6px!important;left:8px!important;right:8px!important}#bottom button{flex:1 1 0!important;white-space:normal!important}#bottom .big{font-size:12px!important;gap:3px!important}#bottom svg{width:15px!important;height:15px!important}.rowLE{gap:2px!important;font-size:13px!important;flex-wrap:wrap!important;max-width:100vw!important;box-sizing:border-box!important}.rowLE button{padding:6px 3px!important}}
-/* correcciones20: etiqueta style muerta retirada; la regla .space-pair siguiente nunca se aplico y se mantiene inactiva */
+/* correcciones21: etiqueta style muerta retirada; la regla .space-pair siguiente nunca se aplico y se mantiene inactiva */
 .space-pair-muerta{display:flex;gap:6px;justify-content:center;width:100%}
 .space-pair img{width:47%!important;height:132px!important;object-fit:contain!important;background:#faf6ee;border-radius:18px}
 .space>img{object-fit:contain!important;background:#faf6ee}
@@ -947,7 +945,7 @@ body[data-screen="game"] .gameframe{width:100vw!important;height:calc(100dvh - 5
 .breath{width:min(74vw,310px)!important;height:min(74vw,310px)!important;margin:26px auto 6px!important;font-size:1.7rem!important;cursor:pointer;box-shadow:inset 0 0 0 4px #fff,0 18px 48px rgba(146,96,20,.22)!important}
 .breath.in{transform:scale(1.14)}
 
-/* correcciones20: Mi perfil simple, dos fotos juntas, letras mínimas */
+/* correcciones21: Mi perfil simple, dos fotos juntas, letras mínimas */
 .profile-simple{padding:14px}
 .profile-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .profile-photo-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border:1.5px solid #ead9b8;border-radius:22px;background:#fff}
@@ -960,30 +958,30 @@ body[data-screen="game"] .gameframe{width:100vw!important;height:calc(100dvh - 5
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:360px){.profile-photo-img{height:140px}}
 
-/* correcciones20: ♪ mínimo sin caja ni franja (Mi pasaporte y demás) */
+/* correcciones21: ♪ mínimo sin caja ni franja (Mi pasaporte y demás) */
 #essNotice,#pictoNotice,#recipeNotice,.notice-pending{background:none!important;border:0!important;box-shadow:none!important;padding:2px 0!important;margin:4px 0!important;text-align:center;color:#b97a08;font-size:1.1rem;line-height:1}
 
 
-/* correcciones20: [hidden] manda siempre (el boton ■ de parar se veia como caja vacia en la entrada). */
+/* correcciones21: [hidden] manda siempre (el boton ■ de parar se veia como caja vacia en la entrada). */
 [hidden]{display:none!important}
 img{max-width:100%}
 
 
-/* correcciones20 SOS: persona de confianza primero, foto+nombre+telefono, llamada un toque */
+/* correcciones21 SOS: persona de confianza primero, foto+nombre+telefono, llamada un toque */
 .sos-contact .sos-photopick{display:block;text-align:center;margin:8px auto}
 .sos-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;display:grid;place-items:center;margin:0 auto;background:#fdeec9;font-size:2.4rem;border:3px solid #f0a818}
 .sos-call{display:block;text-align:center;background:#b42318;color:#fff!important;font-weight:900;font-size:1.25rem;padding:18px;border-radius:999px;margin-top:12px;text-decoration:none;min-height:64px}
 
-/* correcciones20 PIN pictogramas */
+/* correcciones21 PIN pictogramas */
 .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 .pin-picto{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:1.3rem}
 .pin-picto .ico{width:44px;height:44px;display:block}
 .pin-dots{text-align:center;font-size:1.6rem;letter-spacing:.3em;color:#00275c;margin:6px 0}
 
-/* correcciones20: barra de juego siempre visible al volver */
+/* correcciones21: barra de juego siempre visible al volver */
 .gamebar{position:sticky;top:0;z-index:60;background:#fff4e6;padding:6px 0}
 
-/* correcciones20 solo-escucha, leer hoja, recetas, rutinas propias */
+/* correcciones21 solo-escucha, leer hoja, recetas, rutinas propias */
 body.solo-escucha .sphrase,body.solo-escucha .tile strong,body.solo-escucha .picto .lbl,body.solo-escucha .tile small,body.solo-escucha .secsub,body.solo-escucha .smalllinks button{font-size:0!important}
 body.solo-escucha .picto .pic{transform:scale(1.25)}
 #okBocinaNotice{font-size:1.15rem;line-height:1.55;text-align:left;padding:16px;border-radius:18px}
@@ -1116,7 +1114,7 @@ async function checkPin(k){let stored=localStorage.getItem('ok-pin-'+k),val=$('#
 let ok=stored&&stored.includes(':')?(await pinHash(k,val))===stored:val===stored;
 if(ok){if(stored&&!stored.includes(':'))localStorage.setItem('ok-pin-'+k,await pinHash(k,val));space=k;if(k==='ninos'||k==='jovenes')conectaCurrent=null;localStorage.setItem('ok-last-space',k);section=null;stars=0;home()}else{$('#pinErr').hidden=false}}
 
-/* correcciones20 ingreso: PIN local opcional con pictogramas grandes.
+/* correcciones21 ingreso: PIN local opcional con pictogramas grandes.
    Cada pictograma es un digito; 4 toques entran. Sin cuenta tambien se entra. */
 const PIN_PICTOS=[['agua','1','Agua','Water'],['casa','2','Casa','Home'],['estrella','3','Estrella','Star'],['jugar','4','Jugar','Play'],['comer','5','Comer','Eat'],['dormir','6','Dormir','Sleep'],['abrazo','7','Abrazo','Hug'],['familia','8','Familia','Family'],['calma','9','Calma','Calm'],['infinito','0','Infinito','Infinity']];
 function pinPadHtml(inputId,spaceKey){let es=lang==='es';
@@ -1333,7 +1331,7 @@ function show(){loaded=true;let w=$('#gameWait');if(w)w.remove()}
 function fail(){if(loaded)return;let w=$('#gameWait');if(w){w.innerHTML=(es?'El juego tardó en abrir. ':'The game took long to open. ')+'<button class="gold" onclick="openGame(\''+dir+'\',\''+title.replace(/'/g,"")+'\')">'+(es?'Tocar para intentarlo otra vez':'Tap to try again')+'</button>'}}
 function load(){f.src=dir+'/index.html'+(tries?'?r='+tries+'-'+Date.now():'')}
 f.addEventListener('load',()=>{try{let d=f.contentDocument;if(!d||!d.URL||d.URL.indexOf(dir)<0)return;let ok=d.body&&d.body.innerText.trim().length>20&&!/Error response|404|File not found/.test(d.body.innerText);if(!ok){if(tries<3){tries++;setTimeout(load,700)}else fail();return}show();let st=d.createElement('style');st.textContent='#ok-elite-bar{display:none!important}#compBar{height:38px!important;padding:3px 8px!important}#compBar .cReact{display:none!important}body{padding-top:38px!important}';d.head.appendChild(st);f.contentWindow.focus()}catch(e){show()}});
- /* Beta empaquetada (correcciones20): el juego vive en datos-35 servido
+ /* Beta empaquetada (correcciones21): el juego vive en datos-36 servido
     por el SW. Con caché vieja el SW anterior puede servir datos viejos o
     fallar: se registra sw.js versionado, se espera control con límite y
     si el iframe viene vacío se reintenta con cache-bust. Nunca pantalla
@@ -1341,7 +1339,7 @@ f.addEventListener('load',()=>{try{let d=f.contentDocument;if(!d||!d.URL||d.URL.
  setTimeout(fail,12000);
  if(window.__OK_BETA_INDEX&&'serviceWorker'in navigator){
    let done=false;let go=()=>{if(done)return;done=true;load()};
-   navigator.serviceWorker.register('sw.js?c=20').then(r=>r.update()).catch(()=>{});
+   navigator.serviceWorker.register('sw.js?c=21').then(r=>r.update()).catch(()=>{});
    if(navigator.serviceWorker.controller){go()}
    else{navigator.serviceWorker.addEventListener('controllerchange',go);
      if(navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(()=>setTimeout(go,500));
@@ -1629,7 +1627,7 @@ function guiaAvisosHTML(es){let instalada=esAppInstalada();let pasos=instalada?(
 ['info','Tap <b>App info</b>, then <b>Notifications</b>.'],
 ['si','Turn on <b>Allow notifications</b>. Come back to OKAPIZO and tap <b>Turn on alerts</b>.']]);
 return `<section id="guiaAvisos" class="guia-avisos" aria-label="${es?'Guía fácil para permitir avisos':'Easy guide to allow alerts'}"><h3>${es?'Se arregla desde el icono OKAPIZO, como WhatsApp:':'Fix it from the OKAPIZO icon, like WhatsApp:'}</h3><p class="guia-sub">${es?'Sin entrar en Chrome. Solo se hace una vez en este móvil.':'No need to open Chrome settings. You only do this once on this phone.'}</p>${pasos.map((x,i)=>`<div class="guia-paso"><span class="guia-num">${i+1}</span><span class="guia-ico" aria-hidden="true">${ico(x[0])}</span><p>${x[1]}</p></div>`).join('')}<button class="primary" onclick="escucharGuiaAvisos()">${es?'Escuchar los pasos':'Listen to the steps'}</button></section>`}
-function mostrarGuiaAvisos(es){/* Correcciones5: sin muro de pasos. Solo una linea; los pasos viven recogidos en Leer (fold Avisos) y en Escuchar. */avisosStatus(es?'No se activó. Pasos en Leer › Avisos.':'Not turned on. Steps in Read › Notifications.','')}
+function mostrarGuiaAvisos(es){/* Sin muro de pasos. Solo una linea; los pasos viven recogidos en Leer (fold Avisos) y en Escuchar. */avisosStatus(es?'No se activó. Pasos en Leer › Avisos.':'Not turned on. Steps in Read › Notifications.','')}
 function escucharGuiaAvisos(){let es=lang==='es';let t=es?'Se arregla desde el icono OKAPIZO, como WhatsApp, sin entrar en Chrome. Uno: mantén pulsado el icono OKAPIZO en tu pantalla. Dos: toca Información de la app. Tres: toca Notificaciones. Cuatro: activa Permitir notificaciones, vuelve a OKAPIZO y toca Activar avisos. Solo se hace una vez en este móvil.':'Fix it from the OKAPIZO icon, like WhatsApp, without opening Chrome settings. One: long-press the OKAPIZO icon on your home screen. Two: tap App info. Three: tap Notifications. Four: turn on Allow notifications, come back to OKAPIZO and tap Turn on alerts. You only do this once on this phone.';conectaSay('♪')}
 
 async function toggleAvisos(el){let es=lang==='es';if(el.disabled)return;
@@ -2029,7 +2027,7 @@ function essData(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}
 function essSave(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert(lang==='es'?'No cupo en este dispositivo. Prueba con una foto más pequeña.':'It did not fit on this device. Try a smaller photo.');return false}}
 function essHead(back){let es=lang==='es';return `<div class="row" style="margin:4px 0 10px"><button class="ghost" onclick="esencial()">${es?'← Lo esencial':'← Essentials'}</button></div>`}
 /* Tocar = la app lo dice. Voz del dispositivo mujer/hombre según ajuste;
-   las voces grabadas finales de Bombón sustituirán esta capa sin cambiar
+   las voces grabadas finales sustituirán esta capa sin cambiar
    posiciones ni colores. Lo esencial nunca se silencia con la bocina general. */
 function essSay(text,clipKey){let el=document.querySelector('#essSaid');if(el)el.textContent=text;let _n=document.querySelector('#essNotice');if(_n)_n.hidden=true;
  /* Cero voz robotizada (Darwin 2026-12-29): solo clips humanos aprobados
@@ -2582,7 +2580,7 @@ function bocinaLeer(){bocinaEnsure();if(!bocinaCtx)bocinaDerive(bocinaLastLabel,
 function bocinaSet(title,text,src,srcs){bocinaCtx={title:title,text:text,src:src||null,srcs:srcs||null,key:(typeof screen!=='undefined'?screen:'')+'|'+(typeof section!=='undefined'&&section||'')+'|'+(typeof space!=='undefined'&&space||'')+'|'+lang+'|'+voice};bocinaEnsure();if(bocinaNotice)bocinaNotice.hidden=true}
 /* Bocina inteligente (Darwin 2026-12-29): en Recetas, Rutinas/Mi día y Perfil
    sensorial, Escuchar lee SOLO la tarjeta/paso/opción abierta o tocada.
-   Leer muestra ese mismo texto. Sin clip de Bombón para ese contenido exacto,
+   Leer muestra ese mismo texto. Sin clip grabado para ese contenido exacto,
    se dice honesto que falta grabarlo; nunca suena otra cosa ni voz robotizada. */
 function bocinaSetSmart(title,text,src){bocinaSmart={section:section,screen:screen,space:space,title:title,text:text,src:src||null};bocinaSet(title,text,src)}
 function routineStepTap(i){let items=JSON.parse(localStorage.getItem('ok-routine-'+space)||'[]');let x=items[i];if(!x)return;let es=lang==='es';
@@ -2675,7 +2673,7 @@ window.addEventListener('hashchange',goHash);goHash();bocinaStart();
 (function(){let seen={},busy=false,started=false;
 async function notify(c){try{if(!('Notification'in window)||Notification.permission!=='granted')return;let reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();let opts={body:String(c.lastMessage||'Mensaje nuevo').replace(/https?:\/\/\S+/g,'Adjunto').slice(0,120),tag:'conecta-'+c.conversationId,renotify:true,icon:'assets/emblema.png',badge:'assets/emblema.png',data:{url:location.pathname}};if(reg)await reg.showNotification(c.name||'OKAPIZO',opts);else new Notification(c.name||'OKAPIZO',opts)}catch(e){}}
 async function tick(){if(busy||!window.OKConecta||!OKConecta.configured)return;busy=true;try{let sess=await OKConecta.session();if(!sess)return;let cs=await OKConecta.listContacts();for(let c of cs){let key=c.conversationId,stamp=c.lastCreatedAt||'';if(seen[key]&&seen[key]!==stamp&&c.lastFrom==='them'&&c.unread>0){let adultSpace=(typeof space==='undefined'||space==='adultos'||space==='padres');if(adultSpace&&(document.visibilityState!=='visible'||typeof conectaCurrent==='undefined'||conectaCurrent!==c.name))notify(c);if(adultSpace&&typeof loadRemoteChat==='function'&&conectaCurrent===c.name)loadRemoteChat(c)}seen[key]=stamp}if(typeof section!=='undefined'&&section==='conecta'&&!conectaCurrent&&typeof refreshConectaRemote==='function')refreshConectaRemote()}catch(e){}finally{busy=false}}
-function start(){if(started)return;started=true;applySoloEscucha();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?c=20').then(r=>r.update()).catch(()=>{});tick();setInterval(tick,1500);document.addEventListener('visibilitychange',tick);addEventListener('focus',tick);addEventListener('online',tick);if(window.OKConecta&&OKConecta.subscribeInbox)OKConecta.subscribeInbox(tick)}
+function start(){if(started)return;started=true;applySoloEscucha();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?c=21').then(r=>r.update()).catch(()=>{});tick();setInterval(tick,1500);document.addEventListener('visibilitychange',tick);addEventListener('focus',tick);addEventListener('online',tick);if(window.OKConecta&&OKConecta.subscribeInbox)OKConecta.subscribeInbox(tick)}
 addEventListener('load',()=>setTimeout(start,500));setTimeout(start,2500);
 window.OKConectaEnablePush=async function(){window.OKConectaPushLastError='';if(!('Notification'in window)){window.OKConectaPushLastError='unsupported';return false}let p=await Notification.requestPermission();if(p!=='granted'){window.OKConectaPushLastError='permission';return false}start();let ok=!!(window.OKConecta&&OKConecta.subscribePush&&await OKConecta.subscribePush());if(ok)localStorage.setItem('ok-avisos','1');else{localStorage.setItem('ok-avisos','0');window.OKConectaPushLastError='subscribe'}return ok};
 window.OKConectaDisablePush=async function(){let ok=!!(window.OKConecta&&OKConecta.disablePush&&await OKConecta.disablePush());localStorage.setItem('ok-avisos','0');return ok};
@@ -2705,7 +2703,7 @@ function key(t){t=t.toLowerCase();
 var busy=false;
 function apply(){if(busy)return;busy=true;
  document.querySelectorAll('button,a,[role="button"]').forEach(function(el){
-   /* Correcciones13: nunca convertir en pildora una tarjeta/tile/espacio/paso/plantilla
+   /* Nunca convertir en pildora una tarjeta/tile/espacio/paso/plantilla
       (era la causa del desorden en Rutinas, Calma/Jugar y el selector de espacios). */
    if(el.matches('.tile,.space,.card,.picto,.rowtile,.book,.recipe,.gamecard,.space-pair'))return;
    if(el.closest('.routine-templates,#items,.routine-now,.rutinas-wrap details.fold,details.fold,.actions,.spaces,.bottomnav,.quickgrid'))return;
