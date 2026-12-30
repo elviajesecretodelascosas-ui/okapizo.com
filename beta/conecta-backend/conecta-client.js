@@ -433,7 +433,7 @@
     while(s.length%4)s+='=';var raw=atob(s);var key=new Uint8Array(raw.length);
     for(var i=0;i<raw.length;i++)key[i]=raw.charCodeAt(i);return key}
   async function pushRegistration(){if(!('serviceWorker'in navigator))return null;
-    try{return await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})}catch(e){return await navigator.serviceWorker.register('sw.js')}}
+    try{return await navigator.serviceWorker.register('sw.js?c=33',{updateViaCache:'none'})}catch(e){return await navigator.serviceWorker.register('sw.js?c=33')}}
   function pushKeyBase64Url(buffer){
     var bytes=new Uint8Array(buffer||[]),binary='';
     for(var i=0;i<bytes.length;i+=0x8000)
@@ -489,6 +489,11 @@
     var sub=reg&&await reg.pushManager.getSubscription();
     return sub?'subscribed':'granted-no-subscription';
   }catch(e){return 'error'}}
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'ok-push-resubscribed') subscribePush();
+    });
+  }
   window.OKConecta = {
     configured: configured,
     session: session,
