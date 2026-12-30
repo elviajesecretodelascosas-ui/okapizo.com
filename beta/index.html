@@ -770,6 +770,20 @@ body{font-weight:400}button{font-family:Inter,system-ui,sans-serif!important}
 .conecta-add>details.fold>summary{list-style:none;cursor:pointer;background:var(--azul,#00275c);color:#fff;border-radius:999px;padding:16px 20px;font-weight:900;font-size:18px;display:flex;justify-content:space-between;align-items:center}
 .conecta-add>details.fold>summary::-webkit-details-marker{display:none}
 .conecta-links2 .fbody p.small:not([id]),.conecta-links2~.honestline,#conectaAccountIntro,.conecta-links2 .switchrow small{display:none!important}
+</style><style id="correcciones14-mivoz-encuadre">
+/* Mi voz (4 espacios): pictograma contenido arriba, letra en franja propia debajo. Nada sobrepuesto ni desbordado. */
+.mivoz-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.mivoz-grid .picto{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;min-height:0;height:100%;padding:12px 10px 10px;overflow:hidden;box-sizing:border-box;text-align:center}
+.mivoz-grid .picto .pic{display:flex;align-items:center;justify-content:center;width:100%;height:132px;flex:0 0 132px;margin:0;padding:4px;box-sizing:border-box;overflow:hidden;border-radius:18px;aspect-ratio:auto}
+.mivoz-grid .picto .pic img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;border-radius:14px}
+.mivoz-grid .picto .pic svg{width:64px;height:64px;max-width:100%;max-height:100%}
+.mivoz-grid .picto .lbl{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:52px;margin:0;padding:8px 4px 2px;box-sizing:border-box;font-size:1.08rem;font-weight:800;line-height:1.18;text-align:center;overflow-wrap:break-word}
+@media(max-width:380px){
+ .mivoz-grid{gap:10px}
+ .mivoz-grid .picto{padding:10px 6px 8px}
+ .mivoz-grid .picto .pic{height:108px;flex-basis:108px}
+ .mivoz-grid .picto .lbl{min-height:48px;padding:7px 2px 2px;font-size:.98rem}
+}
 </style></head><body><main id="app" aria-live="polite"></main>
 <script src="conecta-backend/conecta-config.js"></script>
 <script src="conecta-backend/supabase.js"></script>
@@ -959,7 +973,7 @@ const PICTO_IMG={agua:'agua',bano:'bano',mama:'mama',papa:'papa',ayuda:'ayuda',n
 function pictoArt(k){return PICTO_IMG[k]?`<img src="assets/pictos-linea/${PICTO_IMG[k]}.webp" alt="" loading="lazy">`:ico(k)}
 function mivoz(){let PICTOS=space==='ninos'?PICTOS_NINOS:space==='jovenes'?PICTOS_JOVENES:PICTOS_ADULTOS;window.__pictos=PICTOS;let favs=JSON.parse(localStorage.getItem('ok-favs-'+space)||'[]');
 shell('mivoz',`<section class="card saidbox"><img src="${SPACES[space].img}" alt=""><p id="said" style="font-size:1.5rem;margin:0;flex:1">${lang==='es'?'Toca un pictograma y yo lo digo por ti.':'Tap a pictogram and I will say it for you.'}</p></section>
-<div class="grid">${PICTOS.map((p,i)=>`<button class="picto ${favs.includes(i)?'fav':''}" onclick="sayPicto(${i})" aria-label="${lang==='es'?p[1]:p[2]}"><span class="pic">${pictoArt(p[0])}</span><span class="lbl">${lang==='es'?p[1]:p[2]}</span></button>`).join('')}</div>
+<div class="grid mivoz-grid">${PICTOS.map((p,i)=>`<button class="picto ${favs.includes(i)?'fav':''}" onclick="sayPicto(${i})" aria-label="${lang==='es'?p[1]:p[2]}"><span class="pic">${pictoArt(p[0])}</span><span class="lbl">${lang==='es'?p[1]:p[2]}</span></button>`).join('')}</div>
 <div class="row" style="margin:12px 0"><button class="gold" onclick="openSection('amigo')">${lang==='es'?'Compañía en calma':'Calm company'}</button></div>
 ${fold(lang==='es'?'Favoritos y voz':'Favourites and voice',`<p>${lang==='es'?'Cada pictograma suena con voz humana de mujer u hombre, según tu ajuste. Toca dos veces un pictograma para guardarlo como favorito.':'Each pictogram plays in a human woman or man voice, as you set it. Double-tap a pictogram to save it as a favourite.'}</p>`)}<p id="pictoNotice" class="notice" hidden></p>`)}
 
