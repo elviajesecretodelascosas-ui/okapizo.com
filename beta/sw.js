@@ -5,16 +5,16 @@ const TYPES={html:'text/html;charset=utf-8',js:'text/javascript',css:'text/css',
 /* correcciones33: cache robusta y offline esencial.
    - Cache versionada: al subir de version se borran las anteriores, nunca se sirve una mezcla vieja/nueva.
    - Navegacion network-first (actualizaciones llegan) con fallback a la shell cacheada (offline abre).
-   - datos-N y activos empaquetados cache-first versionados (?c=33): lo ya usado funciona sin internet.
+   - datos-N y activos empaquetados cache-first versionados (?c=34): lo ya usado funciona sin internet.
    - Precache esencial al instalar: shell, manifest, datos-1 (avatares/pictogramas/emblema),
      datos-30 (pictos casa/colegio/comer/dormir) y datos-36 (9 juegos). Tarjeta, crisis,
      Me duele y Ahora/Luego/Despues viven en la shell + datos locales: funcionan offline. */
-const CACHE='okapizo-beta-correcciones33';
+const CACHE='okapizo-beta-correcciones34';
 let loaded={};
 async function cachePut(key,res){try{const c=await caches.open(CACHE);await c.put(key,res)}catch(e){}}
 async function cacheMatch(key){try{const c=await caches.open(CACHE);return await c.match(key)}catch(e){return null}}
 function loadChunk(n){if(!loaded[n])loaded[n]=(async()=>{
- const key='datos-'+n+'.js?c=33';
+ const key='datos-'+n+'.js?c=34';
  let t=null;const hit=await cacheMatch(key);
  if(hit){try{t=await hit.text()}catch(e){t=null}}
  if(!t){const r=await fetch(key,{cache:'no-store'});
@@ -25,7 +25,7 @@ function loadChunk(n){if(!loaded[n])loaded[n]=(async()=>{
 function bytes(b64){const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- await Promise.allSettled(['./index.html','./manifest.webmanifest','datos-1.js?c=33','datos-30.js?c=33','datos-36.js?c=33','datos-40.js?c=33','datos-41.js?c=33','datos-42.js?c=33','datos-43.js?c=33','datos-44.js?c=33','datos-45.js?c=33','datos-46.js?c=33','datos-47.js?c=33','datos-48.js?c=33','datos-49.js?c=33','datos-50.js?c=33','datos-51.js?c=33','datos-64.js?c=33','datos-65.js?c=33'].map(u=>c.add(u)));
+ await Promise.allSettled(['./index.html','./manifest.webmanifest','datos-1.js?c=34','datos-30.js?c=34','datos-36.js?c=34','datos-40.js?c=34','datos-41.js?c=34','datos-42.js?c=34','datos-43.js?c=34','datos-44.js?c=34','datos-45.js?c=34','datos-46.js?c=34','datos-47.js?c=34','datos-48.js?c=34','datos-49.js?c=34','datos-50.js?c=34','datos-51.js?c=34','datos-64.js?c=34','datos-65.js?c=34'].map(u=>c.add(u)));
  await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  const ks=await caches.keys();
@@ -50,7 +50,7 @@ self.addEventListener('fetch',e=>{
    catch(err){const hit=await cacheMatch('./index.html');
     if(hit)return hit;throw err}})());return}
  if(/^datos-\d+\.js$/.test(rel)){
-  e.respondWith((async()=>{const key=rel+'?c=33';const hit=await cacheMatch(key);
+  e.respondWith((async()=>{const key=rel+'?c=34';const hit=await cacheMatch(key);
    if(hit)return hit;const r=await fetch(key,{cache:'no-store'});
    if(r&&r.ok)cachePut(key,r.clone());return r})());return}
  if(rel==='manifest.webmanifest'){
