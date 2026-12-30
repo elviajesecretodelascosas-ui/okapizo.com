@@ -9,7 +9,7 @@ const TYPES={html:'text/html;charset=utf-8',js:'text/javascript',css:'text/css',
    - Precache esencial al instalar: shell, manifest, datos-1 (avatares/pictogramas/emblema),
      datos-30 (pictos casa/colegio/comer/dormir) y datos-36 (9 juegos). Tarjeta, crisis,
      Me duele y Ahora/Luego/Despues viven en la shell + datos locales: funcionan offline. */
-const CACHE='okapizo-beta-correcciones35';
+const CACHE='okapizo-beta-correcciones36';
 let loaded={};
 async function cachePut(key,res){try{const c=await caches.open(CACHE);await c.put(key,res)}catch(e){}}
 async function cacheMatch(key){try{const c=await caches.open(CACHE);return await c.match(key)}catch(e){return null}}
