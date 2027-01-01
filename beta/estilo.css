@@ -1,0 +1,301 @@
+/* OKAPIZO tanda 2: componentes comunes. Fachada aprobada: Azul Amanecer,
+   Plus Jakarta Sans títulos/botones, Inter texto, azul/dorado, infinito fino. */
+@font-face{font-family:'Plus Jakarta Sans';src:url('fonts/plus-jakarta-800.ttf');font-weight:800}
+@font-face{font-family:'Plus Jakarta Sans';src:url('fonts/plus-jakarta-700.ttf');font-weight:700}
+@font-face{font-family:'Inter';src:url('fonts/inter-400.woff2');font-weight:400}
+@font-face{font-family:'Inter';src:url('fonts/inter-700.woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:linear-gradient(180deg,#D6E9F4,#F2F8FB);font-family:'Inter',sans-serif;color:#17365d}
+#app{max-width:412px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:8px 16px 8px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;height:38px;flex:0 0 38px}
+.atras{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid #cfa64e;color:#17365d;font-size:22px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.atras.oculto{visibility:hidden}
+.logo{height:34px;border-radius:10px}
+.lang{background:#fff;border:1.5px solid #d9b45b;border-radius:999px;padding:5px 12px;font-family:'Plus Jakarta Sans';font-size:14px;font-weight:800;display:flex;gap:8px;cursor:pointer;color:#17365d}
+.lang .on{text-decoration:underline;text-decoration-color:#d9a83c;text-decoration-thickness:2.5px;text-underline-offset:3px}
+.lang .off{color:#7d93a8}.lang .sep{color:#c9a44a;font-weight:400}
+.inf{text-align:center;color:#c9a44a;font-size:20px;line-height:.8}
+h1{text-align:center;font-family:'Plus Jakarta Sans';font-size:clamp(24px,7vw,32px);font-weight:800;line-height:1.05}
+h1:after{content:'';display:block;width:72px;height:3.5px;background:#d9b45b;margin:4px auto 0;border-radius:2px}
+.sub{text-align:center;color:#4d7d84;font-size:15px;font-weight:700;margin:5px 0 8px;font-family:'Plus Jakarta Sans'}
+.ess5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;flex:0 0 auto}
+.ess{position:relative;background:#fff;border:2px solid #2e7d86;border-radius:18px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;cursor:pointer;font-family:'Plus Jakarta Sans'}
+.ess>svg{height:44px;width:52px}.ess p{font-size:12.5px;font-weight:800;color:#17365d;white-space:nowrap}
+.ess.dark{background:linear-gradient(165deg,#122a4a,#17365d 60%,#1d4066);border:2px solid #c9a44a;box-shadow:0 4px 12px rgba(23,54,93,.28)}
+.ess.dark p{color:#fff6df}
+.ess.mini{height:52px;border-radius:14px}.ess.mini>svg{height:26px;width:32px}.ess.mini p{font-size:10px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0;margin-top:10px}
+.door,.card{position:relative;border:2.5px solid #2e7d86;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 20px;cursor:pointer;font-family:'Plus Jakarta Sans';min-height:0}
+.door>svg.pic,.card>svg.pic{width:min(150px,88%);flex:1;min-height:0}
+.door p,.card p{font-size:16px;font-weight:700;color:#3d5a7a;text-align:center;line-height:1.15}
+.boc{position:absolute;right:8px;bottom:6px;width:26px;height:26px;color:#8a6d1f;pointer-events:none}
+.frase{background:#fff;border-radius:18px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-top:10px;box-shadow:0 6px 16px rgba(47,111,184,.12);cursor:pointer;border:0;width:100%;text-align:left}
+.frase small{color:#2e7d86;font-weight:800;letter-spacing:.06em;font-size:11px;font-family:'Plus Jakarta Sans'}
+.frase p{font-size:17px;font-weight:800;margin:2px 0 0;color:#17365d;font-family:'Plus Jakarta Sans'}
+.play{flex:0 0 44px;height:44px;border-radius:50%;background:#17365d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0;margin-top:10px}
+.grid1{display:grid;grid-template-columns:1fr;gap:12px;flex:1;min-height:0;margin-top:10px}
+.fijos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.fijo{position:relative;background:#fff;border:2.5px solid #2e7d86;border-radius:20px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:'Plus Jakarta Sans'}
+.fijo>svg{height:56px;width:64px}.fijo p{font-size:17px;font-weight:800;color:#17365d}
+.paraque{flex:0 0 auto;margin-top:10px;background:#fff;border:2px solid #cfa64e;border-radius:999px;padding:7px;text-align:center;font-size:16px;color:#17365d;font-weight:800;font-family:'Plus Jakarta Sans';cursor:pointer;width:100%}
+.pills{flex:0 0 52px;display:flex;gap:12px;margin-top:8px}
+.pill{flex:1;background:#fff;border:2.5px solid #cfa64e;border-radius:999px;box-shadow:0 2px 8px rgba(23,54,93,.14);font-family:'Plus Jakarta Sans';font-size:16px;font-weight:800;color:#17365d;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.pill svg{height:22px}.pill span{line-height:1}
+.pill.activa{background:#17365d;color:#fff6df}
+#leer{display:none;flex:0 0 auto;margin-top:10px;background:#fff;border:2px solid #2e7d86;border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.45;max-height:34dvh;overflow:auto}
+#leer.abierto{display:block}
+#nota{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) scale(.8);background:#17365d;color:#fff6df;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+#nota.ver{opacity:1;transform:translateX(-50%) scale(1)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0;margin-top:10px}
+.paso{position:relative;background:#fff;border:2.5px solid #2e7d86;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px 18px;font-family:'Plus Jakarta Sans'}
+.paso b{position:absolute;top:8px;left:10px;width:28px;height:28px;border-radius:50%;background:#17365d;color:#fff6df;display:flex;align-items:center;justify-content:center;font-size:15px}
+.paso>svg.pic{width:88%;flex:1;min-height:0}.paso p{font-size:14.5px;font-weight:800;color:#3d5a7a;text-align:center}
+.cuerpo{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:6px}
+.cuerpo svg{height:100%;max-height:520px}
+.zona{cursor:pointer}.zona .halo{fill:rgba(217,79,61,0);transition:.2s}
+.zona.tocada .halo{fill:rgba(217,79,61,.28)}
+.ingreso-voz{display:flex;gap:12px;margin-top:10px}
+.ingreso-voz button{flex:1;background:#fff;border:2.5px solid #cfa64e;border-radius:999px;padding:10px;font-family:'Plus Jakarta Sans';font-size:16px;font-weight:800;color:#17365d;cursor:pointer}
+.ingreso-voz button.on{background:#17365d;color:#fff6df}
+.lema{text-align:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px;margin-top:8px}
+@media (max-height:700px){.ess{height:78px}.ess>svg{height:34px}.fijo{height:92px}h1{font-size:24px}.sub{margin:3px 0 5px}.frase{min-height:48px}}
+.plan-protagonista{position:relative;width:100%;flex:0 0 190px;margin-top:10px;background:#fff3d6;border:3px solid #c9a44a;border-radius:24px;display:flex;align-items:center;gap:14px;padding:14px 44px 14px 18px;cursor:pointer;font-family:'Plus Jakarta Sans';text-align:left}
+.plan-protagonista>svg.pic{width:110px;height:110px;flex:0 0 110px}
+.plan-texto{display:flex;flex-direction:column;gap:6px}
+.plan-texto b{font-size:24px;color:#17365d}
+.plan-texto span{font-size:16.5px;font-weight:700;color:#3d5a7a;line-height:1.3}
+.door,.card{padding-bottom:30px}
+.door p,.card p{padding:0 20px}
+#leer{position:absolute;left:16px;right:16px;bottom:132px;z-index:15;box-shadow:0 10px 28px rgba(23,54,93,.25);margin-top:0}
+.zona{cursor:pointer}.zona circle{fill:rgba(217,79,61,0);pointer-events:all}
+.zona.tocada circle{fill:rgba(217,79,61,.28)}
+h1{overflow-wrap:break-word}
+
+/* Tanda 3 Respira+SOS: mismos colores Azul Amanecer, Plus Jakarta/Inter. */
+a.card{text-decoration:none}
+.card.sonando{border-color:#c9a44a;box-shadow:0 0 0 3px rgba(201,164,74,.45),0 6px 16px rgba(47,111,184,.16)}
+.grid2.sos .card p{font-size:15px;padding:0 14px}
+.sos-mini{flex:0 0 auto;margin-top:8px;background:none;border:0;color:#2e7d86;font-family:'Plus Jakarta Sans';font-size:14.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.sos-grande{position:relative;flex:1;min-height:0;width:100%;margin-top:10px;background:#fff3d6;border:3px solid #c9a44a;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 18px 34px;cursor:pointer;font-family:'Plus Jakarta Sans'}
+.sos-grande>svg.pic{width:min(150px,60%);flex:0 1 auto;min-height:0}
+.sos-grande span{font-size:clamp(30px,9vw,42px);font-weight:800;color:#17365d;text-align:center;line-height:1.12}
+.sos-acciones{display:flex;gap:12px;margin-top:10px;flex:0 0 auto}
+.sos-accion{flex:1;background:#fff;border:2.5px solid #2e7d86;border-radius:999px;padding:12px 10px;font-family:'Plus Jakarta Sans';font-size:16px;font-weight:800;color:#17365d;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.sos-accion.principal{background:#17365d;color:#fff6df;border-color:#c9a44a}
+.sos-accion.peligro{background:#a85b2a;border-color:#c98a4b;color:#fff}
+.sos-form{flex:1;min-height:0;margin-top:10px;background:#fff;border:2.5px solid #2e7d86;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:auto}
+.sos-form>svg.pic{width:96px;height:80px;flex:0 0 auto}
+.sos-form label{font-family:'Plus Jakarta Sans';font-size:16px;font-weight:800;color:#17365d;text-align:center}
+.sos-form input{width:100%;max-width:320px;font-family:'Inter';font-size:20px;font-weight:700;color:#17365d;text-align:center;border:2.5px solid #cfa64e;border-radius:16px;padding:12px;background:#f2f8fb}
+.sos-form .sos-accion{flex:0 0 auto;width:100%;max-width:320px}
+.sos-coords{font-family:'Plus Jakarta Sans';font-size:clamp(24px,7.5vw,34px);font-weight:800;color:#17365d;text-align:center;overflow-wrap:anywhere}
+.sos-nota{font-size:15px;line-height:1.45;color:#3d5a7a;text-align:center;max-width:340px}
+@media (max-height:700px){.sos-form>svg.pic{width:72px;height:60px}.sos-form{gap:7px;padding:12px}.sos-accion{padding:9px 8px;font-size:15px}}
+@media (max-height:700px){.sos-form>svg.pic{width:56px;height:48px}.sos-coords{font-size:26px}.sos-nota{font-size:14px;line-height:1.35}}
+
+/* Corrector tanda 3: desborde En casa (Jovenes/Adultos/Familia).
+   La columna derecha salia 25px en 412 y 77px en 360 porque 1fr sin
+   minimo deja que el min-content de «Fonoaudiología/Logopedia» fuerce
+   la columna mas ancha que la pantalla. minmax(0,1fr) + min-width:0 +
+   texto que parte dentro de su cartilla: misma fachada, nada cortado. */
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{min-width:0}
+.door p,.card p{max-width:100%;overflow-wrap:break-word}
+@media (max-width:380px){.door p,.card p{padding:0 6px}}
+
+/* Tanda 4: personalización/perfil/recetas. Misma fachada Azul Amanecer,
+   Plus Jakarta/Inter, bocina 26px. Cámara/lápiz discretos: zona táctil
+   44px, icono visible 20px, sin ruido; solo editan al tocarlos. */
+.card-sub{font-size:13px;font-weight:700;color:#4d7d84;text-align:center;line-height:1.15;padding:0 14px}
+.card-ancha{position:relative;flex:0 0 64px;width:100%;margin-top:10px;background:#fff;border:2.5px solid #2e7d86;border-radius:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Plus Jakarta Sans';font-size:17px;font-weight:800;color:#17365d;padding:6px 44px}
+.card-ancha span{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.card-ancha small{font-size:13px;color:#4d7d84;font-weight:700}
+.card-ancha.parar{background:#fff3d6;border-color:#c9a44a}
+.persona-card{padding:0;overflow:hidden}
+.persona-card.ancha{flex:0 0 148px;width:100%;margin-top:10px}
+.persona-main{width:100%;height:100%;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 30px;cursor:pointer;font-family:'Plus Jakarta Sans'}
+.persona-main>svg.pic{width:min(150px,88%);flex:1;min-height:0}
+.persona-main p{font-size:16px;font-weight:700;color:#3d5a7a;text-align:center;line-height:1.15;padding:0 20px;max-width:100%;overflow-wrap:break-word}
+.persona-main img.foto{width:min(118px,68%);aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #c9a44a;flex:0 1 auto;min-height:0}
+.persona-card.ancha .persona-main{flex-direction:row;gap:14px;padding:10px 48px 10px 18px;justify-content:flex-start}
+.persona-card.ancha .persona-main>svg.pic{width:96px;flex:0 0 96px}
+.persona-card.ancha .persona-main img.foto{width:104px;flex:0 0 104px}
+.persona-card.ancha .persona-main p{font-size:22px;text-align:left;padding:0}
+.editar-btn{position:absolute;top:0;width:44px;height:44px;background:transparent;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding:0}
+.editar-btn svg{width:21px;height:21px;background:rgba(255,255,255,.92);border:1.5px solid #cfa64e;border-radius:50%;padding:4px;color:#17365d}
+.editar-btn.cam{left:0}.editar-btn.lapiz{right:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1;min-height:0;margin-top:10px}
+.grid3 .card p{font-size:13.5px;padding:0 4px}
+.card.elegida{border-color:#c9a44a;box-shadow:0 0 0 3px rgba(201,164,74,.5)}
+.marca{position:absolute;top:6px;right:10px;width:26px;height:26px;border-radius:50%;background:#17365d;color:#fff6df;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.perfil-texto{flex:0 0 auto;margin-top:10px;background:#fff;border:2.5px solid #2e7d86;border-radius:20px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.perfil-texto label{font-family:'Plus Jakarta Sans';font-size:15px;font-weight:800;color:#17365d}
+.perfil-texto textarea{width:100%;font-family:'Inter';font-size:16px;color:#17365d;border:2px solid #cfa64e;border-radius:14px;padding:9px;background:#f2f8fb;resize:none}
+.perfil-texto .sos-accion{width:100%;max-width:320px;padding:9px}
+.resumen{flex:0 0 auto;margin-top:10px;background:#fff;border:2.5px solid #cfa64e;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.resumen-meta{font-family:'Plus Jakarta Sans';font-size:18px;font-weight:800;color:#17365d;text-align:center}
+.editar-form{gap:8px}
+.editar-form img.foto-grande{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid #c9a44a;flex:0 0 auto}
+.editar-form label.sos-accion{cursor:pointer}
+.oculto-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (max-height:700px){.persona-card.ancha{flex-basis:112px}.card-ancha{flex-basis:54px}.grid3 .card p{font-size:12.5px}.perfil-texto{padding:8px 10px}}
+
+/* Corrección auditoría F2: la palabra del paso queda sobre la bocina
+   (26px + 6px de margen = 32px reservados, como el resto de cartillas). */
+.paso{min-width:0;padding-bottom:36px}.paso p{padding:0 6px;max-width:100%;overflow-wrap:break-word}
+
+/* Ajuste no verbal 2026-12-31 20:46: escena protagonista grande,
+   palabra pequena de apoyo, legible en 360x640. Misma fachada. */
+.door>svg.pic,.card>svg.pic{width:min(176px,97%)}
+.card{padding-left:2px;padding-right:2px}
+.door p,.card p{font-size:15px}
+.grid3 .card{padding:4px 1px 26px}
+.grid3 .card>svg.pic{width:99%}
+.grid3 .card p{font-size:12.5px;padding:0 2px}
+.fijo>svg{height:66px;width:92px}
+.paso>svg.pic{width:97%}
+.ess>svg{height:48px;width:60px}
+.ess.mini>svg{height:30px;width:40px}
+.plan-protagonista>svg.pic{width:128px;height:96px;flex-basis:128px}
+.sos-grande>svg.pic{width:min(210px,82%)}
+@media (max-height:700px){.ess>svg{height:38px;width:50px}.fijo>svg{height:54px;width:78px}.door p,.card p{font-size:14px}}
+
+/* Cartilla densa (8 en pantalla): escena grande a la izquierda y palabra
+   de apoyo a la derecha, para que en 360x640 no se encoja el pictograma. */
+.grid2.densa{gap:9px}
+.grid2.densa .card{flex-direction:row;justify-content:flex-start;padding:4px 28px 4px 4px;gap:2px}
+.grid2.densa .card>svg.pic{width:54%;height:98%;flex:0 0 54%}
+.grid2.densa .card p{text-align:left;padding:0;font-size:15px}
+@media (max-height:700px){.grid2.densa .card p{font-size:14px}}
+
+/* Ronda 2 no verbal: pictograma protagonista tambien en 360x640.
+   Se compacta cabecera/franja/pie en pantallas bajas, no la escena. */
+@media (max-height:700px){
+ .top{height:32px;flex-basis:32px}.inf{font-size:15px}h1{font-size:22px}
+ .sub{font-size:13.5px;margin:2px 0 4px}
+ .ess.mini{height:44px}.ess.mini>svg{height:26px;width:36px}.ess.mini p{font-size:9.5px}
+ .fijos{margin-top:7px;gap:8px}.fijo{height:84px}.fijo>svg{height:52px;width:74px}.fijo p{font-size:15px}
+ .grid2{margin-top:7px;gap:9px}
+ .card{padding-bottom:24px}.card p{font-size:13.5px}
+ .card-ancha{flex-basis:48px;margin-top:7px;font-size:15px}
+ .paraque{margin-top:7px;padding:5px;font-size:14.5px}
+ .pills{flex-basis:46px;margin-top:6px}.pill{font-size:14.5px}.pill svg{height:19px}
+ .plan-protagonista{flex-basis:122px;padding:10px 40px 10px 12px}
+ .plan-protagonista>svg.pic{width:104px;height:80px;flex-basis:104px}
+ .plan-texto b{font-size:20px}.plan-texto span{font-size:14.5px}
+ .grid3{gap:8px;margin-top:7px}
+ .sos-grande span{font-size:30px}
+}
+.card-ancha .pic-ancha{width:74px;height:54px;flex:0 0 74px}
+
+/* Ronda 3: escena protagonista en densas y SOS en columna grande */
+.grid2.densa .card>svg.pic{width:63%;flex-basis:63%}
+.grid2.densa .card p{font-size:13.5px}
+.grid2.sos .card{flex-direction:column;justify-content:center;padding:6px 4px 26px}
+.grid2.sos .card>svg.pic{width:min(168px,96%);height:auto;flex:1;min-height:0}
+.grid2.sos .card p{text-align:center;font-size:14.5px}
+.ess>svg{height:52px;width:66px}
+@media (max-height:700px){.ess>svg{height:40px;width:54px}.grid2.sos .card p{font-size:13.5px}}
+
+/* Ronda 4: escena protagonista en perfil 3 columnas */
+.grid3 .card{padding:4px 2px 24px}
+.grid3 .card>svg.pic{width:100%;flex:1;min-height:0}
+.grid3 .card p{font-size:12.5px}
+.card-ancha .pic-ancha{width:96px;height:64px;flex-basis:96px}
+
+/* Ronda 5 no verbal: perfil protagonista y SOS grande con sirena */
+.grid3 .card{justify-content:center;overflow:hidden;padding:4px 2px 24px}
+.grid3 .card>svg.pic{width:104%;max-width:none;flex:0 0 auto;margin:-1% -2% 0}
+.grid3 .card p{margin-top:1px}
+.sos-grande{gap:8px}
+.sos-grande>svg.pic{width:min(250px,92%)}
+@media (max-height:700px){.card-ancha .pic-ancha{width:86px;height:46px;flex-basis:86px}}
+
+/* Recetas élite: alimentos seguros, misma fachada, sin ruido. */
+.card-ancha.alimentos-seguros{flex:0 0 76px;padding:0;overflow:hidden}
+.alimentos-main{width:100%;height:100%;background:none;border:0;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-family:'Plus Jakarta Sans';font-size:17px;font-weight:800;color:#17365d;padding:6px 48px}
+.alimentos-main span{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.alimentos-main small{font-size:13px;color:#4d7d84;font-weight:700}
+.alimentos-main img.foto-alimento{width:56px;height:56px;object-fit:cover;border-radius:50%;border:3px solid #c9a44a;flex:0 0 56px}
+.card-ancha.alimentos-seguros .sos-nota{position:absolute;bottom:2px;left:0;right:0;margin:0;font-size:12px}
+@media (max-height:700px){.card-ancha.alimentos-seguros{flex-basis:64px}.alimentos-main img.foto-alimento{width:46px;height:46px;flex-basis:46px}}
+/* Corrección a ojo 412: subtítulo entero, sin capa sobre el botón. */
+.card-ancha.alimentos-seguros{flex-basis:88px}
+.alimentos-main{padding:6px 52px;font-size:16px;line-height:1.15}
+.alimentos-main small{font-size:12.5px;line-height:1.15}
+.alimentos-main .pic-ancha{width:64px;height:46px;flex:0 0 64px}
+.card-ancha.alimentos-seguros .sos-nota{pointer-events:none}
+@media (max-height:700px){.card-ancha.alimentos-seguros{flex-basis:76px}}
+#alimento-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+
+/* Perfil 8 sentidos: 4x2 grandes, sin toque-toque */
+.grid2.sentidos{gap:9px}.grid2.sentidos .card{padding:4px 2px 24px}.grid2.sentidos .card p{font-size:14px}
+.sentido-opciones{flex:0 0 34%}.sentido-ayudas{flex:1}
+.sentido-ayuda-titulo{font-family:'Plus Jakarta Sans';font-weight:800;color:#17365d;text-align:center;margin:10px 0 0;font-size:17px}
+@media (max-height:700px){.sentido-opciones{flex-basis:30%}.grid2.sentidos .card p{font-size:12.5px}}
+
+/* Beta lista 2027-01-01: 4 arriba, barra marina unica, ingreso 3 pantallas.
+   Colores fundamentales aprobados; borde centro dorado que resalta. */
+.ess4{grid-template-columns:repeat(4,1fr)}
+.ess4 .ess{border:0;color:#fff6df}
+.ess4 .ess p{color:#fff6df}
+.ess4 .ess:nth-child(1){background:#33597F}
+.ess4 .ess:nth-child(2){background:#75519E}
+.ess4 .ess:nth-child(3){background:#37807A}
+.ess4 .ess:nth-child(4){background:#A84A4A}
+.ess4 .ess svg{filter:brightness(0) invert(1)}
+.doors .card,.grid2 .card{border:2.5px solid #c9a44a}
+.pills{background:#0F2D4D;border-radius:999px;padding:4px;gap:0;flex:0 0 56px}
+.pill{background:transparent;border:0;box-shadow:none;color:#fff6df;border-radius:999px}
+.pill svg{color:#d9a83c}
+.pill.activa{background:rgba(217,168,60,.22);color:#fff6df}
+.progreso{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
+.progreso span{width:34px;height:5px;border-radius:99px;background:#c8d9e6}
+.progreso span.on{background:#c9a44a}
+.expandibles{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.expandibles details{background:#fff;border:2px solid #cfa64e;border-radius:18px;padding:12px 14px}
+.expandibles summary{font-family:'Plus Jakarta Sans';font-weight:800;font-size:16.5px;color:#17365d;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.expandibles summary::-webkit-details-marker{display:none}
+.expandibles p{font-size:15px;line-height:1.45;color:#3d5a7a;margin:8px 0}
+.subrayado-dorado{text-decoration:underline;text-decoration-color:#c9a44a;text-underline-offset:4px;font-weight:700}
+.casilla{display:flex;gap:10px;align-items:flex-start;background:#f2f8fb;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px;font-weight:700;color:#17365d;cursor:pointer}
+.casilla input{width:24px;height:24px;flex:0 0 24px;accent-color:#17365d}
+.acepto{flex:0 0 auto;margin-top:12px;width:100%;border:0;border-radius:999px;padding:16px;font-family:'Plus Jakarta Sans';font-size:18px;font-weight:800;background:#9db4c6;color:#fff;cursor:pointer}
+.acepto.activo{background:#17365d;color:#fff6df;box-shadow:0 6px 16px rgba(23,54,93,.25)}
+.metodos{display:flex;flex-direction:column;gap:12px;margin-top:14px;flex:1}
+.metodo{flex:1;background:#fff;border:2.5px solid #c9a44a;border-radius:22px;font-family:'Plus Jakarta Sans';font-size:22px;font-weight:800;color:#17365d;cursor:pointer}
+.metodo.on{background:#17365d;color:#fff6df}
+.entra-pequena{text-align:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14px;color:#4d7d84;margin-top:8px}
+.ess4 .ess[data-ir="cuidadorimporta"]{background:#47785A}
+.ess4 .ess[data-ir="calma"]{background:#37807A}
+.ess4 .ess[data-ir="esencial"] svg,.ess4 .ess[data-ir="sos"] svg{filter:none}
+
+/* Cuidador herramienta (parte 2): misma fachada Azul Amanecer, barra marina intacta. */
+.cuid-wrap{flex:1;min-height:0;overflow:auto;margin-top:10px;background:#fff;border:2.5px solid #2e7d86;border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cuid-wrap .sos-nota{margin:0 auto}
+.cuid-reloj{position:relative;width:min(220px,72vw);aspect-ratio:1;flex:0 0 auto}
+.cuid-reloj svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cuid-anillo-fondo{fill:#f2f8fb;stroke:#d6e9f4;stroke-width:14}
+.cuid-anillo{fill:none;stroke:#c9a44a;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.cuid-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans';font-size:64px;font-weight:800;color:#17365d}
+.cuid-frase{font-family:'Plus Jakarta Sans';font-size:17px;font-weight:800;color:#3d5a7a;text-align:center;line-height:1.3;max-width:320px}
+.cuid-acciones{width:100%;margin-top:0}
+.cuid-grande{width:100%;flex:0 0 auto;padding:16px 10px;font-size:18px}
+.cuid-aviso{font-weight:700}
+.cuid-label{font-family:'Plus Jakarta Sans';font-size:15.5px;font-weight:800;color:#17365d;text-align:center}
+.cuid-input{width:100%;max-width:340px;font-family:'Inter';font-size:19px;font-weight:700;color:#17365d;text-align:center;border:2.5px solid #cfa64e;border-radius:16px;padding:11px;background:#f2f8fb}
+.cuid-texto{font-size:15.5px;font-weight:400;line-height:1.4;text-align:left;resize:vertical}
+.cuid-em{flex:1;min-width:0}
+.cuid-pasos{display:flex;flex-direction:column;gap:10px;width:100%}
+.cuid-paso{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#f2f8fb;border:2.5px solid #2e7d86;border-radius:20px;padding:12px;cursor:pointer;font-family:'Inter';color:#17365d;width:100%}
+.cuid-paso b{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#17365d;color:#fff6df;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans';font-size:17px}
+.cuid-paso span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cuid-paso strong{font-family:'Plus Jakarta Sans';font-size:16.5px}
+.cuid-paso small{font-size:14.5px;line-height:1.4;color:#3d5a7a}
+.cuid-paso.hecho{border-color:#c9a44a;background:#fff3d6}
+.cuid-paso.hecho b{background:#47785A}
+@media (max-height:700px){.cuid-reloj{width:min(168px,58vw)}.cuid-num{font-size:48px}.cuid-wrap{gap:7px;padding:11px}.cuid-paso{padding:9px}.cuid-paso small{font-size:13.5px}}
+
+@media (max-height:820px){.cuid-paso{padding:9px 11px}.cuid-paso small{font-size:13.5px;line-height:1.32}.cuid-pasos{gap:8px}}

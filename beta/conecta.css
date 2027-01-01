@@ -1,0 +1,46 @@
+/* OKAPIZO Conecta (parte 3): misma fachada Azul Amanecer, Plus Jakarta/Inter,
+   azul/dorado. Chat limpio: burbujas, 1 chulito enviado, 2 leido. */
+.cn-lista{flex:1;min-height:0;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.cn-contacto{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #2e7d86;border-radius:20px;padding:10px 14px;cursor:pointer;font-family:'Inter',sans-serif;color:#17365d}
+.cn-avatar{flex:0 0 52px;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #c9a44a}
+.cn-avatar.inicial{display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,#122a4a,#1d4066);color:#fff6df;font-family:'Plus Jakarta Sans';font-size:24px;font-weight:800}
+.cn-contacto-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cn-contacto-txt b{font-family:'Plus Jakarta Sans';font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-contacto-txt small{font-size:14px;color:#4d7d84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-contacto-lado{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cn-contacto-lado small{font-size:12.5px;color:#7d93a8;font-weight:700}
+.cn-badge{background:#d9a83c;color:#17365d;font-family:'Plus Jakarta Sans';font-weight:800;font-size:13px;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.cn-vacio{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:10px 18px}
+.cn-vacio p{font-size:16.5px;line-height:1.5;color:#3d5a7a;max-width:330px}
+.cn-vacio .sos-accion{flex:0 0 auto;width:100%;max-width:320px}
+.cn-logo{font-size:44px;color:#c9a44a;line-height:1}
+.cn-acciones{flex:0 0 auto;margin-top:8px;display:flex}
+.cn-chat{flex:1;min-height:0;overflow-y:auto;margin-top:8px;padding:6px 2px 10px;display:flex;flex-direction:column;gap:7px}
+.cn-fila{display:flex}
+.cn-fila.mia{justify-content:flex-end}
+.cn-fila.suya{justify-content:flex-start}
+.cn-burbuja{max-width:82%;background:#fff;border:1.5px solid #bcd6e8;border-radius:20px 20px 20px 6px;padding:9px 13px 7px;font-size:16px;line-height:1.42;color:#17365d;overflow-wrap:anywhere;box-shadow:0 2px 8px rgba(23,54,93,.08)}
+.cn-fila.mia .cn-burbuja{background:linear-gradient(165deg,#17365d,#1d4066);border-color:#c9a44a;color:#fff;border-radius:20px 20px 6px 20px}
+.cn-burbuja.emoji{font-size:38px;line-height:1.15;padding:6px 14px 4px}
+.cn-hora{display:block;text-align:right;font-size:11.5px;font-weight:700;color:#7d93a8;margin-top:3px}
+.cn-fila.mia .cn-hora{color:#bcd6e8}
+.cn-ticks{color:#bcd6e8;font-weight:800;letter-spacing:-2px}
+.cn-ticks.leido{color:#d9a83c}
+.cn-foto{max-width:100%;max-height:300px;border-radius:14px;display:block}
+.cn-doc{color:inherit;font-weight:700}
+.cn-composer{flex:0 0 auto;display:flex;align-items:flex-end;gap:6px;margin-top:8px;background:#fff;border:2px solid #2e7d86;border-radius:24px;padding:6px 8px}
+.cn-composer textarea{flex:1;min-width:0;border:0;outline:0;resize:none;font-family:'Inter',sans-serif;font-size:16px;color:#17365d;padding:9px 2px;max-height:96px;background:transparent}
+.cn-icono{flex:0 0 42px;width:42px;height:42px;border-radius:50%;border:0;background:#f2f8fb;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#17365d}
+.cn-enviar{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:2px solid #c9a44a;background:#17365d;color:#fff6df;font-size:19px;cursor:pointer}
+.cn-emojis{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px;background:#fff;border:2px solid #cfa64e;border-radius:20px;padding:8px}
+.cn-emojis button{width:48px;height:48px;border:0;background:none;font-size:30px;cursor:pointer;border-radius:14px}
+.cn-menu{flex:0 0 auto;display:flex;gap:8px;margin-top:8px}
+.cn-menu button{flex:1;background:#fff;border:2px solid #c98a4b;border-radius:999px;padding:9px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:14.5px;color:#a85b2a;cursor:pointer}
+.cn-error{flex:0 0 auto;margin-top:8px;text-align:center;font-size:14.5px;font-weight:700;color:#a85b2a}
+.cn-config{flex:1;min-height:0;overflow-y:auto;margin-top:10px;background:#fff;border:2.5px solid #2e7d86;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cn-config label{font-family:'Plus Jakarta Sans';font-size:16px;font-weight:800;color:#17365d;text-align:center}
+.cn-config input{width:100%;max-width:320px;font-family:'Inter';font-size:18px;font-weight:700;color:#17365d;text-align:center;border:2.5px solid #cfa64e;border-radius:16px;padding:12px;background:#f2f8fb}
+.cn-config .sos-accion{flex:0 0 auto;width:100%;max-width:320px}
+.cn-config .sos-accion:disabled{opacity:.45;cursor:default}
+.cn-ok{font-size:16px;font-weight:800;color:#2e7d86;text-align:center;line-height:1.45;max-width:330px}
+@media (max-width:380px){.cn-burbuja{max-width:88%;font-size:15.5px}.cn-icono{flex-basis:38px;width:38px;height:38px;font-size:18px}.cn-enviar{flex-basis:42px;width:42px;height:42px}}

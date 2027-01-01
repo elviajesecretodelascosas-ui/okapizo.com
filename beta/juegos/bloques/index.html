@@ -1,0 +1,67 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bloques OKAPIZO — Infinito y Colores</title>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('../familia/fonts/plus-jakarta-800.ttf');font-weight:800}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font-family:system-ui,sans-serif;background:radial-gradient(130% 110% at 50% 0%,#1d3a8a,#0a1440 70%);color:#fff;min-height:100dvh}
+main{max-width:520px;margin:0 auto;padding:20px 16px 28px;text-align:center}
+h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:40px;margin:14px 0 4px}.inf{color:#f0c75e}
+.sub{color:#cfe0ff;font-weight:600;margin:0 0 22px}
+.modo{display:block;background:#fff;color:#0d2c49;border:3px solid #e3c46a;border-radius:26px;padding:24px 18px;margin:14px 0;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.modo:active{transform:scale(.985)}
+.modo b{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;display:block}
+.modo span{color:#33597d;font-weight:600}
+.volver{display:inline-block;margin-top:16px;color:#ffe9a8;font-weight:800;text-decoration:none;border:2px solid #e3c46a;border-radius:999px;padding:10px 22px}
+.nota{color:#9db8dd;font-size:13px;margin-top:18px}
+main{padding:12px 16px 16px}h1{font-size:34px;margin:6px 0 2px}.sub{margin:0 0 12px}
+.modo{padding:16px;margin:10px 0}.modo b{font-size:24px}.volver{margin-top:10px;padding:10px 22px;min-height:44px}
+.ok-linea{display:flex;gap:0;background:#fff;border:2.5px solid #d9a92c;border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.3);margin-top:14px}
+.ok-linea button{flex:1;background:transparent;border:0;color:#14315e;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:900;min-height:48px;border-radius:999px;cursor:pointer}
+.ok-linea button+button{border-left:1px solid #e7d9ae;border-radius:0}
+.ok-linea button.on{background:#fff3d6}
+.nota{color:#dbe9ff}
+</style></head><body><main>
+<h1>Bloques <span class="inf">∞</span></h1>
+<p class="sub">Un solo juego · elige tu modo</p>
+<a class="modo" href="../familia/index.html#bloques"><b>Modo Infinito ∞</b><span>Piezas que caen, líneas que brillan, sin final</span></a>
+<a class="modo" href="../jovenes-adultos/index.html#bloques"><b>Modo Colores</b><span>Junta gemas del mismo color, nivel a nivel</span></a>
+<a class="volver" href="../../index.html">← Juegos</a>
+<p class="nota" id="notaLeer" hidden>Bloques: un solo juego, dos modos. Infinito: piezas que caen y líneas que brillan. Colores: junta gemas del mismo color.</p>
+<div class="ok-linea" role="group" aria-label="Leer, escuchar o silenciar">
+<button id="selLeer">Leer</button><button id="selEscuchar">Escuchar</button><button id="selSil">Silenciar</button></div>
+</main>
+<!-- correccion-exigencia-2314: selector con Leer-Escuchar-Silenciar linea OKAPIZO;
+     Escuchar reproduce clip existente de reglas de Bloques ES/EN mujer/hombre. -->
+<script>
+var selAudio=null,selMute=localStorage.getItem('okapizo-muted')==='1';
+function selPinta(){var b=document.getElementById('selSil');b.textContent=selMute?'Silencio':'Silenciar';b.classList.toggle('on',selMute)}
+document.getElementById('selLeer').onclick=function(){var n=document.getElementById('notaLeer');n.hidden=!n.hidden;this.classList.toggle('on',!n.hidden)};
+document.getElementById('selEscuchar').onclick=function(){
+ if(selMute){selMute=false;localStorage.setItem('okapizo-muted','0');selPinta()}
+ var lang=localStorage.getItem('ok-lang')==='en'?'en':'es';
+ var voz=localStorage.getItem('okapizo-voz')==='hombre'?'padre':'madre';
+ if(selAudio)selAudio.pause();
+ selAudio=new Audio('../familia/audio/'+lang+'-'+voz+'-juego-bloques-reglas.mp3');
+ selAudio.play().catch(function(){})};
+document.getElementById('selSil').onclick=function(){selMute=!selMute;
+ localStorage.setItem('okapizo-muted',selMute?'1':'0');if(selMute&&selAudio)selAudio.pause();selPinta()};
+selPinta();
+</script><!-- Correccion Darwin 2027-01-01 00:46: Leer-Escuchar-Silenciar misma linea aprobada, abajo, mismos colores/tamano/sitio -->
+<style>
+.ok-linea,.lectura,#mainBtns,.renglon,#renglon{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:min(460px,calc(100vw - 20px))!important;margin-left:auto!important;margin-right:auto!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:999px!important;padding:3px!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important;box-sizing:border-box!important}
+.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{flex:1 1 0!important;min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important;padding:8px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;letter-spacing:0!important}
+.ok-linea button+button,.lectura button+button,#mainBtns .btn+.btn,.renglon .btn+.btn,#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns .btn.on,.renglon .btn.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns .btn:active,.renglon .btn:active,#renglon button:active{background:#fff3d6!important;color:#14315e!important}
+.ok-linea svg,.lectura svg,#mainBtns .ico,.renglon svg,#renglon svg,.ok-linea .ico{width:22px!important;height:22px!important;flex:none!important;fill:none!important;stroke:#14315e!important;color:#14315e!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.c-strip{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.c-strip button{color:#14315e!important;background:transparent!important}
+.c-strip button+button{border-left:1px solid #e7d9ae!important}
+.c-strip button:nth-child(n+4){font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.c-strip small{color:#5a6b8c!important}.c-strip strong{color:#14315e!important}.c-strip strong.gold{color:#b98a2e!important}
+</style>
+<style>/* ajuste0046b */
+@media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
+.c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+</body></html>

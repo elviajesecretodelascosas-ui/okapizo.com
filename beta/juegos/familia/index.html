@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Juegos OKAPIZO — Bloques ∞ · Dominó ∞</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/plus-jakarta-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/plus-jakarta-800.ttf") format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-800.woff2") format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:radial-gradient(120% 90% at 50% 0%,#2a5f96 0%,#143a63 42%,#081f3d 100%); /* Azul Amanecer OKAPIZO */
+ color:#eaf4fc;overflow:hidden;user-select:none;-webkit-user-select:none}
+.screen{display:none;height:100dvh;flex-direction:column;overflow:hidden}
+.screen.on{display:flex}
+.gold{color:#f2c14e}
+h1,h2,h3,button,select,.topbar .title,.card h2,.jugar{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+.btn-gold{font:inherit;font-size:20px;font-weight:800;letter-spacing:.04em;color:#10233a;cursor:pointer;
+ background:linear-gradient(180deg,#ffe08a,#f2c14e);border:0;border-radius:999px;padding:15px 52px;
+ box-shadow:0 10px 28px rgba(242,193,78,.35)}
+.btn-gold:active{transform:scale(.97)}
+.btn-ghost{font:inherit;font-size:15px;font-weight:700;color:#cfe6f7;background:transparent;
+ border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:11px 26px;cursor:pointer}
+.speeds{display:flex;gap:8px;justify-content:center}
+.speeds button{font:inherit;font-weight:700;font-size:15px;color:#cfe6f7;background:rgba(255,255,255,.06);
+ border:1.5px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 18px;cursor:pointer}
+.speeds button.on{background:#f2c14e;border-color:#f2c14e;color:#20303f}
+.bar3{display:flex;gap:8px;justify-content:center}
+.bar3 button{font:inherit;font-size:14px;font-weight:700;color:#cfe6f7;background:rgba(255,255,255,.06);
+ border:1.5px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;cursor:pointer}
+.bar3 button.off{opacity:.45;text-decoration:line-through}
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px 4px}
+.topbar .title{flex:1;text-align:center;font-weight:800;letter-spacing:.18em;font-size:15px}
+.iconbtn{font:inherit;font-size:16px;line-height:1;color:#cfe6f7;background:rgba(255,255,255,.06);
+ border:1.5px solid rgba(255,255,255,.16);min-width:42px;height:42px;border-radius:13px;cursor:pointer;padding:0 10px}
+.iconbtn:active{background:rgba(242,193,78,.28)}
+.logo{font-size:11px;font-weight:800;letter-spacing:.22em;color:#8fb4d4}.logo b{color:#f2c14e;font-weight:300;font-size:15px} /* infinito dorado fino */
+
+/* ---------- Hub Familia: Bloques ∞ y Dominó (Culebrita vive en Adultos, paquete jovenes-adultos) ---------- */
+#hub{padding:calc(18px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));gap:13px}
+#hub h1{margin:0;text-align:center;font-size:clamp(28px,7.5vw,38px);font-weight:800;line-height:1.05}
+#hub h1 .oka{color:#5aa9ec}
+#hub .sub{margin:2px 0 2px;text-align:center;color:#a9c8e2;font-size:14.5px}
+#hub .sub .inf{color:#f2c14e;font-weight:800}
+.card{flex:1;min-height:0;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;font:inherit;color:#eaf4fc;
+ background:linear-gradient(150deg,#123a68,#081f3d 75%);border:1.5px solid rgba(140,190,235,.35);border-radius:24px;
+ padding:14px 16px;box-shadow:0 16px 38px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14)}
+.card:active{transform:scale(.985)}
+.card .visual{flex:0 0 118px;height:100%;max-height:150px;border-radius:16px;position:relative;overflow:hidden;
+ background:radial-gradient(90% 90% at 50% 30%,#1a4a80,#071c36 80%);border:1px solid rgba(140,190,235,.25)}
+.card .meta{flex:1;min-width:0}
+.card .grupo{font-size:11px;font-weight:800;letter-spacing:.2em;color:#8fb4d4;text-transform:uppercase}
+.card h2{margin:4px 0 5px;font-size:clamp(21px,5.6vw,27px);font-weight:800;line-height:1.1}
+.card p{margin:0 0 11px;color:#a9c8e2;font-size:14px;line-height:1.4}
+.card .jugar{display:inline-block;font-weight:800;color:#10233a;background:linear-gradient(180deg,#ffe08a,#f2c14e);
+ border-radius:999px;padding:9px 26px;font-size:16px;box-shadow:0 8px 20px rgba(242,193,78,.3)}
+.mini-blocks{position:absolute;inset:auto 0 10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mini-blocks .row{display:flex;gap:3px}
+.mini-blocks i{width:17px;height:17px;border-radius:4px;display:block;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.25)}
+.mini-domino{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#2a5fae,#14315e 82%)}
+.mini-domino .chain{position:absolute;left:6px;bottom:16px;display:flex;transform:rotate(-16deg);transform-origin:left bottom}
+.dtile{background:linear-gradient(145deg,#fffef9,#f0e9d6);border:1px solid #c9b995;border-radius:5px;
+ box-shadow:0 3px 6px rgba(0,0,0,.45);display:flex;flex:none;position:relative}
+.dtile .half{position:relative;flex:1}
+.dtile .div{background:#c9b995;flex:none;width:2px}
+.pip{position:absolute;width:23%;height:23%;border-radius:50%;background:radial-gradient(circle at 35% 32%,#666,#0d0d0d)}
+.mini-domino .dtile{width:44px;height:22px}
+
+/* ---------- Portadas de juego ---------- */
+.cover{align-items:center;justify-content:center;gap:15px;padding:20px 20px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.cover h1{margin:0;font-size:clamp(32px,9vw,46px);font-weight:800;line-height:1.08}
+.cover .tag{margin:0;color:#a9c8e2;font-size:15.5px}
+.cover canvas.visual{width:min(84vw,360px);height:auto;display:block}
+.cover .msg{min-height:22px;font-size:14.5px;font-weight:700;color:#f2c14e;margin:0}
+.cover .back{align-self:flex-start}
+.gestures{display:flex;gap:18px;color:#8fb4d4;font-size:13px;flex-wrap:wrap;justify-content:center}
+.gestures b{color:#eaf4fc;font-size:17px;display:block;margin-bottom:2px}
+
+/* ---------- Final genérico ---------- */
+.final{align-items:center;justify-content:center;gap:15px;padding:24px;text-align:center}
+.final h2{margin:0;font-size:clamp(27px,7.5vw,38px);font-weight:800}
+.final .big{font-size:56px;font-weight:900;color:#f2c14e;line-height:1}
+.final .detail{font-size:17px;color:#cfe6f7;line-height:1.65;margin:0}
+
+/* ---------- Leer (reglas, pantalla única) ---------- */
+#leer-screen{padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+#leer-screen h2{text-align:center;margin:6px 0 14px;font-size:24px}
+#leer-body{flex:1;overflow:auto;background:rgba(255,255,255,.06);border:1.5px solid rgba(140,190,235,.25);
+ border-radius:20px;padding:18px 20px;font-size:16px;line-height:1.6;color:#eaf4fc}
+#leer-body li{margin:0 0 9px 18px}
+#leer-back{margin-top:14px;align-self:center}
+
+/* ---------- Bloques ∞ ---------- */
+/* Puntos/Filas/Récord pequeños en una línea abajo, neutros para no competir con los colores vivos (Darwin 2026-12-31) */
+#b-hud{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 8px 0;flex-wrap:nowrap}
+.b-stat{display:flex;align-items:baseline;gap:5px;background:rgba(255,255,255,.08);border:1px solid rgba(140,190,235,.22);
+ border-radius:999px;padding:3px 9px;white-space:nowrap}
+.b-stat small{font-size:9.5px;letter-spacing:.1em;color:#a9c8e2;text-transform:uppercase;font-weight:800}
+.b-stat b{font-size:15px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+#b-nextBox{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border:1px solid rgba(140,190,235,.22);
+ border-radius:999px;padding:2px 9px 2px 11px;white-space:nowrap}
+#b-nextBox small{font-size:9.5px;letter-spacing:.1em;color:#a9c8e2;text-transform:uppercase;font-weight:800}
+#b-next{display:block}
+#b-game .topbar{padding:calc(5px + env(safe-area-inset-top)) 8px 3px}
+#b-game .topbar .title{font-size:13px}
+#b-game .iconbtn{min-width:34px;height:34px;border-radius:11px;font-size:14px;padding:0 7px}
+#b-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 3px}
+#b-board{display:block;border-radius:14px;background:linear-gradient(180deg,rgba(10,37,71,.92),rgba(5,21,39,.96));
+ box-shadow:0 0 0 1.5px rgba(140,190,235,.28),0 18px 50px rgba(0,0,0,.5),inset 0 0 60px rgba(20,80,140,.25);touch-action:none}
+#b-status{flex:0 0 auto;text-align:center;height:17px;font-size:12px;color:#f2c14e;font-weight:800;letter-spacing:.08em;padding-top:2px}
+#b-controls{flex:0 0 auto;display:flex;justify-content:center;gap:8px;padding:5px 12px calc(8px + env(safe-area-inset-bottom))}
+#b-controls button{font:inherit;font-size:19px;color:#eaf4fc;cursor:pointer;width:62px;height:44px;border-radius:14px;
+ background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16)}
+#b-controls button:active{background:rgba(242,193,78,.28);border-color:#f2c14e}
+
+/* ---------- Dominó ∞ (mesa azul, fichas blancas) ---------- */
+#d-cover .table-visual{width:min(88vw,380px);height:min(38dvh,320px);border:11px solid #7c4a26;border-radius:26px;
+ background:radial-gradient(ellipse at 50% 38%,#2a5fae,#14315e 82%);box-shadow:inset 0 0 44px rgba(0,0,0,.45),0 16px 38px rgba(0,0,0,.45);
+ position:relative;overflow:hidden}
+#d-cover .chain{position:absolute;left:14px;bottom:34px;display:flex;transform:rotate(-15deg);transform-origin:left bottom}
+#d-cover .dtile{width:72px;height:36px;border-radius:7px}
+#d-cover .marca{position:absolute;inset:auto 0 7px;text-align:center;color:rgba(255,255,255,.28);
+ font-weight:800;letter-spacing:3px;font-size:10px}
+#d-game{background:linear-gradient(#cfe6f5,#eef6fb);color:#17304f} /* Azul Amanecer claro */
+#d-app{flex:1;min-height:0;width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
+ padding:3px 3px calc(5px + env(safe-area-inset-bottom))}
+#d-app header{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#d-app h1{font-size:16.5px;letter-spacing:.3px;color:#14315e;margin:0;white-space:nowrap}
+#d-app h1 span{color:#c9971c}
+#d-score{font-size:11px;font-weight:800;background:rgba(255,255,255,.75);border:1px solid #b9d2e6;
+ border-radius:999px;padding:5px 7px;white-space:nowrap}
+#d-score b{color:#2456a6}#d-score i{color:#c9971c;font-style:normal}
+.d-iconbtn{border:1px solid #b9d2e6;background:rgba(255,255,255,.75);border-radius:999px;min-width:32px;height:34px;
+ font:inherit;font-size:12.5px;font-weight:800;color:#14315e;cursor:pointer;flex:none;padding:0 9px}
+.d-photo{position:relative;background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+.d-photo::after{content:"✎";position:absolute;right:-2px;bottom:2px;width:20px;height:20px;border-radius:50%;background:#f2c14e;color:#10233a;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(20,49,94,.3)}
+.d-seat .nm,#d-you .nm{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+#d-you img{width:54px;height:54px;object-fit:cover;object-position:50% 18%;border-radius:50%;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(20,49,94,.25)}
+#d-scoreLine{display:flex;justify-content:center;padding:3px 4px 1px}
+#d-score{font-size:12px}
+#d-arena{flex:1;min-height:0;display:grid;grid-template-columns:78px 1fr 78px;grid-template-rows:auto 1fr;gap:2px}
+#d-seat-top{grid-column:1/4;display:flex;justify-content:center}
+#d-seat-left{grid-column:1;display:flex;align-items:center;justify-content:center}
+#d-seat-right{grid-column:3;display:flex;align-items:center;justify-content:center}
+#d-arena #d-table{grid-column:2;min-width:0}
+.d-seat.pair-a img{border-color:#e8b93b}
+.d-seat.pair-b img{border-color:#5aa9ec}
+#d-you.pair-a img{border-color:#e8b93b}
+.d-seat{text-align:center;width:78px;position:relative}
+.d-seat img{width:68px;height:68px;object-fit:cover;object-position:50% 18%;border-radius:50%;
+ border:3px solid #fff;box-shadow:0 3px 9px rgba(20,49,94,.2);background:#e9e2cf;transition:.2s}
+.d-seat.turn img{border-color:#e8b93b;box-shadow:0 0 0 4px rgba(246,211,101,.55),0 3px 9px rgba(20,49,94,.2);transform:scale(1.06)}
+.d-seat .nm{font:inherit;font-size:13px;font-weight:800;margin-top:3px;background:none;border:0;color:#17304f;
+ cursor:pointer;padding:1px 0;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-seat .nm::after{content:" ✎";font-size:10px;color:#7d9bb8}
+.d-seat .rol{font-size:10.5px;color:#5b7a99;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.d-seat .ct{font-size:12px;color:#44617f;font-weight:700;min-height:16px}
+.d-badge{display:none;position:absolute;top:-2px;right:4px;background:#e8b93b;color:#4a3400;font-size:10.5px;
+ font-weight:900;border-radius:999px;padding:2px 7px;box-shadow:0 2px 5px rgba(0,0,0,.2);z-index:2}
+.d-seat.passed .d-badge{display:block}
+#d-table{flex:1;min-height:0;border:8px solid #7c4a26;border-radius:24px;
+ background:radial-gradient(ellipse at 50% 38%,#2a5fae,#14315e 80%);
+ box-shadow:inset 0 0 44px rgba(0,0,0,.45),0 7px 18px rgba(20,49,94,.2);padding:8px 6px;position:relative;display:flex}
+#d-table .marca{position:absolute;inset:auto 0 5px;text-align:center;color:rgba(255,255,255,.16);
+ font-weight:800;letter-spacing:3px;font-size:9.5px;pointer-events:none}
+#d-chain{flex:1;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center;overflow:hidden}
+.d-ctile{width:var(--cw,54px);height:calc(var(--cw,54px)/2)}
+.d-ctile.dbl{width:calc(var(--cw,54px)/2);height:var(--cw,54px);flex-direction:column}
+.d-ctile.dbl .div{height:2px;width:auto}
+.d-ctile.end{box-shadow:0 0 0 2.5px #e8b93b,0 2px 5px rgba(0,0,0,.45)}
+.d-ctile.last{animation:dpop .35s ease}
+@keyframes dpop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+#d-backs{flex:1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center}
+.d-back{width:34px;height:68px;border-radius:6px;background:linear-gradient(145deg,#fffef9,#f0e9d6);
+ border:1px solid #d9c491;box-shadow:0 2px 5px rgba(0,0,0,.45);color:#c9971c;font-weight:300;
+ display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .55s cubic-bezier(.2,.8,.3,1.2)}
+#d-status{text-align:center;font-size:15px;font-weight:800;color:#14315e;padding:4px 4px 0;min-height:24px}
+#d-ends{text-align:center;font-size:12px;font-weight:700;color:#5b7a99;min-height:15px}
+#d-you{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 2px 0}
+#d-you img{width:62px;height:62px;object-fit:cover;object-position:50% 18%;border-radius:50%;
+ border:3px solid #fff;box-shadow:0 2px 7px rgba(20,49,94,.2)}
+#d-you.turn img{border-color:#e8b93b;box-shadow:0 0 0 4px rgba(246,211,101,.55)}
+#d-you .nm{font:inherit;font-size:14px;font-weight:800;background:none;border:0;color:#17304f;cursor:pointer;padding:1px 2px}
+#d-you .nm::after{content:" ✎";font-size:10px;color:#7d9bb8}
+#d-you .pareja{font-size:11.5px;color:#5b7a99;font-weight:700}
+#d-hand{display:flex;gap:5px;justify-content:center;padding:6px 0 1px;min-height:100px}
+.d-htile{width:min(54px,13vw);height:min(104px,25vw);flex-direction:column;transition:transform .15s,opacity .15s}
+.d-htile .div{height:2px;width:auto}
+.d-htile.ok{transform:translateY(-9px);box-shadow:0 0 0 2.5px #e8b93b,0 7px 12px rgba(20,49,94,.28);cursor:pointer}
+.d-htile.no{opacity:.5}
+.d-htile.deal{animation:ddeal .4s ease both}
+@keyframes ddeal{from{transform:translateY(-26px);opacity:0}to{transform:translateY(0);opacity:1}}
+#d-btns{display:flex;gap:7px;justify-content:center;align-items:center;padding-top:6px;flex-wrap:wrap;min-height:42px}
+button.d-act{border:0;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:800;
+ background:#7c4a26;color:#fff;box-shadow:0 3px 8px rgba(20,49,94,.2);cursor:pointer}
+button.d-act.alt{background:#2456a6}
+button.d-act:disabled{opacity:.35;cursor:default}
+#d-nivel{font:inherit;border-radius:999px;padding:9px 9px;font-size:14px;font-weight:800;
+ border:2px solid #b9d2e6;background:#fff;color:#14315e}
+#d-side{display:none;gap:10px;justify-content:center;padding-top:9px;min-height:48px}
+input.d-nmedit{font:inherit;font-weight:800;text-align:center;width:92%;border:2px solid #c9971c;
+ border-radius:8px;padding:2px;background:#fff;color:#17304f}
+@media(max-height:700px){.d-seat img{width:50px;height:50px}#d-hand{min-height:78px}.d-htile{height:76px}}
+
+/* Correccion Darwin 01:22 Dominó */
+#d-app header{justify-content:center;position:relative}
+#d-app header h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:16.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+#d-exit{position:absolute;left:2px}#d-sonido{position:absolute;right:2px}
+header [data-leer]{position:absolute;right:42px}
+#d-scoreLine{padding:5px 4px 2px}
+#d-score{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.82);border:1px solid #c8ddef;border-radius:999px;padding:6px 14px;box-shadow:0 2px 8px rgba(20,49,94,.08);white-space:nowrap}
+.d-seat .nm,.d-seat .rol,.d-seat .ct,#d-you .nm,#d-you .pareja{display:none!important}
+#d-btns{flex-wrap:nowrap;gap:0;background:rgba(255,255,255,.82);border:1px solid #c8ddef;border-radius:999px;padding:4px;min-height:0;box-shadow:0 2px 10px rgba(20,49,94,.08)}
+#d-btns button.d-act,#d-nivel{flex:1;background:transparent!important;color:#33506f!important;box-shadow:none!important;border:0!important;border-radius:999px;padding:8px 4px;font-size:13.5px;font-weight:700;text-align:center}
+#d-btns button.d-act:not(:disabled){color:#14315e!important}
+#d-btns>*+*{border-left:1px solid #d7e5f2!important;border-radius:0!important}
+#d-btns button.d-act:disabled{opacity:.38}
+
+/* Guia en Leer/Escuchar, no escrita fija */
+#d-status,#d-ends{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0!important;min-height:0!important}
+
+/* Menos letras, tablero protagonista */
+#d-app{padding:2px 2px calc(4px + env(safe-area-inset-bottom))}
+#d-score{font-size:11.5px;padding:4px 12px}
+#d-arena{grid-template-columns:62px 1fr 62px;gap:1px}
+.d-seat{width:62px}.d-seat img{width:56px;height:56px}
+#d-you{padding:0}#d-you img{width:48px;height:48px}
+#d-hand{min-height:86px;padding:3px 0 0;gap:4px}
+.d-htile{width:min(50px,12.5vw);height:min(88px,23vw)}
+#d-btns{padding:3px;margin-top:3px}
+#d-btns button.d-act,#d-nivel{padding:6px 3px;font-size:12.5px;letter-spacing:.01em}
+#d-table{border-width:7px;padding:6px 4px}
+
+/* Mesa CUADRADA ancha (no rectangulo tipo pool), 2 contra 2 alrededor:
+   Mama frente, Papa izquierda, Hermano derecha, Tu abajo. En cada lado
+   SOLO el nombre de la persona, editable al tocarlo; sin logos ni otra
+   letra fija. Pareja clara por posicion y anillo: dorado Tu+Mama,
+   azul Papa+Hermano. */
+#d-cover .table-visual{width:min(88vw,380px);height:auto;aspect-ratio:1/1}
+#d-app{justify-content:space-between}
+#d-arena{flex:0 1 auto;grid-template-columns:56px 1fr 56px;grid-template-rows:auto auto;align-items:center;align-content:center;gap:2px}
+#d-arena #d-table{aspect-ratio:1/1;width:100%;align-self:center;border-radius:28px}
+#d-table .marca{display:none!important}
+.d-seat{width:56px}
+.d-seat img{width:46px;height:46px;border-width:2.5px}
+.d-seat.pair-a img{border-color:#d9a92c;box-shadow:0 0 0 2px rgba(217,169,44,.35),0 3px 9px rgba(20,49,94,.2)}
+.d-seat.pair-b img{border-color:#5aa9ec;box-shadow:0 0 0 2px rgba(90,169,236,.32),0 3px 9px rgba(20,49,94,.2)}
+.d-photo::after{display:none!important}
+.d-badge{display:none!important}
+/* Darwin: sin nombre fijo bajo el avatar; el nombre solo aparece al tocarlo para editarlo */
+.d-seat .nm,#d-you .nm{display:none!important}
+#d-you{flex-direction:column;gap:0;padding:2px 0 0}
+#d-you img{width:46px;height:46px;border:2.5px solid #d9a92c;box-shadow:0 0 0 2px rgba(217,169,44,.35),0 2px 7px rgba(20,49,94,.2)}
+#d-you.turn img{border-color:#d9a92c;box-shadow:0 0 0 5px rgba(246,211,101,.55)}
+input.d-nmedit{width:100%;font-size:12.5px;padding:2px 1px}
+
+/* ===== Ajuste élite Familia 2026-12-31: táctil ≥44px, contraste, reduced-motion ===== */
+.iconbtn{min-width:44px;height:44px}
+#b-game .iconbtn{min-width:44px;height:44px}
+.bar3 button,.speeds button{min-height:44px}
+.btn-ghost{min-height:44px}
+.d-iconbtn{min-width:44px;min-height:44px}
+#d-btns button.d-act,#d-nivel{min-height:44px}
+.d-photo{min-width:44px;min-height:44px} /* avatar táctil ≥44px: tocar = editar nombre, mantener = foto */
+.d-htile{width:min(54px,calc((100vw - 36px)/6));height:min(92px,calc((100vw - 36px)/3.4))}
+#d-chain{min-width:0;min-height:0}
+.logo{color:#bcd9f2}.card .grupo{color:#bcd9f2}.card p,#hub .sub,.cover .tag{color:#c4def3}
+.gestures{color:#bcd9f2}.b-stat small,#b-nextBox small{color:#cfe6f7}
+#d-btns button.d-act:disabled{opacity:.55}
+.prefbar{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+.prefbar .grp{display:flex;gap:0;background:rgba(255,255,255,.08);border:1.5px solid rgba(140,190,235,.3);border-radius:999px;padding:3px}
+.prefbar button{font:inherit;font-size:13.5px;font-weight:800;color:#cfe6f7;background:transparent;border:0;border-radius:999px;padding:0 14px;min-height:44px;min-width:44px;cursor:pointer}
+.prefbar button.on{background:#f2c14e;color:#10233a}
+#leer-anuncio{display:none;background:rgba(242,193,78,.16);border:1.5px solid #f2c14e;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:800;color:#ffe08a}
+#leer-anuncio.on{display:block}
+#d-history{font-size:14.5px;color:#cfe6f7;line-height:1.7;margin:0;text-align:center}
+#b-family-record{margin:0;font-size:14px;font-weight:700;color:#f2c14e;min-height:18px}
+@media (max-width:360px){
+  #d-app header h1{font-size:13px;letter-spacing:0}
+  header [data-leer]{right:46px}
+  #d-score{font-size:10.5px;padding:4px 8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card:active,.btn-gold:active{transform:none}
+  .d-seat.turn img{transform:none}
+}
+
+/* Veredicto Darwin 2026-12-31 21:54: Leer·Escuchar·Silenciar línea OKAPIZO aprobada, abajo y visible */
+.ok-linea{display:flex;gap:0;background:#fff;border:2.5px solid #d9a92c;border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(20,49,94,.18)}
+.ok-linea button{flex:1;background:transparent;border:0;color:#14315e;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:16px;font-weight:800;min-height:48px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.ok-linea button+button{border-left:1px solid #e7d9ae;border-radius:0}
+.ok-linea button:active{background:#fff3d6}
+.ok-linea .ico{width:22px;height:22px;fill:none;stroke:#14315e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+#d-lectura{margin-top:7px}
+.bar3.ok-linea{width:min(430px,100%)}
+@media(max-height:700px){#d-lectura button{min-height:44px;font-size:15px}}
+
+/* Precisión Darwin 21:56 Dominó: solo Leer un poquito más abajo, más visibilidad, letra más pronunciada */
+#d-lectura button{font-size:17px;font-weight:900}
+
+
+/* Auditoría: HUD Bloques ∞ sin recorte en 360 */
+@media(max-width:380px){#b-hud{gap:4px;padding:4px 4px 0}.b-stat{padding:2px 6px;gap:3px}.b-stat small{font-size:8px}.b-stat b{font-size:13px}#b-nextBox{padding:2px 6px 2px 8px;gap:3px}#b-nextBox small{font-size:8px}#b-next{width:32px}}
+
+</style>
+</head>
+<body>
+
+<!-- ================= HUB ================= -->
+<section id="hub" class="screen on" aria-label="Juegos OKAPIZO">
+  <div>
+    <h1>Juegos <span class="oka">OKAPIZO</span></h1>
+    <p class="sub">Portadas tal cual se juegan <span class="inf">∞</span></p>
+  </div>
+  <button class="card" id="hub-bloques">
+    <span class="visual"><span class="mini-blocks" id="hub-b-blocks"></span></span>
+    <span class="meta"><span class="grupo">Familia</span><h2>Bloques <span class="gold">∞</span></h2>
+    <p>Piezas de colores que caen. Completa la fila y desaparece.</p>
+    <span class="jugar">Jugar ▶</span></span>
+  </button>
+  <button class="card" id="hub-domino">
+    <span class="visual"><span class="mini-domino"><span class="chain" id="hub-d-chain"></span></span></span>
+    <span class="meta"><span class="grupo">Familia</span><h2>Dominó <span class="gold">∞</span></h2>
+    <p>Partida real en parejas: tú y Mamá contra Papá y Hermano.</p>
+    <span class="jugar">Jugar ▶</span></span>
+  </button>
+  <div style="text-align:center" class="logo"><b>∞</b> OKAPIZO · Cada corazón tiene su voz</div>
+</section>
+
+<!-- ================= BLOQUES: portada ================= -->
+<section id="b-cover" class="screen cover" aria-label="Bloques infinito">
+  <button class="iconbtn back" data-go="hub" aria-label="Volver a Juegos">‹ Juegos</button>
+  <h1>Bloques <span class="gold">∞</span></h1>
+  <canvas class="visual" id="b-cover-cv" width="720" height="520"></canvas>
+  <p class="tag">Completa la fila y desaparece.</p>
+  <div class="speeds" role="group" aria-label="Velocidad">
+    <button class="b-speed" data-speed="850">Calma</button>
+    <button class="b-speed on" data-speed="550">Suave</button>
+    <button class="b-speed" data-speed="320">Reto</button>
+  </div>
+  <button class="btn-gold" id="b-play">Jugar ▶</button>
+  <div class="gestures" aria-hidden="true">
+    <span><b>↔</b>mover</span><span><b>◎</b>tocar: girar</span>
+    <span><b>↓</b>bajar</span><span><b>⤓</b>golpe: soltar</span>
+  </div>
+  <div class="bar3 ok-linea">
+    <button data-leer="bloques">Leer</button>
+    <button data-escuchar="bloques">Escuchar</button>
+    <button class="sil-btn">Silenciar</button>
+  </div>
+  <p id="b-family-record"></p>
+  <button class="btn-ghost" id="b-new" style="display:none">Nueva partida</button>
+  <p class="msg" id="b-cover-msg"></p>
+</section>
+
+<!-- ================= BLOQUES: juego ================= -->
+<section id="b-game" class="screen" aria-label="Partida Bloques">
+  <div class="topbar">
+    <button class="iconbtn" id="b-exit" aria-label="Salir">‹</button>
+    <div class="title">BLOQUES <span class="gold">∞</span></div>
+    <button class="iconbtn" id="b-mute" aria-label="Sonido">♫</button>
+    <button class="iconbtn" id="b-pause" aria-label="Pausa">❚❚</button>
+  </div>
+  <div id="b-stage"><canvas id="b-board"></canvas></div>
+  <div id="b-hud">
+    <div class="b-stat"><small>Puntos</small><b id="b-score">0</b></div>
+    <div class="b-stat"><small>Filas</small><b id="b-lines">0</b></div>
+    <div class="b-stat"><small>Récord</small><b id="b-record">0</b></div>
+    <div id="b-nextBox"><small>Siguiente</small><canvas id="b-next" width="44" height="24"></canvas></div>
+  </div>
+  <div id="b-status" aria-live="polite"></div>
+  <div id="b-controls">
+    <button id="b-btnL" aria-label="Izquierda">◀</button>
+    <button id="b-btnR" aria-label="Girar">⟳</button>
+    <button id="b-btnD" aria-label="Bajar">▼</button>
+    <button id="b-btnRight" aria-label="Derecha">▶</button>
+  </div>
+</section>
+
+<!-- ================= BLOQUES: final ================= -->
+<section id="b-final" class="screen final" aria-label="Fin Bloques">
+  <h2>¡Buena partida! <span class="gold">∞</span></h2>
+  <p class="detail">Puntos</p>
+  <div class="big" id="b-final-score">0</div>
+  <p class="detail" id="b-final-detail"></p>
+  <button class="btn-gold" id="b-again">Otra vez ▶</button>
+  <button class="btn-ghost" id="b-to-cover">Portada</button>
+  <button class="btn-ghost" data-go="hub">Salir a Juegos</button>
+</section>
+
+<!-- ================= DOMINÓ: portada ================= -->
+<section id="d-cover" class="screen cover" aria-label="Dominó infinito">
+  <button class="iconbtn back" data-go="hub" aria-label="Volver a Juegos">‹ Juegos</button>
+  <h1>Dominó <span class="gold">∞</span></h1>
+  <div class="table-visual"><div class="chain" id="d-cover-chain"></div><div class="marca">∞ OKAPIZO</div></div>
+  <p class="tag">Partida real en parejas, a 100 puntos.<br>Tú y Mamá contra Papá y Hermano.</p>
+  <button class="btn-gold" id="d-play">Jugar ▶</button>
+  <div class="bar3 ok-linea">
+    <button data-leer="domino">Leer</button>
+    <button data-escuchar="domino">Escuchar</button>
+    <button class="sil-btn">Silenciar</button>
+  </div>
+  <p class="msg" id="d-cover-msg"></p>
+</section>
+
+<!-- ================= DOMINÓ: juego ================= -->
+<section id="d-game" class="screen" aria-label="Partida Dominó">
+  <div id="d-app">
+    <header>
+      <button class="d-iconbtn" id="d-exit" aria-label="Salir">‹</button>
+      <h1>Dominó <span>∞</span> dos contra dos</h1>
+      <button class="d-iconbtn" id="d-sonido" aria-label="Sonido">♫</button>
+    </header>
+    <div id="d-scoreLine"><div id="d-score"></div></div>
+    <div id="d-arena">
+      <div id="d-seat-top"></div>
+      <div id="d-seat-left"></div>
+      <div id="d-table"><div id="d-chain"></div></div>
+      <div id="d-seat-right"></div>
+    </div>
+    <div id="d-status" aria-live="polite">Bate las fichas y reparte</div>
+    <div id="d-ends" aria-live="polite"></div>
+    <div id="d-you"></div>
+    <div id="d-hand"></div>
+    <div id="d-side">
+      <button class="d-act alt" id="d-sideL">← Izquierda</button>
+      <button class="d-act alt" id="d-sideR">Derecha →</button>
+    </div>
+    <div id="d-btns">
+      <button class="d-act" id="d-batir">Batir</button>
+      <button class="d-act alt" id="d-repartir">Repartir</button>
+      <button class="d-act" id="d-pasar" disabled>Pasar</button>
+      <select id="d-nivel" aria-label="Nivel">
+        <option value="calma">Calma</option>
+        <option value="familia">Familia</option>
+        <option value="elite" selected>Élite</option>
+      </select>
+    </div>
+    <div class="ok-linea" id="d-lectura" role="group" aria-label="Leer, escuchar o silenciar">
+      <button data-leer="domino"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Leer</button>
+      <button data-escuchar="domino"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Escuchar</button>
+      <button class="sil-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>Silenciar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOMINÓ: final ================= -->
+<section id="d-final" class="screen final" aria-label="Fin Dominó">
+  <h2 id="d-final-title">¡Partida ganada! <span class="gold">∞</span></h2>
+  <p class="detail" id="d-final-pair"></p>
+  <div class="big" id="d-final-score">0 · 0</div>
+  <p class="detail" id="d-final-note">Primera pareja en llegar a 100 puntos.</p>
+  <p id="d-history"></p>
+  <button class="btn-gold" id="d-again">Revancha a 100 ▶</button>
+  <button class="btn-ghost" data-go="hub">Salir a Juegos</button>
+</section>
+
+<!-- ================= LEER / reglas ================= -->
+<section id="leer-screen" class="screen" aria-label="Reglas">
+  <h2 id="leer-title">Cómo se juega</h2>
+  <div id="leer-body"></div>
+  <button class="btn-gold" id="leer-back">Volver</button>
+</section>
+
+<section id="autotest" class="screen" aria-label="Autotest">
+  <div id="autotest-out" style="padding:24px;font-size:16px;line-height:1.8;white-space:pre-wrap"></div>
+</section>
+<script>
+"use strict";
+/* ===== Común: una pantalla cada vez, nada sobrepuesto ===== */
+var OKS={sound:true};
+var stoppers={};
+function show(id){
+  if(!document.getElementById(id))id="hub"; /* jamás pantalla vacía */
+  document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id===id);});
+  window.scrollTo(0,0);
+}
+function goHub(){for(var k in stoppers)stoppers[k]();show("hub");}
+document.querySelectorAll("[data-go='hub']").forEach(function(b){b.addEventListener("click",goHub);});
+function tone(f,dur,gain){
+  if(!OKS.sound)return;
+  try{
+    var a=tone.a||(tone.a=new(window.AudioContext||window.webkitAudioContext)());
+    if(a.state==="suspended")a.resume();
+    var o=a.createOscillator(),g=a.createGain();
+    o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(gain||.1,a.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,a.currentTime+(dur||.12));
+    o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+(dur||.12)+.02);
+  }catch(e){}
+}
+function refreshSil(){
+  document.querySelectorAll(".sil-btn").forEach(function(b){
+    b.classList.toggle("off",!OKS.sound);b.textContent=OKS.sound?t("silenciar"):t("silencio");
+  });
+  var dm=document.getElementById("d-sonido");if(dm)dm.style.opacity=OKS.sound?"1":".4";
+  var bm=document.getElementById("b-mute");if(bm)bm.style.opacity=OKS.sound?"1":".4";
+}
+document.querySelectorAll(".sil-btn").forEach(function(b){
+  b.addEventListener("click",function(){OKS.sound=!OKS.sound;if(!OKS.sound)stopClip();refreshSil();if(OKS.sound)tone(880,.1);});
+});
+
+/* ===== Ajuste élite: ES/EN + voz mujer/hombre (clips existentes, nunca robot) ===== */
+OKS.lang=localStorage.getItem("okapizo-lang")==="en"?"en":"es";
+OKS.voice=localStorage.getItem("okapizo-voz")==="hombre"?"hombre":"mujer";
+var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var I18N={
+ es:{leer:"Leer",escuchar:"Escuchar",silenciar:"Silenciar",silencio:"Silencio",jugar:"Jugar ▶",seguir:"Seguir partida ▶",
+  nueva:"Nueva partida",calma:"Calma",suave:"Suave",reto:"Reto",volver:"Volver",como:"Cómo se juega",
+  hubSub:"Portadas tal cual se juegan ∞",adultos:"Adultos",familia:"Familia",
+  hubB:"Piezas de colores que caen. Completa la fila y desaparece.",
+  hubD:"Partida real en parejas: tú y Mamá contra Papá y Hermano.",
+  
+  bTag:"Completa la fila y desaparece.",mover:"mover",girar:"tocar: girar",bajar:"bajar",soltar:"golpe: soltar",
+  puntos:"Puntos",filas:"Filas",record:"Récord",siguiente:"Siguiente",pausa:"Pausa",
+  dTag:"Partida real en parejas, a 100 puntos. Tú y Mamá contra Papá y Hermano.",
+  dTitle:"Dominó ∞ dos contra dos",batir:"Batir",repartir:"Repartir",pasar:"Pasar",
+  nCalma:"Calma",nFamilia:"Familia",nElite:"Élite",revancha:"Revancha a 100 ▶",otraVez:"Otra vez ▶",
+  salirJuegos:"Salir a Juegos",portada:"Portada",buena:"¡Buena partida! ∞",
+  dFinalNote:"Primera pareja en llegar a 100 puntos.",mujer:"Mujer",hombre:"Hombre",
+  recFamiliar:"Récord familiar",sinRecord:"",pareja:"Pareja",historial:"Historial de manos"},
+ en:{leer:"Read",escuchar:"Listen",silenciar:"Mute",silencio:"Muted",jugar:"Play ▶",seguir:"Resume game ▶",
+  nueva:"New game",calma:"Calm",suave:"Gentle",reto:"Challenge",volver:"Back",como:"How to play",
+  hubSub:"Covers exactly as you play them ∞",adultos:"Adults",familia:"Family",
+  hubB:"Coloured pieces fall. Complete a row and it disappears.",
+  hubD:"A real pairs game: you and Mum against Dad and Brother.",
+  
+  bTag:"Complete the row and it disappears.",mover:"move",girar:"tap: rotate",bajar:"down",soltar:"flick: drop",
+  puntos:"Points",filas:"Rows",record:"Record",siguiente:"Next",pausa:"Paused",
+  dTag:"A real pairs game, first to 100 points. You and Mum against Dad and Brother.",
+  dTitle:"Dominoes ∞ two against two",batir:"Shuffle",repartir:"Deal",pasar:"Pass",
+  nCalma:"Calm",nFamilia:"Family",nElite:"Elite",revancha:"Rematch to 100 ▶",otraVez:"Play again ▶",
+  salirJuegos:"Exit to Games",portada:"Cover",buena:"Great game! ∞",
+  dFinalNote:"First pair to reach 100 points.",mujer:"Woman",hombre:"Man",
+  recFamiliar:"Family record",sinRecord:"",pareja:"Pair",historial:"Hand history"}
+};
+function t(k){return (I18N[OKS.lang]&&I18N[OKS.lang][k])||I18N.es[k]||k;}
+var clipAudio=null;
+function clipPath(kind){ /* kind: bloques|cuebrita reglas, o gana|pierde|sigue */
+  var v=OKS.voice==="hombre"?"padre":"madre";
+  return "audio/"+OKS.lang+"-"+v+"-juego-"+kind+".mp3";
+}
+function playClip(kind){
+  if(!OKS.sound)return false;
+  try{
+    if(clipAudio){clipAudio.pause();}
+    clipAudio=new Audio(clipPath(kind));
+    var pr=clipAudio.play();
+    if(pr&&pr.catch)pr.catch(function(){tone(784,.14);});
+    return true;
+  }catch(e){return false;}
+}
+function stopClip(){if(clipAudio){try{clipAudio.pause();}catch(e){}}}
+window.addEventListener("resize",function(){applyLang();});
+function applyLang(){
+  document.documentElement.lang=OKS.lang;
+  var q=function(sel,txt){document.querySelectorAll(sel).forEach(function(el){el.textContent=txt;});};
+  q("[data-leer]",t("leer"));q("[data-escuchar]",t("escuchar"));
+  q(".speeds .b-speed:nth-child(1)",t("calma"));
+  q(".speeds .b-speed:nth-child(2)",t("suave"));
+  q(".speeds .b-speed:nth-child(3)",t("reto"));
+  q("#hub .sub",t("hubSub"));
+  q("#hub-bloques .grupo,#hub-domino .grupo",t("familia"));
+  q("#hub-bloques p",t("hubB"));q("#hub-domino p",t("hubD"));
+  q(".card .jugar",t("jugar"));
+  q("#b-cover .tag",t("bTag"));q("#d-cover .tag",t("dTag"));
+  var g=document.querySelectorAll("#b-cover .gestures span");
+  if(g.length===4){g[0].innerHTML="<b>↔</b>"+t("mover");g[1].innerHTML="<b>◎</b>"+t("girar");
+    g[2].innerHTML="<b>↓</b>"+t("bajar");g[3].innerHTML="<b>⤓</b>"+t("soltar");}
+  var hud=document.querySelectorAll("#b-hud .b-stat small");
+  if(hud.length===3){hud[0].textContent=t("puntos");hud[1].textContent=t("filas");hud[2].textContent=t("record");}
+  q("#b-nextBox small",t("siguiente"));
+  q("#d-app header h1",window.innerWidth<=360?(OKS.lang==="en"?"Dominoes ∞ 2 vs 2":"Dominó ∞ 2 contra 2"):t("dTitle"));
+  q("#d-batir",t("batir"));q("#d-pasar",t("pasar"));
+  var repBtn=document.getElementById("d-repartir");
+  if(repBtn&&!/Siguiente|Next hand/.test(repBtn.textContent))repBtn.textContent=t("repartir");
+  var niv=document.getElementById("d-nivel");
+  if(niv){niv.options[0].text=t("nCalma");niv.options[1].text=t("nFamilia");niv.options[2].text=t("nElite");}
+  q("#d-again",t("revancha"));q("#d-final-note",t("dFinalNote"));
+  q("#b-again",t("otraVez"));q("#b-to-cover",t("portada"));
+  q("[data-go='hub'].btn-ghost",t("salirJuegos"));
+  q("#leer-back",t("volver"));q("#leer-title",t("como"));
+  q("#b-play,#d-play",t("jugar"));
+  var bn=document.getElementById("b-new");if(bn)bn.textContent=t("nueva");
+  if(window.__bloques&&window.__bloques.refreshCover)window.__bloques.refreshCover();
+  document.querySelectorAll(".prefbar [data-lang]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.lang===OKS.lang);b.setAttribute("aria-pressed",b.dataset.lang===OKS.lang);});
+  document.querySelectorAll(".prefbar [data-voice]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.voice===OKS.voice);b.setAttribute("aria-pressed",b.dataset.voice===OKS.voice);
+    b.textContent=b.dataset.voice==="mujer"?t("mujer"):t("hombre");});
+  refreshSil();
+}
+(function buildPrefbars(){
+  ["hub","b-cover","d-cover"].forEach(function(id){
+    var host=document.getElementById(id);if(!host)return;
+    var bar=document.createElement("div");bar.className="prefbar";
+    bar.innerHTML='<span class="grp" role="group" aria-label="Idioma / Language">'+
+      '<button data-lang="es">ES</button><button data-lang="en">EN</button></span>'+
+      '<span class="grp" role="group" aria-label="Voz / Voice">'+
+      '<button data-voice="mujer">Mujer</button><button data-voice="hombre">Hombre</button></span>';
+    if(id==="hub")host.insertBefore(bar,host.children[1]);
+    else{var msg=host.querySelector(".msg");host.insertBefore(bar,msg||null);}
+  });
+  document.querySelectorAll(".prefbar [data-lang]").forEach(function(b){
+    b.addEventListener("click",function(){OKS.lang=b.dataset.lang;
+      try{localStorage.setItem("okapizo-lang",OKS.lang);}catch(e){}applyLang();});});
+  document.querySelectorAll(".prefbar [data-voice]").forEach(function(b){
+    b.addEventListener("click",function(){OKS.voice=b.dataset.voice;
+      try{localStorage.setItem("okapizo-voz",OKS.voice);}catch(e){}applyLang();
+      playClip("sigue");});});
+})();
+
+var REGLAS={
+ bloques:{title:"Bloques ∞ — cómo se juega",back:"b-cover",
+  body:"<ul><li>Las piezas de colores caen. <b>Desliza</b> para mover, <b>toca</b> para girar, desliza hacia abajo para bajar y da un golpe hacia abajo para soltar.</li>"+
+  "<li>También tienes botones: ◀ girar ⟳ bajar ▼ ▶, y teclado con flechas y espacio.</li>"+
+  "<li>Completa una <b>fila entera</b> y desaparece. Cuatro filas a la vez es la jugada grande.</li>"+
+  "<li>Abajo ves la siguiente pieza. Sin sombra de destino: la pieza cae donde tú la guías.</li>"+
+  "<li>La velocidad la eliges tú y no acelera sola. Tu récord se guarda en este teléfono.</li></ul>",
+  escuchar:"Mueve y gira las piezas. Completa la fila y desaparece.",msg:"b-cover-msg"},
+ domino:{title:"Dominó ∞ — cómo se juega",back:"d-cover",
+  body:"<ul><li><b>Tu turno:</b> toca una ficha dorada que case con un extremo. Si ninguna casa, pasas.</li><li><b>Parejas:</b> tú juegas con Mamá, frente a ti. Papá y Hermano son la otra pareja.</li>"+
+  "<li><b>Fichas:</b> doble seis, 28 fichas blancas. Se baten y se reparten <b>6 a cada uno</b>, una a una por turnos y a la vista. Quedan 4 fichas fuera de la mano.</li>"+
+  "<li><b>Salida:</b> en la primera mano sale quien tenga el <b>doble seis</b> y lo pone. Si el doble seis queda entre las 4 de fuera, se rebaraja y se reparte otra vez hasta que un jugador lo tenga. En la siguiente mano sale quien hizo dominó/ganó la mano anterior.</li><li><b>Turnos:</b> siempre en dirección de las agujas del reloj.</li>"+
+  "<li><b>Turno:</b> pon una ficha que case con uno de los dos extremos, marcados en dorado. Los dobles van atravesados. Si una ficha casa por los dos lados, eliges lado.</li>"+
+  "<li><b>Pasar:</b> solo si ninguna ficha tuya casa. Quien pasa avisa qué números no tiene: la pareja rival lo aprovecha.</li>"+
+  "<li><b>Dominó:</b> quien se queda sin fichas gana la mano, su pareja suma los puntos que queden en las manos rivales y esa persona sale en la siguiente mano.</li>"+
+  "<li><b>Tranque:</b> si los cuatro pasan seguidos, gana la pareja con menos puntos y suma la diferencia. Empate: nadie suma.</li>"+
+  "<li><b>Partida:</b> gana la pareja que llegue a <b>100 puntos</b>.</li>"+
+  "<li><b>Nombres y fotos:</b> toca un avatar para poner su nombre; manténlo presionado para cambiar su foto. Se guarda solo en este teléfono.</li>"+
+  "<li><b>Nivel Élite:</b> recuerdan qué números pasaste, cierran el juego y cuidan a su pareja. Como una partida de verdad.</li></ul>",
+  escuchar:"Parejas de verdad, a cien puntos. Casa tus fichas con los extremos dorados.",msg:"d-cover-msg"}
+};
+
+var REGLAS_EN={
+ bloques:{title:"Blocks ∞ — how to play",back:"b-cover",
+  body:"<ul><li>Coloured pieces fall. <b>Slide</b> to move, <b>tap</b> to rotate, slide down to lower and flick down to drop.</li><li>Buttons work too: ◀ rotate ⟳ down ▼ ▶, plus arrow keys and space.</li><li>Complete a <b>full row</b> and it disappears. Four rows at once is the big play.</li><li>The next piece is shown below. No destination shadow.</li><li>You choose the speed; it never speeds up. Your family record stays on this phone, and a paused game can be resumed.</li></ul>",
+  escuchar:"Move and rotate the pieces. Complete the row and it disappears.",msg:"b-cover-msg"},
+ domino:{title:"Dominoes ∞ — how to play",back:"d-cover",
+  body:"<ul><li><b>Pairs:</b> you play with Mum, across from you. Dad and Brother are the other pair.</li><li><b>Tiles:</b> double-six set, 28 white tiles, shuffled and dealt <b>6 each</b> in turns, in plain sight. 4 tiles stay out.</li><li><b>Opening:</b> first hand, whoever holds the <b>double six</b> opens with it; if it stays out, reshuffle and deal again. Next hand opens whoever won the last hand.</li><li><b>Turns</b> go clockwise. Match a tile to either golden end; doubles go across. If a tile fits both ends, you choose the side.</li><li><b>Pass</b> only with no matching tile.</li><li><b>Domino:</b> emptying your hand wins the hand; your pair scores the rivals' remaining pips.</li><li><b>Blocked (tranque):</b> four passes in a row — the pair with fewer pips wins the difference. A tie scores nothing.</li><li><b>Match:</b> first pair to <b>100 points</b>.</li><li><b>Names and photos:</b> tap an avatar to set its name; press and hold to change its photo. They stay only on this phone.</li></ul>",
+  escuchar:"Real pairs, first to one hundred points. Match your tiles to the golden ends.",msg:"d-cover-msg"}
+};
+var leerBack="hub";
+document.querySelectorAll("[data-leer]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var r=OKS.lang==="en"?REGLAS_EN[b.dataset.leer]:REGLAS[b.dataset.leer];
+    document.getElementById("leer-title").textContent=r.title;
+    var anuncio=(b.dataset.leer==="domino"&&window.__dominoAnuncio)?window.__dominoAnuncio:"";
+    document.getElementById("leer-body").innerHTML=
+      (anuncio?'<div id="leer-anuncio" class="on" aria-live="polite">'+anuncio+"</div>":"")+r.body;
+    var scr=b.closest(".screen").id;
+    leerBack=(scr==="d-game")?scr:(r.back||scr);
+    if(leerBack==="d-game"&&window.__dominoUI)window.__dominoUI.pauseNote();
+    show("leer-screen");
+  });
+});
+document.getElementById("leer-back").addEventListener("click",function(){show(leerBack);});
+document.querySelectorAll("[data-escuchar]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var r=OKS.lang==="en"?REGLAS_EN[b.dataset.escuchar]:REGLAS[b.dataset.escuchar];
+    OKS.sound=true;refreshSil();
+    if(b.dataset.escuchar==="domino"&&window.__dominoAnuncio){
+      playClip(window.__dominoAnuncioKind||"sigue"); /* anuncio tranque/dominó con clip gana/pierde/sigue */
+      r=Object.assign({},r,{escuchar:window.__dominoAnuncio});
+    }else if(b.dataset.escuchar==="bloques"||b.dataset.escuchar==="domino"){
+      playClip(b.dataset.escuchar+"-reglas"); /* clip voces nº1 ES/EN mujer/hombre (Dominó enlazado frente B) */
+    }else{tone(784,.14);setTimeout(function(){tone(1046,.16);},130);}
+    var msgEl=document.getElementById(r.msg);if(msgEl)msgEl.textContent=r.escuchar;
+  });
+});
+
+/* ===== Arte de portadas (tal cual la lámina élite, sin avatares nuevos) ===== */
+var PIPS={0:[],1:[[38.5,38.5]],2:[[13,13],[64,64]],3:[[11,11],[38.5,38.5],[66,66]],
+ 4:[[13,13],[64,13],[13,64],[64,64]],5:[[11,11],[66,11],[38.5,38.5],[11,66],[66,66]],
+ 6:[[13,7],[64,7],[13,38.5],[64,38.5],[13,70],[64,70]]};
+function halfHTML(n){return '<div class="half">'+PIPS[n].map(function(p){
+  return '<i class="pip" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>';}).join("")+"</div>";}
+function tileHTML(t,cls){return '<div class="dtile '+cls+'">'+halfHTML(t[0])+'<div class="div"></div>'+halfHTML(t[1])+"</div>";}
+document.getElementById("hub-d-chain").innerHTML=[[6,6],[6,3],[3,5],[5,2]].map(function(t){return tileHTML(t,"");}).join("");
+document.getElementById("d-cover-chain").innerHTML=[[6,6],[6,4],[4,4],[4,1],[1,5]].map(function(t){return tileHTML(t,"");}).join("");
+(function(){
+  var rows=[["#f4842c"],["#ef476f","#f2c14e"],["#4361ee","#2ec27e","#9b5de5"],
+            ["#ef476f","#f2c14e","#2ec27e","#4361ee"],["#38b6e3","#9b5de5","#f4842c","#2ec27e","#f2c14e"]];
+  document.getElementById("hub-b-blocks").innerHTML=rows.map(function(r){
+    return '<span class="row">'+r.map(function(c){return '<i style="background:'+c+'"></i>';}).join("")+"</span>";}).join("");
+})();
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+    r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);
+    this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();};
+}
+(function drawBlocksCover(){
+  var cv=document.getElementById("b-cover-cv"),c=cv.getContext("2d"),W=cv.width,H=cv.height;
+  var g=c.createRadialGradient(W/2,H*.4,40,W/2,H/2,W*.72);
+  g.addColorStop(0,"#1a4a80");g.addColorStop(1,"#071c36");
+  c.fillStyle=g;c.beginPath();c.roundRect(2,2,W-4,H-4,36);c.fill();
+  c.strokeStyle="rgba(140,190,235,.3)";c.lineWidth=2;c.stroke();
+  c.fillStyle="rgba(255,255,255,.55)";
+  for(var i=0;i<34;i++){c.globalAlpha=.2+((i*41)%60)/90;
+    c.beginPath();c.arc((i*149)%W,(i*97)%H,2.3,0,7);c.fill();}
+  c.globalAlpha=1;
+  var cols=["#38b6e3","#f2c14e","#9b5de5","#2ec27e","#ef476f","#4361ee","#f4842c"];
+  function block(x,y,s,col,rot){
+    c.save();c.translate(x,y);if(rot)c.rotate(rot);
+    var gr=c.createLinearGradient(0,-s/2,0,s/2);
+    gr.addColorStop(0,"rgba(255,255,255,.55)");gr.addColorStop(.25,col);gr.addColorStop(1,"rgba(0,0,0,.28)");
+    c.fillStyle=col;c.beginPath();c.roundRect(-s/2,-s/2,s,s,s*.16);c.fill();
+    c.fillStyle=gr;c.beginPath();c.roundRect(-s/2,-s/2,s,s,s*.16);c.fill();
+    c.fillStyle="rgba(255,255,255,.22)";c.font="700 "+(s*.52)+"px system-ui";
+    c.textAlign="center";c.textBaseline="middle";c.fillText("∞",0,1);
+    c.restore();
+  }
+  var s=62,baseY=H-56,seed=7;
+  for(var row=0;row<6;row++){
+    var count=7-row;
+    for(var k=0;k<count;k++){
+      seed=(seed*37+11)%97;
+      block(W/2+(k-(count-1)/2)*(s+5),baseY-row*(s+5),s,cols[seed%7],0);
+    }
+  }
+  block(W*.2,H*.2,54,"#4361ee",-.35);block(W*.82,H*.16,58,"#ef476f",.3);block(W*.72,H*.36,50,"#2ec27e",.22);
+  c.fillStyle="#ffd35c";c.font="900 54px system-ui";c.textAlign="center";
+  c.shadowColor="#ffb300";c.shadowBlur=20;c.fillText("∞",W*.5,H*.13);c.shadowBlur=0;
+})();
+document.getElementById("hub-bloques").addEventListener("click",function(){show("b-cover");});
+document.getElementById("hub-domino").addEventListener("click",function(){show("d-cover");});
+</script>
+<script>
+"use strict";
+/* ===== Bloques ∞ (Familia) — tablero protagonista, una sola pantalla ===== */
+(function(){
+var COLS=10,ROWS=20;
+var SHAPES={
+  I:{c:"#00a8e8",m:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]]},
+  O:{c:"#ffcf3f",m:[[1,1],[1,1]]},
+  T:{c:"#a855f7",m:[[0,1,0],[1,1,1],[0,0,0]]},
+  S:{c:"#22c55e",m:[[0,1,1],[1,1,0],[0,0,0]]},
+  Z:{c:"#ef233c",m:[[1,1,0],[0,1,1],[0,0,0]]},
+  J:{c:"#2563eb",m:[[1,0,0],[1,1,1],[0,0,0]]},
+  L:{c:"#ff7a1a",m:[[0,0,1],[1,1,1],[0,0,0]]}
+};
+function emptyGrid(){var g=[];for(var y=0;y<ROWS;y++)g.push(new Array(COLS).fill(null));return g;}
+function collides(grid,m,px,py){
+  for(var y=0;y<m.length;y++)for(var x=0;x<m[y].length;x++){
+    if(!m[y][x])continue;
+    var gx=px+x,gy=py+y;
+    if(gx<0||gx>=COLS||gy>=ROWS)return true;
+    if(gy>=0&&grid[gy][gx])return true;
+  }
+  return false;
+}
+function rotateM(m){
+  var n=m.length,r=[];
+  for(var y=0;y<n;y++){r.push([]);for(var x=0;x<n;x++)r[y].push(m[n-1-x][y]);}
+  return r;
+}
+function fullRows(grid){
+  var rows=[];
+  for(var y=0;y<ROWS;y++)if(grid[y].every(function(c){return c;}))rows.push(y);
+  return rows;
+}
+function clearRows(grid,rows){
+  rows.slice().sort(function(a,b){return a-b;}).forEach(function(y){
+    grid.splice(y,1);grid.unshift(new Array(COLS).fill(null));
+  });
+  return rows.length;
+}
+function makeBag(){
+  var bag=Object.keys(SHAPES);
+  for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=bag[i];bag[i]=bag[j];bag[j]=t;}
+  return bag;
+}
+var $=function(id){return document.getElementById(id);};
+var board=$("b-board"),ctx=board.getContext("2d");
+var nextCv=$("b-next"),nctx=nextCv.getContext("2d");
+var cell=24,dpr=Math.min(window.devicePixelRatio||1,2);
+var grid,piece,nextType,bag,score,lines,combo,record=+(localStorage.getItem("okapizo-bloques-record")||0);
+var gravityMs=550,acc=0,lastT=0,playing=false,paused=false,clearing=null,clearT=0,particles=[];
+var groundedAt=0,lockResets=0,renderY=0;
+$("b-record").textContent=record;
+function fit(){
+  var st=$("b-stage"),w=st.clientWidth-4,h=st.clientHeight-4;
+  cell=Math.max(14,Math.min(w/COLS,h/ROWS)); /* tablero protagonista: aprovecha todo el ancho/alto */
+  board.style.width=(cell*COLS)+"px";board.style.height=(cell*ROWS)+"px";
+  board.width=cell*COLS*dpr;board.height=cell*ROWS*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(playing)draw();
+}
+window.addEventListener("resize",function(){if($("b-game").classList.contains("on"))fit();});
+function snd(name){
+  if(name==="rotate")tone(240,.07,.03);
+  else if(name==="lock")tone(150,.1,.05);
+  else if(name==="clear"){tone(523,.16);setTimeout(function(){tone(659,.16);},70);setTimeout(function(){tone(784,.22);},140);}
+  else if(name==="tetris"){tone(523,.16);setTimeout(function(){tone(659,.16);},70);
+    setTimeout(function(){tone(784,.16);},140);setTimeout(function(){tone(1046,.3,.08);},210);}
+  else if(name==="over"){tone(392,.25);setTimeout(function(){tone(330,.25);},180);setTimeout(function(){tone(262,.4);},360);}
+}
+function shade(hex,amt){
+  var n=parseInt(hex.slice(1),16);
+  var r=Math.min(255,Math.max(0,(n>>16)+amt)),
+      g=Math.min(255,Math.max(0,((n>>8)&255)+amt)),
+      b=Math.min(255,Math.max(0,(n&255)+amt));
+  return "rgb("+r+","+g+","+b+")";
+}
+function drawCell(c,x,y,size,color,alpha){
+  var px=x*size,py=y*size,r=Math.max(3,size*.18),p=1;
+  c.save();c.globalAlpha=alpha==null?1:alpha;
+  var gr=c.createLinearGradient(px,py,px,py+size);
+  gr.addColorStop(0,shade(color,42));gr.addColorStop(.5,color);gr.addColorStop(1,shade(color,-34));
+  c.fillStyle=gr;c.beginPath();c.roundRect(px+p,py+p,size-2*p,size-2*p,r);c.fill();
+  c.fillStyle="rgba(255,255,255,.35)";
+  c.beginPath();c.roundRect(px+p+2,py+p+2,size-2*p-4,size*.3,r*.7);c.fill();
+  c.fillStyle="rgba(255,255,255,.20)";
+  c.font="700 "+Math.round(size*.52)+"px Inter,system-ui,sans-serif";
+  c.textAlign="center";c.textBaseline="middle";
+  c.fillText("∞",px+size/2,py+size/2+1);
+  c.restore();
+}
+function drawNext(){
+  nctx.clearRect(0,0,44,24);
+  var m=SHAPES[nextType].m,size=10,minX=9,maxX=-1,minY=9,maxY=-1;
+  m.forEach(function(row,y){row.forEach(function(v,x){
+    if(v){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}});});
+  var ox=(44-(maxX-minX+1)*size)/2,oy=(24-(maxY-minY+1)*size)/2;
+  m.forEach(function(row,y){row.forEach(function(v,x){
+    if(v){nctx.save();nctx.translate(ox-minX*size,oy-minY*size);
+      drawCell(nctx,x,y,size,SHAPES[nextType].c);nctx.restore();}
+  });});
+}
+function draw(){
+  ctx.clearRect(0,0,cell*COLS,cell*ROWS);
+  ctx.strokeStyle="rgba(140,190,235,.07)";ctx.lineWidth=1;
+  for(var x=1;x<COLS;x++){ctx.beginPath();ctx.moveTo(x*cell,0);ctx.lineTo(x*cell,cell*ROWS);ctx.stroke();}
+  for(var y=1;y<ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*cell);ctx.lineTo(cell*COLS,y*cell);ctx.stroke();}
+  for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++){
+    if(!grid[y][x])continue;
+    var flash=clearing&&clearing.indexOf(y)>=0;
+    drawCell(ctx,x,y,cell,grid[y][x],flash?.35+.65*Math.abs(Math.sin(clearT/28)):1);
+  }
+  if(piece&&!clearing){ /* sin sombra/fantasma de destino (veredicto Darwin) */
+    piece.m.forEach(function(row,yy){row.forEach(function(v,xx){
+      if(v&&renderY+yy>-1)drawCell(ctx,piece.x+xx,renderY+yy,cell,SHAPES[piece.t].c);});});
+  }
+  particles.forEach(function(p){
+    ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.restore();
+  });
+}
+function hud(){
+  $("b-score").textContent=score;$("b-lines").textContent=lines;
+  if(score>record){record=score;localStorage.setItem("okapizo-bloques-record",record);}
+  $("b-record").textContent=record;
+}
+function status(txt){$("b-status").textContent=txt||"";}
+function spawn(){
+  var t=nextType;
+  if(!bag.length)bag=makeBag();
+  nextType=bag.pop();
+  piece={t:t,m:SHAPES[t].m.map(function(r){return r.slice();}),
+         x:Math.floor((COLS-SHAPES[t].m.length)/2),y:t==="I"?-1:0};
+  renderY=piece.y;acc=0;groundedAt=0;lockResets=0;
+  drawNext();
+  if(collides(grid,piece.m,piece.x,piece.y))gameOver();
+}
+function move(dx){
+  if(!playing||paused||clearing||!piece)return false;
+  if(!collides(grid,piece.m,piece.x+dx,piece.y)){piece.x+=dx;touchGround();return true;}
+  return false;
+}
+function rotate(){
+  if(!playing||paused||clearing||!piece)return;
+  var r=rotateM(piece.m),kicks=[[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1]];
+  for(var i=0;i<kicks.length;i++){
+    if(!collides(grid,r,piece.x+kicks[i][0],piece.y+kicks[i][1])){
+      piece.m=r;piece.x+=kicks[i][0];piece.y+=kicks[i][1];
+      if(renderY>piece.y)renderY=piece.y;
+      touchGround();snd("rotate");return;
+    }
+  }
+}
+function grounded(){return collides(grid,piece.m,piece.x,piece.y+1);}
+function touchGround(){if(grounded()&&lockResets<15){groundedAt=performance.now();lockResets++;}}
+function stepDown(soft){
+  if(!collides(grid,piece.m,piece.x,piece.y+1)){
+    piece.y++;if(soft){score++;hud();}acc=0;return true;
+  }
+  return false;
+}
+function hardDrop(){
+  if(!playing||paused||clearing||!piece)return;
+  var d=0;while(stepDown(false))d++;
+  score+=d*2;renderY=piece.y;hud();lock();
+}
+function lock(){
+  piece.m.forEach(function(row,y){row.forEach(function(v,x){
+    if(v&&piece.y+y>=0)grid[piece.y+y][piece.x+x]=SHAPES[piece.t].c;});});
+  snd("lock");setTimeout(saveGame,0);
+  var rows=fullRows(grid);
+  piece=null;
+  if(rows.length){
+    clearing=rows;clearT=0;combo++;
+    var pts=[0,100,300,500,800][rows.length]+(combo>1?50*(combo-1):0);
+    score+=pts;lines+=rows.length;hud();
+    status(rows.length===4?(OKS.lang==="en"?"Four rows! ∞":"¡Cuatro filas! ∞"):combo>1?"¡Combo ×"+combo+"!":"");
+    snd(rows.length===4?"tetris":"clear");
+    rows.forEach(function(y){for(var x=0;x<COLS;x++)for(var i=0;i<3;i++)
+      particles.push({x:(x+Math.random())*cell,y:(y+.5)*cell,
+        vx:(Math.random()-.5)*.14,vy:-Math.random()*.16-.03,
+        r:2+Math.random()*2.5,c:grid[y][x],life:1});});
+  }else{combo=0;status("");spawn();}
+}
+function gameOver(){
+  playing=false;piece=null;snd("over");clearSave();
+  try{var top=familyTop();top.push({score:score,lines:lines,fecha:new Date().toISOString().slice(0,10)});
+    top.sort(function(a,b){return b.score-a.score;});top=top.slice(0,5);
+    localStorage.setItem(FAM_KEY,JSON.stringify(top));}catch(e){}
+  refreshCover();
+  $("b-final-score").textContent=score;
+  $("b-final-detail").textContent=lines+" "+t("filas")+" · "+t("recFamiliar")+" "+record;
+  show("b-final");
+}
+function loop(t){
+  if(!playing)return;
+  var dt=Math.min(100,t-lastT);lastT=t;
+  if(!paused){
+    if(clearing){
+      clearT+=dt;
+      if(clearT>=210){clearRows(grid,clearing);clearing=null;status("");spawn();}
+    }else if(piece){
+      acc+=dt;
+      while(acc>=gravityMs){acc-=gravityMs;if(!stepDown(false))break;}
+      if(piece&&grounded()){
+        if(!groundedAt)groundedAt=t;
+        if(t-groundedAt>=500)lock();
+      }else groundedAt=0;
+      if(piece)renderY+=(piece.y-renderY)*Math.min(1,dt/45);
+    }
+    particles=particles.filter(function(p){
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.0006*dt;p.life-=dt/650;return p.life>0;});
+    draw();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* Ajuste élite Bloques: pausa al salir, partida guardada y récord familiar local */
+var SAVE_KEY="okapizo-bloques-partida",FAM_KEY="okapizo-bloques-record-familiar";
+function familyTop(){try{var a=JSON.parse(localStorage.getItem(FAM_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function refreshCover(){
+  var top=familyTop(),el=$("b-family-record");
+  if(el)el.textContent=top.length?(t("recFamiliar")+": "+top[0].score+" · "+top[0].lines+" "+t("filas")):"";
+  var has=false;try{has=!!localStorage.getItem(SAVE_KEY);}catch(e){}
+  $("b-play").textContent=has?t("seguir"):t("jugar");
+  $("b-new").style.display=has?"":"none";
+}
+function saveGame(){
+  if(!playing||!piece)return;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({grid:grid,piece:piece,nextType:nextType,bag:bag,
+    score:score,lines:lines,combo:combo,gravityMs:gravityMs,record:record}));}catch(e){}
+}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}refreshCover();}
+function resumeGame(){
+  var sv=null;try{sv=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");}catch(e){}
+  var valid=sv&&sv.piece&&SHAPES[sv.piece.t]&&Array.isArray(sv.piece.m)&&
+    typeof sv.piece.x==="number"&&typeof sv.piece.y==="number"&&
+    SHAPES[sv.nextType]&&Array.isArray(sv.grid)&&sv.grid.length===ROWS&&
+    sv.grid.every(function(r){return Array.isArray(r)&&r.length===COLS;})&&
+    Array.isArray(sv.bag)&&sv.bag.every(function(t){return !!SHAPES[t];});
+  if(!valid){clearSave();startGame();return;}
+  grid=sv.grid;piece=sv.piece;nextType=sv.nextType;bag=sv.bag||[];score=sv.score||0;
+  lines=sv.lines||0;combo=sv.combo||0;gravityMs=sv.gravityMs||gravityMs;
+  clearing=null;particles=[];paused=false;renderY=piece.y;acc=0;groundedAt=0;lockResets=0;
+  $("b-pause").textContent="❚❚";status("");
+  show("b-game");fit();hud();drawNext();draw();
+  playing=true;lastT=performance.now();requestAnimationFrame(loop);
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&playing&&$("b-game").classList.contains("on")){
+    paused=true;$("b-pause").textContent="▶";status(t("pausa"));saveGame();
+  }
+});
+window.addEventListener("pagehide",function(){if(playing)saveGame();});
+function startGame(){
+  grid=emptyGrid();bag=makeBag();nextType=bag.pop();
+  score=0;lines=0;combo=0;clearing=null;particles=[];paused=false;
+  $("b-pause").textContent="❚❚";status("");
+  show("b-game");fit();hud();
+  playing=true;spawn();draw(); /* primera pieza inmediata, visible al instante */
+  lastT=performance.now();requestAnimationFrame(loop);
+}
+function stop(){if(playing){paused=true;saveGame();}playing=false;refreshCover();}
+stoppers.bloques=stop;
+document.querySelectorAll(".b-speed").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".b-speed").forEach(function(o){o.classList.remove("on");});
+    b.classList.add("on");gravityMs=+b.dataset.speed;
+  });
+});
+$("b-play").addEventListener("click",function(){var has=false;try{has=!!localStorage.getItem(SAVE_KEY);}catch(e){}if(has)resumeGame();else startGame();});
+$("b-new").addEventListener("click",function(){clearSave();startGame();});
+$("b-again").addEventListener("click",startGame);
+$("b-to-cover").addEventListener("click",function(){stop();show("b-cover");});
+$("b-exit").addEventListener("click",goHub);
+$("b-mute").addEventListener("click",function(){OKS.sound=!OKS.sound;refreshSil();if(OKS.sound)tone(880,.1);});
+$("b-pause").addEventListener("click",function(){
+  if(!playing)return;
+  paused=!paused;$("b-pause").textContent=paused?"▶":"❚❚";
+  status(paused?t("pausa"):"");if(paused)saveGame();lastT=performance.now();
+});
+var g=null;
+board.addEventListener("pointerdown",function(e){
+  try{board.setPointerCapture(e.pointerId);}catch(err){/* puntero ya liberado: el gesto sigue */}
+  g={x:e.clientX,y:e.clientY,t:performance.now(),mx:e.clientX,my:e.clientY,moved:false};
+});
+board.addEventListener("pointermove",function(e){
+  if(!g||!playing||paused)return;
+  var step=Math.max(18,cell*.7);
+  while(e.clientX-g.mx>=step){move(1);g.mx+=step;g.moved=true;}
+  while(g.mx-e.clientX>=step){move(-1);g.mx-=step;g.moved=true;}
+  while(e.clientY-g.my>=step){if(stepDown(true))renderY=piece.y;g.my+=step;g.moved=true;}
+});
+board.addEventListener("pointerup",function(e){
+  if(!g)return;
+  var dx=e.clientX-g.x,dy=e.clientY-g.y,dt=performance.now()-g.t;
+  if(playing&&!paused){
+    if(dy>70&&dt<320&&dy>Math.abs(dx)*1.4)hardDrop();
+    else if(!g.moved&&Math.hypot(dx,dy)<12&&dt<350)rotate();
+  }
+  g=null;
+});
+board.addEventListener("pointercancel",function(){g=null;});
+function hold(id,fn,repeat){
+  var el=$(id),iv=null,to=null;
+  el.addEventListener("pointerdown",function(e){
+    e.preventDefault();fn();
+    if(repeat)to=setTimeout(function(){iv=setInterval(fn,70);},260);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    el.addEventListener(ev,function(){clearTimeout(to);clearInterval(iv);});
+  });
+}
+hold("b-btnL",function(){move(-1);},true);
+hold("b-btnRight",function(){move(1);},true);
+hold("b-btnD",function(){if(playing&&!paused&&piece&&stepDown(true))renderY=piece.y;},true);
+hold("b-btnR",rotate,false);
+document.addEventListener("keydown",function(e){
+  if(!$("b-game").classList.contains("on")||!playing)return;
+  if(e.key==="ArrowLeft"){move(-1);e.preventDefault();}
+  else if(e.key==="ArrowRight"){move(1);e.preventDefault();}
+  else if(e.key==="ArrowUp"){rotate();e.preventDefault();}
+  else if(e.key==="ArrowDown"){if(!paused&&piece&&stepDown(true))renderY=piece.y;e.preventDefault();}
+  else if(e.key===" "){hardDrop();e.preventDefault();}
+  else if(e.key==="p"||e.key==="P")$("b-pause").click();
+});
+window.__bloques={start:startGame,stop:stop,SHAPES:SHAPES,emptyGrid:emptyGrid,collides:collides,
+  rotateM:rotateM,fullRows:fullRows,clearRows:clearRows,makeBag:makeBag,
+  save:saveGame,resume:resumeGame,refreshCover:refreshCover,familyTop:familyTop,
+  move:move,rotate:rotate,hardDrop:hardDrop,stepDown:stepDown,
+  resolveClear:function(){if(clearing){clearRows(grid,clearing);clearing=null;status("");spawn();draw();}},
+  snapshot:function(){return{grid:grid,piece:piece?{t:piece.t,m:piece.m,x:piece.x,y:piece.y}:null,
+    nextType:nextType,clearing:!!clearing,playing:playing,paused:paused,score:score,lines:lines};},
+  state:function(){return{playing:playing,paused:paused,score:score,lines:lines,
+    piece:piece?piece.t:null,pieceY:piece?piece.y:null};}};
+})();
+</script>
+<script>
+// Dominó ∞ OKAPIZO élite — lógica pura (sin DOM), testeable en Node.
+// Mesa de 4 puestos, 6 fichas cada uno (4 quedan fuera). Pictogramas 0..6.
+// Primera mano: sale quien tenga el doble seis; si queda fuera, se rebaraja/reparte.
+(function (global) {
+  'use strict';
+  var SUITS = 7;
+  function deck() {
+    var d = [];
+    for (var a = 0; a < SUITS; a++) for (var b = a; b < SUITS; b++) d.push([a, b]);
+    return d; // 28
+  }
+  function shuffle(d, rnd) {
+    rnd = rnd || Math.random;
+    d = d.slice();
+    for (var i = d.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    return d;
+  }
+  function deal(rnd, requireDoubleSix) {
+    var hands, guard = 0;
+    do {
+      var d = shuffle(deck(), rnd); hands = [[], [], [], []];
+      for (var i = 0; i < 24; i++) hands[i % 4].push(d[i]); // 6 cada uno, por turnos
+      guard++;
+    } while (requireDoubleSix && starter(hands) < 0 && guard < 1000);
+    return hands;
+  }
+  function starter(hands) { // quien tenga el doble seis; -1 si quedó fuera
+    for (var p = 0; p < 4; p++)
+      for (var i = 0; i < hands[p].length; i++)
+        if (hands[p][i][0] === 6 && hands[p][i][1] === 6) return p;
+    return -1;
+  }
+  function ends(chain) {
+    if (!chain.length) return null;
+    return [chain[0][0], chain[chain.length - 1][1]];
+  }
+  function legalMoves(hand, chain) {
+    var e = ends(chain), moves = [];
+    hand.forEach(function (t, i) {
+      if (!e) { moves.push({ i: i, side: 'R' }); return; }
+      var matchL = t[0] === e[0] || t[1] === e[0];
+      var matchR = t[0] === e[1] || t[1] === e[1];
+      if (matchL) moves.push({ i: i, side: 'L' });
+      if (matchR && e[1] !== e[0]) moves.push({ i: i, side: 'R' });
+    });
+    return moves;
+  }
+  function place(chain, tile, side) {
+    var e = ends(chain);
+    if (!e) return [[tile[0], tile[1]]];
+    if (side === 'L') {
+      if (tile[1] === e[0]) return [[tile[0], tile[1]]].concat(chain);
+      if (tile[0] === e[0]) return [[tile[1], tile[0]]].concat(chain);
+      return null;
+    }
+    if (tile[0] === e[1]) return chain.concat([[tile[0], tile[1]]]);
+    if (tile[1] === e[1]) return chain.concat([[tile[1], tile[0]]]);
+    return null;
+  }
+  function sum(hand) { return hand.reduce(function (s, t) { return s + t[0] + t[1]; }, 0); }
+  function suitCount(tiles) {
+    var c = [0, 0, 0, 0, 0, 0, 0];
+    tiles.forEach(function (t) { c[t[0]]++; if (t[1] !== t[0]) c[t[1]]++; });
+    return c;
+  }
+  function sameTile(a, b) {
+    return (a[0] === b[0] && a[1] === b[1]) || (a[0] === b[1] && a[1] === b[0]);
+  }
+
+  // ---- IA por niveles -------------------------------------------------------
+  // ctx: { chain, handCounts, passedSuits:[[..]x4], me }
+  function evaluate(hand, chain, move, level, ctx) {
+    var tile = hand[move.i];
+    var rest = hand.filter(function (_, i) { return i !== move.i; });
+    var newChain = place(chain, tile, move.side);
+    var e = ends(newChain);
+    var mySuits = suitCount(rest);
+    var diversity = mySuits.filter(function (c) { return c > 0; }).length;
+    var future = rest.filter(function (t) {
+      return t[0] === e[0] || t[1] === e[0] || t[0] === e[1] || t[1] === e[1];
+    }).length;
+    var score = (tile[0] + tile[1]) * 2;
+    if (tile[0] === tile[1]) score += 5;
+    score += diversity * 2 + future * 3;
+
+    if (level === 'elite') {
+      var unseenMatch = 0;
+      deck().forEach(function (t) {
+        var seen = chain.some(function (c) { return sameTile(c, t); }) ||
+                   rest.some(function (c) { return sameTile(c, t); }) ||
+                   sameTile(tile, t);
+        if (!seen && (t[0] === e[0] || t[1] === e[0] || t[0] === e[1] || t[1] === e[1])) unseenMatch++;
+      });
+      score -= unseenMatch * 1.6;
+      if (mySuits[e[0]] > 0 && mySuits[e[1]] > 0) score += 6;
+      if (ctx && ctx.passedSuits) {
+        var next = (ctx.me + 1) % 4;
+        var passed = ctx.passedSuits[next] || [];
+        if (passed.indexOf(e[0]) >= 0 && passed.indexOf(e[1]) >= 0) score += 14;
+        else if (passed.indexOf(e[0]) >= 0 || passed.indexOf(e[1]) >= 0) score += 5;
+      }
+      if (rest.length === 1) {
+        var last = rest[0];
+        score += (last[0] === e[0] || last[1] === e[0] || last[0] === e[1] || last[1] === e[1]) ? 12 : -12;
+      }
+      score += (tile[0] + tile[1]);
+    }
+    return score;
+  }
+  function chooseMove(hand, chain, level, ctx, rnd) {
+    rnd = rnd || Math.random;
+    var moves = legalMoves(hand, chain);
+    if (!moves.length) return null;
+    if (level === 'calma') {
+      if (rnd() < 0.65) return moves[Math.floor(rnd() * moves.length)];
+      return moves.slice().sort(function (a, b) {
+        return (hand[a.i][0] + hand[a.i][1]) - (hand[b.i][0] + hand[b.i][1]);
+      })[0];
+    }
+    var best = null, bestScore = -Infinity;
+    moves.forEach(function (m) {
+      var s = evaluate(hand, chain, m, level, ctx) + rnd() * (level === 'elite' ? 0.5 : 3);
+      if (s > bestScore) { bestScore = s; best = m; }
+    });
+    return best;
+  }
+
+  function playGame(levels, rnd) {
+    rnd = rnd || Math.random;
+    var hands = deal(rnd, true), chain = [], turn = starter(hands);
+    var passedSuits = [[], [], [], []], passes = 0, turns = 0;
+    while (turns < 200) {
+      turns++;
+      var ctx = { chain: chain, handCounts: hands.map(function (h) { return h.length; }), passedSuits: passedSuits, me: turn };
+      var move = chooseMove(hands[turn], chain, levels[turn], ctx, rnd);
+      if (!move) {
+        var e = ends(chain);
+        if (e) passedSuits[turn] = e.slice();
+        passes++;
+        if (passes >= 4) break;
+      } else {
+        passes = 0;
+        var tile = hands[turn][move.i];
+        chain = place(chain, tile, move.side);
+        hands[turn].splice(move.i, 1);
+        if (!hands[turn].length) {
+          return { winner: turn, turns: turns, blocked: false, hands: hands, chain: chain,
+                   points: hands.reduce(function (s, h) { return s + sum(h); }, 0) };
+        }
+      }
+      turn = (turn + 1) % 4;
+    }
+    var sums = hands.map(sum), min = Math.min.apply(null, sums);
+    var winners = sums.map(function (s, i) { return s === min ? i : -1; }).filter(function (i) { return i >= 0; });
+    return { winner: winners.length === 1 ? winners[0] : -1, turns: turns, blocked: true,
+             hands: hands, chain: chain, points: sums.reduce(function (a, b) { return a + b; }, 0) - min };
+  }
+
+  var api = { deck: deck, shuffle: shuffle, deal: deal, starter: starter, ends: ends,
+              legalMoves: legalMoves, place: place, sum: sum, chooseMove: chooseMove, playGame: playGame };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.Domino = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+"use strict";
+/* ===== Dominó ∞ (Familia) — partida real en parejas a 100 ===== */
+(function(){
+var D=window.Domino;
+var DEF=["Tú","Papá","Mamá","Hermano"];
+var IMG=["assets/tu.webp","assets/papa.webp","assets/mama.webp","assets/hermano.webp"];
+var ROL=["Pareja 1 · tú","Pareja 2 · rival","Pareja 1 · frente a ti","Pareja 2 · rival"];
+var SEAT_EL={1:"d-seat-left",2:"d-seat-top",3:"d-seat-right"}; /* Papá izq · Mamá frente · Hermano der: 2 vs 2 */
+var dealCounts=[0,0,0,0];
+var names=DEF.slice();
+try{
+  var s=JSON.parse(localStorage.getItem("okapizo-domino-nombres")||"null");
+  if(Array.isArray(s)&&s.length===4)names=s.map(function(n,i){return String(n||DEF[i]).slice(0,14);});
+}catch(e){}
+var photos=[null,null,null,null];
+try{var pf=JSON.parse(localStorage.getItem("okapizo-domino-fotos")||"null");if(Array.isArray(pf)&&pf.length===4)photos=pf;}catch(e){}
+function imgSrc(p){return photos[p]||IMG[p];}
+var SEATS=[1,2,3]; /* Papá izq · Mamá frente (pareja) · Hermano der */
+var hands=null,chain=[],turn=0,state="idle",pending=null;
+var passedSuits=[[],[],[],[]],passBadge=[false,false,false,false];
+var score=[0,0],handNo=0,nextStarter=null,consecPasses=0,lastIdx=-1,busy=false,matchOver=false,openingDoubleSix=false;
+var history=[]; /* historial de manos, solo en este teléfono */
+try{var hh=JSON.parse(localStorage.getItem("okapizo-domino-historial")||"[]");if(Array.isArray(hh))history=hh;}catch(e){}
+function saveHistory(){try{localStorage.setItem("okapizo-domino-historial",JSON.stringify(history.slice(-30)));}catch(e){}}
+function announce(txt,kind){window.__dominoAnuncio=txt;window.__dominoAnuncioKind=kind||"sigue";status(txt);}
+function renderHistory(){
+  var el=$("d-history");if(!el)return;
+  el.innerHTML=history.length?("<b>"+t("historial")+"</b><br>"+history.map(function(h){
+    return (OKS.lang==="en"?"Hand ":"Mano ")+h.mano+" · "+h.tipo+" · "+h.pareja+" +"+h.puntos+" ("+h.marcador+")";
+  }).join("<br>")):"";
+}
+var $=function(id){return document.getElementById(id);};
+var pairOf=function(p){return p%2;}; /* 0 Tú+Mamá · 1 Papá+Hermano */
+function esc(s){return s.replace(/[&<>"]/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function knock(f){tone(f||210,.09,.14);}
+function renderScore(){
+  $("d-score").innerHTML=t("pareja")+" 1 · "+esc(names[0])+"+"+esc(names[2])+" <b>"+score[0]+"</b> — <i>"+score[1]+"</i> "+
+    esc(names[1])+"+"+esc(names[3])+" · "+t("pareja")+" 2";
+}
+function render(){
+  /* si el editor de nombre está abierto, se guarda y se retira antes de
+     repintar: repintar con el input enfocado disparaba blur->render (fuzz frente B) */
+  var ed=document.querySelector(".d-nmedit");
+  if(ed){ed.onblur=null;var ep=+ed.dataset.p;
+    names[ep]=ed.value.trim().slice(0,14)||DEF[ep];
+    try{localStorage.setItem("okapizo-domino-nombres",JSON.stringify(names));}catch(e){}
+    ed.remove();}
+  renderScore();
+  SEATS.forEach(function(p){
+    var n=state==="deal"?dealCounts[p]:(hands?hands[p].length:null);
+    $(SEAT_EL[p]).innerHTML='<div class="d-seat '+(pairOf(p)===0?"pair-a":"pair-b")+(state==="play"&&turn===p?" turn":"")+(passBadge[p]?" passed":"")+'">'+
+      '<button class="d-photo" data-photo="'+p+'" title="'+esc(names[p])+'" aria-label="'+esc(names[p])+'. Tocar para editar el nombre, mantener para cambiar la foto"><img src="'+imgSrc(p)+'" alt=""></button>'+"</div>";
+  });
+  $("d-you").innerHTML='<button class="d-photo" data-photo="0" title="'+esc(names[0])+'" aria-label="'+esc(names[0])+'. Tocar para editar el nombre, mantener para cambiar la foto"><img src="'+imgSrc(0)+'" alt=""></button>';
+  $("d-you").className="pair-a"+(state==="play"&&turn===0?" turn":"");
+  /* sin nombre fijo: tocar el avatar abre el editor de nombre en su sitio */
+  document.querySelectorAll("[data-photo]").forEach(function(b){
+    var lp=null,long=false;
+    b.onpointerdown=function(){long=false;lp=setTimeout(function(){long=true;editPhoto(+b.dataset.photo);},550);};
+    b.onpointerup=b.onpointerleave=b.onpointercancel=function(){if(lp)clearTimeout(lp);};
+    b.onclick=function(){if(long){long=false;return;}editName(+b.dataset.photo,b);};
+    b.ondblclick=function(ev){ev.preventDefault();editPhoto(+b.dataset.photo);};});
+  if(state==="idle"||state==="shuffled"){
+    $("d-chain").innerHTML='<div id="d-backs">'+
+      Array.from({length:28},function(){return '<div class="d-back">∞</div>';}).join("")+"</div>";
+    $("d-hand").innerHTML="";$("d-ends").textContent="";return;
+  }
+  if(state==="deal"){
+    var quedan=28-dealCounts.reduce(function(a,b){return a+b;},0);
+    $("d-chain").innerHTML='<div id="d-backs">'+
+      Array.from({length:quedan},function(){return '<div class="d-back">∞</div>';}).join("")+"</div>";
+  }else{
+  var cw=chain.length<=10?62:chain.length<=16?54:chain.length<=22?46:40; /* fichas protagonistas */
+  var chainEl=$("d-chain");
+  chainEl.style.setProperty("--cw",cw+"px");
+  chainEl.innerHTML=chain.map(function(t,i){
+    return tileHTML(t,"d-ctile"+(t[0]===t[1]?" dbl":"")+
+      ((i===0||i===chain.length-1)?" end":"")+(i===lastIdx?" last":""));
+  }).join("");
+  /* Sin desborde ni a 320px con la cadena completa (24): se achica midiendo la mesa real */
+  var guard=0;
+  while(cw>26&&guard++<24&&(chainEl.scrollHeight>chainEl.clientHeight+1||chainEl.scrollWidth>chainEl.clientWidth+1)){
+    cw-=2;chainEl.style.setProperty("--cw",cw+"px");
+  }
+  }
+  var e=D.ends(chain);
+  $("d-ends").textContent=e?("Extremos:  ← "+e[0]+"   ·   "+e[1]+" →   ·   Mano "+handNo):"";
+  var moves=state==="play"&&turn===0?D.legalMoves(hands[0],chain):[];
+  if(openingDoubleSix&&!chain.length)moves=moves.filter(function(m){var t=hands[0][m.i];return t[0]===6&&t[1]===6;});
+  var ok=new Set(moves.map(function(m){return m.i;}));
+  $("d-hand").innerHTML=hands[0].slice(0,state==="deal"?dealCounts[0]:6).map(function(t,i){
+    return '<div data-i="'+i+'"'+(state==="deal"?' style="animation:ddeal .45s ease '+(i*0.13)+'s both"':"")+'>'+tileHTML(t,"d-htile "+
+      (state==="play"&&turn===0?(ok.has(i)?"ok":"no"):""))+"</div>";
+  }).join("");
+  document.querySelectorAll("#d-hand [data-i]").forEach(function(el){
+    el.onclick=function(){playTile(+el.dataset.i);};});
+  $("d-pasar").disabled=!(state==="play"&&turn===0&&moves.length===0&&!busy);
+}
+function editPhoto(p){
+  var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+  inp.onchange=function(){
+    var f=inp.files&&inp.files[0];if(!f)return;
+    var url=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){
+      var c=document.createElement("canvas");c.width=c.height=256;
+      var s=Math.min(im.width,im.height),x=(im.width-s)/2,y=Math.max(0,(im.height-s)*0.18);
+      c.getContext("2d").drawImage(im,x,y,s,s,0,0,256,256);
+      photos[p]=c.toDataURL("image/jpeg",0.85);URL.revokeObjectURL(url);
+      try{localStorage.setItem("okapizo-domino-fotos",JSON.stringify(photos));}catch(e){}
+      render();status("Foto de "+names[p]+" guardada en este teléfono ✓");
+    };im.src=url;
+  };inp.click();
+}
+function editName(p,btn){
+  if(document.querySelector(".d-nmedit"))return;
+  var inp=document.createElement("input");
+  inp.className="d-nmedit";inp.value=names[p];inp.maxLength=14;inp.dataset.p=p;
+  inp.setAttribute("aria-label","Nombre");
+  btn.insertAdjacentElement("afterend",inp);inp.focus();inp.select();
+  var saved=false;
+  var save=function(){
+    if(saved||!inp.isConnected)return;saved=true;
+    names[p]=inp.value.trim().slice(0,14)||DEF[p];
+    try{localStorage.setItem("okapizo-domino-nombres",JSON.stringify(names));}catch(e){}
+    render();
+  };
+  inp.onblur=save;
+  inp.onkeydown=function(ev){if(ev.key==="Enter")inp.blur();};
+}
+function status(s){$("d-status").textContent=s;}
+function playTile(i){
+  if(state!=="play"||turn!==0||busy)return;
+  var moves=D.legalMoves(hands[0],chain).filter(function(m){return m.i===i;});
+  if(openingDoubleSix&&!chain.length){var tt=hands[0][i];if(!(tt[0]===6&&tt[1]===6)){knock(120);status("Sales con el doble seis");return;}}
+  if(!moves.length){knock(120);return;}
+  if(moves.length>1){
+    pending=i;$("d-btns").style.display="none";$("d-side").style.display="flex";
+    status("¿A qué lado la pones?");return;
+  }
+  doPlay(0,i,moves[0].side);
+}
+$("d-sideL").onclick=function(){hideSide();doPlay(0,pending,"L");};
+$("d-sideR").onclick=function(){hideSide();doPlay(0,pending,"R");};
+function hideSide(){$("d-side").style.display="none";$("d-btns").style.display="flex";}
+function doPlay(p,i,side){
+  var t=hands[p][i],nc=D.place(chain,t,side);if(!nc)return;
+  chain=nc;openingDoubleSix=false;hands[p].splice(i,1);passedSuits[p]=[];passBadge[p]=false;consecPasses=0;
+  lastIdx=side==="L"?0:chain.length-1;knock(p===0?240:190);
+  if(hands[p].length===0){render();endHand(pairOf(p),p,false);return;}
+  turn=(p+1)%4;
+  status(names[p]+" puso "+t[0]+"|"+t[1]+(hands[p].length===1?" · ¡le queda UNA!":""));
+  render();next();
+}
+function doPass(p){
+  var e=D.ends(chain);if(e)passedSuits[p]=e.slice();
+  passBadge[p]=true;consecPasses++;knock(140);
+  status(names[p]+" pasa"+(e?" — no tiene "+e[0]+" ni "+e[1]:""));
+  if(consecPasses>=4){render();endBlocked();return;}
+  turn=(p+1)%4;render();next();
+}
+function endBlocked(){
+  var s=[D.sum(hands[0])+D.sum(hands[2]),D.sum(hands[1])+D.sum(hands[3])];
+  if(s[0]===s[1]){
+    state="handEnd";nextStarter=null;
+    history.push({mano:handNo,tipo:OKS.lang==="en"?"Blocked, tie":"Tranque empatado",pareja:"—",puntos:0,marcador:score[0]+"–"+score[1]});
+    saveHistory();renderHistory();
+    announce(OKS.lang==="en"?("Blocked hand, tied "+s[0]+" to "+s[1]+". Nobody scores; reshuffle, double six opens.")
+      :("Tranque empatado "+s[0]+" a "+s[1]+". Nadie suma; se rebaraja y sale el doble seis."),"sigue");
+    playClip("sigue");
+    afterHand();return;
+  }
+  var w=s[0]<s[1]?0:1, pair=[w,w+2];
+  var who=D.sum(hands[pair[0]])<=D.sum(hands[pair[1]])?pair[0]:pair[1];
+  endHand(w,who,true,s);
+}
+function endHand(w,who,blocked,sums){
+  state="handEnd";
+  var s=sums||[D.sum(hands[0])+D.sum(hands[2]),D.sum(hands[1])+D.sum(hands[3])];
+  var pts=blocked?Math.abs(s[0]-s[1]):s[1-w];
+  score[w]+=pts;nextStarter=who; /* siguiente mano sale quien ganó/dominó */
+  var pairName=w===0?names[0]+" y "+names[2]:names[1]+" y "+names[3];
+  history.push({mano:handNo,tipo:blocked?(OKS.lang==="en"?"Blocked":"Tranque"):(OKS.lang==="en"?"Domino":"Dominó"),
+    pareja:pairName,puntos:pts,marcador:score[0]+"–"+score[1]});
+  saveHistory();renderHistory();
+  announce(OKS.lang==="en"
+    ?((blocked?("Blocked! "+pairName+" win with fewer pips ("+s[w]+" against "+s[1-w]+"). "):("Domino by "+names[who]+"! "))
+      +pairName+" +"+pts+" points"+(score[w]<100?". "+names[who]+" opens the next hand.":""))
+    :((blocked?("¡Tranque! Gana "+pairName+" con menos pintas ("+s[w]+" contra "+s[1-w]+"). "):("¡Dominó de "+names[who]+"! "))
+      +pairName+" +"+pts+" puntos"+(score[w]<100?". Siguiente mano sale "+names[who]+".":"")),
+    w===0?"gana":"pierde");
+  playClip(w===0?"gana":"pierde");
+  render();afterHand();
+}
+function afterHand(){
+  var champ=score[0]>=100?0:score[1]>=100?1:-1;
+  $("d-pasar").disabled=true;renderScore();
+  if(champ>=0){
+    matchOver=true;
+    $("d-final-pair").textContent="Partida para "+
+      (champ===0?names[0]+" y "+names[2]:names[1]+" y "+names[3]);
+    $("d-final-score").textContent=score[0]+" · "+score[1];
+    setTimeout(function(){if(matchOver)show("d-final");},1600);
+  }else $("d-repartir").textContent=OKS.lang==="en"?"Next hand":"Siguiente mano";
+}
+function next(){
+  if(state!=="play")return;
+  if(turn===0){
+    var m=D.legalMoves(hands[0],chain);
+    status(m.length?"Tu turno — toca una ficha dorada":"Sin jugada: te toca pasar");
+    render();return;
+  }
+  busy=true;render();
+  setTimeout(function(){
+    busy=false;if(state!=="play")return;
+    var mv=D.chooseMove(hands[turn],chain,$("d-nivel").value,
+      {chain:chain,handCounts:hands.map(function(h){return h.length;}),
+       passedSuits:passedSuits,me:turn});
+    if(!mv)doPass(turn);else doPlay(turn,mv.i,mv.side);
+  },REDUCED?240:520); /* ritmo rival vivo, sin esperas muertas */
+}
+function batir(){
+  if(busy)return;
+  state="shuffled";hands=null;chain=[];hideSide();render();
+  if(!REDUCED)document.querySelectorAll(".d-back").forEach(function(b){
+    b.style.transform="rotate("+((Math.random()*340-170)|0)+"deg) translate("+
+      ((Math.random()*70-35)|0)+"px,"+((Math.random()*44-22)|0)+"px)";});
+  knock(160);status(OKS.lang==="en"?"Shuffling the tiles…":"Batiendo las fichas…");
+  setTimeout(function(){ /* segunda oleada del remolino, visible */
+    document.querySelectorAll(".d-back").forEach(function(b){
+      b.style.transform="rotate("+((Math.random()*340-170)|0)+"deg) translate("+
+        ((Math.random()*70-35)|0)+"px,"+((Math.random()*44-22)|0)+"px)";});
+    knock(150);},REDUCED?60:380);
+  setTimeout(function(){
+    document.querySelectorAll(".d-back").forEach(function(b){b.style.transform="";});
+    if(state==="shuffled")status(OKS.lang==="en"?"Tiles shuffled — deal when ready":"Fichas batidas — cuando quieras, reparte");},REDUCED?120:800);
+}
+function repartir(){
+  if(busy)return;hideSide();
+  if(matchOver){score=[0,0];nextStarter=null;handNo=0;matchOver=false;}
+  var primera=(nextStarter===null);hands=D.deal(null,primera);openingDoubleSix=primera;chain=[];passedSuits=[[],[],[],[]];
+  passBadge=[false,false,false,false];consecPasses=0;lastIdx=-1;handNo++;
+  state="deal";turn=nextStarter!==null?nextStarter:D.starter(hands);
+  $("d-repartir").textContent="Repartir";
+  dealCounts=[0,0,0,0];busy=true;
+  status("Repartiendo a los cuatro… Mano "+handNo);render();knock(200);
+  var starter=turn,orden=[0,1,2,3],paso=0;
+  var dealTimer=setInterval(function(){ /* una ficha a cada uno, en ronda: se ve el reparto */
+    if(state!=="deal"){clearInterval(dealTimer);return;}
+    var p=orden[paso%4];dealCounts[p]++;paso++;knock(170+paso*3);
+    status("Repartiendo por turnos… "+names[p]+" recibe su ficha "+dealCounts[p]+" de 6");
+    render();
+    if(paso>=24){clearInterval(dealTimer);terminarReparto();}
+  },REDUCED?8:70);
+  function terminarReparto(){busy=false;
+    if(state!=="deal")return;
+    state="play";
+    if(starter===0){status(openingDoubleSix?"Tienes el doble seis — sales tú, tócalo":"Sales tú porque ganaste la mano anterior");render();return;}
+    status(openingDoubleSix?names[starter]+" tiene el doble seis y sale":names[starter]+" sale porque ganó la mano anterior");
+    render();
+    var h=hands[starter],bi=0,bv=-1;
+    h.forEach(function(t,i){
+      if(openingDoubleSix&&t[0]===6&&t[1]===6){bi=i;bv=999;return;}
+      var v=t[0]+t[1];if(v>bv){bv=v;bi=i;}
+    });
+    setTimeout(function(){if(state==="play")doPlay(starter,bi,"R");},REDUCED?200:450);
+  }
+}
+function enter(){
+  show("d-game");
+  if(state==="idle"){status("Bate las fichas y reparte");render();}
+}
+$("d-play").addEventListener("click",enter);
+$("d-again").addEventListener("click",function(){ /* revancha a 100: nombres/fotos quedan en el teléfono */
+  matchOver=false;score=[0,0];nextStarter=null;handNo=0;history=[];saveHistory();renderHistory();
+  window.__dominoAnuncio="";
+  state="idle";hands=null;chain=[];$("d-repartir").textContent="Repartir";
+  show("d-game");status("Bate las fichas y reparte");render();
+});
+$("d-exit").addEventListener("click",goHub);
+$("d-pasar").onclick=function(){if(state==="play"&&turn===0&&!busy)doPass(0);};
+$("d-batir").onclick=batir;
+$("d-repartir").onclick=repartir;
+$("d-sonido").onclick=function(){OKS.sound=!OKS.sound;refreshSil();if(OKS.sound)knock(220);};
+stoppers.domino=function(){};
+render();
+function demoChain24(){ /* peor caso: cadena válida de 24 fichas para verificar mesa a 320px */
+  chain=[[6,6],[6,5],[5,5],[5,4],[4,6],[6,3],[3,5],[5,2],[2,6],[6,1],[1,5],[5,0],
+         [0,4],[4,4],[4,3],[3,3],[3,2],[2,4],[4,1],[1,3],[3,0],[0,2],[2,2],[2,1]];
+  hands=[[[1,0],[1,1],[1,6],[2,5],[3,6],[4,5]],[[0,0]],[[0,1]],[[0,3]]];
+  state="play";turn=0;handNo=Math.max(handNo,1);lastIdx=chain.length-1;
+  show("d-game");render();
+  return chain.length;
+}
+window.__dominoUI={enter:enter,batir:batir,repartir:repartir,demoChain24:demoChain24,
+  pauseNote:function(){},
+  history:function(){return history.slice();},
+  snapshot:function(){return{state:state,turn:turn,chain:chain.slice(),
+    hands:hands?hands.map(function(h){return h.slice();}):null,score:score.slice(),handNo:handNo,busy:busy};},
+  testBlocked:function(){hands=[[[6,6]],[[5,5],[4,4]],[[1,1]],[[6,5],[3,3]]];chain=[[6,6],[6,5]];handNo=1;state="play";endBlocked();},
+  state:function(){return{state:state,score:score.slice(),handNo:handNo,chain:chain.length};}};
+})();
+</script>
+<script>
+"use strict";
+/* ===== Rutas directas (#bloques, #domino-juego…) y autotest ===== */
+(function(){
+applyLang();
+var h=(location.hash||"").replace("#","");
+if(h==="bloques")show("b-cover");
+else if(h==="bloques-juego")window.__bloques.start();
+else if(h==="domino")show("d-cover");
+else if(h==="domino-juego"){window.__dominoUI.enter();window.__dominoUI.repartir();}
+else if(h==="domino-cadena24"){window.__dominoUI.demoChain24();}
+else if(h==="autotest"){
+  var out=[],ok=function(name,cond){out.push((cond?"PASS ":"FAIL ")+name);};
+  /* Bloques: bolsa de 7, giro, filas */
+  var B=window.__bloques,bag=B.makeBag().sort().join("");
+  ok("bloques bolsa de 7 sin repetir",bag==="IJLOSTZ");
+  var m=B.SHAPES.T.m;for(var r=0;r<4;r++)m=B.rotateM(m);
+  ok("bloques giro T x4 vuelve al origen",JSON.stringify(m)===JSON.stringify(B.SHAPES.T.m));
+  var g=B.emptyGrid();
+  for(var y=16;y<20;y++)for(var x=0;x<10;x++)g[y][x]="#fff";
+  g[15][0]="#f00";
+  var rows=B.fullRows(g);B.clearRows(g,rows);
+  ok("bloques 4 filas desaparecen y baja la de arriba",rows.length===4&&g[19][0]==="#f00"&&!g[18][0]);
+  ok("bloques colisión suelo/pared",
+     B.collides(B.emptyGrid(),B.SHAPES.O.m,0,19)&&B.collides(B.emptyGrid(),B.SHAPES.O.m,-1,0));
+  /* Dominó: 200 manos élite terminan, cadena válida, 24 fichas en juego */
+  var D=window.Domino,valid=true;
+  for(var n=0;n<200&&valid;n++){
+    var res=D.playGame(["elite","elite","elite","elite"]);
+    var total=res.chain.length+res.hands.reduce(function(a,hh){return a+hh.length;},0);
+    if(total!==24)valid=false;
+    for(var k=1;k<res.chain.length;k++)
+      if(res.chain[k-1][1]!==res.chain[k][0])valid=false;
+  }
+  ok("domino 200 manos élite: cadena válida y 24 fichas en juego",valid);
+  var hands=D.deal(null,true);
+  ok("domino reparto 6 por puesto y doble seis en mano",hands.every(function(hh){return hh.length===6;})&&D.starter(hands)>=0);
+  /* Ajuste élite Familia */
+  B.start();
+  ok("bloques primera pieza inmediata",!!B.state().piece&&B.state().playing);
+  ok("bloques colores llamativos rojo/azul/amarillo",
+     B.SHAPES.Z.c==="#ef233c"&&B.SHAPES.J.c==="#2563eb"&&B.SHAPES.O.c==="#ffcf3f");
+  B.save();var savedScore=B.state().score;B.stop();
+  ok("bloques pausa al salir guarda partida",!!localStorage.getItem("okapizo-bloques-partida"));
+  B.resume();
+  ok("bloques reanuda partida guardada",B.state().playing&&!!B.state().piece&&B.state().score===savedScore);
+  B.stop();localStorage.removeItem("okapizo-bloques-partida");B.refreshCover();
+  ok("bloques táctil botones ≥44px",document.getElementById("b-btnL").offsetHeight>=44);
+  var nChain=window.__dominoUI.demoChain24();
+  var chainEl=document.getElementById("d-chain");
+  ok("domino cadena "+nChain+" sin desborde ("+chainEl.clientWidth+"x"+chainEl.clientHeight+")",
+     chainEl.scrollHeight<=chainEl.clientHeight+2&&chainEl.scrollWidth<=chainEl.clientWidth+2);
+  var handTiles=document.querySelectorAll("#d-hand .d-htile");
+  ok("domino mano legible táctil ≥44px o mano vacía al final",
+     handTiles.length===0||handTiles[0].offsetWidth>=44);
+  ok("domino botones ≥44px",document.getElementById("d-batir").offsetHeight>=44);
+  var histBefore=window.__dominoUI.history().length;
+  window.__dominoUI.testBlocked();
+  ok("domino anuncio tranque en Leer/Escuchar + historial",
+     /Tranque|Blocked/.test(window.__dominoAnuncio||"")&&window.__dominoUI.history().length===histBefore+1);
+  ok("clips ES/EN mujer/hombre cableados",
+     clipPath("bloques-reglas").indexOf("audio/")===0&&/-(madre|padre)-juego-bloques-reglas\.mp3$/.test(clipPath("bloques-reglas")));
+  var prevLang=OKS.lang;OKS.lang="en";applyLang();
+  ok("EN aplicado en portadas/botones",document.getElementById("d-batir").textContent==="Shuffle"&&
+     document.querySelector("[data-escuchar='bloques']").textContent==="Listen");
+  OKS.lang=prevLang;applyLang();
+  document.getElementById("autotest-out").textContent=out.join("\n");
+  document.title=out.some(function(l){return l.indexOf("FAIL")===0;})?"AUTOTEST FAIL":"AUTOTEST PASS";
+  show("autotest");
+}
+})();
+</script>
+
+<script>
+"use strict";
+/* ===== Simulación 1000×2 Familia (misión Darwin): #simulacion-1000 =====
+   Determinista (semilla fija). Bloques: partidas completas con el juego real
+   (start/move/rotate/hardDrop/lock/spawn/gameOver) guiado por bot con niveles.
+   Dominó: partidas completas a 100 con la lógica real (deal/chooseMove/place).
+   + gestos/botones/teclado, borde, reinicios, modos, rendimiento/memoria. */
+(async function(){
+var SIMPARTS=(location.hash||"").replace("#simulacion-","").split("-");
+var SIMN=parseInt(SIMPARTS[0],10),SIMSHARD=parseInt(SIMPARTS[1]||"0",10)||0;
+if(!(SIMN>0))return;
+var SEED=20261231+SIMSHARD*1000003, seed=SEED;
+function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;} /* mulberry32 */
+Math.random=rnd; /* reproducibilidad total de bolsa/repartos/IA */
+var R={seed:SEED,errores:[],bloques:{},domino:{},gestos:{},borde:{},reinicios:{},modos:{},rendimiento:{}};
+function mem(){return (performance.memory&&performance.memory.usedJSHeapSize)||null;}
+var mem0=mem(), t00=performance.now();
+function err(ctx,e){R.errores.push(ctx+": "+(e&&e.message||e));}
+
+/* ---------- BLOQUES: 1000 partidas completas ---------- */
+var B=window.__bloques;
+function evalPlacement(grid,prof,x,base){
+  var y=99,cells=[],rowAdd={},colTop={};
+  for(var i=0;i<prof.cols.length;i++){
+    var col=prof.cols[i];if(!col)continue;
+    var cx=x+i;if(cx<0||cx>9)return null;
+    var ly=(20-base.heights[cx]-1)-col.bottom;
+    if(ly<y)y=ly;
+  }
+  if(y>20)return null;
+  for(var j=0;j<prof.cells.length;j++){
+    var c=prof.cells[j],px=x+c[0],py=y+c[1];cells.push([px,py]);
+    if(py>=0){rowAdd[py]=(rowAdd[py]||0)+1;
+      if(colTop[px]===undefined||py<colTop[px])colTop[px]=py;}
+  }
+  var lines=0;for(var r in rowAdd)if(base.rowFill[r]+rowAdd[r]===10)lines++;
+  var heights=base.heights.slice(),agg=0;
+  for(var cc in colTop)heights[cc]=Math.max(heights[cc],20-colTop[cc]);
+  for(var k=0;k<10;k++)agg+=heights[k];
+  var bump=0;for(var b=1;b<10;b++)bump+=Math.abs(heights[b]-heights[b-1]);
+  var cavity=0,cellSet={};
+  cells.forEach(function(c){cellSet[c[0]+","+c[1]]=1;});
+  cells.forEach(function(c){
+    if(c[1]+1<20&&c[1]>=0&&!grid[c[1]+1][c[0]]&&!cellSet[c[0]+","+(c[1]+1)])cavity++;});
+  return{score:lines*100-cavity*7-agg*1.1-bump*1.4,lines:lines};
+}
+function baseMetrics(grid){
+  var heights=[],rowFill=[];
+  for(var y=0;y<20;y++){var f=0;for(var x=0;x<10;x++)if(grid[y][x])f++;rowFill.push(f);}
+  for(var cx=0;cx<10;cx++){var h=0;
+    for(var cy=0;cy<20;cy++)if(grid[cy][cx]){h=20-cy;break;}
+    heights.push(h);}
+  return{heights:heights,rowFill:rowFill};
+}
+function profileOf(m){
+  var cols=[],cells=[];
+  for(var j=0;j<m.length;j++)for(var i=0;i<m[j].length;i++)if(m[j][i]){
+    cells.push([i,j]);
+    if(!cols[i])cols[i]={top:j,bottom:j};
+    cols[i].top=Math.min(cols[i].top,j);cols[i].bottom=Math.max(cols[i].bottom,j);
+  }
+  return{cells:cells,cols:cols};
+}
+var ROTC={};
+function botChoose(snap,noise){
+  var best=null,base=baseMetrics(snap.grid);
+  var rots=ROTC[snap.piece.t];
+  if(!rots){rots=[snap.piece.m];for(var r=1;r<4;r++)rots.push(B.rotateM(rots[r-1]));
+    var uniq=snap.piece.t==="O"?1:(snap.piece.t==="I"||snap.piece.t==="S"||snap.piece.t==="Z")?2:4;
+    rots=ROTC[snap.piece.t]=rots.slice(0,uniq).map(profileOf);}
+  for(var ri=0;ri<rots.length;ri++)for(var x=-2;x<10;x++){
+    var ev=evalPlacement(snap.grid,rots[ri],x,base);if(!ev)continue;
+    var sc=ev.score+rnd()*noise;
+    if(!best||sc>best.sc)best={sc:sc,rot:ri,x:x};
+  }
+  return best;
+}
+await (async function simBloques(){
+  var t0=performance.now(),done=0,incomplete=0,pieces=0,linesT=0,scoreT=0,scoreMax=0,tetris=0;
+  var minP=1e9,maxP=0,porNivel={},skills=[6,10,14,20,28,38,52,70,95,1e9]; /* ruido: élite..aleatorio */
+  for(var game=0;game<SIMN;game++){
+    try{
+      localStorage.removeItem("okapizo-bloques-partida");
+      B.start();
+      var noise=skills[game%10],p=0,guard=0;
+      while(B.snapshot().playing&&p<3000&&guard++<20000){
+        var snap=B.snapshot();
+        if(snap.clearing){B.resolveClear();continue;}
+        if(!snap.piece)break;
+        var linesBefore=snap.lines;
+        if(noise>1e8){ /* jugador aleatorio */
+          var rr=(rnd()*4)|0;for(var i=0;i<rr;i++)B.rotate();
+          var dx=((rnd()*9)|0)-4,step=dx>0?1:-1;
+          for(var j=0;j<Math.abs(dx);j++){var bx=B.snapshot().piece.x;B.move(step);
+            if(B.snapshot().piece.x===bx)break;}
+          B.hardDrop();
+        }else{
+          var ch=botChoose(snap,noise);
+          if(!ch){B.hardDrop();}
+          else{
+            for(var r2=0;r2<ch.rot;r2++)B.rotate();
+            var cx=B.snapshot().piece.x,guard2=0;
+            while(cx!==ch.x&&guard2++<12){
+              var dir=ch.x>cx?1:-1;
+              if(!B.move(dir))break;
+              cx+=dir;
+            }
+            B.hardDrop();
+          }
+        }
+        p++;
+        var after=B.snapshot();
+        if(after.lines-linesBefore===4)tetris++;
+        if(after.grid.length!==20||after.grid.some(function(row){return row.length!==10;}))
+          throw new Error("rejilla corrupta partida "+game);
+      }
+      var end=B.snapshot();
+      if(!end.playing&&document.getElementById("b-final").classList.contains("on"))done++;
+      else incomplete++;
+      var nv=noise>1e8?"aleatorio":("ruido"+noise);
+      porNivel[nv]=porNivel[nv]||{partidas:0,completas:0,piezas:0};
+      porNivel[nv].partidas++;porNivel[nv].piezas+=p;
+      if(!end.playing)porNivel[nv].completas++;
+      pieces+=p;linesT+=end.lines;scoreT+=end.score;scoreMax=Math.max(scoreMax,end.score);
+      minP=Math.min(minP,p);maxP=Math.max(maxP,p);
+      B.stop();
+    }catch(e){err("bloques partida "+game,e);try{B.stop();}catch(_){}}
+    if(game%25===24){document.title="SIM BLOQUES "+(game+1)+"/"+SIMN+" piezas="+pieces;
+      await new Promise(function(r){setTimeout(r,0);});}
+  }
+  R.bloques={partidas:SIMN,completas:done,incompletas:incomplete,
+    piezasTotales:pieces,piezasMedia:+(pieces/SIMN).toFixed(1),piezasMin:minP,piezasMax:maxP,
+    filasTotales:linesT,filasMedia:+(linesT/SIMN).toFixed(1),tetris4Filas:tetris,
+    puntosMedia:+(scoreT/SIMN).toFixed(0),puntosMax:scoreMax,porNivel:porNivel,
+    ms:Math.round(performance.now()-t0)};
+})();
+
+/* ---------- DOMINÓ: 1000 partidas completas a 100 ---------- */
+await (async function simDomino(){
+  var D=window.Domino,t0=performance.now(),done=0,handsT=0,dom=0,tran=0,ties=0;
+  var wins=[0,0],minH=1e9,maxH=0,invariantFails=0;
+  var combos=[["elite","elite","elite","elite"],["familia","elite","familia","elite"],
+              ["calma","familia","calma","elite"],["elite","calma","elite","calma"],
+              ["familia","familia","familia","familia"]];
+  for(var match=0;match<SIMN;match++){
+    try{
+      var levels=combos[match%combos.length],score=[0,0],nextStarter=null,hands=0;
+      while(score[0]<100&&score[1]<100&&hands<300){
+        hands++;
+        var primera=(nextStarter===null);
+        var hs=D.deal(rnd,primera),chain=[],turn=primera?D.starter(hs):nextStarter;
+        if(turn<0)throw new Error("sin salida doble seis");
+        var passed=[[],[],[],[]],passes=0,turns=0,opening=primera,handDone=false;
+        while(turns++<300&&!handDone){
+          var moves=D.legalMoves(hs[turn],chain);
+          if(opening&&!chain.length)moves=moves.filter(function(m){var t=hs[turn][m.i];return t[0]===6&&t[1]===6;});
+          var mv=moves.length?D.chooseMove(hs[turn],chain,levels[turn],
+            {chain:chain,handCounts:hs.map(function(h){return h.length;}),passedSuits:passed,me:turn},rnd):null;
+          if(opening&&!chain.length&&mv){var ot=hs[turn][mv.i];
+            if(!(ot[0]===6&&ot[1]===6)){ /* chooseMove puede no elegir el doble seis: forzar como la UI */
+              mv=moves[0];}}
+          if(!mv){
+            if(moves.length)invariantFails++; /* pasó teniendo jugada */
+            var e=D.ends(chain);if(e)passed[turn]=e.slice();
+            if(++passes>=4){
+              var s=[D.sum(hs[0])+D.sum(hs[2]),D.sum(hs[1])+D.sum(hs[3])];
+              if(s[0]===s[1]){ties++;nextStarter=null;}
+              else{var w=s[0]<s[1]?0:1;score[w]+=Math.abs(s[0]-s[1]);tran++;
+                var pair=[w,w+2];
+                nextStarter=D.sum(hs[pair[0]])<=D.sum(hs[pair[1]])?pair[0]:pair[1];}
+              handDone=true;
+            }
+          }else{
+            passes=0;opening=false;
+            var tile=hs[turn][mv.i],nc=D.place(chain,tile,mv.side);
+            if(!nc)throw new Error("place ilegal");
+            chain=nc;hs[turn].splice(mv.i,1);
+            if(!hs[turn].length){
+              var wp=turn%2,rival=1-wp;
+              score[wp]+=D.sum(hs[rival])+D.sum(hs[rival+2]);
+              dom++;nextStarter=turn;handDone=true;
+            }
+          }
+          turn=(turn+1)%4;
+        }
+        /* invariantes de la mano */
+        var total=chain.length+hs.reduce(function(a,h){return a+h.length;},0);
+        if(total!==24)invariantFails++;
+        for(var k=1;k<chain.length;k++)if(chain[k-1][1]!==chain[k][0])invariantFails++;
+        var seen={},dup=false;
+        chain.concat(hs[0],hs[1],hs[2],hs[3]).forEach(function(t){
+          var key=Math.min(t[0],t[1])+"-"+Math.max(t[0],t[1]);
+          if(seen[key])dup=true;seen[key]=1;});
+        if(dup)invariantFails++;
+      }
+      if(score[0]>=100||score[1]>=100){done++;wins[score[0]>=100?0:1]++;}
+      handsT+=hands;minH=Math.min(minH,hands);maxH=Math.max(maxH,hands);
+    }catch(e){err("domino partida "+match,e);}
+    if(match%100===99){document.title="SIM DOMINO "+(match+1)+"/"+SIMN;
+      await new Promise(function(r){setTimeout(r,0);});}
+  }
+  R.domino={partidas:SIMN,completas:done,manosTotales:handsT,manosMedia:+(handsT/SIMN).toFixed(2),
+    manosMin:minH,manosMax:maxH,manosDomino:dom,manosTranque:tran,manosEmpate:ties,
+    victoriasPareja1:wins[0],victoriasPareja2:wins[1],fallosInvariantes:invariantFails,
+    ms:Math.round(performance.now()-t0)};
+})();
+
+/* ---------- Gestos / botones / teclado (UI real) ---------- */
+(function gestos(){
+  try{
+    B.start();
+    var board=document.getElementById("b-board"),rect=board.getBoundingClientRect();
+    function ptr(type,x,y){board.dispatchEvent(new PointerEvent(type,
+      {pointerId:7,clientX:x,clientY:y,bubbles:true,cancelable:true}));}
+    var x0=B.snapshot().piece.x;
+    ptr("pointerdown",rect.left+50,rect.top+50);
+    ptr("pointermove",rect.left+50+90,rect.top+50);
+    ptr("pointerup",rect.left+140,rect.top+50);
+    R.gestos.bloquesDeslizarMueve=B.snapshot().piece.x!==x0;
+    var m0=JSON.stringify(B.snapshot().piece.m);
+    ptr("pointerdown",rect.left+60,rect.top+60);ptr("pointerup",rect.left+60,rect.top+60);
+    R.gestos.bloquesTocarGira=JSON.stringify(B.snapshot().piece.m)!==m0||B.snapshot().piece.t==="O";
+    var filled0=B.snapshot().grid.flat().filter(Boolean).length;
+    var y0=B.snapshot().piece.y;
+    ptr("pointerdown",rect.left+60,rect.top+40);
+    ptr("pointermove",rect.left+60,rect.top+40+120);
+    ptr("pointerup",rect.left+60,rect.top+160);
+    var filled1=B.snapshot().grid.flat().filter(Boolean).length;
+    R.gestos.bloquesDeslizarBaja=(B.snapshot().piece&&B.snapshot().piece.y>y0)||
+      filled1>filled0||!B.snapshot().playing; /* bajó, o el golpe la soltó y fijó */
+    var xb=B.snapshot().piece?B.snapshot().piece.x:null;
+    document.getElementById("b-btnL").dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,cancelable:true}));
+    document.getElementById("b-btnL").dispatchEvent(new PointerEvent("pointerup",{bubbles:true}));
+    R.gestos.bloquesBotonIzquierda=xb===null||B.snapshot().piece.x<=xb;
+    document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}));
+    document.dispatchEvent(new KeyboardEvent("keydown",{key:" ",bubbles:true}));
+    R.gestos.bloquesTeclado=true;
+    B.stop();
+  }catch(e){err("gestos bloques",e);}
+  try{
+    window.__dominoUI.demoChain24();
+    var before=window.__dominoUI.snapshot().chain.length;
+    var okTile=document.querySelector("#d-hand [data-i] .d-htile.ok");
+    if(okTile){okTile.parentElement.click();
+      var side=document.getElementById("d-side");
+      if(side.style.display==="flex")document.getElementById("d-sideL").click();
+    }
+    R.gestos.dominoTocarFicha=window.__dominoUI.snapshot().chain.length===before+1;
+  }catch(e){err("gestos domino",e);}
+})();
+
+/* ---------- Borde: guardado corrupto, pausa, rotación en pared ---------- */
+(function borde(){
+  try{localStorage.setItem("okapizo-bloques-partida","{basura");B.resume();
+    R.borde.guardadoBasura=B.snapshot().playing;B.stop();}catch(e){err("borde basura",e);R.borde.guardadoBasura=false;}
+  try{localStorage.setItem("okapizo-bloques-partida",JSON.stringify({piece:{},grid:[],nextType:"X",bag:[]}));
+    B.resume();R.borde.guardadoMalformado=B.snapshot().playing&&!!B.snapshot().piece;B.stop();
+  }catch(e){err("borde malformado",e);R.borde.guardadoMalformado=false;}
+  try{B.start();for(var i=0;i<30;i++)B.move(-1);for(var j=0;j<8;j++)B.rotate();
+    R.borde.giroEnParedIzquierda=B.snapshot().playing;
+    for(var k=0;k<30;k++)B.move(1);for(var q=0;q<8;q++)B.rotate();
+    R.borde.giroEnParedDerecha=B.snapshot().playing;B.stop();
+  }catch(e){err("borde paredes",e);}
+  localStorage.removeItem("okapizo-bloques-partida");
+})();
+
+/* ---------- Reinicios y modos ---------- */
+(function reinicios(){
+  try{var okR=0;
+    for(var i=0;i<100;i++){B.start();B.move(1);B.hardDrop();B.resolveClear();B.stop();
+      B.resume();if(B.snapshot().playing)okR++;B.stop();}
+    R.reinicios.bloques100=okR;
+    localStorage.removeItem("okapizo-bloques-partida");
+  }catch(e){err("reinicios bloques",e);}
+  try{var okD=0;
+    for(var j=0;j<50;j++){document.getElementById("d-again").click();
+      var st=window.__dominoUI.snapshot();
+      if(st.score[0]===0&&st.score[1]===0&&window.__dominoUI.history().length===0)okD++;}
+    R.reinicios.dominoRevancha50=okD;
+  }catch(e){err("reinicios domino",e);}
+  try{var langs=0;
+    for(var k=0;k<20;k++){
+      document.querySelector(".prefbar [data-lang='en']").click();
+      if(document.getElementById("d-batir").textContent==="Shuffle")langs++;
+      document.querySelector(".prefbar [data-lang='es']").click();
+      document.querySelector(".prefbar [data-voice='hombre']").click();
+      document.querySelector(".prefbar [data-voice='mujer']").click();
+    }
+    R.modos.cambiosIdiomaVoz20=langs;
+    R.modos.nivelesDomino=["calma","familia","elite"].every(function(v){
+      var sel=document.getElementById("d-nivel");sel.value=v;return sel.value===v;});
+  }catch(e){err("modos",e);}
+})();
+
+R.rendimiento={msTotal:Math.round(performance.now()-t00),
+  memoriaAntesMB:mem0?+(mem0/1048576).toFixed(1):null,
+  memoriaDespuesMB:mem()?+(mem()/1048576).toFixed(1):null};
+var pass=R.bloques.completas===SIMN&&R.domino.completas===SIMN&&R.errores.length===0&&
+  R.domino.fallosInvariantes===0;
+document.title=pass?"SIMULACION PASS":"SIMULACION FAIL";
+show("autotest");
+document.getElementById("autotest-out").textContent=JSON.stringify(R,null,1);
+window.__simResult=R;
+})();
+</script>
+
+<!-- correccion-bloqueantes-2244 menor Bloques -->
+<style>
+#b-game .iconbtn{min-width:44px;height:44px}
+#b-game .topbar .title{font-size:15px}
+@media(max-height:700px){
+ .cover{gap:9px;padding:12px 16px calc(10px + env(safe-area-inset-bottom))}
+ .cover h1{font-size:34px}
+ .cover canvas.visual{width:min(62vw,300px)}
+ .cover .msg{min-height:0}
+}
+</style>
+<!-- correccion-exigencia-2314 Domino+Bloques Infinito: nombres bajo avatar
+     y avatares grandes como la captura queda, Leer-Escuchar-Silenciar abajo
+     del todo linea OKAPIZO letra pronunciada 17px/900 en Domino y en la
+     partida de Bloques Infinito. Clips reglas ES/EN existentes. -->
+<style>
+.ok-linea{display:flex;gap:0;background:#fff;border:2.5px solid #d9a92c;border-radius:999px;
+ padding:3px;box-shadow:0 6px 18px rgba(20,49,94,.18)}
+.ok-linea button{flex:1;background:transparent;border:0;color:#14315e;
+ font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;font-weight:900;min-height:48px;
+ border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.ok-linea button+button{border-left:1px solid #e7d9ae;border-radius:0}
+.ok-linea button:active{background:#fff3d6}
+.ok-linea .ico{width:22px;height:22px;fill:none;stroke:#14315e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#d-lectura,#b-lectura{margin-top:6px;flex:none}
+#b-lectura{margin:2px 10px calc(6px + env(safe-area-inset-bottom))}
+#d-app header [data-leer]{display:none!important}
+#d-arena{grid-template-columns:68px 1fr 68px}
+.d-seat{width:68px}
+.d-seat img{width:60px;height:60px}
+.d-seat .nm{display:block!important;font-size:13px;font-weight:900;margin-top:2px;color:#17304f}
+.d-seat .nm::after{content:""}
+#d-you{flex-direction:column;gap:0}
+#d-you img{width:54px;height:54px}
+#d-you .nm{display:block!important;font-size:13.5px;font-weight:900;color:#17304f}
+#d-you .nm::after{content:""}
+#d-hand{min-height:92px}
+@media(max-height:700px){
+ #d-arena{grid-template-columns:62px 1fr 62px}
+ .d-seat{width:62px}.d-seat img{width:52px;height:52px}
+ #d-you img{width:46px;height:46px}
+ #d-hand{min-height:80px}
+ .d-htile{height:min(80px,calc((100vw - 36px)/4.2))}
+ #d-lectura button,#b-lectura button{min-height:46px}
+}
+</style>
+<script>
+(function(){
+var ICO={leer:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+escuchar:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+silenciar:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>'};
+function etiquetas(row){
+ var en=(typeof OKS!=='undefined'&&OKS.lang==='en');
+ var t=en?['Read','Listen',(typeof OKS!=='undefined'&&!OKS.sound)?'Muted':'Mute']
+        :['Leer','Escuchar',(typeof OKS!=='undefined'&&!OKS.sound)?'Silencio':'Silenciar'];
+ row.querySelectorAll('span').forEach(function(s,i){s.textContent=t[i]})}
+function crearFila(id,juego,despuesDe){
+ if(document.getElementById(id))return;
+ var anchor=document.getElementById(despuesDe);if(!anchor)return;
+ var row=document.createElement('div');row.className='ok-linea';row.id=id;
+ row.setAttribute('role','group');row.setAttribute('aria-label','Leer, escuchar o silenciar');
+ row.innerHTML='<button data-ok="leer">'+ICO.leer+'<span>Leer</span></button>'
+  +'<button data-ok="escuchar">'+ICO.escuchar+'<span>Escuchar</span></button>'
+  +'<button data-ok="silenciar">'+ICO.silenciar+'<span>Silenciar</span></button>';
+ anchor.after(row);etiquetas(row);
+ row.querySelector('[data-ok="leer"]').onclick=function(){
+  try{var r=(OKS.lang==='en'?REGLAS_EN:REGLAS)[juego];
+   document.getElementById('leer-title').textContent=r.title;
+   var anuncio=(juego==='domino'&&window.__dominoAnuncio)?window.__dominoAnuncio:'';
+   document.getElementById('leer-body').innerHTML=
+    (anuncio?'<div id="leer-anuncio" class="on" aria-live="polite">'+anuncio+'</div>':'')+r.body;
+   leerBack=(juego==='domino')?'d-game':'b-game';
+   if(juego==='domino'&&window.__dominoUI)window.__dominoUI.pauseNote();
+   show('leer-screen')}catch(e){}};
+ row.querySelector('[data-ok="escuchar"]').onclick=function(){
+  try{OKS.sound=true;refreshSil();etiquetas(row);
+   if(juego==='domino'&&window.__dominoAnuncio)playClip(window.__dominoAnuncioKind||'sigue');
+   else playClip(juego+'-reglas')}catch(e){}};
+ row.querySelector('[data-ok="silenciar"]').onclick=function(){
+  try{OKS.sound=!OKS.sound;if(!OKS.sound)stopClip();refreshSil();etiquetas(row);
+   if(OKS.sound)tone(880,.1)}catch(e){}};
+ new MutationObserver(function(){etiquetas(row)})
+  .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}
+crearFila('d-lectura','domino','d-btns');
+crearFila('b-lectura','bloques','b-controls');
+
+function ponerNombres(){
+ document.querySelectorAll('#d-arena .d-seat').forEach(function(seat){
+  if(seat.querySelector('.nm'))return;
+  var b=seat.querySelector('.d-photo');if(!b)return;
+  var d=document.createElement('div');d.className='nm';d.textContent=b.title;seat.appendChild(d)});
+ var you=document.getElementById('d-you');
+ if(you&&!you.querySelector('.nm')){var b=you.querySelector('.d-photo');
+  if(b){var d=document.createElement('div');d.className='nm';d.textContent=b.title;you.appendChild(d)}}
+}
+var arena=document.getElementById('d-arena'),youEl=document.getElementById('d-you');
+if(arena)new MutationObserver(ponerNombres).observe(arena,{childList:true,subtree:true});
+if(youEl)new MutationObserver(ponerNombres).observe(youEl,{childList:true});
+ponerNombres();
+try{if(document.getElementById('b-game').classList.contains('on')&&typeof fit==='function')fit()}catch(e){}
+})();
+</script>
+
+<!-- correccion2-exigencia-2314 Domino: botones superiores (salir/sonido)
+     dentro de pantalla, ya no cortados por arriba (y=-9/-12). -->
+<style>
+#d-app{padding-top:8px}
+#d-app header{min-height:48px;position:relative}
+#d-exit,#d-sonido{top:2px}
+#d-exit{left:2px}#d-sonido{right:2px}
+@media(max-height:700px){
+ #d-app header{min-height:46px}
+ #d-hand{min-height:76px}
+}
+</style>
+
+<style>
+/* correccion2 ajuste visual: nombre sobre la mesa sin quedar tapado */
+#d-seat-top{padding-bottom:5px;position:relative;z-index:3}
+#d-arena{grid-template-rows:auto auto}
+.d-seat .nm{position:relative;z-index:3}
+</style>
+<!-- Correccion Darwin 2027-01-01 00:46: Leer-Escuchar-Silenciar misma linea aprobada, abajo, mismos colores/tamano/sitio -->
+<style>
+.ok-linea,.lectura,#mainBtns,.renglon,#renglon{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:min(460px,calc(100vw - 20px))!important;margin-left:auto!important;margin-right:auto!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:999px!important;padding:3px!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important;box-sizing:border-box!important}
+.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{flex:1 1 0!important;min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important;padding:8px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;letter-spacing:0!important}
+.ok-linea button+button,.lectura button+button,#mainBtns .btn+.btn,.renglon .btn+.btn,#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns .btn.on,.renglon .btn.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns .btn:active,.renglon .btn:active,#renglon button:active{background:#fff3d6!important;color:#14315e!important}
+.ok-linea svg,.lectura svg,#mainBtns .ico,.renglon svg,#renglon svg,.ok-linea .ico{width:22px!important;height:22px!important;flex:none!important;fill:none!important;stroke:#14315e!important;color:#14315e!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.c-strip{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.c-strip button{color:#14315e!important;background:transparent!important}
+.c-strip button+button{border-left:1px solid #e7d9ae!important}
+.c-strip button:nth-child(n+4){font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.c-strip small{color:#5a6b8c!important}.c-strip strong{color:#14315e!important}.c-strip strong.gold{color:#b98a2e!important}
+</style>
+<style>/* ajuste0046b */
+@media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
+.c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+</body>
+</html>

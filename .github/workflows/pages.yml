@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tamano del sitio
-        run: du -sh . && du -sh */ 2>/dev/null | sort -h | tail -20 && ls -lh beta/datos16-1.js
+        run: du -sh . && du -sh */ 2>/dev/null | sort -h | tail -20 && ls -lh beta/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

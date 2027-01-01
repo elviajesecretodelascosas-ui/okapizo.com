@@ -1,0 +1,1175 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Cartas OKAPIZO — Brisca · Uno familiar</title>
+
+
+<style id="okapizo-capa-unica-correcciones13">
+
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#04122e;color:#fff;min-height:100dvh;overflow-x:hidden}
+#app{max-width:430px;margin:0 auto;min-height:100dvh;padding-bottom:84px;background:radial-gradient(130% 55% at 50% 0%,#173f82 0%,#081c40 52%,#04122e 100%);display:flex;flex-direction:column;padding:10px 12px 14px;gap:8px;position:relative}
+#app:before{content:'';position:absolute;inset:8px 18px auto;height:430px;border:2px solid rgba(232,196,118,.5);border-bottom:none;border-radius:190px 190px 0 0;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;position:relative;z-index:3}
+.chip{border:1.5px solid #e8c476;border-radius:999px;padding:7px 10px;font-weight:800;font-size:12.5px;background:rgba(4,18,46,.72);white-space:nowrap;color:#f7ecd2;cursor:pointer}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c476;background:rgba(4,18,46,.72);color:#fff;font-size:19px;cursor:pointer;flex:0 0 42px}
+.scene{position:relative;z-index:1}
+.rivals{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:0 8px;align-items:end}
+.rival{text-align:center;position:relative}
+.rival img{width:100%;height:130px;border-radius:18px;object-fit:cover;object-position:center 22%;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.rival.folded img{opacity:.45;filter:grayscale(.6)}
+.rival .tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:rgba(4,18,46,.94);border:1.5px solid #e8c476;border-radius:13px;padding:4px 12px;font-weight:900;font-size:14px;line-height:1.15;min-width:78px;z-index:2;white-space:nowrap}
+.rival .tag small{display:block;color:#ffe9a8;font-size:11.5px;font-weight:800}
+.rival.turn img{filter:drop-shadow(0 0 16px rgba(255,233,168,.85))}
+.rival .iaBadge{position:absolute;top:6px;right:6px;background:#14264a;color:#fff;font-size:11px;font-weight:900;letter-spacing:.7px;border-radius:999px;padding:2px 9px;border:1.5px solid #e8c476;z-index:3}
+.rival .rivalAvatar{width:100%;height:130px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:74px;background:radial-gradient(circle at 34% 28%,#ffffffcc,#e8c476 62%,#b97e08);filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.names .rivalEdit{display:flex;align-items:center;gap:8px;margin-top:8px}
+.names .rivalEdit .miniAvatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;background:#fdf3d7;border:2px solid #e8c476;cursor:pointer}
+.names .rivalEdit .miniAvatar img{width:100%;height:100%;object-fit:cover}
+.names .rivalEdit label{flex:1}
+.names .photoBtn{background:#14264a;color:#fff;border-radius:11px;padding:9px 11px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.rival.turn .tag{background:#e8b64c;color:#3a2703}.rival.turn .tag small{color:#3a2703}
+.table{min-height:202px;margin:-12px -12px 0;background:radial-gradient(85% 100% at 50% 15%,#1a4da0,#0a2a63 68%,#071c42);border-top:3px solid #c99b45;border-radius:50% 50% 18px 18px/34% 34% 18px 18px;box-shadow:inset 0 18px 38px rgba(255,255,255,.08),inset 0 -28px 44px rgba(0,0,0,.42);position:relative;padding:34px 14px 14px}
+.table:before{content:'';position:absolute;inset:20px 32px;border:1.5px solid rgba(232,196,118,.32);border-radius:50%;pointer-events:none}
+.tinfo{text-align:center;font-weight:800;font-size:13.5px;color:#ffe9a8;position:relative;z-index:2;min-height:20px}
+.center{display:flex;justify-content:center;align-items:center;gap:16px;position:relative;z-index:2;margin-top:8px;flex-wrap:wrap}
+.slotlab{text-align:center;font-size:11.5px;font-weight:800;color:#cfe0ff;margin-top:4px;max-width:92px}
+.card{width:84px;height:120px;border-radius:12px;border:2.5px solid #e9dfc8;overflow:hidden;position:relative;background:linear-gradient(180deg,#fffdf6,#f6edd8);flex:0 0 auto;box-shadow:0 12px 22px rgba(0,0,0,.42);color:#26324a}
+.card.sm{width:62px;height:90px;border-radius:9px}.card.lg{width:92px;height:132px}
+.card.back{background:linear-gradient(155deg,#173f82,#04122e);border-color:#f5ead0;color:#e8c476;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px}
+.card.back small{font-size:10.5px;font-weight:900;color:#fff}
+.corner{position:absolute;top:4px;left:6px;font-size:17px;font-weight:900;line-height:1.05;z-index:3;text-align:center}
+.corner small{display:block;font-size:13px}
+.corner.br{top:auto;left:auto;right:6px;bottom:4px;transform:rotate(180deg)}
+.pips{position:absolute;inset:14px 12px}
+.pip{position:absolute;transform:translate(-50%,-50%);line-height:0}
+.pip svg{display:block}
+.fig{position:absolute;inset:16px 10px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fig .fname{font-size:11px;font-weight:900;letter-spacing:.14em;color:#7a5a16}
+.uno{height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+
+.uno b{position:relative;font-size:50px;font-weight:900;font-style:italic;z-index:1;text-shadow:1.5px 1.5px 0 rgba(0,0,0,.18)}
+.uno .corner{color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);font-style:italic}
+.card.sm .uno b{font-size:36px}.card.lg .uno b{font-size:56px}
+.land{animation:land .45s ease}@keyframes land{from{transform:translateY(-46px) rotate(-6deg) scale(1.12)}to{transform:none}}
+.winner{display:none;text-align:center;background:linear-gradient(180deg,#ffe9a8,#e8b64c);color:#3a2703;border-radius:22px;padding:12px 16px;font-weight:900;font-size:19px;line-height:1.3;position:relative;z-index:4;box-shadow:0 12px 28px rgba(232,182,76,.35)}
+.winner.show{display:block;animation:land .45s ease}
+.winner small{display:block;font-size:14px;font-weight:800;margin-top:3px}
+.msg{min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(4,18,46,.92);border:1.5px solid #e8c476;border-radius:22px;padding:9px 16px;font-weight:800;font-size:15.5px;line-height:1.35;position:relative;z-index:3}
+/* Mano del usuario: cada carta entera, separada y legible, sin montar unas sobre otras */
+.hand{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;align-content:flex-start;gap:12px 10px;min-height:0;padding:14px 2px 6px;position:relative;z-index:2}
+.hand .slot{margin:0;flex:0 0 auto}
+.hand .card{cursor:pointer;transition:box-shadow .22s}
+.hand .slot.playable .card{box-shadow:0 0 0 3px #ffe9a8,0 0 22px rgba(255,233,168,.75),0 14px 24px rgba(0,0,0,.5)}
+.hand .slot.dim .card{opacity:.86}
+.hand:not(.few) .card{width:84px;height:120px}
+.btnrow{display:flex;gap:9px;position:relative;z-index:3;flex-wrap:wrap}
+.btn{flex:1;border-radius:999px;padding:12px 8px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid rgba(232,196,118,.65);background:rgba(4,18,46,.62);color:#f7ecd2;min-width:86px}
+.btn.gold{background:linear-gradient(180deg,#ffe9a8,#e8b64c);color:#3a2703;border:none;font-size:17px;box-shadow:0 10px 24px rgba(232,182,76,.3)}
+.btn:disabled{opacity:.45}
+.path{display:flex;align-items:center;justify-content:center}
+.path .node{width:44px;height:44px;border-radius:50%;border:2px solid #e8c476;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;background:rgba(255,255,255,.07);color:#9db8e8;position:relative;flex:0 0 44px;cursor:pointer}
+.path .node.on{background:linear-gradient(180deg,#ffe9a8,#e8b64c);color:#3a2703;box-shadow:0 0 18px rgba(232,182,76,.55)}
+.path .node.done{background:#17479c;color:#ffe9a8}.path .node small{position:absolute;bottom:-11px;font-size:11px}
+.path .line{flex:1;height:3px;background:rgba(232,196,118,.45);max-width:42px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;position:relative;z-index:3}
+.gameopt{border:2px solid rgba(232,196,118,.45);background:rgba(4,18,46,.72);color:#fff;border-radius:18px;padding:10px 4px 9px;font-weight:900;cursor:pointer;font-size:14.5px;line-height:1.25}
+.gameopt small{display:block;font-weight:700;color:#cfe0ff;font-size:11.5px;margin-top:3px}
+.gameopt .mini{display:flex;justify-content:center;margin:2px 0 8px;height:74px;align-items:flex-end;overflow:visible}
+.gameopt .mini .card{width:46px;height:66px;border-radius:7px;border-width:2px}
+.gameopt .mini .corner{font-size:12px;top:2px;left:3px}
+.gameopt .mini .fig{inset:8px 2px 6px}.gameopt .mini .fig svg{max-width:30px;height:auto}
+.gameopt .mini .fname{font-size:7.5px}
+.gameopt .mini .card{margin-left:-24px;transition:transform .2s}.gameopt .mini .card:first-child{margin-left:0}
+.gameopt .mini .card:nth-child(1){transform:rotate(-13deg) translateY(4px)}
+.gameopt .mini .card:nth-child(2){transform:rotate(-4deg);z-index:2}
+.gameopt .mini .card:nth-child(3){transform:rotate(5deg);z-index:3}
+.gameopt .mini .card:nth-child(4){transform:rotate(14deg) translateY(4px);z-index:4}
+.gameopt .mark{display:block;font-size:11px;font-weight:900;color:#ffe9a8;min-height:14px;margin-top:3px;letter-spacing:.06em}
+.gameopt.sel .mark:before{content:'✓ ELEGIDO · TOCAR = JUGAR'}
+.gameopt:not(.sel) .mark:before{content:'TOCAR = JUGAR'}
+.gameopt.sel{border-color:#ffe9a8;background:rgba(232,182,76,.2);box-shadow:0 0 0 2px rgba(255,233,168,.35)}
+.pills{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;position:relative;z-index:3}
+.pill{border:1.5px solid rgba(232,196,118,.55);background:rgba(4,18,46,.72);color:#fff;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;font-size:13.5px}
+.pill.sel{background:linear-gradient(180deg,#ffe9a8,#e8b64c);color:#3a2703;border-color:transparent}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:3}
+.names label{font-size:11.5px;font-weight:800;color:#cfe0ff;text-align:center;display:block}
+.names input{width:100%;margin-top:4px;border-radius:12px;border:1.5px solid #e8c476;padding:9px 4px;text-align:center;font-weight:800;background:rgba(4,18,46,.72);color:#fff;font-size:14px}
+.panel{background:#fffaf0;color:#0b2a5e;border-radius:20px;padding:18px 20px;line-height:1.65;font-size:15px;border:1px solid #e8c476;position:relative;z-index:3}
+.panel p{margin-bottom:7px}.panel h3{margin:10px 0 4px;font-size:15.5px}
+.voice{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.voice button{border-radius:999px;padding:8px 15px;border:1.5px solid #b97e1e;background:#fff;color:#0b2a5e;font-weight:800;cursor:pointer}
+.voice button.sel{background:#e8b64c;color:#3a2703}
+.colors{display:flex;gap:12px;justify-content:center;padding:4px;position:relative;z-index:3}
+.colors button{width:52px;height:52px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.tutorial{background:linear-gradient(180deg,#fffaf0,#f7ecd2);color:#0b2a5e;border:2px solid #e8c476;border-radius:22px;padding:16px 18px;position:relative;z-index:5;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.tutorial h3{font-size:18px;margin-bottom:6px}.tutorial p{line-height:1.55;font-size:15px}
+.tutorial .dots{text-align:center;letter-spacing:6px;color:#b97e1e;margin:10px 0 2px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:3}
+.stat{background:rgba(4,18,46,.72);border:1.5px solid rgba(232,196,118,.55);border-radius:16px;padding:9px 4px;text-align:center}
+.stat b{display:block;font-size:19px;color:#ffe9a8}.stat small{font-size:11px;font-weight:800;color:#cfe0ff;line-height:1.25;display:block}
+.hidden{display:none!important}
+#btnEscuchar{background:linear-gradient(180deg,#2f7fe0,#1453b8);color:#fff;font-weight:900}
+#mainBtns{gap:6px;flex-wrap:nowrap}#mainBtns .btn{min-width:0;padding:8px 2px;font-size:14px;white-space:nowrap;min-height:40px}#mainBtns .btn:nth-child(1){flex:.72}#mainBtns .btn:nth-child(2){flex:1.05}#mainBtns .btn:nth-child(3){flex:1.35;font-size:13.5px}@media(max-width:360px){#mainBtns .btn{font-size:12.5px;padding:7px 1px}#mainBtns .btn:nth-child(3){font-size:12px}}
+#btnLeer{background:linear-gradient(180deg,#ffe98a,#f5b921);color:#081a3d;font-weight:900}
+#leer h3,#leer p,.msg,.winner,.tutorial h3,.tutorial p{cursor:pointer}
+@media(max-width:360px){.chip{font-size:12px;padding:6px 9px}.rival img{height:132px}.rivals{gap:18px}.table{min-height:215px;padding-top:30px}.card{width:72px;height:104px}.card.sm{width:54px;height:78px}.card.lg{width:80px;height:116px}.hand{gap:10px 8px}.hand:not(.few) .card{width:80px;height:114px}.uno b{font-size:42px}.gameopt{font-size:13px}}
+
+/* ===== Inicio limpio: solo los tres mazos ===== */
+body.home .top,body.home .scene,body.home #path{display:none!important}
+body.home #app:before{display:none}
+#home{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 0 10px}
+.decks{display:flex;flex-direction:column;gap:26px}
+.deckopt{background:none;border:none;color:#fff;cursor:pointer;padding:0;font:inherit}
+.deckopt:active .deckfan{transform:scale(.98)}
+.deckfan{display:flex;justify-content:center;align-items:flex-end;height:172px;transition:transform .18s}
+.deckfan .card{width:106px;height:152px;margin-left:-54px;border-radius:11px}
+.deckfan .card:first-child{margin-left:0}
+.deckfan .card:nth-child(1){transform:rotate(-15deg) translateY(9px)}
+.deckfan .card:nth-child(2){transform:rotate(-7deg) translateY(2px);z-index:2}
+.deckfan .card:nth-child(3){transform:rotate(0deg) translateY(-4px);z-index:3}
+.deckfan .card:nth-child(4){transform:rotate(7deg) translateY(2px);z-index:4}
+.deckfan .card:nth-child(5){transform:rotate(15deg) translateY(9px);z-index:5}
+.deckname{display:block;text-align:center;font-size:25px;font-weight:900;margin-top:10px;letter-spacing:.01em}
+.deckname small{color:#ffe9a8;font-size:13.5px;font-weight:800;margin-left:9px}
+.card .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.card .court{position:absolute;inset:11px 12px;border:1.5px solid #b8a678;background:linear-gradient(180deg,#fdf6e0,#f3e5c3);overflow:hidden}
+.card .court svg{width:100%;height:100%;display:block}
+.card.sm .court{inset:10px 11px}
+.uno .oval{position:absolute;width:126%;height:62%;background:#fff;border-radius:50%;transform:rotate(-24deg)}
+.uno .sym{position:relative;z-index:1;line-height:0;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.22))}
+.settings{margin-top:14px;border-top:1px solid #e8c476;padding-top:12px}
+.settings h3{margin-top:0}
+@media(max-width:360px){.deckfan{height:148px}.deckfan .card{width:90px;height:130px;margin-left:-47px}.deckname{font-size:21px}.decks{gap:20px}}
+
+
+:root{--ok-azul:#0b2a5b;--ok-azul2:#123a7d;--ok-oro:#d9a441;--ok-oro2:#f2c94c;--ok-crema:#fff8ec}
+html,body,button,input,select,textarea{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#portada-enganche img,img[src*="game-covers"]{object-fit:contain!important;object-position:center!important;background:#071a3a}
+#portada-enganche img{width:100%!important;height:auto!important;max-height:62dvh;flex:none!important}
+.scene,.cat img,.hero img{object-fit:contain!important;object-position:center!important;background:#0b2a5b}
+#portada-enganche h1{background:transparent!important;box-shadow:none!important;border:0!important}
+.x{object-fit:contain!important;object-position:center!important;background:#0b2a5b}
+
+
+/* Tokens muestreados del borrador aprobado: crema #fff4e6, marino #002050-#003070, dorado infinito #f0a818 */
+:root{--ok-crema:#fff4e6;--ok-card:#fffaf1;--ok-azul:#00275c;--ok-azul2:#003a7d;--ok-oro:#f0a818;--ok-oro-suave:#fdeec9;--ok-cielo:#dcecf8;--ok-borde:#ead9b8;--ok-texto:#00275c}
+html,body,button,input,select,textarea{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+/* Opcion marcada: relleno marino, borde dorado, como Mujer/Listo del borrador */
+.chip.on,.opt.on,.opt.sel,.cat.on,.btn.on,button.on,button.sel,button[aria-pressed="true"],.lv button.on,[data-voz].on{background:var(--ok-azul)!important;color:#fff!important;border-color:var(--ok-oro)!important;box-shadow:0 0 0 2px var(--ok-oro-suave),0 6px 16px rgba(0,39,92,.18)!important}
+.chip,.opt,.cat,.card,.bigcard{border-color:var(--ok-borde)!important;border-radius:20px!important}
+.card,.cat,.bigcard{background:var(--ok-card)!important;box-shadow:0 6px 18px rgba(0,39,92,.08)!important}
+/* Portada enganche = pantalla Empezar del borrador: crema, titulo marino, boton marino pildora */
+#portada-enganche{background:var(--ok-crema)!important;color:var(--ok-azul)!important}
+#portada-enganche h1{color:var(--ok-azul)!important}
+#portada-enganche p{color:var(--ok-azul2)!important}
+#portada-enganche img{background:var(--ok-card)!important;border:2px solid var(--ok-borde)!important;border-radius:26px!important;box-shadow:0 10px 28px rgba(0,39,92,.14)!important;object-fit:contain!important}
+#portada-enganche button{background:var(--ok-azul)!important;color:#fff!important;border:2px solid var(--ok-azul)!important;border-radius:999px!important;box-shadow:0 8px 20px rgba(0,39,92,.25)!important}
+/* Boton principal Papa = Empezar del borrador */
+#empezarBtn,#closePanel,#cerrarLeer{background:var(--ok-azul)!important;color:#fff!important;border:2px solid var(--ok-azul)!important;border-radius:999px!important;box-shadow:0 8px 20px rgba(0,39,92,.28)!important;font-family:Inter,system-ui,sans-serif!important}
+#empezarBtn:active{transform:scale(.98)}
+.vozRow button{border:1.5px solid var(--ok-borde)!important;background:var(--ok-card)!important;color:var(--ok-azul)!important;border-radius:999px!important}
+.vozRow button.on{background:var(--ok-azul)!important;color:#fff!important;border-color:var(--ok-oro)!important}
+/* Socializar: pagina principal crema, escena completa amplia, todos visibles */
+.hero{background:var(--ok-crema)!important;color:var(--ok-azul)!important}
+.top h1{color:var(--ok-azul)!important}.top h1 span{color:var(--ok-oro)!important}
+.iconbtn{background:var(--ok-card)!important;color:var(--ok-azul)!important;border-color:var(--ok-borde)!important}
+.aviso{color:var(--ok-azul2)!important}
+.dots i{background:#e5d9bd!important}.dots i.on{background:var(--ok-oro)!important}
+.scene{object-fit:contain!important;object-position:center!important;background:var(--ok-card)!important;border:2px solid var(--ok-borde);box-shadow:0 8px 22px rgba(0,39,92,.12)}
+.scene-home{height:auto!important;aspect-ratio:1152/680;width:100%}
+.cat img{object-fit:contain!important;background:var(--ok-card)!important;height:64px!important}
+.btn-gold{background:var(--ok-azul)!important;color:#fff!important}
+.btn-navy{background:var(--ok-azul)!important}
+.btn-soft{background:var(--ok-cielo)!important;color:var(--ok-azul)!important}
+.opt .sp,.misfrase .sp{background:var(--ok-oro-suave)!important;color:var(--ok-azul)!important}
+
+
+
+h1,.titulo,.title{font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.02em;text-align:center!important;overflow-wrap:break-word}
+body{font-weight:400}button{font-family:Inter,system-ui,sans-serif!important}
+
+.gameopt:nth-child(1){border-color:#e0a458!important}.gameopt:nth-child(2){border-color:#00275c!important}.gameopt:nth-child(3){border-color:#d64545!important}
+.gameopt.on:nth-child(1){background:#b45f06!important;color:#fff!important}.gameopt.on:nth-child(2){background:#00275c!important;color:#f0a818!important}.gameopt.on:nth-child(3){background:linear-gradient(90deg,#d64545,#f0a818,#2e9e6b,#2f7fc4)!important;color:#fff!important}
+
+#mezcla{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 20%,#173f82f2,#04122ef5);text-align:center;padding:24px}
+#mezcla[hidden]{display:none!important}
+#mezcla .abanico{display:flex;justify-content:center;height:170px;align-items:flex-end}
+#mezcla .abanico .card{margin-left:-38px;animation:barajar .55s ease-in-out infinite alternate}
+#mezcla .abanico .card:first-child{margin-left:0}
+#mezcla .abanico .card:nth-child(2){animation-delay:.12s}#mezcla .abanico .card:nth-child(3){animation-delay:.24s}
+#mezcla .abanico .card:nth-child(4){animation-delay:.36s}#mezcla .abanico .card:nth-child(5){animation-delay:.48s}
+@keyframes barajar{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-34px) rotate(7deg)}}
+#mezcla h2{font-size:34px;font-weight:900;color:#ffe9a8;margin-top:18px}
+#mezcla p{font-size:18px;font-weight:800;color:#fff;margin-top:8px}
+#celebraC{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(120% 90% at 50% 20%,#173f82ee,#04122ef2);overflow:hidden}
+#celebraC[hidden]{display:none!important}
+#celebraC .confetti{position:absolute;inset:0;pointer-events:none}
+#celebraC .confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;opacity:.9;animation:caer linear infinite}
+@keyframes caer{to{transform:translateY(110vh) rotate(560deg)}}
+#celebraC .trofeo{font-size:84px;animation:land .6s ease;position:relative}
+#celebraC .palabra{font-size:min(15vw,72px);font-weight:900;color:#ffe9a8;line-height:1.1;animation:land .55s cubic-bezier(.2,1.5,.4,1);position:relative}
+#celebraC .detalle{font-size:20px;font-weight:800;color:#fff;margin-top:12px;max-width:360px;position:relative}
+#celebraC button{margin-top:28px;border:0;border-radius:18px;padding:18px 30px;font-size:20px;font-weight:900;background:linear-gradient(180deg,#ffe9a8,#e8b64c);color:#3a2703;cursor:pointer;position:relative}
+/* correcciones13: la carta jugable brilla sin moverse, el dedo la caza a la primera */
+
+.rivals{gap:14px;padding:0 4px}html,body{overflow-x:hidden}.msg{min-height:38px;padding:7px 14px;font-size:14px}
+
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/plus-jakarta-700.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/plus-jakarta-800.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-800.woff2) format('woff2');font-weight:800;font-display:swap}
+body{font-family:Inter,system-ui,sans-serif!important}
+h1,h2,h3,button,.btn,.title,.game-title,.card-title,[class*=title],[class*=Title]{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif!important}
+h1{font-size:clamp(26px,7vw,32px)!important;line-height:1.19!important;font-weight:800!important;text-align:center;letter-spacing:-.02em;overflow-wrap:break-word}
+h2{font-size:clamp(20px,5.5vw,24px)!important;line-height:1.25!important;font-weight:800!important;text-align:center;letter-spacing:-.015em;overflow-wrap:break-word}
+button{font-weight:700;overflow-wrap:break-word}
+p,li,label,input,textarea,select{font-family:Inter,system-ui,sans-serif}
+/*jakarta360*/@media(max-width:360px){button{font-size:13px!important;padding-left:6px!important;padding-right:6px!important;min-width:0}.big{padding:10px 6px!important}#bottom{gap:6px!important;left:8px!important;right:8px!important}#bottom button{flex:1 1 0!important;white-space:normal!important}#bottom .big{font-size:12px!important;gap:3px!important}#bottom svg{width:15px!important;height:15px!important}.rowLE{gap:2px!important;font-size:13px!important;flex-wrap:wrap!important;max-width:100vw!important;box-sizing:border-box!important}.rowLE button{padding:6px 3px!important}}
+
+#app{min-height:auto;padding-bottom:10px}.rivals{gap:14px}.rival img,.rival .rivalAvatar{height:104px}.table{min-height:168px;padding-top:26px;margin-top:-8px}.hand{padding-top:8px}.deckfan{height:150px}.deckfan .card{width:94px;height:136px}.decks{gap:14px}#mainBtns{position:sticky;bottom:0;background:#04122e;padding:6px 0;z-index:6}
+.tutorial{padding:10px 14px}.tutorial p{font-size:14px;line-height:1.4}.hand .slot{cursor:pointer;-webkit-tap-highlight-color:transparent}.hand .slot:active .card{transform:scale(.96)}
+
+html,body{margin:0!important;padding:0!important;width:100%!important;min-height:100dvh;overflow-x:hidden}
+#app,.sheet,.wrap,.container,main{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;border-radius:0!important;box-shadow:none!important;border-left:0!important;border-right:0!important;box-sizing:border-box}
+
+
+/* ===== Correcciones13: una sola capa, encuadre 412/320, letras en su recuadro ===== */
+html,body{overflow-x:hidden;max-width:100vw}
+button{min-width:0;overflow-wrap:break-word}
+#app{width:100%;box-sizing:border-box}
+.top{flex-wrap:wrap;justify-content:center}
+.chip{max-width:100%;overflow-wrap:break-word}
+.msg,.winner,.tinfo,.slotlab,.deckname{overflow-wrap:break-word;max-width:100%}
+.deckopt{width:100%;overflow:hidden}
+.deckfan{overflow:hidden;max-width:100%}
+#mainBtns{position:static!important;background:none!important}
+#mainBtns .btn{white-space:normal;line-height:1.15;min-height:44px}
+.btn{min-width:0;overflow-wrap:break-word}
+#leer{max-height:48dvh;overflow-y:auto}
+.hand .slot.playable .card{animation:brilloCarta 1.2s ease-in-out infinite}
+@keyframes brilloCarta{0%,100%{box-shadow:0 0 0 3px #ffe9a8,0 0 14px rgba(255,233,168,.55),0 14px 24px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 4px #ffd76a,0 0 30px rgba(255,215,106,.95),0 14px 24px rgba(0,0,0,.5)}}
+@media(max-width:360px){
+ .deckfan{height:128px}.deckfan .card{width:76px;height:110px;margin-left:-38px}
+ .decks{gap:12px}.deckname{font-size:20px;margin-top:6px}.deckname small{display:block;margin:2px 0 0}
+ #home{padding:4px 0}
+ .rivals{gap:10px;padding:0 2px}.rival img,.rival .rivalAvatar{height:92px}
+ .rival .tag{min-width:0;padding:3px 7px;font-size:12.5px;max-width:96%}
+ .table{min-height:164px;padding-top:24px;margin-top:-6px}
+ .path .node{width:38px;height:38px;flex-basis:38px}
+ #mainBtns .btn{font-size:12.5px;padding:7px 2px}
+ .msg{font-size:14px;min-height:44px;padding:8px 10px}
+ .rival img,.rival .rivalAvatar{height:74px}
+ .table{min-height:140px;padding-top:20px}
+ .card.sm{width:50px;height:72px}
+ .hand{gap:8px 6px;padding-top:8px}
+ .hand:not(.few) .card{width:66px;height:94px}
+ .hand:not(.few) .uno b{font-size:36px}
+ .tinfo{padding:0 16px;box-sizing:border-box;font-size:12.5px;line-height:1.3}
+}
+
+.ico{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.22em;margin-right:.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center}
+#celebraC .trofeo svg{width:84px;height:84px;fill:none;stroke:#ffe9a8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Correccion Darwin 01:21: figuras visibles, botones pegados abajo */
+#app{min-height:100dvh!important;padding-bottom:64px!important}
+.decks{gap:18px!important}
+.deckfan{height:196px!important;overflow:visible!important}
+.deckfan .card{width:108px!important;height:156px!important;margin-left:-38px!important}
+.deckfan .card:first-child{margin-left:0!important}
+.deckfan .card:nth-child(1){transform:rotate(-12deg) translateY(8px)!important}
+.deckfan .card:nth-child(2){transform:rotate(-6deg) translateY(2px)!important}
+.deckfan .card:nth-child(4){transform:rotate(6deg) translateY(2px)!important}
+.deckfan .card:nth-child(5){transform:rotate(12deg) translateY(8px)!important}
+.card .court{inset:8px 9px!important}
+.hand .card{width:96px!important;height:136px!important}
+#mainBtns{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;z-index:80!important;background:rgba(4,18,46,.96)!important;padding:6px!important;border-radius:18px!important;box-shadow:0 -6px 22px rgba(0,0,0,.35)!important}
+@media(max-width:360px){.deckfan{height:168px!important}.deckfan .card{width:100px!important;height:144px!important;margin-left:-34px!important}.hand .card{width:82px!important;height:118px!important}}
+
+/* Franja lineal única llamativa Leer·Escuchar·Silenciar (Darwin 2026-12-31 01:23) */
+#mainBtns{display:flex!important;flex-wrap:nowrap!important;gap:0!important;padding:3px!important;border-radius:999px!important;
+ background:linear-gradient(90deg,#0b3d91 0%,#1565c0 52%,#1e88e5 100%)!important;border:1.5px solid rgba(242,193,78,.75)!important;
+ box-shadow:0 8px 22px rgba(13,71,161,.5),inset 0 1px 0 rgba(255,255,255,.35)!important}
+#mainBtns .btn{background:transparent!important;color:#fff!important;border:0!important;border-radius:999px!important;
+ box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-weight:800!important;min-height:42px!important}
+#mainBtns .btn+ .btn{border-left:1px solid rgba(255,255,255,.28)!important;border-radius:0!important}
+#mainBtns .btn:active{background:rgba(242,193,78,.40)!important}
+#mainBtns .btn .ico{color:#ffd35c}
+#mainBtns #btnMute[aria-pressed="true"]{background:rgba(242,193,78,.35)!important;color:#fff!important;box-shadow:none!important}
+
+/* ===== Ajuste élite 2026-12-31: rival visible, revancha, AA/táctil/reduced-motion ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.chip{min-height:44px;display:inline-flex;align-items:center}
+.pill{min-width:44px;min-height:44px}
+.iconbtn{width:44px;height:44px;flex-basis:44px}
+.pill{min-height:44px}.voice button{min-height:44px}
+#mainBtns .btn{min-height:44px!important}
+.btn{min-height:44px}
+.slotlab{color:#dceaff}.stat small{color:#dceaff}.gameopt small{color:#dceaff}
+.deckfan{height:172px!important}.deckfan .card{width:98px!important;height:142px!important}
+.decks{gap:12px!important}
+#diffHome{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;position:relative;z-index:3;flex-wrap:wrap}
+#diffHome .dh-lab{font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ffe9a8}
+#diffHome .pill{padding:8px 16px}
+#celebraC .cb-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative}
+@media(max-width:360px){.deckfan{height:150px!important}.deckfan .card{width:90px!important;height:130px!important}}
+
+/* Veredicto Darwin 2026-12-31 21:54 Cartas: Leer·Escuchar·Silenciar línea OKAPIZO aprobada */
+#mainBtns{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.25)!important}
+#mainBtns .btn{color:#14315e!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+#mainBtns .btn+.btn{border-left:1px solid #e7d9ae!important}
+#mainBtns .btn .ico{color:#14315e!important;width:22px;height:22px}
+#mainBtns .btn:active{background:#fff3d6!important}
+#mainBtns #btnMute[aria-pressed="true"]{background:#fff3d6!important;color:#14315e!important}
+</style></head><body class="ok-jovenes">
+<div id="app">
+  <div class="top">
+    <span class="chip" id="chipLevel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>Nivel 1</span>
+    <span class="chip" id="chipMission"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Gana 3 rondas</span>
+    <button class="chip" id="btnHome" aria-label="Volver a Inicio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</button>
+  </div>
+  <div class="scene">
+    <div class="rivals" id="rivals"></div>
+    <div class="table"><div class="tinfo" id="tinfo"></div><div class="center" id="center"></div></div>
+  </div>
+
+  <section id="home">
+    <div class="decks" id="gameOpts"></div>
+    <div id="diffHome" role="group" aria-label="Nivel del rival"><span class="dh-lab">Rival</span>
+      <button class="pill" data-diffhome="basico">Calma</button>
+      <button class="pill" data-diffhome="medio">Normal</button>
+      <button class="pill" data-diffhome="elite">Élite</button>
+    </div>
+  </section>
+
+  <div id="mezcla" hidden><div class="abanico" id="mezclaFan"></div><h2 id="mezclaTitulo">Mezclando el mazo…</h2><p id="mezclaSub"></p></div>
+<div id="celebraC" hidden><div class="confetti" id="celebraCConfetti"></div><div class="trofeo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8 21h8M12 18c-1.5 0-2.5 1.2-3 3h6c-.5-1.8-1.5-3-3-3z"/></svg></div><div class="palabra" id="celebraCPalabra"></div><div class="detalle" id="celebraCDetalle"></div><div class="cb-row"><button id="celebraCRevancha"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Revancha</button><button id="celebraCOk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Seguir</button></div></div>
+  <section id="game" class="hidden">
+    <div class="tutorial hidden" id="tutorial" role="dialog" aria-live="polite"></div>
+    <div class="winner" id="winnerBanner" role="status" aria-live="polite"></div>
+    <div class="msg" id="msg">Tu turno.</div>
+    <div id="colorPick" class="colors hidden"></div>
+    <div class="hand" id="hand"></div>
+    <div class="btnrow" id="actions"></div>
+  </section>
+
+  <section id="end" class="hidden">
+    <div class="winner show" id="endWinner" role="status" aria-live="polite"></div>
+    <div class="msg" id="endMsg" style="margin-top:9px"></div>
+    <div class="stats" id="endStats" style="margin-top:9px"></div>
+    <div class="btnrow" style="margin-top:9px"><button class="btn gold" id="btnAgain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Otra ronda</button><button class="btn" id="btnShare"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Compartir victoria</button><button class="btn" id="btnEndHome"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</button></div>
+    <p id="shareMsg" style="text-align:center;font-weight:800;font-size:13px;color:#ffe9a8;min-height:18px"></p>
+  </section>
+
+  <div id="leer" class="panel hidden"></div>
+  <div class="btnrow" id="mainBtns">
+    <button class="btn" id="btnLeer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Leer</button>
+    <button class="btn" id="btnEscuchar" aria-label="Escuchar: bienvenida, explicación y repetir lo último"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Escuchar</button>
+    <button class="btn btnSilencio" id="btnMute" aria-label="Silenciar voz y sonido"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>Silenciar</button>
+  </div>
+  <div class="path" id="path" style="margin-top:8px"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ICO={leer:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',escuchar:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',silenciar:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>',escudo:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>',otra:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>',compartir:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>',jugar:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>'};
+
+const wait=ms=>new Promise(r=>setTimeout(r,window.__fast?Math.max(30,ms/5):ms/(window.__speed||1)));
+const RIVALS=[0,1,2].map(i=>({name:localStorage.getItem('cartas-rival'+i)||['Leo','Mía','Sam'][i],
+  img:'assets/rival-'+['leo','mia','sam'][i]+'.webp',
+  photo:localStorage.getItem('cartas-rival-foto'+i)||null,
+  avatar:localStorage.getItem('cartas-rival-avatar'+i)||'🤖'}));
+const LEVELS=['Aprende jugando','Rivales despiertos','Batalla en la mesa','Mesa exigente','Mesa final'];
+let S={level:+(localStorage.getItem('cartas-nivel')||1),unlocked:+(localStorage.getItem('cartas-desbloqueado')||1),
+ rounds:+(localStorage.getItem('cartas-rondas')||0),
+ game:['brisca','uno'].includes(localStorage.getItem('cartas-juego'))?localStorage.getItem('cartas-juego'):'brisca',
+ diff:localStorage.getItem('cartas-dificultad')||'medio'};
+let idioma=localStorage.getItem('ok-lang')||'es';
+let voice=localStorage.getItem('okapizo-voz');if(voice==='f')voice='mujer';if(voice==='m')voice='hombre';if(!voice)voice='mujer';
+let muted=localStorage.getItem('okapizo-muted')==='1';
+let G=null,gameSeq=0,audioCtx=null,musicTimer=null;
+function save(){localStorage.setItem('cartas-nivel',S.level);localStorage.setItem('cartas-desbloqueado',S.unlocked);
+ localStorage.setItem('cartas-rondas',S.rounds);localStorage.setItem('cartas-juego',S.game);
+ localStorage.setItem('cartas-dificultad',S.diff)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let lastSpoken='',lastKey=null;
+function okVozPendiente(t){/* Escuchar solo suena: sin letras; aviso minimo ♪ */let n=document.getElementById('vozPendiente');if(!n){n=document.createElement('div');n.id='vozPendiente';n.textContent='♪';n.setAttribute('role','status');n.setAttribute('aria-label','Audio con voz humana pendiente de grabación');n.style.cssText='position:fixed;right:14px;bottom:150px;z-index:60;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff8ec;color:#0b2a5b;font-size:22px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.25)';document.body.appendChild(n)}n.style.display='grid';clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',2200)}
+function speak(t){if(!t)return;lastSpoken=t;lastKey=null;if(muted)return;try{okVozPendiente(t)}catch(e){}}
+/* Sin música ni sonidos de fondo: solo la voz de Leer/Escuchar, para concentrarse. */
+function tone(freq=660,dur=.18,vol=.03,type='triangle',delay=0){
+ if(muted)return;
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.05);}catch(e){}}
+function cardSound(){tone(320,.09,.035,'triangle');tone(520,.12,.025,'sine',.05)}
+function shuffleSound(){[0,1,2,3,4,5].forEach(i=>tone(240+i*60,.07,.02,'triangle',i*.13))}
+function fanfareC(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.8,.04,'triangle',i*.15))}
+function music(){}
+function setMuted(m){muted=m;localStorage.setItem('okapizo-muted',m?'1':'0');
+ $('btnMute').innerHTML=ICO.silenciar+(m?'Silencio activado':'Silenciar');$('btnMute').setAttribute('aria-pressed',m);
+ if(m){if(voiceAudio){voiceAudio.pause();voiceAudio=null}}}
+
+/* ===== Voz grabada preparada: si existe el clip suena; si no, voz del teléfono =====
+   Clips esperados en assets/voz/{mujer|hombre}-{clave}.mp3
+   Claves: bienvenida, reglas-brisca, reglas-uno,
+   tutorial-brisca-1..4, tutorial-uno-1..4, victoria, animo.
+   Guiones exactos en assets/voz/GUIONES-VOZ-GRABADA.md */
+let voiceAudio=null;
+function speakKey(key,text){
+ lastSpoken=text;lastKey=key;
+ if(muted)return;
+ try{
+  if(voiceAudio){voiceAudio.pause();voiceAudio=null}
+  /* cierre clips 2027-01-01: bienvenida familiar Brisca+Uno grabada x4
+     (clip de bienvenida familiar de dos juegos);
+     baza ganada/perdida y nombres de carta con clip propio. */
+  const clip={'bienvenida':'juego-cartas-bienvenida-familiar','reglas-brisca':'juego-cartas-brisca-reglas','reglas-uno':'juego-cartas-uno-reglas','baza-ganada':'juego-cartas-baza-ganada','baza-perdida':'juego-cartas-baza-perdida','victoria':'juego-gana','animo':'juego-pierde'}[key];
+  const src=clip?'../audio/bocinas/'+idioma+'-'+(voice==='hombre'?'padre':'madre')+'-'+clip+'.mp3'
+   :(key&&key.startsWith('carta-')?'../audio/cartas-nombres/'+idioma+'-'+(voice==='hombre'?'padre':'madre')+'-'+key.slice(6)+'.mp3':null);
+  if(!src){okVozPendiente(text);return}
+  const a=new Audio(src);
+  let fell=false;const fallback=()=>{if(!fell){fell=true;okVozPendiente(text)}};
+  a.onerror=fallback;
+  a.play().then(()=>{voiceAudio=a}).catch(fallback);
+ }catch(e){okVozPendiente(text)}}
+/* ===== Estadísticas de partidas (guardadas en el teléfono) ===== */
+const GAME_NAMES={brisca:'Brisca',uno:'Uno familiar'};
+function loadStats(){try{return JSON.parse(localStorage.getItem('cartas-stats')||'{}')}catch(e){return{}}}
+function statFor(g){const all=loadStats();return all[g]||{played:0,won:0,lost:0,ties:0,streak:0,bestStreak:0}}
+function recordStats(won,tie){
+ if(!G||G.statsRecorded)return;G.statsRecorded=true;
+ const all=loadStats(),g=S.game,st=all[g]||{played:0,won:0,lost:0,ties:0,streak:0,bestStreak:0};
+ st.played++;if(tie){st.ties++;st.streak=0}else if(won){st.won++;st.streak++;st.bestStreak=Math.max(st.bestStreak,st.streak)}
+ else{st.lost++;st.streak=0}
+ all[g]=st;localStorage.setItem('cartas-stats',JSON.stringify(all));return st}
+function statsHTML(g){const st=statFor(g);
+ const pct=st.played?Math.round(st.won/st.played*100):0;
+ return `<div class="stat"><b>${st.played}</b><small>partidas de ${GAME_NAMES[g]}</small></div>
+ <div class="stat"><b>${st.won} </b><small>ganadas · ${pct}%</small></div>
+ <div class="stat"><b>${st.bestStreak}</b><small>mejor racha seguida</small></div>`}
+function paintStats(){const h=$('homeStats');if(h)h.innerHTML=statsHTML(S.game);
+ const e=$('endStats');if(e)e.innerHTML=statsHTML(S.game)}
+/* ===== Tutorial guiado la primera vez (sin límite de tiempo, a tu ritmo) ===== */
+const TUTORIAL={
+ brisca:[['¡Hola! Esto es la Brisca','Juegas tú contra tus 3 rivales, cada uno por su cuenta. Sin prisa: no hay límite de tiempo, piensa con calma.'],
+  ['El triunfo manda','Arriba ves la carta de triunfo: su palo manda en toda la partida. Recibes 3 cartas y en cada baza cada jugador echa una.'],
+  ['Quién gana la baza','Gana el triunfo más fuerte; si no hay triunfo, la carta más fuerte del palo que salió. As vale 11 y el 3 vale 10: ¡cázalos!'],
+  ['Tu turno','Toca una de tus cartas para echarla. Al terminar cada baza se anuncia quién ganó y por qué. ¡Vamos a jugar!']],
+
+ uno:[['¡Hola! Esto es el Uno','108 cartas de colores. Sin prisa: no hay límite de tiempo, piensa con calma.'],
+  [' Mismo color o número','Echa una carta del mismo color, número o símbolo que la del centro. Las que sirven brillan. Si no tienes, roba una.'],
+  ['Salta, Giro, +2 y comodines','Salta quita el turno, Giro cambia el sentido, +2 y +4 hacen robar, y con el comodín eliges el color.'],
+  ['¡Di UNO!','Cuando te quede una sola carta toca el botón ¡UNO! Gana quien se quede sin cartas. ¡Vamos a jugar!']]};
+let tutStep=0,tutGame=null;
+function showTutorial(g,force){
+ tutGame=g||S.game;tutStep=0;
+ if(!force&&localStorage.getItem('cartas-tutorial-'+tutGame)==='1')return false;
+ paintTutorial(!!force);return true}
+function paintTutorial(hablar){
+ const steps=TUTORIAL[tutGame],box=$('tutorial');if(!box)return;
+ const[t,body]=steps[tutStep],last=tutStep===steps.length-1;
+ box.innerHTML=`<h3>${t}</h3><p>${body}</p>
+  <div class="dots">${steps.map((_,i)=>i===tutStep?'●':'○').join('')}</div>
+  <div class="btnrow"><button class="btn" id="tutSkip">Saltar</button>
+  <button class="btn gold" id="tutNext">${last?'¡A jugar!':'Siguiente '}</button></div>`;
+ box.classList.remove('hidden');
+ const textoTut=t.replace(/[👋🂡▶🎯⊘📣]/g,'')+'. '+body;
+ if(hablar)speakKey(`tutorial-${tutGame}-${tutStep+1}`,textoTut);
+ else{lastSpoken=textoTut;lastKey=`tutorial-${tutGame}-${tutStep+1}`} /* sin voz sola: Escuchar lo lee */
+ $('tutNext').onclick=()=>{if(last)closeTutorial();else{tutStep++;paintTutorial(true)}};
+ $('tutSkip').onclick=closeTutorial}
+function closeTutorial(){localStorage.setItem('cartas-tutorial-'+tutGame,'1');
+ const box=$('tutorial');if(box){box.classList.add('hidden');box.innerHTML=''}}
+/* ===== Compartir victoria (tarjeta imagen + texto) ===== */
+let lastResult=null;
+async function shareVictory(){
+ const st=statFor(S.game);
+ const title=lastResult&&lastResult.won?`¡Gané en ${GAME_NAMES[S.game]} en Cartas OKAPIZO!`
+  :` Jugando a ${GAME_NAMES[S.game]} en Cartas OKAPIZO`;
+ const text=`${title} Llevo ${st.won} partidas ganadas de ${st.played} y mi mejor racha es ${st.bestStreak}. Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla.`;
+ const done=m=>{$('shareMsg').textContent=m};
+ try{
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1080;
+  const x=cv.getContext('2d');
+  const gr=x.createLinearGradient(0,0,0,1080);gr.addColorStop(0,'#173f82');gr.addColorStop(1,'#04122e');
+  x.fillStyle=gr;x.fillRect(0,0,1080,1080);
+  x.strokeStyle='#e8c476';x.lineWidth=10;x.strokeRect(48,48,984,984);
+  x.fillStyle='#ffe9a8';x.textAlign='center';
+  x.font='900 92px Inter,system-ui,sans-serif';x.fillText('Cartas OKAPIZO',540,240);
+  x.font='900 120px Inter,system-ui,sans-serif';x.fillText(lastResult&&lastResult.won?'¡Gané!':' ¡A jugar!',540,430);
+  x.fillStyle='#ffffff';x.font='800 64px Inter,system-ui,sans-serif';
+  x.fillText(GAME_NAMES[S.game],540,560);
+  x.font='700 52px Inter,system-ui,sans-serif';
+  x.fillText(`${st.won} ganadas de ${st.played} partidas`,540,680);
+  x.fillText(`Mejor racha: ${st.bestStreak}`,540,770);
+  x.fillStyle='#ffe9a8';x.font='italic 700 44px Inter,system-ui,sans-serif';
+  x.fillText('Cada corazón tiene su voz.',540,920);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const file=blob?new File([blob],'cartas-okapizo-victoria.png',{type:'image/png'}):null;
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({title,text,files:[file]});done('¡Compartido!');return}
+  if(navigator.share){await navigator.share({title,text});done('¡Compartido!');return}
+  await navigator.clipboard.writeText(text);done('Texto copiado: pégalo donde quieras compartirlo ');
+ }catch(e){if(e&&e.name==='AbortError'){done('');return}
+  try{await navigator.clipboard.writeText(text);done('Texto copiado: pégalo donde quieras compartirlo ')}
+  catch(_){done(text)}}}
+const pname=p=>p===0?'Tú':RIVALS[p-1].name;
+const winnerPhrase=(p,what='')=>p===0?`¡Ganaste tú${what?' '+what:''}!`:`¡Ganó ${pname(p)}${what?' '+what:''}!`;
+window.__announcements=[];
+function announceWinner(title,detail='',clipKey=null){
+ const text=detail?`${title} ${detail}`:title;
+ window.__announcements.push(text);
+ const b=$('winnerBanner');if(b){b.innerHTML=title+(detail?`<small>${detail}</small>`:'');b.classList.add('show')}
+ msg(detail||title);if(clipKey)speakKey(clipKey,text);else speak(text);return text}
+/* Nombre de carta con clip grabado ES/EN x madre/padre (cierre clips) */
+const ESP_SLUG=['oros','copas','espadas','bastos'],UNO_SLUG=['rojo','amarillo','verde','azul'];
+function speakEspCard(c){speakKey('carta-brisca-'+ESP_SLUG[c.w]+'-'+c.n,espName(c)+(G&&c.w===G.trump?', triunfo':''))}
+function speakUnoCard(c){const clave=c.w<0?(c.sp==='+4'?'uno-mas4':'uno-comodin')
+ :'uno-'+UNO_SLUG[c.w]+'-'+(c.sp==='Salta'?'salta':c.sp==='Giro'?'giro':c.sp==='+2'?'mas2':c.n);
+ speakKey('carta-'+clave,unoName(c))}
+function clearWinner(){const b=$('winnerBanner');if(b){b.classList.remove('show');b.innerHTML=''}}
+/* ===== Cartas dibujadas como las reales =====
+   Española patrón castellano: marco con pinta (0 cortes Oros, 1 Copas,
+   2 Espadas, 3 Bastos), oros moneda con cara, copas rojas, espadas daga,
+   bastos garrote con hojas, figuras de cuerpo entero Sota/Caballo/Rey.
+   Uno: óvalo blanco diagonal, símbolos
+   reales Salta/Giro/+2, comodín de 4 colores y +4, sin logo de Mattel. */
+const ESP=[{name:'Oros',color:'#a8740a',main:'#c1272d',acc:'#1f5fa8'},
+ {name:'Copas',color:'#c1272d',main:'#1f5fa8',acc:'#e8b64c'},
+ {name:'Espadas',color:'#1f5fa8',main:'#c1272d',acc:'#e8b64c'},
+ {name:'Bastos',color:'#1e7a3c',main:'#7a4a16',acc:'#c1272d'}];
+function espSuit(w,s=26){
+ if(w===0)return `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#e8b64c" stroke="#a8740a" stroke-width="2.4"/><circle cx="20" cy="20" r="13.5" fill="#f6d365" stroke="#a8740a" stroke-width="1.4"/><g stroke="#a8740a" stroke-width="1.6" stroke-linecap="round"><path d="M20 8v3M20 29v3M8 20h3M29 20h3M11.5 11.5l2 2M26.5 26.5l2 2M28.5 11.5l-2 2M13.5 26.5l-2 2"/></g><circle cx="16" cy="18" r="1.7" fill="#7a5205"/><circle cx="24" cy="18" r="1.7" fill="#7a5205"/><path d="M20 19v4M15.5 26q4.5 3 9 0" fill="none" stroke="#7a5205" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+ if(w===1)return `<svg width="${s}" height="${s*1.18}" viewBox="0 0 40 47"><path d="M6 3h28c0 13-5.5 21-14 21S6 16 6 3z" fill="#c1272d" stroke="#7d141c" stroke-width="2.2"/><ellipse cx="20" cy="4" rx="14" ry="3" fill="#f6d365" stroke="#a8740a" stroke-width="1.6"/><path d="M11 9c1 6 4 10 8 11" fill="none" stroke="#ff9d9d" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="28" r="3.4" fill="#e8b64c" stroke="#a8740a" stroke-width="1.6"/><rect x="17.6" y="31" width="4.8" height="7" fill="#e8b64c" stroke="#a8740a" stroke-width="1.4"/><path d="M8 45h24l-3.4-7H11.4z" fill="#c1272d" stroke="#7d141c" stroke-width="2"/></svg>`;
+ if(w===2)return `<svg width="${s}" height="${s*1.3}" viewBox="0 0 40 52"><path d="M20 1l4.5 9v23h-9V10z" fill="#d7e7f7" stroke="#1f5fa8" stroke-width="2.2"/><path d="M20 6v27" stroke="#1f5fa8" stroke-width="1.6"/><path d="M7 36q13-5 26 0l-2 5q-11-4-22 0z" fill="#e8b64c" stroke="#a8740a" stroke-width="1.8"/><rect x="17.4" y="40" width="5.2" height="7" rx="1.6" fill="#7a4a16"/><circle cx="20" cy="49.5" r="2.8" fill="#e8b64c" stroke="#a8740a" stroke-width="1.4"/></svg>`;
+ return `<svg width="${s}" height="${s*1.3}" viewBox="0 0 40 52"><path d="M15 50c-2.6-15-1.6-30 3.4-42 1.8-4.2 8.4-4 9.6.6 2.6 10-.6 17.6-3.4 24-2.2 5-2.8 10.6-2.2 17.4z" fill="#9a6a33" stroke="#5d3a14" stroke-width="2.2"/><path d="M19 12q4 8 2 16M17 30q4 7 2 14" fill="none" stroke="#5d3a14" stroke-width="1.6"/><g fill="#1e7a3c"><path d="M24 10q8-6 11 1-6 5-11-1z"/><path d="M13 24q-9-3-9 5 7 3 9-5z"/><path d="M25 34q8-4 10 3-6 4-10-3z"/></g></svg>`}
+const PIPPOS={1:[[50,50]],2:[[50,22],[50,78]],3:[[50,18],[50,50],[50,82]],
+ 4:[[28,22],[72,22],[28,78],[72,78]],5:[[28,20],[72,20],[50,50],[28,80],[72,80]],
+ 6:[[28,18],[72,18],[28,50],[72,50],[28,82],[72,82]],
+ 7:[[28,16],[72,16],[50,33],[28,50],[72,50],[28,84],[72,84]]};
+function espFrame(w){
+ const gaps=w,seg=(y)=>{let d='',x0=7;const cuts=[];
+  for(let i=0;i<gaps;i++)cuts.push(42+(i-(gaps-1)/2)*9);
+  let cur=x0;cuts.forEach(cx=>{d+=`M${cur} ${y}H${cx-3} `;cur=cx+3});
+  return d+`M${cur} ${y}H77`};
+ return `<svg class="frame" viewBox="0 0 84 120" preserveAspectRatio="none"><path d="${seg(6)}M77 6V114${seg(114).replace(/M7 /,'M77 ').replace(/H77/g,'H7')}M7 114V6" fill="none" stroke="#8a7a52" stroke-width="1.3"/></svg>`}
+function espFigure(c){
+ const s=ESP[c.w],skin='#f2c49b';let art='';
+ const suitBig=`<g transform="translate(38,34) scale(.62)">${espSuit(c.w,40).replace(/<\/?svg[^>]*>/g,'')}</g>`;
+ if(c.n===10)art=`<svg viewBox="0 0 64 96">
+  <path d="M14 92l4-34h9l2 34zM35 92l2-34h9l4 34z" fill="${s.acc}"/><path d="M12 92h13l-1 4H11zM34 92h13l2 4H35z" fill="#3a2703"/>
+  <path d="M17 60V30q0-9 11-9t11 9v30l-6-4h-10z" fill="${s.main}"/><path d="M17 34l-8 20 6 3 6-13zM39 34l9 14-5 5-7-10z" fill="${s.acc}"/>
+  <rect x="16" y="46" width="24" height="6" fill="#e8b64c"/><circle cx="28" cy="49" r="3" fill="#c1272d"/>
+  <circle cx="28" cy="14" r="8.5" fill="${skin}"/><path d="M19 12q1-10 9-10t9 10l-5-3H24z" fill="${s.main}"/><path d="M35 3q9-3 11 5-7 2-11-5z" fill="#1e7a3c"/>
+  <circle cx="25" cy="14" r="1.2" fill="#26324a"/><circle cx="31" cy="14" r="1.2" fill="#26324a"/><path d="M25 19q3 2 6 0" fill="none" stroke="#8a5a2b" stroke-width="1.4"/>
+  ${suitBig}</svg>`;
+ else if(c.n===11)art=`<svg viewBox="0 0 72 96">
+  <path d="M8 66q-8-4-6-18 7 7 9 16z" fill="#4a2c10"/>
+  <path d="M14 58q-3-17 12-21l22-3q13 1 15 12l1 12-9 2-2-9H27l-3 9z" fill="#8a5a2b"/>
+  <path d="M48 38l9-17q2-4 7-2l3 7 5 3-2 6-8-1-5 9z" fill="#8a5a2b"/><path d="M57 21q-4 9-2 17l-6-3q2-9 8-14z" fill="#4a2c10"/>
+  <circle cx="64" cy="27" r="1.6" fill="#1c1208"/><path d="M18 62l-3 26h7l4-20zM30 64l2 24h7l-3-22zM52 62l7 24h7L58 60z" fill="#6e4420"/>
+  <path d="M12 88h11v4H11zM29 88h11v4H29zM56 86h11v4H55z" fill="#3a2703"/>
+  <path d="M24 40h26l-3 9H27z" fill="${s.main}"/><path d="M24 40h26l-1 4H25z" fill="#e8b64c"/>
+  <path d="M34 38V20q0-7 7-7t7 7v18l-5-3h-4z" fill="${s.main}"/><path d="M47 23l10 9-4 5-9-7z" fill="${s.acc}"/>
+  <circle cx="41" cy="8" r="6.5" fill="${skin}"/><path d="M34 7q1-8 7-8t7 8l-4-2h-6z" fill="${s.acc}"/>
+  <circle cx="39" cy="8" r="1" fill="#26324a"/><circle cx="44" cy="8" r="1" fill="#26324a"/>
+  <g transform="translate(50,30) scale(.5)">${espSuit(c.w,40).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`;
+ else art=`<svg viewBox="0 0 64 96">
+  <path d="M10 94V38q0-14 18-14t18 14v56l-8-6H18z" fill="${s.main}"/>
+  <path d="M28 26l-9 24 9 8 9-8z" fill="#fdf6e0"/><path d="M14 94V44q-6 24 0 50zM42 94V44q6 24 0 50z" fill="${s.acc}" opacity=".85"/>
+  <rect x="16" y="58" width="24" height="6" fill="#e8b64c"/><circle cx="28" cy="61" r="3.4" fill="#c1272d" stroke="#e8b64c"/>
+  <circle cx="28" cy="17" r="8.5" fill="${skin}"/><path d="M20 20q0 13 8 15t8-15l-4 5h-8z" fill="#6e4420"/>
+  <path d="M17 11l3-10 8 6 8-6 3 10z" fill="#f2c94c" stroke="#a8740a" stroke-width="1.6"/><circle cx="28" cy="6" r="2.4" fill="#c1272d"/>
+  <circle cx="25" cy="16" r="1.2" fill="#26324a"/><circle cx="31" cy="16" r="1.2" fill="#26324a"/>
+  ${suitBig}</svg>`;
+ return `<div class="court">${art}</div>`}
+const espName=c=>(c.n===1?'As':c.n===10?'Sota':c.n===11?'Caballo':c.n===12?'Rey':c.n)+' de '+ESP[c.w].name;
+function espCard(c,cls=''){const s=ESP[c.w];let body;
+ if(c.n>=10)body=espFigure(c);
+ else if(c.n===1)body=`<div class="fig">${espSuit(c.w,62)}</div>`;
+ else body=`<div class="pips">${PIPPOS[c.n].map(([x,y])=>`<span class="pip" style="left:${x}%;top:${y}%">${espSuit(c.w,c.n>5?17:24)}</span>`).join('')}</div>`;
+ return `<div class="card ${cls}" role="img" aria-label="${espName(c)}">${espFrame(c.w)}${body}
+ <span class="corner" style="color:${s.color}">${c.n}</span>
+ <span class="corner br" style="color:${s.color}">${c.n}</span></div>`}
+const pokName=c=>({A:'As',J:'Jota',Q:'Reina',K:'Rey'}[pokRank(c.n)]||pokRank(c.n))+' de '+POK[c.w].name;
+const POKPOS={2:[[50,16],[50,84]],3:[[50,15],[50,50],[50,85]],
+ 4:[[30,16],[70,16],[30,84],[70,84]],5:[[30,15],[70,15],[50,50],[30,85],[70,85]],
+ 6:[[30,15],[70,15],[30,50],[70,50],[30,85],[70,85]],
+ 7:[[30,14],[70,14],[50,32],[30,50],[70,50],[30,86],[70,86]],
+ 8:[[30,14],[70,14],[50,32],[30,50],[70,50],[50,68],[30,86],[70,86]],
+ 9:[[30,13],[70,13],[30,38],[70,38],[50,50],[30,62],[70,62],[30,87],[70,87]],
+ 10:[[30,12],[70,12],[50,25],[30,38],[70,38],[30,62],[70,62],[50,75],[30,88],[70,88]]};
+const UNO=[{name:'Rojo',color:'#e01f26'},{name:'Amarillo',color:'#f2b705'},{name:'Verde',color:'#159947'},{name:'Azul',color:'#1266d6'}];
+const unoLabel=c=>c.sp?(c.sp==='Salta'?'⊘':c.sp==='Giro'?'⇄':c.sp):c.n;
+const unoName=c=>c.w<0?c.sp:(c.sp?c.sp:c.n)+' '+UNO[c.w].name.toLowerCase();
+function unoSym(c,col,big){
+ const z=big?56:34;
+ if(c.sp==='Salta')return `<svg width="${z}" height="${z}" viewBox="0 0 60 60"><circle cx="30" cy="30" r="23" fill="none" stroke="${col}" stroke-width="9"/><path d="M14 46L46 14" stroke="${col}" stroke-width="9" stroke-linecap="round"/></svg>`;
+ if(c.sp==='Giro')return `<svg width="${z}" height="${z}" viewBox="0 0 60 60"><path d="M14 22h26l-8-9M46 38H20l8 9" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ if(c.sp==='+2')return `<span style="font-size:${z}px;font-weight:900;font-style:italic;color:${col}">${'+2'}</span>`;
+ return `<span style="font-size:${z}px;font-weight:900;font-style:italic;color:${col}">${c.n}</span>`}
+function unoCard(c,cls=''){
+ if(c.w<0){
+  const mini=UNO.map((u,i)=>`<rect x="${14+i*11}" y="${30-i*3}" width="24" height="36" rx="4" transform="rotate(${-18+i*12} 30 48)" fill="${u.color}" stroke="#fff" stroke-width="2.5"/>`).join('');
+  const center=c.sp==='+4'
+   ?`<svg width="62" height="62" viewBox="0 0 60 60">${mini}</svg>`
+   :`<svg width="58" height="58" viewBox="0 0 60 60"><path d="M30 30V4a26 26 0 0 1 26 26z" fill="#e01f26"/><path d="M30 30h26a26 26 0 0 1-26 26z" fill="#1266d6"/><path d="M30 30v26a26 26 0 0 1-26-26z" fill="#159947"/><path d="M30 30H4a26 26 0 0 1 26-26z" fill="#f2b705"/><circle cx="30" cy="30" r="26" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+  const lab=c.sp==='+4'?'+4':'✦';
+  return `<div class="card ${cls}" role="img" aria-label="${c.sp}"><div class="uno" style="background:#151515">
+  <span class="corner">${lab}</span><span class="sym">${center}</span><span class="corner br">${lab}</span></div></div>`}
+ const col=UNO[c.w].color,lab=unoLabel(c);
+ return `<div class="card ${cls}" role="img" aria-label="${unoName(c)}"><div class="uno" style="background:${col}">
+ <span class="oval"></span><span class="corner">${lab}</span><span class="sym">${unoSym(c,col,true)}</span><span class="corner br">${lab}</span></div></div>`}
+const backCard=(cls='',txt='')=>`<div class="card back ${cls}">∞${txt?`<small>${txt}</small>`:''}</div>`;
+/* ===== Explicaciones completas de cada juego real ===== */
+const RULES={
+ brisca:{title:'Brisca — carta española de verdad',
+  html:`<p><b>Qué es:</b> el juego clásico de la baraja española de 40 cartas: Oros, Copas, Espadas y Bastos, del 1 al 7, Sota, Caballo y Rey. Juegas tú contra tus 3 rivales, cada uno por su cuenta.</p>
+  <h3>Cómo se juega</h3><p>Cada jugador recibe 3 cartas. Se levanta una carta: su palo es el <b>triunfo</b> de toda la partida y queda bajo el mazo, es la última que se roba. Por turnos, cada uno echa una carta: eso es una <b>baza</b>. No estás obligado a seguir el palo.</p>
+  <p><b>Quién gana la baza:</b> si hay cartas de triunfo, gana el triunfo más fuerte. Si no, gana la carta más fuerte del palo que salió primero. Orden de fuerza: As, 3, Rey, Caballo, Sota, 7, 6, 5, 4, 2.</p>
+  <p>Quien gana la baza se lleva las 4 cartas, roba primero del mazo y sale en la siguiente baza. Así hasta terminar las 40 cartas.</p>
+  <h3>Los puntos</h3><p>As vale 11, el 3 vale 10, Rey 4, Caballo 3 y Sota 2. Las demás no valen puntos. En total hay 120 puntos: gana quien junte más. Estrategia: guarda tus triunfos y tus Ases y Treses, y caza los puntos de los demás.</p>
+  <p>Si tienes el 7 de triunfo puedes cambiarlo por la carta de triunfo levantada, si no es As ni 3. Toca tus cartas para echarlas; la baza se explica sola al terminar.</p>`,
+  voz:'Brisca, carta española de verdad. Cuarenta cartas: Oros, Copas, Espadas y Bastos, del uno al siete, Sota, Caballo y Rey. Recibes tres cartas y se levanta el triunfo, el palo que manda. En cada baza cada jugador echa una carta. Gana el triunfo más fuerte, y si no hay triunfo, la carta más fuerte del palo que salió. El As vale once puntos, el tres diez, el Rey cuatro, el Caballo tres y la Sota dos. Quien gana la baza se lleva las cartas, roba primero y sale otra vez. Al final gana quien junte más puntos de los ciento veinte. Guarda tus triunfos y caza los puntos. Tú puedes.'},
+ uno:{title:' Uno — reglas completas',
+  html:`<p><b>Qué es:</b> el mazo de 108 cartas de colores: rojo, amarillo, verde y azul, del 0 al 9, más Salta, Giro, +2, Comodín y +4.</p>
+  <h3>Cómo se juega</h3><p>Cada jugador recibe 7 cartas y se levanta una en el centro. En tu turno echas una carta del <b>mismo color, mismo número o mismo símbolo</b> que la del centro. Las que puedes echar brillan. Si no tienes ninguna, robas una: si te sirve puedes echarla, y si no, pasa el turno.</p>
+  <p><b>Cartas especiales:</b> Salta hace perder el turno al siguiente. Giro cambia el sentido del juego. +2 obliga al siguiente a robar 2 y perder turno. El Comodín se echa cuando quieras y eliges el color. El +4 también cambia el color y el siguiente roba 4 y pierde turno.</p>
+  <p>Cuando te quede <b>una sola carta</b>, toca el botón <b>¡UNO!</b> antes de que juegue el siguiente, o robarás 2 de castigo. Gana la ronda quien se quede sin cartas y suma los puntos de las cartas que les queden a los demás: números su valor, especiales 20 y comodines 50.</p>`,
+  voz:'Uno, reglas completas. Ciento ocho cartas: rojo, amarillo, verde y azul, del cero al nueve, Salta, Giro, más dos, Comodín y más cuatro. Recibes siete cartas. Echa una del mismo color, número o símbolo que la del centro. Si no tienes, roba una. Salta quita el turno, Giro cambia el sentido, más dos y más cuatro hacen robar y perder turno, y con el comodín eliges color. Cuando te quede una carta, toca el botón Uno o robarás dos. Gana quien se quede sin cartas. Sigamos, que se puede.'}};
+
+function settingsHTML(){
+ return `<div class="settings"><h3>A tu manera</h3>
+ <p>Dificultad de tus rivales, sin límite de tiempo:</p>
+ <div class="pills" id="diffOpts">${[['basico','Básico'],['medio','Medio'],['avanzado','Avanzado'],['elite','Élite'],['profesional','Profesional']]
+   .map(([d,t])=>`<button class="pill ${S.diff===d?'sel':''}" data-diff="${d}">${t}</button>`).join('')}</div>
+ <p style="margin-top:10px"> Tu compañía: pon a cada rival el <b>nombre de un ser querido</b> y, si quieres, su foto o un avatar, para sentir compañía. Son rivales de <b>IA</b> del juego, no esa persona de verdad. La foto se guarda solo en este teléfono.</p>
+ <div class="names">${[0,1,2].map(i=>`<div class="rivalEdit">
+   <button class="miniAvatar" id="avatar${i}" title="Toca para cambiar el avatar">${RIVALS[i].photo?`<img src="${RIVALS[i].photo}" alt="">`:RIVALS[i].avatar}</button>
+   <label>Rival ${i+1}<input id="name${i}" maxlength="12" value="${RIVALS[i].name.replace(/"/g,'&quot;')}" placeholder="Mamá, Papá, Abuela…" aria-label="Nombre del rival ${i+1}"></label>
+   <label class="photoBtn">Foto<input type="file" id="photo${i}" accept="image/*" hidden></label>
+  </div>`).join('')}</div>
+ <div class="stats" id="homeStats" style="margin-top:12px">${statsHTML(S.game)}</div>
+ <div class="btnrow" style="margin-top:11px"><button class="btn" id="btnTutorial">Tutorial</button></div></div>`}
+function wireSettings(){
+ document.querySelectorAll('#diffOpts .pill').forEach(b=>b.onclick=()=>{S.diff=b.dataset.diff;save();paintDiffHome();paintLeer();
+  speak('Dificultad '+b.textContent+': tus rivales juegan '+(S.diff==='basico'?'despacio y sin presión, para aprender':S.diff==='medio'?'con atención, una batalla tranquila':'muy fuerte, a darlo todo')+'. Sin límite de tiempo: piensa a tu ritmo.')});
+ [0,1,2].forEach(i=>{const inp=$('name'+i);if(!inp)return;
+  inp.oninput=()=>{RIVALS[i].name=inp.value.trim()||['Leo','Mía','Sam'][i];
+   localStorage.setItem('cartas-rival'+i,RIVALS[i].name);paintRivals()};
+  const av=$('avatar'+i);if(av)av.onclick=()=>{const opts=['💛','🦁','🐼','🦋','⭐','❤️','🌸','⚽'];
+   RIVALS[i].avatar=opts[(opts.indexOf(RIVALS[i].avatar)+1)%opts.length];RIVALS[i].photo=null;
+   localStorage.setItem('cartas-rival-avatar'+i,RIVALS[i].avatar);localStorage.removeItem('cartas-rival-foto'+i);
+   paintLeer();paintRivals()};
+  const ph=$('photo'+i);if(ph)ph.onchange=()=>{const file=ph.files[0];if(!file)return;
+   const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;
+    const x=c.getContext('2d'),m=Math.min(img.width,img.height);
+    x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);
+    RIVALS[i].photo=c.toDataURL('image/jpeg',.82);
+    try{localStorage.setItem('cartas-rival-foto'+i,RIVALS[i].photo)}catch(e){}
+    URL.revokeObjectURL(img.src);paintLeer();paintRivals()};
+   img.src=URL.createObjectURL(file)};});
+ const bt=$('btnTutorial');if(bt)bt.onclick=()=>{document.body.classList.remove('home');
+  $('home').classList.add('hidden');showGame();preview();paintRivals();
+  msg('Tutorial guiado, a tu ritmo. Sin límite de tiempo.');showTutorial(S.game,true)}}
+
+function paintLeer(){
+ const home=!G;
+ const block=k=>`<h3 data-reglas="${k}">${RULES[k].title}</h3>${RULES[k].html}`;
+ $('leer').innerHTML=(home
+  ?`<p><b>¡Vamos a jugar!</b> Dos juegos de verdad, Brisca y Uno familiar, tú contra tus 3 rivales. Gana 3 rondas y se desbloquea el siguiente nivel; hasta no terminar un nivel no se avanza. Sin música de fondo, para concentrarte: solo la voz de Leer y Escuchar.</p>`
+    +['brisca','uno'].map(block).join('')
+  :`<p><b>¡Vamos a jugar!</b> Gana 3 rondas y se desbloquea el siguiente nivel.</p>`+block(S.game))
+  +`<p style="margin-top:9px">Tranquilo, a tu ritmo. Si pierdes no pasa nada: sigamos, que se puede.</p>
+  ${settingsHTML()}
+  <div class="voice"><button id="vMujer" class="${voice==='mujer'?'sel':''}">Voz mujer</button><button id="vHombre" class="${voice==='hombre'?'sel':''}">Voz hombre</button><button id="vES" class="${idioma==='es'?'sel':''}" aria-label="Clips en español">ES</button><button id="vEN" class="${idioma==='en'?'sel':''}" aria-label="Clips en inglés">EN</button></div>`;
+ document.querySelectorAll('#leer h3[data-reglas]').forEach(h=>h.onclick=()=>speakKey('reglas-'+h.dataset.reglas,RULES[h.dataset.reglas].voz));
+ document.querySelectorAll('#leer p').forEach(p=>p.onclick=()=>speak(p.textContent));
+ $('vMujer').onclick=()=>{voice='mujer';localStorage.setItem('okapizo-voz',voice);localStorage.setItem('ok-voice','madre');paintLeer();speakKey('bienvenida',WELCOME)};
+ $('vHombre').onclick=()=>{voice='hombre';localStorage.setItem('okapizo-voz',voice);localStorage.setItem('ok-voice','padre');paintLeer();speakKey('bienvenida',WELCOME)};
+ $('vES').onclick=()=>{idioma='es';localStorage.setItem('ok-lang',idioma);paintLeer();speakKey('bienvenida',WELCOME)};
+ $('vEN').onclick=()=>{idioma='en';localStorage.setItem('ok-lang',idioma);paintLeer();speakKey('bienvenida',WELCOME)};
+ wireSettings() }
+/* ===== Escena común: rivales separados, mesa como el borrador ===== */
+function paintRivals(info,turn=-1,folded=[]){
+ $('rivals').innerHTML=RIVALS.map((r,i)=>`<div class="rival ${turn===i+1?'turn':''} ${folded.includes(i+1)?'folded':''}">
+  ${r.photo?`<img src="${r.photo}" alt="">`:r.avatar&&r.avatar!=='🤖'?`<div class="rivalAvatar">${r.avatar}</div>`:`<img src="${r.img}" alt="">`}
+  <span class="tag">${r.name}<small>${info?info(i+1):'listo'}</small></span></div>`).join('')}
+function paintPath(){
+ $('chipLevel').innerHTML=ICO.escudo+`Nivel ${S.level} · ${S.rounds}/3`;
+ $('path').innerHTML=[1,2,3,4,5].map(n=>`${n>1?'<div class="line"></div>':''}
+  <div class="node ${n<S.unlocked?'done':n===S.level?'on':''}" data-level="${n}">${n}${n>S.unlocked?'<small></small>':''}</div>`).join('');
+ document.querySelectorAll('#path .node').forEach(el=>el.onclick=()=>{const n=+el.dataset.level;
+  if(n<=S.unlocked){S.level=n;S.rounds=0;save();paintHome();speak(`Nivel ${n}. ${LEVELS[n-1]}. Vamos a jugar.`)}
+  else speak(`El nivel ${n} tiene candado. Primero termina el nivel ${S.unlocked}. Tú puedes.`)})}
+function preview(){
+ if(S.game==='brisca'){$('tinfo').textContent='Brisca · triunfo de Oros en esta muestra';
+  $('center').innerHTML=`<div>${backCard('','40')}<div class="slotlab">Mazo</div></div>
+   <div>${espCard({w:0,n:3},'land')}<div class="slotlab">Triunfo</div></div>
+   <div>${espCard({w:1,n:12},'land')}<div class="slotlab">Baza</div></div>`}
+ else{$('tinfo').textContent='Uno · 108 cartas';
+  $('center').innerHTML=`<div>${backCard('','Robar')}<div class="slotlab">Mazo</div></div>
+   <div>${unoCard({w:0,n:7},'land')}<div class="slotlab">Centro</div></div>`}}
+function paintHome(){
+ document.body.classList.add('home');
+ paintPath();
+ $('gameOpts').innerHTML=[
+  ['brisca','Brisca','Española · 40',[espCard({w:0,n:1}),espCard({w:1,n:7}),espCard({w:2,n:12}),espCard({w:3,n:11}),espCard({w:0,n:3})].join('')],
+  ['uno','Uno','Colores · 108',[unoCard({w:0,n:7}),unoCard({w:1,n:5}),unoCard({w:2,sp:'+2'}),unoCard({w:3,sp:'Giro'}),unoCard({w:-1,sp:'Comodín'})].join('')]]
+  .map(([g,t,sub,fan])=>`<button class="deckopt" data-game="${g}" aria-label="Jugar a ${t}"><span class="deckfan">${fan}</span><span class="deckname">${t}<small>${sub}</small></span></button>`).join('');
+ document.querySelectorAll('#gameOpts .deckopt').forEach(b=>b.onclick=()=>{
+  S.game=b.dataset.game;save();document.body.classList.remove('home');paintLeer();startGame()});
+ paintDiffHome();paintStats()}
+function paintDiffHome(){document.querySelectorAll('[data-diffhome]').forEach(b=>{
+ b.classList.toggle('sel',b.dataset.diffhome===S.diff);
+ b.onclick=()=>{S.diff=b.dataset.diffhome;save();paintDiffHome();paintLeer();
+  speak('Nivel del rival: '+b.textContent+'. Sin límite de tiempo: piensa a tu ritmo.')}})}
+function showGame(){document.body.classList.remove('home');clearWinner();closeTutorialSilent();$('home').classList.add('hidden');$('end').classList.add('hidden');
+ $('game').classList.remove('hidden');paintLeer();music()}
+function msg(t){$('msg').textContent=t;if(t)lastSpoken=t}
+function endRound(won,text,winnerTitle,yaAnunciado){
+ recordStats(won,/Empate/.test((winnerTitle||'')+text));lastResult={won,game:S.game};paintStats();const sm=$('shareMsg');if(sm)sm.textContent='';const sb=$('btnShare');if(sb)sb.innerHTML=ICO.compartir+(won?'Compartir victoria':'Compartir resultado');
+ if(winnerTitle){window.__announcements.push(winnerTitle);
+  $('endWinner').innerHTML=winnerTitle;
+  if(!text.startsWith(winnerTitle))text=winnerTitle+' '+text}
+ if(won){S.rounds++;tone(784,.4,.05,'triangle');setTimeout(()=>tone(988,.5,.05,'triangle'),180)}
+ let again='Otra ronda';
+ if(won&&S.rounds>=3){if(S.level<5){S.unlocked=Math.max(S.unlocked,S.level+1);
+   text+=` ¡Nivel ${S.level} completado! Se desbloqueó el nivel ${S.level+1}.`;
+   S.level++;S.rounds=0;again=`Nivel ${S.level}`}
+  else{text+=' ¡Completaste los 5 niveles!';S.rounds=0}}
+ save();paintPath();
+ celebraCartas(won?'¡GANASTE TÚ! ':(winnerTitle||'Fin de la ronda').replace(/|/g,'').trim(),text.replace(winnerTitle||'','').trim());
+ $('game').classList.add('hidden');$('end').classList.remove('hidden');
+ $('endMsg').textContent=(winnerTitle?text.replace(winnerTitle,'').trim():text)||text;$('btnAgain').innerHTML=(again.startsWith('Nivel')?ICO.jugar:ICO.otra)+again;
+ const textoFin=text.replace(/[]/g,'');if(yaAnunciado){lastSpoken=textoFin;lastKey=null}else speakKey(won?'victoria':'animo',textoFin)}
+/* ===== BRISCA real: triunfo, baza, valores ===== */
+const BRI_VAL={1:11,3:10,12:4,11:3,10:2};
+const BRI_STR={1:10,3:9,12:8,11:7,10:6,7:5,6:4,5:3,4:2,2:1};
+const briPts=c=>BRI_VAL[c.n]||0;
+function startBrisca(){
+ const deck=shuffle([0,1,2,3].flatMap(w=>[1,2,3,4,5,6,7,10,11,12].map(n=>({w,n}))));
+ G={id:++gameSeq,type:'brisca',deck,hands:[[],[],[],[]],scores:[0,0,0,0],trick:[],leader:0,turn:0,busy:false,over:false,played:0};
+ for(let r=0;r<3;r++)for(let p=0;p<4;p++)G.hands[p].push(G.deck.pop());
+ G.trumpCard=G.deck[0];G.trump=G.trumpCard.w;
+ showGame();paintBrisca();
+ msg(`Triunfo: ${ESP[G.trump].name}. Sal tú: echa una carta.`);
+ lastSpoken=`Bienvenido a la Brisca. Triunfo de ${ESP[G.trump].name}: ese palo manda. Sal tú tocando una de tus cartas; cada carta que toques suena con su nombre, y la bocina Escuchar te repite lo último. Recuerda: el As vale once y el tres diez. Al terminar cada baza se anuncia quién ganó y por qué.`;lastKey=null}
+function paintBrisca(){
+ paintRivals(p=>`${G.hands[p].length} · ${G.scores[p]} pts`,G.turn);
+ $('tinfo').textContent=`Triunfo: ${ESP[G.trump].name} · Mazo: ${G.deck.length} · Tú: ${G.scores[0]} pts`;
+ const trick=G.trick.map(t=>`<div>${espCard(t.card,'sm land')}<div class="slotlab">${pname(t.p)}</div></div>`).join('');
+ $('center').innerHTML=`<div>${G.deck.length?backCard('sm',G.deck.length):espCard(G.trumpCard,'sm')}
+   <div class="slotlab">${G.deck.length?'Mazo':'Triunfo'}</div></div>
+  <div>${espCard(G.trumpCard,'sm')}<div class="slotlab">Triunfo ${ESP[G.trump].name}</div></div>${trick}`;
+ const my=G.turn===0&&!G.busy&&!G.over;
+ $('hand').className='hand few';
+ $('hand').innerHTML=G.hands[0].map((c,i)=>`<div class="slot ${my?'playable':'dim'}" data-i="${i}">${espCard(c,'lg')}</div>`).join('');
+ document.querySelectorAll('#hand .slot').forEach(el=>el.onclick=()=>{const c=G.hands[0][+el.dataset.i];if(c)speakEspCard(c);briscaPlay(0,+el.dataset.i)});
+ const canSwap=my&&G.deck.length>1&&![1,3].includes(G.trumpCard.n)&&G.hands[0].some(c=>c.w===G.trump&&c.n===7);
+ $('actions').innerHTML=canSwap?`<button class="btn" id="btnSwap">Cambiar mi 7 de triunfo por el ${espName(G.trumpCard)}</button>`:'';
+ if(canSwap)$('btnSwap').onclick=()=>{const i=G.hands[0].findIndex(c=>c.w===G.trump&&c.n===7);
+  [G.hands[0][i],G.deck[0]]=[G.deck[0],G.hands[0][i]];G.trumpCard=G.deck[0];
+  msg('Cambiaste el 7 por la carta de triunfo. Buena jugada.');paintBrisca()}}
+function briscaWinner(trick,trump){
+ const trumps=trick.filter(t=>t.card.w===trump);
+ const pool=trumps.length?trumps:trick.filter(t=>t.card.w===trick[0].card.w);
+ return pool.reduce((a,b)=>BRI_STR[b.card.n]>BRI_STR[a.card.n]?b:a)}
+async function briscaPlay(p,i){
+ if(!G||G.type!=='brisca'||G.over||G.busy||G.turn!==p)return;const gid=G.id;
+ const c=G.hands[p].splice(i,1)[0];G.trick.push({p,card:c});G.played++;
+ cardSound();paintBrisca();
+ if(G.trick.length<4){G.turn=(G.turn+1)%4;paintBrisca();
+  if(G.turn!==0)briscaAI();else msg('Tu turno. Echa una carta.');return}
+ G.busy=true;paintBrisca();
+ const win=briscaWinner(G.trick,G.trump);
+ const pts=G.trick.reduce((a,t)=>a+briPts(t.card),0);
+ const poss=win.p===0?'tu':'su';
+ const why=win.card.w===G.trump&&G.trick[0].card.w!==G.trump
+  ?`${poss} ${espName(win.card)} es triunfo y manda`
+  :`${poss} ${espName(win.card)} es la más fuerte de ${ESP[G.trick[0].card.w].name}`;
+ announceWinner(winnerPhrase(win.p,'la baza'),`${why}. Se lleva ${pts} puntos.`,win.p===0?'baza-ganada':'baza-perdida');
+ if(pts>=10){fanfareC();try{if(navigator.vibrate&&!muted)navigator.vibrate([80,40,120])}catch(e){}}
+ await wait(1900);if(!G||G.type!=='brisca'||G.id!==gid)return;
+ G.scores[win.p]+=pts;G.trick=[];G.leader=win.p;G.turn=win.p;
+ for(let k=0;k<4;k++){const q=(win.p+k)%4;if(G.deck.length)G.hands[q].push(G.deck.pop())}
+ G.busy=false;
+ if(G.hands.every(h=>!h.length)){G.over=true;paintBrisca();
+  const best=Math.max(...G.scores),winners=[0,1,2,3].filter(q=>G.scores[q]===best);
+  const won=winners.length===1&&winners[0]===0;
+  const tabla=[0,1,2,3].map(q=>`${pname(q)} ${G.scores[q]}`).join(' · ');
+  const titulo=winners.length>1?`Empate entre ${winners.map(pname).join(' y ')} con ${best} puntos.`
+   :`${winnerPhrase(winners[0],'la partida de Brisca')} Con ${best} puntos.`;
+  endRound(won,`${titulo} ${tabla}.${won?'':' No pasa nada: la próxima cazas tú los puntos.'}`,titulo);return}
+ paintBrisca();
+ if(G.turn===0)msg('¡Ganaste tú la baza! Sales tú otra vez. Echa una carta.');
+ else{msg(`¡Ganó ${pname(G.turn)} la baza! Sale ${pname(G.turn)}.`);briscaAI()}}
+function briscaChoose(p){
+ const hand=G.hands[p];
+ if(S.diff==='basico')return Math.floor(Math.random()*hand.length);
+ const trickPts=G.trick.reduce((a,t)=>a+briPts(t.card),0);
+ const wins=i=>briscaWinner([...G.trick,{p,card:hand[i]}],G.trump).p===p;
+ const cheap=(a,b)=>(briPts(hand[a])+ (hand[a].w===G.trump?6:0)+BRI_STR[hand[a].n]*.4)
+                 -(briPts(hand[b])+(hand[b].w===G.trump?6:0)+BRI_STR[hand[b].n]*.4);
+ const idx=hand.map((_,i)=>i);
+ if(!G.trick.length){ // salir: guardar As/3 de triunfo; en élite, salir de carta sin puntos
+  const safe=idx.filter(i=>!(hand[i].w===G.trump&&briPts(hand[i])>=10));
+  const pool=safe.length?safe:idx;
+  if(S.diff==='medio')return pool[Math.floor(Math.random()*pool.length)];
+  return pool.sort((a,b)=>briPts(hand[a])-briPts(hand[b])||BRI_STR[hand[a].n]-BRI_STR[hand[b].n])[0]}
+ const winning=idx.filter(wins);
+ const last=G.trick.length===3;
+ if(winning.length&&(trickPts>=4||last||S.diff!=='medio')){
+  const worth=winning.filter(i=>trickPts+briPts(hand[i])>=4||hand[i].w!==G.trump);
+  if(worth.length)return worth.sort(cheap)[0]}
+ // no ganar: soltar lo que menos vale, nunca regalar As/3 si se puede
+ const dump=idx.filter(i=>briPts(hand[i])<10);
+ return (dump.length?dump:idx).sort(cheap)[0]}
+async function briscaAI(){
+ if(!G||G.aiRunning)return;const gid=G.id;G.aiRunning=true;
+ try{while(G&&G.id===gid&&G.type==='brisca'&&!G.over&&G.turn!==0&&!G.busy){
+  await wait(700);if(!G||G.id!==gid||G.type!=='brisca'||G.over||G.turn===0||G.busy)break;
+  const p=G.turn,i=briscaChoose(p);msg(`${pname(p)} echa ${espName(G.hands[p][i])}.`);
+  await briscaPlay(p,i)}}finally{if(G&&G.id===gid)G.aiRunning=false}}
+/* ===== UNO familiar ===== */
+function unoDeck(){const d=[];
+ for(let w=0;w<4;w++){d.push({w,n:0});
+  for(let n=1;n<=9;n++){d.push({w,n});d.push({w,n})}
+  for(const sp of['Salta','Giro','+2']){d.push({w,sp});d.push({w,sp})}}
+ for(let i=0;i<4;i++){d.push({w:-1,sp:'Comodín'});d.push({w:-1,sp:'+4'})}
+ return shuffle(d)}
+function startUno(){
+ G={id:++gameSeq,type:'uno',deck:unoDeck(),hands:[[],[],[],[]],top:null,suit:0,dir:1,turn:0,busy:false,
+    over:false,played:0,discard:[],drew:false,pendingWild:null,unoPending:false};
+ for(let r=0;r<7;r++)for(let p=0;p<4;p++)G.hands[p].push(G.deck.pop());
+ do{G.top=G.deck.pop()}while(G.top.sp);
+ G.suit=G.top.w;
+ showGame();paintUno();
+ msg(`Centro: ${unoName(G.top)}. Echa el mismo color o número.`);
+ lastSpoken='Bienvenido al Uno. Echa una carta del mismo color, número o símbolo que la del centro: las que sirven brillan y cada carta que toques suena con su nombre. Cuando te quede una, toca el botón Uno. Se anuncia quién gana la ronda.';lastKey=null}
+const unoPlayable=c=>c.w<0||c.w===G.suit||(c.sp&&G.top.sp===c.sp)||(c.n!==undefined&&G.top.n!==undefined&&c.n===G.top.n);
+function paintUno(){
+ paintRivals(p=>`${G.hands[p].length}${G.hands[p].length===1?' · ¡UNO!':''}`,G.turn);
+ $('tinfo').textContent=`Color en juego: ${UNO[G.suit].name} · Sentido: ${G.dir===1?'a la derecha':'a la izquierda'} · Mazo: ${G.deck.length}`;
+ $('center').innerHTML=`<div>${backCard('','Robar')}<div class="slotlab">Mazo</div></div>
+  <div>${unoCard(G.top,'land')}<div class="slotlab">${unoName(G.top)}</div></div>`;
+ const my=G.turn===0&&!G.busy&&!G.over&&G.pendingWild===null;
+ $('hand').className='hand'+(G.hands[0].length<=4?' few':'');
+ $('hand').innerHTML=G.hands[0].map((c,i)=>{const ok=my&&unoPlayable(c);
+  return `<div class="slot ${ok?'playable':my?'dim':''}" data-i="${i}">${unoCard(c,G.hands[0].length<=5?'lg':'')}</div>`}).join('');
+ document.querySelectorAll('#hand .slot').forEach(el=>el.onclick=()=>{const c=G.hands[0][+el.dataset.i];if(c)speakUnoCard(c);unoPlay(0,+el.dataset.i)});
+ let acts='';
+ if(my&&!G.hands[0].some(unoPlayable))acts+=`<button class="btn gold" id="unoDraw">${G.drew?'Pasar turno':'Robar una carta'}</button>`;
+ else if(my&&G.drew)acts+=`<button class="btn" id="unoDraw">Pasar turno</button>`;
+ if(G.unoPending)acts+=`<button class="btn gold" id="unoSay">¡UNO!</button>`;
+ $('actions').innerHTML=acts;
+ if($('unoDraw'))$('unoDraw').onclick=unoDraw;
+ if($('unoSay'))$('unoSay').onclick=()=>{G.unoPending=false;msg('¡UNO! Bien dicho.');speak('¡Uno!');paintUno()}}
+function unoDrawCards(p,n){for(let i=0;i<n;i++){if(!G.deck.length){G.deck=shuffle(G.discard);G.discard=[];msg('Se acabó el mazo: mezclando los descartes… ');shuffleSound()}
+ if(G.deck.length)G.hands[p].push(G.deck.pop())}}
+const unoNext=(p,skip=0)=>((p+G.dir*(1+skip))%4+4)%4;
+function unoBestSuit(p){const c=[0,0,0,0];G.hands[p].forEach(x=>{if(x.w>=0)c[x.w]++});
+ return c.indexOf(Math.max(...c))}
+function unoPlay(p,i,chosen){
+ if(!G||G.type!=='uno'||G.over||G.busy||G.turn!==p||G.pendingWild!==null)return;
+ const c=G.hands[p][i];
+ if(!unoPlayable(c)){if(p===0){msg('Esa no coincide en color, número ni símbolo. Busca otra. Tú puedes.');speak('Esa carta no coincide en color, número ni símbolo con la del centro. Busca otra que brille. Tú puedes.')}return}
+ if(p===0&&c.w<0&&chosen===undefined){G.pendingWild=i;msg('Elige el color que sigue.');
+  $('colorPick').innerHTML=UNO.map((u,w)=>`<button data-w="${w}" style="background:${u.color}" aria-label="${u.name}"></button>`).join('');
+  $('colorPick').classList.remove('hidden');
+  document.querySelectorAll('#colorPick button').forEach(b=>b.onclick=()=>{
+   const idx=G.pendingWild;G.pendingWild=null;$('colorPick').classList.add('hidden');unoPlay(0,idx,+b.dataset.w)});
+  paintUno();return}
+ if(G.unoPending&&p!==0){unoDrawCards(0,2);G.unoPending=false;
+  msg('Se te olvidó decir ¡UNO!: robas 2. No pasa nada, sigamos.')}
+ G.hands[p].splice(i,1);G.discard.push(G.top);G.top=c;G.played++;G.drew=false;cardSound();
+ if(c.w>=0)G.suit=c.w;
+ if(!G.hands[p].length)return unoEnd(p);
+ if(p===0&&G.hands[0].length===1)G.unoPending=true;
+ if(p>0&&G.hands[p].length===1)msg(`¡Uno! A ${pname(p)} le queda una carta.`);
+ let skip=0;const who=pname(p);
+ if(c.w<0){G.suit=chosen!==undefined?chosen:unoBestSuit(p);
+  if(c.sp==='+4'){const v=unoNext(p);unoDrawCards(v,4);skip=1;
+   msg(`${who} echa +4: ${pname(v)} roba 4 y pierde turno. Sigue el ${UNO[G.suit].name.toLowerCase()}.`)}
+  else msg(`${who} echa Comodín: sigue el ${UNO[G.suit].name.toLowerCase()}.`)}
+ else if(c.sp==='Salta'){skip=1;msg(`${who} echa Salta: ${pname(unoNext(p))} pierde el turno.`)}
+ else if(c.sp==='Giro'){G.dir*=-1;msg(`${who} echa Giro: cambia el sentido.`)}
+ else if(c.sp==='+2'){const v=unoNext(p);unoDrawCards(v,2);skip=1;
+  msg(`${who} echa +2: ${pname(v)} roba 2 y pierde turno.`)}
+ else msg(p===0?(G.hands[0].length===1?'¡Te queda una! Toca ¡UNO!':'¡Buena! Sigamos, que se puede.')
+  :`${who} echa ${unoName(c)}.`);
+ G.turn=unoNext(p,skip);paintUno();unoAI()}
+function unoDraw(){
+ if(!G||G.type!=='uno'||G.turn!==0||G.busy||G.over)return;
+ if(G.drew){G.drew=false;G.turn=unoNext(0);msg('Pasas el turno. Tranquilo, sigamos.');paintUno();unoAI();return}
+ unoDrawCards(0,1);G.drew=true;
+ const c=G.hands[0][G.hands[0].length-1];
+ if(unoPlayable(c))msg(`Robaste ${unoName(c)}: puedes echarla o pasar.`);
+ else{msg(`Robaste ${unoName(c)}: no coincide, pasa el turno.`);G.drew=false;G.turn=unoNext(0);paintUno();unoAI();return}
+ paintUno()}
+function unoChoose(p){
+ const hand=G.hands[p],opts=hand.map((c,i)=>i).filter(i=>unoPlayable(hand[i]));
+ if(!opts.length)return -1;
+ if(S.diff==='basico')return opts[Math.floor(Math.random()*opts.length)];
+ const next=unoNext(p),danger=G.hands[next].length<=2;
+ const score=i=>{const c=hand[i];let s=0;
+  if(c.sp==='+4')s+=danger?9:1;else if(c.sp==='+2'||c.sp==='Salta')s+=danger?8:3;
+  else if(c.sp==='Giro')s+=danger?7:2;else if(c.w<0)s+=hand.length<=2?6:0;
+  else s+=4;return s};
+ return opts.sort((a,b)=>score(b)-score(a))[0]}
+async function unoAI(){
+ if(!G||G.aiRunning)return;const gid=G.id;G.aiRunning=true;
+ try{while(G&&G.id===gid&&G.type==='uno'&&!G.over&&G.turn!==0&&!G.busy){
+  G.busy=true;paintUno();await wait(750);
+  if(!G||G.id!==gid||G.type!=='uno'||G.over||G.turn===0){if(G&&G.id===gid)G.busy=false;break}
+  const p=G.turn;let i=unoChoose(p);G.busy=false;
+  if(i<0){unoDrawCards(p,1);msg(`${pname(p)} no tiene y roba una.`);paintUno();await wait(600);
+   if(!G||G.id!==gid||G.type!=='uno'||G.over)break;
+   i=unoChoose(p);
+   if(i<0){G.turn=unoNext(p);paintUno();continue}}
+  unoPlay(p,i)}}finally{if(G&&G.id===gid){G.aiRunning=false;G.busy=false}}}
+function unoEnd(winner){
+ G.over=true;paintUno();
+ const pts=[0,1,2,3].filter(p=>p!==winner)
+  .reduce((a,p)=>a+G.hands[p].reduce((x,c)=>x+(c.w<0?50:c.sp?20:c.n),0),0);
+ const won=winner===0;
+ const titulo=`${winnerPhrase(winner,'la ronda de Uno')}`;
+ announceWinner(titulo,`${pname(winner)} se quedó sin cartas y suma ${pts} puntos.`);const gid=G.id;
+ setTimeout(()=>{if(G&&G.id===gid&&G.type==='uno')
+  endRound(won,`${titulo} ${pname(winner)} se quedó sin cartas y suma ${pts} puntos.${won?'':' No pasa nada: sigamos, que se puede.'}`,titulo,true)},
+  window.__fast?700:3000)}
+/* ===== Arranque y controles ===== */
+function closeTutorialSilent(){const box=$('tutorial');if(box){box.classList.add('hidden');box.innerHTML=''}}
+async function mezclaVisible(){
+ const info={brisca:['Brisca','40 cartas españolas · se reparten 3 a cada uno'],uno:['Uno','108 cartas de colores · se reparten 7 a cada uno']}[S.game];
+ const fan=S.game==='brisca'?[0,1,2,3,0].map(w=>espCard({w,n:1}))
+  :[0,1,2,3,-1].map(w=>unoCard(w<0?{w,sp:'Comodín'}:{w,n:7}));
+ $('mezclaFan').innerHTML=fan.join('');
+ $('mezclaTitulo').textContent='Mezclando el mazo de '+info[0]+'…';
+ $('mezclaSub').textContent=info[1];
+ $('mezcla').hidden=false;shuffleSound();
+ await wait(window.__fast?500:1500);
+ $('mezclaTitulo').textContent='Repartiendo…';$('mezclaSub').textContent='Tu turno, con calma. Sin límite de tiempo.';
+ await wait(window.__fast?300:800);
+ $('mezcla').hidden=true;
+}
+function celebraCartas(palabra,detalle){
+ $('celebraCPalabra').textContent=palabra;
+ $('celebraCDetalle').textContent=detalle||'';
+ const cols=['#f2c14e','#e4574f','#3f7fd1','#43a673','#fff6d8'];
+ $('celebraCConfetti').innerHTML=Array.from({length:56},(_,i)=>
+  `<i style="left:${(i*37)%100}%;background:${cols[i%cols.length]};animation-duration:${2+(i%7)*.35}s;animation-delay:${-(i%11)*.3}s"></i>`).join('');
+ $('celebraC').hidden=false;fanfareC();
+ try{if(navigator.vibrate&&!muted)navigator.vibrate([100,50,160]);}catch(e){}
+}
+$('celebraCOk').onclick=()=>{$('celebraC').hidden=true};
+$('celebraCRevancha').onclick=()=>{$('celebraC').hidden=true;startGame()};
+let gameToken=0;
+async function startGame(){music();const tk=++gameToken;showGame();
+ await mezclaVisible();if(tk!==gameToken)return;
+ ({brisca:startBrisca,uno:startUno})[S.game]();
+ /* correcciones13: sin lamina de tutorial al empezar; esta en Leer si lo pide */}
+$('btnAgain').onclick=startGame;
+$('btnShare').onclick=shareVictory;
+const WELCOME='Bienvenido a Cartas OKAPIZO. Soy tu única bocina: te doy la bienvenida y te explico cada opción que toques. Elige tu juego de verdad: Brisca o Uno familiar. Toca un mazo y entras directo a jugar contra tus tres rivales. Toca una carta y suena con su nombre; toca un título o una frase en Leer y te la leo; y yo, la bocina Escuchar, te repito siempre lo último o la explicación actual. Sin música de fondo, para concentrarte, y sin límite de tiempo: piensa con calma. Al terminar cada baza, mano o ronda se anuncia quién ganó.';
+lastSpoken=WELCOME;lastKey='bienvenida';
+$('btnHome').onclick=$('btnEndHome').onclick=()=>{gameSeq++;G=null;clearWinner();
+ $('game').classList.add('hidden');$('end').classList.add('hidden');
+ $('home').classList.remove('hidden');document.body.classList.add('home');$('colorPick').classList.add('hidden');
+ paintHome();paintLeer();lastSpoken=WELCOME;lastKey='bienvenida'};
+$('btnLeer').onclick=()=>{paintLeer();$('leer').classList.toggle('hidden');
+ if(!$('leer').classList.contains('hidden')){lastSpoken=G?RULES[S.game].voz:WELCOME;lastKey=G?'reglas-'+S.game:'bienvenida';
+  $('leer').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+$('btnEscuchar').onclick=()=>{$('leer').classList.add('hidden');if(muted)setMuted(false);
+ if(lastSpoken){if(lastKey)speakKey(lastKey,lastSpoken);else speak(lastSpoken)}
+ else if(G)speakKey('reglas-'+S.game,RULES[S.game].voz);
+ else speakKey('bienvenida',WELCOME)};
+$('btnMute').onclick=()=>{setMuted(!muted)};/* reactivar con Silenciar no habla sola: suena al tocar Escuchar */
+/* Tocar frase, ganador, tutorial, rival o carta del centro suena, sin bocina propia */
+document.addEventListener('click',e=>{
+ const card=e.target.closest('#center .card[aria-label]');
+ if(card){const lab=card.getAttribute('aria-label');
+  /* carta del centro con clip de nombre si se reconoce (Brisca/Uno) */
+  let hecho=false;
+  for(let w=0;w<4&&!hecho;w++)for(const n of[1,2,3,4,5,6,7,10,11,12])
+   if(lab===espName({w,n})){speakEspCard({w,n});hecho=true;break}
+  if(!hecho)for(let w=0;w<4&&!hecho;w++){
+   for(let n=0;n<=9;n++)if(lab===unoName({w,n})){speakUnoCard({w,n});hecho=true;break}
+   if(!hecho)for(const sp of['Salta','Giro','+2'])if(lab===unoName({w,sp})){speakUnoCard({w,sp});hecho=true;break}}
+  if(!hecho&&(lab==='Comodín'||lab==='+4')){speakUnoCard({w:-1,sp:lab});hecho=true}
+  if(!hecho)speak(lab);return}
+ const rival=e.target.closest('.rival');
+ if(rival){speak(rival.textContent.replace(/\s+/g,' ').trim());return}
+ const phrase=e.target.closest('#msg,#homeMsg,#winnerBanner,#endWinner,#endMsg,#tutorial h3,#tutorial p,#tinfo');
+ if(phrase&&phrase.textContent.trim())speak(phrase.textContent.replace(/\s+/g,' ').trim())});
+paintHome();paintLeer();setMuted(muted);
+if(location.search.includes('autotest')){(async()=>{await new Promise(r=>setTimeout(r,80));
+ const out={};
+ document.querySelector('[data-diffhome="elite"]').click();out.diffElite=S.diff==='elite';
+ document.querySelector('[data-diffhome="basico"]').click();out.diffCalma=S.diff==='basico';
+ for(const g of['brisca','uno']){const t=await window.__play(g,true);
+  out[g]={over:t.over,played:t.played,announcements:t.announcements.length,extra:t.extra};
+  await new Promise(r=>setTimeout(r,900));
+  out[g].finVisible=!$('end').classList.contains('hidden')||!$('celebraC').hidden;
+  $('celebraCRevancha').click();
+  for(let i=0;i<40&&!(G&&G.type===g&&!G.over);i++)await new Promise(r=>setTimeout(r,250));
+  out[g].revancha=!!G&&G.type===g&&!G.over;
+  gameSeq++;G=null;$('celebraC').hidden=true;$('game').classList.add('hidden');$('end').classList.add('hidden');
+  $('home').classList.remove('hidden');document.body.classList.add('home');paintHome()}
+ out.tactilMin=[...document.querySelectorAll('button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=43.5);
+ out.altoInicio=document.documentElement.scrollHeight;out.ventana=innerHeight;
+ document.body.dataset.autotest=JSON.stringify(out);document.title='AUTOTEST '+JSON.stringify(out)})()}
+window.__test=()=>({game:S.game,diff:S.diff,level:S.level,unlocked:S.unlocked,rounds:S.rounds,
+ deckSize:S.game==='brisca'?40:108,playing:!!G,over:G?!!G.over:false,
+ turn:G?G.turn:null,played:G?G.played:0,
+ hand:G?G.hands[0].length:null,
+ rivalNames:RIVALS.map(r=>r.name),muted,voice,lastSpoken,bocinasVisibles:document.getElementById('btnEscuchar').getClientRects().length?1:0,silenciarVisibles:[...document.querySelectorAll('.btnSilencio')].filter(b=>b.getClientRects().length).length,stats:loadStats(),tutorialVisible:!$('tutorial').classList.contains('hidden'),lastResult,announcements:[...(window.__announcements||[])],
+ extra:!G?null:G.type==='brisca'?{trump:ESP[G.trump].name,scores:G.scores,deck:G.deck.length,trick:G.trick.length}
+  :{suit:UNO[G.suit].name,dir:G.dir,top:unoName(G.top),hands:G.hands.map(h=>h.length)}});
+window.__play=async(game,fast)=>{
+ if(game){S.game=game;save();paintHome()}
+ window.__fast=fast!==false;startGame();let guard=0;
+ while(!(G&&G.type===S.game)&&guard++<60)await wait(200);guard=0;
+ while(G&&!G.over&&guard++<260){await wait(420);if(!G||G.over)break;
+  if(G.type==='brisca'&&G.turn===0&&!G.busy&&G.hands[0].length)briscaPlay(0,briscaChoose(0));
+  else if(G.type==='uno'){
+   if(G.pendingWild!==null){const b=document.querySelector('#colorPick button');if(b)b.click()}
+   else if(G.unoPending&&$('unoSay'))$('unoSay').click();
+   else if(G.turn===0&&!G.busy){const i=G.hands[0].findIndex(unoPlayable);
+    if(i>=0)unoPlay(0,i);else unoDraw()}}}
+ await wait(900);window.__fast=false;return window.__test()};
+</script>
+
+
+
+
+
+
+
+
+<!-- correccion-final-2244 CARTAS bienvenida: buscados clips autorizados
+     existentes ES/EN mujer/hombre con la frase de DOS juegos (Brisca y Uno
+     familiar) en todo el workspace: NO existe clip exacto; el unico clip de
+     bienvenida familiar de dos juegos, sin
+     reproducirse. PENDIENTE REGRABAR la bienvenida dos juegos en las 4
+     voces (es/en x madre/padre). Sin voz robot ni sustituta: Escuchar
+     muestra el aviso de voz pendiente. Audios intactos, nada borrado.
+     Cierre clips 2027-01-01: bienvenida familiar Brisca+Uno grabada x4
+     (juego-cartas-bienvenida-familiar) y cableada en speakKey; el clip
+     de dos juegos. Nombres de carta y baza
+     ganada/perdida con clips nuevos ES/EN x madre/padre. -->
+<!-- correccion-exigencia-2314 Cartas: Escuchar en partida suena con clips
+     existentes de reglas Brisca/Uno ES/EN madre/padre; mano de Uno en una
+     fila sin quedar tapada por la fila Leer; Leer acotado con scroll propio.
+     Bienvenida dos juegos: sigue sin clip exacto en 4 voces (el de disco
+     de dos juegos); aviso honesto sin robot.
+     Nombres de carta por voz: clips grabados y cableados (cierre clips). -->
+<style>
+#app{padding-bottom:78px!important}
+.rival img,.rival .rivalAvatar{height:84px!important}
+.table{min-height:146px!important;padding-top:22px!important}
+.center .card{width:62px;height:90px}
+.center .card.lg{width:70px;height:102px}
+.msg{min-height:36px!important;padding:6px 12px!important}
+.hand{flex-wrap:nowrap!important;gap:5px!important;padding:8px 2px 4px!important}
+.hand .card{width:76px!important;height:110px!important}
+.hand:has(>.slot:nth-child(5)) .card{width:min(54px,12.6vw)!important;height:min(78px,18.2vw)!important}
+.hand:has(>.slot:nth-child(5)) .uno b{font-size:30px}
+#actions .btn{min-height:44px}
+#leer{max-height:42dvh!important;overflow-y:auto!important}
+@media(max-height:700px){
+ .rival img,.rival .rivalAvatar{height:62px!important}
+ .table{min-height:122px!important;padding-top:18px!important}
+ .center .card{width:54px;height:78px}
+ .center .card.lg{width:60px;height:88px}
+ .hand .card{width:66px!important;height:96px!important}
+ .hand:has(>.slot:nth-child(5)) .card{width:min(48px,12.6vw)!important;height:min(70px,18.2vw)!important}
+}
+</style>
+<script>
+(function(){
+/* Escuchar en partida: voz real existente (reglas del juego en curso).
+   En portada suena la bienvenida familiar grabada (cierre clips). */
+var btn=document.getElementById('btnEscuchar');
+if(btn)btn.onclick=function(){
+ var leer=document.getElementById('leer');if(leer)leer.classList.add('hidden');
+ try{if(typeof muted!=='undefined'&&muted&&typeof setMuted==='function')setMuted(false)}catch(e){}
+ var enPartida=false,juego=null;
+ try{enPartida=typeof G!=='undefined'&&!!G&&!document.getElementById('game').classList.contains('hidden');
+     juego=(typeof S!=='undefined'&&S.game)?S.game:null}catch(e){}
+ if(enPartida&&(juego==='brisca'||juego==='uno')){
+  try{lastKey='reglas-'+juego;lastSpoken=RULES[juego].voz}catch(e){}
+  speakKey('reglas-'+juego,(typeof RULES!=='undefined')?RULES[juego].voz:'');
+  return}
+ if(typeof lastSpoken!=='undefined'&&lastSpoken){
+  if(typeof lastKey!=='undefined'&&lastKey)speakKey(lastKey,lastSpoken);
+  else speak(lastSpoken)}
+ else speakKey('bienvenida',typeof WELCOME!=='undefined'?WELCOME:'');
+};
+})();
+</script>
+
+<!-- correccion2-exigencia-2314 Cartas: Brisca 360 tras la baza sin desborde.
+     Al salir el cartel de baza la mesa se compacta (rivales, centro, mano y
+     mensaje) para que todo quepa en 360x640 sin scroll. -->
+<style>
+@media(max-height:700px){
+ body:has(#winnerBanner.show) .rival img,
+ body:has(#winnerBanner.show) .rival .rivalAvatar{height:44px!important}
+ body:has(#winnerBanner.show) .table{min-height:104px!important;padding-top:12px!important}
+ body:has(#winnerBanner.show) .center .card{width:46px;height:66px}
+ body:has(#winnerBanner.show) .center .card.lg{width:50px;height:72px}
+ body:has(#winnerBanner.show) .hand .card{width:58px!important;height:84px!important}
+ body:has(#winnerBanner.show) .msg{min-height:30px!important;font-size:13px;padding:4px 10px!important}
+ body:has(#winnerBanner.show) .winner{padding:8px 12px;font-size:16px}
+ body:has(#winnerBanner.show) .winner small{font-size:12.5px}
+ body:has(#winnerBanner.show) #app{gap:5px}
+ .center{flex-wrap:nowrap;gap:8px}
+ .slotlab{max-width:64px}
+}
+</style>
+
+<style>
+/* correccion2 ajuste visual: rivales legibles tras la baza, sin recorte */
+@media(max-height:700px){
+ body:has(#winnerBanner.show) .rival img,
+ body:has(#winnerBanner.show) .rival .rivalAvatar{height:54px!important;object-position:center 34%}
+ body:has(#winnerBanner.show) .hand .card{width:56px!important;height:80px!important}
+ body:has(#winnerBanner.show) .table{min-height:98px!important}
+}
+</style>
+
+<style>
+/* correccion2 ajuste visual 360 tras baza: todo dentro de 640 */
+@media(max-height:700px){
+ body:has(#winnerBanner.show) .rival img,
+ body:has(#winnerBanner.show) .rival .rivalAvatar{height:50px!important}
+ body:has(#winnerBanner.show) .table{min-height:92px!important;padding-top:10px!important}
+ body:has(#winnerBanner.show) .center .card{width:44px;height:62px}
+ body:has(#winnerBanner.show) .winner{padding:6px 10px}
+ body:has(#winnerBanner.show) #app{gap:4px}
+}
+</style>
+<!-- Correccion Darwin 2027-01-01 00:46: Leer-Escuchar-Silenciar misma linea aprobada, abajo, mismos colores/tamano/sitio -->
+<style>
+.ok-linea,.lectura,#mainBtns,.renglon,#renglon{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:min(460px,calc(100vw - 20px))!important;margin-left:auto!important;margin-right:auto!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:999px!important;padding:3px!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important;box-sizing:border-box!important}
+.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{flex:1 1 0!important;min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important;padding:8px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;letter-spacing:0!important}
+.ok-linea button+button,.lectura button+button,#mainBtns .btn+.btn,.renglon .btn+.btn,#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns .btn.on,.renglon .btn.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns .btn:active,.renglon .btn:active,#renglon button:active{background:#fff3d6!important;color:#14315e!important}
+.ok-linea svg,.lectura svg,#mainBtns .ico,.renglon svg,#renglon svg,.ok-linea .ico{width:22px!important;height:22px!important;flex:none!important;fill:none!important;stroke:#14315e!important;color:#14315e!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.c-strip{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.c-strip button{color:#14315e!important;background:transparent!important}
+.c-strip button+button{border-left:1px solid #e7d9ae!important}
+.c-strip button:nth-child(n+4){font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.c-strip small{color:#5a6b8c!important}.c-strip strong{color:#14315e!important}.c-strip strong.gold{color:#b98a2e!important}
+</style>
+<style>/* ajuste0046b */
+@media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
+.c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+</body></html>

@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Juegos OKAPIZO — Jóvenes y Adultos</title>
+<style>
+:root{--marino:#123a5f;--marino2:#0d2c49;--dorado:#c9a227;--oro1:#f7dc7a;--oro2:#e9b93c;--crema:#fffaf0;--verde:#14503a;--verde2:#1d6b4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--marino);background:#d6e9f4}
+button{font-family:inherit;cursor:pointer}
+#app{max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative;background:linear-gradient(180deg,#cfe7f5,#eef7fc 55%,#f7fbfd)}
+.pantalla{flex:1;display:flex;flex-direction:column;overflow-y:auto;animation:in .28s ease}
+@keyframes in{from{transform:translateY(8px)}to{transform:none}}
+/* ---------- botones comunes ---------- */
+.jugar{display:inline-flex;align-items:center;gap:10px;border:2px solid #a97e10;background:linear-gradient(180deg,var(--oro1),var(--oro2));color:#3d2c00;font-weight:900;font-size:21px;padding:13px 42px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 #fff9}
+.jugar:active{transform:scale(.97)}
+.jugar .tri{width:0;height:0;border-left:13px solid var(--marino);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:16px;background:var(--marino);color:#fff;box-shadow:0 4px 12px rgba(18,58,95,.25)}
+.btn.sec{background:#fff;color:var(--marino);border:2px solid #b9d6e8;box-shadow:none}
+.btn:active{transform:scale(.97)}
+.fila{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.barra{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.atras{border:2px solid #b9d6e8;background:#fff;color:var(--marino);border-radius:999px;width:42px;height:42px;font-size:19px;font-weight:900;flex:none}
+.barra h2{margin:0;font-size:21px;flex:1;text-align:center;padding-right:42px}
+.estado{text-align:center;font-weight:800;font-size:17px;min-height:26px;padding:2px 18px}
+.acciones{padding:12px 16px 6px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lectura{flex:none;display:flex;justify-content:center;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.lectura button{border:2px solid #b9d6e8;background:rgba(255,255,255,.94);color:var(--marino);border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px}
+.lectura button.on{background:var(--marino);color:#fff;border-color:var(--marino)}
+/* ---------- menú ---------- */
+.menu-cab{text-align:center;padding:26px 20px 6px;position:relative}
+.menu-cab .inf{position:absolute;top:2px;left:14px;font-size:64px;color:transparent;-webkit-text-stroke:2px rgba(201,162,39,.55);transform:rotate(-14deg);pointer-events:none}
+.menu-cab h1{margin:0;font-size:44px;line-height:1.05;font-weight:900;color:var(--marino2);letter-spacing:-.5px}
+.menu-cab h1 span{color:#1565c0}
+.menu-cab p{margin:8px 0 0;font-size:16px;color:#33597c;font-weight:600}
+.menu-lista{padding:18px 18px 24px;display:flex;flex-direction:column;gap:16px}
+.tarjeta{border:3px solid var(--marino2);border-radius:28px;overflow:hidden;padding:0;text-align:left;box-shadow:0 12px 28px rgba(13,44,73,.28);position:relative;display:block;width:100%}
+.tarjeta .escena{height:178px;position:relative}
+.tarjeta .pie{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(0deg,rgba(8,28,48,.72),transparent)}
+.tarjeta .nombre{color:#fff;font-size:25px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.6);line-height:1.1}
+.tarjeta .edad{color:#ffe9a8;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.tarjeta .jugar{font-size:17px;padding:9px 26px}
+/* ---------- escenas portada (tal cual lámina élite) ---------- */
+.esc-social{background:radial-gradient(120% 90% at 50% 0%,#fbeed3 0%,#f0d3a4 45%,#d9a86c 100%)}
+.esc-social .ventana{position:absolute;top:14px;left:16px;width:86px;height:110px;border-radius:12px;background:linear-gradient(180deg,#fff6df,#f7dfae);border:5px solid #b98a52;box-shadow:inset 0 0 0 3px #fff8}
+.esc-social .ventana:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#b98a52 48%,#b98a52 54%,transparent 54%),linear-gradient(0deg,transparent 48%,#b98a52 48%,#b98a52 54%,transparent 54%)}
+.esc-social .planta{position:absolute;top:16px;right:22px;font-size:44px;color:#4a7c59}
+.mesa-cafe{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;width:250px;height:64px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#c98d54,#9c6636 70%);box-shadow:0 14px 22px rgba(90,55,20,.45)}
+.mesa-cafe:after{content:"";position:absolute;left:50%;top:52px;transform:translateX(-50%);width:16px;height:44px;background:#7c4f27;border-radius:6px}
+.taza{position:absolute;bottom:82px;right:calc(50% - 74px);width:34px;height:24px;background:#fff;border-radius:4px 4px 12px 12px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.taza:after{content:"";position:absolute;right:-11px;top:4px;width:12px;height:12px;border:3px solid #fff;border-left:0;border-radius:0 8px 8px 0}
+.globo{position:absolute;background:#fff;color:var(--marino);font-weight:900;border-radius:20px;padding:10px 16px;box-shadow:0 6px 14px rgba(90,55,20,.3);font-size:17px}
+.globo:after{content:"";position:absolute;bottom:-8px;left:26px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.globo.g1{top:34px;left:38%}.globo.g2{top:78px;right:12%}.globo.g2:after{left:auto;right:24px}
+.globo .cor{color:#d93a4e}
+.chips-frase{position:absolute;left:0;right:0;bottom:104px;display:flex;gap:8px;justify-content:center;padding:0 10px}
+.chips-frase span{background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;color:var(--marino);box-shadow:0 4px 10px rgba(90,55,20,.3)}
+.chips-frase .cor{color:#d93a4e}
+.esc-cartas{background:radial-gradient(130% 100% at 50% 0%,#4a3421 0%,#2c1e12 55%,#1c120a 100%)}
+.luces{position:absolute;inset:0;background:radial-gradient(60px 60px at 18% 16%,rgba(255,205,110,.85),transparent 70%),radial-gradient(50px 50px at 50% 10%,rgba(255,205,110,.7),transparent 70%),radial-gradient(60px 60px at 82% 16%,rgba(255,205,110,.85),transparent 70%)}
+.tapete{position:absolute;left:50%;transform:translateX(-50%);bottom:-46px;width:520px;height:250px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#22754f,#14503a 65%,#0e3d2c);border:12px solid #6e4a2a;box-shadow:0 18px 34px rgba(0,0,0,.55)}
+.tapete .logo{position:absolute;bottom:64px;right:118px;color:rgba(232,207,122,.85);font-size:12px;font-weight:800}
+.pila{position:absolute;width:46px;height:14px;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.mazo{position:absolute;width:62px;height:88px;border-radius:9px;background:repeating-linear-gradient(45deg,#e8e2d2 0 4px,#cfc4a8 4px 8px);border:2px solid #b7ab8c;box-shadow:5px 5px 0 #a99c7c,10px 10px 14px rgba(0,0,0,.45);transform:rotate(-8deg)}
+.abanico{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex}
+.abanico .carta{margin-left:-26px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.abanico .carta:first-child{margin-left:0;transform:rotate(-9deg) translateY(6px)}
+.abanico .carta:last-child{transform:rotate(9deg) translateY(6px)}
+.esc-bloques{background:radial-gradient(130% 110% at 50% 0%,#1d3a8a 0%,#101f5e 55%,#0a1440 100%)}
+.estrellas{position:absolute;inset:0;color:#ffe9a8}
+.estrellas i{position:absolute;font-style:normal;text-shadow:0 0 8px #ffd94d}
+.rejilla-gemas{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) perspective(420px) rotateX(18deg);display:grid;grid-template-columns:repeat(6,44px);gap:5px}
+.rejilla-gemas svg{width:44px;height:44px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+/* ---------- portada juego ---------- */
+.portada{flex:1;display:flex;flex-direction:column}
+.portada .escena{flex:1;position:relative;min-height:420px}
+.portada h1{position:absolute;top:18px;left:0;right:0;margin:0;text-align:center;color:#fff;font-size:42px;font-weight:900;line-height:1.12;text-shadow:0 3px 0 var(--marino2),0 6px 18px rgba(0,0,0,.55);padding:0 18px;z-index:3}
+.portada .sub{position:absolute;top:118px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:16px;text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:3;padding:0 24px}
+.portada .zona-jugar{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:4}
+.portada .volver{position:absolute;top:14px;left:14px;z-index:5}
+
+/* portada a pantalla completa: escena protagonista, sin vacío */
+.portada .sub{top:134px}
+.portada .ventana{top:196px;width:104px;height:140px}
+.portada .planta{top:204px;font-size:56px}
+.portada .globo.g1{top:238px;left:34%}
+.portada .globo.g2{top:300px;right:10%}
+.portada .chips-frase{bottom:292px}
+.portada .mesa-cafe{bottom:168px;width:306px;height:78px}
+.portada .taza{bottom:242px;right:calc(50% - 92px)}
+.portada .tapete{height:580px;bottom:-70px;width:580px}
+.portada .pila{transform:translateY(-225px)}
+.portada .mazo{left:38px!important;bottom:318px!important;width:74px;height:106px}
+.portada .abanico{bottom:178px}
+.portada .abanico .carta{width:78px;height:112px;font-size:28px}
+.portada .rejilla-gemas{bottom:176px;grid-template-columns:repeat(6,56px);gap:7px}
+.portada .rejilla-gemas svg{width:56px;height:56px}
+/* ---------- socializar ---------- */
+.temas{padding:8px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.tema{border:3px solid var(--marino2);border-radius:24px;padding:20px;text-align:left;color:#fff;box-shadow:0 10px 24px rgba(13,44,73,.25)}
+.tema b{font-size:25px;display:block}
+.tema span{font-size:15px;font-weight:600;opacity:.95}
+.tema.escuela{background:linear-gradient(135deg,#1565c0,#0d3f7d)}
+.tema.casa{background:linear-gradient(135deg,#b26a2e,#7c4a1e)}
+.tema.publico{background:linear-gradient(135deg,#1d6b4f,#0f4630)}
+.chat{flex:1;padding:10px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow-y:auto}
+.contexto{background:#fff;border:2px solid #f0d9ae;border-radius:18px;padding:12px 16px;font-size:15.5px;line-height:1.45;color:#5a4126}
+.contexto b{color:var(--marino)}
+.burbuja{max-width:84%;padding:12px 16px;border-radius:20px;font-size:17px;line-height:1.4;animation:in .3s ease;box-shadow:0 3px 10px rgba(18,58,95,.12)}
+.burbuja .quien{display:block;font-size:12px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.burbuja.otro{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.burbuja.yo{align-self:flex-end;background:var(--marino);color:#fff;border-bottom-right-radius:6px}
+.burbuja.reaccion{align-self:flex-start;background:#eaf6ee;border:2px solid #bfe3cc;border-bottom-left-radius:6px}
+.burbuja.reaccion.mala{background:#fff6e0;border-color:#f2dd9e}
+.escribiendo{align-self:flex-start;background:#fff;border-radius:20px;border-bottom-left-radius:6px;padding:12px 18px;font-weight:900;letter-spacing:3px;color:#8aa6bd}
+.opciones{padding:10px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.opciones .pregunta{text-align:center;font-weight:900;font-size:16px;color:var(--marino)}
+.opcion{background:#fff;border:2.5px solid #b9d6e8;border-radius:18px;padding:15px 18px;font-size:17px;font-weight:700;color:var(--marino);text-align:left;line-height:1.35;box-shadow:0 4px 12px rgba(18,58,95,.1)}
+.opcion:active{transform:scale(.985)}
+.opcion.buena{border-color:#2e9e5b;background:#e7f7ec}
+.opcion.reparar{border-color:#e0a800;background:#fff8e1}
+.confianza{display:flex;align-items:center;gap:10px;padding:6px 20px 0;font-weight:900;font-size:14px}
+.confianza .barra-c{flex:1;height:13px;background:#fff;border:2px solid #b9d6e8;border-radius:99px;overflow:hidden}
+.confianza .barra-c i{display:block;height:100%;background:linear-gradient(90deg,#f2c230,#2e9e5b);transition:width .5s}
+.progreso{text-align:center;font-weight:800;color:#557;font-size:14px;padding-top:6px}
+/* ---------- cartas ---------- */
+.mesa{margin:26px 14px 6px;background:radial-gradient(ellipse at 50% 32%,var(--verde2),var(--verde) 68%,#0e3d2c);border:11px solid #6e4a2a;border-radius:38px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;padding:16px;position:relative;box-shadow:0 14px 30px rgba(14,61,44,.35)}
+.mesa .logo{position:absolute;bottom:8px;right:16px;font-size:11px;color:rgba(232,207,122,.9);font-weight:800}
+.mesa .rival{font-weight:800;font-size:15px;background:rgba(0,0,0,.22);padding:6px 16px;border-radius:999px}
+.carta{width:64px;height:92px;border-radius:11px;background:#fff;border:2px solid #d8dee6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:23px;box-shadow:0 4px 10px rgba(0,0,0,.3);color:#222;flex:none;padding:2px}
+.carta small{font-size:12px;font-weight:800}
+.carta:disabled{opacity:.42}
+.carta.jugable{outline:3.5px solid var(--oro2);transform:translateY(-9px)}
+.carta.dorso{background:linear-gradient(135deg,var(--marino),#1d5a8a);color:#e8cf7a;font-size:30px;border-color:#0d2c49}
+.mano{display:flex;justify-content:center;padding:20px 8px 6px;min-height:126px;flex-wrap:nowrap}
+.mano .carta{margin-left:-13px;transition:transform .15s}
+.mano .carta:first-child{margin-left:0}
+.mano .carta.jugable:hover{transform:translateY(-14px)}
+.roja{color:#c62828}.negra{color:#1c2733}
+.f-rojo{background:linear-gradient(160deg,#ef5350,#c62828);color:#fff}
+.f-azul{background:linear-gradient(160deg,#42a5f5,#1565c0);color:#fff}
+.f-verde{background:linear-gradient(160deg,#66bb6a,#2e7d32);color:#fff}
+.f-amarillo{background:linear-gradient(160deg,#ffee58,#f9a825);color:#5d4037}
+.f-negro{background:linear-gradient(160deg,#37474f,#10181d);color:#fff}
+.modos{padding:10px 18px 20px;display:flex;flex-direction:column;gap:13px}
+.modo{background:#fff;border:2.5px solid #b9d6e8;border-radius:22px;padding:18px 20px;text-align:left;box-shadow:0 6px 16px rgba(18,58,95,.12)}
+.modo b{font-size:23px;display:block;color:var(--marino)}
+.modo span{font-size:15px;color:#557;font-weight:600}
+.colores{display:flex;gap:12px;justify-content:center;padding:8px}
+.colores button{width:70px;height:70px;border-radius:18px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);font-weight:900;color:#fff;font-size:14px}
+/* ---------- bloques ---------- */
+.fondo-bloques{background:radial-gradient(130% 100% at 50% 0%,#1d3a8a,#101f5e 55%,#0a1440)}
+.fondo-bloques .barra h2,.fondo-bloques .estado{color:#fff}
+.fondo-bloques .atras{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+.meta-b{padding:2px 20px 8px;color:#fff}
+.meta-b .linea{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin-bottom:6px}
+.meta-b .bar{height:15px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);border-radius:99px;overflow:hidden}
+.meta-b .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro1),#ff8a3d);transition:width .45s}
+#tablero{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 14px;background:rgba(8,16,52,.55);border:2.5px solid rgba(150,180,255,.5);border-radius:24px;padding:10px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.celda{aspect-ratio:1;border:0;border-radius:14px;background:rgba(255,255,255,.09);display:grid;place-items:center;padding:3px;transition:transform .15s,box-shadow .15s}
+.celda.sel{box-shadow:0 0 0 3.5px var(--oro1);transform:scale(1.09);background:rgba(255,233,168,.25)}
+.celda.pista{animation:pulso .65s 3}
+@keyframes pulso{50%{transform:scale(1.16);box-shadow:0 0 0 3.5px #fff}}
+.gema{width:96%;height:96%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45));transition:transform .22s,opacity .22s}
+.gema.pop{transform:scale(1.4) rotate(14deg);opacity:0}
+.celda.explota{background:radial-gradient(circle,#fff 0%,#ffe9a8 35%,rgba(255,138,61,.85) 70%,transparent 100%);box-shadow:0 0 22px 6px rgba(255,190,60,.95),inset 0 0 18px #fff;z-index:2}
+.celda.explota .gema{transform:scale(1.65) rotate(20deg);opacity:0}
+.celda.linea-h{box-shadow:inset 0 0 0 3px #fff,0 -6px 18px rgba(255,190,60,.8),0 6px 18px rgba(255,190,60,.8)}
+.celda.linea-v{box-shadow:inset 0 0 0 3px #fff,-6px 0 18px rgba(255,190,60,.8),6px 0 18px rgba(255,190,60,.8)}
+/* ---------- final / leer ---------- */
+.final{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 24px;gap:14px}
+.final .inf{font-size:74px;color:var(--dorado);line-height:1;text-shadow:0 4px 14px rgba(201,162,39,.4)}
+.final h1{margin:0;font-size:36px;font-weight:900}
+.final p{margin:0;font-size:18px;line-height:1.5;max-width:420px}
+.final .resumen{background:#fff;border:2.5px solid #b9d6e8;border-radius:20px;padding:16px 20px;font-size:16.5px;line-height:1.55;text-align:left;max-width:440px;width:100%}
+.leer-pag{flex:1;padding:8px 24px 20px;font-size:18px;line-height:1.6}
+.leer-pag h1{text-align:center;font-size:29px}
+
+/* ===== CORRECCIÓN 2026-12-31 veredicto Darwin ===== */
+/* Socializar: lámina visual grande, una por pantalla (ajustes-juegos) */
+.lamina{margin:8px 14px 4px;border-radius:26px;min-height:308px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 16px;box-shadow:0 12px 28px rgba(13,44,73,.28);border:3px solid var(--marino2);text-align:center}
+.lamina.escuela{background:linear-gradient(180deg,#bfe0f7 0%,#e8f4fc 58%,#cfe3b8 58.2%,#a9cc8a 100%)}
+.lamina.casa{background:linear-gradient(180deg,#fbeed3 0%,#f6ddba 60%,#d9a86c 60.2%,#b98a52 100%)}
+.lamina.publico{background:linear-gradient(180deg,#cdeeda 0%,#eefaf2 58%,#b9c9d4 58.2%,#8fa9ba 100%)}
+.lamina .sol{position:absolute;top:14px;right:18px;font-size:34px}
+.lamina .icono{font-size:118px;line-height:1.05;filter:drop-shadow(0 10px 14px rgba(13,44,73,.35))}
+.lamina .donde{font-weight:900;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;color:var(--marino);background:rgba(255,255,255,.85);padding:5px 16px;border-radius:999px}
+.lamina .dice{background:#fff;border-radius:20px;border-bottom-left-radius:6px;padding:13px 18px;font-size:18px;line-height:1.4;font-weight:700;color:var(--marino);box-shadow:0 6px 16px rgba(13,44,73,.22);max-width:94%}
+.lamina .dice .quien{display:block;font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;opacity:.6;margin-bottom:3px}
+.lamina .dice.reaccion{background:#eaf6ee;border:2.5px solid #2e9e5b}
+.lamina .dice.reaccion.mala{background:#fff6e0;border-color:#e0a800}
+.lamina .tu-dijiste{background:var(--marino);color:#fff;border-radius:18px;border-bottom-right-radius:6px;padding:10px 16px;font-size:15.5px;font-weight:700;max-width:94%}
+.recordar{margin:8px 14px 2px;background:#fff;border:2.5px solid #f0d9ae;border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.45;color:#5a4126}
+.tema .tema-icono{font-size:52px;display:block;line-height:1.15}
+/* Cartas: diseño restaurado prototipo-cartas-profesional aprobado */
+.mesa{margin:14px 14px 6px;background:radial-gradient(ellipse at center,#1d6b4f,#14503a);border:10px solid #7a5230;border-radius:36px;min-height:230px}
+.carta{width:62px;height:90px;border-radius:10px;font-size:20px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.mano{padding:14px 4px 4px;min-height:118px}
+.mano .carta{margin-left:-18px}
+.mano .carta.jugable:hover{transform:translateY(-12px)}
+.f-rojo{background:#e53935}.f-azul{background:#1e88e5}.f-verde{background:#43a047}.f-amarillo{background:#fdd835;color:#5d4037}.f-negro{background:#263238}
+.modos .modo{border:0;border-radius:20px;padding:22px;box-shadow:0 4px 14px rgba(18,58,95,.13)}
+.modos .modo b{font-size:20px}.modos .modo span{font-size:14px}
+/* Bloques: pantalla completa, controles una línea pegados al tablero */
+.fondo-bloques{flex:1;min-height:0}
+#tablero{flex:1;min-height:0;grid-template-rows:repeat(7,1fr);margin:2px 10px}
+.celda{aspect-ratio:auto;min-height:0;padding:2px}
+.gema{width:100%;height:100%}
+.fondo-bloques .estado{min-height:24px;padding:5px 12px 0;font-size:15.5px}
+.acciones-bloques{display:flex;flex-wrap:nowrap;gap:8px;padding:6px 12px 8px}
+.acciones-bloques .btn{flex:1;padding:12px 6px;font-size:15px;white-space:nowrap}
+.meta-b{padding:0 16px 6px}
+
+/* Tipografía aprobada OKAPIZO + línea azul/dorado (precisión Darwin 00:36) */
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-800.ttf) format("truetype");font-weight:800 900;font-display:swap}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,button,.nombre,.tema b,.modo b,.estado,.donde,.confianza,.progreso{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+.btn,.lectura button,.atras{border-radius:999px;border:2px solid #b9d6e8;box-shadow:0 4px 12px rgba(18,58,95,.16),inset 0 0 0 1.5px rgba(201,162,39,.45)}
+.btn{background:linear-gradient(180deg,#174a78,var(--marino));color:#fff;border-color:var(--marino2)}
+.btn.sec,.lectura button,.atras{background:rgba(255,255,255,.96);color:var(--marino)}
+.lectura button.on{background:linear-gradient(180deg,#174a78,var(--marino));color:#fff;border-color:var(--marino2)}
+.opcion,.modo{border:2px solid #b9d6e8;box-shadow:0 4px 12px rgba(18,58,95,.10),inset 0 0 0 1.5px rgba(201,162,39,.28)}
+.mesa .logo,.tapete .logo{color:#e8cf7a;font-weight:600;letter-spacing:1.6px;font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.menu-cab .inf{-webkit-text-stroke:1.5px rgba(201,162,39,.55)}
+.final .inf{font-weight:400}
+
+/* Franja lineal única llamativa (Darwin 2026-12-31 01:23): Pista·Reiniciar·Juegos y Leer·Escuchar·Silenciar */
+.acciones-bloques,.lectura{display:flex;flex-wrap:nowrap;gap:0;margin:6px 10px 2px;padding:3px;border-radius:999px;
+ background:linear-gradient(90deg,#0b3d91 0%,#1565c0 52%,#1e88e5 100%);border:1.5px solid rgba(242,193,78,.75);
+ box-shadow:0 8px 22px rgba(13,71,161,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.lectura{margin:4px 10px calc(8px + env(safe-area-inset-bottom))}
+.acciones-bloques .btn,.lectura button{flex:1;background:transparent!important;color:#fff!important;border:0!important;
+ border-radius:999px!important;box-shadow:none!important;padding:10px 4px;font-size:14.5px;font-weight:800;white-space:nowrap;min-width:0}
+.acciones-bloques .btn:nth-child(2){flex:1.45}
+.acciones-bloques .btn+ .btn,.lectura button+button{border-left:1px solid rgba(255,255,255,.28)!important;border-radius:0!important}
+.acciones-bloques .btn:active,.lectura button:active{background:rgba(242,193,78,.40)!important}
+.lectura button.on{background:rgba(242,193,78,.35)!important;color:#fff!important}
+
+/* ===== Ajuste élite 2026-12-31: Culebrita, calma/perfil Bloques, AA/táctil/reduced-motion ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:360px){.rejilla-gemas{grid-template-columns:repeat(6,37px);gap:4px}#tablero{margin:2px 4px;padding:6px;gap:4px}}
+.portada .escena{overflow:hidden}
+.atras{width:44px;height:44px}.lectura button,.acciones-bloques .btn{min-height:44px}
+.btn{min-height:44px}.tarjeta .jugar{min-height:44px}
+.esc-culebrita{background:radial-gradient(130% 110% at 50% 0%,#1a4a80 0%,#0d2c52 55%,#071c36 100%)}
+.esc-culebrita canvas{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:250px;height:150px}
+.menu-lista{gap:12px;padding:14px 18px 20px}.tarjeta .escena{height:150px}
+.tarjeta .chips-frase{bottom:88px}.tarjeta .mesa-cafe{bottom:26px}.tarjeta .globo.g1{top:16px}.tarjeta .globo.g2{top:52px}
+.portada .rejilla-gemas{bottom:308px}
+.menu-cab{padding:18px 20px 2px}.menu-cab h1{font-size:38px}
+.sel-voz{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:8px 14px 0}
+.sel-voz button{border:2px solid #b9d6e8;background:rgba(255,255,255,.94);color:var(--marino);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;min-height:44px}
+.sel-voz button.on{background:var(--marino);color:#fff;border-color:var(--dorado)}
+.perfil-b{text-align:center;font-weight:800;color:#fff;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.55);padding:0 20px}
+.zona-jugar .fila{margin-top:10px}
+.zona-jugar .btn.sec{background:rgba(255,255,255,.94)}
+/* Culebrita: pantalla amplia, franja lineal única abajo (sin botonera) */
+.fondo-culebrita{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#d6e9f4,#f2f8fb)}
+.fondo-culebrita .barra h2{color:#14315e}
+#c-arenaWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 4px;touch-action:none}
+#c-arena{border-radius:20px;padding:5px;background:linear-gradient(145deg,#0d2c52,#123a68);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+#c-cv{display:block;border-radius:15px;touch-action:none}
+#c-msg{min-height:0;text-align:center;font-weight:800;color:#14315e;font-size:14px;padding:2px 14px}
+#c-msg:empty{display:none}
+.c-strip{display:flex;flex-wrap:nowrap;gap:0;margin:4px 10px calc(8px + env(safe-area-inset-bottom));padding:3px;border-radius:999px;
+ background:linear-gradient(90deg,#0b3d91 0%,#1565c0 52%,#1e88e5 100%);border:1.5px solid rgba(242,193,78,.75);
+ box-shadow:0 8px 22px rgba(13,71,161,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.c-strip button{flex:1;background:transparent;color:#fff;border:0;border-radius:999px;padding:8px 2px;font-size:12.5px;font-weight:800;white-space:nowrap;min-width:0;min-height:44px;display:flex;align-items:baseline;justify-content:center;gap:4px}
+.c-strip button+button{border-left:1px solid rgba(255,255,255,.28);border-radius:0}
+.c-strip button:nth-child(1){flex:1.45}.c-strip button:nth-child(2){flex:1.3}.c-strip button:nth-child(3){flex:1}.c-strip button:nth-child(4){flex:.8}.c-strip button:nth-child(5){flex:1.2}.c-strip button:nth-child(6){flex:1.2}
+.c-strip small{font-size:7.5px;letter-spacing:.07em;text-transform:uppercase;color:#dceaff;font-weight:800}
+.c-strip strong{font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+.c-strip strong.gold{color:#ffd35c}
+.vel-c{display:flex;gap:7px;justify-content:center;padding:8px 14px 0}
+.vel-c button{border:2px solid #b9d6e8;background:rgba(255,255,255,.94);color:var(--marino);border-radius:999px;padding:9px 20px;font-weight:800;font-size:15px;min-height:44px}
+.vel-c button.on{background:#f2c14e;border-color:#a97e10;color:#3d2c00}
+#vozPendiente{position:fixed;right:14px;bottom:96px;z-index:60;width:44px;height:44px;border-radius:50%;display:none;place-items:center;background:#fff8ec;color:#0b2a5b;font-size:22px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+/* Veredicto Darwin 2026-12-31 21:54 Bloques de colores: Pista/Reiniciar/Juegos discretos, sin franja ruidosa; Leer·Escuchar·Silenciar línea OKAPIZO aprobada */
+.acciones-bloques{background:transparent!important;border:0!important;box-shadow:none!important;margin:2px 14px 0!important;padding:0!important;gap:8px!important}
+.acciones-bloques .btn{flex:1;background:rgba(255,255,255,.92)!important;color:#33506f!important;border:1.5px solid #c8ddef!important;border-radius:999px!important;box-shadow:none!important;padding:7px 4px!important;font-size:13px!important;font-weight:700!important;min-height:40px!important}
+.acciones-bloques .btn+.btn{border-left:1.5px solid #c8ddef!important;border-radius:999px!important}
+.lectura{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.lectura button{color:#14315e!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.lectura button+button{border-left:1px solid #e7d9ae!important}
+.lectura button.on{background:#fff3d6!important;color:#14315e!important}
+
+/* Precisión Darwin 21:56 Bloques colores: Pista/Reiniciar/Juegos fuera de abajo, fila fina arriba sin ruido */
+.fondo-bloques .barra{order:0}.fondo-bloques .acciones-bloques{order:1;margin:0 14px!important}
+.fondo-bloques .meta-b{order:2}.fondo-bloques #tablero{order:3}.fondo-bloques .estado{order:4}
+.acciones-bloques .btn{background:transparent!important;border:0!important;color:#a9c8e2!important;font-size:12.5px!important;min-height:34px!important;padding:4px 2px!important}
+.acciones-bloques .btn+.btn{border-left:0!important}
+
+</style></head><body>
+<div id="app"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let semilla=(window.__rr&&window.__rr.semilla)?window.__rr.semilla:20261231; /* semilla de auditoria si viene inyectada; en uso normal, la de siempre */
+function rnd(){semilla=(semilla*1664525+1013904223)>>>0;return semilla/4294967296}
+function mezclar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let sonido=localStorage.getItem("okapizo-muted")!=="1",audioCtx=null,estadoActual="",volverLeer=null,token=0;
+let idioma=localStorage.getItem("ok-lang")||"es";
+let vozSel=localStorage.getItem("okapizo-voz")||"mujer";
+let clipActual=null,clipAudio=null;
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function selVozHTML(){return `<div class="sel-voz" role="group" aria-label="Voz e idioma de Escuchar">
+ <button class="${vozSel==="mujer"?"on":""}" onclick="setVozSel('mujer')">Voz mujer</button>
+ <button class="${vozSel==="hombre"?"on":""}" onclick="setVozSel('hombre')">Voz hombre</button>
+ <button class="${idioma==="es"?"on":""}" onclick="setIdiomaSel('es')" aria-label="Clips en español">ES</button>
+ <button class="${idioma==="en"?"on":""}" onclick="setIdiomaSel('en')" aria-label="Clips en inglés">EN</button></div>`}
+function setVozSel(v){vozSel=v;localStorage.setItem("okapizo-voz",v);localStorage.setItem("ok-voice",v==="hombre"?"padre":"madre");repintarSelVoz()}
+function setIdiomaSel(l){idioma=l;localStorage.setItem("ok-lang",l);repintarSelVoz()}
+function repintarSelVoz(){document.querySelectorAll(".sel-voz").forEach(el=>el.outerHTML=selVozHTML())}
+function vozPendiente(){let n=document.getElementById("vozPendiente");
+ if(!n){n=document.createElement("div");n.id="vozPendiente";n.textContent="♪";n.setAttribute("role","status");
+  n.setAttribute("aria-label","Audio con voz humana pendiente de grabación");document.body.appendChild(n)}
+ n.style.display="grid";clearTimeout(n._t);n._t=setTimeout(()=>n.style.display="none",1800)}
+function luego(fn,ms){const tk=token;setTimeout(()=>{if(tk===token)fn()},ms)}
+function tono(f=660){if(!sonido)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.2)}catch(e){}}
+function pantalla(html,lectura=true){
+  $("#app").innerHTML=`<div class="pantalla">${html}</div>`+(lectura?`<div class="lectura">
+    <button onclick="leer()">Leer</button>
+    <button onclick="escuchar()">Escuchar</button>
+    <button id="btnSil" class="${sonido?'':'on'}" onclick="silenciar()">${sonido?'Silenciar':'Sonido sí'}</button></div>`:"");
+  const p=$(".pantalla");if(p)p.scrollTop=0;
+}
+function leer(){if(volverLeer)volverLeer("leer")}
+/* Escuchar: clips voces nº1 existentes ES/EN mujer/hombre; nunca voz robotizada */
+function escuchar(){if(!sonido){silenciar()}
+ if(!clipActual){vozPendiente();return}
+ try{if(clipAudio){clipAudio.pause();clipAudio=null}
+  const a=new Audio("audio/bocinas/"+idioma+"-"+(vozSel==="hombre"?"padre":"madre")+"-"+clipActual+".mp3");
+  let fell=false;const fb=()=>{if(!fell){fell=true;vozPendiente()}};
+  a.onerror=fb;a.play().then(()=>{clipAudio=a}).catch(fb)}catch(e){vozPendiente()}}
+function silenciar(){sonido=!sonido;localStorage.setItem("okapizo-muted",sonido?"0":"1");if(!sonido&&clipAudio){clipAudio.pause();clipAudio=null}const b=$("#btnSil");if(b){b.textContent=sonido?"Silenciar":"Sonido sí";b.classList.toggle("on",!sonido)}}
+function paginaLeer(titulo,html,volver){volverLeer=null;estadoActual=titulo+". "+html.replace(/<[^>]+>/g," ");
+  pantalla(`<div class="barra"><button class="atras" onclick="(${volver.toString()})()" aria-label="Volver">←</button><h2>${titulo}</h2></div>
+  <div class="leer-pag">${html}</div><div class="acciones"><button class="btn" onclick="(${volver.toString()})()">Volver al juego</button></div>`)}
+function finalJuego(titulo,msg,resumen,botones){
+  estadoActual=titulo+". "+msg;
+  pantalla(`<div class="final"><div class="inf">∞</div><h1>${titulo}</h1><p>${msg}</p>
+  ${resumen?`<div class="resumen">${resumen}</div>`:""}
+  <div class="fila">${botones.map(b=>`<button class="btn ${b[2]?'sec':''}" onclick="${b[1]}">${b[0]}</button>`).join("")}</div></div>`);
+  tono(880);
+}
+/* ================= GEMAS (portada Bloques de colores) ================= */
+const GEMAS=[
+ {nombre:"rubí rojo",c1:"#ff6b6b",c2:"#c62828",c3:"#7f1010",forma:"M50 6 L88 34 L74 92 L26 92 L12 34 Z"},
+ {nombre:"zafiro azul",c1:"#64b5f6",c2:"#1565c0",c3:"#0a3570",forma:"M28 8 L72 8 L94 50 L72 92 L28 92 L6 50 Z"},
+ {nombre:"topacio amarillo",c1:"#fff176",c2:"#f9a825",c3:"#9c6500",forma:"M50 4 L92 88 L8 88 Z"},
+ {nombre:"amatista morada",c1:"#ce93d8",c2:"#8e24aa",c3:"#4a1060",forma:"M50 4 L94 50 L50 96 L6 50 Z"},
+ {nombre:"esmeralda verde",c1:"#81c784",c2:"#2e9e5b",c3:"#14532d",forma:"M22 14 L78 14 L92 50 L78 86 L22 86 L8 50 Z"},
+ {nombre:"ámbar naranja",c1:"#ffb74d",c2:"#ef6c00",c3:"#8a3c00",forma:"M50 6 L86 26 L86 74 L50 94 L14 74 L14 26 Z"}
+];
+let gid=0;
+function gemaSVG(v,clase="gema"){const g=GEMAS[v],id="gg"+(gid++);
+ return `<svg class="${clase}" viewBox="0 0 100 100" role="img" aria-label="${g.nombre}"><defs>
+ <linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g.c1}"/><stop offset=".55" stop-color="${g.c2}"/><stop offset="1" stop-color="${g.c3}"/></linearGradient></defs>
+ <path d="${g.forma}" fill="url(#${id})" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M50 14 L72 40 L50 84 L28 40 Z" fill="rgba(255,255,255,.28)"/>
+ <path d="M28 40 L72 40" stroke="rgba(255,255,255,.65)" stroke-width="2.5"/>
+ <ellipse cx="37" cy="27" rx="11" ry="6" fill="rgba(255,255,255,.75)" transform="rotate(-24 37 27)"/></svg>`}
+function rejillaPortada(){let h="";const orden=[0,1,2,3,4,5,1,2,4,0,5,3,2,4,1,5,0,3,4,0,5,2,3,1,0,4,5,2,3,1];
+ orden.forEach(v=>h+=gemaSVG(v,""));return `<div class="rejilla-gemas">${h}</div>`}
+function estrellas(){let h="";[[8,12],[88,10],[16,34],[92,38],[6,58],[94,64],[24,8],[72,22]].forEach(p=>h+=`<i style="left:${p[0]}%;top:${p[1]}%">✦</i>`);return `<div class="estrellas">${h}</div>`}
+function pila(color,x,y,n){let h="";for(let i=0;i<n;i++)h+=`<div class="pila" style="background:${color};left:${x}px;bottom:${y+i*7}px;border:3px dashed rgba(255,255,255,.85)"></div>`;return h}
+function escenaSocial(extra=""){return `<div class="ventana"></div><div class="planta">❦</div>
+ <div class="globo g1">····</div><div class="globo g2"><span class="cor">♥</span></div>
+ <div class="mesa-cafe"></div><div class="taza"></div>
+ <div class="chips-frase"><span>Hola</span><span><span class="cor">♥</span> Gracias</span><span>¿Jugamos?</span></div>${extra}`}
+function escenaCartas(extra=""){return `<div class="luces"></div><div class="tapete"><span class="logo">∞ OKAPIZO</span></div>
+ ${pila("#c62828",52,118,3)}${pila("#1565c0",104,104,4)}${pila("#263238",330,110,4)}${pila("#c62828",382,126,2)}
+ <div class="mazo" style="left:44px;bottom:64px"></div>
+ <div class="abanico"><div class="carta negra">A<small>♠</small></div><div class="carta negra">Q<small>♠</small></div><div class="carta roja">Q<small>♥</small></div></div>${extra}`}
+function escenaBloques(extra=""){return `${estrellas()}${rejillaPortada()}${extra}`}
+/* ================= MENÚ ================= */
+function menu(){token++;volverLeer=null;clipActual=null;pararCulebrita();estadoActual="Juegos OKAPIZO. Elige un juego: Bloques o Culebrita infinita.";
+ pantalla(`<div class="menu-cab"><div class="inf">∞</div><h1>Juegos<br><span>OKAPIZO</span></h1>
+ <p>Portadas tal cual se juegan</p></div>
+ <div class="menu-lista">
+  <button class="tarjeta" onclick="portadaBloques()"><div class="escena esc-bloques">${escenaBloques()}</div>
+   <div class="pie"><div><div class="edad">Adultos</div><div class="nombre">Bloques de colores</div></div>
+   <span class="jugar">Jugar <span class="tri"></span></span></div></button>
+  <button class="tarjeta" onclick="portadaCulebrita()"><div class="escena esc-culebrita"><canvas id="menu-c-cv" width="500" height="300" aria-hidden="true"></canvas></div>
+   <div class="pie"><div><div class="edad">Adultos</div><div class="nombre">Culebrita infinita</div></div>
+   <span class="jugar">Jugar <span class="tri"></span></span></div></button>
+ </div>`,false);dibujarCulebritaPortada(document.getElementById("menu-c-cv"),false)}
+/* ================= 1 · HABLAR Y SOCIALIZAR =================
+   Interacción real: conversación por turnos. La otra persona
+   responde según tu elección; hay reparar, límites y confianza. */
+const SOCIAL={
+ escuela:{nombre:"Escuela",clase:"escuela",desc:"Compañeros, profesores y trabajos en grupo",
+  convs:[
+   {quien:"Lucía, compañera de clase",ctx:"Es el recreo. Lucía, de tu clase, está sola mirando el móvil. Nunca habéis hablado fuera de clase.",
+    turnos:[
+     {dice:"Ah, hola. ¿Tú también tienes examen mañana?",ops:[
+       {t:"Hola, sí. Me tiene un poco nervioso. ¿Tú cómo lo llevas?",r:"¡Igual! Pensé que era la única. El tema 4 me cuesta un montón.",p:2,hab:"Saludar y compartir algo tuyo abre la conversación."},
+       {t:"Sí.",r:"Ah… vale.",p:0,hab:"Responder muy corto cierra la puerta. Añade una pregunta."},
+       {t:"No me hables, estoy a lo mío.",r:"Perdón… ya me voy.",p:-1,hab:"Si necesitas espacio, dilo con calma: «Ahora necesito estar solo, hablamos luego»."}]},
+     {dice:"¿Quieres que repasemos juntos el tema 4 en la biblioteca?",ops:[
+       {t:"Me viene genial. ¿A las cinco te va bien?",r:"Perfecto, a las cinco. Traigo mis apuntes.",p:2,hab:"Aceptar con un dato concreto (hora) hace el plan real."},
+       {t:"Ya veré…",r:"Vale, me dices algo.",p:0,hab:"«Ya veré» deja a la otra persona esperando. Di sí o no con cariño."},
+       {t:"No, estudio mejor solo siempre.",r:"Ah, bueno. Suerte mañana.",p:0,hab:"Decir que no está bien. Añade un «gracias por pensar en mí»."}]},
+     {dice:"Por cierto, en clase a veces no entiendo cuando hablas muy rápido…",ops:[
+       {t:"Gracias por decirme. Hablaré más despacio, y si no entiendes, párame.",r:"¡Gracias! Así es mucho más fácil hablar contigo.",p:2,hab:"Aceptar un comentario sin enfadarte crea confianza de verdad."},
+       {t:"Pues presta más atención.",r:"…Vale, perdón.",p:-1,hab:"Culpar al otro rompe la conversación. Reparar es más fuerte."},
+       {t:"Ah.",r:"Bueno… nos vemos a las cinco.",p:0,hab:"Un «gracias por decirme» cambia todo el tono."}]},
+     {dice:"Me tengo que ir, mi madre me espera. ¡Nos vemos!",ops:[
+       {t:"¡Nos vemos a las cinco! Y suerte con el repaso.",r:"¡Igual! Me ha gustado hablar contigo.",p:2,hab:"Despedirte recordando el plan deja la puerta abierta."},
+       {t:"Adiós.",r:"Adiós.",p:1,hab:"Correcto. Sumar un deseo bueno lo hace cálido."},
+       {t:"(Te vas sin decir nada)",r:"…¿Hola?",p:-1,hab:"Despedirse es parte de la conversación, aunque sea corto."}]}]},
+   {quien:"Profesor Andrés",ctx:"No entendiste la tarea de matemáticas y la entrega es mañana. Estás en la puerta del aula al terminar la clase.",
+    turnos:[
+     {dice:"Dime, ¿qué necesitas?",ops:[
+       {t:"Perdone, profesor. No entendí el ejercicio 3. ¿Me lo puede explicar otra vez?",r:"Claro. Mira, es como el ejemplo de la pizarra, paso a paso.",p:2,hab:"Pedir ayuda nombrando el punto exacto funciona."},
+       {t:"No entiendo nada de nada.",r:"¿Nada? Vamos por partes, ¿qué es lo primero que no ves?",p:1,hab:"Concretar ayuda a que te ayuden."},
+       {t:"Nada, nada. (Te vas)",r:"Como quieras…",p:-1,hab:"Irte sin preguntar te deja con el problema. Pedir ayuda es de valientes."}]},
+     {dice:"¿Lo ves ahora? Es dividir primero y luego sumar.",ops:[
+       {t:"Ahora sí. ¿Puedo probarlo yo y me dice si va bien?",r:"Perfecto, así se aprende. Adelante.",p:2,hab:"Probar delante de quien te ayuda confirma que entendiste."},
+       {t:"Sí, sí, todo claro. (No es verdad)",r:"Vale, pues mañana lo veo en tu tarea.",p:-1,hab:"Decir que sí sin entender sale caro mañana. Preguntar otra vez está bien."},
+       {t:"Más o menos…",r:"¿Qué parte es el «menos»? La vemos otra vez.",p:1,hab:"«Más o menos» honesto también abre ayuda."}]},
+     {dice:"Si mañana necesitas más tiempo, dímelo antes de la clase, ¿vale?",ops:[
+       {t:"Vale, gracias. Le aviso antes si me atasco.",r:"Eso es. Así lo resolvemos sin prisas.",p:2,hab:"Acordar cómo pedir más tiempo te da control."},
+       {t:"No hará falta seguro.",r:"Bueno, la oferta queda ahí.",p:0,hab:"Aceptar la oferta no te obliga a usarla."},
+       {t:"Es que la tarea es injusta.",r:"Entiendo que cuesta. Por eso te ofrezco tiempo.",p:0,hab:"Quejarte sin propuesta no mueve nada. La propuesta sí."}]}]},
+   {quien:"Marco, del equipo de ciencias",ctx:"Trabajo en grupo: Marco ha hecho su parte y te pregunta por la tuya. La tuya va a medias y te da vergüenza decirlo.",
+    turnos:[
+     {dice:"¿Cómo va tu parte del póster?",ops:[
+       {t:"Va a medias. Me atasqué en los dibujos. ¿Me ayudas a terminarla hoy?",r:"Claro, entre los dos lo sacamos. ¿Qué te falta?",p:2,hab:"Decir la verdad pronto y pedir ayuda concreta salva al equipo."},
+       {t:"Bien, bien, casi lista. (No es verdad)",r:"Genial, mañana lo juntamos todo.",p:-1,hab:"Ocultar el atasco lo hace más grande mañana."},
+       {t:"No he hecho nada. Es que no me gusta.",r:"¿En serio? Mañana entregamos…",p:0,hab:"Honesto, pero sin plan. Añade: «pero hoy lo termino, ¿me ayudas?»."}]},
+     {dice:"Vale, yo dibujo el volcán y tú escribes los títulos, ¿te va?",ops:[
+       {t:"Me va perfecto. Escribir se me da mejor.",r:"Hecho. En media hora lo tenemos.",p:2,hab:"Repartir según lo que cada uno hace bien es trabajar en equipo."},
+       {t:"No, yo quiero dibujar aunque me salga mal.",r:"Bueno… como quieras, pero tardaremos más.",p:0,hab:"Puedes elegir, y también negociar: «dibujo una parte pequeña»."},
+       {t:"Hazlo tú todo, que se te da mejor.",r:"Eso no es justo, es trabajo de los dos.",p:-1,hab:"Cargar todo al otro rompe el equipo."}]},
+     {dice:"¡Quedó genial! Mañana presentas tú la primera parte, ¿vale?",ops:[
+       {t:"Me da nervios, pero lo intento. ¿Practicamos una vez?",r:"Claro, practicamos ahora y mañana sale solo.",p:2,hab:"Decir «me da nervios, pero lo intento» es valentía real."},
+       {t:"Ni de broma, presenta tú.",r:"Siempre presento yo…",p:0,hab:"Si no puedes, propón otra parte: «yo paso las láminas»."},
+       {t:"Vale. (Sin practicar ni preparar)",r:"Vale, tú sabrás.",p:1,hab:"Aceptar está bien; practicar una vez lo hace seguro."}]}]}]},
+ casa:{nombre:"Casa",clase:"casa",desc:"Familia, límites, pedir y reparar en casa",
+  convs:[
+   {quien:"Mamá",ctx:"Llegas de la calle cansado y con mucho ruido en la cabeza. Mamá te pregunta por el día nada más entrar.",
+    turnos:[
+     {dice:"¡Hola! ¿Cómo te fue hoy? Cuéntame todo.",ops:[
+       {t:"Hola, mamá. Necesito diez minutos de calma y luego te cuento, ¿vale?",r:"Vale, cariño. Descansa y luego hablamos.",p:2,hab:"Pedir tu espacio con tiempo concreto evita el choque."},
+       {t:"¡Déjame en paz!",r:"Oye… solo te preguntaba.",p:-1,hab:"El cansancio se entiende; la forma hiere. Di qué necesitas."},
+       {t:"Bien. (Te encierras sin decir más)",r:"¿Seguro que estás bien?",p:0,hab:"Encerrarte sin explicar preocupa. Una frase corta basta."}]},
+     {dice:"(Diez minutos después) ¿Ya estás mejor?",ops:[
+       {t:"Sí, gracias por esperar. Hoy el examen salió regular, pero hablé con una compañera.",r:"Me alegra. Cuéntame de esa compañera.",p:2,hab:"Volver cuando dijiste crea confianza en casa."},
+       {t:"Sí.",r:"Bueno… si quieres contarme algo, aquí estoy.",p:0,hab:"Compartir un poco alimenta la relación."},
+       {t:"Todavía no. Necesito más tiempo, te aviso yo.",r:"Vale, me avisas tú.",p:2,hab:"Pedir más tiempo con aviso también es comunicarse bien."}]}]},
+   {quien:"Hermano pequeño",ctx:"Tu hermano entró a tu cuarto y agarró tus auriculares sin pedir permiso. Estás molesto.",
+    turnos:[
+     {dice:"Solo los quería un ratito…",ops:[
+       {t:"Me molesta que los agarres sin pedir. La próxima, pregúntame y te los presto.",r:"Vale… ¿me los prestas ahora un rato?",p:2,hab:"Límite claro + alternativa: así se pone un límite sin guerra."},
+       {t:"¡Nunca más toques mis cosas!",r:"¡Eres un egoísta!",p:-1,hab:"Gritar enciende la pelea. El límite firme y calmado funciona mejor."},
+       {t:"(Se los quitas de un tirón)",r:"¡Mamááá!",p:-1,hab:"Quitar de un tirón escala. Palabras primero."}]},
+     {dice:"¿Me los prestas mañana para el autobús?",ops:[
+       {t:"Mañana sí, si me los devuelves al llegar. ¿Trato?",r:"¡Trato!",p:2,hab:"Acuerdo con condición clara: los dos ganan."},
+       {t:"No. Nunca.",r:"Jo… siempre igual.",p:0,hab:"Puedes decir que no; un «hoy no, mañana vemos» deja puerta."},
+       {t:"Sí, quédate con ellos para siempre.",r:"¿En serio? ¡Gracias!",p:0,hab:"Dar por no discutir también cuesta. Di lo que de verdad quieres."}]}]},
+   {quien:"Papá",ctx:"Quieres ir el sábado a casa de un amigo. Papá suele decir que no si lo pides a última hora. Hoy es miércoles.",
+    turnos:[
+     {dice:"¿Qué plan tienes para el sábado?",ops:[
+       {t:"Quería pedirte ir a casa de Dani el sábado por la tarde. Vuelvo a las ocho. ¿Se puede?",r:"Avisando con tiempo, sí. A las ocho en casa.",p:2,hab:"Pedir con tiempo y con hora de vuelta: propuesta completa."},
+       {t:"Nada… (Lo pedirás el sábado a última hora)",r:"Vale, ya veremos el sábado.",p:0,hab:"A última hora casi siempre es no. Adelantarte es tu poder."},
+       {t:"Voy a casa de Dani el sábado, ya está decidido.",r:"¿Decidido por quién? Hablemos.",p:-1,hab:"Imponer cierra; proponer abre."}]},
+     {dice:"¿Y la tarea del lunes?",ops:[
+       {t:"La hago el viernes y te la enseño. Así el sábado estoy libre.",r:"Perfecto. Trato hecho.",p:2,hab:"Resolver la preocupación del otro antes de que crezca."},
+       {t:"Ya la haré el domingo por la noche…",r:"Eso siempre termina en prisas.",p:0,hab:"Un plan concreto convence más que un «ya veré»."},
+       {t:"La tarea no importa.",r:"Para mí sí importa. Hablemos en serio.",p:-1,hab:"Despreciar lo que le preocupa cierra la negociación."}]}]}]},
+ publico:{nombre:"Lugares públicos",clase:"publico",desc:"Tiendas, autobús, calle y pedir ayuda fuera",
+  convs:[
+   {quien:"Dependienta de la tienda",ctx:"Buscas unos auriculares y no los encuentras. Hay una dependienta cerca, atendiendo a otra persona.",
+    turnos:[
+     {dice:"(Termina con la otra persona) Hola, ¿te ayudo en algo?",ops:[
+       {t:"Hola, sí. Busco auriculares, ¿dónde están?",r:"Al fondo, pasillo tres, a la derecha.",p:2,hab:"Esperar tu turno y preguntar directo: perfecto."},
+       {t:"(La interrumpes mientras atiende) ¡Oiga, auriculares!",r:"Un momento, por favor, estoy con una clienta.",p:-1,hab:"Interrumpir molesta. Esperar diez segundos cambia todo."},
+       {t:"No, nada. (Sigues buscando solo media hora)",r:"Vale, si necesitas algo me dices.",p:0,hab:"Pedir ayuda ahorra tiempo y no molesta: es su trabajo."}]},
+     {dice:"Estos están de oferta. ¿Quieres probarlos?",ops:[
+       {t:"Sí, por favor. ¿Puedo escuchar una canción?",r:"Claro, conéctalos a tu móvil.",p:2,hab:"Probar antes de comprar es de comprador listo."},
+       {t:"Me los llevo sin probar.",r:"Vale, son 15 euros.",p:1,hab:"Vale, aunque probar evita sorpresas."},
+       {t:"¿Y si no me gustan, me devuelve el dinero? ¿Seguro? ¿Y si…?",r:"Tienes 30 días con el ticket, tranquilo.",p:1,hab:"Preguntar la devolución está bien; una pregunta clara basta."}]},
+     {dice:"Son 15 euros. ¿Tarjeta o efectivo?",ops:[
+       {t:"Tarjeta, por favor. Gracias.",r:"Aquí tienes tu ticket. ¡Que los disfrutes!",p:2,hab:"Pagar y dar las gracias cierra bien la compra."},
+       {t:"(Pagas sin decir nada y te vas)",r:"…Hasta luego.",p:0,hab:"Un «gracias» cuesta nada y deja buena sensación."},
+       {t:"¿15? En internet valen 10. ¡Es un robo!",r:"Entiendo. Si prefieres, no te los lleves, sin problema.",p:0,hab:"Puedes no comprar sin pelear: «gracias, lo pienso»."}]}]},
+   {quien:"Conductor del autobús",ctx:"Subes al autobús y no estás seguro de si para cerca de tu casa. Hay cola detrás de ti.",
+    turnos:[
+     {dice:"Buenas, ¿a dónde vas?",ops:[
+       {t:"Buenas. ¿Este autobús para cerca de la calle del Parque?",r:"Sí, es la cuarta parada. Te aviso si quieres.",p:2,hab:"Preguntar al subir evita perderte. Directo y claro."},
+       {t:"(Subes sin preguntar y cruzas los dedos)",r:"Siguiente, por favor.",p:0,hab:"La duda sin preguntar se convierte en paseo largo."},
+       {t:"¿A dónde va este autobús? ¿Y cuánto tarda? ¿Y el siguiente?",r:"Voy al centro. Pero hay cola, ¿subes o esperas?",p:0,hab:"Una pregunta clave primero; el resto, ya sentado o en la parada."}]},
+     {dice:"Cuarta parada, la tuya. ¡Que vaya bien!",ops:[
+       {t:"Muchas gracias por avisarme.",r:"De nada, chaval.",p:2,hab:"Agradecer hace que la próxima vez también te ayuden."},
+       {t:"(Bajas corriendo sin decir nada)",r:"…",p:0,hab:"Un gracias rápido, aunque lleves prisa."},
+       {t:"Ya lo sabía.",r:"Ah, perdón por avisar.",p:-1,hab:"Si te ayudaron, el gracias va aunque ya lo supieras."}]}]},
+   {quien:"Vecina en la calle",ctx:"Una vecina mayor lleva bolsas pesadas y se le cae una naranja que rueda hasta tus pies.",
+    turnos:[
+     {dice:"¡Ay, se me cayó! Qué torpe…",ops:[
+       {t:"(Recoges la naranja) Aquí tiene. ¿Quiere que le ayude con una bolsa?",r:"Ay, gracias, hijo. Sí, esta pesa mucho.",p:2,hab:"Ayudar y ofrecer más ayuda: gesto completo."},
+       {t:"(Le das la naranja y sigues tu camino)",r:"Gracias…",p:1,hab:"Bien. Ofrecer la bolsa lo hace excelente."},
+       {t:"(Sigues caminando como si nada)",r:"…",p:-1,hab:"Ver y no ayudar también comunica. Un gesto pequeño cuenta."}]},
+     {dice:"Vivo en ese portal, el de la puerta azul.",ops:[
+       {t:"Perfecto, le dejo la bolsa en la puerta. ¿Le va bien ahí?",r:"Ahí perfecto. Eres muy amable.",p:2,hab:"Ayudar hasta donde la persona quiere: respeto y ayuda."},
+       {t:"¿Y en qué piso? ¿Y vive sola? ¿Y…?",r:"En la puerta está bien, gracias.",p:0,hab:"Ayudar no necesita interrogatorio."},
+       {t:"(Entras hasta su casa sin preguntar)",r:"No, no, hasta aquí, por favor.",p:-1,hab:"Preguntar hasta dónde: la ayuda también pide permiso."}]}]}]}
+};
+const LAMINAS={escuela:[["🏫","El recreo"],["📚","En clase"],["🔬","Trabajo en grupo"]],
+ casa:[["🏠","Al llegar a casa"],["🎧","Mi cuarto"],["📅","Planes del sábado"]],
+ publico:[["🛒","En la tienda"],["🚌","El autobús"],["🌳","En la calle"]]};
+let S=null;
+function portadaSocial(){token++;volverLeer=()=>portadaSocial();estadoActual="Hablar y socializar. Conversaciones reales para practicar: Escuela, Casa y Lugares públicos.";
+ pantalla(`<div class="portada"><div class="escena esc-social">
+  <button class="atras volver" onclick="menu()" aria-label="Volver a juegos">←</button>
+  <h1>Hablar<br>y socializar</h1><div class="sub">Conversaciones reales, a tu ritmo</div>
+  ${escenaSocial()}
+  <div class="zona-jugar"><button class="jugar" onclick="temasSocial()">Jugar <span class="tri"></span></button></div>
+ </div></div>`)}
+function temasSocial(){token++;volverLeer=()=>temasSocial();estadoActual="Elige un tema: Escuela, Casa o Lugares públicos.";
+ pantalla(`<div class="barra"><button class="atras" onclick="location.href='socializar-aprobado/index.html'">←</button><h2>¿Dónde practicamos?</h2></div>
+ <div class="temas">${Object.entries(SOCIAL).map(([k,t])=>`
+  <button class="tema ${t.clase}" onclick="iniciarSocial('${k}')"><span class="tema-icono">${{escuela:"🏫",casa:"🏠",publico:"🚌"}[k]}</span><b>${t.nombre}</b><span>${t.desc} · ${t.convs.length} conversaciones</span></button>`).join("")}
+ </div>`)}
+function iniciarSocial(tema){S={tema,conv:0,turno:0,confianza:50,puntos:0,max:0,hab:[]};verSocial()}
+function verSocial(){const t=SOCIAL[S.tema],c=t.convs[S.conv],turno=c.turnos[S.turno];
+ volverLeer=()=>verSocial();
+ estadoActual=`${t.nombre}. ${c.ctx} ${c.quien} dice: ${turno.dice} ¿Qué respondes?`;
+ const ops=mezclar(turno.ops.map((o,i)=>({...o,i})));
+ S.opsActuales=ops;S.bloqueado=false;
+ const lam=LAMINAS[S.tema][S.conv];
+ pantalla(`<div class="barra"><button class="atras" onclick="temasSocial()">←</button><h2>${t.nombre}</h2></div>
+ <div class="progreso">Conversación ${S.conv+1} de ${t.convs.length} · Turno ${S.turno+1} de ${c.turnos.length}</div>
+ <div class="confianza"><span>Confianza</span><div class="barra-c"><i style="width:${S.confianza}%"></i></div><span>${S.confianza}%</span></div>
+ <div class="lamina ${t.clase}"><span class="sol">☀️</span>
+  <div class="icono">${lam[0]}</div><div class="donde">${lam[1]}</div>
+  <div class="dice"><span class="quien">${c.quien}</span>${turno.dice}</div>
+ </div>
+ <div class="opciones"><div class="pregunta">¿Qué respondes?</div>
+ ${ops.map((o,i)=>`<button class="opcion" onclick="responderSocial(${i},this)">${o.t}</button>`).join("")}
+ </div>`)}
+function responderSocial(i,btn){const o=S.opsActuales[i];if(!o||S.bloqueado)return;S.bloqueado=true;
+ const t=SOCIAL[S.tema],c=t.convs[S.conv],lam=LAMINAS[S.tema][S.conv];
+ S.puntos+=Math.max(0,o.p);S.max+=2;S.confianza=Math.max(5,Math.min(100,S.confianza+o.p*9));
+ if(o.p>=2)S.hab.push(o.hab);
+ estadoActual=`Dijiste: ${o.t} ${c.quien} responde: ${o.r} Para recordar: ${o.hab}`;
+ volverLeer=()=>responderSocialVer(o);
+ tono(o.p>=2?760:440);
+ responderSocialVer(o)}
+function responderSocialVer(o){const t=SOCIAL[S.tema],c=t.convs[S.conv],lam=LAMINAS[S.tema][S.conv];
+ pantalla(`<div class="barra"><button class="atras" onclick="temasSocial()">←</button><h2>${t.nombre}</h2></div>
+ <div class="progreso">Conversación ${S.conv+1} de ${t.convs.length} · Turno ${S.turno+1} de ${c.turnos.length}</div>
+ <div class="confianza"><span>Confianza</span><div class="barra-c"><i style="width:${S.confianza}%"></i></div><span>${S.confianza}%</span></div>
+ <div class="lamina ${t.clase}"><span class="sol">☀️</span>
+  <div class="icono">${lam[0]}</div><div class="donde">${lam[1]}</div>
+  <div class="tu-dijiste">Tú: ${o.t}</div>
+  <div class="dice reaccion ${o.p<0?'mala':''}"><span class="quien">${c.quien}</span>${o.r}</div>
+ </div>
+ <div class="recordar"><b>Para recordar:</b> ${o.hab}</div>
+ <div class="opciones"><button class="btn" onclick="siguienteSocial()">${esUltimoTurno()?(S.conv<t.convs.length-1?"Siguiente conversación":"Ver mi resultado"):"Seguir la conversación"} →</button></div>`)}
+function esUltimoTurno(){const t=SOCIAL[S.tema];return S.turno>=t.convs[S.conv].turnos.length-1}
+function siguienteSocial(){S.bloqueado=false;const t=SOCIAL[S.tema];
+ if(!esUltimoTurno()){S.turno++;verSocial();return}
+ if(S.conv<t.convs.length-1){S.conv++;S.turno=0;verSocial();return}
+ const pct=S.max?Math.round(S.puntos/S.max*100):0;
+ const nivel=pct>=85?"Conversador de nivel élite":pct>=60?"Muy buen conversador":pct>=35?"Vas por buen camino":"Cada conversación enseña algo";
+ finalJuego("¡Conversaciones completadas!",
+  `${nivel} en <b>${t.nombre}</b>. La otra persona respondió a tus elecciones de verdad: eso es socializar.`,
+  `<b>Tu resultado:</b> ${S.puntos} de ${S.max} puntos · Confianza final ${S.confianza}%<br><br>
+   <b>Lo que hiciste muy bien:</b><br>${[...new Set(S.hab)].slice(0,4).map(h=>"∞ "+h).join("<br>")||"∞ Terminaste todas las conversaciones. Repite y prueba otras respuestas."}`,
+  [["Otro tema","temasSocial()"],["Repetir "+t.nombre,`iniciarSocial('${S.tema}')`,true],["Juegos","menu()",true]])}
+/* ================= 2 · CARTAS ================= */
+function portadaCartas(){token++;volverLeer=()=>portadaCartas();estadoActual="Cartas familiar. Dos juegos: Brisca y Uno familiar.";
+ pantalla(`<div class="portada"><div class="escena esc-cartas">
+  <button class="atras volver" onclick="menu()" aria-label="Volver a juegos">←</button>
+  <h1>Cartas</h1><div class="sub">Mesa profesional · reglas reales</div>
+  ${escenaCartas()}
+  <div class="zona-jugar"><button class="jugar" onclick="modosCartas()">Jugar <span class="tri"></span></button></div>
+ </div></div>`)}
+function modosCartas(){token++;volverLeer=()=>modosCartas();estadoActual="Elige juego de cartas: Uno infinito o Brisca.";
+ pantalla(`<div class="barra"><button class="atras" onclick="location.href='cartas-aprobadas/index.html'">←</button><h2>Elige tu juego</h2></div>
+ <div class="modos">
+  <button class="modo" onclick="uno()"><b>∞ Uno ∞</b><span>Color o número</span></button>
+  <button class="modo" onclick="brisca()"><b>🇪🇸 Brisca</b><span>40 cartas · triunfo</span></button>
+ </div>`)}
+/* --- Uno ∞ --- */
+let U=null;
+function uno(){const colores=["rojo","azul","verde","amarillo"];let m=[];
+ colores.forEach(c=>{m.push({c,v:"0"});for(let n=1;n<=9;n++)m.push({c,v:""+n},{c,v:""+n});
+  ["⊘","⇄","+2"].forEach(v=>m.push({c,v},{c,v}))});
+ for(let i=0;i<4;i++)m.push({c:"negro",v:"🌈"},{c:"negro",v:"+4"});
+ mezclar(m);U={m,tu:m.splice(0,7),ok:m.splice(0,7),centro:m.pop(),descartes:[],color:null,turno:true,fin:false};
+ if(U.centro.c==="negro")U.color="rojo";
+ unoVer("Tu turno: mismo color o número")}
+const puedeU=c=>c.c==="negro"||c.c===(U.color||U.centro.c)||c.v===U.centro.v;
+function cartaU(c,jugable,onclick){return `<button class="carta f-${c.c} ${jugable?'jugable':''}" ${onclick?`onclick="${onclick}"`:""} ${jugable===false?"disabled":""} aria-label="Carta ${c.c} ${c.v}">${c.v}<small>∞</small></button>`}
+function unoVer(msg){estadoActual="Uno infinito. "+msg;volverLeer=()=>unoVer(msg);
+ pantalla(`<div class="barra"><button class="atras" onclick="modosCartas()">←</button><h2>Uno ∞</h2></div>
+ <div class="estado">${msg}</div>
+ <div class="mesa"><span class="rival">🦌 Okapi · ${U.ok.length} cartas</span>
+  <div class="fila"><button class="carta dorso" onclick="unoRobar()" aria-label="Robar carta">∞</button>
+  ${cartaU(U.centro)}${U.color?`<span>Color: <b>${U.color}</b></span>`:""}</div>
+  <span class="logo">∞ OKAPIZO</span></div>
+ <div class="mano">${U.tu.map((c,i)=>cartaU(c,!U.fin&&U.turno&&puedeU(c),`unoJugar(${i})`)).join("")}</div>
+ <div class="acciones">${U.fin?`<button class="btn" onclick="uno()">Otra partida</button><button class="btn sec" onclick="modosCartas()">Cambiar juego</button>`
+  :`<button class="btn" onclick="unoRobar()">Robar</button><button class="btn sec" onclick="modosCartas()">Salir</button>`}</div>`)}
+function unoReponer(){if(U.m.length)return;U.m=mezclar(U.descartes);U.descartes=[]}
+function unoRobar(){if(!U.turno||U.fin)return;unoReponer();if(!U.m.length)return;
+ U.tu.push(U.m.pop());U.turno=false;unoVer("Robaste una carta. Turno del okapi…");luego(unoOkapi,800)}
+function unoJugar(i){if(!U.turno||U.fin||!puedeU(U.tu[i]))return;
+ const c=U.tu.splice(i,1)[0];U.descartes.push(U.centro);U.centro=c;U.color=null;tono(620);
+ if(!U.tu.length){U.fin=true;return finalJuego("¡Ganaste el Uno ∞!","Te quedaste sin cartas. Partida completa, de principio a fin.",
+   `<b>Resultado:</b> tú 0 cartas · okapi ${U.ok.length} cartas`,
+   [["Otra partida","uno()"],["Cambiar juego","modosCartas()",true],["Juegos","menu()",true]])}
+ if(c.c==="negro"){estadoActual="Elige el color que sigue.";volverLeer=()=>unoJugarColor(c.v);
+  pantalla(`<div class="barra"><button class="atras" onclick="modosCartas()">←</button><h2>Elige color</h2></div>
+  <div class="estado">Tu comodín manda: ¿qué color sigue?</div>
+  <div class="mesa"><div class="colores">${["rojo","azul","verde","amarillo"].map(col=>
+   `<button class="f-${col}" onclick="unoColor('${col}','${c.v}')">${col}</button>`).join("")}</div>
+  <span class="logo">∞ OKAPIZO</span></div>`);return}
+ unoEfecto(c,true)}
+function unoJugarColor(v){unoColor("rojo",v)}
+function unoColor(col,v){U.color=col;unoEfecto({c:"negro",v},true)}
+function unoEfecto(c,tu){const rival=tu?U.ok:U.tu;
+ if(c.v==="+2"||c.v==="+4"){const n=c.v==="+2"?2:4;for(let i=0;i<n;i++){unoReponer();if(U.m.length)rival.push(U.m.pop())}}
+ if(["⊘","⇄","+2","+4"].includes(c.v)){
+  if(tu){U.turno=true;unoVer("¡El okapi pierde el turno! Juegas otra vez")}
+  else{U.turno=false;unoVer("Pierdes el turno…");luego(unoOkapi,950)}return}
+ if(tu){U.turno=false;unoVer(U.tu.length===1?"¡UNO! Te queda una. Turno del okapi…":"Turno del okapi…");luego(unoOkapi,900)}
+ else{U.turno=true;unoVer("Tu turno: mismo color o número")}}
+function unoOkapi(){if(U.turno||U.fin)return;const i=U.ok.findIndex(puedeU);
+ if(i<0){unoReponer();if(U.m.length)U.ok.push(U.m.pop());U.turno=true;unoVer("El okapi roba. Tu turno");return}
+ const c=U.ok.splice(i,1)[0];U.descartes.push(U.centro);U.centro=c;
+ U.color=c.c==="negro"?["rojo","azul","verde","amarillo"][Math.floor(rnd()*4)]:null;
+ if(!U.ok.length){U.fin=true;return finalJuego("El okapi gana esta vez","Se quedó sin cartas. La revancha es parte del juego.",
+  `<b>Resultado:</b> okapi 0 cartas · tú ${U.tu.length} cartas`,
+  [["Revancha","uno()"],["Cambiar juego","modosCartas()",true],["Juegos","menu()",true]])}
+ unoEfecto(c,false)}
+/* --- Brisca --- */
+let B=null;const PALOS=[["oros","🟡"],["copas","🏆"],["espadas","⚔️"],["bastos","🪵"]];
+const VAL={1:11,3:10,12:4,11:3,10:2},FUERZA={1:10,3:9,12:8,11:7,10:6,7:5,6:4,5:3,4:2,2:1};
+function brisca(){let m=[];PALOS.forEach(([p,e])=>[1,2,3,4,5,6,7,10,11,12].forEach(n=>m.push({p,e,n})));
+ mezclar(m);B={m,tu:m.splice(0,3),ok:m.splice(0,3),triunfo:m[m.length-1],pt:0,po:0,mesa:[],lider:"tu",fin:false};
+ briscaVer(`Triunfo: ${B.triunfo.e} ${B.triunfo.p}. Tu turno`)}
+function cartaB(c,onclick){return `<button class="carta" ${onclick?`onclick="${onclick}"`:""} aria-label="${c.n} de ${c.p}">${c.n}<small>${c.e} ${c.p}</small></button>`}
+function briscaVer(msg){estadoActual="Brisca. "+msg+`. Tú ${B.pt}, okapi ${B.po}.`;volverLeer=()=>briscaVer(msg);
+ pantalla(`<div class="barra"><button class="atras" onclick="modosCartas()">←</button><h2>Brisca</h2></div>
+ <div class="estado">${msg}</div>
+ <div class="mesa"><span class="rival">🦌 Okapi · ${B.ok.length} cartas · ${B.po} puntos</span>
+  <div class="fila">${B.m.length?`<div class="carta dorso">∞</div><span>Triunfo ${B.triunfo.n}${B.triunfo.e}</span>`:"<span>Últimas bazas</span>"}
+  ${B.mesa.map(c=>cartaB(c)).join("")}</div>
+  <span class="logo">∞ OKAPIZO</span></div>
+ <div class="mano">${B.tu.map((c,i)=>cartaB(c,(B.mesa.length&&!B.esperandoRespuesta)||B.fin?null:`briscaJugar(${i})`)).join("")}</div>
+ <div class="estado">Tú: ${B.pt} puntos · Quedan ${B.m.length} en el mazo</div>
+ <div class="acciones">${B.fin?`<button class="btn" onclick="brisca()">Otra partida</button><button class="btn sec" onclick="modosCartas()">Cambiar juego</button>`
+  :`<button class="btn sec" onclick="modosCartas()">Salir</button>`}</div>`)}
+function ganaBaza(a,b){if(b.p===B.triunfo.p&&a.p!==B.triunfo.p)return false;
+ if(a.p===B.triunfo.p&&b.p!==B.triunfo.p)return true;
+ if(a.p!==b.p)return true;return FUERZA[a.n]>FUERZA[b.n]}
+function briscaJugar(i){if(B.mesa.length||B.fin)return;
+ const tu=B.tu.splice(i,1)[0];B.mesa=[tu];briscaVer("El okapi piensa…");tono(560);
+ luego(()=>{let idx=B.ok.findIndex(c=>!ganaBaza(tu,c)&&(VAL[c.n]||0)<10);
+  if(idx<0)idx=B.ok.reduce((m,c,j)=>((VAL[c.n]||0)<(VAL[B.ok[m].n]||0)?j:m),0);
+  const ok=B.ok.splice(idx,1)[0];B.mesa.push(ok);
+  const ganas=ganaBaza(tu,ok),puntos=(VAL[tu.n]||0)+(VAL[ok.n]||0);
+  if(ganas)B.pt+=puntos;else B.po+=puntos;
+  briscaVer(ganas?`¡Baza tuya! +${puntos} puntos`:`Baza del okapi +${puntos}`);
+  luego(()=>briscaCerrar(ganas),1150)},750)}
+function briscaCerrar(ganas){B.mesa=[];
+ if(B.m.length){if(ganas){B.tu.push(B.m.pop());B.ok.push(B.m.pop())}else{B.ok.push(B.m.pop());B.tu.push(B.m.pop())}}
+ if(!B.tu.length&&!B.ok.length){B.fin=true;
+  const t=B.pt>B.po?"¡Ganaste la Brisca!":B.pt<B.po?"El okapi gana la Brisca":"Empate en la Brisca";
+  return finalJuego(t,"40 cartas jugadas, 120 puntos repartidos. Partida completa.",
+   `<b>Resultado final:</b> tú ${B.pt} · okapi ${B.po} (total ${B.pt+B.po} de 120)`,
+   [["Otra partida","brisca()"],["Cambiar juego","modosCartas()",true],["Juegos","menu()",true]])}
+ if(!ganas&&B.ok.length){ // el okapi ganó la baza: sale él
+  const ok=B.ok.splice(Math.floor(rnd()*B.ok.length),1)[0];B.mesa=[ok];
+  briscaVer("Sale el okapi. Responde con una carta");
+  // tu respuesta se resuelve al tocar: reutilizamos flujo marcando mesa con carta rival
+  B.esperandoRespuesta=true;return}
+ briscaVer("Tu turno: elige carta")}
+const briscaJugarOrig=briscaJugar;
+briscaJugar=function(i){if(B&&B.esperandoRespuesta&&B.mesa.length===1){
+  const ok=B.mesa[0],tu=B.tu.splice(i,1)[0];B.mesa=[ok,tu];B.esperandoRespuesta=false;
+  const ganas=!ganaBaza(ok,tu),puntos=(VAL[tu.n]||0)+(VAL[ok.n]||0);
+  if(ganas)B.pt+=puntos;else B.po+=puntos;
+  briscaVer(ganas?`¡Baza tuya! +${puntos} puntos`:`Baza del okapi +${puntos}`);
+  luego(()=>briscaCerrar(ganas),1150);return}
+ briscaJugarOrig(i)};
+/* ================= 3 · BLOQUES DE COLORES ================= */
+function perfilBloques(){try{return JSON.parse(localStorage.getItem("bloques-perfil")||"{}")}catch(e){return{}}}
+function guardarPerfilBloques(){const pf=perfilBloques();
+ pf.nivelMax=Math.max(pf.nivelMax||1,BL.nivel);pf.recordPuntos=Math.max(pf.recordPuntos||0,BL.puntos);
+ pf.recordGemas=Math.max(pf.recordGemas||0,BL.juntadas);
+ localStorage.setItem("bloques-perfil",JSON.stringify(pf));return pf}
+function portadaBloques(){token++;pararCulebrita();volverLeer=()=>portadaBloques();clipActual="juego-bloques-reglas";
+ estadoActual="Bloques de colores. Junta tres o más gemas iguales. Sin reloj, a tu ritmo.";
+ const pf=perfilBloques(),niv=pf.nivelMax||1;
+ pantalla(`<div class="portada"><div class="escena esc-bloques">
+  <button class="atras volver" onclick="menu()" aria-label="Volver a juegos">←</button>
+  <h1>Bloques<br>de colores</h1><div class="sub">Gemas brillantes · sin reloj</div>
+  ${escenaBloques()}
+  <div class="zona-jugar">
+   <div class="perfil-b">${pf.recordPuntos?`Tu nivel ${niv} · Récord ${pf.recordPuntos} puntos`:"Tu progreso se guarda en este teléfono"}</div>
+   <div class="fila"><button class="jugar" onclick="bloques(${niv})">Jugar <span class="tri"></span></button></div>
+   <div class="fila"><button class="btn sec" onclick="bloquesCalma()">Modo calma ∞</button>
+   ${niv>1?`<button class="btn sec" onclick="bloques(1)">Desde el nivel 1</button>`:""}</div>
+   ${selVozHTML()}
+  </div>
+ </div></div>`)}
+const N=7;let BL=null;
+function bloques(nivel){clipActual="juego-bloques-reglas";
+ BL={nivel,meta:40+(nivel-1)*20,calma:false,tablero:[],sel:null,puntos:0,juntadas:0,movimientos:0,ocupado:false,fin:false,racha:0,explosiones:0};
+ hacerTablero();guardarPerfilBloques();verBloques(`Nivel ${nivel}: junta ${BL.meta} gemas`)}
+function bloquesCalma(){clipActual="juego-bloques-reglas";
+ BL={nivel:0,meta:Infinity,calma:true,tablero:[],sel:null,puntos:0,juntadas:0,movimientos:0,ocupado:false,fin:false,racha:0,explosiones:0};
+ hacerTablero();verBloques("Modo calma: junta gemas sin objetivo, a tu ritmo")}
+function aleaGema(){return Math.floor(rnd()*GEMAS.length)}
+function hacerTablero(){const b=BL.tablero=[];const idx=(r,c)=>r*N+c;
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){let v;
+  do{v=aleaGema()}while((c>=2&&b[idx(r,c-1)]===v&&b[idx(r,c-2)]===v)||(r>=2&&b[idx(r-1,c)]===v&&b[idx(r-2,c)]===v));
+  b.push(v)}
+ if(!buscarJugada())hacerTablero()}
+function carreras(){const b=BL.tablero,runs=[],idx=(r,c)=>r*N+c;
+ for(let r=0;r<N;r++){let run=[0];for(let c=1;c<=N;c++){
+  if(c<N&&b[idx(r,c)]!==null&&b[idx(r,c)]===b[idx(r,c-1)])run.push(c);
+  else{if(run.length>=3)runs.push({dir:'h',celdas:run.map(x=>idx(r,x))});run=[c]}}}
+ for(let c=0;c<N;c++){let run=[0];for(let r=1;r<=N;r++){
+  if(r<N&&b[idx(r,c)]!==null&&b[idx(r,c)]===b[idx(r-1,c)])run.push(r);
+  else{if(run.length>=3)runs.push({dir:'v',celdas:run.map(x=>idx(x,c))});run=[r]}}}
+ return runs}
+function coincidencias(){const out=new Set();carreras().forEach(r=>r.celdas.forEach(i=>out.add(i)));return out}
+/* Línea de explosión: juntar 4 explota toda su fila/columna; juntar 5, cruz completa */
+function explosion(){const out=new Set(),lineas=[];let hubo=false;
+ carreras().forEach(run=>{run.celdas.forEach(i=>out.add(i));
+  if(run.celdas.length>=4){hubo=true;const c0=run.celdas[0],r0=Math.floor(c0/N),col0=c0%N;
+   if(run.dir==='h'||run.celdas.length>=5){for(let c=0;c<N;c++){out.add(r0*N+c);lineas.push({i:r0*N+c,dir:'h'})}}
+   if(run.dir==='v'||run.celdas.length>=5){for(let r=0;r<N;r++){out.add(r*N+col0);lineas.push({i:r*N+col0,dir:'v'})}}}});
+ return{celdas:out,lineas,hubo}}
+function intercambiar(a,b){[BL.tablero[a],BL.tablero[b]]=[BL.tablero[b],BL.tablero[a]]}
+function buscarJugada(){for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N;
+  for(const[dr,dc]of[[0,1],[1,0]]){const r2=r+dr,c2=c+dc;
+   if(r2>=N||c2>=N)continue;const j=r2*N+c2;
+   intercambiar(i,j);const ok=coincidencias().size>0;intercambiar(i,j);
+   if(ok)return[i,j]}}return null}
+function verBloques(msg,pop=new Set(),lineas=[]){const mapaLinea=new Map(lineas.map(l=>[l.i,l.dir]));estadoActual="Bloques de colores. "+msg;volverLeer=()=>verBloques(msg);
+ pantalla(`<div class="fondo-bloques" style="flex:1;display:flex;flex-direction:column">
+ <div class="barra"><button class="atras" onclick="portadaBloques()">←</button><h2>Bloques de colores</h2></div>
+ <div class="meta-b"><div class="linea"><span>${BL.calma?"Modo calma ∞":`Nivel ${BL.nivel}`} · ${BL.puntos} puntos</span><span>${BL.calma?BL.juntadas+" gemas":Math.min(BL.juntadas,BL.meta)+" / "+BL.meta+" gemas"}</span></div>
+ ${BL.calma?"":`<div class="bar"><i style="width:${Math.min(100,BL.juntadas/BL.meta*100)}%"></i></div>`}</div>
+ <div id="tablero" aria-label="Tablero de gemas">${BL.tablero.map((v,i)=>
+  `<button class="celda ${BL.sel===i?'sel':''} ${pop.has(i)?'explota':''} ${mapaLinea.has(i)?'linea-'+mapaLinea.get(i):''}" onclick="tocarGema(${i})" aria-label="${GEMAS[v].nombre}">${gemaSVG(v,"gema"+(pop.has(i)?" pop":""))}</button>`).join("")}</div>
+ <div class="estado" id="msgB">${msg}</div>
+ <div class="acciones-bloques">
+  <button class="btn sec" onclick="pistaBloques()">💡 Pista</button>
+  <button class="btn sec" onclick="${BL.calma?"bloquesCalma()":`bloques(${BL.nivel})`}">↺ ${BL.calma?"Tablero nuevo":"Reiniciar nivel"}</button>
+  <button class="btn sec" onclick="menu()">Juegos</button>
+ </div></div>`)}
+const esperar=ms=>new Promise(r=>setTimeout(r,ms));
+async function resolverBloques(){const tk=token;let cadena=0;
+ while(true){const ex=explosion(),m=ex.celdas;if(!m.size)break;cadena++;
+  if(ex.hubo)BL.explosiones++;
+  BL.puntos+=m.size*10*cadena+(ex.hubo?150*cadena:0);BL.juntadas+=m.size;guardarPerfilBloques();
+  verBloques(ex.hubo?`💥 ¡Línea de explosión! ${m.size} gemas de una vez`:cadena>1?`¡Combo x${cadena}! Las gemas caen y se juntan solas`:"¡Muy bien! Gemas juntadas",m,ex.lineas);
+  tono(ex.hubo?880:520+cadena*130);await esperar(ex.hubo?520:300);if(tk!==token)return;
+  m.forEach(i=>BL.tablero[i]=null);
+  for(let c=0;c<N;c++){const col=[];
+   for(let r=N-1;r>=0;r--)if(BL.tablero[r*N+c]!==null)col.push(BL.tablero[r*N+c]);
+   for(let r=N-1,k=0;r>=0;r--,k++)BL.tablero[r*N+c]=k<col.length?col[k]:aleaGema()}
+  verBloques(cadena>1?`¡Combo x${cadena}!`:"Sigue juntando gemas");await esperar(240);if(tk!==token)return}
+ if(!BL.calma&&BL.juntadas>=BL.meta){BL.fin=true;guardarPerfilBloques();
+  return finalJuego(`¡Nivel ${BL.nivel} completado!`,
+   `Juntaste ${BL.juntadas} gemas brillantes. Sin reloj, sin vidas: a tu ritmo, como debe ser.`,
+   `<b>Tu partida:</b> ${BL.puntos} puntos · ${BL.movimientos} movimientos · Meta ${BL.meta} gemas superada`,
+   [[`Nivel ${BL.nivel+1}: meta ${BL.meta+20}`,`bloques(${BL.nivel+1})`],
+    ["Seguir en este tablero ∞",`seguirBloques()`,true],
+    ["Repetir nivel",`bloques(${BL.nivel})`,true],["Juegos","menu()",true]])}
+ if(!buscarJugada()){verBloques("No quedan jugadas: mezclando gemas…");await esperar(600);
+  hacerTablero();verBloques("Tablero nuevo. Toca dos gemas vecinas")}}
+function seguirBloques(){BL.meta+=40;BL.fin=false;verBloques(`Sigue jugando: nueva meta ${BL.meta} gemas`)}
+async function tocarGema(i){if(BL.ocupado||BL.fin)return;const tk=token;tono(440);
+ if(BL.sel===null){BL.sel=i;verBloques("Ahora toca una gema vecina para cambiarlas");return}
+ if(BL.sel===i){BL.sel=null;verBloques("Toca dos gemas vecinas");return}
+ const a=BL.sel;BL.sel=null;
+ const ra=Math.floor(a/N),ca=a%N,rb=Math.floor(i/N),cb=i%N;
+ if(Math.abs(ra-rb)+Math.abs(ca-cb)!==1){BL.sel=i;verBloques("Deben estar una al lado de la otra");return}
+ BL.ocupado=true;BL.movimientos++;intercambiar(a,i);verBloques("Cambiando gemas…");await esperar(190);if(tk!==token)return;
+ if(!coincidencias().size){intercambiar(a,i);verBloques("Ese cambio no junta tres. Prueba otro");await esperar(190)}
+ else await resolverBloques();
+ BL.ocupado=false;if(!BL.fin)verBloques("Toca dos gemas vecinas")}
+function pistaBloques(){const m=buscarJugada();if(!m)return;
+ verBloques("Mira las dos gemas que brillan: cámbialas");
+ [...document.querySelectorAll(".celda")].forEach((el,i)=>{if(m.includes(i))el.classList.add("pista")});tono(760)}
+/* ================= Leer (reglas completas, pantalla que reemplaza) ================= */
+const REGLAS={
+ social:["Cómo jugar · Hablar y socializar",`<p>Elige un tema: <b>Escuela</b>, <b>Casa</b> o <b>Lugares públicos</b>.</p>
+  <p>En cada conversación, la otra persona te habla y tú eliges qué responder. <b>Ella responde según tu elección</b>, como en la vida real.</p>
+  <p>La barra de <b>confianza</b> sube cuando tu respuesta abre la conversación y baja si la cierra. No hay castigo: cada respuesta enseña algo y puedes repetir.</p>
+  <p>Al terminar las conversaciones verás tu resultado y lo que hiciste muy bien.</p>`],
+ cartas:["Cómo jugar · Cartas",`<p><b>Uno ∞:</b> juega una carta del mismo color o número que la del centro. ⊘ salta, ⇄ reversa, +2 y +4 hacen robar y perder turno; el comodín ∞ te deja elegir color. Gana quien se queda sin cartas.</p>
+  <p><b>Brisca:</b> 40 cartas, hay un palo de triunfo. Gana la baza la carta más fuerte del palo que salió, o un triunfo. Puntos: as 11, tres 10, rey 4, caballo 3, sota 2. Total 120.</p>`],
+ bloques:["Cómo jugar · Bloques de colores",`<p>Toca dos gemas vecinas para cambiarlas de sitio.</p>
+  <p>Si juntas <b>tres o más gemas iguales</b> en fila o columna, desaparecen, caen nuevas y pueden encadenarse <b>combos</b> que multiplican puntos.</p>
+  <p>Cada gema tiene color y forma propios, para reconocerla de dos maneras. Llega a la meta del nivel sin reloj y sin vidas. Si te atascas, usa la <b>Pista</b>. Tu nivel y tu récord se guardan en este teléfono, y el <b>Modo calma</b> no tiene objetivo numérico: solo juntar gemas a tu ritmo.</p><p><b>Línea de explosión:</b> junta <b>4 gemas</b> y explota toda la fila o columna; junta <b>5</b> y explota en cruz. Al completar la meta puedes seguir en el mismo tablero.</p>`]
+};
+REGLAS.culebrita=["Cómo jugar · Culebrita infinita",`<p>Guía la culebrita azul <b>deslizando el dedo</b> por la pantalla, hacia donde quieras que gire. Sin mando: solo tu dedo.</p>
+ <p>Cada <b>∞ dorado</b> que comes te hace crecer <b>exactamente un redondito</b>. Sin niveles: 200 infinitos comidos son 200 redonditos más.</p>
+ <p>Las paredes no matan: sales por el otro lado. Solo terminas si chocas con tu propio cuerpo, y reinicias desde cero.</p>
+ <p>La velocidad sube muy suave cada 5 infinitos, con tope de calma: nunca se vuelve frenética.</p>`];
+/* envolver Leer según juego actual */
+const _leer=leer;
+leer=function(){const h=document.querySelector(".barra h2")?.textContent||"";
+ if(h.includes("socializar")||h==="Escuela"||h==="Casa"||h==="Lugares públicos"||h.includes("practicamos"))
+  return paginaLeer(REGLAS.social[0],REGLAS.social[1],()=>{if(S)verSocial();else temasSocial()});
+ if(h.includes("Culebrita"))return paginaLeer(REGLAS.culebrita[0],REGLAS.culebrita[1],()=>{if(CU&&CU.running){verCulebrita();reanudarCulebrita()}else portadaCulebrita()});
+ if(h.includes("Bloques"))return paginaLeer(REGLAS.bloques[0],REGLAS.bloques[1],()=>BL?verBloques("Toca dos gemas vecinas"):portadaBloques());
+ if(h.includes("Cartas")||h.includes("Uno")||h.includes("Brisca")||h.includes("Elige"))
+  return paginaLeer(REGLAS.cartas[0],REGLAS.cartas[1],()=>modosCartas());
+ _leer()};
+
+/* ================= 4 · CULEBRITA INFINITA (Adultos) =================
+   Diseño aprobado: dedo sin mando, pantalla amplia, franja lineal única.
+   Ajuste élite: ∞ y cuerpo con contraste alto (visión baja), velocidad
+   creciente muy suave con tope calma, cola de giros (nunca se pega ni
+   se invierte por doble toque rápido). */
+let CU=null,velBaseC=190;
+function dibujarCulebritaPortada(cv,withInf){if(!cv)return;
+ const c=cv.getContext("2d"),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ const pts=[],n=26;
+ for(let k=0;k<n;k++){const t=k/(n-1),ang=t*Math.PI*2.15+2.4,rad=W*.30*(1-t*.55);
+  pts.push({x:W*.40+Math.cos(ang)*rad,y:H-(H*.62+Math.sin(ang)*rad*.52-t*H*.30)})}
+ c.strokeStyle="rgba(242,193,78,.55)";c.lineWidth=3;
+ c.beginPath();c.ellipse(W/2,H*.88,W*.36,H*.07,0,0,7);c.stroke();
+ for(let j=pts.length-1;j>=0;j--){const p=pts[j],r=W*.052*(0.72+0.28*(1-j/pts.length))+(j===0?W*.012:0);
+  const sg=c.createRadialGradient(p.x-r*.35,p.y-r*.4,r*.15,p.x,p.y,r);
+  sg.addColorStop(0,"#cfeaff");sg.addColorStop(.55,"#2b83d6");sg.addColorStop(1,"#0d3f7d");
+  c.shadowColor="rgba(43,131,214,.65)";c.shadowBlur=j===0?22:10;
+  c.fillStyle=sg;c.beginPath();c.arc(p.x,p.y,r,0,7);c.fill();c.shadowBlur=0;
+  c.strokeStyle="rgba(255,255,255,.85)";c.lineWidth=2.2;c.stroke();
+  if(j>0&&j%5===0){c.fillStyle="#ffd35c";c.font="900 "+(r*.95)+"px system-ui";
+   c.textAlign="center";c.textBaseline="middle";c.fillText("∞",p.x,p.y+1)}
+  if(j===0)for(let s=-1;s<=1;s+=2){const ox=p.x+r*.34,oy=p.y+s*r*.38;
+   c.fillStyle="#fff";c.beginPath();c.arc(ox,oy,r*.24,0,7);c.fill();
+   c.fillStyle="#0a2547";c.beginPath();c.arc(ox+r*.09,oy,r*.125,0,7);c.fill()}}
+ if(withInf){const fx=W*.78,fy=H*.40;
+  const fg=c.createRadialGradient(fx,fy,4,fx,fy,W*.17);
+  fg.addColorStop(0,"rgba(255,205,80,.9)");fg.addColorStop(1,"rgba(255,205,80,0)");
+  c.fillStyle=fg;c.beginPath();c.arc(fx,fy,W*.17,0,7);c.fill();
+  c.font="900 "+(W*.21)+"px system-ui";c.textAlign="center";c.textBaseline="middle";
+  c.shadowColor="#ffb300";c.shadowBlur=26;c.lineWidth=5;c.strokeStyle="#5d3a00";
+  c.strokeText("∞",fx,fy);c.fillStyle="#ffd35c";c.fillText("∞",fx,fy);c.shadowBlur=0}}
+function portadaCulebrita(){token++;pararCulebrita();volverLeer=()=>portadaCulebrita();
+ clipActual="juego-culebrita-reglas";
+ estadoActual="Culebrita infinita. Come cada infinito dorado y crece un redondito, sin niveles.";
+ const rec=+(localStorage.getItem("okapizo-culebrita-record")||0);
+ pantalla(`<div class="portada"><div class="escena esc-culebrita">
+  <button class="atras volver" onclick="menu()" aria-label="Volver a juegos">←</button>
+  <h1>Culebrita<br>infinita</h1><div class="sub">Come cada ∞ dorado · creces un redondito</div>
+  <canvas id="portada-c-cv" width="720" height="560" style="position:absolute;left:50%;top:190px;transform:translateX(-50%);width:min(88vw,380px);height:auto" aria-hidden="true"></canvas>
+  <div class="zona-jugar">
+   <div class="perfil-b">${rec?`Tu récord: ${rec} ∞`:"Sin niveles · sin reloj · solo tu dedo"}</div>
+   <div class="vel-c" role="group" aria-label="Velocidad">
+    <button class="${velBaseC===190?"on":""}" onclick="velBaseC=190;portadaCulebrita()">Calma</button>
+    <button class="${velBaseC===145?"on":""}" onclick="velBaseC=145;portadaCulebrita()">Suave</button>
+    <button class="${velBaseC===105?"on":""}" onclick="velBaseC=105;portadaCulebrita()">Reto</button></div>
+   <div class="fila"><button class="jugar" onclick="culebrita()">Jugar <span class="tri"></span></button></div>
+   ${selVozHTML()}
+  </div>
+ </div></div>`);
+ dibujarCulebritaPortada(document.getElementById("portada-c-cv"),true)}
+const CNX=22,CNY=43,CC=30;
+function velocidadCulebrita(comidos,base){ /* muy suave: -3ms cada 5 ∞, tope calma */
+ return Math.max(base-45,120,base-Math.floor(comidos/5)*3)}
+function culebrita(){token++;clipActual="juego-culebrita-reglas";
+ CU={snake:[{x:10,y:18},{x:9,y:18},{x:8,y:18}],prev:null,dir:{x:1,y:0},colaGiros:[],
+  food:null,comidos:0,running:true,paused:false,base:velBaseC,speed:velBaseC,
+  timer:null,lastTick:performance.now(),best:+(localStorage.getItem("okapizo-culebrita-record")||0),msg:""};
+ CU.prev=CU.snake.map(s=>({x:s.x,y:s.y}));colocarInfinito();
+ verCulebrita();arrancarTimerCulebrita();requestAnimationFrame(loopCulebrita)}
+function verCulebrita(){volverLeer=()=>{verCulebrita();reanudarCulebrita()};
+ estadoActual="Culebrita infinita. Desliza el dedo para girar y come cada infinito dorado.";
+ pantalla(`<div class="fondo-culebrita">
+  <div class="barra"><button class="atras" onclick="portadaCulebrita()" aria-label="Salir">←</button><h2>Culebrita ∞</h2>
+  <button class="atras" id="c-pause" onclick="pausaCulebrita()" aria-label="Pausa o seguir">${CU&&CU.paused?"▶":"❚❚"}</button></div>
+  <div id="c-arenaWrap"><div id="c-arena"><canvas id="c-cv" width="660" height="1290" aria-label="Arena de la Culebrita"></canvas></div></div>
+  <div id="c-msg" aria-live="polite">${CU?CU.msg:""}</div>
+  <nav class="c-strip" aria-label="Culebrita: indicadores, Leer, Escuchar y Silenciar">
+   <button onclick="infoCulebrita('comidos')" aria-label="Infinitos comidos"><small>Comidos ∞</small><strong class="gold" id="c-score">${CU?CU.comidos:0}</strong></button>
+   <button onclick="infoCulebrita('longitud')" aria-label="Longitud"><small>Longitud</small><strong id="c-len">${CU?CU.snake.length:3}</strong></button>
+   <button onclick="infoCulebrita('record')" aria-label="Récord"><small>Récord</small><strong id="c-best">${CU?CU.best:0}</strong></button>
+   <button onclick="pausarParaLeer();leer()">Leer</button>
+   <button onclick="escuchar()">Escuchar</button>
+   <button id="btnSil" class="${sonido?"":"on"}" onclick="silenciar();this.textContent=sonido?'Silenciar':'Sonido sí'">${sonido?"Silenciar":"Sonido sí"}</button>
+  </nav></div>`,false);
+ ajustarArenaCulebrita();dibujarCulebrita(1);gestosCulebrita()}
+function ajustarArenaCulebrita(){const wrap=document.getElementById("c-arenaWrap"),cv=document.getElementById("c-cv");
+ if(!wrap||!cv)return;
+ const w=Math.max(240,Math.min(wrap.clientWidth-8,(wrap.clientHeight-8)*660/1290,460));
+ cv.style.width=w+"px";cv.style.height=(w*1290/660)+"px"}
+function colocarInfinito(){do{CU.food={x:Math.floor(Math.random()*CNX),y:Math.floor(Math.random()*CNY)}}
+ while(CU.snake.some(s=>s.x===CU.food.x&&s.y===CU.food.y))}
+function arrancarTimerCulebrita(){if(!CU)return;clearInterval(CU.timer);
+ CU.lastTick=performance.now();
+ CU.timer=setInterval(()=>{if(CU&&CU.running&&!CU.paused)tickCulebrita()},CU.speed)}
+function pararCulebrita(){if(CU){CU.running=false;clearInterval(CU.timer)}}
+function pausarParaLeer(){if(CU&&CU.running&&!CU.paused)pausaCulebrita(true)}
+function pausaCulebrita(silenciosa){if(!CU||!CU.running)return;
+ CU.paused=!CU.paused;CU.lastTick=performance.now();
+ const b=document.getElementById("c-pause");if(b)b.textContent=CU.paused?"▶":"❚❚";
+ if(!silenciosa)mensajeCulebrita(CU.paused?"Pausa":"")}
+function reanudarCulebrita(){if(CU&&CU.running&&CU.paused)pausaCulebrita(true)}
+function mensajeCulebrita(t){if(CU)CU.msg=t;const m=document.getElementById("c-msg");if(m)m.textContent=t}
+function infoCulebrita(k){if(!CU)return;
+ mensajeCulebrita(k==="comidos"?`∞ comidos: ${CU.comidos}`:k==="longitud"?`Longitud: ${CU.snake.length} redonditos`:`Récord: ${CU.best} ∞`);
+ clearTimeout(CU._infoT);CU._infoT=setTimeout(()=>mensajeCulebrita(""),2200)}
+function girarCulebrita(x,y){if(!CU||!CU.running)return;
+ const ult=CU.colaGiros.length?CU.colaGiros[CU.colaGiros.length-1]:CU.dir;
+ if(ult.x===-x&&ult.y===-y)return; /* nunca reversa, ni con doble toque rápido */
+ if(ult.x===x&&ult.y===y)return;
+ if(CU.colaGiros.length<3)CU.colaGiros.push({x,y});
+ if(CU.paused)pausaCulebrita(true)}
+function tickCulebrita(){if(!CU||!CU.running)return;
+ CU.prev=CU.snake.map(s=>({x:s.x,y:s.y}));
+ if(CU.colaGiros.length)CU.dir=CU.colaGiros.shift();
+ const head={x:(CU.snake[0].x+CU.dir.x+CNX)%CNX,y:(CU.snake[0].y+CU.dir.y+CNY)%CNY};
+ const eating=head.x===CU.food.x&&head.y===CU.food.y;
+ const body=eating?CU.snake:CU.snake.slice(0,-1);
+ if(body.some(s=>s.x===head.x&&s.y===head.y)){finCulebrita();return}
+ CU.snake.unshift(head);
+ if(eating){CU.comidos++;tono(920+Math.min(CU.comidos,20)*18);
+  colocarInfinito();
+  if(CU.comidos>CU.best){CU.best=CU.comidos;localStorage.setItem("okapizo-culebrita-record",CU.best)}
+  const nv=velocidadCulebrita(CU.comidos,CU.base);
+  if(nv!==CU.speed){CU.speed=nv;arrancarTimerCulebrita()}
+  if(CU.comidos%10===0)mensajeCulebrita(`¡${CU.comidos} ∞! Sigue así`);
+ }else CU.snake.pop();
+ CU.lastTick=performance.now();
+ const sc=document.getElementById("c-score"),ln=document.getElementById("c-len"),bs=document.getElementById("c-best");
+ if(sc)sc.textContent=CU.comidos;if(ln)ln.textContent=CU.snake.length;if(bs)bs.textContent=CU.best}
+function finCulebrita(){const comidos=CU.comidos,len=CU.snake.length,best=CU.best;
+ pararCulebrita();tono(240);clipActual="juego-pierde";
+ finalJuego("Buena partida ∞","Chocaste con tu propio cuerpo. Sin castigo: reinicias desde cero cuando quieras.",
+  `<b>Tu partida:</b> ${comidos} ∞ comidos · ${len} redonditos · Récord ${best} ∞`,
+  [["Otra vez","culebrita()"],["Juegos","menu()",true]])}
+function loopCulebrita(){if(!CU||!CU.running)return;
+ const t=(CU.paused||reduceMotion)?1:Math.min(1,(performance.now()-CU.lastTick)/CU.speed);
+ dibujarCulebrita(t);requestAnimationFrame(loopCulebrita)}
+function dibujarCulebrita(t){const cv=document.getElementById("c-cv");if(!cv||!CU)return;
+ const ctx=cv.getContext("2d");
+ const g=ctx.createRadialGradient(330,560,80,330,645,820);
+ g.addColorStop(0,"#16406f");g.addColorStop(1,"#071c36");
+ ctx.fillStyle=g;ctx.fillRect(0,0,660,1290);
+ ctx.fillStyle="rgba(255,255,255,.10)";
+ for(let i=0;i<CNX;i++)for(let j=0;j<CNY;j++){ctx.beginPath();ctx.arc(i*CC+CC/2,j*CC+CC/2,1.8,0,7);ctx.fill()}
+ /* ∞ comida: grande, halo fuerte y contorno oscuro = contraste visión baja */
+ const fx=CU.food.x*CC+CC/2,fy=CU.food.y*CC+CC/2;
+ const pulse=reduceMotion?1:1+Math.sin(performance.now()/280)*.10;
+ const fg=ctx.createRadialGradient(fx,fy,2,fx,fy,CC*1.35);
+ fg.addColorStop(0,"rgba(255,205,80,.95)");fg.addColorStop(1,"rgba(255,205,80,0)");
+ ctx.fillStyle=fg;ctx.beginPath();ctx.arc(fx,fy,CC*1.35,0,7);ctx.fill();
+ ctx.font="900 "+(CC*1.5*pulse)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.shadowColor="#ffb300";ctx.shadowBlur=18;ctx.lineWidth=6;ctx.strokeStyle="#4a2c00";
+ ctx.strokeText("∞",fx,fy+1);ctx.fillStyle="#ffe27a";ctx.fillText("∞",fx,fy+1);ctx.shadowBlur=0;
+ for(let k=CU.snake.length-1;k>=0;k--){
+  const a=CU.prev[Math.min(k,CU.prev.length-1)]||CU.snake[k],b=CU.snake[k];
+  let dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)>1)dx=0;if(Math.abs(dy)>1)dy=0;
+  const x=(a.x+dx*t)*CC+CC/2,y=(a.y+dy*t)*CC+CC/2;
+  const r=CC*(k===0?.48:Math.max(.32,.44-k*.004));
+  const sg=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.15,x,y,r);
+  if(k===0){sg.addColorStop(0,"#e3f4ff");sg.addColorStop(.55,"#2b83d6");sg.addColorStop(1,"#0d3f7d")}
+  else{sg.addColorStop(0,"#a8dcff");sg.addColorStop(.6,"#2273c9");sg.addColorStop(1,"#12497f")}
+  ctx.shadowColor="rgba(43,131,214,.6)";ctx.shadowBlur=k===0?18:8;
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(x,y,Math.max(r,7),0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2.2;ctx.stroke();
+  if(k===0){ctx.strokeStyle="#ffd35c";ctx.lineWidth=2.6;
+   ctx.beginPath();ctx.arc(x,y,Math.max(r,7)+1.5,0,7);ctx.stroke()}
+  if(k>0&&k%5===0){ctx.fillStyle="#ffd35c";ctx.font="900 "+(r*.95)+"px system-ui";
+   ctx.fillText("∞",x,y+1)}
+  if(k===0){const ex=CU.dir.x,ey=CU.dir.y,px=-ey,py=ex;
+   [-1,1].forEach(s=>{const ox=x+ex*r*.32+px*r*.36*s,oy=y+ey*r*.32+py*r*.36*s;
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ox,oy,r*.22,0,7);ctx.fill();
+    ctx.fillStyle="#0a2547";ctx.beginPath();ctx.arc(ox+ex*2,oy+ey*2,r*.12,0,7);ctx.fill()})}}}
+function gestosCulebrita(){const wrap=document.getElementById("c-arenaWrap");if(!wrap)return;
+ let tx=null,ty=null;
+ const start=(x,y)=>{tx=x;ty=y};
+ const move=(x,y)=>{if(tx===null)return;const dx=x-tx,dy=y-ty;
+  if(Math.hypot(dx,dy)>24){if(Math.abs(dx)>Math.abs(dy))girarCulebrita(Math.sign(dx),0);
+   else girarCulebrita(0,Math.sign(dy));tx=x;ty=y}};
+ wrap.addEventListener("touchstart",e=>start(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+ wrap.addEventListener("touchmove",e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+ wrap.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")start(e.clientX,e.clientY)});
+ wrap.addEventListener("pointermove",e=>{if(e.pointerType!=="touch"&&e.buttons===1)move(e.clientX,e.clientY)})}
+document.addEventListener("keydown",e=>{
+ if(!CU||!CU.running||!document.getElementById("c-cv"))return;
+ const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(k){e.preventDefault();girarCulebrita(k[0],k[1])}
+ if(e.key===" "){e.preventDefault();pausaCulebrita()}});
+window.addEventListener("resize",()=>{if(document.getElementById("c-cv")){ajustarArenaCulebrita();dibujarCulebrita(1)}});
+window.__snake={start:culebrita,stop:pararCulebrita,tick:tickCulebrita,turn:girarCulebrita,
+ velocidad:velocidadCulebrita,
+ state:()=>CU?{len:CU.snake.length,eaten:CU.comidos,head:{...CU.snake[0]},dir:{...CU.dir},speed:CU.speed,running:CU.running,paused:CU.paused}:null,
+ setFood:(x,y)=>{CU.food={x,y}},
+ setSnake:(s,d)=>{CU.snake=s;CU.prev=s.map(p=>({x:p.x,y:p.y}));CU.dir=d;CU.colaGiros=[]}};
+
+/* ================= rutas para capturas / enlaces directos ================= */
+function ruta(){const h=location.hash.replace("#","");
+ if(h==="social")return location.href="socializar-aprobado/index.html";
+ if(h==="social-juego")return location.href="socializar-aprobado/index.html";
+ if(h==="cartas")return location.href="cartas-aprobadas/index.html";
+ if(h==="cartas-juego")return location.href="cartas-aprobadas/index.html";
+ if(h==="bloques")return portadaBloques();
+ if(h==="bloques-juego")return bloques(1);
+ if(h==="culebrita")return portadaCulebrita();
+ if(h==="culebrita-juego")return culebrita();
+ menu()}
+window.addEventListener("hashchange",ruta);
+ruta();
+if(location.search.includes("autotest")){(async()=>{await new Promise(r=>setTimeout(r,120));
+ const out={tarjetas:document.querySelectorAll(".tarjeta").length};
+ bloques(1);out.bloques={meta:BL.meta,tablero:BL.tablero.length,jugada:!!buscarJugada()};
+ const m=buscarJugada();await tocarGema(m[0]);await tocarGema(m[1]);
+ out.bloquesTrasJugada={juntadas:BL.juntadas,puntos:BL.puntos,perfil:perfilBloques()};
+ bloquesCalma();out.calma={calma:BL.calma,metaInfinita:BL.meta===Infinity};
+ const m2=buscarJugada();await tocarGema(m2[0]);await tocarGema(m2[1]);
+ out.calmaTrasJugada={juntadas:BL.juntadas,sigueEnCalma:BL.calma&&!BL.fin};
+ culebrita();CU.paused=true;
+ CU.food={x:CU.snake[0].x+1,y:CU.snake[0].y};tickCulebrita();
+ out.culebritaCome={comidos:CU.comidos,len:CU.snake.length};
+ out.velocidad={base190:velocidadCulebrita(0,190),tras50:velocidadCulebrita(50,190),tope:velocidadCulebrita(10000,190),reto:velocidadCulebrita(10000,105)};
+ girarCulebrita(0,1);girarCulebrita(-1,0);tickCulebrita();tickCulebrita();
+ out.dobleGiro={dir:CU.dir,viva:CU.running};
+ pararCulebrita();menu();
+ out.tactilMin=[...document.querySelectorAll("button")].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=43.5);
+ document.body.dataset.autotest=JSON.stringify(out);document.title="AUTOTEST "+JSON.stringify(out)})()}
+</script>
+<!-- correccion-bloqueantes-2244 menores -->
+<style>
+@media(max-height:700px){
+ .portada h1{font-size:34px;top:12px}
+ .portada .sub{top:104px;font-size:15px}
+ .esc-culebrita canvas#portada-c-cv{top:150px!important;width:min(72vw,300px)!important}
+ .portada .zona-jugar{bottom:12px}
+ .portada .escena{min-height:0}
+}
+.acciones-bloques .btn{min-height:44px!important;padding:10px 2px!important}
+</style>
+<!-- correccion-exigencia-2314 Culebrita+Bloques Colores: fila
+     Leer-Escuchar-Silenciar tamano linea OKAPIZO dentro de Culebrita;
+     portada Colores 360 sin titulo tapado por gemas ni EN huerfano
+     (clips reglas ES/EN existentes). -->
+<style>
+.c-strip{flex-wrap:wrap;background:transparent;border:0;box-shadow:none;padding:0;gap:6px}
+.c-strip button{border-left:0!important}
+.c-strip button:nth-child(-n+3){flex:1 1 30%;min-height:36px;border-radius:999px;
+ background:linear-gradient(90deg,#0b3d91,#1565c0 52%,#1e88e5);border:1.5px solid rgba(242,193,78,.75)}
+.c-strip button:nth-child(n+4){flex:1 1 30%;background:#fff;color:#14315e;
+ border:2.5px solid #d9a92c;border-radius:999px;font-size:17px;font-weight:900;min-height:48px;
+ box-shadow:0 6px 18px rgba(20,49,94,.18)}
+.c-strip button:nth-child(n+4):active{background:#fff3d6}
+.sel-voz{flex-wrap:nowrap}
+.sel-voz button{padding:8px 11px;font-size:13.5px;white-space:nowrap}
+@media(max-height:700px){
+ .portada h1{font-size:30px;top:10px}
+ .portada .sub{top:84px;font-size:14px}
+ .portada .rejilla-gemas{bottom:198px;grid-template-columns:repeat(6,34px);gap:4px}
+ .portada .rejilla-gemas svg{width:34px;height:34px}
+ .portada .zona-jugar{bottom:8px}
+ .perfil-b{font-size:13.5px}
+ .zona-jugar .fila{margin-top:6px}
+ .sel-voz{padding-top:6px;gap:5px}
+ .sel-voz button{padding:8px 8px;font-size:12.5px;min-height:44px}
+}
+</style>
+<!-- Correccion Darwin 2027-01-01 00:46: Leer-Escuchar-Silenciar misma linea aprobada, abajo, mismos colores/tamano/sitio -->
+<style>
+.ok-linea,.lectura,#mainBtns,.renglon,#renglon{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:min(460px,calc(100vw - 20px))!important;margin-left:auto!important;margin-right:auto!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:999px!important;padding:3px!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important;box-sizing:border-box!important}
+.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{flex:1 1 0!important;min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important;padding:8px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;letter-spacing:0!important}
+.ok-linea button+button,.lectura button+button,#mainBtns .btn+.btn,.renglon .btn+.btn,#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns .btn.on,.renglon .btn.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns .btn:active,.renglon .btn:active,#renglon button:active{background:#fff3d6!important;color:#14315e!important}
+.ok-linea svg,.lectura svg,#mainBtns .ico,.renglon svg,#renglon svg,.ok-linea .ico{width:22px!important;height:22px!important;flex:none!important;fill:none!important;stroke:#14315e!important;color:#14315e!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.c-strip{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.c-strip button{color:#14315e!important;background:transparent!important}
+.c-strip button+button{border-left:1px solid #e7d9ae!important}
+.c-strip button:nth-child(n+4){font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.c-strip small{color:#5a6b8c!important}.c-strip strong{color:#14315e!important}.c-strip strong.gold{color:#b98a2e!important}
+</style>
+<style>/* ajuste0046b */
+@media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
+.c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+<style>/* culebrita-franja-limpia 0047 auditoria: indicadores fila propia, linea Leer limpia abajo */
+.c-strip{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:0!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:24px!important;padding:3px!important}
+.c-strip button{min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;overflow:hidden!important}
+.c-strip button:nth-child(-n+3){min-height:36px!important;font-size:12px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-bottom:1px solid #e7d9ae!important;border-radius:0!important}
+.c-strip button:nth-child(n+4){min-height:48px!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important}
+.c-strip button:nth-child(2),.c-strip button:nth-child(3),.c-strip button:nth-child(5),.c-strip button:nth-child(6){border-left:1px solid #e7d9ae!important;border-radius:0!important}
+#c-arena{width:100%!important;height:100%!important}#c-cv{width:100%!important;height:100%!important;display:block!important}
+</style>
+</body></html>

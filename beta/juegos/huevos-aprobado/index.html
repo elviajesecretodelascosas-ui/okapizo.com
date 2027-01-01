@@ -1,0 +1,781 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Juegos OKAPIZO · Niños</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-800.ttf) format("truetype");font-weight:800 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-800.woff2) format("woff2");font-weight:800 900;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#123a6d;--gold:#d9a92c;--ink:#17365c}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+/* Fondo Azul Amanecer OKAPIZO aprobado */
+background:linear-gradient(180deg,#a9d3f0 0%,#d9edf9 42%,#f2f8fd 78%,#fdf3da 100%);min-height:100dvh;overflow-x:hidden}
+h1,h2,.btn,.back,.bandeja span,.profs button,.lugar .nombre,.pasoFrase,.revelado .nombre,.selector button,.voz button{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif}
+.inf{color:var(--gold);font-weight:400}
+.screen{display:none;min-height:100dvh;flex-direction:column;align-items:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1{margin:6px 0 2px;font-size:34px;font-weight:900;color:var(--navy);text-align:center;letter-spacing:-.5px}
+h1 .inf{color:var(--gold)}
+.sub{margin:0 0 16px;font-size:16px;font-weight:700;color:#3d6390;text-align:center}
+.cards{width:100%;max-width:430px;display:flex;flex-direction:column;gap:16px}
+.card{border:0;padding:0;background:none;cursor:pointer;border-radius:26px;overflow:hidden;
+box-shadow:0 14px 34px rgba(18,58,109,.30);outline:3px solid rgba(255,255,255,.65)}
+.card{background:#ffffffee}
+.card img{display:block;width:100%;height:21dvh;object-fit:contain;background:linear-gradient(180deg,#d9edf9,#f2f8fd)}
+.card .fila5mini{display:flex;background:linear-gradient(180deg,#d9edf9,#f2f8fd)}
+.card .fila5mini img{width:20%;height:21dvh;object-fit:cover;object-position:center 30%}
+.card .nombre{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:23px;font-weight:800;color:var(--navy)}
+.card .nombre .inf{color:var(--gold);font-weight:400;font-size:19px}
+.card:active{transform:scale(.985)}
+/* portada inicio: la imagen aprobada tal cual, sin redibujar */
+.portada{position:relative;padding:18px 16px calc(18px + env(safe-area-inset-bottom));justify-content:flex-start;overflow:hidden}
+.portada .blur{position:absolute;inset:-50px;background-size:cover;background-position:center;filter:blur(30px) brightness(.8)}
+.portada .arte{position:relative;flex:1 1 auto;min-height:0;width:auto;max-width:100%;object-fit:contain;margin:auto 0;
+border-radius:0 0 28px 28px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.portada .acciones{position:relative;width:100%;max-width:430px;display:flex;gap:12px;padding:16px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:900;border-radius:999px;padding:16px 26px;font-size:20px;
+background:linear-gradient(180deg,#f7dc8f,#eec34a 55%,#d9a92c);color:#123a6d;border:1px solid #c99b22;box-shadow:0 8px 20px rgba(160,110,0,.28),inset 0 1px 0 #fff9}
+.btn:active{transform:scale(.97)}
+.btn.grow{flex:1}
+.btn.ghost{background:#ffffffee;color:var(--navy);border:1.5px solid #bcd8ea;box-shadow:0 6px 16px rgba(18,58,109,.14);font-size:17px;padding:14px 20px}
+.top{width:100%;max-width:460px;display:flex;align-items:center;gap:10px}
+.top h2{flex:1;text-align:center;margin:0;font-size:23px;white-space:nowrap;font-weight:900;color:var(--navy)}
+.back{white-space:nowrap;border:1.5px solid #bcd8ea;background:#ffffffee;color:var(--navy);font:inherit;font-weight:900;font-size:16px;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 12px rgba(18,58,109,.16)}
+.msg{min-height:30px;font-size:20px;font-weight:800;color:var(--navy);text-align:center;margin:10px 0 4px}
+.dots{font-size:15px;letter-spacing:6px;color:#b9d2e8;text-align:center}
+.dots b{color:var(--gold)}
+/* PAPA: restaurada del prototipo aprobado 2026-12-30.
+   El pelo NO es capa sobrepuesta: al colocarlo se revela la papa
+   aprobada completa, cabello integrado al contorno. */
+.selector{display:flex;gap:8px;margin:8px 0 4px}
+.selector button{border:2px solid #bcd8ea;background:#fff;color:var(--navy);font:inherit;font-weight:800;border-radius:999px;padding:9px 22px;cursor:pointer;font-size:17px}
+.selector button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#papaWrap{position:relative;height:min(63dvh,640px);aspect-ratio:640/745;max-width:100%;margin:2px auto 0;border-radius:26px;overflow:hidden;
+background:linear-gradient(180deg,#cfe8f7,#eef7fd);box-shadow:0 14px 32px rgba(18,58,109,.22)}
+#papaImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;
+clip-path:inset(4.2% 0 0 0)}
+#papaArmado{position:absolute;inset:0;pointer-events:none}
+#papaArmado svg{width:100%;height:100%}
+.bandeja{margin-top:auto;width:100%;max-width:460px;background:#ffffffd9;border:1.5px solid #cfe6f5;border-radius:24px;padding:10px;
+display:flex;gap:5px;box-shadow:0 10px 26px rgba(18,58,109,.16)}
+.bandeja::-webkit-scrollbar{display:none}
+.bandeja button{position:relative;flex:1 1 0;min-width:0;border:2.5px solid transparent;background:#eef6fc;border-radius:16px;padding:6px 2px;cursor:pointer;font:inherit;color:var(--navy)}
+.bandeja img{width:100%;height:50px;object-fit:contain;background:#fff;border-radius:12px;display:block}
+.bandeja .icono{height:50px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#fff;border-radius:12px}
+.bandeja span{display:block;font-size:11px;white-space:nowrap;overflow:hidden;font-weight:800;margin-top:3px}
+.bandeja button.hecha{border-color:var(--gold);background:#fff8ea}
+.bandeja button.siguiente{border-color:#7fb8dd;background:#fff;animation:pulso 1.1s ease-in-out infinite alternate}
+.bandeja button:disabled{opacity:.38;cursor:default}
+@keyframes pulso{from{transform:scale(1)}to{transform:scale(1.05)}}
+.acciones2{display:none;gap:12px;width:100%;max-width:460px;margin-top:auto}
+.acciones2.on{display:flex}
+/* profesiones */
+.voz{display:flex;gap:8px;margin:10px 0}
+.voz button{border:2px solid #bcd8ea;background:#fff;color:var(--navy);font:inherit;font-weight:800;border-radius:999px;padding:9px 18px;cursor:pointer}
+.voz button.on{background:var(--navy);color:#fff}
+.profs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:460px;margin-top:6px}
+.profs button{border:0;background:#ffffffdd;border-radius:20px;padding:20px 10px;font:inherit;font-size:19px;font-weight:900;color:var(--navy);cursor:pointer;box-shadow:0 8px 18px rgba(18,58,109,.14)}
+.profs button.hecha{background:#dff3e4;color:#1e6b3c}
+.profs button.activa{outline:3px solid var(--gold)}
+/* MI DIA: laminas aprobadas completas (mi-dia-piloto/assets/pasos),
+   object-fit:contain, jamas recortadas ni sobrepuestas */
+.lugares{display:flex;flex-direction:column;gap:12px;width:100%;max-width:430px;margin-top:6px}
+.lugar{border:0;cursor:pointer;font:inherit;border-radius:24px;overflow:hidden;padding:0;background:#fff;
+box-shadow:0 12px 28px rgba(18,58,109,.24);display:flex;align-items:center;gap:0;text-align:left}
+.lugar img{display:block;width:126px;height:19dvh;object-fit:contain;background:#eaf4fb;flex:0 0 auto}
+.lugar .nombre{flex:1;color:var(--navy);font-weight:800;font-size:23px;padding:0 8px 0 16px}
+.lugar .nombre small{display:block;font-family:"Inter",sans-serif;font-size:14px;font-weight:600;color:#3d6390;margin-top:3px}
+.lugar .check{background:#2e9e5b;color:#fff;border-radius:50%;width:38px;height:38px;display:none;place-items:center;font-size:22px;font-weight:900;margin-right:16px;flex:0 0 auto}
+.lugar.hecho .check{display:grid}
+.pasoImg{width:100%;max-width:460px;height:57dvh;object-fit:contain;border-radius:26px;background:#eaf4fb;
+box-shadow:0 14px 32px rgba(18,58,109,.26);margin-top:10px;filter:saturate(1.04) contrast(1.02)}
+.pasoPanel{width:100%;max-width:460px;background:#ffffffdd;border:1.5px solid #d7e8f4;border-radius:24px;padding:14px 20px 10px;margin-top:12px;text-align:center;box-shadow:0 10px 24px rgba(18,58,109,.14)}
+.pasoFrase{font-size:29px;font-weight:800;color:var(--navy);line-height:1.2}
+.pasoCuenta{font-size:14px;font-weight:700;color:#3d6390;margin-top:2px}
+.barra{height:9px;background:#d7e8f4;border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#eec34a,var(--gold));border-radius:99px;transition:width .4s}
+.nav2{display:flex;gap:12px;width:100%;max-width:460px;margin-top:auto;padding-top:14px}
+/* HUEVOS (veredicto Darwin 2026-12-31 01:25): el niño ESCOGE el
+   personaje a descubrir, se esconde en un huevo, los huevos se
+   BATEN cambiando de sitio de verdad (FLIP) y el niño adivina.
+   3 toques de anticipacion, luz dorada y el amigo salta con su
+   nombre. Sin fallo ni castigo. Coleccion: siluetas que se llenan. */
+.elegirGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:440px;margin:auto 0;width:100%}
+/* Marco dorado fino premium: hilo degradado de 1.5px, doble filete
+   interior y sombra suave; nada de borde grueso amarillo. */
+.amigoCard{border:1.5px solid transparent;border-radius:24px;padding:8px 6px 10px;width:30%;cursor:pointer;
+background:linear-gradient(180deg,#fffefa,#fff6e3) padding-box,
+linear-gradient(150deg,#f6e2a0,#c9971c 38%,#f9ecc0 62%,#a87c14) border-box;
+box-shadow:inset 0 0 0 1px #fffdf4,inset 0 0 0 4px rgba(217,169,44,.14),0 12px 26px rgba(18,58,109,.18);
+font:inherit;color:var(--navy)}
+.amigoCard img{display:block;width:100%;height:19dvh;object-fit:cover;object-position:center 22%;border-radius:17px;
+box-shadow:inset 0 0 0 1px rgba(201,151,28,.35)}
+.amigoCard span{display:block;font-family:"Plus Jakarta Sans","Inter",sans-serif;font-weight:800;font-size:clamp(14.5px,4.6vw,18px);margin-top:7px;white-space:nowrap}
+@media(max-width:360px){.top{gap:6px}.top>span{display:none}.top h2{font-size:21px;white-space:nowrap}.amigoCard span{font-size:13.5px}}
+.amigoCard.falta{animation:brilloOro 1.6s ease-in-out infinite alternate}
+@keyframes brilloOro{from{box-shadow:inset 0 0 0 1px #fffdf4,inset 0 0 0 4px rgba(217,169,44,.12),0 10px 22px rgba(18,58,109,.16)}
+to{box-shadow:inset 0 0 0 1px #fffdf4,inset 0 0 0 4px rgba(217,169,44,.30),0 14px 30px rgba(160,110,0,.30)}}
+.amigoCard.tengo{opacity:.82;background:linear-gradient(180deg,#ffffff,#f2f8fd) padding-box,
+linear-gradient(150deg,#e8eef4,#b9d2e8) border-box}
+.amigoCard:active{transform:scale(.96)}
+.objetivo{display:flex;align-items:center;gap:10px;background:#fffdf4;border:1.5px solid #d9b64a;
+border-radius:999px;padding:5px 18px 5px 6px;margin-top:8px;box-shadow:0 8px 18px rgba(18,58,109,.16)}
+.objetivo img{width:46px;height:46px;object-fit:cover;object-position:center 20%;border-radius:50%}
+.objetivo b{font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:19px;color:var(--navy)}
+#actor{display:none;height:27dvh;margin-top:6px}
+#actor.on{display:block}
+#actor img{height:100%;width:min(64vw,270px);object-fit:cover;object-position:center 22%;border-radius:24px;box-shadow:0 16px 36px rgba(18,58,109,.32);
+transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity 1s}
+#actor.entra img{transform:translateY(21dvh) scale(.12);opacity:0}
+.huevosGrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:14px;max-width:440px;margin:auto 0;padding:10px 0;width:100%}
+.huevo{position:relative;width:min(29vw,118px);height:min(40.6vw,166px);border:0;cursor:pointer;background:none;padding:0}
+.huevo img.cascaron{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(18,58,109,.30));pointer-events:none}
+.huevo:active{transform:scale(.95)}
+.huevo .grieta{position:absolute;inset:16% 6% auto;height:44%;width:88%;opacity:0;transition:opacity .25s;pointer-events:none}
+.huevo.t1 .grieta{opacity:.5}.huevo.t2 .grieta{opacity:1}
+.huevo.t2 img.cascaron{filter:brightness(1.12) drop-shadow(0 0 22px #ffd968)}
+.huevo.abierto{cursor:default}
+.huevo.abierto img.cascaron{opacity:.32;filter:grayscale(.4)}
+.huevo .mini{position:absolute;left:50%;top:16%;transform:translateX(-50%);height:68%;border-radius:16px;
+box-shadow:0 10px 22px rgba(18,58,109,.30);animation:salto .7s cubic-bezier(.2,1.6,.4,1)}
+.huevo.pista img.cascaron{filter:brightness(1.15) drop-shadow(0 0 26px #ffd968)}
+.huevo.temblor{animation:tem .35s ease}
+.huevo.batiendo{animation:tem .4s ease-in-out infinite alternate}
+@keyframes tem{25%{rotate:-5deg}75%{rotate:5deg}}
+.revelado{display:none;flex-direction:column;align-items:center;margin:auto 0;position:relative}
+.revelado.on{display:flex}
+.revelado .luz{position:absolute;top:-4dvh;width:78vw;max-width:360px;height:56dvh;border-radius:50%;
+background:radial-gradient(circle,#ffe9a8 0%,#ffd96888 42%,transparent 70%);animation:luz 1.1s ease-in-out infinite alternate;pointer-events:none}
+@keyframes luz{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+.revelado img{height:44dvh;width:min(74vw,310px);object-fit:cover;object-position:center 24%;border-radius:26px;box-shadow:0 18px 40px rgba(18,58,109,.35);position:relative;
+animation:salto .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes salto{0%{transform:translateY(46px) scale(.7);opacity:0}55%{transform:translateY(-22px) scale(1.04);opacity:1}100%{transform:none;opacity:1}}
+.revelado .nombre{font-size:32px;font-weight:800;color:var(--navy);margin:12px 0 2px;position:relative;text-align:center}
+.revelado .sub2{font-size:18px;font-weight:700;color:#3d6390;margin:0 0 14px;position:relative;text-align:center}
+.coleccion{display:flex;gap:8px;justify-content:center;margin-top:auto;padding-top:10px}
+.coleccion figure{margin:0;text-align:center;width:min(64px,16.5vw);position:relative}
+.coleccion img{width:100%;height:84px;object-fit:cover;object-position:center 28%;border-radius:14px;border:1.5px solid #eef4fa;box-shadow:inset 0 0 0 1px #fff,0 6px 14px rgba(18,58,109,.18)}
+.coleccion figure:not(.tengo) img{filter:brightness(0);opacity:.13}
+.coleccion figure:not(.tengo)::before{content:"?";position:absolute;inset:0 0 18px;display:grid;place-items:center;
+font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:34px;font-weight:800;color:var(--gold);z-index:1}
+.coleccion figure.tengo img{border-color:#d9b64a;box-shadow:inset 0 0 0 1px #fffdf4,0 0 0 3px rgba(217,169,44,.18),0 6px 14px rgba(160,110,0,.22);animation:salto .7s cubic-bezier(.2,1.6,.4,1)}
+.coleccion figure.tengo::after{content:"✓";position:absolute;top:-7px;right:-3px;background:#2e9e5b;color:#fff;
+width:22px;height:22px;border-radius:50%;font-size:14px;font-weight:900;display:grid;place-items:center}
+.coleccion figcaption{font-size:clamp(8.5px,2.7vw,11px);font-weight:700;color:var(--navy);margin-top:3px;white-space:nowrap}
+/* final */
+.finalArte{display:flex;gap:8px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.finalArte img{height:34dvh;border-radius:20px;box-shadow:0 14px 30px rgba(18,58,109,.3)}
+.finalArte.fila5 img{height:30dvh}
+.trofeo{font-size:64px;color:var(--gold);line-height:1}
+
+/* AJUSTE ELITE 2026-12-31 ninos: tactil, contraste, movimiento */
+button{min-height:44px}.back,.selector button,.voz button{min-height:44px}
+.sub{color:#2f5a8a}.dots{color:#7fa8c9}.pasoCuenta{color:#2f5a8a}
+.coleccion figure:not(.tengo) img{filter:none;opacity:.92;object-fit:cover;object-position:center 15%;background:#eef6fc}
+.langRow{display:flex;gap:8px}.langRow button{border:2px solid #bcd8ea;background:#fff;color:var(--navy);font:inherit;font-weight:800;border-radius:999px;padding:9px 18px;cursor:pointer}
+.langRow button.on{background:var(--navy);color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body>
+
+<section class="screen" id="home">
+ <h1>Juegos <span class="inf">∞</span> OKAPIZO</h1>
+ <p class="sub">Niños · 4 a 8 años · toca un juego</p>
+ <div class="cards">
+  <button class="card" onclick="location.href='papa-aprobada/index.html'" aria-label="Papa divertida"><img src="assets/papa-nina.webp" alt="Señora Papa aprobada"><span class="nombre">Papa divertida <span class="inf">∞</span></span></button>
+  <button class="card" onclick="show('huevos-inicio')" aria-label="Huevos sorpresa"><span class="fila5mini"><img src="assets/okapi.webp" alt=""><img src="assets/pollito.webp" alt=""><img src="assets/conejita.webp" alt=""><img src="assets/zorrito.webp" alt=""><img src="assets/tortuguita.webp" alt=""></span><span class="nombre">Huevos sorpresa <span class="inf">∞</span></span></button>
+ </div>
+</section>
+
+<section class="screen portada" id="papa-inicio">
+ <h1>Papa divertida <span class="inf">∞</span></h1>
+ <img class="arte" src="assets/papa-nina.webp" alt="Señora Papa aprobada" style="box-shadow:none">
+ <div class="acciones"><button class="btn ghost" onclick="show('home')">← Juegos</button>
+ <button class="btn grow" onclick="papaStart()">Jugar ▶</button></div>
+</section>
+
+<section class="screen" id="papa-juego">
+ <div class="top"><button class="back" onclick="show('home')">← Juegos</button><h2>Papa divertida <span class="inf">∞</span></h2><span style="width:86px"></span></div>
+ <div class="selector" role="tablist" aria-label="Niña o niño">
+  <button id="btnNina" class="on" onclick="papaSexo('nina')">Niña</button>
+  <button id="btnNino" onclick="papaSexo('nino')">Niño</button>
+ </div>
+ <p class="msg" id="papaMsg">Ojos 👇</p>
+ <div class="dots" id="papaDots"></div>
+ <div id="papaWrap">
+  <img id="papaImg" src="assets/papa-base.webp" alt="Papa para armar pieza por pieza">
+  <div id="papaArmado"></div>
+ </div>
+ <div class="bandeja" id="bandeja" aria-label="Bandeja de piezas"></div>
+ <div class="acciones2" id="papaAcciones">
+  <button class="btn ghost" onclick="papaStart()">Otra vez</button>
+  <button class="btn grow" onclick="profStart()">Profesiones ▶</button>
+ </div>
+</section>
+
+<section class="screen" id="papa-profesiones">
+ <div class="top"><button class="back" onclick="show('papa-juego')">← Papa</button><h2>¿Qué quieres ser?</h2><span style="width:76px"></span></div>
+ <div class="voz"><button id="vozMadre" class="on" onclick="setVoz('madre')">Voz de madre</button>
+ <button id="vozPadre" onclick="setVoz('padre')">Voz de padre</button></div>
+ <div class="langRow" role="group" aria-label="Idioma"><button id="langEs" class="on" onclick="setLang('es')">Español</button><button id="langEn" onclick="setLang('en')">English</button></div>
+ <p class="msg" id="profMsg">Toca una profesión y escucha</p>
+ <div class="dots" id="profDots"></div>
+ <div class="profs" id="profs"></div>
+ <div class="nav2"><button class="btn ghost" id="profFin" style="display:none" onclick="profTerminar()">Terminar ✓</button>
+ <button class="btn grow" onclick="show('papa-final')">Finalizar ▶</button></div>
+</section>
+
+<section class="screen" id="papa-final">
+ <div class="trofeo">∞</div><h1>¡Papa lista!</h1>
+ <p class="sub" id="papaFinalSub">Armaste a la Señora Papa pieza por pieza.</p>
+ <div class="finalArte"><img id="papaFinalImg" src="assets/papa-nina.webp" alt="Papa completa"></div>
+ <div class="nav2"><button class="btn ghost" onclick="papaStart()">Otra vez</button>
+ <button class="btn grow" onclick="show('home')">Juegos</button></div>
+</section>
+
+<section class="screen portada" id="midia-inicio">
+ <h1>Mi día <span class="inf">∞</span></h1>
+ <img class="arte" src="assets/midia/casa-nino-00.webp" alt="Mi día, lámina aprobada">
+ <div class="acciones"><button class="btn ghost" onclick="show('home')">← Juegos</button>
+ <button class="btn grow" onclick="midiaStart()">Jugar ▶</button></div>
+</section>
+
+<section class="screen" id="midia-lugares">
+ <div class="top"><button class="back" onclick="show('home')">← Juegos</button><h2>Mi día</h2><span style="width:86px"></span></div>
+ <div class="selector" role="tablist" aria-label="Niña o niño">
+  <button id="mdNina" onclick="midiaSexo('nina')">Niña</button>
+  <button id="mdNino" class="on" onclick="midiaSexo('nino')">Niño</button>
+ </div>
+ <p class="msg">¿Dónde empieza tu día?</p><div class="langRow"><button onclick="midiaEscuchar()">🔊 Escuchar</button><button id="mdLang" onclick="midiaLang()">English</button></div>
+ <div class="lugares" id="lugares"></div>
+</section>
+
+<section class="screen" id="midia-paso">
+ <div class="top"><button class="back" onclick="midiaStart()">← Lugares</button><h2 id="pasoTitulo">Casa</h2><button class="back" onclick="pasoEscuchar()" aria-label="Escuchar este paso">🔊 Escuchar</button></div>
+ <img class="pasoImg" id="pasoImg" src="assets/midia/casa-nino-00.webp" alt="Lámina del paso">
+ <div class="pasoPanel">
+  <div class="pasoFrase" id="pasoFrase"></div>
+  <div class="pasoCuenta" id="pasoCuenta"></div>
+  <div class="barra"><i id="pasoBarra"></i></div>
+ </div>
+ <div class="nav2"><button class="btn ghost" id="pasoAntes" onclick="pasoIr(-1)">← Antes</button>
+ <button class="btn grow" id="pasoSiguiente" onclick="pasoIr(1)">Lo hice ✓</button></div>
+</section>
+
+<section class="screen" id="midia-final">
+ <div class="trofeo">∞</div><h1>¡Día completado!</h1>
+ <p class="sub" id="midiaFinalSub">Casa, colegio y lugares públicos: lo hiciste paso a paso.</p>
+ <div class="finalArte"><img id="midiaFinalImg" src="assets/midia/casa-nino-19.webp" alt="Mi día" style="object-fit:contain"></div>
+ <div class="nav2"><button class="btn ghost" onclick="midiaStart()">Otro lugar</button>
+ <button class="btn grow" onclick="show('home')">Juegos</button></div>
+</section>
+
+<section class="screen portada" id="huevos-inicio">
+ <h1>Huevos sorpresa <span class="inf">∞</span></h1>
+ <div class="finalArte fila5" style="margin:auto 0"><img src="assets/okapi.webp" alt="Okapi"><img src="assets/pollito.webp" alt="Pollito"><img src="assets/conejita.webp" alt="Conejita"><img src="assets/zorrito.webp" alt="Zorrito"><img src="assets/tortuguita.webp" alt="Tortuguita"></div>
+ <div class="acciones"><button class="btn ghost" onclick="show('home')">← Juegos</button>
+ <button class="btn grow" onclick="huevosStart()">Jugar ▶</button></div>
+</section>
+
+<section class="screen" id="huevos-elegir" style="background:linear-gradient(180deg,#9fc8ee,#f7e3c8 72%,#fdeeda)">
+ <div class="top"><button class="back" onclick="show('home')">← Juegos</button><h2>Huevos sorpresa</h2><span style="width:86px"></span></div>
+ <p class="msg" id="elegirMsg">¿A quién quieres descubrir? 👇</p>
+ <div class="dots" id="elegirDots"></div>
+ <div class="elegirGrid" id="elegirGrid"></div>
+ <div class="coleccion"></div>
+</section>
+
+<section class="screen" id="huevos-juego" style="background:linear-gradient(180deg,#9fc8ee,#f7e3c8 72%,#fdeeda)">
+ <div class="top"><button class="back" onclick="show('home')">← Juegos</button><h2>Huevos sorpresa</h2><span style="width:86px"></span></div>
+ <div class="objetivo" id="objetivo"><img id="objImg" src="assets/okapi.webp" alt=""><b id="objNombre">Busca a Okapi</b></div>
+ <p class="msg" id="huevosMsg">Toca un huevo… tres veces</p>
+ <div class="dots" id="huevosDots"></div>
+ <div id="actor"><img id="actorImg" src="" alt=""></div>
+ <div class="huevosGrid" id="huevosGrid"></div>
+ <div class="revelado" id="revelado">
+  <div class="luz"></div>
+  <img id="revImg" src="" alt=""><div class="nombre" id="revNombre"></div>
+  <p class="sub2" id="revSub"></p>
+  <button class="btn" id="revBtn" onclick="huevosSeguir()">Seguir ▶</button>
+ </div>
+ <div class="coleccion"></div>
+</section>
+
+<section class="screen" id="huevos-final">
+ <div class="trofeo">∞</div><h1>¡Los encontraste!</h1>
+ <p class="sub">Okapi, Pollito, Conejita, Zorrito y Tortuguita te saludan.</p>
+ <div class="finalArte fila5" id="final5"></div>
+ <div class="nav2"><button class="btn ghost" onclick="huevosStart()">Otra vez</button>
+ <button class="btn grow" onclick="show('home')">Juegos</button></div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+let AC;function tono(f,t=0,d=.18){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.12,AC.currentTime+t+.03);
+ g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);
+ o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.05)}catch(e){}}
+const fanfarria=()=>{[523,659,784,1046].forEach((f,i)=>tono(f,i*.13,.3))};
+
+/* ---------- PAPA (restaurada del prototipo aprobado 2026-12-30) ----------
+   Armado guiado pieza por pieza, cada pieza en su sitio y solo la
+   siguiente activa. El pelo, al colocarlo, REVELA la papa aprobada
+   completa (papa-nina/papa-nino): cabello armonico integrado al
+   contorno, nunca una capa de pelo sobrepuesta tipo peluca.
+   La imagen elite de portada no permite separar el pelo sin peluca,
+   por eso manda esta version aprobada anterior. */
+const ORDEN={
+ nina:[['ojos','Ojos','👀'],['nariz','Nariz','👃'],['boca','Boca','👄'],['brazoIzq','Brazo izquierdo','💪'],['brazoDer','Brazo derecho','💪'],['piernaDer','Pierna derecha','🦵'],['piernaIzq','Pierna izquierda','🦵'],['orejas','Orejas','👂'],['pelo','Pelo','💇']],
+ nino:[['ojos','Ojos','👀'],['nariz','Nariz','👃'],['boca','Boca','👄'],['bigote','Bigote','🥸'],['brazoIzq','Brazo izquierdo','💪'],['brazoDer','Brazo derecho','💪'],['piernaDer','Pierna derecha','🦵'],['piernaIzq','Pierna izquierda','🦵'],['orejas','Orejas','👂'],['pelo','Pelo','💇']]
+};
+const PIEZA_SVG={
+ ojos:'<g><path d="M195 262 Q245 238 295 262" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/><path d="M345 262 Q395 238 445 262" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/><ellipse cx="245" cy="318" rx="52" ry="56" fill="#fff"/><ellipse cx="395" cy="318" rx="52" ry="56" fill="#fff"/><circle cx="245" cy="322" r="30" fill="#7a4a21"/><circle cx="395" cy="322" r="30" fill="#7a4a21"/><circle cx="245" cy="322" r="15" fill="#2b1a0c"/><circle cx="395" cy="322" r="15" fill="#2b1a0c"/><circle cx="256" cy="310" r="8" fill="#fff"/><circle cx="406" cy="310" r="8" fill="#fff"/></g>',
+ nariz:'<ellipse cx="320" cy="392" rx="34" ry="25" fill="#f2a49b"/><ellipse cx="308" cy="384" rx="12" ry="7" fill="#ffc9c2"/>',
+ boca:'<g><path d="M258 478 Q320 548 382 478 Q320 502 258 478Z" fill="#7c2d2d"/><path d="M272 486 Q320 504 368 486 L362 500 Q320 514 278 500Z" fill="#fff"/><ellipse cx="320" cy="516" rx="34" ry="15" fill="#f08a8a"/></g>',
+ bigote:'<g fill="#9c5a24"><path d="M320 438 C285 414 238 414 205 440 C232 462 285 464 320 448Z"/><path d="M320 438 C355 414 402 414 435 440 C408 462 355 464 320 448Z"/></g><g fill="none" stroke="#c47f3d" stroke-width="4" stroke-linecap="round"><path d="M312 440 C282 428 252 430 228 442"/><path d="M328 440 C358 428 388 430 412 442"/></g>',
+ brazoIzq:'<path d="M512 455 Q575 500 565 575 Q560 612 525 605 Q498 598 505 560 Q512 520 492 485Z" fill="#e8b06e" stroke="#d99a4e" stroke-width="4"/>',
+ brazoDer:'<path d="M128 455 Q65 500 75 575 Q80 612 115 605 Q142 598 135 560 Q128 520 148 485Z" fill="#e8b06e" stroke="#d99a4e" stroke-width="4"/>',
+ piernaDer:'<g><rect x="205" y="632" width="52" height="46" rx="18" fill="#e8b06e"/><path d="M150 700 Q150 668 205 668 L268 668 Q292 668 292 696 Q292 720 262 720 L178 720 Q150 720 150 700Z" fill="#4a90d9"/><rect x="150" y="706" width="142" height="14" rx="7" fill="#fff"/><text x="222" y="700" font-size="26" text-anchor="middle" fill="#fff">★</text></g>',
+ piernaIzq:'<g><rect x="383" y="632" width="52" height="46" rx="18" fill="#e8b06e"/><path d="M348 700 Q348 668 403 668 L466 668 Q490 668 490 696 Q490 720 460 720 L376 720 Q348 720 348 700Z" fill="#4a90d9"/><rect x="348" y="706" width="142" height="14" rx="7" fill="#fff"/><text x="420" y="700" font-size="26" text-anchor="middle" fill="#fff">★</text></g>',
+ orejas:'<g fill="#eebd82" stroke="#d99a4e" stroke-width="4"><ellipse cx="112" cy="360" rx="34" ry="52"/><ellipse cx="528" cy="360" rx="34" ry="52"/></g><g fill="#f2b8a0"><ellipse cx="116" cy="362" rx="17" ry="32"/><ellipse cx="524" cy="362" rx="17" ry="32"/></g>'
+};
+let papaSexoActual='nina',papaPuestas=new Set();
+const papaOrden=()=>ORDEN[papaSexoActual];
+const papaSiguiente=()=>papaOrden().find(([id])=>!papaPuestas.has(id));
+function papaDots(){$('#papaDots').innerHTML=papaOrden().map((_,i)=>i<papaPuestas.size?'<b>●</b>':'●').join('')}
+function papaPintar(){
+ const completo=papaPuestas.has('pelo');
+ $('#papaImg').src=completo?'assets/papa-'+papaSexoActual+'.webp':'assets/papa-base.webp';
+ $('#papaImg').alt=completo?(papaSexoActual==='nina'?'Señora Papa completa':'Señor Papa completo'):'Papa para armar pieza por pieza';
+ $('#papaArmado').innerHTML=completo?'':'<svg viewBox="0 0 640 745" preserveAspectRatio="xMidYMid meet">'+
+  papaOrden().filter(([id])=>papaPuestas.has(id)&&PIEZA_SVG[id]).map(([id])=>PIEZA_SVG[id]).join('')+'</svg>';
+ const sig=papaSiguiente();
+ $('#bandeja').innerHTML=papaOrden().map(([id,nombre,icono])=>{
+  const puesta=papaPuestas.has(id),esSig=sig&&sig[0]===id;
+  const img=['ojos','nariz','boca','orejas','pelo'].includes(id)
+   ?'<img src="assets/'+(papaSexoActual==='nina'?'pieza-senora-'+id:'pieza-nino-'+id)+'.webp" alt="">'
+   :'<div class="icono">'+icono+'</div>';
+  const corto={'Brazo izquierdo':'B. izq.','Brazo derecho':'B. der.','Pierna derecha':'P. der.','Pierna izquierda':'P. izq.'}[nombre]||nombre;
+  return '<button id="b-'+id+'" class="'+(puesta?'hecha ':'')+(esSig?'siguiente':'')+'" '+(esSig?'':'disabled')+
+   ' onclick="ponerPieza(\''+id+'\')">'+img+'<span>'+corto+'</span></button>'}).join('');
+ papaDots()}
+function papaGuardar(){try{localStorage.setItem('okapizo-ninos-papa',JSON.stringify({sexo:papaSexoActual,puestas:[...papaPuestas]}))}catch(e){}}
+function papaStart(){papaPuestas=new Set();show('papa-juego');
+ $('#bandeja').style.display='flex';$('#papaAcciones').classList.remove('on');
+ $('#btnNina').classList.toggle('on',papaSexoActual==='nina');
+ $('#btnNino').classList.toggle('on',papaSexoActual==='nino');
+ const n=papaSiguiente();$('#papaMsg').textContent=n?n[2]+' '+n[1]+' 👇':'⭐';
+ papaPintar()}
+function papaSexo(sexo){papaSexoActual=sexo;papaStart()}
+function ponerPieza(id){const sig=papaSiguiente();if(!sig||sig[0]!==id)return;
+ papaPuestas.add(id);papaGuardar();tono(520+papaPuestas.size*55);papaPintar();
+ const n=papaSiguiente();
+ if(!n){$('#papaMsg').textContent=papaSexoActual==='nina'?'⭐ ¡La Señora Papa está lista!':'⭐ ¡El Señor Papa está listo!';
+  fanfarria();$('#bandeja').style.display='none';$('#papaAcciones').classList.add('on');
+  $('#papaFinalImg').src='assets/papa-'+papaSexoActual+'.webp';
+  $('#papaFinalSub').textContent=papaSexoActual==='nina'?'Armaste a la Señora Papa pieza por pieza.':'Armaste al Señor Papa pieza por pieza.'}
+ else $('#papaMsg').textContent='¡Muy bien! '+n[2]+' '+n[1]+' 👇'}
+/* 8 profesiones, las mismas para niña y niño; clips inicio/final
+   existentes, el clip depende solo de la voz elegida. */
+const PROFS=[['doctor','Doctora','Doctor'],['policia','Policía','Policía'],['bombero','Bombera','Bombero'],['chef','Chef','Chef'],
+ ['maestro','Maestra','Maestro'],['artista','Artista','Artista'],['abogado','Abogada','Abogado'],['militar','Militar','Militar']];
+let voz='madre',langProf='es',profHechas=new Set(),profActiva=null,audio=null;
+function setLang(l){langProf=l;$('#langEs').classList.toggle('on',l==='es');$('#langEn').classList.toggle('on',l==='en');profStart()}
+function setVoz(v){voz=v;$('#vozMadre').classList.toggle('on',v==='madre');$('#vozPadre').classList.toggle('on',v==='padre')}
+function profDots(){$('#profDots').innerHTML=PROFS.map((_,i)=>i<profHechas.size?'<b>●</b>':'●').join('')}
+function profStart(){profHechas=new Set();profActiva=null;show('papa-profesiones');profDots();
+ $('#profMsg').textContent='Toca una profesión y escucha';$('#profFin').style.display='none';
+ const gi=papaSexoActual==='nina'?1:2;
+ $('#profs').innerHTML=PROFS.map(p=>'<button id="prof-'+p[0]+'" onclick="profTocar(\''+p[0]+'\',\''+p[gi]+'\')">'+p[gi]+'</button>').join('')}
+function playAudio(src){if(audio)audio.pause();audio=new Audio(src);audio.play().catch(()=>{})}
+function profTocar(id,nombre){profActiva=id;
+ document.querySelectorAll('.profs button').forEach(b=>b.classList.toggle('activa',b.id==='prof-'+id));
+ $('#profMsg').textContent=nombre;$('#profFin').style.display='block';
+ playAudio('papa-presentada-prototipo-2026-12-31/audio/'+langProf+'-'+voz+'-papa-prof-'+id+'-inicio.mp3')}
+function profTerminar(){if(!profActiva)return;const id=profActiva;
+ playAudio('papa-presentada-prototipo-2026-12-31/audio/'+langProf+'-'+voz+'-papa-prof-'+id+'-final.mp3');
+ profHechas.add(id);$('#prof-'+id).classList.add('hecha');profDots();
+ $('#profMsg').textContent=profHechas.size===PROFS.length?'¡Conociste las 8 profesiones!':'¡Muy bien! Elige otra';
+ if(profHechas.size===PROFS.length)fanfarria()}
+
+/* ---------- MI DIA (4 a 8 años): laminas aprobadas anteriores ----------
+   Fuente: mi-dia-piloto/assets/pasos (casa 20, colegio 10, publicos 10,
+   niña y niño) con los titulos de paso de mi-dia-piloto/index.html.
+   Solo se agrego funcionalidad: lamina COMPLETA sin recorte
+   (object-fit:contain), una frase corta, Antes / Lo hice, progreso. */
+const LUGARES={
+ casa:{nombre:'Casa',cat:'casa',sub:'Mañana · mesa · baño · noche',pasos:['Despertar','Pijama fuera','Ducha','Dientes','Vestirse','Manos limpias','Sentarse','Esperar','Cubiertos','Recoger plato','Ir al baño','Limpiarse','Bajar la tapa','Lavarse manos','Secarse','Cenar','Dientes','Pijama','Abrigarse','Dormir']},
+ colegio:{nombre:'Colegio',cat:'colegio',sub:'Llegar · aprender · jugar',pasos:['Llegar y saludar','Despedirse de mamá','Colgar mochila','Sentarse en clase','Escuchar','Levantar la mano','Esperar tu turno','Recreo','Comedor','Recoger y despedirse']},
+ publicos:{nombre:'Lugares públicos',cat:'publicos',sub:'De la mano · con calma',pasos:['Caminar de la mano','No soltar la mano','No correr en la calle','Mirar antes de cruzar','En la plaza','Supermercado','Esperar tu turno','Pedir por favor','Voz tranquila','Dar las gracias']}};
+let lugarActual='casa',pasoI=0,lugaresHechos=new Set(),midiaSexoActual='nino';
+const pasoSrc=(id,i)=>'assets/midia/'+LUGARES[id].cat+'-'+midiaSexoActual+'-'+String(i).padStart(2,'0')+'.webp';
+function midiaSexo(sexo){midiaSexoActual=sexo;
+ $('#mdNina').classList.toggle('on',sexo==='nina');$('#mdNino').classList.toggle('on',sexo==='nino');midiaStart()}
+function midiaStart(){show('midia-lugares');
+ $('#mdNina').classList.toggle('on',midiaSexoActual==='nina');
+ $('#mdNino').classList.toggle('on',midiaSexoActual==='nino');
+ $('#lugares').innerHTML=Object.entries(LUGARES).map(([id,l])=>
+  '<button class="lugar '+(lugaresHechos.has(id)?'hecho':'')+'" onclick="pasoStart(\''+id+'\')">'+
+  '<img src="'+pasoSrc(id,0)+'" alt=""><span class="nombre">'+l.nombre+'<small>'+l.sub+' · '+l.pasos.length+' pasos</small></span><i class="check">✓</i></button>').join('')}
+let midiaLangActual='es';
+function midiaLang(){midiaLangActual=midiaLangActual==='es'?'en':'es';$('#mdLang').textContent=midiaLangActual==='es'?'English':'Español'}
+function midiaEscuchar(){const v=(localStorage.getItem('okapizo-voz')==='hombre')?'padre':'madre';
+ playAudio('audio/'+midiaLangActual+'-'+v+'-explica-ninos-midia.mp3')}
+/* Escuchar por paso: clips voces nº1 ES mujer/hombre del piloto Mi día
+   (casa capítulos 0-3, colegio 4, públicos 5; mismo orden que LUGARES).
+   En EN no hay clip de paso: suena la explicación EN existente, pendiente honesto. */
+function pasoEscuchar(){const hombre=localStorage.getItem('okapizo-voz')==='hombre';
+ if(midiaLangActual==='en'){playAudio('audio/en-'+(hombre?'padre':'madre')+'-explica-ninos-midia.mp3');return}
+ const ci=lugarActual==='casa'?Math.floor(pasoI/5):(lugarActual==='colegio'?4:5);
+ const si=lugarActual==='casa'?pasoI%5:pasoI;
+ playAudio('audio/'+(hombre?'hombre':'mujer')+'-paso-'+ci+'-'+si+'.mp3')}
+function pasoStart(id){lugarActual=id;pasoI=0;show('midia-paso');pasoPintar()}
+function pasoPintar(){const l=LUGARES[lugarActual],img=$('#pasoImg');
+ $('#pasoTitulo').textContent=l.nombre;
+ /* sin velo ni opacidad: la lamina se cambia ya precargada, nitida */
+ const src=pasoSrc(lugarActual,pasoI);
+ img.dataset.src=src;const pre=new Image();pre.onload=()=>{if(img.dataset.src===src)img.src=src};pre.src=src;
+ if(pre.complete)img.src=src;
+ if(pasoI+1<l.pasos.length){const nx=new Image();nx.src=pasoSrc(lugarActual,pasoI+1)}
+ $('#pasoFrase').textContent=l.pasos[pasoI];
+ $('#pasoCuenta').textContent='Paso '+(pasoI+1)+' de '+l.pasos.length;
+ $('#pasoBarra').style.width=((pasoI+1)/l.pasos.length*100)+'%';
+ $('#pasoAntes').style.visibility=pasoI===0?'hidden':'visible';
+ $('#pasoSiguiente').textContent=pasoI===l.pasos.length-1?'Terminar ✓':'Lo hice ✓'}
+function pasoIr(d){const l=LUGARES[lugarActual];
+ if(d>0&&pasoI===l.pasos.length-1){lugaresHechos.add(lugarActual);fanfarria();
+  $('#midiaFinalImg').src=pasoSrc(lugarActual,l.pasos.length-1);
+  $('#midiaFinalSub').textContent=lugaresHechos.size===3?
+   'Casa, colegio y lugares públicos: lo hiciste paso a paso.':
+   'Completaste '+l.nombre+'. Te faltan '+(3-lugaresHechos.size)+' lugar(es) para el día completo.';
+  show('midia-final');return}
+ pasoI=Math.max(0,Math.min(l.pasos.length-1,pasoI+d));tono(d>0?660:440);pasoPintar()}
+
+/* ---------- HUEVOS SORPRESA (veredicto Darwin 2026-12-31 01:25) ----------
+   1) El niño ESCOGE el personaje que quiere descubrir (5 aprobados).
+   2) El personaje se esconde en un huevo, delante de él.
+   3) Los huevos se BATEN: cambian de sitio de verdad, con animacion
+      visible (FLIP), para seguirlos con la vista.
+   4) El niño adivina: 3 toques de anticipacion (tiembla, grieta,
+      brilla con luz dorada) y el amigo salta con su nombre.
+   Sin fallo ni castigo: si abre otro huevo sale ese amigo y sigue
+   buscando el suyo; si esta vacio, pista amable y a seguir.
+   Progresion aprobada: 1 escondido entre 3 -> 2 entre 5 -> 3 entre 7.
+   Coleccion de 5 amigos: siluetas que se llenan a color. */
+const AMIGOS=[['okapi','Okapi'],['pollito','Pollito'],['conejita','Conejita'],
+ ['zorrito','Zorrito'],['tortuguita','Tortuguita']];
+const CASCARONES=['azul','amarillo','rojo','verde','blanco'];
+const ETAPAS=[{huevos:3,amigos:1},{huevos:5,amigos:2},{huevos:7,amigos:3}];
+let etapa=0,coleccion=new Set(),elegido=null,huevosState=[],fase='elegir',vacios=0,ultimoFueElegido=false;
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+const grietaSVG=`<svg class="grieta" viewBox="0 0 100 120" fill="none" stroke="#5b4326" stroke-width="3" stroke-linejoin="round"><path d="M8 62 L26 50 L40 64 L54 48 L68 62 L82 50 L94 60"/></svg>`;
+function huevosDotsPintar(){const h=ETAPAS.map((_,i)=>i<=etapa?'<b>●</b>':'●').join('');
+ $('#huevosDots').innerHTML=h;$('#elegirDots').innerHTML=h}
+function coleccionPintar(){document.querySelectorAll('.coleccion').forEach(c=>c.innerHTML=AMIGOS.map(([id,n])=>
+ `<figure class="${coleccion.has(id)?'tengo':''}"><img src="assets/${coleccion.has(id)?id:'silueta-'+id}.webp" alt=""><figcaption>${coleccion.has(id)?n:'?'}</figcaption></figure>`).join(''))}
+function huevosStart(){etapa=0;coleccion=new Set();elegido=null;elegirPintar();show('huevos-elegir')}
+function elegirPintar(){fase='elegir';huevosDotsPintar();coleccionPintar();
+ $('#elegirMsg').textContent=coleccion.size===0?'¿A quién quieres descubrir? 👇':'¿A quién buscas ahora? 👇';
+ $('#elegirGrid').innerHTML=AMIGOS.map(([id,n])=>
+  `<button class="amigoCard ${coleccion.has(id)?'tengo':'falta'}" onclick="elegirAmigo('${id}')" aria-label="Descubrir a ${n}">
+   <img src="assets/${id}.webp" alt="${n}"><span>${n}${coleccion.has(id)?' ✓':''}</span></button>`).join('')}
+async function elegirAmigo(id){elegido=AMIGOS.find(a=>a[0]===id);vacios=0;
+ const e=ETAPAS[etapa];
+ const otros=AMIGOS.filter(a=>a[0]!==id)
+  .sort((a,b)=>(coleccion.has(a[0])?1:0)-(coleccion.has(b[0])?1:0)||Math.random()-.5)
+  .slice(0,e.amigos-1);
+ const pool=[elegido,...otros];
+ const pos=[...Array(e.huevos).keys()].sort(()=>Math.random()-.5).slice(0,pool.length);
+ const colores=[...CASCARONES,...CASCARONES].sort(()=>Math.random()-.5);
+ huevosState=Array.from({length:e.huevos},(_,i)=>({amigo:null,color:colores[i],abierto:false,t:0}));
+ pos.forEach((p,i)=>huevosState[p].amigo=pool[i]);
+ show('huevos-juego');huevosDotsPintar();coleccionPintar();
+ $('#objImg').src='assets/'+id+'.webp';$('#objNombre').textContent='Busca a '+elegido[1];
+ $('#revelado').classList.remove('on');$('#huevosGrid').style.display='flex';
+ $('#huevosGrid').innerHTML=huevosState.map((h,i)=>
+  `<button class="huevo" id="huevo-${i}" onclick="huevoTocar(${i})" aria-label="Huevo ${i+1}"><img class="cascaron" src="assets/huevo-${h.color}.webp" alt="">${grietaSVG}</button>`).join('');
+ /* el personaje se esconde delante del niño */
+ fase='esconder';$('#actorImg').src='assets/'+id+'.webp';
+ const actor=$('#actor');actor.classList.remove('entra');actor.classList.add('on');
+ $('#huevosMsg').textContent='¡'+elegido[1]+' se va a esconder! 👀';tono(660,0,.25);
+ await espera(1100);actor.classList.add('entra');tono(880,.15,.3);
+ await espera(1050);actor.classList.remove('on','entra');
+ await batir();
+ fase='buscar';$('#huevosMsg').textContent='¿Dónde quedó '+elegido[1]+'? Toca un huevo 👇'}
+async function batir(){fase='batir';
+ $('#huevosMsg').textContent='¡Se baten los huevos! Mira bien 👀';
+ const grid=$('#huevosGrid'),veces=4+etapa*2;
+ const ordenInicial=[...grid.children].map(el=>el.id).join(',');
+ grid.querySelectorAll('.huevo').forEach(el=>el.classList.add('batiendo'));
+ for(let k=0;k<veces||([...grid.children].map(el=>el.id).join(',')===ordenInicial&&k<veces+4);k++){
+  const els=[...grid.children];
+  let a=els[Math.floor(Math.random()*els.length)],b=els[Math.floor(Math.random()*els.length)];
+  if(a===b)b=els[(els.indexOf(a)+1)%els.length];
+  await intercambiar(a,b);tono(420+k*60,0,.16)}
+ grid.querySelectorAll('.huevo').forEach(el=>el.classList.remove('batiendo'))}
+/* intercambio visible de sitio (FLIP): cada huevo viaja a su nuevo
+   lugar; su contenido viaja con el, el seguimiento es real */
+function intercambiar(a,b){return new Promise(res=>{
+ const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+ const na=a.nextSibling;
+ if(na===b)b.after(a);else{a.after(b);if(na)na.before(b);else a.parentNode.appendChild(b)}
+ [[a,ra],[b,rb]].forEach(([el,r0])=>{const r1=el.getBoundingClientRect();
+  el.style.transition='none';el.style.transform=`translate(${r0.left-r1.left}px,${r0.top-r1.top}px)`});
+ /* respaldo: si rAF no dispara (pestana sin frames) el batido no se pega */
+ let arrancado=false;const arrancar=()=>{if(arrancado)return;arrancado=true;[a,b].forEach(el=>{
+  el.style.transition='transform '+(etapa===0?'.78s':etapa===1?'.6s':'.48s')+' cubic-bezier(.45,0,.3,1)';el.style.transform=''});
+  setTimeout(()=>{[a,b].forEach(el=>{el.style.transition='';el.style.transform=''});res()},etapa===0?800:etapa===1?620:500)};requestAnimationFrame(arrancar);setTimeout(arrancar,80)})}
+function huevoTocar(i){if(fase!=='buscar')return;const h=huevosState[i],el=$('#huevo-'+i);
+ if(!el||h.abierto)return;
+ h.t++;if(h.t===1){const v=(localStorage.getItem('okapizo-voz')==='hombre')?'hombre':'mujer';
+  playAudio('audio/'+v+'-huevo-'+h.color+'.mp3')}
+ el.classList.remove('temblor');void el.offsetWidth;el.classList.add('temblor');
+ tono(380+h.t*150,0,.22);
+ if(h.t<3){el.classList.add('t'+h.t);
+  $('#huevosMsg').textContent=h.t===1?'¡Se mueve! Otra vez…':'¡Ya casi! Una más… ✨';return}
+ h.abierto=true;el.classList.add('abierto');
+ if(!h.amigo){vacios++;tono(330,0,.25);
+  $('#huevosMsg').textContent='Aquí no está… ¡sigue buscando a '+elegido[1]+'! 💛';
+  if(vacios>=2){const j=huevosState.findIndex(x=>x.amigo&&x.amigo[0]===elegido[0]&&!x.abierto);
+   if(j>=0){const p=$('#huevo-'+j);p.classList.add('pista');
+    setTimeout(()=>p.classList.remove('pista'),1700)}}
+  return}
+ const esElegido=h.amigo[0]===elegido[0];ultimoFueElegido=esElegido;
+ coleccion.add(h.amigo[0]);coleccionPintar();fanfarria();
+ el.insertAdjacentHTML('beforeend','<img class="mini" src="assets/'+h.amigo[0]+'.webp" alt="">');
+ fase='revelado';$('#huevosGrid').style.display='none';
+ $('#revImg').src='assets/'+h.amigo[0]+'.webp';
+ $('#revNombre').textContent=esElegido?'¡Encontraste a '+h.amigo[1]+'! 🎉':'¡Es '+h.amigo[1]+'! 🎉';
+ $('#revSub').textContent=esElegido?'¡Hola! Soy '+h.amigo[1]+'. ¡Me descubriste!'
+  :'¡Hola! Soy '+h.amigo[1]+'. Sigue buscando a '+elegido[1]+'.';
+ {const v=(localStorage.getItem('okapizo-voz')==='hombre')?'hombre':'mujer';
+  const en=localStorage.getItem('ok-lang')==='en';
+  playAudio('audio/'+(en?'en-':'')+v+'-hola-'+h.amigo[0]+'.mp3')}
+ $('#revBtn').textContent=esElegido?'Seguir ▶':'Buscar a '+elegido[1]+' ▶';
+ $('#huevosMsg').textContent='¡Sorpresa! ✨';$('#revelado').classList.add('on')}
+function huevosSeguir(){$('#revelado').classList.remove('on');
+ if(!ultimoFueElegido){$('#huevosGrid').style.display='flex';fase='buscar';
+  $('#huevosMsg').textContent='¿Dónde quedó '+elegido[1]+'? Toca un huevo 👇';return}
+ if(coleccion.size>=AMIGOS.length){
+  $('#final5').innerHTML=AMIGOS.map(([id,n])=>`<img src="assets/${id}.webp" alt="${n}">`).join('');
+  show('huevos-final');fanfarria();return}
+ etapa=Math.min(etapa+1,ETAPAS.length-1);elegirPintar();show('huevos-elegir')}
+
+/* arranque + rutas para captura/verificación */
+const ruta=location.hash.replace('#','');
+if(ruta==='papa-juego'){papaStart();['ojos','nariz','boca'].forEach(ponerPieza)}
+else if(ruta==='papa-completa'){papaStart();papaOrden().forEach(([id])=>ponerPieza(id))}
+else if(ruta==='papa-nino'){papaSexoActual='nino';papaStart();papaOrden().forEach(([id])=>ponerPieza(id))}
+else if(ruta==='midia-juego'){pasoStart('casa');pasoI=3;pasoPintar()}
+else if(ruta==='midia-cubiertos'){pasoStart('casa');pasoI=8;pasoPintar()}
+else if(ruta==='midia-colegio'){pasoStart('colegio');pasoI=7;pasoPintar()}
+else if(ruta==='midia-publicos'){pasoStart('publicos');pasoI=3;pasoPintar()}
+else if(ruta==='huevos-elegir'){huevosStart()}
+else if(ruta==='huevos-juego'){huevosStart();elegirAmigo('zorrito')}
+else if(ruta==='midia-lugares')midiaStart();
+else if(ruta==='papa-profesiones'){papaStart();profStart()}
+else if(ruta==='huevos-final'){huevosStart();$('#final5').innerHTML=AMIGOS.map(([id,n])=>`<img src="assets/${id}.webp" alt="${n}">`).join('');show('huevos-final')}
+else if(['papa-inicio','midia-inicio','huevos-inicio','papa-final','midia-final'].includes(ruta))show(ruta)
+else show('home');
+</script><!-- correccion-exigencia-2314 Huevos+Mi dia: encaje sin scroll/corte,
+     sin lamina traslucida, bocina pequena (contrato Ninos: sin barra inferior
+     en Huevos), Mi dia con Leer-Escuchar-Silenciar linea OKAPIZO.
+     EN Mi dia por paso: no existe clip EN de paso en disco (solo explicacion
+     EN existente); queda pendiente honesto, sin robot. Audios intactos. -->
+<style>
+#huevos-juego,#huevos-elegir,#midia-paso,#midia-lugares{height:100dvh;overflow:hidden;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#actor{height:17dvh}
+#actor img{transition:transform .9s cubic-bezier(.5,0,.8,.4);object-fit:contain;background:#eef6fc}
+#actor.entra img{transform:translateY(16dvh) scale(.14);opacity:1}
+.huevosGrid{flex:1;min-height:0;gap:10px;padding:4px 0}
+.huevo{width:min(26vw,94px);height:min(36vw,130px)}
+.coleccion{padding-top:4px;flex:none}
+.coleccion img{height:58px;object-fit:contain;background:#eef6fc}
+.coleccion figure:not(.tengo) img{object-fit:contain}
+.objetivo{margin-top:4px;padding:3px 16px 3px 4px}
+.objetivo img{width:40px;height:40px}
+.msg{min-height:24px;font-size:18px;margin:4px 0 0}
+.amigoCard img{height:15dvh;object-fit:contain;background:#eef6fc}
+.elegirGrid{flex:1;min-height:0;align-content:center}
+.ok-bocina{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #d9a92c;background:#fff;
+ display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(18,58,109,.18);padding:0}
+.ok-bocina svg{width:22px;height:22px;fill:none;stroke:#14315e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ok-bocina:active{transform:scale(.94)}
+.pasoImg{height:44dvh;margin-top:6px}
+.pasoPanel{padding:10px 16px 8px;margin-top:8px}
+.pasoFrase{font-size:25px}
+.nav2{padding-top:8px}
+.ok-linea{display:flex;gap:0;width:100%;max-width:460px;background:#fff;border:2.5px solid #d9a92c;
+ border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(20,49,94,.18);margin-top:8px}
+.ok-linea button{flex:1;background:transparent;border:0;color:#14315e;
+ font-family:"Plus Jakarta Sans","Inter",sans-serif;font-size:17px;font-weight:900;min-height:48px;
+ border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ok-linea button+button{border-left:1px solid #e7d9ae;border-radius:0}
+.ok-linea button.on{background:#fff3d6}
+.ok-linea svg{width:21px;height:21px;fill:none;stroke:#14315e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lugar img{height:15dvh}
+.lugares{gap:9px;flex:1;min-height:0;justify-content:center}
+@media(max-height:700px){
+ #actor{height:12dvh}
+ .huevo{width:min(24vw,80px);height:min(32vw,108px)}
+ .huevosGrid{gap:7px}
+ .coleccion img{height:46px}
+ .amigoCard img{height:11.5dvh}
+ .pasoImg{height:36dvh}
+ .pasoFrase{font-size:21px}
+ .lugar img{height:12.5dvh}
+ .lugar .nombre{font-size:19px}
+ .top h2{font-size:20px}
+ .back{padding:9px 13px;font-size:14.5px}
+}
+</style>
+<script>
+(function(){
+var ICO_BOCINA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function vozHM(){return localStorage.getItem('okapizo-voz')==='hombre'?'hombre':'mujer'}
+/* Huevos: bocina pequena integrada arriba a la derecha (sin barra en Ninos).
+   Suena el saludo existente del amigo buscado, ES/EN mujer/hombre. */
+['huevos-elegir','huevos-juego'].forEach(function(id){
+ var scr=document.getElementById(id);if(!scr)return;
+ var top=scr.querySelector('.top');if(!top||top.querySelector('.ok-bocina'))return;
+ var b=document.createElement('button');b.className='ok-bocina';
+ b.setAttribute('aria-label','Escuchar quién buscamos');b.innerHTML=ICO_BOCINA;
+ b.onclick=function(){
+  var img=document.getElementById('objImg'),m=img&&(img.getAttribute('src')||'').match(/([a-z]+)\.webp/);
+  var amigo=m?m[1]:'okapi';
+  var en=localStorage.getItem('ok-lang')==='en';
+  try{playAudio('audio/'+(en?'en-':'')+vozHM()+'-hola-'+amigo+'.mp3')}catch(e){}
+ };
+ var spacer=top.querySelector('span');if(spacer)spacer.replaceWith(b);else top.appendChild(b);
+});
+/* Mi dia: bocina pequena en Lugares y en el paso (fuera el emoji grande) */
+document.querySelectorAll('#midia-lugares .langRow button, #midia-paso .top button.back[onclick*="pasoEscuchar"]').forEach(function(b){
+ if(b.textContent.indexOf('Escuchar')>-1){b.className='ok-bocina';b.innerHTML=ICO_BOCINA;
+  b.setAttribute('aria-label','Escuchar')}}
+);
+/* Mi dia paso: fila Leer-Escuchar-Silenciar linea OKAPIZO abajo */
+var paso=document.getElementById('midia-paso');
+if(paso&&!document.getElementById('midiaLectura')){
+ var row=document.createElement('div');row.className='ok-linea';row.id='midiaLectura';
+ row.setAttribute('role','group');row.setAttribute('aria-label','Leer, escuchar o silenciar');
+ row.innerHTML='<button id="mdLeer" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Leer</button>'
+ +'<button id="mdEscuchar">'+ICO_BOCINA+'Escuchar</button>'
+ +'<button id="mdSil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><span>Silenciar</span></button>';
+ var nav=paso.querySelector('.nav2');paso.insertBefore(row,nav);
+ var sil=false;
+ document.getElementById('mdLeer').onclick=function(){
+  var f=document.getElementById('pasoFrase'),c=document.getElementById('pasoCuenta');
+  var ver=f.style.visibility!=='hidden';
+  f.style.visibility=ver?'hidden':'visible';c.style.visibility=ver?'hidden':'visible';
+  this.classList.toggle('on',!ver)};
+ document.getElementById('mdEscuchar').onclick=function(){
+  if(sil){sil=false;pintaSil()} try{pasoEscuchar()}catch(e){}};
+ function pintaSil(){var b=document.getElementById('mdSil');
+  b.classList.toggle('on',sil);b.querySelector('span').textContent=sil?'Silencio':'Silenciar'}
+ document.getElementById('mdSil').onclick=function(){sil=!sil;
+  if(sil){try{if(typeof audio!=='undefined'&&audio)audio.pause()}catch(e){}}
+  pintaSil()};
+ var origPaso=window.pasoEscuchar,origMidia=window.midiaEscuchar;
+ if(origPaso)window.pasoEscuchar=function(){if(!sil)origPaso()};
+ if(origMidia)window.midiaEscuchar=function(){if(!sil)origMidia()};
+}
+})();
+</script>
+
+<!-- correccion2-exigencia-2314 Huevos+Mi dia: siluetas de coleccion enteras
+     (archivos silueta-*.webp regenerados desde los personajes aprobados, la
+     mascara anterior venia recortada en el propio archivo), objetivo con el
+     cuerpo entero sin recorte circular, Leer de Mi dia muestra la linea de
+     lectura sin borrar el titulo del paso (nunca caja blanca vacia). -->
+<style>
+.coleccion figure{background:#eef6fc;border:1.5px solid #d7e8f4;border-radius:14px;padding:3px 2px 2px}
+.coleccion img,.coleccion figure:not(.tengo) img,.coleccion figure.tengo img{
+ object-fit:contain!important;background:transparent;border:0;box-shadow:none;
+ width:100%;height:54px;padding:2px;box-sizing:border-box}
+.coleccion figure::before{inset:0 0 16px}
+.objetivo{padding:4px 18px 4px 6px}
+.objetivo img{width:38px;height:54px;object-fit:contain;object-position:center;
+ border-radius:12px;background:#fff7e6;padding:2px;box-sizing:border-box}
+#pasoLeerTxt{display:none;margin-top:6px;font-size:16px;font-weight:700;
+ color:#2f5a8a;line-height:1.35}
+#pasoLeerTxt.on{display:block}
+@media(max-height:700px){
+ .coleccion img,.coleccion figure:not(.tengo) img,.coleccion figure.tengo img{height:46px}
+ .objetivo img{width:34px;height:48px}
+ #pasoLeerTxt{font-size:14.5px}
+}
+</style>
+<script>
+(function(){
+/* Mi dia Leer: el titulo del paso y su cuenta quedan SIEMPRE visibles;
+   Leer solo muestra/oculta la linea de lectura debajo. */
+var leerBtn=document.getElementById('mdLeer');
+var panel=document.querySelector('#midia-paso .pasoPanel');
+if(leerBtn&&panel&&!document.getElementById('pasoLeerTxt')){
+ var txt=document.createElement('div');txt.id='pasoLeerTxt';
+ panel.appendChild(txt);
+ leerBtn.classList.remove('on');
+ function pintarLeer(){
+  var f=document.getElementById('pasoFrase'),c=document.getElementById('pasoCuenta');
+  var t=document.getElementById('pasoTitulo');
+  if(f){f.style.visibility='visible'}
+  if(c){c.style.visibility='visible'}
+  txt.textContent=(t?t.textContent+': ':'')+(f?f.textContent:'')+
+   '. '+(c?c.textContent:'')+'. Toca «Lo hice» cuando termines, con calma.';
+ }
+ leerBtn.onclick=function(){
+  var ver=txt.classList.toggle('on');
+  this.classList.toggle('on',ver);
+  if(ver)pintarLeer();
+ };
+ if(typeof pasoPintar==='function'){
+  var origPintar=pasoPintar;
+  pasoPintar=function(){origPintar();pintarLeer()};
+ }
+ pintarLeer();
+}
+})();
+</script>
+
+<style>
+/* correccion2 ajuste visual: silueta entera y legible, objetivo entero mayor */
+.coleccion img,.coleccion figure:not(.tengo) img,.coleccion figure.tengo img{height:76px}
+.objetivo img{width:46px;height:64px}
+@media(max-height:700px){
+ .coleccion img,.coleccion figure:not(.tengo) img,.coleccion figure.tengo img{height:62px}
+ .objetivo img{width:42px;height:58px}
+}
+</style>
+<!-- Correccion Darwin 2027-01-01 00:46: Leer-Escuchar-Silenciar misma linea aprobada, abajo, mismos colores/tamano/sitio -->
+<style>
+.ok-linea,.lectura,#mainBtns,.renglon,#renglon{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:min(460px,calc(100vw - 20px))!important;margin-left:auto!important;margin-right:auto!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:999px!important;padding:3px!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important;box-sizing:border-box!important}
+.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{flex:1 1 0!important;min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important;padding:8px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;letter-spacing:0!important}
+.ok-linea button+button,.lectura button+button,#mainBtns .btn+.btn,.renglon .btn+.btn,#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns .btn.on,.renglon .btn.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns .btn:active,.renglon .btn:active,#renglon button:active{background:#fff3d6!important;color:#14315e!important}
+.ok-linea svg,.lectura svg,#mainBtns .ico,.renglon svg,#renglon svg,.ok-linea .ico{width:22px!important;height:22px!important;flex:none!important;fill:none!important;stroke:#14315e!important;color:#14315e!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.c-strip{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.c-strip button{color:#14315e!important;background:transparent!important}
+.c-strip button+button{border-left:1px solid #e7d9ae!important}
+.c-strip button:nth-child(n+4){font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.c-strip small{color:#5a6b8c!important}.c-strip strong{color:#14315e!important}.c-strip strong.gold{color:#b98a2e!important}
+</style>
+<!-- Correccion Darwin 2027-01-01 00:46 figura alargada pantalla completa Mi dia -->
+<style>
+#midia-paso .pasoImg{flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:460px!important;height:auto!important;object-fit:cover!important;object-position:center 40%!important;background:#d6e9f4!important;border-radius:26px!important;margin-top:6px!important}
+#midia-paso .pasoPanel{flex:none!important}
+#midia-paso #midiaLectura{flex:none!important}
+#midia-paso .nav2{flex:none!important;margin-top:8px!important}
+@media(max-height:700px){#midia-paso{padding-top:6px!important;padding-bottom:6px!important}#midia-paso .top{min-height:40px!important}#midia-paso .pasoImg{object-position:center 78%!important;margin-top:4px!important}#midia-paso .pasoPanel{padding:5px 14px 5px!important;margin-top:6px!important}#midia-paso .pasoFrase{font-size:20px!important;line-height:1.1!important}#midia-paso .pasoCuenta{font-size:13px!important}#midia-paso #midiaLectura{margin-top:6px!important}#midia-paso #midiaLectura button{min-height:44px!important}#midia-paso .nav2{margin-top:6px!important;padding-top:0!important}#midia-paso .nav2 .btn{min-height:44px!important;padding:8px 10px!important}}
+</style>
+<!-- nitidez cartillas 0047: mas detalle y vida sin ruido -->
+<style>#midia-paso .pasoImg{filter:saturate(1.12) contrast(1.06) brightness(1.01)!important;image-rendering:auto!important}</style>
+<style>/* ajuste0046b */
+@media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
+.c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+</body></html>

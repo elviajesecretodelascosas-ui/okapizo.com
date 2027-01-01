@@ -1,0 +1,1570 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>La papa divertida — OKAPIZO</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#7db8e8;display:flex;justify-content:center}
+#stage{position:relative;width:min(430px,100vw);height:min(900px,100dvh);overflow:hidden;background:url(assets/fondo.webp) center/cover}
+#fondoProf{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .9s ease;pointer-events:none;background-size:cover;background-position:center;filter:saturate(.88) brightness(1.04)}
+#fondoProf.on{opacity:1}
+#stage::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.42),rgba(210,235,255,.24) 45%,rgba(255,255,255,.36));z-index:0;pointer-events:none}
+h1{position:absolute;top:12px;z-index:24;left:8px;right:8px;margin:0;text-align:center;color:#fff;font-size:clamp(26px,7.5vw,32px);white-space:nowrap;overflow:hidden;font-weight:900;text-shadow:0 3px 0 #1d5fa8,0 6px 18px #0006;letter-spacing:.2px}
+h1 span{text-shadow:none;background:linear-gradient(90deg,#ffd60a,#ff9f1c,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff)}
+#msg{position:absolute;top:54px;left:16px;right:16px;width:auto;line-height:1.25;z-index:30;background:#ffffffdd;color:#14508f;font-weight:800;padding:9px 18px;border-radius:24px;font-size:clamp(15px,4.2vw,17px);text-align:center;box-shadow:0 4px 14px #0003;overflow-wrap:break-word;text-wrap:balance}
+#toprow{position:absolute;top:106px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:22}
+#menuBtn{min-height:50px;min-width:0;flex:1 1 auto;border:3px solid #fff;background:#ffffffdd;color:#14508f;font-weight:900;border-radius:999px;padding:12px 10px;font-size:clamp(16px,4.6vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 4px 12px #0003;font-family:inherit}
+#profCard{display:none;position:absolute;top:184px;white-space:normal;text-align:center;line-height:1.2;left:50%;transform:translateX(-50%);z-index:18;background:#14508fdd;color:#fff;border:2px solid #ffffffcc;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px #0003}
+#timer{position:absolute;top:158px;right:16px;font-size:17px;color:#fff;text-shadow:0 2px 6px #0008;font-weight:900;z-index:9}
+#panel{position:absolute;inset:0;background:#0d3f7388;display:none;align-items:flex-end;justify-content:center;z-index:60}
+#panel.open{display:flex}
+#panel .sheet{background:linear-gradient(#bfe6ff,#fff7e0 55%,#ffe9f2);border-radius:32px 32px 0 0;padding:14px 16px 16px;width:100%;max-width:430px;max-height:92dvh;overflow:auto;color:#173f63;box-shadow:0 -10px 30px #0004;border-top:6px solid #ffd84d}
+#panel h2{margin:0;text-align:center;font-size:25px;color:#14508f;text-shadow:0 2px 0 #fff}
+#panel .sub{text-align:center;font-size:14.5px;font-weight:750;color:#2f659b;margin:0 0 4px}
+#panel .lab{font-weight:900;color:#14508f;margin:9px 0 6px;font-size:16px}
+#levels{display:grid;gap:6px}#diff{display:flex;flex-wrap:wrap;gap:9px}
+#levels button{display:flex;align-items:center;gap:12px;text-align:left;border:3px solid #fff;background:#ffffffd9;color:#14508f;border-radius:24px;padding:5px 14px 5px 8px;cursor:pointer;font-family:inherit;box-shadow:0 5px 14px #14508f22;position:relative;overflow:hidden}
+#levels button::before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c,#57b6ff)}
+#levels .pfoto{width:44px;height:52px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 5px #0003)}
+#levels .pname{display:block;font-size:20px;font-weight:900;line-height:1.15}#levels .pdesc{display:block;font-size:14px;font-weight:700;color:#3d6b96;margin-top:2px;line-height:1.3}
+#levels .ptraje{display:block;font-size:12.5px;font-weight:800;color:#b8860b;margin-top:3px}
+#diff button{border:2px solid #cfe4f7;background:#eef6ff;color:#14508f;font-weight:800;border-radius:999px;padding:8px 13px;font-size:15px;cursor:pointer;font-family:inherit}
+#levels button.on{background:#fff3c4;border-color:#ffb703;box-shadow:0 0 0 3px #ffd84d,0 6px 16px #ffb70355}
+#diff button.on{background:#ffd84d;border-color:#ffb703;color:#7a4b00}
+#closePanel{width:100%;margin-top:12px;border:0;background:#14508f;color:#fff;border-radius:999px;padding:12px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit}
+#papa{position:absolute;left:50%;top:140px;width:340px;height:452px;z-index:2;transform:translateX(-50%);animation:breathe 4.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+#papa.celebrate{animation:jump .85s ease-in-out 2}
+@keyframes jump{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}30%{transform:translateX(-50%) translateY(-34px) rotate(-3deg)}60%{transform:translateX(-50%) translateY(-10px) rotate(3deg)}}
+.layer{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 6px 8px #0003)}
+#cuerpo{width:258px;top:52px;z-index:2}
+.guide{position:absolute;left:50%;transform:translateX(-50%);border:2px dashed #ffffffcc;border-radius:50%;background:#ffffff10;z-index:4;pointer-events:none;opacity:0;transition:opacity .35s}
+.slot{position:absolute;left:50%;transform:translateX(-50%);border:3px dashed #fff;border-radius:50%;background:#ffffff33;opacity:0;transition:.25s;z-index:5}
+.slot.show{opacity:1;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.12);background:#ffd84d66}}
+.placed{animation:pop .85s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{0%{transform:translateX(-50%) scale(.3) rotate(-8deg)}100%{transform:translateX(-50%) scale(1)}}
+#fraseProf{position:absolute;left:24px;right:24px;bottom:224px;min-height:58px;z-index:19;background:#ffffffee;border:3px solid #fff;border-radius:22px;box-shadow:0 6px 18px #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 14px;text-align:center;color:#14508f}
+#fraseProf b{color:#e7549c;font-size:clamp(19px,5vw,21px);line-height:1.15;max-width:100%;overflow-wrap:break-word}
+#fraseProf span{font-size:clamp(16px,4.4vw,18px);line-height:1.2;font-weight:750;color:#2f659b;max-width:100%;overflow-wrap:break-word;text-wrap:balance}
+#tray{position:absolute;left:16px;right:16px;bottom:92px;height:124px;flex-wrap:wrap;background:#ffffffe8;border:2px solid #fff;border-radius:28px;display:flex;align-items:center;justify-content:space-evenly;gap:14px;padding:12px 16px;box-shadow:0 10px 28px #0004;z-index:20}
+.piece{flex:1 1 26%;min-width:0;max-width:104px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:grab;touch-action:none;user-select:none}
+.piece img{max-width:70px;max-height:68px;pointer-events:none;filter:drop-shadow(0 4px 5px #0004)}
+.piece b{font-size:clamp(14px,4vw,17px);color:#14508f;line-height:1.1;max-width:100%;text-align:center;overflow-wrap:break-word}
+.piece.sel{outline:3px solid #ffb703;border-radius:16px;background:#fff3c4}
+.piece.done{display:none}
+#drag{position:fixed;z-index:99;pointer-events:none;filter:drop-shadow(0 12px 14px #0006)}
+#bar{position:absolute;left:14px;right:14px;bottom:16px;display:flex;gap:12px;z-index:21}
+#bar button{flex:1;min-width:0;min-height:64px;border:3px solid #fff;border-radius:999px;padding:12px 2px;font-size:clamp(13px,4.4vw,18px);white-space:nowrap;overflow:hidden;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #0003}
+#leerBtn{background:linear-gradient(#ffe066,#ffc61a);color:#6b4300}#escucharBtn{background:linear-gradient(#57b6ff,#1976d2);color:#fff}
+#renglon{display:flex;gap:8px;width:100%}#renglon button{flex:1;min-width:0;border:3px solid #fff;border-radius:999px;padding:12px 2px;font-size:clamp(12.5px,3.9vw,16px);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 6px 0 #0003}#silenciarBtn{background:linear-gradient(#ffd6dd,#ff9eb0);color:#7a1030}#silenciarBtn.muted{background:linear-gradient(#d9f2e2,#8fd8ab);color:#0c4a2c;white-space:normal;line-height:1.05;font-size:13px}#inicio #renglon{margin-top:12px;max-width:380px}#panel #renglon{margin:8px 0 2px}#leer #renglon{margin:14px auto 10px;max-width:340px}#leer #renglon button{font-size:13.5px;padding:11px 1px}
+#stars{font-size:clamp(19px,5.4vw,23px);white-space:nowrap;color:#14508f;background:#ffffffdd;border:3px solid #fff;border-radius:999px;padding:9px 14px;font-weight:900;box-shadow:0 4px 12px #0003;flex:none}
+.spark{position:absolute;width:34px;height:34px;pointer-events:none;z-index:30;background:linear-gradient(#ffe066,#ffb703);clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%);filter:drop-shadow(0 3px 5px #b8860b88);animation:spark 1.9s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1}to{transform:translateY(-80px) rotate(70deg) scale(1.25);opacity:0}}
+#leer{position:absolute;inset:0;background:#0d3f73cc;display:none;align-items:center;justify-content:center;z-index:80;padding:24px}
+#leer .card{background:#fff;border-radius:28px;padding:24px 20px;color:#173f63;font-size:clamp(18px,5vw,21px);line-height:1.5;max-width:min(360px,100%);max-height:92dvh;overflow:auto;text-align:center;overflow-wrap:break-word}
+#leer button{background:#ffd84d;border:0;border-radius:999px;padding:15px 36px;font-size:20px;font-weight:900;cursor:pointer}
+.piece{position:relative}.piece[data-id=pantalon] img{max-width:104px;max-height:60px}#guide-pantalon{border:3px dashed #ffffffd9;border-radius:46% 46% 34% 34%/38% 38% 30% 30%;background:transparent;z-index:9}#guide-pantalon img{width:100%;height:100%;display:block;opacity:.5;filter:saturate(.6) brightness(1.1)}#layer-vestida.puesto{animation:puesto .7s ease-out}@keyframes puesto{0%{opacity:.55;transform:translateX(-50%) scale(.985)}100%{opacity:1;transform:translateX(-50%) scale(1)}}#slot-pantalon{border-radius:26px;z-index:10}#levels button{position:relative}#panel .lv button{border:2px solid #cfe4f7;background:#eef6ff;color:#14508f;font-weight:800;border-radius:999px;padding:11px 8px;font-size:clamp(14px,4.2vw,16px);cursor:pointer;font-family:inherit;min-width:0;white-space:nowrap;overflow:hidden}
+#inicio{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;padding:22px 18px 18px;background:linear-gradient(rgba(125,184,232,.90),rgba(255,247,224,.94) 55%,rgba(255,233,242,.96)),url(assets/fondo.webp) center/cover;text-align:center;overflow:hidden}
+#inicio.oculto{display:none}
+#inicio .badge{background:#14508fdd;color:#fff;font-weight:900;font-size:13px;letter-spacing:2px;padding:6px 16px;border-radius:999px;border:2px solid #ffffffcc;box-shadow:0 4px 12px #0003}
+#inicio .titulo{margin-top:8px;font-weight:900;line-height:.98;color:#fff;font-size:clamp(38px,11vw,52px);text-shadow:0 3px 0 #1d5fa8,0 7px 20px #0007}
+#inicio .titulo span{display:block;text-shadow:none;font-size:clamp(46px,13.5vw,64px);letter-spacing:.5px;background:linear-gradient(90deg,#ff6b35,#ff9f1c 25%,#ffd60a 45%,#38b000 65%,#00a8e8 85%,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 5px 10px #0004)}
+#inicio .hola{margin-top:10px;background:linear-gradient(#ffffff,#fff3d6);color:#14508f;font-weight:900;font-size:clamp(19px,5.4vw,23px);line-height:1.25;padding:10px 20px;border-radius:26px;border:3px solid #fff;box-shadow:0 6px 18px #0003;max-width:100%}
+.avatarPapa{position:relative;width:220px;height:292px;flex:none;margin-top:2px;animation:breatheA 4.8s ease-in-out infinite;filter:drop-shadow(0 14px 16px #0004)}
+@keyframes breatheA{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.avatarPapa img{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+#inicio .ruta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:380px;margin-top:4px}
+#inicio .ruta span{background:#ffffffd9;color:#14508f;font-weight:850;font-size:14.5px;padding:6px 11px;border-radius:999px;border:2px solid #fff;box-shadow:0 3px 9px #0002;white-space:nowrap}
+#inicio .ruta i{color:#fff;font-style:normal;font-weight:900;align-self:center;text-shadow:0 2px 5px #0006}
+#inicio .vozRow{display:flex;gap:10px;width:100%;max-width:380px;margin-top:12px}
+#inicio .vozRow button{flex:1;border:3px solid #fff;background:#ffffffdd;color:#14508f;font-weight:900;border-radius:999px;padding:11px 6px;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px #0003;white-space:nowrap}
+#inicio .vozRow button.on{background:#ffd84d;border-color:#ffb703;color:#7a4b00}
+#empezarBtn{margin-top:12px;width:100%;max-width:380px;border:3px solid #fff;background:linear-gradient(#57c98a,#1e9e5a);color:#fff;border-radius:999px;padding:16px;font-size:clamp(20px,5.6vw,24px);font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 7px 0 #0c6b3a,0 12px 24px #0004}
+.piece .orden{position:absolute;top:2px;left:2px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:#ffb703;color:#6b4300;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0003;z-index:5}
+.piece.next{outline:3px solid #ffb703;border-radius:18px;background:#fff3c4}
+.piece.later{opacity:.55;filter:saturate(.65)}
+.piece.later .orden{background:#cfe4f7;color:#14508f}
+#levels .pfoto{width:56px;height:66px}
+#panel.ajustes #profSection{display:none}
+#panel.sorpresa #diffWrap{display:none}
+#panel.sorpresa .sheet{background:linear-gradient(#ffe9f2,#fff7e0 45%,#bfe6ff)}
+#panel.sorpresa h2{font-size:27px}
+#sombraPapa{position:absolute;left:50%;top:552px;width:150px;height:30px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(60,35,10,.42),rgba(60,35,10,.18) 55%,transparent 72%);border-radius:50%;z-index:1;pointer-events:none;opacity:0}
+#stage.enProfesion #sombraPapa{opacity:1}
+#stage[data-prof=medico] #sombraPapa{top:524px}#stage[data-prof=bombero] #sombraPapa{top:544px}#stage[data-prof=policia] #sombraPapa{top:548px}#stage[data-prof=profesor] #sombraPapa{top:554px}
+#stage.enProfesion #papa{top:216px;animation:breatheP 4.8s ease-in-out infinite}
+@keyframes breatheP{0%,100%{transform:translateX(-50%) scale(.52)}50%{transform:translateX(-50%) translateY(-2px) scale(.52)}}
+#stage.enProfesion #papa.celebrate{animation:jumpP .85s ease-in-out 2}
+@keyframes jumpP{0%,100%{transform:translateX(-50%) scale(.52)}30%{transform:translateX(-50%) translateY(-20px) rotate(-3deg) scale(.52)}60%{transform:translateX(-50%) translateY(-5px) rotate(3deg) scale(.52)}}
+#stage.libre #papa{top:118px;animation:breatheL 4.8s ease-in-out infinite}
+@keyframes breatheL{0%,100%{transform:translateX(-50%) scale(.84)}50%{transform:translateX(-50%) translateY(-6px) scale(.84)}}
+#stage.libre #papa.celebrate{animation:jumpL .85s ease-in-out 2}
+@keyframes jumpL{0%,100%{transform:translateX(-50%) scale(.84)}30%{transform:translateX(-50%) translateY(-28px) rotate(-3deg) scale(.84)}60%{transform:translateX(-50%) translateY(-8px) rotate(3deg) scale(.84)}}
+#stage.libre #fraseProf{bottom:292px;min-height:54px}
+#stage.libre #tray{height:190px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 12px;align-content:center}
+#stage.libre .piece{height:82px;max-width:none}
+#stage.libre .piece img{max-width:52px;max-height:48px}#stage.libre .piece[data-id^=oreja] img{max-width:38px;max-height:44px}
+#stage.libre .piece b{font-size:13px;line-height:1.05}
+
+#inicio .hola small{display:block;font-size:16px;color:#e7549c;margin-top:2px}
+@media(max-height:760px){.avatarPapa{zoom:.78}#inicio{padding-top:14px}#inicio .hola{margin-top:6px;padding:8px 16px}#inicio .ruta span{font-size:13px;padding:5px 9px}#empezarBtn{padding:13px}}
+@media(max-width:360px){#inicio .titulo{font-size:36px}#inicio .titulo span{font-size:44px}.avatarPapa{zoom:.86}#papa{top:140px;transform-origin:50% 0;animation:breatheS 4.8s ease-in-out infinite}@keyframes breatheS{0%,100%{transform:translateX(-50%) scale(.62)}50%{transform:translateX(-50%) translateY(-6px) scale(.62)}}#papa.celebrate{animation:jumpS .85s ease-in-out 2}@keyframes jumpS{0%,100%{transform:translateX(-50%) scale(.62)}30%{transform:translateX(-50%) translateY(-28px) rotate(-3deg) scale(.62)}60%{transform:translateX(-50%) translateY(-8px) rotate(3deg) scale(.62)}}#fraseProf{bottom:202px;min-height:52px}#tray{bottom:84px;height:110px}#bar{bottom:10px}#bar button{min-height:56px}#toprow{left:10px;right:10px;gap:6px}#menuBtn{font-size:14.5px;padding:11px 4px}#stars{padding:8px 10px}#fraseProf{left:14px;right:14px}#tray{left:10px;right:10px;padding:10px;gap:8px}#bar{left:10px;right:10px;gap:8px}
+#stage.libre #papa{top:120px;animation:breatheLS 4.8s ease-in-out infinite}
+@keyframes breatheLS{0%,100%{transform:translateX(-50%) scale(.47)}50%{transform:translateX(-50%) translateY(-5px) scale(.47)}}
+#stage.libre #fraseProf{bottom:262px;min-height:48px}
+#stage.libre #tray{height:172px;bottom:80px;padding:8px;gap:4px}
+#stage.libre .piece{height:76px}
+#stage.libre .piece img{max-width:42px;max-height:40px}
+#stage.libre .piece b{font-size:10.5px;letter-spacing:-.3px;overflow-wrap:normal;word-break:keep-all}
+#stage.enProfesion #papa{top:286px;animation:breathePS 4.8s ease-in-out infinite}#stage.enProfesion #sombraPapa{top:442px;width:132px;height:24px}#stage[data-prof=medico] #sombraPapa{top:420px}#stage[data-prof=bombero] #sombraPapa{top:436px}#stage[data-prof=policia] #sombraPapa{top:440px}#stage[data-prof=profesor] #sombraPapa{top:444px}
+@keyframes breathePS{0%,100%{transform:translateX(-50%) scale(.36)}50%{transform:translateX(-50%) translateY(-2px) scale(.36)}}
+#stage.enProfesion #papa.celebrate{animation:jumpPS .85s ease-in-out 2}
+@keyframes jumpPS{0%,100%{transform:translateX(-50%) scale(.36)}30%{transform:translateX(-50%) translateY(-15px) rotate(-3deg) scale(.36)}60%{transform:translateX(-50%) translateY(-4px) rotate(3deg) scale(.36)}}}
+.avatarPapa{zoom:.88}@media(max-height:760px){.avatarPapa{zoom:.68}#inicio .hola{font-size:18px}#inicio #renglon{margin-top:8px}#inicio #renglon button{padding:10px 2px}}@media(max-height:680px){.avatarPapa{zoom:.52}#inicio{padding-top:10px}#inicio .titulo{font-size:30px;margin-top:4px}#inicio .titulo span{font-size:38px}#inicio .hola{font-size:16px;padding:8px 14px;margin-top:6px}#inicio .hola small{font-size:14px}#inicio .vozRow{margin-top:8px}#empezarBtn{margin-top:8px;padding:12px;font-size:20px}}
+/* ===== Correcciones13 (2026-12-29): UNA sola capa. Fuera barra elite, iconos
+   por mutación, letras-recogibles e inmersivo duplicados; la compañía queda
+   integrada. Pantalla limpia: la letra larga vive en Leer; al terminar, la
+   frase mágica y la enseñanza se ven en su recuadro, sin sobresalir. ===== */
+
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/plus-jakarta-700.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/plus-jakarta-800.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-800.woff2) format('woff2');font-weight:800;font-display:swap}
+
+:root{--ok-azul:#00275c;--ok-oro:#f0a818;--ok-crema:#fff4e6;--ok-borde:#ead9b8}
+html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;background:#7db8e8}
+h1,h2,h3,button,.titulo{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
+button{max-width:100%;min-width:0;overflow-wrap:break-word;line-height:1.2}
+#compBar{position:relative;flex:0 0 auto;order:-1;width:min(430px,100vw);height:44px;z-index:60;display:flex;align-items:center;gap:8px;padding:4px 10px;background:linear-gradient(180deg,#fffdf6,#fdf3d7);border-bottom:2px solid #d9b45b;box-shadow:0 4px 12px rgba(20,38,74,.14);box-sizing:border-box}
+#compBar .cAvatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;border:2px solid #fff;background:radial-gradient(circle at 34% 28%,#ffffffcc,#e8c476 62%,#b97e08);cursor:pointer}
+#compBar .cAvatar img{width:100%;height:100%;object-fit:cover}
+#compBar .cWho{flex:1;min-width:0;line-height:1.15}
+#compBar .cName{font-weight:900;color:#14264a;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#compBar .cReact{display:none}
+#compBar button{border:2px solid #d9c9a3;background:#fff;color:#33465e;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+#compOverlay{position:fixed;inset:0;background:rgba(20,38,74,.55);display:flex;align-items:center;justify-content:center;z-index:70;padding:14px}
+#compOverlay[hidden]{display:none!important}
+#compOverlay .editor{background:#fffdf6;border:3px solid #d9b45b;border-radius:24px;padding:18px;width:min(380px,100%);max-height:92dvh;overflow:auto;text-align:center;box-shadow:0 24px 60px #0009;box-sizing:border-box}
+#compOverlay h2{font-size:22px;color:#14264a;overflow-wrap:break-word}
+#compOverlay .edAvatar{width:88px;height:88px;margin:10px auto;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:48px;border:3px solid #fff;background:radial-gradient(circle at 34% 28%,#ffffffcc,#e8c476 62%,#b97e08)}
+#compOverlay .edAvatar img{width:100%;height:100%;object-fit:cover}
+#compOverlay input[type=text]{width:100%;font-size:19px;font-weight:800;text-align:center;padding:12px;border:2px solid #d9c9a3;border-radius:14px;color:#14264a;box-sizing:border-box}
+#compOverlay .edLbl{font-size:13px;font-weight:800;color:#68798c;letter-spacing:.5px;margin:12px 0 7px;text-transform:uppercase}
+#compOverlay .edAvatars{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+#compOverlay .edAvatars button{width:44px;height:44px;border-radius:50%;font-size:23px;background:#fff;border:2px solid #e4d3ac;cursor:pointer}
+#compOverlay .edPhoto{display:block;background:#14264a;color:#fff;border-radius:14px;padding:13px 8px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+#compOverlay .edNote{font-size:14px;color:#68798c;line-height:1.45;margin-top:12px;overflow-wrap:break-word}
+#compOverlay .edBtns{display:flex;gap:10px;margin-top:14px}
+#compOverlay .edBtns button{flex:1;border-radius:14px;padding:13px 8px;font-size:16px;font-weight:800;cursor:pointer}
+#compOverlay .edSave{background:linear-gradient(180deg,#ffd76a,#e8a91c);color:#3a2703;border:0}
+#compOverlay .edClose{background:#fff;color:#33465e;border:1px solid #d9c9a3}
+#compOverlay .edRemove{background:none;border:0;color:#c0392b;font-weight:700;margin-top:9px;cursor:pointer;font-size:14px}
+@property --ps{syntax:'<number>';inherits:false;initial-value:.62}
+#stage{flex:1 1 auto;order:0;min-height:0;width:min(430px,100vw);height:auto;container-type:size}
+h1{top:6px;font-size:clamp(23px,6.6vw,29px);line-height:1.15;left:8px;right:8px;overflow:hidden;text-overflow:ellipsis}
+#msg{display:none!important}
+#toprow{top:44px;left:10px;right:10px}
+#menuBtn{min-height:44px;padding:9px 8px;overflow:hidden;text-overflow:ellipsis}
+#timer{top:92px;right:12px;z-index:22;background:#14508f99;border-radius:999px;padding:2px 10px;font-size:14px}
+#timer:empty{display:none}
+#papa{top:98px;left:50%;transform-origin:50% 0;--ps:.62;--ps:min(1.18,max(.28,min(calc((100cqw - 18px)/340px),calc((100cqh - 264px)/492px))));transition:--ps .45s ease;animation:papaRespira 4.8s ease-in-out infinite!important}
+@keyframes papaRespira{0%,100%{transform:translateX(-50%) scale(var(--ps))}50%{transform:translateX(-50%) translateY(-5px) scale(var(--ps))}}
+#stage #papa.celebrate{animation:papaSalta .85s ease-in-out 2!important}
+@keyframes papaSalta{0%,100%{transform:translateX(-50%) scale(var(--ps))}30%{transform:translateX(-50%) translateY(-26px) rotate(-3deg) scale(var(--ps))}60%{transform:translateX(-50%) translateY(-8px) rotate(3deg) scale(var(--ps))}}
+#sombraPapa{top:418px;width:180px;height:28px}
+/* Frase mágica: solo al terminar, en su recuadro, papa encogida encima */
+#fraseProf{display:none!important}
+#stage[data-fase=fin] #fraseProf{display:flex!important;left:12px;right:12px;bottom:168px;min-height:0;z-index:25;padding:10px 14px;border:3px solid var(--ok-oro);background:#fffdf6f5}
+#stage[data-fase=fin] #fraseProf b{font-size:clamp(18px,5.2vw,21px);color:var(--ok-azul);overflow-wrap:break-word;text-wrap:balance}
+#stage[data-fase=fin] #fraseProf span{display:block;white-space:normal;text-align:center;max-width:100%;font-size:clamp(15px,4.4vw,17px);color:#2f659b;overflow-wrap:break-word;text-wrap:balance}
+#stage[data-fase=fin] #papa{top:92px;--ps:min(1.05,max(.26,min(calc((100cqw - 18px)/340px),calc((100cqh - 368px)/492px))))}
+#vozPendiente{position:absolute;right:12px;top:96px;z-index:26;width:44px;height:44px;border-radius:50%;background:#fff8e8;color:var(--ok-azul);border:2px solid var(--ok-oro);display:none;place-items:center;font-size:21px;box-shadow:0 6px 16px rgba(0,39,92,.2)}
+#vozPendiente.show{display:grid}
+#tray{left:10px;right:10px;bottom:72px;height:88px;display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:6px;padding:8px 10px;overflow:hidden;background:#fffaf1f2;border:2px solid var(--ok-borde);border-radius:24px;box-sizing:border-box}
+.piece{flex:1 1 0;min-width:0;max-width:none;height:auto;gap:2px;overflow:hidden}
+.piece img{max-width:46px;max-height:40px;object-fit:contain}
+.piece[data-id=pantalon] img{max-width:62px;max-height:38px}
+.piece b{font-size:11.5px;line-height:1.05;max-width:100%;overflow-wrap:break-word;text-align:center}
+#tray>button{flex:1 1 0;min-width:0}
+#tray .masPiezas{flex:0 0 42px;border:2px solid var(--ok-borde);background:#fff3d6;color:#14508f;border-radius:16px;font-size:24px;font-weight:900;cursor:pointer;padding:0}
+#bar{bottom:10px;left:10px;right:10px;height:54px}
+#bar #renglon{height:100%}
+#bar #renglon button{min-height:54px;height:100%;overflow:hidden;text-overflow:ellipsis}
+#inicio #renglon button,#leer #renglon button{min-height:52px}
+#inicio{padding:12px 16px;overflow-y:auto;box-sizing:border-box}
+#inicio .titulo,#inicio .hola{max-width:100%;overflow-wrap:break-word;text-align:center}
+#inicio .hola small{display:none}
+#inicio .vozRow button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#empezarBtn,#closePanel,#cerrarLeer{background:var(--ok-azul)!important;color:#fff!important;border:2px solid var(--ok-azul)!important;border-radius:999px!important}
+.vozRow button.on,[data-voz].on{background:var(--ok-azul)!important;color:#fff!important;border-color:var(--ok-oro)!important}
+#panel{top:auto;bottom:0;height:min(252px,44cqh);background:transparent;align-items:stretch}
+#panel .sheet{width:100%;max-width:none;max-height:none;height:100%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 14px 12px;box-sizing:border-box}
+#panel #renglon{position:sticky;top:0;z-index:3;background:#e8f3ff;padding:4px 0 6px;height:auto}
+#panel #renglon button{min-height:48px}
+#closePanel{position:sticky;bottom:0;z-index:3;margin-top:10px}
+#levels button{min-width:0;overflow:hidden}
+#levels button>span{min-width:0}
+#levels .pname,#levels .pdesc{overflow-wrap:break-word}
+#levels .pfoto{width:42px;height:50px;flex:none}
+#levels button{padding:4px 12px 4px 8px}
+#diff button{overflow-wrap:break-word}
+#stage:has(#panel.open) #papa{--ps:min(1.05,max(.26,min(calc((100cqw - 18px)/340px),calc((100cqh - 358px)/492px))))}
+#leer{top:auto;bottom:0;height:min(308px,50cqh);padding:10px;align-items:stretch;background:transparent;box-sizing:border-box}
+#leer .card{width:100%;max-width:none;max-height:none;overflow:auto;border:2px solid var(--ok-borde);box-shadow:0 -8px 24px #0003;box-sizing:border-box}
+#leer .card p{overflow-wrap:break-word}
+#stage:has(#leer[style*="flex"]) #papa{--ps:min(1.05,max(.26,min(calc((100cqw - 18px)/340px),calc((100cqh - 414px)/492px))))}
+@media(max-height:680px){
+ h1{font-size:22px;top:4px}#toprow{top:38px}#menuBtn{min-height:40px}#timer{top:82px}
+ #papa{top:88px;--ps:min(1.05,max(.26,min(calc((100cqw - 18px)/340px),calc((100cqh - 234px)/492px))))}
+ #stage[data-fase=fin] #papa{--ps:min(1.05,max(.24,min(calc((100cqw - 18px)/340px),calc((100cqh - 330px)/492px))))}
+ #stage[data-fase=fin] #fraseProf{bottom:152px;padding:8px 12px}
+ #tray{height:76px;bottom:64px;padding:6px 8px}
+ .piece img{max-width:40px;max-height:34px}.piece b{font-size:10.5px}
+ #bar{height:48px;bottom:8px}#renglon button{min-height:48px}
+ #panel{height:min(216px,46cqh)}
+ #stage:has(#panel.open) #papa{--ps:min(1.05,max(.24,min(calc((100cqw - 18px)/340px),calc((100cqh - 312px)/492px))))}
+ #leer{height:min(220px,46cqh)}
+ #stage:has(#leer[style*="flex"]) #papa{--ps:min(1.05,max(.24,min(calc((100cqw - 18px)/340px),calc((100cqh - 316px)/492px))))}
+ .avatarPapa{zoom:.5}
+ #inicio .titulo{font-size:30px}#inicio .titulo span{font-size:38px}
+ #inicio .hola{font-size:16px;padding:7px 14px;margin-top:6px}
+ #inicio .vozRow{margin-top:8px}#inicio .vozRow button{padding:8px 6px}
+ #empezarBtn{margin-top:8px;padding:11px;font-size:20px}
+ #inicio #renglon{margin-top:8px}#inicio #renglon button{min-height:46px}
+}
+@media(max-width:360px){
+ h1{font-size:21px}
+ #toprow{left:8px;right:8px;gap:6px}
+ #menuBtn{font-size:14px;padding:8px 6px}
+ #stars{font-size:16px;padding:7px 10px}
+ #compBar button{font-size:12px;padding:6px 8px}
+ #tray{left:8px;right:8px;padding:7px 8px;gap:4px}
+ #tray .masPiezas{flex-basis:44px}
+ .piece b{font-size:10px}
+ #bar{left:8px;right:8px}
+ #renglon{gap:6px}
+ #renglon button{font-size:12.5px;padding:10px 1px}
+ #stage[data-fase=fin] #fraseProf{left:8px;right:8px}
+ #inicio{padding:10px 12px}
+ #inicio .badge{font-size:11.5px;letter-spacing:1px;padding:5px 12px;max-width:100%;overflow-wrap:break-word;text-align:center}
+ #levels .pname{font-size:17px}#levels .pdesc{font-size:13px}
+ #diff button{font-size:13.5px;padding:7px 10px}
+}
+#stage #tray{left:10px;right:10px;bottom:72px;height:88px;display:flex;flex-wrap:nowrap;gap:6px;padding:8px 10px}
+#stage .piece{flex:1 1 0;min-width:0;height:auto}
+#stage .piece img{max-width:46px;max-height:40px}
+#stage .piece b{font-size:11.5px}
+
+/* Iconos de línea propia OKAPIZO (azul/dorado), sin símbolos raros */
+.ico{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.rowLE button,#renglon button,.btns button,.modes button,.chip,#compBar button,.vozRow button,#menuBtn,#tray>button,#celebra .btnsC button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#celebra .trofeo .ico{width:84px;height:84px;color:#c9930a;stroke-width:1.6}
+#vozPendiente .ico{width:22px;height:22px}
+#tray .masPiezas{flex:0 0 44px!important;min-width:44px}
+#navEsc{background:linear-gradient(180deg,#e91e7f,#c2185b)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* correcciones18: portada Papa compacta, A jugar visible sin scroll 412/320 */
+#inicio{overflow-y:auto}
+#inicio .avatarPapa{transform:scale(.82);transform-origin:top center;margin-bottom:-52px}
+#inicio #empezarBtn{position:sticky;bottom:64px;z-index:6}
+[hidden]{display:none!important}
+
+/* correcciones18: bocina encima de la papa, sin tapar Escuchar */
+#inicio .avatarPapa{pointer-events:none}
+.rowLE,#bocinaRow,.bocinaRow{position:relative;z-index:30}
+#leerBtn,#escucharBtn{position:relative;z-index:31}
+
+/* correcciones18 profesiones claras: icono grande, comodo y sencillo */
+#levels{gap:10px}
+#levels button{min-height:88px;padding:8px 16px 8px 14px;border-radius:26px}
+#levels .pfoto{width:64px;height:76px}
+#levels .pname{font-size:23px}
+#levels .pdesc{font-size:15.5px}
+#levels .ptraje{font-size:13.5px}
+#levels button:active{transform:scale(.98)}
+
+/* correcciones18 papa apoyada sin flotar sobre fondo de profesion */
+#fondoProf{background-size:cover!important;background-position:center bottom!important}
+#stage::after{content:'';position:absolute;left:8%;right:8%;bottom:6%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(10,40,80,.35),transparent 70%);pointer-events:none}
+#papa{filter:drop-shadow(0 10px 8px rgba(10,40,80,.28))}
+/* correcciones23 selector disfraz visible y tocable: opciones primero, Cerrar no tapa */
+#panel.sorpresa #diffWrap,#panel.sorpresa #vozWrap{display:none!important}
+#panel.sorpresa #levels{gap:8px}
+#panel.sorpresa #levels button{min-height:72px;padding:6px 14px 6px 10px;pointer-events:auto}
+#panel.sorpresa #levels .pfoto{width:52px;height:62px}
+#panel.sorpresa #levels .pname{font-size:20px}
+#panel.sorpresa #levels .pdesc{font-size:14px}
+#closePanel{position:static!important;bottom:auto!important;z-index:auto!important}
+#panel.sorpresa #closePanel{width:auto;display:block;margin:12px auto 2px;padding:10px 34px}
+#panel.sorpresa{height:min(640px,94cqh)!important;top:auto;bottom:0}
+#panel.sorpresa #levels button{min-height:66px}
+#panel.sorpresa #levels .pfoto{width:46px;height:56px}
+#panel.sorpresa h2{font-size:24px}
+#panel.sorpresa #levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#panel.sorpresa #levels button{flex-direction:column;text-align:center;align-items:center;gap:2px;padding:8px 6px;min-height:0}
+#panel.sorpresa #levels button:last-child{grid-column:1/-1}
+#panel.sorpresa #levels .pfoto{width:44px;height:52px}
+#panel.sorpresa #levels .pname{font-size:18px}
+#panel.sorpresa #levels .pdesc{font-size:12.5px;line-height:1.2}
+#panel.sorpresa #levels .ptraje{font-size:11px}
+#panel.sorpresa .sub{display:none}
+#panel.sorpresa #renglon button{min-height:42px}
+
+/* Veredicto Darwin 2026-12-31 21:55 Papa anterior con profesiones: piezas lineales reducidas, sin lámina que tape */
+.slot{border-width:1.5px!important;border-color:rgba(20,80,143,.75)!important;background:rgba(255,255,255,.14)!important}
+.guide{border-width:1.5px!important;border-color:rgba(217,169,44,.8)!important;background:transparent!important}
+#tray{height:80px!important;bottom:70px!important;background:#ffffff!important}
+.piece img{max-width:42px!important;max-height:36px!important}
+.piece b{font-size:11px!important}
+#panel .sheet{max-height:40dvh!important}
+#panel.sorpresa .sheet{max-height:52dvh!important}
+#renglon{background:#fff;border:2.5px solid #d9a92c;border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(20,49,94,.18)}
+#renglon button{background:transparent!important;color:#14315e!important;border:0!important;box-shadow:none!important;font-size:16px!important;font-weight:800!important;min-height:48px}
+#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+
+/* Auditoría: bandeja sin tapar papa en 360, botón › dentro */
+@media(max-width:380px){#papa{top:150px!important;--ps:min(.92,max(.24,min(calc((100cqw - 18px)/340px),calc((100cqh - 330px)/492px))))!important}}
+#tray{box-sizing:border-box;max-width:calc(100% - 20px)}
+</style>
+<script>
+/* Auditoría: fondo+frase militar/abogado en flujo real (clic en profesión) */
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-prof28]');if(!b)return;
+ var id=b.dataset.prof28;
+ setTimeout(function(){
+  var f=document.getElementById('fondoProf');
+  if(f){f.style.backgroundImage="url(assets/fondos/fondo-"+id+"-bien-lejos.svg)";f.classList.add('on')}
+  var msg=document.getElementById('msg');
+  if(msg&&msg.textContent.indexOf('Ponle')>-1)msg.textContent='Hola, soy '+(id==='abogado'?'abogado':'militar')+'. Trabajo aquí, ¿me ayudas a vestirme? '+msg.textContent;
+ },60);
+},true);
+</script>
+<style>
+
+</style></head><body class="ok-ninos">
+<div id="stage">
+<div id="fondoProf" aria-hidden="true"></div>
+<h1>La papa <span>divertida</span></h1>
+<div id="msg">¡Hola! ¿Cómo empezamos?</div>
+<div id="toprow"><div id="stars"><span style="color:#c9930a"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></span> 0</div><button id="menuBtn" aria-label="Ajustes del juego"></button></div><div id="profCard"></div><div id="timer"></div>
+<div id="panel" class="ajustes"><div class="sheet"><h2 id="panelTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg> A tu ritmo</h2><p class="sub" id="panelSub">Elige cómo quieres jugar</p><div id="profSection"><div class="lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-3a6 6 0 0 1 12 0v3"/><path d="M6 14h12"/></svg> ¿De qué se disfraza hoy?</div><div id="levels"></div></div><div id="diffWrap"><div class="lab">Dificultad</div><div id="diff"></div></div><div id="vozWrap"><div class="lab">Voz</div><div class="lv" style="display:flex;gap:10px"><button data-voz="mujer" style="flex:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> Voz mujer</button><button data-voz="hombre" style="flex:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> Voz hombre</button></div></div><button id="closePanel">¡A jugar!</button></div></div>
+<div id="papa"><div id="sombraPapa" aria-hidden="true"></div><img id="cuerpo" class="layer" src="assets/sprites/cuerpo.webp" alt="Papa"></div>
+<div id="fraseProf" aria-live="polite"></div><div id="vozPendiente" role="status" aria-label="Audio con voz humana pendiente de grabación"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+<div id="tray"></div>
+<div id="bar"><div id="renglon"><button id="leerBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Leer</button><button id="escucharBtn" class="bocina-general" aria-label="Escuchar: bienvenida y explicación de lo que toques"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Escuchar</button><button id="silenciarBtn" aria-label="Silenciar voz y sonido" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg> Silenciar</button></div></div>
+<div id="inicio"><div class="badge">∞ OKAPIZO · NIÑOS ∞</div><div class="titulo">La papa<span>divertida</span></div><div class="hola">¡Hola, amigos! Hoy vamos a jugar<br>con la papa divertida</div><div class="avatarPapa" aria-hidden="true"><img src="assets/sprites/cuerpo.webp" style="width:167px;top:34px;z-index:2"><img src="assets/sprites/oreja-izq.webp" style="width:36px;top:62px;z-index:1;margin-left:-64px"><img src="assets/sprites/oreja-der.webp" style="width:36px;top:62px;z-index:1;margin-left:64px"><img src="assets/sprites/pierna-pie-izq.webp" style="width:54px;top:204px;z-index:1;margin-left:-26px"><img src="assets/sprites/pierna-pie-der.webp" style="width:54px;top:204px;z-index:1;margin-left:26px"><img src="assets/sprites/ojos.webp" style="width:96px;top:36px;z-index:3"><img src="assets/sprites/nariz.webp" style="width:32px;top:107px;z-index:4"><img src="assets/sprites/boca.webp" style="width:62px;top:148px;z-index:4"><img src="assets/sprites/bigote.webp" style="width:97px;top:127px;z-index:5"><img src="assets/sprites/mano-izq.webp" style="width:56px;top:154px;z-index:6;margin-left:-79px"><img src="assets/sprites/mano-der.webp" style="width:56px;top:154px;z-index:6;margin-left:79px"></div><div class="vozRow"><button data-voz="mujer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> Voz mujer</button><button data-voz="hombre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> Voz hombre</button></div><button id="empezarBtn">¡A jugar!</button></div>
+<div id="leer"><div class="card"><h2>La papa divertida</h2><p><b>Qué aprenderé:</b> dónde va cada parte del cuerpo.</p><p><b>Cómo jugar:</b> vamos a empezar como tú quieras. Elige la pieza que quieras y armemos la papa a tu manera, sin prisa. Cuando esté armada llega la sorpresa: ¡a disfrazarla! Elige de qué se disfraza y ponle el sombrero, la camisa y el pantalón.</p><p><b>Para qué:</b> conocer mi cuerpo jugando, con calma y alegría.</p><p id="profLeer"></p><button id="cerrarLeer">¡A jugar!</button></div></div>
+</div>
+<script>
+const PROFS=[
+["Chef","chef","👨‍🍳","Es un chef. Cocina comida rica. Por eso lleva gorro y delantal."],
+["Médico","medico","🩺","Es un médico. Cura y ayuda cuando estamos enfermos. Por eso lleva su bata."],
+["Bombero","bombero","🚒","Es un bombero. Apaga el fuego y rescata. Por eso lleva casco rojo y chaqueta."],
+["Policía","policia","⭐","Es un policía. Cuida y ayuda a las personas. Por eso lleva gorra y una estrella."],
+["Profesor","profesor","🎓","Es un profesor. Enseña y ayuda a aprender. Por eso lleva gafas."]];
+const DIFFS=['1 Con guías','2 Sin guías','3 Mezcladas','4 Sin guías, mezcladas','5 Con calma'];
+const PIECES=[["ojos","Ojos",148,56,3,0],["oreja-izq","Oreja izquierda",54,97,1,-104],["oreja-der","Oreja derecha",54,97,1,104],["nariz","Nariz",50,166,4,0],["boca","Boca",96,228,4,0],["bigote","Bigote",150,196,5,0],["mano-izq","Brazo izquierdo",86,238,6,-122],["mano-der","Brazo derecho",86,238,6,122],["pie-izq","Pierna izquierda",84,318,1,-31],["pie-der","Pierna derecha",84,318,1,31]];
+const ICO={"silenciar": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 5 6 9H3v6h3l5 4z\"/><path d=\"m16 9 6 6M22 9l-6 6\"/></svg>", "estrella": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z\"/></svg>", "papa": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"13\" rx=\"7\" ry=\"9\"/><circle cx=\"9.5\" cy=\"11\" r=\".6\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"11\" r=\".6\" fill=\"currentColor\"/><path d=\"M9.5 16c1.6 1.2 3.4 1.2 5 0\"/></svg>", "sombrero": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 17h16M6 17v-3a6 6 0 0 1 12 0v3\"/><path d=\"M6 14h12\"/></svg>", "otra": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><path d=\"M21 3v6h-6\"/></svg>", "familia": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.4\"/><path d=\"M2.5 20c0-3.4 3-5.5 6.5-5.5s6.5 2.1 6.5 5.5\"/><circle cx=\"17.5\" cy=\"9\" r=\"2.7\"/><path d=\"M16 14.7c3 .2 5.5 2.2 5.5 5.3\"/></svg>", "persona": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5\"/></svg>", "lapiz": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z\"/></svg>"};
+const papa=document.getElementById('papa'),tray=document.getElementById('tray'),msg=document.getElementById('msg');
+let level=0,diff=1,stars=0,placed=new Set(),costumeStep=0,selected=null,timerInt=null,timerSec=0,need=10,queue=[],doneProfs=[],restoring=false,namedPieces=[],fase='inicio',profElegida=false,contextoVoz='inicio-divertida';
+const PIECE_NAMES={ojos:'¡Los ojos!', 'oreja-izq':'¡La oreja izquierda!','oreja-der':'¡La oreja derecha!',nariz:'¡La nariz!',bigote:'¡El bigote!',boca:'¡La boca!','mano-izq':'¡El brazo izquierdo!','mano-der':'¡El brazo derecho!','pie-izq':'¡La pierna izquierda!','pie-der':'¡La pierna derecha!',gorro:'¡El sombrero!',uniforme:'¡La camisa!',pantalon:'¡El pantalón!'};
+const VOICE_KEY={ojos:'ojos',nariz:'nariz',bigote:'bigote',boca:'boca',gorro:'sombrero',uniforme:'camisa',pantalon:'pantalon','oreja-izq':'oreja-izquierda','oreja-der':'oreja-derecha','mano-izq':'brazo-izquierdo','mano-der':'brazo-derecho','pie-izq':'pierna-izquierda','pie-der':'pierna-derecha'};
+function namePiece(id){const n=PIECE_NAMES[id];if(!n)return '';namedPieces.push(n);contextoVoz='pieza-'+VOICE_KEY[id];if(!restoring)playVoice(contextoVoz);return n}
+function save(){try{localStorage.setItem('okapizo-papa',JSON.stringify({level,diff,stars,placed:[...placed],costumeStep,doneProfs,fase,profElegida}))}catch(e){}}
+function loadSave(){try{return JSON.parse(localStorage.getItem('okapizo-papa')||'null')}catch(e){return null}}
+function fondoProfesion(){const f=document.getElementById('fondoProf'),st=document.getElementById('stage');const on=(fase==='disfraz'||fase==='fin')&&profElegida;f.style.backgroundImage=on?"url(assets/fondos/fondo-"+PROFS[level][1]+"-bien-lejos.webp)":'';f.classList.toggle('on',on);f.dataset.prof=on?PROFS[level][1]:'';st.classList.toggle('enProfesion',on);st.dataset.prof=on?PROFS[level][1]:'';return on}
+function profCard(){fondoProfesion();document.getElementById('stage').dataset.fase=fase;const f=document.getElementById('fraseProf');
+ if(fase==='fin'){f.innerHTML='<b>'+FRASE_MAGICA[level]+'</b><span>'+ENSENANZA[level]+'</span>';return}
+ if(fase==='armar'||fase==='inicio'){f.innerHTML=placed.size<need?'<b>¡Arma la papa a tu manera!</b><span>'+(placed.size===0?'Elige la pieza que quieras':'Ya van '+placed.size+' de '+need+' · Elige otra pieza')+'</span>':'<b>¡La papa está armada!</b><span>Ahora viene la sorpresa…</span>';return}
+ if(fase==='sorpresa'){f.innerHTML='<b>¡Sorpresa!</b><span>Te invito a disfrazarla. ¿De qué se disfraza hoy?</span>';return}
+ f.innerHTML='<b>'+PROFS[level][0]+'</b><span>'+PROF_DESC[level]+' '+PROF_LUGAR[level]+'</span>'}
+function refreshGuide(){document.querySelectorAll('.guide').forEach(g=>g.style.opacity='0');if(diff!==1)return;const id=selected&&queue.some(q=>q[0]===selected)?selected:(fase==='disfraz'&&queue[0]?queue[0][0]:null);const g=id&&document.getElementById('guide-'+id);if(g)g.style.opacity='.5'}
+function renderTray(){tray.innerHTML='';document.getElementById('stage').classList.toggle('libre',fase==='armar');const n=fase==='armar'?(innerWidth<=360?4:5):queue.length;queue.slice(0,n).forEach(q=>trayPiece(q[0],q[1],q[2],null));if(queue.length>n){const b=document.createElement('button');b.className='masPiezas';b.textContent='›';b.setAttribute('aria-label','Ver más piezas');b.onclick=()=>{queue.push(...queue.splice(0,n));renderTray()};tray.appendChild(b)}refreshGuide()}
+function nextPiece(){return queue[0]||null}
+const PANTALON={chef:[196,322,103],medico:[188,250,99],bombero:[196,274,103],policia:[196,284,103],profesor:[192,304,101]};
+const pos={ojos:[150,112],orejas:[318,118],nariz:[52,182],boca:[158,208],manos:[300,252],pies:[214,392],gorro:[190,0],uniforme:[205,238]};
+function say(t){msg.textContent=t}
+let AC=null,master=null,muted=localStorage.getItem('okapizo-muted')==='1',musicTimer=null,step=0;
+function audio(){if(!AC){AC=new(window.AudioContext||webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function note(f,t,dur,vol,type='sine'){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.05)}
+/* Música alegre, tranquila y bonita: melodía mayor luminosa tipo marimba suave, con saltitos dulces y sin dar sueño ni tristeza */
+const MEL=[523,659,784,659,587,659,523,587,659,784,880,784,659,587,523,587,523,659,784,659,698,659,587,523,587,659,784,587,659,587,523,0];
+const BASS=[131,0,196,0,131,0,196,0,175,0,220,0,196,0,247,0,131,0,196,0,175,0,220,0,196,0,247,0,131,0,196,0];
+function musicStep(){if(muted)return;audio();const t=AC.currentTime+.03,f=MEL[step%MEL.length];if(f)note(f,t,.62,.016,'triangle');const b=BASS[step%BASS.length];if(b)note(b,t,1.15,.008,'sine');step++}
+function startMusic(){audio();if(musicTimer)return;musicStep();musicTimer=setInterval(musicStep,340)}
+document.addEventListener('pointerdown',()=>{if(!muted)startMusic()},{once:false});
+function paintSilencio(){const b=document.getElementById('silenciarBtn');b.innerHTML=ICO.silenciar+(muted?' Silencio activado':' Silenciar');b.classList.toggle('muted',muted);b.setAttribute('aria-pressed',muted);b.setAttribute('aria-label',muted?'Activar voz y sonido':'Silenciar voz y sonido')}paintSilencio();
+function aplicarSilencio(){try{localStorage.setItem('okapizo-muted',muted?'1':'0')}catch(_){}paintSilencio();if(master)master.gain.value=muted?0:.9;if(muted){clearInterval(musicTimer);musicTimer=null;try{stopVoice()}catch(_){}}}
+document.getElementById('silenciarBtn').onclick=e=>{e.stopPropagation();muted=!muted;aplicarSilencio();if(!muted)startMusic();say(muted?'Silencio activado':'Sonido encendido')};
+function pop(){if(muted)return;try{audio();const t=AC.currentTime;[659,784,988].forEach((f,i)=>note(f,t+i*.16,.9,.020,'sine'))}catch(e){}}
+function fanfare(){if(muted)return;try{audio();const t=AC.currentTime;[523,659,784,1047].forEach((f,i)=>note(f,t+i*.22,1.2,.022,'sine'))}catch(e){}}
+function sparks(x,y){for(let i=0;i<5;i++){const s=document.createElement('div');s.className='spark';s.style.left=(x+(Math.random()*150-75))+'px';s.style.top=(y+(Math.random()*50-25))+'px';s.style.animationDelay=(i*.12)+'s';document.getElementById('stage').appendChild(s);setTimeout(()=>s.remove(),2300)}}
+function layer(id,src,w,top,z,x=0){const i=document.createElement('img');i.id='layer-'+id;i.className='layer placed';i.src=src;i.style.width=w+'px';i.style.top=top+'px';i.style.zIndex=z;i.style.left='calc(50% + '+x+'px)';papa.appendChild(i);return i}
+function slot(id,w,top,x=0){const s=document.createElement('div');s.className='slot';s.id='slot-'+id;s.style.left='calc(50% + '+x+'px)';s.style.width=Math.min(w,150)+'px';s.style.height='70px';s.style.top=top+'px';s.onclick=()=>{if(selected)tryPlace(selected,id)};papa.appendChild(s);return s}
+function menuLabel(){const b=document.getElementById('menuBtn');b.innerHTML=fase==='armar'||fase==='inicio'?ICO.papa+' Armamos la papa':fase==='sorpresa'?ICO.sombrero+' A disfrazarla':PROFS[level][0]}
+const PROF_LUGAR=['Trabaja en la cocina','Trabaja en la consulta del médico','Trabaja en la estación de bomberos','Trabaja en la comisaría','Trabaja en el aula del colegio'];
+const PROF_DESC=['Cocina comida rica.','Cura y ayuda si estamos enfermos.','Apaga el fuego y rescata.','Cuida y ayuda a las personas.','Enseña y ayuda a aprender.'];
+const PROF_COLOR=['#f4a259','#2ec4b6','#e63946','#3a6fd8','#9b5de5'];
+let fondosPrecargados=false;function precargarFondos(){if(fondosPrecargados)return;fondosPrecargados=true;PROFS.forEach(p=>{const i=new Image();i.src='assets/fondos/fondo-'+p[1]+'-bien-lejos.webp'})}
+function buildLevels(){precargarFondos();const L=document.getElementById('levels');L.innerHTML='';PROFS.forEach((p,i)=>{const b=document.createElement('button');b.style.setProperty('--c',PROF_COLOR[i]);b.innerHTML='<img class="pfoto" src="assets/sprites/'+p[1]+'-vestida-pantalon.webp" alt=""><span><span class="pname">'+p[2]+' '+p[0]+'</span><span class="pdesc">'+PROF_DESC[i]+'</span><span class="ptraje">🎩 Sombrero · 👕 Camisa · 👖 Pantalón</span></span>';if(profElegida&&i===level)b.className='on';b.setAttribute('aria-label',p[0]+'. '+PROF_DESC[i]);b.onclick=()=>chooseProf(i);L.appendChild(b)});menuLabel()}
+function trayPiece(id,label,src,orden){const d=document.createElement('div');d.className='piece';d.dataset.id=id;d.innerHTML=`<img src="${src}"><b>${label}</b>`;
+ d.addEventListener('pointerdown',e=>{selected=id;contextoVoz='pieza-'+VOICE_KEY[id];playVoice(contextoVoz);refreshGuide();document.querySelectorAll('.piece').forEach(x=>x.classList.toggle('sel',x===d));showSlot(id);
+  const drag=document.createElement('img');drag.id='drag';drag.src=src;const dw=id==='pantalon'?118:82;drag.style.width=dw+'px';document.body.appendChild(drag);
+  const move=ev=>{drag.style.left=(ev.clientX-dw/2)+'px';drag.style.top=(ev.clientY-(id==='pantalon'?64:42))+'px'};move(e);
+  const up=ev=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);drag.remove();
+   const s=document.getElementById('slot-'+id);if(s){const r=s.getBoundingClientRect();if(Math.hypot(ev.clientX-(r.left+r.width/2),ev.clientY-(r.top+r.height/2))<140)tryPlace(id,id);else say('Casi… al círculo brillante')}};
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up)});
+ tray.appendChild(d)}
+function showSlot(id){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('show'));const s=document.getElementById('slot-'+id);if(s)s.classList.add('show')}
+function buildDiff(){const D=document.getElementById('diff');D.innerHTML='';DIFFS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;if(diff===i+1)b.className='on';b.onclick=()=>{diff=i+1;closePanel();startArmar()};D.appendChild(b)});menuLabel()}
+function moverBocina(destino,antes){const b=document.getElementById('renglon');if(antes)destino.insertBefore(b,antes);else destino.appendChild(b)}
+function bocinaAlBar(){moverBocina(document.getElementById('bar'),null)}
+function closePanel(){document.getElementById('panel').classList.remove('open');bocinaAlBar()}
+function openPanel(modo){const pn=document.getElementById('panel');pn.className='open '+modo;if(modo==='sorpresa')buildLevels();pn.querySelector('.sheet').scrollTop=0;moverBocina(pn.querySelector('.sheet'),document.getElementById('profSection'));document.getElementById('panelTitle').textContent=modo==='sorpresa'?'¡Sorpresa!':'A tu ritmo';document.getElementById('panelSub').textContent=modo==='sorpresa'?'¡La papa ya está armada! Te invito a disfrazarla':'Elige cómo quieres jugar';document.getElementById('closePanel').textContent=modo==='sorpresa'?'Cerrar':'¡A jugar!'}
+document.getElementById('menuBtn').onclick=()=>openPanel(fase==='armar'||fase==='inicio'?'ajustes':'sorpresa');
+document.getElementById('closePanel').onclick=closePanel;
+document.getElementById('panel').addEventListener('click',e=>{if(e.target.id==='panel')closePanel()});
+function startArmar(){document.getElementById('cuerpo').style.display='';fase='armar';contextoVoz='inicio-divertida';profElegida=false;placed=new Set();costumeStep=0;selected=null;buildLevels();buildDiff();
+ clearInterval(timerInt);timerSec=0;document.getElementById('timer').textContent=diff===5?'0:00 sin prisa':'';
+ if(diff===5)timerInt=setInterval(()=>{timerSec++;document.getElementById('timer').textContent=''+Math.floor(timerSec/60)+':'+String(timerSec%60).padStart(2,'0')+' sin prisa'},1000);
+ papa.querySelectorAll('.layer:not(#cuerpo),.slot,.guide').forEach(e=>e.remove());tray.innerHTML='';
+ const active=PIECES;need=active.length;const ordered=active;queue=[];ordered.forEach(([id,label,w,top,z,x])=>{const g=document.createElement('div');g.className='guide';g.id='guide-'+id;const GS={ojos:[150,74],nariz:[56,72],boca:[112,72]};g.style.width=(GS[id]?GS[id][0]:Math.min(w,110))+'px';g.style.height=(GS[id]?GS[id][1]:58)+'px';const GO={ojos:34,nariz:6,boca:0};g.style.top=(top+(GO[id]||8))+'px';g.style.left='calc(50% + '+(x||0)+'px)';g.style.opacity='0';papa.appendChild(g);slot(id,w,top,x||0);queue.push([id,label,`assets/sprites/${id.startsWith('pie-')?'pierna-'+id:id}.webp`])});
+ if(diff===3||diff===4)queue.sort(()=>Math.random()-.5);
+ renderTray();profCard();menuLabel();save();
+ say('¡Hola! ¿Cómo empezamos?')}
+function start(i){startArmar()}
+function tryPlace(id,target){if(id!==target||placed.has(id))return false;
+ placed.add(id);pop();
+ const p=PIECES.find(x=>x[0]===id);layer(id,`assets/sprites/${id.startsWith('pie-')?'pierna-'+id:id}.webp`,p[2],p[3],p[4],p[5]||0);
+ queue=queue.filter(q=>q[0]!==id);if(selected===id)selected=null;renderTray();
+ const s=document.getElementById('slot-'+id);if(s)s.remove();const g=document.getElementById('guide-'+id);if(g)g.remove();stars++;document.getElementById('stars').innerHTML='<span style="color:#c9930a">'+ICO.estrella+'</span> '+stars;save();
+ const r=papa.getBoundingClientRect();sparks(r.left+r.width/2,r.top+190);
+ const nm=namePiece(id);if(placed.size<need){say(nm+' Ya van '+placed.size+' de '+need);profCard()}else{say(nm+' ¡La papa está armada!');setTimeout(()=>sorpresa(),900)}return true}
+function undress(){papa.querySelectorAll('#layer-gorro,#layer-vestida').forEach(e=>e.remove());papa.querySelectorAll('.layer').forEach(e=>e.style.display='')}
+function sorpresa(){fase='sorpresa';contextoVoz='sorpresa';document.getElementById('stage').classList.remove('libre');costumeStep=0;profElegida=false;queue=[];selected=null;fanfare();papa.classList.add('celebrate');setTimeout(()=>papa.classList.remove('celebrate'),1750);const r=papa.getBoundingClientRect();sparks(r.left+r.width/2,r.top+170);say('🎉 ¡La papa está armada! ¡Sorpresa!');profCard();menuLabel();buildLevels();
+ tray.innerHTML='<button id="disfrazBtn" style="flex:1 1 80%;border:3px solid #fff;background:linear-gradient(#ff9ecb,#e7549c);color:#fff;border-radius:999px;padding:16px 10px;font-size:clamp(19px,5.4vw,23px);line-height:1.15;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #b03070;overflow-wrap:break-word"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-3a6 6 0 0 1 12 0v3"/><path d="M6 14h12"/></svg> ¡A disfrazarla!</button>';
+ document.getElementById('disfrazBtn').onclick=()=>openPanel('sorpresa');save();if(!restoring)playVoice('sorpresa');return true}
+function chooseProf(i){if(placed.size<need&&fase!=='sorpresa'&&fase!=='disfraz'&&fase!=='fin')return false;level=i;profElegida=true;fase='disfraz';costumeStep=0;contextoVoz='prof-'+PROFS[level][1];undress();closePanel();buildLevels();profCard();menuLabel();costume();save();if(!restoring)playVoice(contextoVoz);return true}
+function costume(){fase='disfraz';queue=[];tray.innerHTML='';const prof=PROFS[level][1];
+ if(costumeStep===0){say((diff===4?'Orden: ':'¡Completa! ')+'1º el sombrero');slot('gorro',170,6);queue=[['gorro','1º Sombrero',`assets/sprites/${prof}-gorro.webp`]];renderTray()}
+ else if(costumeStep===1){say(diff===4?'Orden: 2º la camisa':'¡Precioso! Ahora la camisa');slot('uniforme',190,250);queue=[['uniforme','2º Camisa',`assets/sprites/${prof}-vestida.webp`]];renderTray()}
+ else if(costumeStep===2){say(diff===4?'Orden: 3º el pantalón':'¡Precioso! Ahora el pantalón');const [pw,pt,ph]=PANTALON[prof];
+  const g=document.createElement('div');g.className='guide';g.id='guide-pantalon';g.style.width=pw+'px';g.style.height=ph+'px';g.style.top=pt+'px';g.style.opacity='0';
+  g.innerHTML=`<img src="assets/sprites/${prof}-pantalon.webp" alt="">`;papa.appendChild(g);
+  const sl=slot('pantalon',pw,pt);sl.style.width=pw+'px';sl.style.height=ph+'px';
+  queue=[['pantalon','3º Pantalón',`assets/sprites/${prof}-pantalon.webp`]];renderTray()}
+ else celebrate()}
+function placeCostume(id){const prof=PROFS[level][1];pop();
+ if(id==='gorro'){layer('gorro',`assets/sprites/${prof}-gorro.webp`,prof==='policia'?205:prof==='bombero'?200:190,prof==='profesor'?18:prof==='policia'?8:0,6);costumeStep=1}
+ else if(id==='uniforme'){papa.querySelectorAll('.layer').forEach(e=>e.style.display='none');layer('vestida',`assets/sprites/${prof}-vestida.webp`,268,-6,8);costumeStep=2}
+ else{const v=document.getElementById('layer-vestida');if(v){v.src=`assets/sprites/${prof}-vestida-pantalon.webp`;v.dataset.pantalon=prof;v.classList.remove('puesto');void v.offsetWidth;v.classList.add('puesto')}costumeStep=3}
+ queue=[];tray.innerHTML='';const s=document.getElementById('slot-'+id);if(s)s.remove();const gd=document.getElementById('guide-'+id);if(gd)gd.remove();const nm=namePiece(id);say(nm);
+ stars+=2;document.getElementById('stars').innerHTML='<span style="color:#c9930a">'+ICO.estrella+'</span> '+stars;save();const r=papa.getBoundingClientRect();sparks(r.left+r.width/2,r.top+170);setTimeout(costume,900);return true}
+const _try=tryPlace;tryPlace=function(id,t){if(id.startsWith('dist')){say('Esa pieza no va en la papa, prueba otra');return false}if(id==='gorro'||id==='uniforme'||id==='pantalon')return placeCostume(id);return _try(id,t)};
+const FRASE_MAGICA=['Cocinar con amor alimenta corazones.','Cuidar también es curar.','Ser valiente es ayudar.','Cuidar a todos nos hace familia.','Aprender es una aventura.'];
+const ENSENANZA=['El chef cuida a los demás con comida rica.','El médico ayuda a sentirnos mejor.','El bombero rescata y protege.','La policía protege y ayuda a las personas.','El profesor comparte lo que sabe.'];
+const FRASE_FINAL=FRASE_MAGICA.map((f,i)=>f+' '+ENSENANZA[i]);
+function celebrate(){fase='fin';contextoVoz='final-'+PROFS[level][1];clearInterval(timerInt);if(!doneProfs.includes(level))doneProfs.push(level);save();fanfare();profCard();say(FRASE_FINAL[level]);papa.classList.add('celebrate');const r=papa.getBoundingClientRect();sparks(r.left+r.width/2,r.top+180);setTimeout(()=>sparks(r.left+r.width/2,r.top+120),500);setTimeout(()=>sparks(r.left+40,r.top+90),900);setTimeout(()=>sparks(r.right-40,r.top+90),1250);if(!muted)setTimeout(()=>playVoice(contextoVoz),650);
+ tray.innerHTML=`<button onclick="startArmar()" style="flex:1 1 42%;border:3px solid #fff;background:linear-gradient(#57b6ff,#1976d2);color:#fff;border-radius:999px;padding:14px 8px;font-size:clamp(16px,4.6vw,19px);line-height:1.15;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #0003;overflow-wrap:break-word"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Armar otra vez</button><button onclick="undress();sorpresa()" style="flex:1 1 42%;border:0;background:#ffd84d;border-radius:999px;padding:14px 8px;font-size:clamp(15px,4.4vw,18px);line-height:1.15;font-weight:900;cursor:pointer;overflow-wrap:break-word"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-3a6 6 0 0 1 12 0v3"/><path d="M6 14h12"/></svg> Otro disfraz</button>`;
+ setTimeout(()=>papa.classList.remove('celebrate'),1750)}
+let retornoLeer=null;function cerrarLeerFn(){document.getElementById('leer').style.display='none';if(retornoLeer&&retornoLeer.id==='inicio')moverBocina(retornoLeer,document.querySelector('#inicio .vozRow'));else if(retornoLeer&&retornoLeer.classList.contains('sheet'))moverBocina(retornoLeer,document.getElementById('profSection'));else bocinaAlBar();retornoLeer=null}
+document.getElementById('leerBtn').onclick=()=>{const leer=document.getElementById('leer');if(leer.style.display==='flex'){cerrarLeerFn();return}retornoLeer=document.getElementById('renglon').parentElement;document.getElementById('profLeer').innerHTML=fase==='fin'?'<b>'+FRASE_MAGICA[level]+'</b><br>'+ENSENANZA[level]+'<br>'+PROFS[level][3]+' '+PROF_LUGAR[level]+'.':(fase==='disfraz'?'<b>'+PROFS[level][3]+' '+PROF_LUGAR[level]+'.</b>':'<b>Cuando la papa esté armada, llega la sorpresa: ¡a disfrazarla!</b>');leer.style.display='flex';moverBocina(document.querySelector('#leer .card'),document.getElementById('cerrarLeer'))};
+document.getElementById('cerrarLeer').onclick=cerrarLeerFn;
+function profText(){return PROFS[level][3]}
+document.getElementById('escucharBtn').onclick=()=>{if(muted){muted=false;aplicarSilencio();startMusic()}playVoice(contextoVoz)};
+(function(){const sv=loadSave();startArmar();
+ if(sv&&(sv.placed||[]).length){document.getElementById('inicio').classList.add('oculto');diff=sv.diff||1;stars=sv.stars||0;doneProfs=sv.doneProfs||[];level=sv.level||0;startArmar();document.getElementById('stars').innerHTML='<span style="color:#c9930a">'+ICO.estrella+'</span> '+stars;restoring=true;PIECES.forEach(([id])=>{if((sv.placed||[]).includes(id))tryPlace(id,id)});
+  if(placed.size>=need){if(sv.profElegida||(sv.costumeStep||0)>0){level=sv.level||0;profElegida=true;fase='disfraz';costumeStep=0;buildLevels();profCard();menuLabel();costume();if((sv.costumeStep||0)>=1)tryPlace('gorro','gorro');if((sv.costumeStep||0)>=2)tryPlace('uniforme','uniforme');if((sv.costumeStep||0)>=3)tryPlace('pantalon','pantalon')}else sorpresa()}
+  else{profCard();menuLabel();say('Seguimos armando: elige la pieza que quieras')}
+  restoring=false;stars=sv.stars||0;document.getElementById('stars').innerHTML='<span style="color:#c9930a">'+ICO.estrella+'</span> '+stars;save()}
+ else{fase='inicio';contextoVoz='inicio-divertida';moverBocina(document.getElementById('inicio'),document.querySelector('#inicio .vozRow'));profCard();menuLabel();save()}
+ document.getElementById('empezarBtn').onclick=()=>{try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}document.getElementById('inicio').classList.add('oculto');bocinaAlBar();startArmar();if(!muted){startMusic();playVoice('inicio-divertida')}}})();
+
+let voz=localStorage.getItem('okapizo-voz')||'mujer',lastVoice='inicio-divertida';const voiceAudio=new Audio();let voiceToken=0;
+function stopVoice(){voiceToken++;try{voiceAudio.pause();voiceAudio.currentTime=0;voiceAudio.removeAttribute('src');voiceAudio.load()}catch(e){}if(master&&!muted)master.gain.value=.9}
+function playVoice(k){lastVoice=k;if(muted)return;stopVoice();const tk=voiceToken;const badge=document.getElementById('vozPendiente');try{if(master)master.gain.value=.12;voiceAudio.src='assets/voz/'+voz+'-'+k+'.mp3';voiceAudio.onended=()=>{if(tk===voiceToken&&master&&!muted)master.gain.value=.9};const fail=()=>{if(tk!==voiceToken)return;if(master&&!muted)master.gain.value=.9;if(badge){badge.classList.add('show');clearTimeout(badge._t);badge._t=setTimeout(()=>badge.classList.remove('show'),2200)}};voiceAudio.onerror=fail;const pr=voiceAudio.play();if(pr)pr.then(()=>{if(badge)badge.classList.remove('show')}).catch(fail)}catch(e){}}
+function paintVoz(){document.querySelectorAll('[data-voz]').forEach(b=>b.classList.toggle('on',b.dataset.voz===voz))}
+document.querySelectorAll('[data-voz]').forEach(b=>b.onclick=e=>{e.stopPropagation();voz=b.dataset.voz;localStorage.setItem('okapizo-voz',voz);paintVoz();playVoice(lastVoice)});paintVoz();
+window.__test=async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const inicioVisible=!document.getElementById('inicio').classList.contains('oculto');
+ const textoInicio=document.getElementById('inicio').textContent;
+ const inicioSinProfesiones=!/Chef|Médico|Bombero|Policía|Profesor/.test(textoInicio);
+ const sinGuiaInicio=textoInicio.includes('¡Hola, amigos!')&&textoInicio.includes('oreja derecha')&&textoInicio.includes('oreja izquierda')&&textoInicio.includes('pieza que tú quieras')&&document.querySelectorAll('#inicio .ruta span').length===0&&!/primero|segundo|tercero/i.test(textoInicio);const audioInicioLibre='inicio-divertida';const piesJuntos=PIECES.filter(x=>x[0].startsWith('pie-')).every(x=>Math.abs(x[5])===31);
+ document.getElementById('inicio').classList.add('oculto');bocinaAlBar();diff=1;stars=0;startArmar();namedPieces=[];
+ const sinProfesionAlArmar=!/Chef|Médico|Bombero|Policía|Profesor/.test(document.getElementById('menuBtn').textContent+document.getElementById('fraseProf').textContent+msg.textContent);
+ const ordenEsperado=['ojos','oreja-izq','oreja-der','nariz','boca','bigote','mano-izq','mano-der','pie-izq','pie-der'];
+ const ordenPiezas=JSON.stringify(PIECES.map(x=>x[0]))===JSON.stringify(ordenEsperado);
+ const bandejaOrden=[...tray.querySelectorAll('.piece')].map(e=>e.dataset.id);
+ const sinBadges=tray.querySelectorAll('.orden').length===0;
+ const bocaPrimero=tryPlace('boca','boca')===true&&placed.size===1;
+ const brazoSegundo=tryPlace('mano-der','mano-der')===true&&placed.size===2;
+ const libre=bocaPrimero&&brazoSegundo&&sinBadges&&bandejaOrden.length===10;
+ for(const id of ['pie-izq','ojos','bigote','oreja-der','nariz','mano-izq','pie-der','oreja-izq'])tryPlace(id,id);
+ await wait(1150);
+ const sorpresaBoton=!!document.getElementById('disfrazBtn');
+ const sorpresaTexto=document.getElementById('fraseProf').textContent.includes('Sorpresa');
+ const panelCerradoTrasArmar=!document.getElementById('panel').classList.contains('open');
+ document.getElementById('disfrazBtn').click();await wait(250);
+ const caratula=document.querySelectorAll('#levels .pfoto').length;
+ const chefCard=document.querySelectorAll('#levels button')[0].textContent.includes('Chef')&&document.querySelectorAll('#levels .pfoto')[0].src.includes('chef-vestida-pantalon');
+ const panelSorpresa=document.getElementById('panel').classList.contains('sorpresa')&&document.getElementById('panelTitle').textContent.includes('Sorpresa');
+ chooseProf(2);namedPieces=[];
+ const profVisible=document.getElementById('menuBtn').textContent.includes('Bombero');const fondoBombero=document.getElementById('fondoProf').dataset.prof==='bombero'&&document.getElementById('fondoProf').classList.contains('on')&&document.getElementById('fondoProf').style.backgroundImage.includes('fondo-bombero-bien-lejos')&&document.getElementById('stage').classList.contains('enProfesion');const sombraVisible=getComputedStyle(document.getElementById('sombraPapa')).opacity==='1';const lugarVisible=document.getElementById('fraseProf').textContent.includes('estación de bomberos');
+ tryPlace('gorro','gorro');tryPlace('uniforme','uniforme');await wait(1150);
+ const guiaPantalon=(()=>{const g=document.getElementById('guide-pantalon');return !!g&&g.style.opacity==='0.5'&&tray.querySelector('.piece[data-id=pantalon]')!==null})();
+ const spritePantalon=(tray.querySelector('.piece[data-id=pantalon] img')||{}).src||'';
+ const bocinasPiezas=tray.querySelectorAll('.bocina').length;const bocinaGeneral=document.querySelectorAll('.bocina-general').length;
+ tryPlace('pantalon','pantalon');const pasoPantalon=costumeStep;await wait(1250);
+ const ok=!!document.getElementById('layer-vestida')&&document.getElementById('layer-vestida').dataset.pantalon==='bombero'&&costumeStep===3;
+ const otraVez2=tray.innerHTML.includes('Armar otra vez');const otroDisfraz=tray.innerHTML.includes('Otro disfraz');
+ const nombres=['ojos','oreja-izq','oreja-der','nariz','boca','bigote','mano-izq','mano-der','pie-izq','pie-der'].map(id=>PIECE_NAMES[id]);
+ const textos=PROFS.map(x=>x[3]);
+ const unaFila=document.querySelectorAll('#toprow > *').length===2;
+ const letrasGrandes=parseFloat(getComputedStyle(msg).fontSize)>=15;
+ const profesionesExplicativas=PROF_DESC.every(d=>document.getElementById('levels').textContent.includes(d));
+ const guardado=!!loadSave()&&loadSave().fase==='fin';
+ playVoice('pieza-oreja-derecha');playVoice('pieza-oreja-izquierda');const unaVoz=voiceAudio.src.includes('oreja-izquierda');stopVoice();
+ const sinLetrasFuera=(()=>{const els=[msg,document.querySelector('h1'),document.getElementById('menuBtn'),document.getElementById('fraseProf'),...document.querySelectorAll('#bar button')];return els.every(e=>e.scrollWidth<=e.clientWidth+2&&e.getBoundingClientRect().left>=-1&&e.getBoundingClientRect().right<=innerWidth+1)})();
+ diff=1;startArmar();
+ return{fondoBombero,sombraVisible,lugarVisible,inicioVisible,inicioSinProfesiones,sinGuiaInicio,audioInicioLibre,piesJuntos,fondoRetirado:getComputedStyle(document.getElementById('fondoProf')).filter,sinProfesionAlArmar,ordenPiezas,bandejaOrden,libre,bocaPrimero,brazoSegundo,sinBadges,sorpresaBoton,sorpresaTexto,panelCerradoTrasArmar,panelSorpresa,chefCard,caratula,profVisible,pantalon:ok,guiaPantalon,bocinasPiezas,bocinaGeneral,sinBocinasPorPieza:bocinasPiezas===0&&bocinaGeneral===1,spritePantalon:spritePantalon.split('/').pop(),pasoPantalon,papa:ok,nombresPiezas:nombres,totalNombres:nombres.length,piezas:PIECES.map(x=>x[0]),totalPiezas:need,profesiones:PROFS.map(x=>x[0]),unaFila,letrasGrandes,profesionesExplicativas,guardado,otraVez:otraVez2,otroDisfraz,textos,unaVoz,selectorVoz:document.querySelectorAll('[data-voz]').length,sinLetrasFuera,fraseTexto:document.getElementById('fraseProf').textContent}};
+
+window.__play=async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ await wait(1500);
+ document.getElementById('empezarBtn').click();await wait(15800);
+ for(const id of ['boca','mano-der','pie-izq','ojos','nariz','oreja-izq','bigote','pie-der','oreja-der','mano-izq']){showSlot(id);await wait(300);tryPlace(id,id);await wait(1450)}
+ await wait(6600);
+ document.getElementById('disfrazBtn').click();await wait(1500);
+ document.querySelectorAll('#levels button')[2].click();await wait(1100);
+ showSlot('gorro');await wait(450);tryPlace('gorro','gorro');await wait(1450);
+ showSlot('uniforme');await wait(450);tryPlace('uniforme','uniforme');await wait(1550);
+ showSlot('pantalon');await wait(650);tryPlace('pantalon','pantalon');await wait(2000);
+ document.getElementById('escucharBtn').click();await wait(7000);
+ [...tray.querySelectorAll('button')].find(b=>b.textContent.includes('Otro disfraz')).click();await wait(900);
+ document.getElementById('disfrazBtn').click();await wait(1300);
+ document.querySelectorAll('#levels button')[3].click();await wait(1000);
+ showSlot('gorro');await wait(400);tryPlace('gorro','gorro');await wait(1400);
+ showSlot('uniforme');await wait(400);tryPlace('uniforme','uniforme');await wait(1500);
+ showSlot('pantalon');await wait(600);tryPlace('pantalon','pantalon');await wait(2000);
+ document.getElementById('escucharBtn').click();await wait(6600);return true};
+
+/* Compañía integrada (antes capa aparte) */
+(function(){
+'use strict';
+var KEY='compania-papa-piloto',GREET='¡Qué bonita te está quedando!';
+var st={mode:'individual',turn:0,
+ names:['Tú','Mamá','Papá','Abuela'],photos:[null,null,null,null],
+ avatars:['👤','🤖','🤖','🤖'],companion:1};
+try{var d=JSON.parse(localStorage.getItem(KEY));if(d)for(var k in d)st[k]=d[k];}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var REACTS=['¡Bien! Sigue así ','Estoy contigo, sin prisa ','¡Qué bien lo haces! ','A tu ritmo, yo te acompaño ∞','¡Eso! Me gusta verte jugar '];
+var ri=0,lastReact=0;
+var bar=document.createElement('div');bar.id='compBar';document.body.appendChild(bar);
+function who(){return st.mode==='individual'?st.companion:st.turn;}
+function avatarHTML(p){
+ if(st.photos[p])return '<img src="'+st.photos[p]+'" alt="">';
+ var a=st.avatars[p];
+ if(st.mode==='individual'&&p===st.companion)return (a&&a!=='👤'&&a!=='🤖')?a:'💛';
+ return a||'👤';
+}
+function render(react){
+ var p=who(),ia=st.mode==='individual';
+ bar.innerHTML='<div class="cAvatar" id="cAvatar" title="Toca para poner nombre y foto">'+avatarHTML(p)+'</div>'
+  +'<div class="cWho"><div class="cName" id="cName">'+esc(st.names[p])+'</div>'+'</div>'
+  +'<div class="cReact" id="cReact">'+esc(react||(ia?GREET:'Turno de '+st.names[p]+' · a jugar en familia'))+'</div>'
+  +(ia?'<button id="cMode">Familia</button>'
+      :'<button id="cPass">Pasar turno</button><button id="cMode">Individual</button>');
+ document.getElementById('cAvatar').onclick=function(){openEditor(p);};
+ document.getElementById('cName').onclick=function(){openEditor(p);};
+ document.getElementById('cMode').onclick=function(){
+  st.mode=st.mode==='individual'?'familia':'individual';save();render();};
+ var pass=document.getElementById('cPass');
+ if(pass)pass.onclick=function(){st.turn=(st.turn+1)%4;save();
+  render('Ahora juega '+st.names[st.turn]+' · pásale el teléfono');};
+}
+function openEditor(p){
+ var ov=document.getElementById('compOverlay');
+ if(!ov){ov=document.createElement('div');ov.id='compOverlay';document.body.appendChild(ov);}
+ var ia=st.mode==='individual'&&p===st.companion;
+ ov.innerHTML='<div class="editor"><h2>Tu compañía <span class="gold">∞</span></h2>'
+  +'<div class="edAvatar">'+avatarHTML(p)+'</div>'
+  +'<p class="edLbl">Nombre de tu ser querido</p>'
+  +'<input type="text" id="cEdName" maxlength="14" value="'+esc(st.names[p])+'" placeholder="Mamá, Papá, Abuela, Tío…">'
+  +'<p class="edLbl">Avatar</p><div class="edAvatars">'
+  +['💛','🦁','🐼','🦋','⭐','❤️','🌸','⚽'].map(function(a){
+     return '<button data-av="'+a+'" class="'+(st.avatars[p]===a?'on':'')+'">'+a+'</button>';}).join('')
+  +'</div><label class="edPhoto">Poner una foto (opcional)<input type="file" id="cEdFile" accept="image/*" hidden></label>'
+  +(st.photos[p]?'<button class="edRemove" id="cEdRemove">Quitar la foto</button>':'')
+  +'<p class="edNote">'+(ia?'Es la <b>IA</b> del juego que te acompaña: ponle el nombre y la foto de un ser querido para sentir compañía, pero <b>no es esa persona de verdad</b>.'
+     :'Nombre y foto de quien juega en esta pantalla, por turnos.')+' La foto se guarda solo en este teléfono.</p>'
+  +'<div class="edBtns"><button class="edClose" id="cEdClose">Cerrar</button><button class="edSave" id="cEdSave">Guardar</button></div></div>';
+ ov.hidden=false;
+ ov.querySelectorAll('[data-av]').forEach(function(b){b.onclick=function(){
+  st.avatars[p]=b.dataset.av;st.photos[p]=null;save();openEditor(p);render();};});
+ document.getElementById('cEdFile').onchange=function(){
+  var file=this.files[0];if(!file)return;var img=new Image();
+  img.onload=function(){var c=document.createElement('canvas');c.width=c.height=256;
+   var x=c.getContext('2d'),m=Math.min(img.width,img.height);
+   x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);
+   st.photos[p]=c.toDataURL('image/jpeg',.82);save();URL.revokeObjectURL(img.src);
+   openEditor(p);render();};
+  img.src=URL.createObjectURL(file);};
+ var rm=document.getElementById('cEdRemove');
+ if(rm)rm.onclick=function(){st.photos[p]=null;save();openEditor(p);render();};
+ document.getElementById('cEdClose').onclick=function(){ov.hidden=true;};
+ document.getElementById('cEdSave').onclick=function(){
+  var n=document.getElementById('cEdName').value.trim();
+  if(n)st.names[p]=n.slice(0,14);save();ov.hidden=true;render();};
+}
+document.addEventListener('click',function(e){
+ if(st.mode!=='individual')return;
+ if(e.target.closest('#compBar,#compOverlay'))return;
+ var now=Date.now();if(now-lastReact<6000)return;lastReact=now;
+ var el=document.getElementById('cReact');
+ if(el)el.textContent=REACTS[ri++%REACTS.length];
+},true);
+render();
+window.__compania={get state(){return st;},render:render,openEditor:openEditor};
+})();
+
+</script><!-- correcciones24: escaparate Papa + voz de padres local -->
+<style>
+#escBtn{position:absolute;right:10px;bottom:332px;z-index:40;border:3px solid #fff;background:linear-gradient(#ff9ecb,#e7549c);color:#fff;border-radius:999px;padding:12px 16px;font:900 17px Inter,system-ui,sans-serif;box-shadow:0 5px 0 #b03070;cursor:pointer}
+#escBtn:active{transform:scale(.97)}
+#vozFamBtn{position:absolute;right:10px;bottom:388px;z-index:40;border:3px solid #fff;background:linear-gradient(#57b6ff,#1976d2);color:#fff;border-radius:999px;padding:10px 14px;font:900 15px Inter,system-ui,sans-serif;box-shadow:0 5px 0 #0d4d8a;cursor:pointer;display:none}
+#esc{position:absolute;inset:0;z-index:60;background:rgba(0,39,92,.45);display:none;align-items:flex-end;justify-content:center}
+#esc.open{display:flex}
+#esc .sheet{background:#fffaf1;width:100%;max-height:94%;overflow:auto;border-radius:28px 28px 0 0;padding:16px 14px 22px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#00275c}
+#esc h2{margin:2px 0 4px;font-size:26px;text-align:center}
+#esc .sub{text-align:center;font-size:16px;line-height:1.35;margin:0 0 12px}
+#escTabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+#escTabs button{border:2px solid #f0a818;background:#fff;color:#00275c;border-radius:999px;padding:10px 14px;font:800 16px inherit;cursor:pointer}
+#escTabs button.on{background:#00275c;color:#fff;border-color:#00275c}
+#escGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#escGrid button{border:3px solid #f3ddba;background:#fff;border-radius:20px;padding:10px 4px 8px;cursor:pointer;font-family:inherit;color:#00275c;min-height:104px}
+#escGrid button.on{border-color:#e7549c;background:#fff0f6;box-shadow:0 0 0 3px #ffd3e6}
+#escGrid .emo{font-size:44px;line-height:1.15;display:block}
+#escGrid .nom{font-size:14.5px;font-weight:800;line-height:1.15;display:block;margin-top:4px}
+#escGrid .dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;vertical-align:-2px;margin-right:4px}
+#esc .fila{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+#esc .fila button{border:0;border-radius:999px;padding:13px 22px;font:900 17px inherit;cursor:pointer}
+#escCerrar{background:#00275c;color:#fff}
+#escQuitar{background:#ffe3ee;color:#a3135c}
+.wear{position:absolute;left:50%;transform:translateX(-50%);z-index:12;pointer-events:none;text-align:center;line-height:1}
+#wear-sombrero{top:-34px;font-size:104px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+#wear-camisa{top:244px;width:204px;height:116px;clip-path:polygon(28% 0,72% 0,100% 22%,86% 42%,82% 100%,18% 100%,14% 42%,0 22%);display:flex;align-items:center;justify-content:center;font-size:46px;box-sizing:border-box}
+#wear-pantalon{top:348px;width:164px;height:96px;clip-path:polygon(6% 0,94% 0,100% 100%,58% 100%,50% 38%,42% 100%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:38px;box-sizing:border-box}
+#wear-accesorio{top:96px;font-size:88px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+#wear-accesorio.lado{left:auto;right:-58px;transform:none;top:250px;font-size:76px}
+#wear-accesorio.torso{top:246px;font-size:92px}
+#padresBox{display:none;background:#fff;border:3px solid #cfe4f7;border-radius:22px;padding:16px}
+#padresBox.open{display:block}
+#padresBox h3{margin:0 0 8px;font-size:22px;text-align:center}
+#padresBox p{font-size:17px;line-height:1.5;margin:8px 0}
+#padresBox label{font-size:17px;font-weight:800;display:block;margin:14px 0 6px}
+#padresBox input,#padresBox textarea{width:100%;box-sizing:border-box;font:400 18px Inter,system-ui,sans-serif;padding:12px;border:2px solid #bcd6f2;border-radius:14px;color:#00275c;background:#fff}
+#padresBox .priv{background:#eef6ff;border-radius:14px;padding:10px 12px;font-size:16px}
+#padresBox .rec{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#padresBox .rec button{flex:1 1 42%;border:0;border-radius:999px;padding:14px 10px;font:900 17px inherit;cursor:pointer}
+#recBtn{background:#e63946;color:#fff}
+#recBtn.grabando{background:#7a0c18;animation:recPulse 1s infinite}
+@keyframes recPulse{50%{opacity:.65}}
+#playFamBtn{background:#1976d2;color:#fff}
+#delFamBtn{background:#ffe3ee;color:#a3135c}
+#saveProfBtn{background:#f0a818;color:#00275c}
+#famEstado{font-size:17px;font-weight:800;text-align:center;min-height:24px;margin-top:12px}
+#famCard{display:none;background:#fff7e6;border:2px solid #f0a818;border-radius:16px;padding:12px;margin-top:12px}
+#famCard b{font-size:19px}
+#famCard p{font-size:17px}
+@media(max-width:360px){#escGrid{grid-template-columns:repeat(2,1fr)}#escBtn{bottom:340px;font-size:15px;padding:10px 13px}}
+</style>
+<button id="vozFamBtn" aria-label="Escuchar la voz de mi familia">▶ Voz de mi familia</button>
+<button id="escBtn" aria-label="Abrir el escaparate de ropa">👗 Escaparate</button>
+<div id="esc" role="dialog" aria-label="Escaparate de la papa divertida"><div class="sheet">
+<h2>👗 Escaparate</h2>
+<p class="sub">Toca una prenda y la papa se la pone.<br>Tócala otra vez para quitársela.</p>
+<div id="escTabs" role="tablist"></div>
+<div id="escGrid"></div>
+<div id="padresBox">
+<h3>🎙️ Para mamá y papá</h3>
+<p>Aquí pueden crear su profesión y grabar su voz explicando qué hacen, para que su niño o niña la escuche en el juego.</p>
+<p class="priv">🔒 La voz se guarda <b>solo en este teléfono</b>. No se sube a internet y nadie más la escucha.</p>
+<label for="famNombre">¿Cuál es tu profesión?</label>
+<input id="famNombre" maxlength="40" placeholder="Ejemplo: Soy enfermera">
+<label for="famTexto">¿Qué haces en tu trabajo? Escríbelo aquí para que también se pueda leer:</label>
+<textarea id="famTexto" rows="3" maxlength="300" placeholder="Ejemplo: Cuido a las personas y les ayudo a sentirse mejor."></textarea>
+<p><b>Para grabar:</b> toca el botón rojo, habla con calma y toca otra vez para parar. Después toca «Escuchar» para oír cómo quedó.</p>
+<div class="rec">
+<button id="recBtn">● Grabar mi voz</button>
+<button id="playFamBtn">▶ Escuchar</button>
+<button id="saveProfBtn">💾 Guardar profesión</button>
+<button id="delFamBtn">Borrar voz</button>
+</div>
+<div id="famEstado" role="status"></div>
+<div id="famCard"><b id="famCardNombre"></b><p id="famCardTexto"></p></div>
+</div>
+<div class="fila"><button id="escQuitar">Quitar todo</button><button id="escCerrar">¡A jugar!</button></div>
+</div></div>
+<script>
+(function(){
+var CATS={
+ sombreros:{label:'🎩 Sombreros',slot:'sombrero',items:[
+  ['Sombrero vaquero','🤠','#b5651d'],['Gorra azul','🧢','#1976d2'],['Corona dorada','👑','#f0a818'],
+  ['Sombrero de fiesta','🥳','#e7549c'],['Casco de bombero','⛑️','#e63946'],['Gorro de chef','👨‍🍳','#ffffff'],
+  ['Sombrero de paja','👒','#e8c872'],['Gorro de invierno','🧶','#7b4bb5'],['Diadema de flores','🌸','#ff9ecb'],
+  ['Sombrero pirata','🏴‍☠️','#263238'],['Casco espacial','🚀','#90caf9'],['Birrete','🎓','#00275c']]},
+ camisas:{label:'👕 Camisas',slot:'camisa',items:[
+  ['Camisa roja','👕','#e63946'],['Camisa azul','👕','#1976d2'],['Camisa verde','👕','#2a9d5c'],
+  ['Camisa amarilla','👕','#ffd23f'],['Camisa rosa','👚','#ff9ecb'],['Camisa morada','👕','#7b4bb5'],
+  ['Camisa naranja','👕','#f4841f'],['Camisa turquesa','👕','#17a2b8'],['Camisa blanca','👕','#ffffff'],
+  ['Camisa de flores','🌺','#ffb3d1'],['Camisa arcoíris','🌈','#c5a3ff'],['Camisa estrella','⭐','#ffe082']]},
+ pantalones:{label:'👖 Pantalones',slot:'pantalon',items:[
+  ['Pantalón azul','👖','#2456a6'],['Pantalón rojo','👖','#c62828'],['Pantalón verde','👖','#2e7d32'],
+  ['Pantalón rosa','👖','#f48fb1'],['Pantalón morado','👖','#6a3fb5'],['Pantalón amarillo','👖','#f9a825'],
+  ['Pantalón turquesa','👖','#00838f'],['Pantalón naranja','👖','#ef6c00'],['Pantalón marrón','👖','#795548'],
+  ['Pantalón de flores','🌼','#a5d6a7'],['Pantalón rayas','🦓','#b0bec5'],['Pantalón corazón','💛','#ffe082']]},
+ accesorios:{label:'👜 Accesorios',slot:'accesorio',items:[
+  ['Gafas de sol','🕶️','#263238','cara'],['Gafas redondas','👓','#5d4037','cara'],
+  ['Bolso rosa','👜','#e7549c','lado'],['Mochila azul','🎒','#1976d2','lado'],
+  ['Chaleco amarillo','🦺','#ffd23f','torso'],['Chaleco naranja','🦺','#f4841f','torso'],
+  ['Corbata','👔','#c62828','torso'],['Bufanda','🧣','#7b4bb5','torso'],
+  ['Collar de perlas','📿','#f5f5f5','torso'],['Reloj','⌚','#90a4ae','lado'],
+  ['Paraguas','☂️','#7b4bb5','lado'],['Flor en la mano','🌻','#f0a818','lado']]},
+ ninas:{label:'🎀 Niñas',slot:'accesorio',items:[
+  ['Lazo rosa','🎀','#ff6fae','cabeza'],['Lazo rojo','🎀','#e63946','cabeza'],
+  ['Diadema flor','🌸','#ffb3d1','cabeza'],['Corona princesa','👑','#ffd54f','cabeza'],
+  ['Vestido rosa','👗','#ff9ecb','camisa'],['Vestido morado','👗','#b388ff','camisa'],
+  ['Vestido turquesa','👗','#4dd0e1','camisa'],['Falda de flores','🌺','#f8bbd0','pantalon'],
+  ['Falda arcoíris','🌈','#ce93d8','pantalon'],['Bolso corazón','💖','#ff6fae','lado'],
+  ['Collar estrella','⭐','#ffe082','torso'],['Zapatillas baile','🩰','#f8bbd0','lado']]}
+};
+var sel={};try{sel=JSON.parse(localStorage.getItem('okapizo-papa-escaparate')||'{}')}catch(e){}
+var tab='sombreros';
+var esc=document.getElementById('esc'),grid=document.getElementById('escGrid'),tabs=document.getElementById('escTabs'),papaEl=document.getElementById('papa');
+function saveSel(){try{localStorage.setItem('okapizo-papa-escaparate',JSON.stringify(sel))}catch(e){}}
+function wear(slot,item){
+ var old=document.getElementById('wear-'+slot);if(old)old.remove();
+ if(!item)return;
+ var d=document.createElement('div');d.id='wear-'+slot;d.className='wear';d.textContent=item[1];d.setAttribute('aria-label',item[0]);
+ if(slot==='camisa'||slot==='pantalon')d.style.background=item[2];
+ if(slot==='accesorio'){var pos=item[3]||'cara';if(pos==='lado')d.classList.add('lado');else if(pos==='torso')d.classList.add('torso');else if(pos==='cabeza'){d.style.top='-30px';d.style.fontSize='84px'}}
+ papaEl.appendChild(d);
+}
+function applyAll(){['sombrero','camisa','pantalon','accesorio'].forEach(function(s){wear(s,sel[s]||null)})}
+function buildTabs(){
+ tabs.innerHTML='';
+ Object.keys(CATS).forEach(function(k){
+  var b=document.createElement('button');b.textContent=CATS[k].label;b.className=k===tab?'on':'';
+  b.setAttribute('aria-label','Ver '+CATS[k].label);b.onclick=function(){tab=k;buildTabs();buildGrid()};tabs.appendChild(b);
+ });
+ var bp=document.createElement('button');bp.textContent='🎙️ Padres';bp.className=tab==='padres'?'on':'';
+ bp.setAttribute('aria-label','Profesión y voz de mamá y papá');bp.onclick=function(){tab='padres';buildTabs();buildGrid()};tabs.appendChild(bp);
+}
+function buildGrid(){
+ var padres=document.getElementById('padresBox');
+ if(tab==='padres'){grid.innerHTML='';grid.style.display='none';padres.classList.add('open');return}
+ grid.style.display='grid';padres.classList.remove('open');
+ var cat=CATS[tab];grid.innerHTML='';
+ cat.items.forEach(function(item){
+  var slot=(tab==='ninas'&&item[3]&&(item[3]==='camisa'||item[3]==='pantalon'))?item[3]:cat.slot;
+  var b=document.createElement('button');
+  var puesta=sel[slot]&&sel[slot][0]===item[0];
+  b.className=puesta?'on':'';b.setAttribute('aria-label',(puesta?'Quitar ':'Poner ')+item[0]);
+  b.innerHTML='<span class="emo">'+item[1]+'</span><span class="nom"><span class="dot" style="background:'+item[2]+'"></span>'+item[0]+'</span>';
+  b.onclick=function(){
+   if(sel[slot]&&sel[slot][0]===item[0])delete sel[slot];else sel[slot]=item;
+   saveSel();applyAll();buildGrid();
+   try{say(sel[slot]?('¡'+item[0]+'! ¡Qué bonita se ve la papa!'):'Ya se lo quitó')}catch(e){}
+   try{pop()}catch(e){}
+  };
+  grid.appendChild(b);
+ });
+}
+document.getElementById('escBtn').onclick=function(){esc.classList.add('open');buildTabs();buildGrid();esc.querySelector('.sheet').scrollTop=0};
+document.getElementById('escCerrar').onclick=function(){esc.classList.remove('open')};
+esc.addEventListener('click',function(e){if(e.target===esc)esc.classList.remove('open')});
+document.getElementById('escQuitar').onclick=function(){sel={};saveSel();applyAll();buildGrid();try{say('La papa se quitó todo')}catch(e){}};
+applyAll();
+
+/* Voz de padres: solo en este teléfono (IndexedDB), texto legible guardado local */
+var estado=document.getElementById('famEstado'),recBtn=document.getElementById('recBtn');
+var famAudio=new Audio(),famURL=null,recorder=null,chunks=[],stream=null;
+function setEstado(t){estado.textContent=t}
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('okapizo-papa-voz',1);r.onupgradeneeded=function(){r.result.createObjectStore('voz')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbSet(blob){return idb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('voz','readwrite');tx.objectStore('voz').put(blob,'familia');tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})})}
+function idbGet(){return idb().then(function(db){return new Promise(function(res,rej){var rq=db.transaction('voz').objectStore('voz').get('familia');rq.onsuccess=function(){res(rq.result||null)};rq.onerror=function(){rej(rq.error)}})})}
+function idbDel(){return idb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('voz','readwrite');tx.objectStore('voz').delete('familia');tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})})}
+function mostrarProfesion(){
+ var nombre='',texto='';
+ try{var p=JSON.parse(localStorage.getItem('okapizo-papa-profesion-familia')||'null');if(p){nombre=p.nombre||'';texto=p.texto||''}}catch(e){}
+ document.getElementById('famNombre').value=nombre;document.getElementById('famTexto').value=texto;
+ var card=document.getElementById('famCard');
+ if(nombre||texto){card.style.display='block';document.getElementById('famCardNombre').textContent=nombre;document.getElementById('famCardTexto').textContent=texto}
+ else card.style.display='none';
+}
+function cargarVoz(){
+ idbGet().then(function(blob){
+  if(blob){if(famURL)URL.revokeObjectURL(famURL);famURL=URL.createObjectURL(blob);famAudio.src=famURL;document.getElementById('vozFamBtn').style.display='block';setEstado('✅ La voz de tu familia ya está guardada en este teléfono.')}
+ }).catch(function(){});
+}
+function playFam(){
+ if(!famURL){setEstado('Todavía no hay voz grabada. Toca «Grabar mi voz» para grabarla.');return}
+ try{stopVoice()}catch(e){}
+ famAudio.currentTime=0;var p=famAudio.play();
+ if(p)p.catch(function(){setEstado('No se pudo reproducir. Toca otra vez «Escuchar».')});
+}
+document.getElementById('playFamBtn').onclick=playFam;
+document.getElementById('vozFamBtn').onclick=playFam;
+document.getElementById('saveProfBtn').onclick=function(){
+ var nombre=document.getElementById('famNombre').value.trim(),texto=document.getElementById('famTexto').value.trim();
+ try{localStorage.setItem('okapizo-papa-profesion-familia',JSON.stringify({nombre:nombre,texto:texto}))}catch(e){}
+ mostrarProfesion();setEstado('✅ Profesión guardada. Se puede leer aquí y en el juego.');
+};
+document.getElementById('delFamBtn').onclick=function(){
+ idbDel().then(function(){if(famURL)URL.revokeObjectURL(famURL);famURL=null;famAudio.removeAttribute('src');document.getElementById('vozFamBtn').style.display='none';setEstado('Voz borrada de este teléfono.')}).catch(function(){setEstado('No se pudo borrar. Inténtalo otra vez.')});
+};
+recBtn.onclick=function(){
+ if(recorder&&recorder.state==='recording'){recorder.stop();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+  setEstado('Este navegador no permite grabar aquí. Prueba abriendo OKAPIZO en Chrome.');return}
+ setEstado('Pidiendo permiso para usar el micrófono…');
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+  stream=s;chunks=[];recorder=new MediaRecorder(s);
+  recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  recorder.onstop=function(){
+   recBtn.classList.remove('grabando');recBtn.textContent='● Grabar mi voz';
+   if(stream)stream.getTracks().forEach(function(t){t.stop()});
+   var blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+   if(!blob.size){setEstado('No se grabó nada. Inténtalo otra vez, hablando cerca del teléfono.');return}
+   idbSet(blob).then(function(){cargarVoz();setEstado('✅ ¡Grabado! Toca «Escuchar» para oír tu voz.')})
+    .catch(function(){setEstado('No se pudo guardar en este teléfono. Inténtalo otra vez.')});
+  };
+  recorder.start();recBtn.classList.add('grabando');recBtn.textContent='■ Parar de grabar';
+  setEstado('🔴 Grabando… habla con calma. Toca «Parar» cuando termines.');
+ }).catch(function(){
+  setEstado('No se dio permiso al micrófono. Toca «Permitir» cuando el teléfono lo pida e inténtalo otra vez.');
+ });
+};
+mostrarProfesion();cargarVoz();
+window.__escaparate={CATS:CATS,get sel(){return sel},open:function(){document.getElementById('escBtn').click()}};
+})();
+</script>
+<!-- correcciones27: Papa borrador 4-8 funcional, paginas limpias por boton, sin imagenes sobrepuestas -->
+<style>
+/* Paginas completas y limpias: fondo solido crema, una sola pagina visible, nada del juego detras */
+#inicio{background:#fffaf1!important;overflow-y:auto;justify-content:flex-start;padding:18px 16px 24px}
+#inicio .badge{background:#00275c}
+#inicio .titulo{color:#00275c;text-shadow:none;font-size:clamp(34px,9.5vw,44px)}
+#inicio .titulo span{font-size:clamp(40px,11.5vw,54px)}
+#inicio .edadChip{margin-top:8px;background:#fff;border:2px solid #f0a818;color:#00275c;font-weight:900;font-size:16px;padding:7px 16px;border-radius:999px}
+#inicio .hola{box-shadow:none;border-color:#f3ddba}
+#inicio .avatarPapa{zoom:.62;margin-top:6px}
+#inicio .generoRow{display:flex;gap:10px;width:100%;max-width:380px;margin-top:10px}
+#inicio .generoRow button{flex:1;border:3px solid #f3ddba;background:#fff;color:#00275c;font:900 18px Inter,system-ui,sans-serif;border-radius:20px;padding:13px 6px;cursor:pointer}
+#inicio .generoRow button.on{border-color:#f0a818;background:#fff3c4;box-shadow:0 0 0 3px #ffd84d}
+#inicio .hubGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px;margin-top:12px}
+#inicio .hubGrid button{border:3px solid #f3ddba;background:#fff;color:#00275c;font:900 17px Inter,system-ui,sans-serif;border-radius:20px;padding:15px 6px;cursor:pointer;line-height:1.2}
+#inicio .hubGrid button:active{transform:scale(.98)}
+#inicio #empezarBtn{position:static;margin-top:12px}
+#panel,#esc,#leer{background:#fffaf1!important;align-items:stretch!important;justify-content:center;padding:0!important}
+#panel .sheet,#esc .sheet{background:#fffaf1!important;border-radius:0!important;border-top:0!important;box-shadow:none!important;max-height:100%!important;height:100%;width:100%;padding:18px 16px 24px;overflow-y:auto}
+#leer .card{box-shadow:none;border:3px solid #f3ddba;max-height:100%;width:100%;max-width:430px;border-radius:0;text-align:left}
+#leer .card h2{text-align:center;color:#00275c}
+#panel h2,#esc h2{color:#00275c;text-shadow:none}
+.paginaVolver{display:block;margin:0 auto 10px;border:2px solid #f0a818;background:#fff;color:#00275c;font:900 16px Inter,system-ui,sans-serif;border-radius:999px;padding:10px 22px;cursor:pointer}
+/* En el juego: botones en su fila, sin flotar sobre la papa */
+#escBtn,#vozFamBtn{position:static!important;box-shadow:none!important}
+#papaNav{position:absolute;top:158px;left:16px;right:16px;z-index:23;display:flex;gap:8px;justify-content:center}
+#papaNav button{flex:1;min-width:0;border:3px solid #fff;border-radius:999px;padding:10px 6px;font:900 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden}
+#navInicio{background:#ffffffdd;color:#14508f}
+#papa{top:196px}
+#stage.libre #papa{top:196px}
+#stage.enProfesion #papa{top:250px}
+@media(max-width:360px){#papaNav{left:10px;right:10px}#papaNav button{font-size:13.5px;padding:9px 3px}#papa{top:206px}}
+/* Papa nina bonita: cabello con coleta y lazo, sin bigote */
+#cabelloNina{display:none;position:absolute;left:calc(50% + 76px);top:48px;width:30px;height:112px;background:linear-gradient(#8a5a2b,#6b421c);border-radius:28px 28px 34px 34px;z-index:5;transform:rotate(7deg);pointer-events:none}
+#cabelloNina::before{content:'';position:absolute;left:-142px;top:-26px;width:158px;height:40px;background:linear-gradient(#96652f,#7a4d20);border-radius:90px 90px 30px 30px}
+#cabelloNina::after{content:'🎀';position:absolute;left:-30px;top:-44px;font-size:36px}
+body.papa-nina #cabelloNina{display:block}
+body.papa-nina #layer-bigote{display:none!important}
+#cabelloInicio{display:none;position:absolute;left:calc(50% + 46px);top:34px;width:20px;height:78px;background:linear-gradient(#8a5a2b,#6b421c);border-radius:20px;z-index:6;transform:rotate(7deg);pointer-events:none}
+#cabelloInicio::before{content:'';position:absolute;left:-98px;top:-16px;width:108px;height:30px;background:linear-gradient(#96652f,#7a4d20);border-radius:60px 60px 22px 22px}
+#cabelloInicio::after{content:'🎀';position:absolute;left:-24px;top:-20px;font-size:32px}
+body.papa-nina #cabelloInicio{display:block}
+body.papa-nina .avatarPapa img[src*="bigote"]{display:none!important}
+</style>
+<script>
+(function(){
+var stage=document.getElementById('stage'),inicio=document.getElementById('inicio');
+/* Cabello nina en juego e inicio */
+var cab=document.createElement('div');cab.id='cabelloNina';cab.setAttribute('aria-hidden','true');document.getElementById('papa').appendChild(cab);
+var av=inicio.querySelector('.avatarPapa');if(av){var ci=document.createElement('div');ci.id='cabelloInicio';av.appendChild(ci)}
+/* Inicio como el borrador: edad, nino/nina, hub de paginas */
+var chip=document.createElement('div');chip.className='edadChip';chip.textContent='⭐ Para niños de 4 a 8 años ⭐';
+var titulo=inicio.querySelector('.titulo');titulo.after(chip);
+var genero=document.createElement('div');genero.className='generoRow';genero.setAttribute('role','group');genero.setAttribute('aria-label','Elige papa niño o papa niña');
+genero.innerHTML='<button type="button" id="genNino">👦 Papa niño</button><button type="button" id="genNina">👧 Papa niña</button>';
+var vozRow=inicio.querySelector('.vozRow');inicio.insertBefore(genero,vozRow);
+function setGenero(nina){document.body.classList.toggle('papa-nina',nina);
+ document.getElementById('genNino').classList.toggle('on',!nina);
+ document.getElementById('genNina').classList.toggle('on',nina);
+ try{localStorage.setItem('okapizo-papa-genero',nina?'nina':'nino')}catch(e){}}
+document.getElementById('genNino').onclick=function(){setGenero(false)};
+document.getElementById('genNina').onclick=function(){setGenero(true)};
+try{setGenero(localStorage.getItem('okapizo-papa-genero')==='nina')}catch(e){setGenero(false)}
+var hub=document.createElement('div');hub.className='hubGrid';
+hub.innerHTML='<button type="button" id="hubProf">🎩<br>Elige tu profesión</button><button type="button" id="hubEsc">👗<br>Escaparate</button><button type="button" id="hubPadres">🎙️<br>Padres: graba tu voz</button><button type="button" id="hubLeer">📖<br>Cómo jugar</button>';
+inicio.insertBefore(hub,document.getElementById('empezarBtn'));
+function entrarJuego(){inicio.classList.add('oculto');try{bocinaAlBar()}catch(e){}}
+function abrirProfesiones(){entrarJuego();
+ try{startArmar();restoring=true;PIECES.forEach(function(p){tryPlace(p[0],p[0])});restoring=false}catch(e){}
+ setTimeout(function(){try{openPanel('sorpresa')}catch(e){}},1000)}
+function abrirEscaparate(padres){entrarJuego();document.getElementById('escBtn').click();
+ if(padres){var tabs=document.querySelectorAll('#escTabs button');tabs.forEach(function(b){if(b.textContent.indexOf('Padres')>-1)b.click()})}}
+document.getElementById('hubProf').onclick=abrirProfesiones;
+document.getElementById('hubEsc').onclick=function(){abrirEscaparate(false)};
+document.getElementById('hubPadres').onclick=function(){abrirEscaparate(true)};
+document.getElementById('hubLeer').onclick=function(){document.getElementById('leerBtn').click()};
+/* Fila de navegacion en el juego, en su sitio, sin flotar */
+var nav=document.createElement('div');nav.id='papaNav';
+var bInicio=document.createElement('button');bInicio.id='navInicio';bInicio.type='button';bInicio.textContent='🏠 Inicio';
+bInicio.setAttribute('aria-label','Volver a la página de inicio de la papa');
+bInicio.onclick=function(){inicio.classList.remove('oculto');inicio.scrollTop=0};
+nav.appendChild(bInicio);
+var escBtn=document.getElementById('escBtn');nav.appendChild(escBtn);
+var vozFam=document.getElementById('vozFamBtn');nav.appendChild(vozFam);
+stage.appendChild(nav);
+/* Boton Volver limpio en cada pagina */
+function volver(sheet,cerrar){if(!sheet||sheet.querySelector('.paginaVolver'))return;
+ var b=document.createElement('button');b.type='button';b.className='paginaVolver';b.textContent='← Volver';
+ b.setAttribute('aria-label','Volver al juego');b.onclick=cerrar;sheet.insertBefore(b,sheet.firstChild)}
+volver(document.querySelector('#panel .sheet'),function(){try{closePanel()}catch(e){}});
+volver(document.querySelector('#esc .sheet'),function(){document.getElementById('escCerrar').click()});
+volver(document.querySelector('#leer .card'),function(){document.getElementById('cerrarLeer').click()});
+window.__papa27={abrirProfesiones:abrirProfesiones,abrirEscaparate:abrirEscaparate,setGenero:setGenero};
+})();
+</script>
+<!-- correcciones28: Papa laminas limpias armar/escaparate/profesion, militar y abogado ninos/ninas, sin llorar -->
+<style>
+#levels button .pfotoEmoji{font-size:52px;line-height:1;flex:none;width:64px;text-align:center}
+#tray .piezaEmoji{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:3px solid #f3ddba;border-radius:20px;padding:10px 4px;cursor:pointer;font:900 15px Inter,system-ui,sans-serif;color:#00275c;min-height:88px}
+#tray .piezaEmoji b{font-size:44px;line-height:1.1}
+#tray .piezaEmoji:active{transform:scale(.97)}
+</style>
+<script>
+(function(){
+/* Escaparate: ropa militar y de abogado para ninos y ninas */
+try{
+ var C=window.__escaparate&&window.__escaparate.CATS;
+ if(C){
+  C.sombreros.items.push(['Casco militar','🪖','#4b5320'],['Gorra militar','🧢','#556b2f'],['Sombrero abogado','🎩','#263238']);
+  C.camisas.items.push(['Camisa militar','🪖','#556b2f'],['Traje abogado','🤵','#263238'],['Traje abogada','👩‍💼','#37474f']);
+  C.pantalones.items.push(['Pantalón militar','👖','#4b5320'],['Pantalón abogado','👖','#263238'],['Falda abogada','👗','#37474f']);
+  C.accesorios.items.push(['Chaleco militar','🦺','#556b2f','torso'],['Maletín abogado','💼','#5d4037','lado'],['Corbata abogado','👔','#263238','torso'],['Medalla militar','🎖️','#f0a818','torso']);
+  C.ninas.items.push(['Casco militar niña','🪖','#6b7c3f','cabeza'],['Traje abogada niña','👩‍💼','#455a64','camisa'],['Maletín abogada','👜','#37474f','lado']);
+ }
+}catch(e){}
+/* Profesiones nuevas: Militar y Abogado/a, para nino y nina, cara feliz sin llorar */
+var NUEVAS=[
+ {id:'militar',nombre:'Militar',emoji:'🪖',desc:'Cuida y protege a las personas con valentía.',
+  frase:'¡Magia valiente! Tu papa militar protege con corazón.',
+  piezas:[['sombrero','🪖','Casco'],['camisa','🦺','Chaleco'],['pantalon','👖','Pantalón']]},
+ {id:'abogado',nombre:'Abogado',emoji:'⚖️',desc:'Defiende y ayuda a las personas con la verdad.',
+  frase:'¡Magia justa! Tu papa abogado ayuda con la verdad.',
+  piezas:[['sombrero','🎩','Sombrero'],['camisa','🤵','Traje'],['pantalon','💼','Maletín']]}];
+function nombreProf(p){var nina=document.body.classList.contains('papa-nina');
+ if(p.id==='abogado')return nina?'Abogada':'Abogado';
+ return nina?'Militar (niña)':'Militar'}
+function poner(slot,emoji){
+ var papa=document.getElementById('papa');var old=document.getElementById('wear-'+slot);if(old)old.remove();
+ var d=document.createElement('div');d.id='wear-'+slot;d.className='wear';d.textContent=emoji;
+ if(slot==='camisa'){d.style.background='transparent'}
+ papa.appendChild(d);
+}
+function disfrazNuevo(p){
+ try{closePanel()}catch(e){}
+ var tray=document.getElementById('tray'),msg=document.getElementById('msg'),frase=document.getElementById('fraseProf');
+ var paso=0;
+ function pintar(){
+  if(paso>=p.piezas.length){
+   tray.innerHTML='<button class="piezaEmoji" id="otroDisfraz28"><b>🎩</b>Otro disfraz</button>';
+   msg.textContent='🎉 ¡'+nombreProf(p)+'! ¡Qué bien se ve, feliz y sin llorar!';
+   if(frase)frase.innerHTML='<b>'+p.frase+'</b><span>'+p.desc+'</span>';
+   try{fanfare()}catch(e){}
+   document.getElementById('otroDisfraz28').onclick=function(){try{openPanel('sorpresa')}catch(e){}};
+   return}
+  var pz=p.piezas[paso];
+  msg.textContent='Ponle: '+pz[2]+' de '+nombreProf(p);
+  tray.innerHTML='<button class="piezaEmoji" id="pieza28"><b>'+pz[1]+'</b>'+pz[2]+'</button>';
+  document.getElementById('pieza28').onclick=function(){poner(pz[0],pz[1]);paso++;try{pop()}catch(e){}pintar()};
+ }
+ pintar();
+}
+function agregarProfesiones(){
+ var L=document.getElementById('levels');if(!L||L.querySelector('[data-prof28]'))return;
+ NUEVAS.forEach(function(p){
+  var b=document.createElement('button');b.dataset.prof28=p.id;
+  b.style.setProperty('--c',p.id==='militar'?'#556b2f':'#37474f');
+  b.innerHTML='<span class="pfotoEmoji" aria-hidden="true">'+p.emoji+'</span><span><span class="pname">'+p.emoji+' '+nombreProf(p)+'</span><span class="pdesc">'+p.desc+'</span><span class="ptraje">🎩 Sombrero · 👕 Camisa · 👖 Pantalón</span></span>';
+  b.setAttribute('aria-label',nombreProf(p)+'. '+p.desc);
+  b.onclick=function(){disfrazNuevo(p)};
+  L.appendChild(b);
+ });
+}
+var L=document.getElementById('levels');
+if(L)new MutationObserver(function(){agregarProfesiones()}).observe(L,{childList:true});
+agregarProfesiones();
+window.__papa28={NUEVAS:NUEVAS,disfrazNuevo:disfrazNuevo};
+})();
+</script>
+
+<!-- AJUSTE COMPACTO 2026-12-31 sobre la Papa autorizada (papa-piloto,
+     papa-protagonista-430.png): misma papa/avatar/sprites/funcionalidad,
+     solo menos letras, botones compactos utiles y menos sobrecarga.
+     Sin Senora/Senor recorte, sin profesiones nuevas, sin iconos solos. -->
+<style>
+/* juego protagonista: cabecera compacta, papa intacta */
+#compBar{height:48px;padding:2px 10px}
+#compBar button{min-height:44px}
+#stage>h1{top:42px;font-size:20px}
+#msg{top:68px;left:12px;right:12px;padding:6px 12px;font-size:14.5px;border-radius:999px}
+#toprow{top:70px;left:12px;right:12px}
+#stars{font-size:17px;padding:6px 11px}
+#menuBtn{min-height:44px;padding:8px 8px;font-size:15.5px}
+#papaNav{top:118px;left:12px;right:12px}
+#papaNav button{min-height:44px;padding:8px 4px;font-size:14.5px}
+#papa{top:168px}
+#stage.libre #papa{top:168px}
+#stage.enProfesion #papa{top:250px}
+/* UNA sola fila de piezas pictograma (nombre en aria-label) */
+#tray,#stage.libre #tray{display:flex;left:10px;right:10px;bottom:56px;height:90px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+ justify-content:flex-start;gap:6px;padding:8px;border-radius:24px;scrollbar-width:none}
+#tray::-webkit-scrollbar{display:none}
+#tray .piece{flex:0 0 64px;max-width:64px;height:74px}
+#tray .piece img{max-width:56px;max-height:60px}
+#tray .piece b{display:none}
+#tray .piezaEmoji{flex:0 0 64px;min-height:74px}
+#tray>button{min-height:74px;font-size:15px;padding:8px}
+/* solo Leer Escuchar Silenciar, compactos 44px */
+#bar{left:10px;right:10px;bottom:6px}
+#renglon{gap:6px}
+#renglon button,#bar button{min-height:44px!important;padding:7px 2px;font-size:14px;border-width:2px;box-shadow:0 3px 0 #0003}
+#stage[data-fase=fin] #fraseProf{bottom:152px;padding:8px 12px}
+/* inicio: misma papa de sprites, menos sobrecarga */
+#inicio{padding:12px 14px 10px;gap:6px;justify-content:flex-start;overflow-y:auto}
+#inicio .badge{font-size:11px;padding:4px 12px;letter-spacing:1px}
+#inicio .titulo{font-size:34px;margin-top:2px}
+#inicio .titulo span{font-size:42px}
+#inicio .edadChip{font-size:13px;padding:4px 12px;margin:0}
+#inicio .hola{font-size:16px;padding:7px 14px;margin-top:4px}
+#inicio .avatarPapa{transform:scale(.82);margin-bottom:-52px}
+#inicio .generoRow,#inicio .vozRow{display:flex;gap:8px;width:100%;max-width:380px;margin-top:6px}
+#inicio .generoRow button,#inicio .vozRow button{flex:1;min-height:44px;padding:8px 4px;font-size:15px;border-radius:999px}
+#inicio .hubGrid{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+#inicio .hubGrid button{min-height:52px;padding:6px 2px;font-size:13.5px;border-radius:16px;line-height:1.15}
+#inicio #empezarBtn{min-height:50px;padding:10px;font-size:20px;margin-top:6px}
+#inicio #renglon{margin-top:6px;max-width:380px}
+/* profesiones: foto + nombre, sin parrafos */
+#levels .pdesc,#levels .ptraje{display:none}
+#levels .pname{font-size:17px}
+#panel .sub{display:none}
+@media(max-width:360px){
+ #stage>h1{font-size:18px}#msg{font-size:13.5px}
+ #papa{top:196px}#stage.libre #papa{top:196px}
+ #tray{bottom:54px;height:84px}#tray .piece{flex-basis:58px;max-width:58px;height:68px}
+ #inicio{padding-top:8px;gap:4px}
+ #inicio .titulo{font-size:27px}#inicio .titulo span{font-size:33px}
+ #inicio .hola{font-size:14.5px;padding:6px 10px}
+ #inicio .avatarPapa{transform:scale(.56);margin-bottom:-128px}
+ #inicio .hubGrid{grid-template-columns:1fr 1fr;gap:6px}
+ #inicio .hubGrid button{font-size:14px;min-height:44px;padding:6px 2px;overflow-wrap:normal;word-break:normal}
+}
+#tray .masPiezas{flex:0 0 44px!important;min-width:44px}
+#navEsc{background:linear-gradient(180deg,#e91e7f,#c2185b)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<script>
+(function(){
+/* Etiquetas cortas utiles; texto completo en aria-label. Nada mas cambia. */
+var labels={hubProf:['🎩<br>Profesión','Elige tu profesión'],hubPadres:['🎙️<br>Padres','Padres: graba tu voz']};
+Object.keys(labels).forEach(function(id){var b=document.getElementById(id);
+ if(b){b.setAttribute('aria-label',labels[id][1]);b.innerHTML=labels[id][0]}});
+var tray=document.getElementById('tray');
+function etiquetar(){if(!tray)return;tray.querySelectorAll('.piece,.piezaEmoji').forEach(function(b){
+ var t=(b.textContent||'').trim();if(t&&!b.getAttribute('aria-label'))b.setAttribute('aria-label',t)})}
+if(tray)new MutationObserver(etiquetar).observe(tray,{childList:true,subtree:true});
+etiquetar();window.__papaCompacta=true;
+})();
+</script>
+
+<!-- Veredicto Darwin 2026-12-31 21:57-21:59: Papa anterior, fondos militar/abogado borrador, foto padre local -->
+<style>
+#fondoProf{background-size:cover;background-position:center 30%}
+#fotoPadreBox{margin-top:12px;text-align:center}
+#fotoPadreImg{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid #f0a818;display:none;margin:8px auto}
+</style>
+<script>
+(function(){
+/* Fondos nuevos militar/abogado (borrador para ojo de Darwin) + frase inicial de identificación propuesta */
+var orig=window.__papa28&&window.__papa28.disfrazNuevo;
+if(orig){window.__papa28.disfrazNuevo=function(p){
+ var f=document.getElementById('fondoProf');
+ if(f){f.style.backgroundImage="url(assets/fondos/fondo-"+p.id+"-bien-lejos.svg)";f.classList.add('on')}
+ orig(p);
+ var msg=document.getElementById('msg');
+ if(msg)msg.textContent='Hola, soy '+(p.id==='abogado'?'abogado':'militar')+'. Trabajo aquí, ¿me ayudas a vestirme?';
+ var tray=document.getElementById('tray');
+ if(tray)new MutationObserver(function(){var b=document.getElementById('otroDisfraz28');if(b)b.addEventListener('click',function(){if(f){f.style.backgroundImage='';f.classList.remove('on')}})}).observe(tray,{childList:true});
+};}
+/* Foto de papá/mamá y su profesión: solo en este teléfono, para que el hijo identifique */
+function montarFoto(){
+ var box=document.getElementById('padresBox');if(!box||document.getElementById('fotoPadreBox'))return;
+ var d=document.createElement('div');d.id='fotoPadreBox';
+ d.innerHTML='<label for="fotoPadreFile">Foto de papá o mamá (solo en este teléfono)</label><img id="fotoPadreImg" alt="Foto de papá o mamá"><input type="file" id="fotoPadreFile" accept="image/*"><p class="priv">La foto nunca sale de este teléfono. Sirve para que tu hijo te identifique con tu profesión.</p>';
+ box.appendChild(d);
+ var img=d.querySelector('#fotoPadreImg');
+ try{var saved=localStorage.getItem('okapizo-papa-foto-padre');if(saved){img.src=saved;img.style.display='block'}}catch(e){}
+ d.querySelector('#fotoPadreFile').addEventListener('change',function(ev){
+  var file=ev.target.files&&ev.target.files[0];if(!file)return;
+  var r=new FileReader();r.onload=function(){img.src=r.result;img.style.display='block';
+   try{localStorage.setItem('okapizo-papa-foto-padre',r.result)}catch(e){}};
+  r.readAsDataURL(file);});
+}
+new MutationObserver(montarFoto).observe(document.body,{childList:true,subtree:true});montarFoto();
+})();
+</script>
+
+<!-- correccion-bloqueantes-2244: profesiones visibles 360, estrellas sin tapar,
+     bandeja entera, titulo/pastillas sin solape. Papa NO aprobada hasta si exacto. -->
+<style>
+/* Panel profesiones pagina entera y compacto: las 7 visibles sin scroll en 360x640 */
+#panel.sorpresa .sheet,#panel .sheet{max-height:100%!important;height:100%!important}
+#panel .sheet{padding:12px 14px 16px!important}
+#panel h2{font-size:22px;margin:2px 0}
+#panel .lab{margin:6px 0 8px}
+#panel.sorpresa #levels{gap:6px}
+#panel.sorpresa #levels button{padding:6px 4px;min-height:0}
+#panel.sorpresa #levels .pfoto{width:34px;height:40px}
+#panel.sorpresa #levels .pfotoEmoji{font-size:36px;width:44px}
+#panel.sorpresa #levels .pname{font-size:16px}
+.paginaVolver{min-height:44px;padding:8px 22px;margin-bottom:6px}
+/* Titulo y pastillas sin solape */
+#stage>h1{top:48px;line-height:1.3}
+#toprow{top:84px}
+#papaNav{top:132px}
+#papa,#stage.libre #papa{top:182px}
+@media(max-width:360px){#papa,#stage.libre #papa{top:208px}}
+/* Bandeja entera: piezas y boton > dentro, sin recorte vertical ni horizontal */
+#tray{height:88px!important;gap:5px;padding:8px}
+#tray .piece{flex:0 0 58px!important;max-width:58px!important;height:68px}
+#tray .piezaEmoji{flex:0 0 58px;min-height:64px;height:64px}
+#tray>button{min-height:64px;height:64px}
+.spark{width:22px;height:22px;animation-duration:1.2s}
+#stage>h1{text-shadow:0 2px 0 #1d5fa8,0 3px 10px rgba(0,20,60,.65)}
+#tray:has(>*:only-child){justify-content:center}
+#tray>*:only-child{flex:0 0 min(240px,80%)!important;max-width:min(240px,80%)!important}
+</style>
+<script>
+/* Estrellas con calma: max 3 por vez, nunca en auto-armado ni acumuladas sobre la papa */
+(function(){
+ var orig=window.sparks;
+ window.sparks=function(x,y){
+  try{if(typeof restoring!=='undefined'&&restoring)return}catch(e){}
+  if(document.querySelectorAll('.spark').length>6)return;
+  for(var i=0;i<3;i++){var s=document.createElement('div');s.className='spark';
+   s.style.left=(x+(Math.random()*190-95))+'px';
+   s.style.top=(y-30+(Math.random()*40-20))+'px';
+   s.style.animationDelay=(i*.12)+'s';
+   document.getElementById('stage').appendChild(s);
+   (function(el){setTimeout(function(){el.remove()},1400)})(s)}
+ };
+})();
+</script>
+<!-- correccion-final-2244: Cerrar visible 360, titulo legible sobre fondo
+     cocina, bandeja disfraz con pieza grande, papa sin tapar la barra en
+     portada. Personajes/sprites aprobados intactos. Papa NO aprobada. -->
+<style>
+/* Profesiones: las 7 + Cerrar dentro de 360x640 sin scroll */
+#levels .pdesc,#levels .ptraje{display:none!important}
+#levels button{min-height:52px!important}
+#panel.sorpresa #levels button{gap:1px;padding:4px 6px}
+#levels .pfoto{width:24px;height:28px}
+#levels .pfotoEmoji{font-size:24px!important;width:36px;line-height:1.1}
+#levels .pname{font-size:15px;line-height:1.15}
+#panel .sub{display:none}
+.paginaVolver{margin-bottom:2px}
+#panel.sorpresa #levels button{min-height:52px;padding:4px 10px 4px 6px;gap:8px}
+#panel.sorpresa #levels .pfoto{width:24px;height:28px}
+#panel.sorpresa #levels .pfotoEmoji{font-size:24px;width:36px}
+#panel.sorpresa #levels{gap:5px}
+#panel .sheet{padding:10px 14px 12px!important}
+#panel h2{font-size:20px}
+#panel .lab{margin:4px 0 6px}
+#closePanel{margin-top:8px;padding:10px;min-height:46px}
+#panel #renglon button{min-height:44px;padding:6px 2px}
+/* Titulo legible sobre fondo de profesion (cocina Chef y demas) */
+#stage.enProfesion>h1{background:rgba(255,250,241,.94);color:#123a6d;border:1.5px solid #ead9b8;
+ border-radius:999px;padding:3px 18px;text-shadow:none;box-shadow:0 4px 14px rgba(0,20,60,.22);
+ left:50%;transform:translateX(-50%);right:auto;white-space:nowrap}
+/* Bandeja de disfraz: pieza unica grande y con nombre, no gorrito diminuto */
+#tray>*:only-child{height:68px}
+#tray>*:only-child img{max-width:120px!important;max-height:52px!important;width:auto;height:52px;object-fit:contain}
+#tray>*:only-child b{display:block!important;font-size:13px;font-weight:900;color:#123a6d;line-height:1.1}
+#tray .piezaEmoji:only-child b{font-size:30px}
+/* Portada: la papa no tapa Leer/Escuchar/Silenciar */
+#inicio .avatarPapa{zoom:.50;margin-bottom:-30px}
+@media(max-width:360px){
+ #inicio{padding:6px 12px 8px;gap:4px}
+ #inicio .titulo{font-size:24px;line-height:1.12}
+ #inicio .titulo span{font-size:29px}
+ #inicio .hola{font-size:13.5px;line-height:1.25;padding:5px 10px;margin-top:2px}
+ #inicio .avatarPapa{zoom:.40;margin-bottom:-44px;margin-top:0}
+ #inicio #renglon button{min-height:44px;padding:6px 2px}
+ #inicio .generoRow,#inicio .vozRow{margin-top:4px}
+ #inicio .hubGrid{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}
+ #inicio .hubGrid button{min-height:48px;font-size:12px;padding:5px 1px}
+ #inicio #empezarBtn{min-height:46px;padding:8px;margin-top:4px}
+}
+</style>
+<!-- correccion-exigencia-2314 Papa: emoji duplicado fuera, piezas militar/
+     abogado dibujadas (SVG propio, no emoji), paneles que no tapan la papa,
+     bandeja con nombres, voz de profesion con clips ES existentes en
+     ../audio (madre/padre). EN de Papa: sin clips EN en esta copia para el
+     juego completo; pendiente honesto. Papa NO aprobada hasta si exacto. -->
+<style>
+#panel.sorpresa{height:min(560px,76cqh)!important}
+#panel.sorpresa .sheet{overflow-y:auto}
+#esc .sheet{height:80dvh;max-height:80dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:14px}
+#escGrid{overflow-y:auto;min-height:0;flex:1;padding-bottom:6px}
+#esc .fila{flex:none}
+#tray{height:98px!important}
+#tray .piece{height:80px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#tray .piece img{max-height:46px!important}
+#tray .piece b{display:block!important;font-size:10.5px;font-weight:900;color:#123a6d;line-height:1.05;white-space:nowrap}
+#tray .piezaEmoji svg{width:44px;height:44px}
+#tray .piezaEmoji{font-size:13px}
+#levels button .pfotoEmoji svg{width:38px;height:38px;display:block;margin:0 auto}
+.wear svg{display:block;margin:0 auto;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+#wear-sombrero svg{width:150px;height:96px}
+#wear-camisa svg{width:190px;height:110px}
+#wear-pantalon svg{width:150px;height:92px}
+#wear-accesorio svg{width:110px;height:88px}
+#wear-accesorio.lado svg{width:104px;height:84px}
+#wear-accesorio.torso svg{width:120px;height:96px}
+@media(max-height:700px){
+ #panel.sorpresa{height:min(452px,74cqh)!important}
+ #panel .sheet{padding:8px 12px 10px!important}
+ #panel h2{font-size:19px}
+ #panel .lab{margin:3px 0 4px;font-size:14.5px}
+ .paginaVolver{min-height:40px;padding:6px 20px;margin-bottom:2px}
+ #panel #renglon button{min-height:44px}
+ #panel.sorpresa #levels{gap:5px}
+ #panel.sorpresa #levels button{min-height:46px;padding:3px 6px;gap:6px;flex-direction:row;justify-content:center;align-items:center}
+ #panel.sorpresa #levels .pfoto{width:26px;height:28px}
+ #levels .pfotoEmoji svg{width:30px;height:30px}
+ #panel.sorpresa #levels .pname{font-size:15px}
+ #closePanel{min-height:42px;margin-top:6px;padding:8px}
+}
+</style>
+<script>
+(function(){
+var SVG={
+casco:'<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 58a42 40 0 0 1 84 0z" fill="#556b2f" stroke="#37451f" stroke-width="4"/><path d="M8 58h104a6 6 0 0 1-6 12H14a6 6 0 0 1-6-12z" fill="#6b7c3f" stroke="#37451f" stroke-width="4"/><path d="M60 18v34" stroke="#8fa35c" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="52" r="7" fill="#f0c75e" stroke="#a97e10" stroke-width="3"/></svg>',
+sombrero:'<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="34" y="8" width="52" height="52" rx="7" fill="#263238" stroke="#10181d" stroke-width="4"/><rect x="34" y="44" width="52" height="13" fill="#c9971c"/><ellipse cx="60" cy="66" rx="54" ry="11" fill="#37474f" stroke="#10181d" stroke-width="4"/></svg>',
+chaleco:'<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 8h16l6 20 6-20h16l12 16-8 8v60H34V32l-8-8z" fill="#6b7c3f" stroke="#37451f" stroke-width="4" stroke-linejoin="round"/><path d="M60 28v64" stroke="#37451f" stroke-width="4"/><rect x="38" y="58" width="16" height="15" rx="3" fill="#556b2f" stroke="#f0c75e" stroke-width="3"/><rect x="66" y="58" width="16" height="15" rx="3" fill="#556b2f" stroke="#f0c75e" stroke-width="3"/><circle cx="60" cy="44" r="6" fill="#f0c75e" stroke="#a97e10" stroke-width="3"/></svg>',
+traje:'<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 8h44l14 16-9 9v59H33V33l-9-9z" fill="#37474f" stroke="#10181d" stroke-width="4" stroke-linejoin="round"/><path d="M48 8l12 26L72 8l-12-2z" fill="#fff"/><path d="M60 16l-6 10 6 34 6-34z" fill="#c62828"/><path d="M48 8l12 26-14 10-4-30zM72 8L60 34l14 10 4-30z" fill="#263238"/></svg>',
+pantalonMil:'<svg viewBox="0 0 110 95" aria-hidden="true"><path d="M22 6h66l6 83H66L55 42 44 89H16z" fill="#556b2f" stroke="#37451f" stroke-width="4" stroke-linejoin="round"/><rect x="22" y="6" width="66" height="13" fill="#37451f"/><rect x="48" y="7" width="14" height="11" fill="#f0c75e"/></svg>',
+pantalonAb:'<svg viewBox="0 0 110 95" aria-hidden="true"><path d="M22 6h66l6 83H66L55 42 44 89H16z" fill="#37474f" stroke="#10181d" stroke-width="4" stroke-linejoin="round"/><rect x="22" y="6" width="66" height="13" fill="#263238"/><rect x="48" y="7" width="14" height="11" fill="#c0c8d0"/></svg>',
+maletin:'<svg viewBox="0 0 120 95" aria-hidden="true"><path d="M42 26v-8a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v8" fill="none" stroke="#4a3220" stroke-width="7"/><rect x="12" y="26" width="96" height="60" rx="10" fill="#795548" stroke="#4a3220" stroke-width="4"/><path d="M12 48h96" stroke="#4a3220" stroke-width="4"/><rect x="48" y="40" width="24" height="17" rx="4" fill="#f0c75e" stroke="#a97e10" stroke-width="3"/></svg>',
+balanza:'<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 10v58M28 78h44M18 22h64" stroke="#8a6d1f" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="10" r="6" fill="#c9971c"/><path d="M18 22 6 46h24zM82 22 70 46h24z" fill="none" stroke="#8a6d1f" stroke-width="4" stroke-linejoin="round"/><path d="M2 46a16 9 0 0 0 32 0zM66 46a16 9 0 0 0 32 0z" fill="#f0c75e" stroke="#a97e10" stroke-width="3"/></svg>'};
+function piezaSVG(slot,emoji,label){
+ var t=(label||'')+' '+emoji;
+ if(/casco|🪖/i.test(t))return SVG.casco;
+ if(/malet|💼/i.test(t))return SVG.maletin;
+ if(/chaleco|🦺/i.test(t))return SVG.chaleco;
+ if(/traje|🤵/i.test(t))return SVG.traje;
+ if(/pantal/i.test(t))return /abogad/i.test(t)?SVG.pantalonAb:SVG.pantalonMil;
+ if(/sombrero|🎩/i.test(t))return SVG.sombrero;
+ return null}
+/* Profesiones: icono dibujado y nombre sin emoji duplicado */
+function limpiarProfesiones(){
+ document.querySelectorAll('#levels button[data-prof28]').forEach(function(b){
+  var id=b.dataset.prof28;
+  var foto=b.querySelector('.pfotoEmoji');
+  if(foto&&!foto.querySelector('svg'))foto.innerHTML=(id==='militar'?SVG.casco:SVG.balanza);
+  var nm=b.querySelector('.pname');
+  if(nm)nm.textContent=nm.textContent.replace(/^[^\p{L}]+/u,'');
+  var tr=b.querySelector('.ptraje');if(tr)tr.remove();
+  if(window.__papa28&&!b.dataset.rebind2314){b.dataset.rebind2314='1';
+   var p=window.__papa28.NUEVAS.filter(function(x){return x.id===id})[0];
+   if(p)b.onclick=function(){window.__papa28.disfrazNuevo(p)}}
+ })}
+var levels=document.getElementById('levels');
+if(levels)new MutationObserver(limpiarProfesiones).observe(levels,{childList:true});
+limpiarProfesiones();
+/* Piezas puestas sobre la papa y bandeja: dibujo en vez de emoji */
+function dibujarWear(el){
+ if(!el||el.querySelector('svg'))return;
+ var slot=el.id.replace('wear-','');
+ var svg=piezaSVG(slot,el.textContent,el.getAttribute('aria-label')||'');
+ if(svg){el.innerHTML=svg;el.style.background='transparent';el.style.clipPath='none'}}
+function dibujarTray(){
+ document.querySelectorAll('#tray .piezaEmoji').forEach(function(b){
+  var bold=b.querySelector('b');if(!bold||bold.querySelector('svg'))return;
+  var svg=piezaSVG('',bold.textContent,b.textContent);
+  if(svg)bold.innerHTML=svg})}
+var papa=document.getElementById('papa'),tray=document.getElementById('tray');
+if(papa)new MutationObserver(function(){papa.querySelectorAll('.wear').forEach(dibujarWear)})
+ .observe(papa,{childList:true});
+if(tray)new MutationObserver(dibujarTray).observe(tray,{childList:true,subtree:true});
+dibujarTray();
+/* Voz de profesion militar/abogado con clips ES/EN (madre/padre, cierre clips) */
+var profAudio=null,profActual=null;
+function vozProf(id,parte){
+ try{if(typeof muted!=='undefined'&&muted)return;
+  var v=(typeof voz!=='undefined'&&voz==='hombre')?'padre':'madre';
+  if(profAudio)profAudio.pause();
+  profAudio=new Audio('../audio/'+(localStorage.getItem('ok-lang')==='en'?'en':'es')+'-'+v+'-papa-prof-'+id+'-'+parte+'.mp3');
+  profAudio.play().catch(function(){})}catch(e){}}
+if(window.__papa28&&window.__papa28.disfrazNuevo){
+ var orig=window.__papa28.disfrazNuevo;
+ window.__papa28.disfrazNuevo=function(p){
+  profActual=p.id;orig(p);dibujarTray();vozProf(p.id,'inicio');
+  var msg=document.getElementById('msg'),sonado=false;
+  if(msg)new MutationObserver(function(mo){
+   if(!sonado&&/Qué bien se ve/.test(msg.textContent)){sonado=true;vozProf(p.id,'final');mo.disconnect()}
+  }).observe(msg,{childList:true,characterData:true,subtree:true});
+ };
+ /* los botones ya creados apuntan a la funcion anterior: reenlazar */
+ document.querySelectorAll('#levels button[data-prof28]').forEach(function(b){
+  var p=window.__papa28.NUEVAS.filter(function(x){return x.id===b.dataset.prof28})[0];
+  if(p)b.onclick=function(){window.__papa28.disfrazNuevo(p)}});
+}
+})();
+</script>
+
+<!-- correccion2-exigencia-2314 Papa: titulo legible sobre las nubes del fondo
+     militar/abogado (pastilla crema siempre, no solo enProfesion), nombres de
+     bandeja completos en 360 (dos lineas, sin cortar "Oreja izquierda"), y
+     Militar/Abogado entran con el traje de profesion puesto y la bandeja
+     completa (todas las piezas a la vista, tocar quita/pone, al completar de
+     nuevo frase y clip final existentes). Sin clips nuevos; Papa sigue sin
+     si exacto y sin EN (bloqueantes honestos). -->
+<style>
+#stage>h1{background:rgba(255,250,241,.95);color:#123a6d;border:1.5px solid #ead9b8;
+ border-radius:999px;padding:3px 18px;text-shadow:none;
+ box-shadow:0 4px 14px rgba(0,20,60,.22);left:50%;transform:translateX(-50%);
+ right:auto;width:max-content;max-width:96%;white-space:nowrap}
+#tray .piece b{white-space:normal!important;overflow-wrap:normal;word-break:normal;
+ text-align:center;line-height:1.05;max-width:100%}
+@media(max-width:380px){
+ #tray .piece b{font-size:9.5px!important;letter-spacing:-.2px}
+ #tray .piece img{max-height:40px!important}
+}
+#tray .piezaEmoji{position:relative}
+#tray .piezaEmoji .nom2{display:block;font-size:11px;font-weight:900;color:#123a6d;
+ line-height:1.05;text-align:center;white-space:normal;overflow-wrap:normal}
+#tray .piezaEmoji.puesta{outline:3px solid #ffb703;background:#fff3c4}
+#tray .piezaEmoji.puesta::after{content:"✓";position:absolute;top:2px;right:4px;
+ width:20px;height:20px;border-radius:50%;background:#2e9e5b;color:#fff;
+ font-size:13px;font-weight:900;display:grid;place-items:center}
+#tray .piezaEmoji.quit{opacity:.55;filter:saturate(.6)}
+#tray .piezaEmoji svg{width:40px;height:40px}
+</style>
+<script>
+(function(){
+if(!window.__papa28)return;
+var PIEZAS={
+ militar:[['sombrero','🪖','Casco'],['camisa','🦺','Chaleco'],['pantalon','👖','Pantalón militar','Pantalón']],
+ abogado:[['sombrero','🎩','Sombrero'],['camisa','🤵','Traje'],['pantalon','👖','Pantalón abogado','Pantalón'],
+          ['accesorio','💼','Maletín']]};
+function vozProf(id,parte){
+ try{if(typeof muted!=='undefined'&&muted)return;
+  var v=(typeof voz!=='undefined'&&voz==='hombre')?'padre':'madre';
+  var a=new Audio('../audio/'+(localStorage.getItem('ok-lang')==='en'?'en':'es')+'-'+v+'-papa-prof-'+id+'-'+parte+'.mp3');
+  a.play().catch(function(){})}catch(e){}}
+function ponerPieza(slot,emoji,label){
+ var papa=document.getElementById('papa');
+ var old=document.getElementById('wear-'+slot);if(old)old.remove();
+ var d=document.createElement('div');d.id='wear-'+slot;
+ d.className='wear'+(slot==='accesorio'?' lado':'');
+ d.textContent=emoji;d.setAttribute('aria-label',label);
+ papa.appendChild(d);}
+window.__papa28.disfrazNuevo=function(p){
+ try{closePanel()}catch(e){}
+ var stage=document.getElementById('stage'),tray=document.getElementById('tray'),
+     msg=document.getElementById('msg'),frase=document.getElementById('fraseProf'),
+     fondo=document.getElementById('fondoProf');
+ if(fondo){fondo.style.backgroundImage="url(assets/fondos/fondo-"+p.id+"-bien-lejos.svg)";
+  fondo.classList.add('on')}
+ if(stage){stage.classList.remove('libre');stage.classList.add('profNueva');stage.dataset.prof=p.id;
+  delete stage.dataset.fase}
+ var papa=document.getElementById('papa');
+ if(papa)papa.querySelectorAll('.wear').forEach(function(e){e.remove()});
+ var piezas=PIEZAS[p.id]||p.piezas;
+ var puestas=new Set(piezas.map(function(x){return x[0]}));
+ var huboQuita=false;
+ /* entra con el traje de profesion puesto, completo */
+ piezas.forEach(function(x){ponerPieza(x[0],x[1],x[2])});
+ if(msg)msg.textContent='Hola, soy '+(p.id==='abogado'?'abogado':'militar')+
+  '. Trabajo aquí, ¿me ayudas a vestirme?';
+ vozProf(p.id,'inicio');
+ function pintarTray(){
+  tray.innerHTML='';
+  piezas.forEach(function(x){
+   var b=document.createElement('button');
+   b.className='piezaEmoji '+(puestas.has(x[0])?'puesta':'quit');
+   b.setAttribute('aria-label',(puestas.has(x[0])?'Quitar ':'Poner ')+(x[3]||x[2]));
+   b.innerHTML='<b>'+x[1]+'</b><span class="nom2">'+(x[3]||x[2])+'</span>';
+   b.onclick=function(){
+    try{pop()}catch(e){}
+    if(puestas.has(x[0])){
+     puestas.delete(x[0]);huboQuita=true;
+     var w=document.getElementById('wear-'+x[0]);if(w)w.remove();
+     if(stage)delete stage.dataset.fase;
+    }else{
+     puestas.add(x[0]);ponerPieza(x[0],x[1],x[2]);
+     if(puestas.size===piezas.length&&huboQuita){
+      if(msg)msg.textContent='¡Qué bien se ve, feliz y sin llorar!';
+      if(frase)frase.innerHTML='<b>'+p.frase+'</b><span>'+p.desc+'</span>';
+      if(stage)stage.dataset.fase='fin';
+      try{fanfare()}catch(e){}
+      vozProf(p.id,'final');
+     }
+    }
+    pintarTray();
+   };
+   tray.appendChild(b);
+  });
+  var otro=document.createElement('button');
+  otro.className='piezaEmoji';otro.id='otroDisfraz28';
+  otro.setAttribute('aria-label','Otro disfraz');
+  otro.innerHTML='<b>↺</b><span class="nom2">Otro disfraz</span>';
+  otro.onclick=function(){
+   if(fondo){fondo.style.backgroundImage='';fondo.classList.remove('on')}
+   if(stage){delete stage.dataset.fase;delete stage.dataset.prof;stage.classList.remove('profNueva')}
+   if(papa)papa.querySelectorAll('.wear').forEach(function(e){e.remove()});
+   try{openPanel('sorpresa')}catch(e){}};
+  tray.appendChild(otro);
+ }
+ pintarTray();
+};
+document.querySelectorAll('#levels button[data-prof28]').forEach(function(b){
+ var p=window.__papa28.NUEVAS.filter(function(x){return x.id===b.dataset.prof28})[0];
+ if(p)b.onclick=function(){window.__papa28.disfrazNuevo(p)}});
+})();
+</script>
+
+
+<style>
+/* correccion2 ajuste visual: traje puesto de verdad (grande, sobre el cuerpo)
+   y casco/sombrero sin quedar tapado por Inicio/Escaparate. */
+#stage.profNueva #papa{top:240px;--ps:.50}
+#wear-sombrero{top:-40px}
+#wear-sombrero svg{width:186px;height:118px}
+#wear-camisa{top:200px;width:262px;height:150px}
+#wear-camisa svg{width:252px;height:146px}
+#wear-pantalon{top:300px;width:206px;height:126px}
+#wear-pantalon svg{width:198px;height:122px}
+#wear-accesorio.lado{right:-66px;top:252px}
+#wear-accesorio.lado svg{width:132px;height:106px}
+@media(max-width:380px){
+ #tray .piezaEmoji .nom2{font-size:10px;letter-spacing:-.3px}
+}
+@media(min-height:701px){
+ #stage.profNueva #papa{top:252px;--ps:.78}
+}
+</style>
+
+<style>
+/* correccion2 ajuste visual 360: la regla !important de armar no debe
+   recolocar la papa de profesion bajo los botones */
+@media(max-width:380px){
+ #stage.profNueva #papa{top:236px!important;--ps:.44!important}
+}
+</style>
+
+<style>
+/* correccion2 ajuste visual: nombres de bandeja completos tambien en 412 */
+#tray .piezaEmoji{padding:8px 2px}
+#tray .piezaEmoji .nom2{font-size:10.5px;letter-spacing:-.3px}
+</style>
+
+<!-- cierre clips 2027-01-01 Papa EN: selector ES/EN (portada + ajustes,
+     misma fila visual que Voz) y profesiones inicio/final EN x2 voces
+     en ../audio/en-{madre,padre}-papa-prof-*-{inicio,final}.mp3.
+     En ES todo suena como antes; Papa sigue sin si exacto. -->
+<style>
+#inicio .idiomaRow{display:flex;gap:10px;width:100%;max-width:380px;margin-top:8px}
+#inicio .idiomaRow button{flex:1;border:3px solid #fff;background:#ffffffdd;color:#14508f;font-weight:900;border-radius:999px;padding:9px 6px;font-size:15px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px #0003}
+#inicio .idiomaRow button.on{background:var(--ok-azul,#14508f);color:#fff;border-color:var(--ok-oro,#d9a92c)}
+#panel .idiomaRow{display:flex;gap:10px}
+#panel .idiomaRow button{flex:1}
+#panel [data-idioma].on{background:var(--ok-azul,#14508f)!important;color:#fff!important;border-color:var(--ok-oro,#d9a92c)!important}
+</style>
+<script>
+(function(){
+var idiomaPapa=(localStorage.getItem('ok-lang')==='en')?'en':'es';
+function filaIdioma(){
+ var d=document.createElement('div');d.className='idiomaRow';
+ d.setAttribute('role','group');d.setAttribute('aria-label','Idioma / Language');
+ d.innerHTML='<button type="button" data-idioma="es">ES</button>'+
+             '<button type="button" data-idioma="en">EN</button>';
+ return d}
+var vozRow=document.querySelector('#inicio .vozRow');
+if(vozRow&&!document.querySelector('#inicio .idiomaRow'))vozRow.after(filaIdioma());
+var vozWrap=document.getElementById('vozWrap');
+if(vozWrap&&!vozWrap.querySelector('.idiomaRow')){
+ var lab=document.createElement('div');lab.className='lab';lab.textContent='Idioma / Language';
+ var fila=filaIdioma();fila.classList.add('lv');
+ vozWrap.appendChild(lab);vozWrap.appendChild(fila)}
+function pintarIdioma(){
+ document.querySelectorAll('[data-idioma]').forEach(function(b){
+  b.classList.toggle('on',b.dataset.idioma===idiomaPapa);
+  b.setAttribute('aria-pressed',b.dataset.idioma===idiomaPapa?'true':'false')})}
+document.querySelectorAll('[data-idioma]').forEach(function(b){
+ b.onclick=function(e){e.stopPropagation();idiomaPapa=b.dataset.idioma;
+  try{localStorage.setItem('ok-lang',idiomaPapa)}catch(err){}
+  pintarIdioma();
+  /* si hay profesion en curso, se oye de nuevo en el idioma elegido */
+  try{if(typeof contextoVoz!=='undefined'&&/^(prof|final)-/.test(contextoVoz))playVoice(contextoVoz)}catch(err){}}});
+pintarIdioma();
+/* Profesiones EN: inicio al elegir, final al completar (y Escuchar repite).
+   Mapa id del juego -> id del clip en ninos/audio. */
+var CLIP_PROF={chef:'chef',medico:'doctor',bombero:'bombero',policia:'policia',profesor:'maestro'};
+var enAudio=null;
+if(typeof playVoice==='function'){
+ var origPlayVoice=playVoice;
+ playVoice=function(k){
+  var m=/^(prof|final)-(.+)$/.exec(k||'');
+  if(idiomaPapa==='en'&&m&&CLIP_PROF[m[2]]){
+   lastVoice=k;
+   if(typeof muted!=='undefined'&&muted)return;
+   try{stopVoice()}catch(e){}
+   if(enAudio)enAudio.pause();
+   var v=(typeof voz!=='undefined'&&voz==='hombre')?'padre':'madre';
+   enAudio=new Audio('../audio/en-'+v+'-papa-prof-'+CLIP_PROF[m[2]]+'-'+
+     (m[1]==='prof'?'inicio':'final')+'.mp3');
+   enAudio.play().catch(function(){});
+   return}
+  return origPlayVoice(k)}}
+})();
+</script>
+<!-- Correccion Darwin 2027-01-01 00:46: Leer-Escuchar-Silenciar misma linea aprobada, abajo, mismos colores/tamano/sitio -->
+<style>
+.ok-linea,.lectura,#mainBtns,.renglon,#renglon{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:min(460px,calc(100vw - 20px))!important;margin-left:auto!important;margin-right:auto!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:999px!important;padding:3px!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important;box-sizing:border-box!important}
+.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{flex:1 1 0!important;min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important;padding:8px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;letter-spacing:0!important}
+.ok-linea button+button,.lectura button+button,#mainBtns .btn+.btn,.renglon .btn+.btn,#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns .btn.on,.renglon .btn.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns .btn:active,.renglon .btn:active,#renglon button:active{background:#fff3d6!important;color:#14315e!important}
+.ok-linea svg,.lectura svg,#mainBtns .ico,.renglon svg,#renglon svg,.ok-linea .ico{width:22px!important;height:22px!important;flex:none!important;fill:none!important;stroke:#14315e!important;color:#14315e!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.c-strip{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.c-strip button{color:#14315e!important;background:transparent!important}
+.c-strip button+button{border-left:1px solid #e7d9ae!important}
+.c-strip button:nth-child(n+4){font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.c-strip small{color:#5a6b8c!important}.c-strip strong{color:#14315e!important}.c-strip strong.gold{color:#b98a2e!important}
+</style>
+<style>/* ajuste0046b */
+@media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
+.c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+</body></html>

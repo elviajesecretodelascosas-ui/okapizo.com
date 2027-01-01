@@ -1,0 +1,970 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Hablar y socializar</title><link rel="icon" href="assets/inicio.webp">
+<!-- OKAPIZO correcciones13 (2026-12-29): una sola capa. Sin láminas viejas ni A+;
+     iconos de línea propios; la letra larga recogida en Leer; Escuchar solo suena. -->
+<style>@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/plus-jakarta-700.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/plus-jakarta-800.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--ok-crema:#fff4e6;--ok-card:#fffaf1;--ok-azul:#00275c;--ok-azul2:#003a7d;--ok-oro:#f0a818;--ok-oro-suave:#fdeec9;--ok-cielo:#dcecf8;--ok-borde:#ead9b8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;padding-top:44px;color:var(--ok-azul)}
+button{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-weight:700;cursor:pointer}
+h1,h2{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-weight:800;text-align:center;letter-spacing:-.02em;overflow-wrap:break-word}
+.ok-ico{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;flex:0 0 auto;border-radius:50%;background:var(--ok-oro-suave);color:var(--ok-azul);padding:.32em}
+.ok-ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ok-iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;border-radius:999px;border:1.5px solid var(--ok-borde);background:var(--ok-card);color:var(--ok-azul);font-weight:800;box-shadow:0 3px 10px rgba(0,39,92,.10)}
+.ok-iconbtn:active{transform:scale(.98)}
+.ok-iconbtn[aria-pressed="true"]{background:var(--ok-azul);color:#fff;border-color:var(--ok-oro)}
+.ok-iconbtn[aria-pressed="true"] .ok-ico{background:var(--ok-oro);color:var(--ok-azul)}
+/* Compañía: barra fija de 44px, el juego vive debajo sin taparla */
+#compBar{position:fixed;top:0;left:0;right:0;height:44px;z-index:60;display:flex;align-items:center;gap:8px;padding:4px 10px;background:linear-gradient(180deg,#fffdf6,#fdf3d7);border-bottom:2px solid #d9b45b;box-shadow:0 6px 16px rgba(20,38,74,.18)}
+#compBar .cAvatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid #fff;background:radial-gradient(circle at 34% 28%,#ffffffcc,#e8c476 62%,#b97e08);box-shadow:inset -5px -6px 10px rgba(0,0,0,.25),0 5px 10px rgba(20,38,74,.3);cursor:pointer;color:#7a5200;padding:5px}
+#compBar .cAvatar svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#compBar .cAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#compBar .cWho{flex:1;min-width:0;line-height:1.15}
+#compBar .cName{font-weight:900;color:#14264a;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;display:flex;align-items:center;gap:5px}
+#compBar .cName svg{width:14px;height:14px;flex:none;fill:none;stroke:#b97e08;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#compBar button{border:2px solid #d9c9a3;background:#fff;color:#33465e;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+#compBar button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#compOverlay{position:fixed;inset:0;background:rgba(20,38,74,.55);display:flex;align-items:center;justify-content:center;z-index:70;padding:18px;overflow:auto}
+#compOverlay[hidden]{display:none}
+#compOverlay .editor{background:#fffdf6;border:3px solid #d9b45b;border-radius:24px;padding:20px;width:min(380px,100%);text-align:center;box-shadow:0 24px 60px #0009;margin:auto}
+#compOverlay h2{font-size:23px;color:#14264a;margin:0;display:flex;align-items:center;justify-content:center;gap:8px}
+#compOverlay h2 svg{width:30px;height:30px;fill:none;stroke:#b97e08;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#compOverlay .edAvatar{width:96px;height:96px;margin:12px auto;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;border:3px solid #fff;background:radial-gradient(circle at 34% 28%,#ffffffcc,#e8c476 62%,#b97e08);box-shadow:0 12px 24px rgba(20,38,74,.35);color:#7a5200;padding:20px}
+#compOverlay .edAvatar svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#compOverlay .edAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#compOverlay input[type=text]{width:100%;font-size:20px;font-weight:800;text-align:center;padding:13px;border:2px solid #d9c9a3;border-radius:14px;color:#14264a;font-family:Inter,system-ui,sans-serif}
+#compOverlay .edLbl{font-size:13px;font-weight:800;color:#68798c;letter-spacing:.5px;margin:14px 0 7px;text-transform:uppercase}
+#compOverlay .edAvatars{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+#compOverlay .edAvatars button{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid #e4d3ac;color:#7a5200;padding:9px}
+#compOverlay .edAvatars button svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#compOverlay .edAvatars button.on{border-color:#c9930a;background:#fdf3d7}
+#compOverlay .edPhoto{display:flex;align-items:center;justify-content:center;gap:8px;background:#14264a;color:#fff;border-radius:14px;padding:14px 8px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px;font-family:'Plus Jakarta Sans',Inter,sans-serif}
+#compOverlay .edPhoto svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#compOverlay .edNote{font-size:14px;color:#68798c;line-height:1.45;margin-top:12px}
+#compOverlay .edBtns{display:flex;gap:10px;margin-top:16px}
+#compOverlay .edBtns button{flex:1;border-radius:14px;padding:14px 8px;font-size:16px;font-weight:800}
+#compOverlay .edSave{background:linear-gradient(180deg,#ffd76a,#e8a91c);color:#3a2703;border:0}
+#compOverlay .edClose{background:#fff;color:#33465e;border:1px solid #d9c9a3}
+#compOverlay .edRemove{background:none;border:0;color:#c0392b;font-weight:700;margin-top:9px;font-size:14px}
+/* Aviso de voz pendiente: solo icono de línea, sin letras */
+#okVozPendiente{position:fixed;right:14px;bottom:14px;z-index:9999;width:46px;height:46px;border-radius:50%;background:#fff8e8;color:#0b2a5b;border:2px solid #f0a818;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,39,92,.18);padding:10px}
+#okVozPendiente svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+body{background:#f7f2e7;min-height:100dvh}
+#app{width:100%;background:#f7f2e7;min-height:calc(100dvh - 44px)}
+.hero{background:var(--ok-crema);padding:12px 16px 14px;color:var(--ok-azul)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:clamp(26px,7vw,32px);line-height:1.19;flex:1;margin:0}
+.top h1 span{color:var(--ok-oro)}
+.iconbtn{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ok-borde);background:var(--ok-card);color:var(--ok-azul);display:flex;align-items:center;justify-content:center;padding:11px}
+.iconbtn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.aviso{text-align:center;font-weight:800;color:var(--ok-azul2);font-size:15px;line-height:22px;min-height:22px;margin:6px 0 2px}
+.dots{display:flex;gap:6px;justify-content:center;margin:4px 0 10px}
+.dots i{width:26px;height:6px;border-radius:3px;background:#e5d9bd}
+.dots i.on{background:var(--ok-oro)}
+.scene{width:100%;height:clamp(150px,23dvh,205px);object-fit:contain;object-position:center;background:var(--ok-card);border:2px solid var(--ok-borde);box-shadow:0 8px 22px rgba(0,39,92,.12);border-radius:20px;display:block;transition:height .45s ease,opacity .3s ease}
+.scene-home{height:auto;aspect-ratio:1152/680}
+.scene-mini{height:clamp(74px,10.5dvh,94px)}
+body.leer-open .scene{height:0;opacity:0}
+body.leer-open .opt{padding:11px 14px}
+body.leer-open .card{padding:13px 16px}
+.sheet{padding:14px 16px 18px;display:flex;flex-direction:column;gap:9px;width:100%}
+.card{background:var(--ok-card);border:1px solid var(--ok-borde);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(0,39,92,.08)}
+.frase-dia{border-left:5px solid #d9a93f}
+.label{font-size:12px;letter-spacing:.14em;font-weight:800;color:#b98a2e;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.label svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.frase-dia p{font-size:20px;font-weight:700;line-height:1.35;margin:6px 0 12px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{padding:14px 10px;border-radius:999px;font-size:17px;font-weight:800;line-height:1.2;border:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.renglon{gap:6px}.renglon .btn{padding:8px 2px;font-size:14px;white-space:nowrap;min-height:40px}
+.renglon .btn:nth-child(1){flex:.72}.renglon .btn:nth-child(2){flex:1.05}.renglon .btn:nth-child(3){flex:1.35;font-size:13.5px}
+.btn-gold{background:var(--ok-azul);color:#fff}
+.btn-navy{background:var(--ok-azul);color:#fff}
+.btn-soft{background:var(--ok-cielo);color:var(--ok-azul)}
+h2{font-size:clamp(20px,5.5vw,24px);line-height:1.25;color:var(--ok-azul);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--ok-card);border:1px solid var(--ok-borde);border-radius:20px;overflow:hidden;text-align:left;padding:0;box-shadow:0 6px 16px rgba(0,39,92,.08)}
+.cat img{width:100%;height:56px;object-fit:contain;object-position:center;background:var(--ok-card);display:block}
+.cat .t{padding:9px 12px;font-size:16px;font-weight:800;color:var(--ok-azul);display:flex;justify-content:space-between;align-items:center;gap:6px;line-height:1.2;font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.cat .n{font-size:12px;color:#b98a2e;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
+.cat .n svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.qcard{text-align:center}
+.q{font-size:22px;font-weight:800;line-height:1.32;margin:0}
+.sub{text-align:center;color:#5a6b8c;font-size:15px;line-height:1.4;margin-top:6px}
+.opt{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--ok-card);border:1.5px solid var(--ok-borde);border-left:5px solid #d9a93f;border-radius:20px;padding:15px 14px;font-size:17.5px;font-weight:700;color:var(--ok-azul);line-height:1.35;font-family:Inter,system-ui,sans-serif;transition:transform .15s}
+.opt:active{transform:scale(.985)}
+.opt>span:first-child{flex:1;min-width:0}
+.bubble{background:#eef2fa;border:1px solid #d8e2f2;border-radius:18px;padding:16px;font-size:19px;font-weight:700;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.bubble svg{width:22px;height:22px;flex:none;margin-top:2px;fill:none;stroke:#b98a2e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.praise{font-size:21px;font-weight:800;text-align:center;line-height:1.3;margin:0}
+.saved{text-align:center;color:#5a6b8c;font-size:16px;line-height:1.45;margin:0}
+.saved b{color:var(--ok-azul)}
+.chip{padding:12px 8px;border-radius:999px;font-size:16px;font-weight:800;background:#eef2fa;color:var(--ok-azul);line-height:1.2;border:1.5px solid var(--ok-borde);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.chip svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip.on{background:var(--ok-azul);color:#fff;border-color:var(--ok-oro);box-shadow:0 0 0 2px var(--ok-oro-suave),0 6px 16px rgba(0,39,92,.18)}
+.leer{display:none;font-size:16.5px;line-height:1.45}
+/* Leer es el único que muestra letras; Escuchar solo suena */
+.leer.open{display:block}
+.misfrase{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #eee3c8;font-size:17px;font-weight:700;line-height:1.35}
+.misfrase:last-child{border-bottom:none}
+.misfrase>span{flex:1;min-width:0}
+.misfrase .sp{width:38px;height:38px;border-radius:50%;background:var(--ok-oro-suave);color:var(--ok-azul);flex:0 0 38px;border:none;display:flex;align-items:center;justify-content:center;padding:10px}
+.misfrase .sp svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fade{animation:fade .55s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+.bigcard{width:100%;text-align:left;background:var(--ok-card);border:2px solid var(--ok-borde);border-left:6px solid #14418c;border-radius:20px;padding:15px 16px;font-size:19.5px;font-weight:800;color:var(--ok-azul);line-height:1.35;font-family:Inter,system-ui,sans-serif}
+.bigcard:active{background:#f7ecd2}
+input{width:100%;padding:15px;border-radius:14px;border:1.5px solid var(--ok-borde);font-size:17px;color:var(--ok-azul);background:#fff;font-family:Inter,system-ui,sans-serif}
+.help{font-size:15.5px;color:#5a6b8c;line-height:1.45;margin:6px 0 10px}
+.pager{display:flex;align-items:center;gap:10px}
+.pager .btn{flex:1;padding:11px 8px}
+.pager .pg{flex:0 0 auto;font-weight:800;color:#5a6b8c;font-size:15px}
+#portada-enganche{position:fixed;inset:0;z-index:99999;color:var(--ok-azul);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 16px 20px;background-image:url(assets/inicio.webp);background-size:cover;background-position:center}
+#portada-enganche .eyebrow{font-size:13px;letter-spacing:.18em;color:#b98a2e;font-weight:800}
+#portada-enganche h1{color:var(--ok-azul);margin:8px 0 4px;font-size:clamp(28px,8vw,40px);line-height:1.05}
+#portada-enganche p{margin:0 0 14px;font-size:16px;text-align:center;color:var(--ok-azul2);font-family:Inter,system-ui,sans-serif}
+#portada-enganche img{width:100%;max-width:430px;flex:1 1 auto;min-height:0;height:auto;object-fit:contain;background:transparent}
+#portada-enganche button{margin-top:14px;width:100%;max-width:430px;padding:14px;border:2px solid var(--ok-azul);border-radius:999px;background:var(--ok-azul);color:#fff;font-size:20px;font-weight:800;flex:none;box-shadow:0 8px 20px rgba(0,39,92,.25);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+#portada-enganche button .ok-ico{background:var(--ok-oro);color:var(--ok-azul);font-size:17px}
+@media(max-height:760px){#portada-enganche h1{font-size:30px}#portada-enganche p{margin-bottom:8px}}
+@media(max-width:360px){
+ .top h1{font-size:26px}.q{font-size:20px}.opt{font-size:16.5px}.btn{font-size:15.5px}.bigcard{font-size:18.5px}
+ .renglon .btn{font-size:12.5px;padding:7px 1px}.renglon .btn:nth-child(1){flex:.6}.renglon .btn:nth-child(2){flex:.95}
+ .renglon .btn:nth-child(3){flex:1.55;font-size:12px}
+ .renglon .ok-ico{width:1.9em;height:1.9em;padding:.34em}
+ .chip{font-size:14px;padding:10px 4px}
+ .top h1{font-size:20px}.iconbtn{flex-basis:44px;width:44px;height:44px;padding:10px}
+ .top>span{flex-basis:40px!important}
+ .label{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+ .cat .t{font-size:14px;padding:8px 9px}.cat .n{font-size:11px}
+ .frase-dia p{font-size:18px}
+}
+.chip-ico{display:contents}
+
+/* Correccion Darwin 01:21: imagenes nitidas, sin velo ni opacidad */
+.scene,.cat img,.hero img,#portada-enganche img{opacity:1!important;filter:saturate(1.12) contrast(1.06)!important}
+.scene{object-fit:cover!important;background:none!important}
+.scene-home{aspect-ratio:1152/680}
+.cat img{object-fit:cover!important;height:92px!important;background:none!important}
+#portada-enganche{background:var(--ok-crema)!important}
+
+/* ===== Ajuste élite 2026-12-31: inicio en una pantalla, AA, táctil ≥44 ===== */
+body{padding-top:52px}#compBar{height:52px}#compBar .cAvatar{width:44px;height:44px}
+#compBar button{min-height:44px;padding:8px 12px}
+#app{min-height:calc(100dvh - 52px)}
+.label{color:#8a5f10}.cat .n{color:#8a5f10}.top h1 span{color:#b97e08}
+.renglon .btn{min-height:44px}.chip{min-height:44px}.btn{min-height:44px}
+.misfrase .sp{width:44px;height:44px;flex-basis:44px}
+.misfrase .fav{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1.5px solid var(--ok-borde);background:#fff;color:#b97e08;display:flex;align-items:center;justify-content:center;padding:10px}
+.misfrase .fav svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.misfrase .fav.on{background:var(--ok-oro-suave)}
+.misfrase .fav.on svg{fill:#f0a818}
+.fav-dia{flex:0 0 52px!important;border-radius:999px;border:1.5px solid var(--ok-borde);background:#fff;color:#b97e08;display:flex;align-items:center;justify-content:center;padding:11px;min-height:44px}
+.fav-dia svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fav-dia.on{background:var(--ok-oro-suave)}.fav-dia.on svg{fill:#f0a818}
+body.vista-home .hero{padding:8px 16px 8px}
+body.vista-home .top h1{font-size:27px}
+body.vista-home .aviso{min-height:0;margin:2px 0 0;font-size:14px;line-height:18px}
+body.vista-home .scene-home{height:138px;aspect-ratio:auto}
+body.vista-home .sheet{padding:10px 16px 12px;gap:8px}
+body.vista-home .frase-dia{padding:10px 14px}
+body.vista-home .frase-dia p{font-size:19px;margin:4px 0 8px}
+body.vista-home h2{font-size:21px}
+body.vista-home .grid{gap:8px}
+body.vista-home .cat img{height:52px!important}
+body.vista-home .cat .t{padding:7px 10px;font-size:15px;white-space:nowrap}
+@media(max-width:360px){body.vista-home .cat .t{font-size:13.5px;padding:7px 8px}}
+body.vista-home .btn{padding:10px 6px;font-size:15.5px}
+@media(max-width:360px){body.vista-home .scene-home{height:112px}body.vista-home .cat img{height:44px!important}}
+</style></head><body class="ok-jovenes"><div id="app"></div>
+
+<script>
+const ICO={leer:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>',escuchar:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>',silenciar:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg></span>',otra:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span>',jugar:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>',persona:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>',familia:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.2 14.7c2.8.3 5.3 2.1 5.3 5.3"/></svg></span>',lapiz:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m14.5 6.5 3 3"/></svg></span>',chat:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 13h5"/></svg></span>',camara:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg></span>',x:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>',corazon:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5C6 16.5 3.5 13.2 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 3.6-2.5 6.9-8.5 10.9z"/></svg></span>',estrella:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>',flor:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="5.8" r="2.6"/><circle cx="18" cy="10" r="2.6"/><circle cx="15.8" cy="17" r="2.6"/><circle cx="8.2" cy="17" r="2.6"/><circle cx="6" cy="10" r="2.6"/></svg></span>',sol:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg></span>',luna:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span>',pelota:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.5 2.5-1.3 4h-4.4L8.5 10.5z"/><path d="M12 3v5M20.5 9.5 15.5 10.5M17.5 19l-3.3-4.5M6.5 19l3.3-4.5M3.5 9.5l5 1"/></svg></span>',hoja:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-14 15"/><path d="M5 19c2-5 5.5-8.5 10-11"/></svg></span>',infinito:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 15.5c-2.2 0-4-1.6-4-3.5s1.8-3.5 4-3.5c3.5 0 6.5 7 10 7 2.2 0 4-1.6 4-3.5s-1.8-3.5-4-3.5c-3.5 0-6.5 7-10 7z"/></svg></span>',brote:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-5.5-7-5.5 0 4.5 2.5 6.5 7 5.5z"/><path d="M12 11c0-3.5 2.5-5.5 7-5.5 0 4.5-2.5 6.5-7 5.5z"/></svg></span>',rayo:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>',llama:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .3 1.2 1 2 2 2.5C10.7 8 11 5.5 12 3z"/></svg></span>',chispa:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg></span>',chevD:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>',chevR:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>',chevL:'<span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></span>'};
+function okVozPendiente(){let n=document.getElementById('okVozPendiente');
+ if(!n){n=document.createElement('div');n.id='okVozPendiente';n.setAttribute('role','status');
+  n.setAttribute('aria-label','Audio con voz humana pendiente de grabación');
+  n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  document.body.appendChild(n)}
+ clearTimeout(n._t);n._t=setTimeout(()=>{n.remove()},1800)}
+const CATS={
+colegio:{n:'Colegio',img:'assets/colegio.webp',sit:[
+['¿Entendiste la tarea?',[['No entendí. ¿Me lo explicas otra vez, por favor?','Claro. Vamos paso a paso.','Pediste ayuda. Eso es valiente.'],['Necesito un momento para pensarlo.','Tómate tu tiempo. Aquí estoy.','Pediste tu tiempo. Muy bien.'],['Sí, gracias. Ya lo entendí.','Perfecto. Cualquier duda me dices.','Respondiste con claridad.']]],
+['Un compañero te invita a su grupo. ¿Qué dices?',[['Sí, gracias. ¿Qué están haciendo?','Estamos preparando la presentación. Únete.','Te uniste al grupo.'],['Prefiero trabajar solo hoy, gracias.','Está bien. Cuando quieras, aquí estamos.','Dijiste no con respeto.'],['¿Puedo mirar primero y luego decido?','Claro, mira con calma.','Pediste tiempo para decidir.']]],
+['No escuchaste tu nombre en la lista.',[['Perdón, ¿puedes repetir mi nombre, por favor?','Claro, lo repito ahora.','Pediste que repitieran.'],['Estoy aquí, presente.','Gracias, ya te marqué.','Te hiciste escuchar.'],['Necesito ayuda, por favor.','Claro, dime qué necesitas.','Pediste ayuda. Eso es valiente.']]],
+['Quieres hablar con alguien que te gusta.',[['Hola, ¿cómo estás hoy?','Hola, bien, gracias. ¿Y tú?','Saludaste con respeto.'],['Me gusta hablar contigo. ¿Podemos conversar un rato?','Claro, un rato está bien.','Expresaste lo que sientes.'],['Si no quieres hablar ahora, lo entiendo.','Gracias por entenderlo.','Aceptaste su respuesta con respeto.']]],
+['La clase hace mucho ruido y te molesta.',[['Necesito una pausa, por favor.','Claro, sal un momento y vuelve cuando puedas.','Pediste una pausa a tiempo.'],['¿Puedo sentarme en un lugar más tranquilo?','Sí, ese sitio está libre.','Buscaste una solución.'],['El ruido me molesta. ¿Pueden bajar la voz, por favor?','Perdón, hablamos más bajo.','Dijiste lo que necesitas.']]]]},
+casa:{n:'Casa',img:'assets/casa.webp',sit:[
+['Tu familia está conversando en la sala.',[['Hola, ¿puedo sentarme con ustedes?','Claro, siéntate aquí.','Te uniste a la conversación.'],['Necesito un rato tranquilo en mi cuarto.','Está bien, descansa.','Pediste tu espacio.'],['¿De qué están hablando?','De los planes del fin de semana.','Mostraste interés.']]],
+['No te gusta la comida de hoy.',[['Gracias. Hoy prefiero comer otra cosa.','Está bien, hay fruta y pan.','Dijiste no con respeto.'],['¿Puedo probar un poco primero?','Claro, un poco para probar.','Probaste a tu ritmo.'],['Necesito ayuda, por favor.','Claro, dime.','Pediste ayuda. Eso es valiente.']]],
+['Alguien entra a tu cuarto sin tocar.',[['Por favor, toca la puerta antes de entrar.','Perdón, la próxima vez toco.','Pusiste un límite claro.'],['Necesito privacidad un momento.','Está bien, vuelvo luego.','Pediste tu espacio.'],['Puedes pasar, gracias por preguntar.','Gracias.','Respondiste con calma.']]],
+['Quieres pedir un favor en casa.',[['¿Me ayudas con esto, por favor?','Claro, vamos juntos.','Pediste ayuda. Eso es valiente.'],['Cuando puedas, ¿me enseñas cómo se hace?','Sí, te enseño paso a paso.','Quisiste aprender.'],['Hoy lo intento solo. Si necesito ayuda, te aviso.','Perfecto, aquí estoy.','Decidiste con autonomía.']]],
+['Hay un plan familiar y estás cansado.',[['Hoy estoy cansado. Prefiero quedarme, gracias.','Está bien, descansa en casa.','Dijiste no con respeto.'],['Voy un rato y luego vuelvo.','Trato hecho.','Buscaste un punto medio.'],['¿A qué hora volvemos? Necesito saberlo.','Volvemos a las seis.','Pediste información clara.']]]]},
+parque:{n:'Parque',img:'assets/parque.webp',sit:[
+['Un grupo está jugando en el parque.',[['Hola, ¿puedo jugar con ustedes?','Claro, entra cuando quieras.','Te uniste al grupo.'],['Prefiero mirar un rato, gracias.','Está bien, mira con calma.','Elegiste tu ritmo.'],['¿Cómo se juega? ¿Me explican, por favor?','Sí, es fácil, mira.','Pediste que te explicaran.']]],
+['Un perro se acerca a ti.',[['¿Puedo acariciar a tu perro?','Sí, es tranquilo, acércate despacio.','Pediste permiso.'],['Prefiero que no se acerque, gracias.','Claro, lo alejo un poco.','Pusiste tu límite.'],['Hola, perrito. Qué bonito eres.','Le caíste bien.','Saludaste con cariño.']]],
+['Quieres usar el banco y está ocupado.',[['Perdón, ¿puedo sentarme aquí?','Claro, hay espacio.','Pediste permiso.'],['Espero mi turno, gracias.','En un momento queda libre.','Esperaste con calma.'],['Busco otro lugar tranquilo.','Allá hay sombra y silencio.','Buscaste una solución.']]],
+['Alguien te habla y no lo conoces.',[['Hola. Prefiero no conversar ahora, gracias.','Está bien, que tengas buen día.','Dijiste no con respeto.'],['Estoy esperando a mi familia.','Perfecto, cuídate.','Te protegiste con calma.'],['Necesito ayuda, por favor.','Claro, ¿qué necesitas?','Pediste ayuda. Eso es valiente.']]],
+['Quieres invitar a alguien a caminar.',[['¿Quieres caminar un rato conmigo?','Sí, vamos por la sombra.','Invitaste con respeto.'],['Si no quieres, no pasa nada.','Gracias, hoy prefiero sentarme.','Aceptaste un no con respeto.'],['¿Nos vemos mañana a la misma hora?','Sí, mañana aquí.','Hiciste un plan.']]]]},
+restaurante:{n:'Restaurante',img:'assets/restaurante.webp',sit:[
+['El camarero pregunta qué quieres pedir.',[['Quiero esto, por favor.','Perfecto, enseguida lo traigo.','Pediste con claridad.'],['Necesito un momento para decidir.','Claro, vuelvo en un minuto.','Pediste tu tiempo.'],['¿Qué me recomiendas, por favor?','Hoy está muy rico el plato del día.','Pediste una recomendación.']]],
+['Tu plato llegó diferente a lo que pediste.',[['Perdón, esto no es lo que pedí. ¿Lo pueden cambiar, por favor?','Claro, perdón, lo cambio ahora.','Dijiste el problema con calma.'],['Está bien, lo pruebo así.','Gracias por tu paciencia.','Elegiste adaptarte.'],['Necesito ayuda, por favor.','Claro, dime.','Pediste ayuda. Eso es valiente.']]],
+['Hay mucho ruido en el restaurante.',[['¿Podemos sentarnos en un lugar más tranquilo?','Sí, aquella mesa es más calma.','Buscaste una solución.'],['Necesito una pausa afuera un momento.','Claro, tómate tu tiempo.','Pediste una pausa.'],['Estoy bien aquí, gracias.','Perfecto.','Decidiste con autonomía.']]],
+['Quieres pedir la cuenta.',[['La cuenta, por favor.','Enseguida se la traigo.','Pediste con claridad.'],['¿Puedo pagar con tarjeta?','Sí, claro.','Preguntaste antes de pagar.'],['Gracias por todo. Estuvo muy rico.','Gracias a ti, vuelve pronto.','Diste las gracias.']]],
+['No entiendes algo del menú.',[['¿Me explicas qué lleva este plato, por favor?','Claro, lleva arroz, pollo y verduras.','Pediste que te explicaran.'],['¿Hay algo sin picante?','Sí, varias opciones suaves.','Dijiste lo que necesitas.'],['Necesito un momento para pensarlo.','Tómate tu tiempo.','Pediste tu tiempo.']]]]},
+transporte:{n:'Transporte',img:'assets/transporte.webp',sit:[
+['Subes al autobús y no sabes si es el tuyo.',[['Perdón, ¿este autobús va al centro?','Sí, este va al centro.','Preguntaste antes de subir.'],['Necesito ayuda, por favor.','Claro, dime a dónde vas.','Pediste ayuda. Eso es valiente.'],['Espero el siguiente, gracias.','El siguiente pasa en diez minutos.','Elegiste esperar.']]],
+['No sabes dónde bajar.',[['¿Me avisas cuando lleguemos a mi parada, por favor?','Claro, te aviso al llegar.','Pediste ayuda. Eso es valiente.'],['¿Cuántas paradas faltan?','Faltan tres paradas.','Pediste información clara.'],['Sigo el mapa en mi teléfono.','Buena idea, así vas seguro.','Usaste tu herramienta.']]],
+['El autobús va muy lleno.',[['Prefiero esperar el siguiente, gracias.','Pasa en pocos minutos.','Elegiste tu comodidad.'],['¿Puedo sentarme aquí, por favor?','Claro, siéntate.','Pediste permiso.'],['Necesito un lugar tranquilo, por favor.','Atrás hay más espacio.','Dijiste lo que necesitas.']]],
+['Quieres bajar en la próxima parada.',[['Perdón, bajo en la próxima. ¿Me dejas pasar, por favor?','Claro, pasa con cuidado.','Pediste paso con respeto.'],['Voy a tocar el timbre para bajar.','Perfecto, el conductor ya lo sabe.','Avisaste a tiempo.'],['Necesito ayuda para bajar, por favor.','Claro, te ayudo con calma.','Pediste ayuda. Eso es valiente.']]],
+['Te pasaste de tu parada.',[['Perdón, me pasé. ¿Dónde puedo bajar y volver?','Baja aquí y cruza, viene el de vuelta.','Buscaste una solución.'],['Necesito ayuda, por favor.','Claro, te explico el camino.','Pediste ayuda. Eso es valiente.'],['Bajo aquí y camino tranquilo.','Está cerca, son dos calles.','Decidiste con calma.']]]]},
+compras:{n:'Compras',img:'assets/compras.webp',sit:[
+['Buscas un producto y no lo encuentras.',[['Perdón, ¿dónde está esto, por favor?','Está en el pasillo dos, te acompaño.','Pediste ayuda. Eso es valiente.'],['¿Me ayudas a buscarlo, por favor?','Claro, vamos juntos.','Pediste ayuda. Eso es valiente.'],['Sigo mirando un rato, gracias.','Cualquier duda me avisas.','Elegiste tu ritmo.']]],
+['Quieres saber el precio.',[['¿Cuánto cuesta esto, por favor?','Cuesta tres euros.','Preguntaste el precio.'],['¿Hay uno más económico?','Sí, este otro cuesta menos.','Buscaste una opción.'],['Gracias, lo pienso un momento.','Tómate tu tiempo.','Pediste tu tiempo.']]],
+['Llegas a la caja a pagar.',[['Hola, quiero pagar esto, por favor.','Claro, son cinco euros.','Pediste con claridad.'],['¿Puedo pagar con tarjeta?','Sí, acerca la tarjeta aquí.','Preguntaste antes de pagar.'],['Necesito ayuda, por favor.','Claro, te ayudo paso a paso.','Pediste ayuda. Eso es valiente.']]],
+['Te ofrecen algo que no quieres.',[['No, gracias. Solo llevo esto.','Perfecto, como quieras.','Dijiste no con respeto.'],['Hoy no, gracias. Quizá otro día.','Cuando quieras, aquí estamos.','Dijiste no con respeto.'],['Necesito pensarlo, gracias.','Claro, sin prisa.','Pediste tu tiempo.']]],
+['Quieres devolver un producto.',[['Hola, quiero devolver esto, por favor. Tengo el recibo.','Claro, revisamos y te devolvemos el dinero.','Explicaste con calma.'],['¿Me explicas cómo es la devolución, por favor?','Sí, es rápido, mira.','Pediste que te explicaran.'],['Necesito ayuda, por favor.','Claro, dime.','Pediste ayuda. Eso es valiente.']]]]}
+};
+const FRASES_DIA=['Necesito ayuda, por favor.','Necesito un momento para pensarlo.','No, gracias. Hoy prefiero otra cosa.','¿Me lo explicas otra vez, por favor?','Hola, ¿puedo unirme?','Necesito una pausa, por favor.','Gracias por tu paciencia.'];
+const fraseDia=FRASES_DIA[Math.floor(Date.now()/864e5)%FRASES_DIA.length];
+let S=JSON.parse(localStorage.getItem('socializar-progress')||'{"done":{},"frases":[],"fav":[]}');if(!S.fav)S.fav=[];let soloFav=false;
+let muted=localStorage.getItem('okapizo-muted')==='1';
+let voz=localStorage.getItem('okapizo-voz')||'mujer';let idioma=localStorage.getItem('ok-lang')||'es';
+let cur=null,level=0,chosen=null,view='home',pageEnsayar=0,pageFrases=0;
+const app=document.getElementById('app');
+function save(){localStorage.setItem('socializar-progress',JSON.stringify(S))}
+const q=t=>JSON.stringify(t).replace(/"/g,'&quot;'); /* texto seguro en onclick */
+const FRASE_CLIP={"No entendí. ¿Me lo explicas otra vez, por favor?": 1, "Necesito un momento para pensarlo.": 2, "Sí, gracias. Ya lo entendí.": 3, "Sí, gracias. ¿Qué están haciendo?": 4, "Prefiero trabajar solo hoy, gracias.": 5, "¿Puedo mirar primero y luego decido?": 6, "Perdón, ¿puedes repetir mi nombre, por favor?": 7, "Estoy aquí, presente.": 8, "Necesito ayuda, por favor.": 9, "Hola, ¿cómo estás hoy?": 10, "Me gusta hablar contigo. ¿Podemos conversar un rato?": 11, "Si no quieres hablar ahora, lo entiendo.": 12, "Necesito una pausa, por favor.": 13, "¿Puedo sentarme en un lugar más tranquilo?": 14, "El ruido me molesta. ¿Pueden bajar la voz, por favor?": 15, "Hola, ¿puedo sentarme con ustedes?": 16, "Necesito un rato tranquilo en mi cuarto.": 17, "¿De qué están hablando?": 18, "Gracias. Hoy prefiero comer otra cosa.": 19, "¿Puedo probar un poco primero?": 20, "Por favor, toca la puerta antes de entrar.": 21, "Necesito privacidad un momento.": 22, "Puedes pasar, gracias por preguntar.": 23, "¿Me ayudas con esto, por favor?": 24, "Cuando puedas, ¿me enseñas cómo se hace?": 25, "Hoy lo intento solo. Si necesito ayuda, te aviso.": 26, "Hoy estoy cansado. Prefiero quedarme, gracias.": 27, "Voy un rato y luego vuelvo.": 28, "¿A qué hora volvemos? Necesito saberlo.": 29, "Hola, ¿puedo jugar con ustedes?": 30, "Prefiero mirar un rato, gracias.": 31, "¿Cómo se juega? ¿Me explican, por favor?": 32, "¿Puedo acariciar a tu perro?": 33, "Prefiero que no se acerque, gracias.": 34, "Hola, perrito. Qué bonito eres.": 35, "Perdón, ¿puedo sentarme aquí?": 36, "Espero mi turno, gracias.": 37, "Busco otro lugar tranquilo.": 38, "Hola. Prefiero no conversar ahora, gracias.": 39, "Estoy esperando a mi familia.": 40, "¿Quieres caminar un rato conmigo?": 41, "Si no quieres, no pasa nada.": 42, "¿Nos vemos mañana a la misma hora?": 43, "Quiero esto, por favor.": 44, "Necesito un momento para decidir.": 45, "¿Qué me recomiendas, por favor?": 46, "Perdón, esto no es lo que pedí. ¿Lo pueden cambiar, por favor?": 47, "Está bien, lo pruebo así.": 48, "¿Podemos sentarnos en un lugar más tranquilo?": 49, "Necesito una pausa afuera un momento.": 50, "Estoy bien aquí, gracias.": 51, "La cuenta, por favor.": 52, "¿Puedo pagar con tarjeta?": 53, "Gracias por todo. Estuvo muy rico.": 54, "¿Me explicas qué lleva este plato, por favor?": 55, "¿Hay algo sin picante?": 56, "Perdón, ¿este autobús va al centro?": 57, "Espero el siguiente, gracias.": 58, "¿Me avisas cuando lleguemos a mi parada, por favor?": 59, "¿Cuántas paradas faltan?": 60, "Sigo el mapa en mi teléfono.": 61, "Prefiero esperar el siguiente, gracias.": 62, "¿Puedo sentarme aquí, por favor?": 63, "Necesito un lugar tranquilo, por favor.": 64, "Perdón, bajo en la próxima. ¿Me dejas pasar, por favor?": 65, "Voy a tocar el timbre para bajar.": 66, "Necesito ayuda para bajar, por favor.": 67, "Perdón, me pasé. ¿Dónde puedo bajar y volver?": 68, "Bajo aquí y camino tranquilo.": 69, "Perdón, ¿dónde está esto, por favor?": 70, "¿Me ayudas a buscarlo, por favor?": 71, "Sigo mirando un rato, gracias.": 72, "¿Cuánto cuesta esto, por favor?": 73, "¿Hay uno más económico?": 74, "Gracias, lo pienso un momento.": 75, "Hola, quiero pagar esto, por favor.": 76, "No, gracias. Solo llevo esto.": 77, "Hoy no, gracias. Quizá otro día.": 78, "Necesito pensarlo, gracias.": 79, "Hola, quiero devolver esto, por favor. Tengo el recibo.": 80, "¿Me explicas cómo es la devolución, por favor?": 81, "No, gracias. Hoy prefiero otra cosa.": 82, "¿Me lo explicas otra vez, por favor?": 83, "Hola, ¿puedo unirme?": 84, "Gracias por tu paciencia.": 85, "Necesito un momento.": 86, "Sí, por favor.": 87, "No, gracias.": 88, "Hola. Así suena mi voz.": 89};
+let fraseAudio=null;
+function speak(t){if(muted){aviso('Silencio activado. Toca Escuchar para reactivar el sonido');return}
+ /* cierre clips 2027-01-01: frases EN grabadas x2 voces, mismo numero
+    que ES (en-{madre,padre}-frase-NNN); tocar opcion EN suena su frase. */
+ const n=FRASE_CLIP[t];
+ if(!n){okVozPendiente();return}
+ try{if(fraseAudio)fraseAudio.pause();
+  fraseAudio=new Audio('../audio/socializar-frases/'+idioma+'-'+(voz==='hombre'?'padre':'madre')+'-frase-'+String(n).padStart(3,'0')+'.mp3');
+  fraseAudio.play().catch(()=>okVozPendiente())}catch(e){okVozPendiente()}}
+let AC=null,musicTimer=null;
+function music(){if(muted||AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();
+ const chords=[[261,329,392],[220,261,329],[174,220,261],[196,246,294]];let i=0;
+ const play=()=>{if(!AC)return;const t=AC.currentTime;chords[i++%4].forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.028,t+1.2);g.gain.linearRampToValueAtTime(0,t+4.4);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+4.5)})};
+ play();musicTimer=setInterval(play,4200)}catch(e){}}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;if(AC){AC.close();AC=null}}
+function chime(){if(muted)return;try{const c=AC||new(window.AudioContext||window.webkitAudioContext)();[784,988,1175].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.55)})}catch(e){}}
+function aviso(t){const a=document.getElementById('aviso');if(a)a.textContent=t}
+function hero(title,back,img,imgCls,dots){
+ return `<header class="hero"><div class="top">${back?`<button class="iconbtn" onclick="goHome()" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>`:'<span style="flex:0 0 46px"></span>'}<h1>${title}</h1><span style="flex:0 0 46px"></span></div><div class="aviso" id="aviso" role="status"></div>`
+ +(dots?`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=level?'on':''}"></i>`).join('')}</div>`:'')
+ +(img?`<img class="scene fade ${imgCls||''}" src="${img}" alt="">`:'')
+ +`</header>`}
+function escucharReglas(){if(muted){muted=false;localStorage.setItem('okapizo-muted','0');music();render()}
+ const lang=idioma;
+ const voice=voz==='hombre'?'padre':'madre';
+ const a=new Audio('../audio/bocinas/'+lang+'-'+voice+'-juego-socializar-reglas.mp3');
+ /* Sin clip grabado todavía: icono de voz pendiente, sin letras */
+ let fell=false;const fb=()=>{if(!fell){fell=true;okVozPendiente()}};
+ a.onerror=fb;a.play().catch(fb)}
+function leerEscuchar(texto){
+ return `<div class="card leer" id="leerCard">${texto}</div>
+<div class="row renglon"><button class="btn ok-iconbtn" onclick="toggleLeer()">${ICO.leer}<span>${L('Leer','Read')}</span></button>
+<button class="btn ok-iconbtn" id="btnEscucharGeneral" aria-label="Escuchar las reglas del juego" onclick="escucharReglas()">${ICO.escuchar}<span>${L('Escuchar','Listen')}</span></button>
+<button class="btn ok-iconbtn btnSilencio" aria-pressed="${muted}" onclick="toggleMute()">${ICO.silenciar}<span>${muted?L('Silencio activado','Muted'):L('Silenciar','Mute')}</span></button></div>`}
+function toggleLeer(){const c=document.getElementById('leerCard');const open=c.classList.toggle('open');document.body.classList.toggle('leer-open',open)}
+function panelVoz(){return `<div class="row">
+<button class="chip ${voz==='mujer'?'on':''}" onclick="setVoz('mujer')">${L('Voz mujer',"Woman's voice")}</button>
+<button class="chip ${voz==='hombre'?'on':''}" onclick="setVoz('hombre')">${L('Voz hombre',"Man's voice")}</button>
+<button class="chip ${idioma==='es'?'on':''}" onclick="setIdioma('es')" aria-label="Clips en español">ES</button>
+<button class="chip ${idioma==='en'?'on':''}" onclick="setIdioma('en')" aria-label="Clips en inglés">EN</button></div>`}
+function setIdioma(l){idioma=l;localStorage.setItem('ok-lang',l);render();aviso(l==='en'?'Listen and phrases play in English with the chosen voice.':'Escuchar sonará en español con la voz elegida')}
+function esFav(f){return S.fav.includes(f)}
+function toggleFav(f){if(esFav(f))S.fav=S.fav.filter(x=>x!==f);else{S.fav.push(f);if(!S.frases.includes(f))S.frases.push(f)}save();render();aviso(esFav(f)?L('Frase favorita guardada','Favourite phrase saved'):L('Favorita quitada','Favourite removed'))}
+function estrellaFav(f,clase){return `<button class="fav ${clase||''} ${esFav(f)?'on':''}" aria-pressed="${esFav(f)}" aria-label="${esFav(f)?'Quitar de favoritas':'Guardar en favoritas'}" onclick="event.stopPropagation();toggleFav(${q(f)})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>`}
+function setVoz(v){voz=v;localStorage.setItem('okapizo-voz',v);localStorage.setItem('ok-voice',v==='hombre'?'padre':'madre');render();speak('Hola. Así suena mi voz.','Esta es la voz que sonará en tus frases y en la bocina de Escuchar.')}
+function toggleMute(){muted=!muted;localStorage.setItem('okapizo-muted',muted?'1':'0');
+ if(muted){stopMusic();}else music();
+ render();aviso(muted?L('Silencio activado: sin voz ni música. Toca Escuchar para reactivar','Muted: no voice or music. Tap Listen to turn sound back on'):L('Sonido activado','Sound on'))}
+function goHome(){view='home';cur=null;render()}
+function openCat(k){cur=k;level=Math.min(S.done[k]||0,4);chosen=null;view='game';music();render()
+ /* Sin voz sola al entrar: la bienvenida y la situación suenan solo al tocar Escuchar (o la situación/frase). */}
+function choose(i){chosen=i;const o=CATS[cur].sit[level][1][i];chime();
+ if(!S.frases.includes(o[0]))S.frases.push(o[0]);
+ S.done[cur]=Math.max(S.done[cur]||0,Math.min(level+1,5));save();view='result';render();
+ speak(o[0],
+ 'Tu frase quedó guardada en Mis frases. Con Otra vez la practicas de nuevo y con Siguiente avanzas cuando quieras.')}
+function next(){chosen=null;if(level<4){level++;view='game'}else{view='home';cur=null}render()}
+function again(){chosen=null;view='game';render()}
+function crearFrase(){const i=document.getElementById('nuevaFrase');const t=(i.value||'').trim();if(!t){aviso('Escribe tu frase primero');return}if(!S.frases.includes(t))S.frases.push(t);save();pageFrases=Math.floor((S.frases.length-1)/4);view='frases';render();aviso('Tu frase quedó guardada');speak(t,'Tu frase quedó guardada en Mis frases. Al tocarla suena con tu voz.')}
+function verFrases(){view='frases';pageFrases=0;music();render()}
+function paginaEnsayar(d){pageEnsayar+=d;render()}
+function paginaFrases(d){pageFrases+=d;render()}
+function borrarFrase(f){S.frases=S.frases.filter(x=>x!==f);S.fav=S.fav.filter(x=>x!==f);save();render()}
+function ensayar(){view='ensayar';pageEnsayar=0;music();render()}
+function guardarFraseDia(){if(!S.frases.includes(fraseDia))S.frases.push(fraseDia);save();render();aviso(L('Frase guardada en Mis frases','Phrase saved in My phrases'))}
+/* correccion2-exigencia-2314 Socializar EN: UI traducida (situaciones,
+   opciones, respuestas y elogios). Cierre clips 2027-01-01: frases EN
+   grabadas (en-madre/padre-frase-001..089) y cableadas en speak().
+   El progreso y las favoritas siguen guardando la frase ES. */
+const TR={
+"Colegio":"School","Casa":"Home","Parque":"Park","Restaurante":"Restaurant","Transporte":"Transport","Compras":"Shopping",
+"¿Entendiste la tarea?":"Did you understand the homework?",
+"Un compañero te invita a su grupo. ¿Qué dices?":"A classmate invites you to join their group. What do you say?",
+"No escuchaste tu nombre en la lista.":"You did not hear your name on the list.",
+"Quieres hablar con alguien que te gusta.":"You want to talk to someone you like.",
+"La clase hace mucho ruido y te molesta.":"The class is very noisy and it bothers you.",
+"Tu familia está conversando en la sala.":"Your family is talking in the living room.",
+"No te gusta la comida de hoy.":"You do not like today's food.",
+"Alguien entra a tu cuarto sin tocar.":"Someone comes into your room without knocking.",
+"Quieres pedir un favor en casa.":"You want to ask for a favour at home.",
+"Hay un plan familiar y estás cansado.":"There is a family plan and you are tired.",
+"Un grupo está jugando en el parque.":"A group is playing in the park.",
+"Un perro se acerca a ti.":"A dog comes up to you.",
+"Quieres usar el banco y está ocupado.":"You want to use the bench and it is taken.",
+"Alguien te habla y no lo conoces.":"Someone talks to you and you do not know them.",
+"Quieres invitar a alguien a caminar.":"You want to invite someone for a walk.",
+"El camarero pregunta qué quieres pedir.":"The waiter asks what you would like to order.",
+"Tu plato llegó diferente a lo que pediste.":"Your dish arrived different from what you ordered.",
+"Hay mucho ruido en el restaurante.":"There is a lot of noise in the restaurant.",
+"Quieres pedir la cuenta.":"You want to ask for the bill.",
+"No entiendes algo del menú.":"You do not understand something on the menu.",
+"Subes al autobús y no sabes si es el tuyo.":"You get on the bus and you are not sure it is yours.",
+"No sabes dónde bajar.":"You do not know where to get off.",
+"El autobús va muy lleno.":"The bus is very full.",
+"Quieres bajar en la próxima parada.":"You want to get off at the next stop.",
+"Te pasaste de tu parada.":"You missed your stop.",
+"Buscas un producto y no lo encuentras.":"You are looking for a product and cannot find it.",
+"Quieres saber el precio.":"You want to know the price.",
+"Llegas a la caja a pagar.":"You get to the till to pay.",
+"Te ofrecen algo que no quieres.":"They offer you something you do not want.",
+"Quieres devolver un producto.":"You want to return a product.",
+"No entendí. ¿Me lo explicas otra vez, por favor?":"I did not understand. Can you explain it again, please?",
+"Necesito un momento para pensarlo.":"I need a moment to think about it.",
+"Sí, gracias. Ya lo entendí.":"Yes, thank you. I understand now.",
+"Sí, gracias. ¿Qué están haciendo?":"Yes, thank you. What are you doing?",
+"Prefiero trabajar solo hoy, gracias.":"I prefer to work alone today, thank you.",
+"¿Puedo mirar primero y luego decido?":"Can I watch first and then decide?",
+"Perdón, ¿puedes repetir mi nombre, por favor?":"Sorry, can you repeat my name, please?",
+"Estoy aquí, presente.":"I am here, present.",
+"Necesito ayuda, por favor.":"I need help, please.",
+"Hola, ¿cómo estás hoy?":"Hello, how are you today?",
+"Me gusta hablar contigo. ¿Podemos conversar un rato?":"I like talking with you. Can we chat for a while?",
+"Si no quieres hablar ahora, lo entiendo.":"If you do not want to talk now, I understand.",
+"Necesito una pausa, por favor.":"I need a break, please.",
+"¿Puedo sentarme en un lugar más tranquilo?":"Can I sit in a quieter place?",
+"El ruido me molesta. ¿Pueden bajar la voz, por favor?":"The noise bothers me. Can you lower your voices, please?",
+"Hola, ¿puedo sentarme con ustedes?":"Hello, can I sit with you?",
+"Necesito un rato tranquilo en mi cuarto.":"I need some quiet time in my room.",
+"¿De qué están hablando?":"What are you talking about?",
+"Gracias. Hoy prefiero comer otra cosa.":"Thank you. Today I prefer to eat something else.",
+"¿Puedo probar un poco primero?":"Can I try a little first?",
+"Por favor, toca la puerta antes de entrar.":"Please knock on the door before coming in.",
+"Necesito privacidad un momento.":"I need privacy for a moment.",
+"Puedes pasar, gracias por preguntar.":"You can come in, thank you for asking.",
+"¿Me ayudas con esto, por favor?":"Can you help me with this, please?",
+"Cuando puedas, ¿me enseñas cómo se hace?":"When you can, will you show me how it is done?",
+"Hoy lo intento solo. Si necesito ayuda, te aviso.":"Today I will try on my own. If I need help, I will tell you.",
+"Hoy estoy cansado. Prefiero quedarme, gracias.":"I am tired today. I prefer to stay, thank you.",
+"Voy un rato y luego vuelvo.":"I will go for a while and then come back.",
+"¿A qué hora volvemos? Necesito saberlo.":"What time do we come back? I need to know.",
+"Hola, ¿puedo jugar con ustedes?":"Hello, can I play with you?",
+"Prefiero mirar un rato, gracias.":"I prefer to watch for a while, thank you.",
+"¿Cómo se juega? ¿Me explican, por favor?":"How do you play? Can you explain, please?",
+"¿Puedo acariciar a tu perro?":"Can I stroke your dog?",
+"Prefiero que no se acerque, gracias.":"I prefer it not to come close, thank you.",
+"Hola, perrito. Qué bonito eres.":"Hello, little dog. You are so cute.",
+"Perdón, ¿puedo sentarme aquí?":"Sorry, can I sit here?",
+"Espero mi turno, gracias.":"I will wait my turn, thank you.",
+"Busco otro lugar tranquilo.":"I will look for another quiet place.",
+"Hola. Prefiero no conversar ahora, gracias.":"Hello. I prefer not to chat now, thank you.",
+"Estoy esperando a mi familia.":"I am waiting for my family.",
+"¿Quieres caminar un rato conmigo?":"Do you want to walk with me for a while?",
+"Si no quieres, no pasa nada.":"If you do not want to, that is fine.",
+"¿Nos vemos mañana a la misma hora?":"Shall we meet tomorrow at the same time?",
+"Quiero esto, por favor.":"I would like this, please.",
+"Necesito un momento para decidir.":"I need a moment to decide.",
+"¿Qué me recomiendas, por favor?":"What do you recommend, please?",
+"Perdón, esto no es lo que pedí. ¿Lo pueden cambiar, por favor?":"Sorry, this is not what I ordered. Can you change it, please?",
+"Está bien, lo pruebo así.":"That is fine, I will try it like this.",
+"¿Podemos sentarnos en un lugar más tranquilo?":"Can we sit in a quieter place?",
+"Necesito una pausa afuera un momento.":"I need a break outside for a moment.",
+"Estoy bien aquí, gracias.":"I am fine here, thank you.",
+"La cuenta, por favor.":"The bill, please.",
+"¿Puedo pagar con tarjeta?":"Can I pay by card?",
+"Gracias por todo. Estuvo muy rico.":"Thank you for everything. It was delicious.",
+"¿Me explicas qué lleva este plato, por favor?":"Can you tell me what is in this dish, please?",
+"¿Hay algo sin picante?":"Is there something not spicy?",
+"Perdón, ¿este autobús va al centro?":"Sorry, does this bus go to the centre?",
+"Espero el siguiente, gracias.":"I will wait for the next one, thank you.",
+"¿Me avisas cuando lleguemos a mi parada, por favor?":"Can you tell me when we get to my stop, please?",
+"¿Cuántas paradas faltan?":"How many stops are left?",
+"Sigo el mapa en mi teléfono.":"I will follow the map on my phone.",
+"Prefiero esperar el siguiente, gracias.":"I prefer to wait for the next one, thank you.",
+"¿Puedo sentarme aquí, por favor?":"Can I sit here, please?",
+"Necesito un lugar tranquilo, por favor.":"I need a quiet place, please.",
+"Perdón, bajo en la próxima. ¿Me dejas pasar, por favor?":"Sorry, I get off at the next stop. Can I pass, please?",
+"Voy a tocar el timbre para bajar.":"I am going to ring the bell to get off.",
+"Necesito ayuda para bajar, por favor.":"I need help getting off, please.",
+"Perdón, me pasé. ¿Dónde puedo bajar y volver?":"Sorry, I missed my stop. Where can I get off and go back?",
+"Bajo aquí y camino tranquilo.":"I will get off here and walk calmly.",
+"Perdón, ¿dónde está esto, por favor?":"Sorry, where is this, please?",
+"¿Me ayudas a buscarlo, por favor?":"Can you help me look for it, please?",
+"Sigo mirando un rato, gracias.":"I will keep looking for a while, thank you.",
+"¿Cuánto cuesta esto, por favor?":"How much does this cost, please?",
+"¿Hay uno más económico?":"Is there a cheaper one?",
+"Gracias, lo pienso un momento.":"Thank you, I will think about it for a moment.",
+"Hola, quiero pagar esto, por favor.":"Hello, I would like to pay for this, please.",
+"No, gracias. Solo llevo esto.":"No, thank you. I am only taking this.",
+"Hoy no, gracias. Quizá otro día.":"Not today, thank you. Maybe another day.",
+"Necesito pensarlo, gracias.":"I need to think about it, thank you.",
+"Hola, quiero devolver esto, por favor. Tengo el recibo.":"Hello, I would like to return this, please. I have the receipt.",
+"¿Me explicas cómo es la devolución, por favor?":"Can you explain how returns work, please?",
+"No, gracias. Hoy prefiero otra cosa.":"No, thank you. Today I prefer something else.",
+"¿Me lo explicas otra vez, por favor?":"Can you explain it again, please?",
+"Hola, ¿puedo unirme?":"Hello, can I join?",
+"Gracias por tu paciencia.":"Thank you for your patience.",
+"Necesito un momento.":"I need a moment.",
+"Sí, por favor.":"Yes, please.",
+"No, gracias.":"No, thank you.",
+"Hola. Así suena mi voz.":"Hello. This is how my voice sounds."
+};
+function tr(s){return (typeof idioma!=='undefined'&&idioma==='en'&&TR[s])?TR[s]:s}
+function L(es,en){return (typeof idioma!=='undefined'&&idioma==='en')?en:es}
+Object.assign(TR,{
+"Claro. Vamos paso a paso.":"Of course. Let us go step by step.",
+"Tómate tu tiempo. Aquí estoy.":"Take your time. I am here.",
+"Perfecto. Cualquier duda me dices.":"Perfect. Tell me if you have any questions.",
+"Estamos preparando la presentación. Únete.":"We are preparing the presentation. Join us.",
+"Está bien. Cuando quieras, aquí estamos.":"That is fine. Whenever you want, we are here.",
+"Claro, mira con calma.":"Of course, watch calmly.",
+"Claro, lo repito ahora.":"Of course, I will repeat it now.",
+"Gracias, ya te marqué.":"Thank you, I have marked you present.",
+"Claro, dime qué necesitas.":"Of course, tell me what you need.",
+"Hola, bien, gracias. ¿Y tú?":"Hello, fine, thank you. And you?",
+"Claro, un rato está bien.":"Of course, a while is fine.",
+"Gracias por entenderlo.":"Thank you for understanding.",
+"Claro, sal un momento y vuelve cuando puedas.":"Of course, step out for a moment and come back when you can.",
+"Sí, ese sitio está libre.":"Yes, that seat is free.",
+"Perdón, hablamos más bajo.":"Sorry, we will speak more quietly.",
+"Claro, siéntate aquí.":"Of course, sit here.",
+"Está bien, descansa.":"That is fine, rest.",
+"De los planes del fin de semana.":"About the weekend plans.",
+"Está bien, hay fruta y pan.":"That is fine, there is fruit and bread.",
+"Claro, un poco para probar.":"Of course, a little to try.",
+"Claro, dime.":"Of course, tell me.",
+"Perdón, la próxima vez toco.":"Sorry, next time I will knock.",
+"Está bien, vuelvo luego.":"That is fine, I will come back later.",
+"Gracias.":"Thank you.",
+"Claro, vamos juntos.":"Of course, let us do it together.",
+"Sí, te enseño paso a paso.":"Yes, I will show you step by step.",
+"Perfecto, aquí estoy.":"Perfect, I am here.",
+"Está bien, descansa en casa.":"That is fine, rest at home.",
+"Trato hecho.":"Deal.",
+"Volvemos a las seis.":"We come back at six.",
+"Claro, entra cuando quieras.":"Of course, join in whenever you want.",
+"Está bien, mira con calma.":"That is fine, watch calmly.",
+"Sí, es fácil, mira.":"Yes, it is easy, look.",
+"Sí, es tranquilo, acércate despacio.":"Yes, he is calm, come closer slowly.",
+"Claro, lo alejo un poco.":"Of course, I will move him away a little.",
+"Le caíste bien.":"He likes you.",
+"Claro, hay espacio.":"Of course, there is space.",
+"En un momento queda libre.":"It will be free in a moment.",
+"Allá hay sombra y silencio.":"Over there there is shade and quiet.",
+"Está bien, que tengas buen día.":"That is fine, have a good day.",
+"Perfecto, cuídate.":"Perfect, take care.",
+"Claro, ¿qué necesitas?":"Of course, what do you need?",
+"Sí, vamos por la sombra.":"Yes, let us walk in the shade.",
+"Gracias, hoy prefiero sentarme.":"Thank you, today I prefer to sit.",
+"Sí, mañana aquí.":"Yes, tomorrow here.",
+"Perfecto, enseguida lo traigo.":"Perfect, I will bring it right away.",
+"Claro, vuelvo en un minuto.":"Of course, I will come back in a minute.",
+"Hoy está muy rico el plato del día.":"Today's special is very tasty.",
+"Claro, perdón, lo cambio ahora.":"Of course, sorry, I will change it now.",
+"Sí, aquella mesa es más calma.":"Yes, that table is quieter.",
+"Claro, tómate tu tiempo.":"Of course, take your time.",
+"Perfecto.":"Perfect.",
+"Enseguida se la traigo.":"I will bring it right away.",
+"Sí, claro.":"Yes, of course.",
+"Gracias a ti, vuelve pronto.":"Thank you, come back soon.",
+"Claro, lleva arroz, pollo y verduras.":"Of course, it has rice, chicken and vegetables.",
+"Sí, varias opciones suaves.":"Yes, several mild options.",
+"Tómate tu tiempo.":"Take your time.",
+"Sí, este va al centro.":"Yes, this one goes to the centre.",
+"Claro, dime a dónde vas.":"Of course, tell me where you are going.",
+"El siguiente pasa en diez minutos.":"The next one comes in ten minutes.",
+"Claro, te aviso al llegar.":"Of course, I will tell you when we arrive.",
+"Faltan tres paradas.":"Three stops to go.",
+"Buena idea, así vas seguro.":"Good idea, that way you are safe.",
+"Pasa en pocos minutos.":"It comes in a few minutes.",
+"Claro, siéntate.":"Of course, sit down.",
+"Atrás hay más espacio.":"There is more space at the back.",
+"Claro, pasa con cuidado.":"Of course, pass carefully.",
+"Perfecto, el conductor ya lo sabe.":"Perfect, the driver knows now.",
+"Claro, te ayudo con calma.":"Of course, I will help you calmly.",
+"Baja aquí y cruza, viene el de vuelta.":"Get off here and cross, the return bus is coming.",
+"Claro, te explico el camino.":"Of course, I will explain the way.",
+"Está cerca, son dos calles.":"It is close, two streets away.",
+"Está en el pasillo dos, te acompaño.":"It is in aisle two, I will walk with you.",
+"Cualquier duda me avisas.":"Tell me if you have any questions.",
+"Cuesta tres euros.":"It costs three euros.",
+"Sí, este otro cuesta menos.":"Yes, this other one costs less.",
+"Claro, son cinco euros.":"Of course, that is five euros.",
+"Sí, acerca la tarjeta aquí.":"Yes, tap your card here.",
+"Claro, te ayudo paso a paso.":"Of course, I will help you step by step.",
+"Perfecto, como quieras.":"Perfect, as you like.",
+"Cuando quieras, aquí estamos.":"Whenever you want, we are here.",
+"Claro, sin prisa.":"Of course, no rush.",
+"Claro, revisamos y te devolvemos el dinero.":"Of course, we will check it and give you your money back.",
+"Sí, es rápido, mira.":"Yes, it is quick, look.",
+"Pediste ayuda. Eso es valiente.":"You asked for help. That is brave.",
+"Pediste tu tiempo. Muy bien.":"You asked for your time. Well done.",
+"Respondiste con claridad.":"You answered clearly.",
+"Te uniste al grupo.":"You joined the group.",
+"Dijiste no con respeto.":"You said no with respect.",
+"Pediste tiempo para decidir.":"You asked for time to decide.",
+"Pediste que repitieran.":"You asked them to repeat.",
+"Te hiciste escuchar.":"You made yourself heard.",
+"Saludaste con respeto.":"You greeted with respect.",
+"Expresaste lo que sientes.":"You expressed how you feel.",
+"Aceptaste su respuesta con respeto.":"You accepted their answer with respect.",
+"Pediste una pausa a tiempo.":"You asked for a break in time.",
+"Buscaste una solución.":"You looked for a solution.",
+"Dijiste lo que necesitas.":"You said what you need.",
+"Te uniste a la conversación.":"You joined the conversation.",
+"Pediste tu espacio.":"You asked for your space.",
+"Mostraste interés.":"You showed interest.",
+"Probaste a tu ritmo.":"You tried at your own pace.",
+"Pusiste un límite claro.":"You set a clear boundary.",
+"Respondiste con calma.":"You answered calmly.",
+"Quisiste aprender.":"You wanted to learn.",
+"Decidiste con autonomía.":"You decided on your own.",
+"Buscaste un punto medio.":"You found a middle ground.",
+"Pediste información clara.":"You asked for clear information.",
+"Elegiste tu ritmo.":"You chose your own pace.",
+"Pediste que te explicaran.":"You asked them to explain.",
+"Pediste permiso.":"You asked for permission.",
+"Pusiste tu límite.":"You set your boundary.",
+"Saludaste con cariño.":"You greeted with kindness.",
+"Esperaste con calma.":"You waited calmly.",
+"Te protegiste con calma.":"You protected yourself calmly.",
+"Invitaste con respeto.":"You invited with respect.",
+"Aceptaste un no con respeto.":"You accepted a no with respect.",
+"Hiciste un plan.":"You made a plan.",
+"Pediste con claridad.":"You asked clearly.",
+"Pediste tu tiempo.":"You asked for your time.",
+"Pediste una recomendación.":"You asked for a recommendation.",
+"Dijiste el problema con calma.":"You explained the problem calmly.",
+"Elegiste adaptarte.":"You chose to adapt.",
+"Pediste una pausa.":"You asked for a break.",
+"Preguntaste antes de pagar.":"You asked before paying.",
+"Diste las gracias.":"You said thank you.",
+"Preguntaste antes de subir.":"You asked before getting on.",
+"Elegiste esperar.":"You chose to wait.",
+"Usaste tu herramienta.":"You used your tool.",
+"Elegiste tu comodidad.":"You chose your comfort.",
+"Pediste paso con respeto.":"You asked to pass with respect.",
+"Avisaste a tiempo.":"You let them know in time.",
+"Decidiste con calma.":"You decided calmly.",
+"Preguntaste el precio.":"You asked the price.",
+"Buscaste una opción.":"You looked for an option.",
+"Explicaste con calma.":"You explained calmly."
+});
+
+function render(){document.body.classList.remove('leer-open');document.body.classList.toggle('vista-home',view==='home');let h='';
+ if(view==='home'){
+  h=hero(L('Hablar y <span>socializar</span>','Talking and <span>socializing</span>'),false,'assets/inicio.webp','scene-home',false)
+  +`<main class="sheet">
+  <div class="card frase-dia" onclick="speak(${q(fraseDia)},'Es tu frase del día. Con Guardar frase queda en Mis frases para practicarla cuando quieras.')"><div class="label">${L('Frase del día · tócame y sueno','Phrase of the day · tap me and I speak')}</div><p>«${tr(fraseDia)}»</p>
+  <div class="row"><button class="btn btn-soft" onclick="event.stopPropagation();guardarFraseDia()">${L('Guardar frase','Save phrase')}</button>${estrellaFav(fraseDia,'fav-dia')}</div></div>
+  <div class="card" style="border:2.5px solid #d9a93f"><div class="label">Historia social corta · un escenario, tres pasos</div>
+  <p style="margin:6px 0"><b>1 · Llego:</b> entro al lugar y miro con calma. <b>2 · Digo:</b> elijo mi frase y la digo o la muestro. <b>3 · Cierro:</b> escucho la respuesta y decido si sigo o pido una pausa.</p>
+  <p class="help" style="margin:6px 0">Progreso de historias: ${Object.values(S.done).reduce((a,b)=>a+(b||0),0)}/30 escenas. Modo familia: jugad por turnos en la misma pantalla, cada quien elige su frase.</p>
+  <div style="height:12px;border-radius:99px;background:#e8eef7;overflow:hidden"><div style="height:100%;width:${Math.min(100,Object.values(S.done).reduce((a,b)=>a+(b||0),0)/30*100)}%;background:linear-gradient(90deg,#d9a93f,#f0c75e)"></div></div>
+  <p class="help" style="margin:6px 0 0">Es práctica para conversar a tu ritmo; acompaña y no sustituye a ningún profesional.</p></div>
+  <h2>${L('Elige un lugar','Choose a place')}</h2><div class="grid">`
+  +Object.entries(CATS).map(([k,c])=>`<button class="cat" onclick="openCat('${k}')"><img src="${c.img}" alt="${c.n}"><span class="t">${tr(c.n)}<span class="n">${S.done[k]||0}/5<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></span></button>`).join('')
+  +`</div>
+  <div class="row"><button class="btn btn-gold" onclick="verFrases()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m14.5 6.5 3 3"/></svg>${L('Crear frase','Create phrase')}</button>
+  <button class="btn btn-navy" onclick="ensayar()">${L('Ensayar','Practise')}</button>
+  <button class="btn btn-soft" onclick="verFrases()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 13h5"/></svg>${L('Mis frases','My phrases')} (${S.frases.length})</button></div>`
+  +leerEscuchar('Te doy la bienvenida a Hablar y socializar. Esta bocina te explica cada pantalla y repite lo último que toques. Qué aprenderé: saludar, escuchar, esperar turno, pedir ayuda y decir no con respeto. Para qué es: practicar situaciones reales de tu vida, sin prisa y sin perder. Elige un lugar: Colegio, Casa, Parque, Restaurante, Transporte o Compras. Cada lugar tiene cinco niveles. También puedes crear tus frases y ensayar sin hablar.')
+  +`</main>`;
+ }else if(view==='game'){
+  const c=CATS[cur],sit=c.sit[level];
+  h=hero(tr(c.n)+' · '+L('Nivel','Level')+' '+(level+1),true,c.img,'scene-'+cur,true)
+  +`<main class="sheet">
+  <div class="card qcard" onclick="speak(${q(sit[0])},'Elige una respuesta tocándola: suena tu frase y escuchas qué pasa después.')"><p class="q">${tr(sit[0])}</p><p class="sub">${L('¿Qué puedes decir? Tócame para oír la situación y elige a tu ritmo, sin perder.','What can you say? Tap me to hear the situation and choose at your pace, without losing.')}</p></div>`
+  +sit[1].map((o,i)=>`<button class="opt" onclick="choose(${i})"><span>${tr(o[0])}</span></button>`).join('')
+  +panelVoz()
+  +leerEscuchar('Te doy la bienvenida a '+c.n+', nivel '+(level+1)+'. '+sit[0]+' Puedes decir: '+sit[1].map(o=>o[0]).join(' O también: ')+' Toca una respuesta y mira qué pasa después. Ninguna respuesta castiga.')
+  +`</main>`;
+ }else if(view==='frases'){
+  const listaFrases=soloFav?S.frases.filter(f=>esFav(f)):S.frases;
+  const porPagina=4,paginas=Math.max(1,Math.ceil(listaFrases.length/porPagina));
+  pageFrases=Math.min(Math.max(pageFrases,0),paginas-1);
+  const visibles=listaFrases.slice(pageFrases*porPagina,pageFrases*porPagina+porPagina);
+  h=hero(L('Mis <span>frases</span>','My <span>phrases</span>'),true,'assets/inicio.webp','scene-mini',false)
+  +`<main class="sheet">
+  <div class="card"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m14.5 6.5 3 3"/></svg>${L('Crear mi frase','Create my phrase')}</div><p class="help">${L('Escribe tu frase propia y guárdala con tu voz.','Write your own phrase and save it with your voice.')}</p>
+  <input id="nuevaFrase" placeholder="${L('Ejemplo: Hoy quiero estar tranquilo.','Example: Today I want to be calm.')}" maxlength="90">
+  <div class="row" style="margin-top:10px"><button class="btn btn-gold" onclick="crearFrase()">${L('Guardar mi frase','Save my phrase')}</button>
+  <button class="btn btn-navy" onclick="ensayar()">${L('Ensayar sin hablar','Practise without speaking')}</button></div></div>
+  <div class="row"><button class="chip ${soloFav?'':'on'}" onclick="soloFav=false;pageFrases=0;render()">${L('Todas','All')} (${S.frases.length})</button><button class="chip ${soloFav?'on':''}" onclick="soloFav=true;pageFrases=0;render()">★ ${L('Favoritas','Favourites')} (${S.fav.length})</button></div>
+  <div class="card">`
+  +(visibles.length?visibles.map(f=>`<div class="misfrase" onclick="speak(${q(f)},'Esta frase es tuya. Al tocarla suena con tu voz, y con la equis la borras.')"><span>${tr(f)}</span>${estrellaFav(f)}<button class="sp" aria-label="Borrar" onclick="event.stopPropagation();borrarFrase(${q(f)})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join(''):`<p class="help" style="margin:0">${L('Aquí se guardan las frases que practicas, para usarlas en tu vida real.','The phrases you practise are saved here, to use in your real life.')}</p>`)
+  +`</div>`
+  +(paginas>1?`<div class="pager"><button class="btn btn-soft" ${pageFrases===0?'disabled style="opacity:.45"':''} onclick="paginaFrases(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>${L('Anterior','Previous')}</button><span class="pg">${pageFrases+1} de ${paginas}</span><button class="btn btn-soft" ${pageFrases>=paginas-1?'disabled style="opacity:.45"':''} onclick="paginaFrases(1)">${L('Siguiente','Next')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>`:'')
+  +panelVoz()
+  +leerEscuchar('Te doy la bienvenida a Mis frases. Aquí creas tus frases propias y quedan guardadas con tu voz. Toca una frase y suena, sin bocinas repetidas, o ensaya sin hablar tocando tarjetas grandes.')
+  +`</main>`;
+ }else if(view==='ensayar'){
+  const todas=[...new Set([...S.fav,fraseDia,...S.frases,'Necesito ayuda, por favor.','Necesito un momento.','Sí, por favor.','No, gracias.','¿Me lo explicas otra vez, por favor?','Necesito una pausa, por favor.'])];
+  const porPagina=4,paginas=Math.max(1,Math.ceil(todas.length/porPagina));
+  pageEnsayar=Math.min(Math.max(pageEnsayar,0),paginas-1);
+  const visibles=todas.slice(pageEnsayar*porPagina,pageEnsayar*porPagina+porPagina);
+  h=hero(L('Ensayar <span>sin hablar</span>','Practise <span>without speaking</span>'),true,'assets/inicio.webp','scene-mini',false)
+  +`<main class="sheet">
+  <div class="card qcard"><p class="q">${L('Toca una tarjeta y suena tu voz','Tap a card and your voice speaks')}</p><p class="sub">${L('Sin hablar, a tu ritmo.','Without speaking, at your pace.')}</p></div>`
+  +visibles.map(f=>`<button class="bigcard" onclick="speak(${q(f)},'Al tocar esta tarjeta, la voz dice tu frase por ti, sin que tengas que hablar.');this.style.borderColor='#d9a93f'">${tr(f)}</button>`).join('')
+  +(paginas>1?`<div class="pager"><button class="btn btn-soft" ${pageEnsayar===0?'disabled style="opacity:.45"':''} onclick="paginaEnsayar(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>${L('Anterior','Previous')}</button><span class="pg">${pageEnsayar+1} de ${paginas}</span><button class="btn btn-soft" ${pageEnsayar>=paginas-1?'disabled style="opacity:.45"':''} onclick="paginaEnsayar(1)">${L('Siguiente','Next')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>`:'')
+  +panelVoz()
+  +leerEscuchar('Te doy la bienvenida a Ensayar sin hablar. Toca una tarjeta grande y la voz dice tu frase por ti. Sirve para practicar antes de salir y para comunicarte sin hablar. Puedes crear tus frases propias en Mis frases.')
+  +`</main>`;
+ }else{
+  const c=CATS[cur],o=c.sit[level][1][chosen];
+  h=hero(tr(c.n)+' · '+L('Nivel','Level')+' '+(level+1),true,c.img,'scene-'+cur,true)
+  +`<main class="sheet">
+  <div class="bubble fade" onclick="speak(${q('Te respondieron: '+o[1]+' '+o[2])},'Tu frase quedó guardada en Mis frases. Con Otra vez la practicas y con Siguiente avanzas cuando quieras.')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 13h5"/></svg><span>«${tr(o[1])}»</span></div>
+  <div class="card qcard"><p class="praise">${tr(o[2])}</p>
+  <p class="saved" style="margin-top:8px">${L('Mi frase guardada:','My saved phrase:')} <b>«${tr(o[0])}»</b></p></div>
+  <div class="row"><button class="btn ok-iconbtn" onclick="again()">${ICO.otra}<span>${L('Otra vez','Again')}</span></button>
+  <button class="btn btn-gold" onclick="next()">${level<4?L('Siguiente','Next'):L('Terminar','Finish')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>`
+  +panelVoz()
+  +leerEscuchar('Muy bien. Dijiste: '+o[0]+' Te respondieron: '+o[1]+' '+o[2]+' Tu frase quedó guardada en Mis frases. Toca Otra vez para practicarla o Siguiente cuando quieras.')
+  +`</main>`;
+ }
+ app.innerHTML=h;window.scrollTo(0,0);
+}
+render();
+if(location.search.includes('autotest')){(async()=>{await new Promise(x=>setTimeout(x,80));const r=await window.__test().catch(e=>({error:String(e)}));
+ toggleFav(fraseDia);r.favoritaGuardada=esFav(fraseDia)&&JSON.parse(localStorage.getItem('socializar-progress')).fav.includes(fraseDia);
+ setIdioma('en');r.idiomaEN=idioma==='en'&&localStorage.getItem('ok-lang')==='en';setIdioma('es');
+ setVoz('hombre');r.vozPadre=localStorage.getItem('ok-voice')==='padre';setVoz('mujer');
+ goHome();await new Promise(x=>setTimeout(x,350));r.inicioUnaPantalla=window.__layout();
+ r.tactilMin=[...document.querySelectorAll('button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=43.5);
+ document.body.dataset.autotest=JSON.stringify(r);document.title='AUTOTEST '+JSON.stringify(r)})()}
+window.__layout=()=>{ // sin sobreponer, sin cortar a lo ancho, pantalla completa
+ const els=[...document.querySelectorAll('.hero,.scene,.card,.opt,.cat,.bigcard,.btn,.chip,.bubble,input,h2')]
+  .filter(e=>e.offsetParent!==null||e.classList.contains('hero'));
+ const rects=els.map(e=>({e,r:e.getBoundingClientRect()}));
+ let solapa=false;
+ for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+  const a=rects[i],b=rects[j];
+  if(a.e.contains(b.e)||b.e.contains(a.e))continue;
+  const ox=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left);
+  const oy=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);
+  if(ox>2&&oy>2)solapa=true;}
+ const anchoOk=rects.every(({r})=>r.left>=-1&&r.right<=innerWidth+1);
+ return {sinSobreponer:!solapa,sinCorteAncho:anchoOk,
+  pantallaCompleta:document.documentElement.scrollHeight<=innerHeight+2,
+  alto:document.documentElement.scrollHeight,ventana:innerHeight}};
+window.__test=async()=>{const r={};
+ r.categorias=Object.keys(CATS).length===6;
+ r.transporteYCompras=!!CATS.transporte&&!!CATS.compras;
+ r.cincoNiveles=Object.values(CATS).every(c=>c.sit.length===5&&c.sit.every(s=>s[1].length===3));
+ r.fraseDia=/frase del día/i.test(document.body.innerText)&&document.body.innerText.includes(fraseDia);
+ r.inicioCompleto=window.__layout();
+ openCat('colegio');r.colegioCompleto=window.__layout();
+ toggleLeer();await new Promise(r=>setTimeout(r,650));const layLeer=window.__layout();r.leerLegible=document.getElementById('leerCard').classList.contains('open')&&layLeer.sinSobreponer&&layLeer.pantallaCompleta;r.leerCompleto=layLeer;toggleLeer();
+ openCat('transporte');r.transporteAbre=document.body.innerText.includes('autobús');r.transporteCompleto=window.__layout();
+ choose(0);r.consecuencia=document.body.innerText.includes('Preguntaste antes de subir')&&S.frases.length>0;r.resultadoCompleto=window.__layout();
+ next();r.siguiente=level===1&&view==='game';
+ again();r.otraVez=view==='game';
+ openCat('compras');r.comprasCompleto=window.__layout();choose(1);r.compras=document.body.innerText.includes('Pediste ayuda');
+ const before=muted;toggleMute();r.silencioGuardado=localStorage.getItem('okapizo-muted')===(muted?'1':'0');toggleMute();
+ setVoz('hombre');r.vozHombre=voz==='hombre';setVoz('mujer');
+ goHome();r.misFrases=document.body.innerText.includes('Mis frases');
+ r.sinOkapiEnEscena=!document.body.innerText.toLowerCase().includes('okapi');
+ verFrases();document.getElementById('nuevaFrase').value='Hoy quiero estar tranquilo.';crearFrase();
+ r.frasePropia=S.frases.includes('Hoy quiero estar tranquilo.')&&document.body.innerText.includes('Hoy quiero estar tranquilo.');
+ r.frasesCompleto=window.__layout();
+ ensayar();r.ensayarSinHablar=document.body.innerText.includes('Ensayar')&&document.querySelectorAll('.bigcard').length>=4;
+ r.ensayarCompleto=window.__layout();
+ goHome();
+ const layouts=[r.inicioCompleto,r.colegioCompleto,r.transporteCompleto,r.resultadoCompleto,r.comprasCompleto,r.frasesCompleto,r.ensayarCompleto];
+ r.sinSobreponerNiCortar=layouts.every(l=>l.sinSobreponer&&l.sinCorteAncho&&l.pantallaCompleta);
+ return r};
+window.__play=async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));
+ goHome();await w(2400);
+ document.querySelector('.frase-dia').click();await w(1200);
+ document.getElementById('btnEscucharGeneral').click();await w(1800);
+ document.querySelector('.frase-dia .btn-soft').click();await w(1600);
+ openCat('colegio');await w(2800);
+ toggleLeer();await w(2600);toggleLeer();await w(900);
+ document.querySelectorAll('.opt')[0].click();await w(3200);
+ document.querySelector('.btn-gold').click();await w(2600);
+ goHome();await w(1600);
+ openCat('transporte');await w(2800);
+ document.querySelectorAll('.opt')[0].click();await w(3200);
+ document.querySelector('.btn-gold').click();await w(2400);
+ goHome();await w(1600);
+ openCat('compras');await w(2800);
+ document.querySelectorAll('.opt')[0].click();await w(3200);
+ goHome();await w(1600);
+ verFrases();await w(2200);
+ document.getElementById('nuevaFrase').value='Hoy quiero estar tranquilo.';await w(1000);
+ crearFrase();await w(2400);
+ ensayar();await w(2400);
+ document.querySelectorAll('.bigcard')[1].click();await w(2400);
+ if(document.querySelector('.pager .btn:not([disabled])')){paginaEnsayar(1);await w(2200)}
+ goHome();await w(2200);};
+
+/* Compañía OKAPIZO: individual presente / familia en la misma pantalla, por turnos */
+(function(){
+'use strict';
+var KEY='compania-socializar-piloto';
+var AVA={corazon:'<path d="M12 20.5C6 16.5 3.5 13.2 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 3.6-2.5 6.9-8.5 10.9z"/>',estrella:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',flor:'<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="5.8" r="2.6"/><circle cx="18" cy="10" r="2.6"/><circle cx="15.8" cy="17" r="2.6"/><circle cx="8.2" cy="17" r="2.6"/><circle cx="6" cy="10" r="2.6"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',luna:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',pelota:'<circle cx="12" cy="12" r="9"/><path d="m12 8 3.5 2.5-1.3 4h-4.4L8.5 10.5z"/><path d="M12 3v5M20.5 9.5 15.5 10.5M17.5 19l-3.3-4.5M6.5 19l3.3-4.5M3.5 9.5l5 1"/>',hoja:'<path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-14 15"/><path d="M5 19c2-5 5.5-8.5 10-11"/>',infinito:'<path d="M7 15.5c-2.2 0-4-1.6-4-3.5s1.8-3.5 4-3.5c3.5 0 6.5 7 10 7 2.2 0 4-1.6 4-3.5s-1.8-3.5-4-3.5c-3.5 0-6.5 7-10 7z"/>',persona:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>'};
+var LAPIZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m14.5 6.5 3 3"/></svg>';
+var FAMILIA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.2 14.7c2.8.3 5.3 2.1 5.3 5.3"/></svg>';
+var PERSONA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+var CHEVR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+var CAMARA='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-2.5h5L16 7"/></svg>';
+var INFINITO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5c-2.2 0-4-1.6-4-3.5s1.8-3.5 4-3.5c3.5 0 6.5 7 10 7 2.2 0 4-1.6 4-3.5s-1.8-3.5-4-3.5c-3.5 0-6.5 7-10 7z"/></svg>';
+var st={mode:'individual',turn:0,names:['Tú','Mamá','Papá','Abuela'],photos:[null,null,null,null],
+ avatars:['persona','corazon','corazon','corazon'],companion:1};
+try{var d=JSON.parse(localStorage.getItem(KEY));if(d)for(var k in d)st[k]=d[k];}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var bar=document.createElement('div');bar.id='compBar';document.body.appendChild(bar);
+function who(){return st.mode==='individual'?st.companion:st.turn;}
+function avatarHTML(p){
+ if(st.photos[p])return '<img src="'+st.photos[p]+'" alt="">';
+ var a=AVA[st.avatars[p]]?st.avatars[p]:(st.mode==='individual'&&p===st.companion?'corazon':'persona');
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+AVA[a]+'</svg>';
+}
+function render(){
+ var p=who(),ia=st.mode==='individual';
+ bar.innerHTML='<div class="cAvatar" id="cAvatar" title="Toca para poner nombre y foto" role="button" aria-label="Poner nombre y foto">'+avatarHTML(p)+'</div>'
+  +'<div class="cWho"><div class="cName" id="cName">'+esc(st.names[p])+LAPIZ+'</div></div>'
+  +(ia?'<button id="cMode">'+FAMILIA+'Familia</button>'
+      :'<button id="cPass">Pasar turno'+CHEVR+'</button><button id="cMode">'+PERSONA+'Individual</button>');
+ document.getElementById('cAvatar').onclick=function(){openEditor(p);};
+ document.getElementById('cName').onclick=function(){openEditor(p);};
+ document.getElementById('cMode').onclick=function(){
+  st.mode=st.mode==='individual'?'familia':'individual';save();render();};
+ var pass=document.getElementById('cPass');
+ if(pass)pass.onclick=function(){st.turn=(st.turn+1)%4;save();render();};
+}
+function openEditor(p){
+ var ov=document.getElementById('compOverlay');
+ if(!ov){ov=document.createElement('div');ov.id='compOverlay';document.body.appendChild(ov);}
+ var ia=st.mode==='individual'&&p===st.companion;
+ ov.innerHTML='<div class="editor"><h2>Tu compañía '+INFINITO+'</h2>'
+  +'<div class="edAvatar">'+avatarHTML(p)+'</div>'
+  +'<p class="edLbl">Nombre de tu ser querido</p>'
+  +'<input type="text" id="cEdName" maxlength="14" value="'+esc(st.names[p])+'" placeholder="Mamá, Papá, Abuela, Tío…">'
+  +'<p class="edLbl">Avatar</p><div class="edAvatars">'
+  +['corazon','estrella','flor','sol','luna','pelota','hoja','infinito'].map(function(a){
+     return '<button data-av="'+a+'" aria-label="Avatar '+a+'" class="'+(st.avatars[p]===a?'on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+AVA[a]+'</svg></button>';}).join('')
+  +'</div><label class="edPhoto">'+CAMARA+'Poner una foto (opcional)<input type="file" id="cEdFile" accept="image/*" hidden></label>'
+  +(st.photos[p]?'<button class="edRemove" id="cEdRemove">Quitar la foto</button>':'')
+  +'<p class="edNote">'+(ia?'Es la <b>IA</b> del juego que te acompaña: ponle el nombre y la foto de un ser querido para sentir compañía, pero <b>no es esa persona de verdad</b>.'
+     :'Nombre y foto de quien juega en esta pantalla, por turnos.')+' La foto se guarda solo en este teléfono.</p>'
+  +'<div class="edBtns"><button class="edClose" id="cEdClose">Cerrar</button><button class="edSave" id="cEdSave">Guardar</button></div></div>';
+ ov.hidden=false;
+ ov.querySelectorAll('[data-av]').forEach(function(b){b.onclick=function(){
+  st.avatars[p]=b.dataset.av;st.photos[p]=null;save();openEditor(p);render();};});
+ document.getElementById('cEdFile').onchange=function(){
+  var file=this.files[0];if(!file)return;var img=new Image();
+  img.onload=function(){var c=document.createElement('canvas');c.width=c.height=256;
+   var x=c.getContext('2d'),m=Math.min(img.width,img.height);
+   x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);
+   st.photos[p]=c.toDataURL('image/jpeg',.82);save();URL.revokeObjectURL(img.src);
+   openEditor(p);render();};
+  img.src=URL.createObjectURL(file);};
+ var rm=document.getElementById('cEdRemove');
+ if(rm)rm.onclick=function(){st.photos[p]=null;save();openEditor(p);render();};
+ document.getElementById('cEdClose').onclick=function(){ov.hidden=true;};
+ document.getElementById('cEdSave').onclick=function(){
+  var n=document.getElementById('cEdName').value.trim();
+  if(n)st.names[p]=n.slice(0,14);save();ov.hidden=true;render();};
+}
+render();
+window.__compania={get state(){return st;},render:render,openEditor:openEditor};
+})();
+
+/* Pantalla completa al tocar Jugar/Empezar, si el móvil lo permite */
+(function(){var done=false;
+document.addEventListener('click',function(e){
+ if(done||document.fullscreenElement)return;
+ var b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+ if(!/jugar|empezar/i.test(b.textContent||''))return;
+ done=true;
+ try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(err){}
+},true);})();
+</script><!-- correccion-final-2244: titulo sin truncar 360, tercera opcion y barra
+     Leer/Escuchar/Silenciar dentro de 360x640 en gameplay. -->
+<style>
+@media(max-width:360px){
+ .label{white-space:normal;letter-spacing:.06em}
+ body.vista-home .top h1{font-size:24px;line-height:1.3;padding:2px 0}
+}
+@media(max-height:700px){
+ .hero{padding:6px 14px 6px}
+ .top h1{font-size:20px;line-height:1.25}
+ .iconbtn{flex-basis:44px;width:44px;height:44px;padding:10px}
+ .aviso{min-height:0;margin:0;font-size:13px;line-height:16px}
+ .dots{margin:2px 0 6px}
+ .scene{height:92px}
+ .sheet{padding:8px 14px 10px;gap:6px}
+ .card{padding:10px 14px}
+ .q{font-size:18px;line-height:1.25}
+ .sub{font-size:13px;line-height:1.3;margin-top:3px}
+ .opt{padding:10px 12px;font-size:15.5px;line-height:1.3;min-height:48px}
+ .chip{padding:8px 4px;font-size:14px;min-height:44px}
+ .renglon .btn{min-height:44px;padding:6px 1px}
+ .bubble{padding:11px 14px;font-size:17px}
+ .praise{font-size:19px}
+}
+</style>
+<!-- correccion-exigencia-2314 Socializar: portada sin muro (escenarios
+     primero, historia/progreso resumidos, aviso en Leer), Colegio y fila
+     Leer visibles en 360x640, pastillas voz/idioma fuera del escenario
+     (debajo de la fila Leer). Cierre clips 2027-01-01: frases EN
+     grabadas x2 voces y cableadas; aviso de grabacion retirado. -->
+<style>
+.scene-home{height:118px;aspect-ratio:auto;object-fit:cover;object-position:center 35%}
+.hero{padding:8px 16px 8px}
+.sheet{padding:10px 14px 12px;gap:8px}
+.grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.cat img{height:46px;object-fit:cover;object-position:center 30%}
+.cat .t{padding:6px 8px;font-size:13.5px}
+.cat .n{font-size:11px}
+.frase-dia{padding:9px 14px}
+.frase-dia p{font-size:16.5px;margin:3px 0 7px}
+.frase-dia .btn{padding:8px;font-size:14px;min-height:44px}
+.btn{min-height:46px}
+.renglon{position:sticky;bottom:8px;z-index:6;background:#fff;border:2.5px solid #d9a92c;
+ border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(20,49,94,.18)}
+.renglon .btn{background:transparent;border:0;box-shadow:none;color:#14315e;
+ font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:16px!important;font-weight:900;min-height:48px}
+.renglon .btn+ .btn{border-left:1px solid #e7d9ae;border-radius:0}
+.renglon .ok-ico{background:transparent;padding:.18em}
+.chip{min-height:44px;padding:8px 4px;font-size:14px}
+.historia-oculta{display:none!important}
+.progreso-linea{text-align:center;font-size:13px;font-weight:800;color:#5a6b8c;margin:0}
+@media(max-height:700px){
+ .scene{height:84px}
+ body.vista-home .scene{height:54px}
+ .hero{padding:5px 14px 5px}
+ .top h1{font-size:20px}
+ h2{font-size:18px}
+ .progreso-linea{display:none}
+ .cat img{height:30px}
+ .cat .t{padding:4px 6px;font-size:12.5px}
+ .cat .n{display:none}
+ .frase-dia{padding:7px 12px}
+ .frase-dia p{font-size:14.5px;margin:2px 0 5px}
+ .frase-dia .btn{min-height:40px;padding:6px;font-size:13.5px}
+ .sheet{gap:6px;padding:8px 12px 10px}
+ .row .btn{min-height:44px;padding:8px 2px;font-size:13px;white-space:nowrap}
+ .renglon .btn{min-height:46px}
+}
+</style>
+<script>
+(function(){
+function ordenar(){
+ var sheet=document.querySelector('#app .sheet');if(!sheet)return;
+ var grid=sheet.querySelector('.grid'),h2=sheet.querySelector('h2');
+ var frase=sheet.querySelector('.frase-dia');
+ /* historia social: fuera el muro; progreso en una linea y aviso a Leer */
+ sheet.querySelectorAll('.card').forEach(function(c){
+  if(c.classList.contains('frase-dia')||c.classList.contains('leer')||c.classList.contains('qcard'))return;
+  if(/Historia social corta/.test(c.textContent)&&!c.classList.contains('historia-oculta')){
+   c.classList.add('historia-oculta');
+   var m=c.textContent.match(/Progreso de historias: ([0-9]+\/30)/);
+   if(h2&&m&&!sheet.querySelector('.progreso-linea')){
+    var p=document.createElement('p');p.className='progreso-linea';
+    p.textContent=(typeof L==='function'?L('Historia social corta · progreso ','Short social story · progress '):'Historia social corta · progreso ')+m[1]+(typeof L==='function'?L(' escenas',' scenes'):' escenas');
+    h2.after(p)}
+   var leer=document.getElementById('leerCard');
+   if(leer&&!/no sustituye/.test(leer.textContent))
+    leer.textContent+=' Es práctica para conversar a tu ritmo; acompaña y no sustituye a ningún profesional.';
+  }});
+ /* escenarios primero: h2+progreso+grid antes que frase del dia */
+ if(grid&&h2&&frase&&frase.compareDocumentPosition(grid)&Node.DOCUMENT_POSITION_FOLLOWING){
+  sheet.insertBefore(h2,frase);
+  var prog=sheet.querySelector('.progreso-linea');if(prog)sheet.insertBefore(prog,frase);
+  sheet.insertBefore(grid,frase);
+ }
+ /* pastillas voz/idioma fuera del escenario: debajo de la fila Leer */
+ var renglon=sheet.querySelector('.renglon');
+ if(renglon)sheet.querySelectorAll('.row').forEach(function(r){
+  if(r.querySelector('.chip')&&r.compareDocumentPosition(renglon)&Node.DOCUMENT_POSITION_FOLLOWING)
+   renglon.after(r)});
+}
+var app=document.getElementById('app');
+if(app)new MutationObserver(ordenar).observe(app,{childList:true});
+ordenar();
+/* EN: reglas y frases EN con clip (cierre clips 2027-01-01) */
+if(typeof setIdioma==='function'){
+ var origSetIdioma=setIdioma;
+ setIdioma=function(l){origSetIdioma(l);
+  if(l==='en'&&typeof aviso==='function')
+   aviso('Listen and phrases play in English with the chosen voice.')};
+}
+})();
+</script>
+<style>
+/* correccion2-exigencia-2314 Socializar: aviso EN en 360 sin desborde
+   (antes scrollH=645) y opciones/situacion/respuesta traducidas en la UI. */
+.aviso{font-size:13.5px;line-height:17px;min-height:17px;margin:3px 0 0}
+@media(max-height:700px){
+ .scene{height:74px}
+ .opt{padding:11px 14px}
+ .qcard{padding:10px 14px}
+}
+</style>
+
+<style>
+/* correccion2 ajuste visual: pastillas Voz/ES/EN enteras en 360x640 */
+@media(max-height:700px){
+ .scene{height:62px}
+ .sheet{gap:5px;padding:7px 12px 8px}
+ .qcard{padding:8px 12px}
+ .qcard .q{font-size:19px}
+ .qcard .sub{font-size:13.5px}
+ .opt{padding:9px 13px;font-size:15.5px}
+ .chip{min-height:40px}
+ .renglon .btn{min-height:44px}
+}
+</style>
+
+<style>
+/* correccion2 ajuste visual: icono y texto de la fila sin rozarse */
+.renglon .btn{gap:5px}
+.renglon .btn svg{flex:none;width:20px;height:20px}
+</style>
+<!-- Correccion Darwin 2027-01-01 00:46: Leer-Escuchar-Silenciar misma linea aprobada, abajo, mismos colores/tamano/sitio -->
+<style>
+.ok-linea,.lectura,#mainBtns,.renglon,#renglon{display:flex!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;max-width:min(460px,calc(100vw - 20px))!important;margin-left:auto!important;margin-right:auto!important;background:#fff!important;border:2.5px solid #d9a92c!important;border-radius:999px!important;padding:3px!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important;box-sizing:border-box!important}
+.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{flex:1 1 0!important;min-width:0!important;background:transparent!important;color:#14315e!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important;padding:8px 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;letter-spacing:0!important}
+.ok-linea button+button,.lectura button+button,#mainBtns .btn+.btn,.renglon .btn+.btn,#renglon button+button{border-left:1px solid #e7d9ae!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns .btn.on,.renglon .btn.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns .btn:active,.renglon .btn:active,#renglon button:active{background:#fff3d6!important;color:#14315e!important}
+.ok-linea svg,.lectura svg,#mainBtns .ico,.renglon svg,#renglon svg,.ok-linea .ico{width:22px!important;height:22px!important;flex:none!important;fill:none!important;stroke:#14315e!important;color:#14315e!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.c-strip{background:#fff!important;border:2.5px solid #d9a92c!important;box-shadow:0 6px 18px rgba(20,49,94,.18)!important}
+.c-strip button{color:#14315e!important;background:transparent!important}
+.c-strip button+button{border-left:1px solid #e7d9ae!important}
+.c-strip button:nth-child(n+4){font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important;min-height:48px!important}
+.c-strip small{color:#5a6b8c!important}.c-strip strong{color:#14315e!important}.c-strip strong.gold{color:#b98a2e!important}
+</style>
+<style>/* ajuste0046b */
+@media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
+.c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+</body></html>
