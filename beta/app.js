@@ -97,7 +97,7 @@ function pintarRespira(){
   const card=$('[data-respira]');
   if(card){card.classList.toggle('sonando',respira.activo);
     const p=card.querySelector('p');
-    if(p)p.textContent=respira.activo?T('Respirando… toca para parar','Breathing… tap to stop'):T('Respira conmigo','Breathe with me');}
+    const gt=card.querySelector('.globo-texto')||p;if(gt)gt.textContent=respira.activo?T('Respirando contigo… toca para parar','Breathing with you… tap to stop'):T('Toca el globo y respira conmigo','Tap the balloon and breathe with me');card.classList.toggle('respirando',respira.activo);}
   document.querySelectorAll('[data-min]').forEach(b=>b.classList.toggle('on',+b.dataset.min===respira.min));
  const sil=$('[data-silenciar]');if(sil)sil.classList.toggle('activa',silenciado);
 }
@@ -473,8 +473,13 @@ function pie(paraque){
 function tarjeta(c,i,esencial){
  const [id,es,en,icono,clip]=c;
  const destino=c[5];
- return `<button class="card" style="background:${FONDOS[i%4]}" ${destino?`data-ir="${destino}" data-clip="${clip||''}"`:`data-fija="${clip||''}" data-nombre="${es}"`}${esencial?' data-esencial="1"':''} aria-label="${T(es,en)}">${P[icono].replace('<svg','<svg class="pic"')}<p>${T(es,en)}</p>${c[6]?`<small class="card-sub">${c[6]}</small>`:''}${BOC}</button>`;
+ return `<button class="card" style="background:${FONDOS[i%4]}" ${destino?`data-ir="${destino}" data-clip="${clip||''}"`:`data-fija="${clip||''}" data-nombre="${es}"`}${esencial?' data-esencial="1"':''} aria-label="${T(es,en)}">${c[7]?`<img class="pic foto-propia" src="${c[7]}" alt="">`:P[icono].replace('<svg','<svg class="pic"')}<p>${T(es,en)}</p>${c[6]?`<small class="card-sub">${c[6]}</small>`:''}${BOC}</button>`;
 }
+/* Mi dia editable por usuario: foto real + texto propio por tarjeta,
+   SOLO en este telefono, edicion protegida por modo cuidador. */
+const MIDIA_BASE=[['ma','Mañana','Morning','midia','nav-manana','pasos:manana'],['co','Comer','Eat','comer','nav-comer-calma','comer'],['ba','Baño','Bath','casa','nav-bano','pasos:bano'],['no','Noche','Night','calma','nav-noche','pasos:noche']];
+function midiaEdit(){try{return JSON.parse(localStorage.getItem('okapizo-midia-edit-v1'))||{};}catch(e){return{};}}
+function midiaCards(){const e=midiaEdit();return MIDIA_BASE.map(c=>{const x=e[c[0]]||{};return [c[0],x.texto||c[1],x.texto||c[2],c[3],c[4],c[5],null,x.foto||null];});}
 function rejilla(cards,esencial){return `<div class="grid2${cards.length>4?' densa':''}">${cards.map((c,i)=>tarjeta(c,i,esencial)).join('')}</div>`;}
 
 let pantallaActual=null;
@@ -808,12 +813,13 @@ const PANTALLAS={
   return `<div class="avatar-fila">${lista.map(v=>`<button class="${v[0]===elegido?'on':''}" data-avatar="${v[0]}">${T(v[1],v[2])}</button>`).join('')}</div>
   <div class="cuerpo-avatar"><img src="assets/avatar-${elegido}-cuerpo.webp" alt="${T('Mi cuerpo','My body')}">
   ${zonas.map(z=>`<button class="zona-btn" data-zona="${z[0]}" style="left:${z[1]}%;top:${z[2]}%" aria-label="${z[0]}"></button>`).join('')}</div>`;}},
- calma:{t:['Calma','Calm'],sub:['Respira conmigo','Breathe with me'],cuerpo:()=>`
-   <div class="grid2">
-    <button class="card ${respira.activo?'sonando':''}" style="background:${FONDOS[0]}" data-respira aria-label="${T('Respira conmigo','Breathe with me')}">${P.respira.replace('<svg','<svg class="pic"')}<p>${respira.activo?T('Respirando… toca para parar','Breathing… tap to stop'):T('Respira conmigo','Breathe with me')}</p>${BOC}</button>
-    ${[['blanco','Ruido blanco','White noise','sonido','calma-blanco'],['rosa','Ruido rosa','Pink noise','sonido','calma-rosa'],['marron','Ruido marrón','Brown noise','sonido','calma-marron']].map((c,i)=>tarjeta(c,i+1,true)).join('')}
-   </div>
-   <div class="ingreso-voz">${[1,5,10].map(m=>`<button data-min="${m}" class="${respira.min===m?'on':''}" aria-label="${m} min">${m} min</button>`).join('')}</div>`},
+ calma:{t:['Calma','Calm'],cuerpo:()=>`
+   <button class="globo-wrap ${respira.activo?'respirando':''}" data-respira aria-label="${T('Respira conmigo','Breathe with me')}">
+    <span class="globo"><span class="globo-inf">∞</span></span>
+    <span class="globo-texto">${respira.activo?T('Respirando contigo… toca para parar','Breathing with you… tap to stop'):T('Toca el globo y respira conmigo','Tap the balloon and breathe with me')}</span>
+   </button>
+   <div class="ingreso-voz">${[1,5,10].map(m=>`<button data-min="${m}" class="${respira.min===m?'on':''}" aria-label="${m} min">${m} min</button>`).join('')}</div>
+   <div class="sonidos-fila">${[['blanco','Ruido blanco','White noise','sonido','calma-blanco'],['rosa','Ruido rosa','Pink noise','sonido','calma-rosa'],['marron','Ruido marrón','Brown noise','sonido','calma-marron']].map((c,i)=>tarjeta(c,i+1,true)).join('')}</div>`},
  sos:{t:['SOS','SOS'],sub:['Ayuda ahora','Help now'],cuerpo:()=>{
    const tel=telConfianza();
    const conf=persona('confianza');const llamar=tel
@@ -893,9 +899,17 @@ const PANTALLAS={
  rutinas:{t:['Rutinas','Routines'],cuerpo:()=>rejilla(edad==='jovenes'
    ?[['midia','Mi día','My day','midia','nav-mi-dia','midia'],['misemana','Mi semana','My week','semana','jovenes-misemana','misemana'],['comer','Comer con calma','Eat calmly','comer','nav-comer-calma','comer'],['perfil','Mi perfil sensorial','My sensory profile','perfil','nav-perfil-sensorial','perfil']]
    :[['midia','Mi día','My day','midia','nav-mi-dia','midia'],['comer','Comer con calma','Eat calmly','comer','nav-comer-calma','comer'],['perfil','Mi perfil sensorial','My sensory profile','perfil','nav-perfil-sensorial','perfil'],['misemana','Mi semana','My week','semana','nav-mi-semana','misemana']])},
- midia:{t:['Mi día','My day'],cuerpo:()=>rejilla([
-   ['ma','Mañana','Morning','midia','nav-manana','pasos:manana'],['co','Comer','Eat','comer','nav-comer-calma','comer'],
-   ['ba','Baño','Bath','casa','nav-bano','pasos:bano'],['no','Noche','Night','calma','nav-noche','pasos:noche']])},
+ midia:{t:['Mi día','My day'],cuerpo:()=>rejilla(midiaCards())+`<button class="sos-mini" data-midia-editar>${T('✎ Editar mis tarjetas de Mi día','✎ Edit my My day cards')}</button>`},
+ midiaeditar:{t:['Editar Mi día','Edit My day'],cuerpo:()=>{const e=midiaEdit();
+  return `<div class="midia-editor">${MIDIA_BASE.map(c=>{const x=e[c[0]]||{};return `<div class="midia-fila">
+   ${x.foto?`<img class="midia-foto" src="${x.foto}" alt="">`:P[c[3]]}
+   <div class="midia-campos"><label>${T(c[1],c[2])}</label>
+   <input data-midia-texto="${c[0]}" maxlength="28" value="${esc(x.texto||'')}" placeholder="${T(c[1],c[2])}">
+   <label class="sos-mini midia-subir">${T('Foto propia','Own photo')}<input type="file" accept="image/*" data-midia-foto="${c[0]}" hidden></label>
+   ${x.foto||x.texto?`<button class="sos-mini" data-midia-quitar="${c[0]}">${T('Quitar lo mío','Remove mine')}</button>`:''}
+   </div></div>`;}).join('')}
+   <p class="sos-nota">${T('Tu foto y tu texto quedan solo en este teléfono. La voz sigue diciendo la tarjeta original.','Your photo and text stay only on this phone. The voice still says the original card.')}</p>
+   <button class="acepto activo" data-midia-guardar>${T('Guardar y volver a Mi día','Save and back to My day')}</button></div>`;}},
  comer:{t:['Comer con calma','Eat calmly'],sub:['Puedo parar. Está bien.','I can stop. It is okay.'],cuerpo:()=>edad==='ninos'
    ?fijas([['c1','Quiero agua','I want water','aguaEscena','comer-agua'],['c2','Un poquito','A little bit','comer','comer-poquito'],['c3','Ya no quiero','No more','noQuiero','comer-nomas'],['c4','Gracias','Thank you','graciasEscena','comer-gracias']])
    :rejilla([['r1','Desayuno tranquilo','Calm breakfast','midia','nav-desayuno-tranquilo','receta:desayuno'],['r2','Comida en familia','Family lunch','compania','nav-comida-familia','receta:comida'],
@@ -1242,6 +1256,14 @@ function enlazar(id){
      img.onerror=()=>{const m=$('#alimento-msg');if(m)m.textContent=T('Esa foto no se pudo abrir.','That photo could not be opened.');};
      img.src=url;};}
  document.querySelectorAll('[data-cuidador]').forEach(b=>b.onclick=()=>pedirCuidador(pantallaActual));
+ document.querySelectorAll('[data-midia-editar]').forEach(b=>b.onclick=()=>{if(esCuidador())ir('midiaeditar');else pedirCuidador('midiaeditar');});
+ document.querySelectorAll('[data-midia-guardar]').forEach(b=>b.onclick=()=>{const e=midiaEdit();
+  document.querySelectorAll('[data-midia-texto]').forEach(i=>{const k=i.dataset.midiaTexto;e[k]=e[k]||{};const v=i.value.trim();if(v)e[k].texto=v;else delete e[k].texto;});
+  localStorage.setItem('okapizo-midia-edit-v1',JSON.stringify(e));ir('midia');});
+ document.querySelectorAll('[data-midia-quitar]').forEach(b=>b.onclick=()=>{const e=midiaEdit();delete e[b.dataset.midiaQuitar];localStorage.setItem('okapizo-midia-edit-v1',JSON.stringify(e));render(pantallaActual);});
+ document.querySelectorAll('[data-midia-foto]').forEach(inp=>inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;
+  const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>{const cv=document.createElement('canvas');const esc2=Math.min(1,640/Math.max(img.width,img.height));cv.width=Math.round(img.width*esc2);cv.height=Math.round(img.height*esc2);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+   const e=midiaEdit();const k=inp.dataset.midiaFoto;e[k]=e[k]||{};e[k].foto=cv.toDataURL('image/jpeg',.82);localStorage.setItem('okapizo-midia-edit-v1',JSON.stringify(e));render(pantallaActual);};img.src=url;});
  document.querySelectorAll('[data-salir-cuidador]').forEach(b=>b.onclick=()=>{cuidador=false;render(pantallaActual);});
  const pinEntrar=$('[data-pin-entrar]');
  if(pinEntrar)pinEntrar.onclick=()=>{

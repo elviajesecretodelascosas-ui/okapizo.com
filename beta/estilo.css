@@ -335,3 +335,22 @@ h1.okapizo{font-size:clamp(38px,11vw,48px);letter-spacing:-.02em}
 .cuerpo-avatar img{height:100%;max-width:100%;object-fit:contain;border-radius:22px}
 .zona-btn{position:absolute;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:rgba(217,79,61,0);cursor:pointer;padding:0}
 .zona-btn.tocada{background:radial-gradient(circle,rgba(217,79,61,.38) 0%,rgba(217,79,61,.18) 55%,rgba(217,79,61,0) 72%)}
+
+/* Calma globo protagonista: se infla y desinfla respirando. */
+.globo-wrap{flex:1;min-height:0;width:100%;margin-top:8px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Plus Jakarta Sans'}
+.globo{width:min(230px,62vw);aspect-ratio:.88;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;background:radial-gradient(circle at 35% 30%,#eaf6fc,#bfe0f2 55%,#8fc3e2);border:3px solid #37807A;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(55,128,122,.25);transform:scale(.82);transition:transform 4s ease-in-out}
+.globo-inf{font-size:64px;color:#c9a44a;font-weight:800}
+.globo-wrap.respirando .globo{animation:globo-respira 8s ease-in-out infinite}
+@keyframes globo-respira{0%,100%{transform:scale(.82)}45%,55%{transform:scale(1.08)}}
+.globo-texto{font-size:19px;font-weight:800;color:#17365d;text-align:center;max-width:320px}
+.sonidos-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;flex:0 0 104px}
+.sonidos-fila .card{padding:4px 2px 22px}.sonidos-fila .card p{font-size:13px;padding:0 2px}
+@media (prefers-reduced-motion:reduce){.globo-wrap.respirando .globo{animation:none;transform:scale(.95)}}
+
+.card .foto-propia{object-fit:cover;border-radius:16px}
+.midia-editor{display:flex;flex-direction:column;gap:12px;overflow:auto;padding-bottom:8px}
+.midia-fila{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.82);border:1.5px solid #d9c58f;border-radius:18px;padding:10px 12px}
+.midia-fila>svg,.midia-foto{width:64px;height:64px;flex:0 0 64px;object-fit:cover;border-radius:14px}
+.midia-campos{flex:1;display:flex;flex-direction:column;gap:7px}.midia-campos label{font-weight:800;color:#17365d}
+.midia-campos input[type=text],.midia-campos input:not([type=file]){font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #b9d2e4;border-radius:12px;background:#fff}
+.midia-subir{text-align:center;cursor:pointer}
