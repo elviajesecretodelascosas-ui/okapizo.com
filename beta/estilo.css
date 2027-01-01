@@ -299,3 +299,39 @@ a.card{text-decoration:none}
 @media (max-height:700px){.cuid-reloj{width:min(168px,58vw)}.cuid-num{font-size:48px}.cuid-wrap{gap:7px;padding:11px}.cuid-paso{padding:9px}.cuid-paso small{font-size:13.5px}}
 
 @media (max-height:820px){.cuid-paso{padding:9px 11px}.cuid-paso small{font-size:13.5px;line-height:1.32}.cuid-pasos{gap:8px}}
+
+/* Correccion beta 2027-01-01: ingreso como lamina aprobada, logo grande. */
+.marca-ingreso{text-align:center;flex:0 0 auto}
+.logo-grande{width:min(112px,30vw);aspect-ratio:1;object-fit:cover;border-radius:24px;border:2px solid #cfa64e;box-shadow:0 6px 18px rgba(23,54,93,.18)}
+h1.okapizo{font-size:clamp(38px,11vw,48px);letter-spacing:-.02em}
+.tarjeta-ingreso{background:#fffdf4;border:2px solid #cfa64e;border-radius:22px;padding:12px 14px;margin-top:10px;flex:0 0 auto}
+.tarjeta-ingreso h2{font-family:'Plus Jakarta Sans';font-size:21px;color:#17365d;display:flex;align-items:center;gap:10px}
+.tarjeta-ingreso h2 b{width:34px;height:34px;border-radius:50%;background:#0F2D4D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 34px}
+.tarjeta-ingreso .metodos{flex:none;gap:9px;margin-top:10px}
+.tarjeta-ingreso .metodo{flex:none;padding:13px;border-radius:999px;background:#fff6df;font-size:19px}
+.tarjeta-ingreso .metodo.on{background:#0F2D4D;color:#fff6df}
+.avisos-fila{display:flex;align-items:center;gap:12px;margin-top:10px}
+.avisos-fila img{width:52px;height:52px;object-fit:cover;border-radius:14px;border:1.5px solid #cfa64e}
+.avisos-fila p{flex:1;font-size:15px;line-height:1.35;color:#3d5a7a;font-weight:700}
+.permitir{background:#0F2D4D;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px;cursor:pointer}
+.acceso-panel{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.acceso-panel p{font-size:15px;line-height:1.4;color:#3d5a7a;text-align:center;font-weight:700;max-width:320px}
+.acceso-panel input{width:100%;max-width:280px;font-size:24px;font-weight:800;letter-spacing:.35em;text-align:center;color:#17365d;border:2.5px solid #cfa64e;border-radius:16px;padding:11px;background:#f2f8fb}
+.acceso-panel .acepto{margin-top:0;max-width:320px;padding:13px}
+.patron{display:grid;grid-template-columns:repeat(3,64px);gap:14px}
+.patron button{width:64px;height:64px;border-radius:50%;border:2.5px solid #cfa64e;background:#fff;color:#17365d;font-family:'Plus Jakarta Sans';font-size:20px;font-weight:800;cursor:pointer}
+.patron button.on{background:#0F2D4D;color:#fff6df}
+.acceso-fila{display:flex;gap:10px;width:100%;max-width:340px}
+@media (max-height:760px){.logo-grande{width:84px}h1.okapizo{font-size:36px}.tarjeta-ingreso{padding:9px 12px;margin-top:7px}.tarjeta-ingreso .metodo{padding:9px}.patron{grid-template-columns:repeat(3,52px);gap:9px}.patron button{width:52px;height:52px}}
+
+/* Me duele correccion: zonas invisibles, halo solo al tocar, centrado. */
+.zona .halo{fill:rgba(217,79,61,0);pointer-events:all;transition:.2s}
+.zona.tocada .halo{fill:rgba(217,79,61,.30)}
+
+.avatar-fila{display:flex;gap:8px;justify-content:center;margin-top:8px;flex:0 0 auto;flex-wrap:wrap}
+.avatar-fila button{background:#fff;border:2px solid #cfa64e;border-radius:999px;padding:7px 16px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:15px;color:#17365d;cursor:pointer}
+.avatar-fila button.on{background:#0F2D4D;color:#fff6df}
+.cuerpo-avatar{position:relative;flex:1;min-height:0;margin-top:6px;display:flex;justify-content:center}
+.cuerpo-avatar img{height:100%;max-width:100%;object-fit:contain;border-radius:22px}
+.zona-btn{position:absolute;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:rgba(217,79,61,0);cursor:pointer;padding:0}
+.zona-btn.tocada{background:radial-gradient(circle,rgba(217,79,61,.38) 0%,rgba(217,79,61,.18) 55%,rgba(217,79,61,0) 72%)}

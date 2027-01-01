@@ -75,6 +75,16 @@
     return true;
   }
 
+  async function signInWithGoogle() {
+    var sb = need(await loadClient());
+    var r = await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.href.split('#')[0].split('?')[0] }
+    });
+    if (r.error) throw r.error;
+    return true;
+  }
+
   async function signInAnonymous(displayName, space, role) {
     var sb = need(await loadClient());
     if (space !== 'adultos' && space !== 'padres') throw new Error('Conecta solo está abierto en Adultos y Padres.');
@@ -484,6 +494,7 @@
     session: session,
     ensureSession: ensureSession,
     signInWithEmail: signInWithEmail,
+    signInWithGoogle: signInWithGoogle,
     signInAnonymous: signInAnonymous,
     ensureProfile: ensureProfile,
     signOut: signOut,

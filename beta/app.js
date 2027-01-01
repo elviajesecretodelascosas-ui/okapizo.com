@@ -432,6 +432,26 @@ function essLista(){return ESS_BASE.concat(edad==='familia'
  ?[['cuidadorimporta','Cuidador','Caregiver','familiaEscena'],['sos','SOS','SOS','sosEscena']]
  :[['calma','Calma','Calm','calmaEscena'],['sos','SOS','SOS','sosEscena']]);}
 
+function cabeceraIngreso(sub,atras){
+ return `<div class="top"><button class="atras ${atras?'':'oculto'}" data-atras aria-label="${T('Atrás','Back')}">‹</button><span></span>
+ <button class="lang" data-lang aria-label="ES EN"><span class="${lang==='es'?'on':'off'}">ES</span><span class="sep">|</span><span class="${lang==='en'?'on':'off'}">EN</span></button></div>
+ <div class="marca-ingreso"><img class="logo-grande" src="logo-okapi.jpg" alt="OKAPIZO"><h1 class="okapizo">okapizo</h1><div class="sub">${sub}</div></div>`;
+}
+let accesoPanel='',accesoMsg='',patronActual=[],patronPrimero='';
+function accesoOk(){return !!localStorage.getItem('okapizo-acceso-ok');}
+function hashAcceso(s){let h=5381;const x='okapizo-acceso:'+s;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))>>>0;return 'h'+h.toString(36);}
+function panelAcceso(){
+ if(accesoPanel==='pin'){const hay=!!localStorage.getItem('okapizo-acceso-pin');
+  return `<div class="acceso-panel"><p>${hay?T('Escribe tu PIN de 4 dígitos.','Enter your 4-digit PIN.'):T('Crea tu PIN de 4 dígitos y repítelo. Queda solo en este teléfono.','Create your 4-digit PIN and repeat it. It stays only on this phone.')}</p>
+  <input id="acceso-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN">
+  ${hay?'':'<input id="acceso-pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN 2">'}
+  <button class="acepto activo" data-acceso-pin>${hay?T('Entrar con PIN','Enter with PIN'):T('Guardar PIN y entrar','Save PIN and enter')}</button></div>`;}
+ if(accesoPanel==='patron'){const hay=!!localStorage.getItem('okapizo-acceso-patron');
+  return `<div class="acceso-panel"><p>${hay?T('Dibuja tu patrón tocando los puntos en orden.','Draw your pattern by tapping the dots in order.'):(patronPrimero?T('Repítelo igual para guardarlo.','Repeat it the same way to save it.'):T('Crea tu patrón: toca 4 puntos o más en orden. Queda solo en este teléfono.','Create your pattern: tap 4 or more dots in order. It stays only on this phone.'))}</p>
+  <div class="patron">${[0,1,2,3,4,5,6,7,8].map(i=>`<button data-punto="${i}" class="${patronActual.includes(i)?'on':''}" aria-label="${i+1}">${patronActual.includes(i)?patronActual.indexOf(i)+1:''}</button>`).join('')}</div>
+  <div class="acceso-fila"><button class="sos-accion" data-patron-borrar>${T('Borrar','Clear')}</button><button class="sos-accion principal" data-patron-ok>${hay?T('Entrar con patrón','Enter with pattern'):T('Guardar patrón','Save pattern')}</button></div></div>`;}
+ return '';
+}
 function cabecera(titulo,sub,atras,logo){
  return `<div class="top"><button class="atras ${atras?'':'oculto'}" data-atras aria-label="${T('Atrás','Back')}">‹</button>
  ${logo?'<img class="logo" src="logo-okapi.jpg" alt="OKAPIZO">':'<span></span>'}
@@ -603,8 +623,7 @@ function render(id){
     T('Mis datos y fotos quedan en mi teléfono','My data and photos stay on my phone'),
     T('Conecta: mensajes con respeto; menores con autorización de su familia','Conecta: respectful messages; minors with family permission'),
     T('Acepto los términos y condiciones de OKAPIZO','I accept the OKAPIZO terms and conditions')];
-   h=cabecera('OKAPIZO',T('Bienvenida','Welcome'),false,true)+progreso
-    +`<div class="lema">${T('Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla.','Every heart has a voice. OKAPIZO helps you hear it.')}</div>`
+   h=cabeceraIngreso(T('Cada corazón tiene su voz.','Every heart has a voice.'),false)+progreso
     +`<div class="expandibles">
       <details><summary>${T('Bienvenida · Misión · Visión · Objetivo','Welcome · Mission · Vision · Goal')} <span>›</span></summary>
        <p>${T('Esta es nuestra principal misión: que cada corazón sea escuchado. Nuestra visión como equipo es una familia grande donde nadie se queda fuera. Nuestros objetivos como familia TEA son acompañar cada día, con calma y sin etiquetas.','This is our main mission: that every heart is heard. Our vision as a team is one big family where no one is left out. Our goals as an autism family are to support you every day, calmly and without labels.')}</p>
@@ -621,17 +640,21 @@ function render(id){
     +pie();
   }else if(id==='ingreso2'){
    const metodo=localStorage.getItem('okapizo-metodo')||'';
-   h=cabecera(T('¿Cómo entrar?','How to enter?'),'',true,true)+progreso
-    +`<div class="metodos">${[['google','Google','Google'],['pin','PIN','PIN'],['patron','Patrón','Pattern']].map(m=>`<button class="metodo ${metodo===m[0]?'on':''}" data-metodo="${m[0]}">${T(m[1],m[2])}</button>`).join('')}</div>`
-    +`<button class="card-ancha" data-avisos><span>${T('Permitir avisos','Allow notifications')}<small>${T('Para utilizar OKAPIZO Conecta, marca Permitir avisos','To use OKAPIZO Conecta, tap Allow notifications')}</small></span></button>
-      <p class="sos-nota" id="avisos-msg" role="status" style="margin:8px auto 0"></p>
-      <button class="acepto activo" data-ir="ingreso3">${T('Continuar','Continue')}</button>
+   h=cabeceraIngreso(T('Ya casi. Esto es solo una vez.','Almost there. This is just once.'),true)+progreso
+    +`<div class="tarjeta-ingreso"><h2><b>1</b> ${T('¿Cómo entrar?','How to enter?')}</h2>
+      <div class="metodos">${[['google','Google','Google'],['pin','PIN','PIN'],['patron','Patrón','Pattern']].map(m=>`<button class="metodo ${metodo===m[0]?'on':''}" data-metodo="${m[0]}">${T(m[1],m[2])}${localStorage.getItem('okapizo-acceso-ok')===m[0]?' ✓':''}</button>`).join('')}</div>
+      ${panelAcceso()}
+      <p class="sos-nota" id="acceso-msg" role="status">${accesoMsg}</p></div>`
+    +`<div class="tarjeta-ingreso"><h2><b>2</b> ${T('Permitir avisos','Allow notifications')}</h2>
+      <div class="avisos-fila"><img src="logo-okapi.jpg" alt=""><p>${T('Para utilizar OKAPIZO Conecta, marca Permitir avisos.','To use OKAPIZO Conecta, tap Allow notifications.')}</p>
+      <button class="permitir" data-avisos>${T('Permitir','Allow')}</button></div>
+      <p class="sos-nota" id="avisos-msg" role="status">${localStorage.getItem('okapizo-avisos')==='1'?T('✓ Avisos permitidos en este teléfono.','✓ Notifications allowed on this phone.'):''}</p></div>
+      <button class="acepto ${accesoOk()?'activo':''}" data-continuar>${T('Continuar','Continue')}</button>
       <div class="entra-pequena">${T('Entra, tu familia te espera','Come in, your family is waiting for you')}</div>`
     +pie();
   }else{
-   h=cabecera(T('Tu voz y tu espacio','Your voice and your space'),'',true,true)+progreso
+   h=cabeceraIngreso(T('¿Cómo quieres ingresar?','How do you want to enter?'),true)+progreso+`<div class="sub" style="margin:2px 0 0">${T('Tu voz','Your voice')}</div>`
     +`<div class="ingreso-voz"><button data-voz="mujer" class="${voz==='mujer'?'on':''}">${T('Voz de mujer','Woman voice')}</button><button data-voz="hombre" class="${voz==='hombre'?'on':''}">${T('Voz de hombre','Man voice')}</button></div>`
-    +`<div class="sub" style="margin-top:12px">${T('¿Cómo quieres ingresar?','How do you want to enter?')}</div>`
     +rejilla(Object.keys(EDADES).map(k=>[k,EDADES[k].es,EDADES[k].en,'persona','ingreso-'+(k==='familia'?'familias':k),'principal:'+k]))
     +pie();
   }
@@ -774,15 +797,17 @@ const PANTALLAS={
    +tarjetaPersona('mama',0,true)+tarjetaPersona('papa',1,true)+tarjetaPersona('familia',2,true)+tarjetaPersona('confianza',3,true)
    +`</div>`+botonCuidador()},
  necesidades:{t:['Necesidades','Needs'],cuerpo:()=>fijas([['n1','Agua','Water','aguaEscena','mivoz-necesidades-agua'],['n2','Comida','Food','comidaEscena','mivoz-necesidades-comida'],['n3','Descanso','Rest','descansoEscena','mivoz-necesidades-descanso'],['n4','Auriculares','Headphones','auricularesEscena','mivoz-necesidades-auriculares']],true)},
- meduele:{t:['Me duele','It hurts'],sub:['Toca donde duele','Tap where it hurts'],cuerpo:()=>`
-  <div class="cuerpo"><svg viewBox="0 0 200 420" role="img" aria-label="${T('Cuerpo','Body')}">
-   <circle cx="100" cy="42" r="30" fill="#fff6df" stroke="#17365d" stroke-width="3.4"/>
-   <circle cx="89" cy="38" r="3" fill="#17365d"/><circle cx="111" cy="38" r="3" fill="#17365d"/>
-   <path d="M90 54q10 7 20 0" fill="none" stroke="#17365d" stroke-width="3" stroke-linecap="round"/>
-   <path d="M100 72v120M100 92L48 150M100 92l52 58M100 192l-24 150M100 192l24 150" fill="none" stroke="#17365d" stroke-width="13" stroke-linecap="round"/>
-   <path d="M100 92v100" stroke="#2e7d86" stroke-width="30" stroke-linecap="round" opacity=".35"/>
-   ${[['cabeza',100,42,34],['pecho',100,118,40],['barriga',100,178,38],['brazo',42,150,26],['brazo2',158,150,26],['pierna',76,300,30],['pierna2',124,300,30]].map(z=>`<g class="zona" data-zona="${z[0]}"><circle class="halo" cx="${z[1]}" cy="${z[2]}" r="${z[3]+10}"/></g>`).join('')}
-   <text x="100" y="410" text-anchor="middle" font-size="17" fill="#c9a44a" font-weight="800">∞</text></svg></div>`},
+ meduele:{t:['Me duele','It hurts'],cuerpo:()=>{
+  const variantes={ninos:[['nino','Niño','Boy'],['nina','Niña','Girl']],
+   jovenes:[['joven-hombre','Joven','Young man'],['joven-mujer','Joven','Young woman']],
+   adultos:[['hombre','Papá','Dad'],['mujer','Mamá','Mom']],
+   familia:[['mujer','Mamá','Mom'],['hombre','Papá','Dad'],['nino','Niño','Boy'],['nina','Niña','Girl']]};
+  const lista=variantes[edad]||variantes.ninos;
+  const elegido=localStorage.getItem('okapizo-avatar-'+edad)||lista[0][0];
+  const zonas=[['cabeza',50,25],['pecho',50,43],['barriga',50,55],['brazo',31,51],['brazo2',69,51],['pierna',43,77],['pierna2',57,77]];
+  return `<div class="avatar-fila">${lista.map(v=>`<button class="${v[0]===elegido?'on':''}" data-avatar="${v[0]}">${T(v[1],v[2])}</button>`).join('')}</div>
+  <div class="cuerpo-avatar"><img src="assets/avatar-${elegido}-cuerpo.webp" alt="${T('Mi cuerpo','My body')}">
+  ${zonas.map(z=>`<button class="zona-btn" data-zona="${z[0]}" style="left:${z[1]}%;top:${z[2]}%" aria-label="${z[0]}"></button>`).join('')}</div>`;}},
  calma:{t:['Calma','Calm'],sub:['Respira conmigo','Breathe with me'],cuerpo:()=>`
    <div class="grid2">
     <button class="card ${respira.activo?'sonando':''}" style="background:${FONDOS[0]}" data-respira aria-label="${T('Respira conmigo','Breathe with me')}">${P.respira.replace('<svg','<svg class="pic"')}<p>${respira.activo?T('Respirando… toca para parar','Breathing… tap to stop'):T('Respira conmigo','Breathe with me')}</p>${BOC}</button>
@@ -1039,8 +1064,9 @@ function enlazar(id){
  const llamarSos=$('[data-sos-llamar]');
  if(llamarSos)llamarSos.onclick=()=>sonar('sos-llamar',true);
  document.querySelectorAll('[data-fija]').forEach(b=>b.onclick=()=>sonar(b.dataset.fija,b.dataset.esencial==='1'||esEsencial(id,b.dataset.fija,null)));
+ document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{localStorage.setItem('okapizo-avatar-'+edad,b.dataset.avatar);render(pantallaActual);});
  document.querySelectorAll('[data-zona]').forEach(z=>z.onclick=()=>{
-   document.querySelectorAll('.zona').forEach(x=>x.classList.remove('tocada'));z.classList.add('tocada');
+   document.querySelectorAll('[data-zona]').forEach(x=>x.classList.remove('tocada'));z.classList.add('tocada');
    sonar('meduele-'+z.dataset.zona,true);});
  const at=$('[data-atras]');if(at)at.onclick=atras;
  const acepto=$('[data-acepto]');
@@ -1049,13 +1075,57 @@ function enlazar(id){
   cajas.forEach(c=>c.onchange=pintar);pintar();
   acepto.onclick=()=>{if(cajas.every(c=>c.checked)){localStorage.setItem('okapizo-terminos','1');ir('ingreso2');}
    else{const d=$('#terminos-det');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'});}};};}
- document.querySelectorAll('[data-metodo]').forEach(b=>b.onclick=()=>{localStorage.setItem('okapizo-metodo',b.dataset.metodo);render(pantallaActual);});
+ document.querySelectorAll('[data-metodo]').forEach(b=>b.onclick=async()=>{
+  const m=b.dataset.metodo;localStorage.setItem('okapizo-metodo',m);accesoMsg='';patronActual=[];patronPrimero='';
+  if(m==='google'){
+   accesoPanel='';render(pantallaActual);
+   const msg=$('#acceso-msg');if(msg)msg.textContent=T('Abriendo Google…','Opening Google…');
+   try{
+    if(!window.OKConecta||!window.OKConecta.signInWithGoogle)throw new Error('sin-google');
+    await window.OKConecta.signInWithGoogle();
+   }catch(e){accesoMsg=T('Google no se pudo abrir aquí. Prueba PIN o patrón, o inténtalo otra vez con internet.','Google could not open here. Try PIN or pattern, or try again with internet.');render(pantallaActual);}
+   return;}
+  accesoPanel=m;render(pantallaActual);});
+ const pinBtn=$('[data-acceso-pin]');
+ if(pinBtn)pinBtn.onclick=()=>{
+  const pin=($('#acceso-pin').value||'').trim();const guardado=localStorage.getItem('okapizo-acceso-pin')||'';
+  if(!/^\d{4}$/.test(pin)){accesoMsg=T('El PIN son 4 dígitos.','The PIN is 4 digits.');render(pantallaActual);return;}
+  if(!guardado){const pin2=($('#acceso-pin2').value||'').trim();
+   if(pin!==pin2){accesoMsg=T('Los dos PIN no coinciden. Inténtalo otra vez con calma.','The two PINs do not match. Try again calmly.');render(pantallaActual);return;}
+   localStorage.setItem('okapizo-acceso-pin',hashAcceso(pin));}
+  else if(hashAcceso(pin)!==guardado){accesoMsg=T('PIN incorrecto. Inténtalo otra vez con calma.','Wrong PIN. Try again calmly.');render(pantallaActual);return;}
+  localStorage.setItem('okapizo-acceso-ok','pin');accesoPanel='';accesoMsg=T('✓ PIN listo. Ya puedes continuar.','✓ PIN ready. You can continue now.');render(pantallaActual);};
+ document.querySelectorAll('[data-punto]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.punto;if(!patronActual.includes(i))patronActual.push(i);render(pantallaActual);});
+ const patBorrar=$('[data-patron-borrar]');
+ if(patBorrar)patBorrar.onclick=()=>{patronActual=[];render(pantallaActual);};
+ const patOk=$('[data-patron-ok]');
+ if(patOk)patOk.onclick=()=>{
+  if(patronActual.length<4){accesoMsg=T('Toca 4 puntos o más.','Tap 4 or more dots.');render(pantallaActual);return;}
+  const clave=patronActual.join('-');const guardado=localStorage.getItem('okapizo-acceso-patron')||'';
+  if(!guardado&&!patronPrimero){patronPrimero=clave;patronActual=[];accesoMsg='';render(pantallaActual);return;}
+  if(!guardado&&clave!==patronPrimero){patronPrimero='';patronActual=[];accesoMsg=T('No coincidió. Crea tu patrón otra vez con calma.','It did not match. Create your pattern again calmly.');render(pantallaActual);return;}
+  if(guardado&&hashAcceso(clave)!==guardado){patronActual=[];accesoMsg=T('Patrón incorrecto. Inténtalo otra vez con calma.','Wrong pattern. Try again calmly.');render(pantallaActual);return;}
+  if(!guardado)localStorage.setItem('okapizo-acceso-patron',hashAcceso(clave));
+  localStorage.setItem('okapizo-acceso-ok','patron');accesoPanel='';patronActual=[];patronPrimero='';
+  accesoMsg=T('✓ Patrón listo. Ya puedes continuar.','✓ Pattern ready. You can continue now.');render(pantallaActual);};
+ const continuar=$('[data-continuar]');
+ if(continuar)continuar.onclick=()=>{
+  if(accesoOk()){ir('ingreso3');return;}
+  accesoMsg=T('Primero elige Google, PIN o patrón y complétalo. Después podrás continuar.','First choose Google, PIN or pattern and complete it. Then you can continue.');
+  render(pantallaActual);};
  const avisos=$('[data-avisos]');
  if(avisos)avisos.onclick=async()=>{const m=$('#avisos-msg');
   if(!('Notification' in window)){if(m)m.textContent=T('Este teléfono no permite avisos aquí. Puedes seguir igual.','This phone does not allow notifications here. You can continue anyway.');return;}
-  try{const r=await Notification.requestPermission();
-   if(m)m.textContent=r==='granted'?T('Avisos permitidos. Conecta te avisará con el loguito de OKAPIZO.','Notifications allowed. Conecta will notify you with the OKAPIZO logo.'):T('Sin avisos también puedes entrar. Puedes permitirlos después.','You can enter without notifications too. You can allow them later.');
-  }catch(e){if(m)m.textContent=T('Puedes seguir igual.','You can continue anyway.');}};
+  try{
+   if('serviceWorker' in navigator)await navigator.serviceWorker.register('sw.js');
+   const r=await Notification.requestPermission();
+   if(r==='granted'){localStorage.setItem('okapizo-avisos','1');
+    let extra='';
+    try{if(window.OKConecta&&await window.OKConecta.session())extra=await window.OKConecta.subscribePush()?'':' '+T('El aviso fuera se confirma al activar Conecta.','Outside notification is confirmed when Conecta is on.');}catch(e){}
+    if(m)m.textContent=T('✓ Avisos permitidos en este teléfono.','✓ Notifications allowed on this phone.')+extra;}
+   else if(m)m.textContent=r==='denied'?T('Avisos bloqueados en el teléfono. Puedes permitirlos en los ajustes del navegador y seguir igual.','Notifications are blocked on the phone. You can allow them in browser settings and continue anyway.'):T('Sin avisos también puedes entrar. Puedes permitirlos después.','You can enter without notifications too. You can allow them later.');
+  }catch(e){if(m)m.textContent=T('No se pudieron activar los avisos aquí. Puedes seguir igual.','Notifications could not turn on here. You can continue anyway.');}};
  const lg=$('[data-lang]');if(lg)lg.onclick=()=>{lang=lang==='es'?'en':'es';localStorage.setItem('okapizo-lang',lang);render(pantallaActual);if(window.__okapizoPedirEsencial)window.__okapizoPedirEsencial();};
  document.querySelectorAll('[data-voz]').forEach(b=>b.onclick=()=>{voz=b.dataset.voz;localStorage.setItem('okapizo-voz',voz);sonar('voz-'+voz,true);render(pantallaActual);if(window.__okapizoPedirEsencial)window.__okapizoPedirEsencial();});
  const leer=$('[data-leer]'),panel=$('#leer');
@@ -1268,6 +1338,9 @@ if(!EDADES[edad]){edad='';try{localStorage.removeItem('okapizo-edad');localStora
 if(lang!=='es'&&lang!=='en')lang='es';
 if(voz!=='mujer'&&voz!=='hombre')voz='mujer';
 ir(localStorage.getItem('okapizo-configurado')&&edad?'principal':'ingreso',false);
+if(localStorage.getItem('okapizo-metodo')==='google'&&window.OKConecta&&window.OKConecta.session){
+ window.OKConecta.session().then(s=>{if(s){localStorage.setItem('okapizo-acceso-ok','google');
+  if(pantallaActual==='ingreso'||pantallaActual==='ingreso2'){accesoMsg=T('✓ Google listo. Ya puedes continuar.','✓ Google ready. You can continue now.');ir('ingreso2',false);}}}).catch(()=>{});}
 /* Sin conexión (paso 11): service worker propio cachea la cáscara y lo
    esencial (SOS/Mi voz/Calma/Esencial) y guarda en el teléfono cada
    audio ya escuchado. No precarga los 157 MB de audios: en un móvil

@@ -5,7 +5,7 @@
    Cada audio escuchado queda guardado para la proxima vez sin conexion.
    SOS nunca depende de la red: tel: y la frase grande viven en el
    telefono; OKAPIZO no llama por ti ni promete rescate. */
-const CACHE='okapizo-beta-2027-01-01-v5-estudio-miles';
+const CACHE='okapizo-beta-2027-01-01-v6-correccion-ingreso';
 /* supabase.js fuera de la precarga (estudio miles): solo baja al abrir
    Conecta y entonces queda guardado por la regla de red de abajo. */
 const CASCARON=["./", "index.html", "estilo.css", "conecta.css", "app.js", "conecta-config.js", "conecta-client.js", "conecta-ui.js", "logo-okapi.jpg", "manifest.webmanifest", "fonts/inter-400.woff2", "fonts/inter-700.woff2", "fonts/plus-jakarta-700.ttf", "fonts/plus-jakarta-800.ttf"];
