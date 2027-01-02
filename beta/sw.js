@@ -5,7 +5,7 @@
    Cada audio escuchado queda guardado para la proxima vez sin conexion.
    SOS nunca depende de la red: tel: y la frase grande viven en el
    telefono; OKAPIZO no llama por ti ni promete rescate. */
-const CACHE='okapizo-borrador-2027-01-02-v19-inicio-escaparate';
+const CACHE='okapizo-borrador-2027-01-02-v20-inicio-escaparate';
 /* Linea v5: modulos especialistas/utilidad, escenas v5 bloque A (64), portadas de
    juegos y emergencias-112 en precarga + pictogramas remarcados + arriba +
    avatares Me duele en la precarga; offline esencial intacto.

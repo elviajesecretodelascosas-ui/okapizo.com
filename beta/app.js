@@ -882,7 +882,7 @@ function estadoAvisos(){
 }
 function mensajeAvisos(estado){
  if(estado==='granted')return T('✓ Avisos permitidos en este teléfono. El aviso de Conecta fuera de la app llegará con el loguito de OKAPIZO.','✓ Notifications allowed on this phone. The Conecta notification outside the app will arrive with the OKAPIZO logo.');
- if(estado==='denied')return T('Chrome ya bloqueó los avisos de OKAPIZO y desde aquí no me deja volver a preguntarte: por eso tocar el botón no abre nada. No es culpa tuya. Puedes entrar y usar todo igual; solo falta el aviso de Conecta fuera de la app. Si instalas OKAPIZO como app y la abres desde su loguito, toca «Activar avisos» otra vez: ahí el teléfono puede volver a preguntar.','Chrome already blocked OKAPIZO notifications and will not let me ask again from here: that is why tapping the button opens nothing. It is not your fault. You can enter and use everything; only the Conecta notification outside the app is missing. If you install OKAPIZO as an app and open it from its logo, tap “Allow notifications” again: there the phone may ask again.');
+ if(estado==='denied')return T('Avisos bloqueados por Chrome: puedes entrar igual. Al abrir la app instalada, toca «Activar avisos» otra vez.','Notifications blocked by Chrome: you can still enter. In the installed app, tap “Allow notifications” again.');
  if(estado==='iframe')return T('Estás viendo OKAPIZO dentro de otra página, y ahí el teléfono no deja pedir el permiso. Ábrela directa en Chrome, o instálala como app, y toca «Activar avisos» otra vez. Puedes seguir igual sin avisos.','You are seeing OKAPIZO inside another page, where the phone does not allow asking for permission. Open it directly in Chrome, or install it as an app, and tap “Allow notifications” again. You can continue without notifications too.');
  if(estado==='inseguro')return T('Esta dirección no es segura (no es https) y el teléfono no permite avisos aquí. Entra por la dirección oficial de OKAPIZO. Puedes seguir igual sin avisos.','This address is not secure (not https) and the phone does not allow notifications here. Use the official OKAPIZO address. You can continue without notifications too.');
  if(estado==='unsupported')return T('Este navegador no permite avisos aquí. Abre OKAPIZO en Chrome o instálala como app y toca «Activar avisos» otra vez. Puedes seguir igual sin avisos.','This browser does not allow notifications here. Open OKAPIZO in Chrome or install it as an app and tap “Allow notifications” again. You can continue without notifications too.');
@@ -902,7 +902,7 @@ function mensajeInstalar(estado){
  if(estado==='instalada')return T('✓ OKAPIZO ya está instalada en este teléfono: ábrela desde su loguito, como cualquier app.','✓ OKAPIZO is already installed on this phone: open it from its logo, like any app.');
  if(estado==='aceptada')return T('✓ Instalando OKAPIZO. En unos segundos verás su loguito en tu pantalla, como cualquier app.','✓ Installing OKAPIZO. In a few seconds you will see its logo on your screen, like any app.');
  if(estado==='rechazada')return T('No se instaló esta vez, sin problema. Cuando quieras, toca «Instalar» otra vez.','Not installed this time, no problem. Tap “Install” again whenever you like.');
- if(estado==='lista')return T('Toca «Instalar» y confirma en el aviso del teléfono. Queda como app en tu pantalla, con su loguito.','Tap “Install” and confirm in the phone prompt. It stays as an app on your screen, with its logo.');
+ if(estado==='lista')return T('Toca «Instalar» y confirma. Queda en tu pantalla con su insignia.','Tap “Install” and confirm. It stays on your screen with its badge.');
  return T('Si «Instalar» todavía no abre nada: toca los tres puntos ⋮ arriba en Chrome y luego «Instalar aplicación». Es un solo toque más y queda como app en tu pantalla.','If “Install” does not open anything yet: tap the three dots ⋮ at the top of Chrome, then “Install app”. One more tap and it stays as an app on your screen.');
 }
 async function instalarOKAPIZO(){
@@ -954,7 +954,7 @@ function render(id){
   }else if(id==='ingreso2'){
    const metodo=localStorage.getItem('okapizo-metodo')||'';
    h=cabeceraIngreso(T('Ya casi. Esto es solo una vez.','Almost there. This is just once.'),true)+progreso
-    +`<div class="tarjeta-ingreso"><h2><b>1</b> ${T('¿Cómo entrar?','How to enter?')}</h2>
+    +`<div class="ingreso2-scroll"><div class="tarjeta-ingreso"><h2><b>1</b> ${T('¿Cómo entrar?','How to enter?')}</h2>
       <div class="metodos">${[['google','Google','Google'],['pin','PIN','PIN'],['patron','Patrón','Pattern']].map(m=>`<button class="metodo ${metodo===m[0]?'on':''}" data-metodo="${m[0]}">${T(m[1],m[2])}${localStorage.getItem('okapizo-acceso-ok')===m[0]?' ✓':''}</button>`).join('')}</div>
       ${panelAcceso()}
       <p class="sos-nota" id="acceso-msg" role="status">${accesoMsg}</p></div>`
@@ -963,10 +963,10 @@ function render(id){
       <button class="permitir" data-avisos>${T('Activar avisos','Allow notifications')}</button></div>
       <p class="sos-nota" id="avisos-msg" role="status">${estadoAvisos()==='granted'?mensajeAvisos('granted'):estadoAvisos()==='denied'?mensajeAvisos('denied'):T('Opcional para entrar. Solo hace falta para el aviso de Conecta fuera de la app.','Optional to enter. Only needed for the Conecta notification outside the app.')}</p></div>`
     +`<div class="tarjeta-ingreso"><h2><b>3</b> ${T('Instalar OKAPIZO en tu teléfono','Install OKAPIZO on your phone')}</h2>
-      <div class="avisos-fila"><img src="icon-192.png" alt=""><p>${T('Queda como app en tu pantalla, con su loguito. No es solo verla en Chrome.','It stays as an app on your screen, with its logo. Not just viewing it in Chrome.')}</p>
+      <div class="avisos-fila"><img src="icon-192.png" alt=""><p>${T('Queda como app en tu pantalla. No es solo verla en Chrome.','It stays as an app on your screen. Not just viewing it in Chrome.')}</p>
       <button class="permitir" data-instalar>${T('Instalar','Install')}</button></div>
-      <p class="sos-nota" id="instalar-msg" role="status">${mensajeInstalar(esInstalada()?'instalada':(window.__okInstalar?'lista':'sin-prompt'))}</p></div>
-      <button class="acepto ${accesoOk()?'activo':''}" data-continuar>${T('Continuar','Continue')}</button>
+      <p class="sos-nota" id="instalar-msg" role="status">${mensajeInstalar(esInstalada()?'instalada':(window.__okInstalar?'lista':'sin-prompt'))}</p></div></div>
+      <button class="acepto activo" data-continuar>${T('Continuar','Continue')}</button>
       <div class="entra-pequena">${T('Entra, tu familia te espera','Come in, your family is waiting for you')}</div>`
     +pie();
   }else{

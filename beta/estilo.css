@@ -771,3 +771,9 @@ body{background:linear-gradient(180deg,#d6e9f4,#f2f8fb)}
 @media (max-height:700px){#app:has(.expandibles) .logo-grande{width:96px}.promesa{font-size:15px;padding:7px 14px}}
 #app .marca-ingreso .sub{display:block;color:#33597F;font-size:16px;margin:4px 12px 2px}
 .ht-bienvenida .ht-pasos{color:#fff6df}
+
+/* v20 incidencia 2: ingreso2 nunca muerto. Las 3 tarjetas deslizan;
+   Continuar y barra quedan siempre visibles/tocables. */
+.ingreso2-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
+.ingreso2-scroll::-webkit-scrollbar{display:none}
+#app:has(.ingreso2-scroll)>[data-continuar]{flex:0 0 auto}
