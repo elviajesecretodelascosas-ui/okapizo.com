@@ -42,6 +42,21 @@ function sonar(clip,esencial){
   return true;
 }
 function parar(){if(audio){audio.pause();audio.currentTime=0;}}
+/* Guion de «¿Para qué sirve?»: el texto de Leer es el guion exacto del
+   clip paraque-*. Si el clip aún no está grabado (no consta en CLIPS o el
+   archivo da error), silencio amable: queda el texto en pantalla, sin
+   voz robot y sin aviso ♪. El clip que falta queda registrado en
+   faltantes / window.__okapizoClipsFaltantes para el productor de audio. */
+function sonarGuion(clip,esencial){
+  if(!clip||!CLIPS.has(clip)){if(clip)faltantes.add(clip);return false;}
+  if(silenciado&&!esencial)return false;
+  detenerRespira();parar();
+  const a=new Audio('audio/'+clip+sufijoVoz()+'.mp3');audio=a;
+  a.onerror=()=>{faltantes.add(clip);};
+  a.play().catch(()=>{/* rechazo de reproduccion (permiso): no es clip faltante; el 404 llega por onerror */});
+  return true;
+}
+window.__okapizoClipsFaltantes=faltantes;
 function sufijoVoz(){return lang==='es'?('-es-'+voz):('-en-'+(voz==='mujer'?'woman':'man'));}
 /* Clip esencial directo (SOS/Calma jamás silenciados): si el archivo aún no
    consta, cae al clip de reserva existente. Nunca robot. */
@@ -142,11 +157,36 @@ async function iniciarRespira(min){
    ti ni avisa a nadie. */
 const SOS_TEL='okapizo-sos-telefono',SOS_EM='okapizo-sos-emergencias';
 let sosUbicacion=null,sosMensaje='';
-function telConfianza(){return localStorage.getItem(SOS_TEL)||'';}
+/* Validar y normalizar un teléfono antes de guardarlo o marcarlo:
+   «00» inicial pasa a «+», se quitan espacios/guiones/paréntesis y el
+   «+» solo puede ir delante. Con «+» manda el formato internacional
+   (código de país + número, 7 a 15 dígitos, el primero no es 0). Sin
+   «+» se acepta el número nacional (6 a 15 dígitos) porque llamar
+   dentro del mismo país funciona; la guía en pantalla pide «+» y
+   código de país si la familia está en otro país. Letras o símbolos
+   raros: no se guarda y no se marca. Emergencias: 3 a 15 dígitos
+   (112, 911…), también normalizado. Devuelve '' si no es válido. */
+function normalizarTelefono(v,emergencia){
+  let t=String(v||'').trim().replace(/[\s().-]/g,'');
+  if(t.startsWith('00'))t='+'+t.slice(2);
+  if(t.startsWith('+')){
+    const d=t.slice(1);
+    if(!/^\d+$/.test(d)||d[0]==='0'||d.length<(emergencia?3:7)||d.length>15)return '';
+    return '+'+d;
+  }
+  if(!/^\d+$/.test(t)||t.length<(emergencia?3:6)||t.length>15)return '';
+  return t;
+}
+function telConfianza(){return normalizarTelefono(localStorage.getItem(SOS_TEL)||'');}
 function numeroEmergencias(){
   /* 112 por defecto, editable y guardado en el teléfono. No se detecta el
      país por el idioma del navegador: no es una señal segura. */
-  return localStorage.getItem(SOS_EM)||'112';
+  return normalizarTelefono(localStorage.getItem(SOS_EM)||'',true)||'112';
+}
+function mensajeTelefonoInvalido(emergencia){
+  return emergencia
+    ?T('Escribe el número de emergencias de tu país, solo dígitos: por ejemplo 112 o 911.','Write your country emergency number, digits only: for example 112 or 911.')
+    :T('Escribe un número completo, solo dígitos. Si tu familia está en otro país, empieza con + y su código de país: por ejemplo +34 600 000 000.','Write a full number, digits only. If your family is in another country, start with + and their country code: for example +34 600 000 000.');
 }
 
 
@@ -445,6 +485,21 @@ function cabeceraIngreso(sub,atras){
  <div class="marca-ingreso"><img class="logo-grande" src="logo-okapi.jpg" alt="OKAPIZO"><h1 class="okapizo">okapizo</h1><div class="sub">${sub}</div></div>`;
 }
 let accesoPanel='',accesoMsg='',patronActual=[],patronPrimero='';
+/* Google no se promete: el botón solo aparece si googleEnabled()
+   confirma en vivo que el proveedor está activado (true). Mientras
+   tanto, PIN y patrón visibles y completos. Si un día se activa,
+   aparece solo en ingreso 2 sin tocar nada más. */
+let googleDisponible=false,googleComprobando=false;
+function comprobarGoogle(){
+ if(googleDisponible||googleComprobando)return;
+ if(!window.OKConecta||!window.OKConecta.googleEnabled)return;
+ googleComprobando=true;
+ window.OKConecta.googleEnabled().then(ok=>{
+  googleComprobando=false;
+  if(ok===true&&!googleDisponible){googleDisponible=true;
+   if(pantallaActual==='ingreso2')render(pantallaActual);}
+ }).catch(()=>{googleComprobando=false;});
+}
 function accesoOk(){return !!localStorage.getItem('okapizo-acceso-ok');}
 function hashAcceso(s){let h=5381;const x='okapizo-acceso:'+s;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))>>>0;return 'h'+h.toString(36);}
 function panelAcceso(){
@@ -454,9 +509,18 @@ function panelAcceso(){
   ${hay?'':'<input id="acceso-pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN 2">'}
   <button class="acepto activo" data-acceso-pin>${hay?T('Entrar con PIN','Enter with PIN'):T('Guardar PIN y entrar','Save PIN and enter')}</button></div>`;}
  if(accesoPanel==='patron'){const hay=!!localStorage.getItem('okapizo-acceso-patron');
-  return `<div class="acceso-panel"><p>${hay?T('Dibuja tu patrón tocando los puntos en orden.','Draw your pattern by tapping the dots in order.'):(patronPrimero?T('Repítelo igual para guardarlo.','Repeat it the same way to save it.'):T('Crea tu patrón: toca 4 puntos o más en orden. Queda solo en este teléfono.','Create your pattern: tap 4 or more dots in order. It stays only on this phone.'))}</p>
-  <div class="patron">${[0,1,2,3,4,5,6,7,8].map(i=>`<button data-punto="${i}" class="${patronActual.includes(i)?'on':''}" aria-label="${i+1}">${patronActual.includes(i)?patronActual.indexOf(i)+1:''}</button>`).join('')}</div>
-  <div class="acceso-fila"><button class="sos-accion" data-patron-borrar>${T('Borrar','Clear')}</button><button class="sos-accion principal" data-patron-ok>${hay?T('Entrar con patrón','Enter with pattern'):T('Guardar patrón','Save pattern')}</button></div></div>`;}
+  const guia=hay
+   ?T('Desliza el dedo sin levantarlo uniendo tus puntos, como en tu teléfono. Al soltar, entras. También puedes tocar los puntos uno a uno.','Slide your finger without lifting it, joining your dots, like on your phone. When you let go, you enter. You can also tap the dots one by one.')
+   :(patronPrimero?T('Repítelo igual, deslizando sin levantar el dedo, para guardarlo.','Repeat it the same way, sliding without lifting your finger, to save it.')
+     :T('Crea tu patrón: desliza el dedo sin levantarlo uniendo 4 puntos o más. Al soltar queda listo y te pedimos repetirlo. También puedes tocarlos uno a uno. Queda solo en este teléfono.','Create your pattern: slide your finger without lifting it, joining 4 or more dots. When you let go it is ready and we ask you to repeat it. You can also tap them one by one. It stays only on this phone.'));
+  const centros=[16.7,50,83.3];
+  const puntos=patronActual.map(k=>centros[k%3]+','+centros[Math.floor(k/3)]).join(' ');
+  return `<div class="acceso-panel"><p>${guia}</p>
+  <div class="patron" data-patron-zona role="group" aria-label="${T('Patrón de puntos','Dot pattern')}">
+   <svg class="patron-linea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline data-patron-trazo points="${puntos}" /></svg>
+   ${[0,1,2,3,4,5,6,7,8].map(k=>`<button type="button" data-punto="${k}" class="${patronActual.includes(k)?'on':''}" aria-pressed="${patronActual.includes(k)}" aria-label="${T('Punto','Dot')} ${k+1}">${patronActual.includes(k)?patronActual.indexOf(k)+1:''}</button>`).join('')}
+  </div>
+  <div class="acceso-fila"><button class="sos-accion" data-patron-borrar>${T('Borrar','Clear')}</button><button class="sos-accion principal" data-patron-ok ${patronActual.length>=4?'':'hidden'}>${hay?T('Entrar con este patrón','Enter with this pattern'):T('Guardar este patrón','Save this pattern')}</button></div></div>`;}
  return '';
 }
 function cabecera(titulo,sub,atras,logo){
@@ -682,16 +746,27 @@ function htSembrarHablar(){
       if(!c.foto){c.foto=foto;st.put(c);}fin();};
      g.onerror=fin;
     }catch(e){fin();}});};});}
+function abrirHazlaTuya(){
+ if(!window.OKHazlaTuya)return;
+ document.querySelectorAll('.ht-velo').forEach(v=>v.remove());
+ const v=document.createElement('div');v.className='ht-velo';v.id='ht-bienvenida-velo';
+ v.innerHTML=`<div class="ht-hoja" role="dialog" aria-modal="true" aria-label="${T('Hazla tuya','Make it yours')}">${OKHazlaTuya.bienvenidaHTML()}
+  <p class="ht-sub">${T('Empieza en Mi día: con tu PIN, la camarita pone la foto real de tu casa y el micrófono graba tu voz. Después, lo mismo en Personas, Lugares y Calma.','Start in My day: with your PIN, the little camera adds a real photo of your home and the microphone records your voice. Then the same in People, Places and Calm.')}</p>
+  <div class="ht-fila"><button class="ht-btn" data-ht-entendido>${T('Ahora no','Not now')}</button>
+  <button class="ht-btn principal" data-ht-empezar>${T('Empezar en Mi día','Start in My day')}</button></div></div>`;
+ document.body.appendChild(v);
+ v.addEventListener('click',e=>{if(e.target===v)v.remove();});
+ v.querySelector('[data-ht-entendido]').onclick=()=>v.remove();
+ v.querySelector('[data-ht-empezar]').onclick=()=>{
+  v.remove();
+  OKHazlaTuya.pedirPin(()=>{
+   cuidador=true;cuidadorHasta=Date.now()+5*60*1000;
+   ir('midia');});};}
 function htBienvenidaFamilia(){
  if(edad!=='familia'||!window.OKHazlaTuya)return;
- try{if(localStorage.getItem('okapizo-hazla-tuya-vista'))return;}catch(e){return;}
- const v=document.createElement('div');v.className='ht-velo';v.id='ht-bienvenida-velo';
- v.innerHTML=`<div class="ht-hoja" role="dialog" aria-modal="true">${OKHazlaTuya.bienvenidaHTML()}
-  <div class="ht-fila"><button class="ht-btn principal" data-ht-entendido>${T('Entendido','Got it')}</button></div></div>`;
- document.body.appendChild(v);
- v.querySelector('[data-ht-entendido]').onclick=()=>{
-  try{localStorage.setItem('okapizo-hazla-tuya-vista','1');}catch(e){}
-  v.remove();};}
+ try{if(localStorage.getItem('okapizo-hazla-tuya-vista'))return;
+  localStorage.setItem('okapizo-hazla-tuya-vista','1');}catch(e){return;}
+ abrirHazlaTuya();}
 function htTrasRender(id){
  if(!window.OKHazlaTuya)return;
  if(id==='principal'||id.startsWith('principal:')){
@@ -761,7 +836,16 @@ const PARAQUE={
  comunicarme:['Familia, frases rápidas, cómo estoy y especialistas.','Family, quick phrases, how I am and specialists.'],
  midia:['La rutina del día paso a paso: mañana, comer, baño y noche.','The day routine step by step.'],
  misemana:['Meta, hoy y mi avance, sin castigos.','Goal, today and my progress, without punishment.'],
- conecta:['Conecta: mensajes con tu familia, con respeto. Solo mensajes y compartir fotos, vídeos o archivos; sin llamadas. Nunca se pide clave al ingresar: la sesión se activa una sola vez desde Configuración. Los menores necesitan autorización de su familia.','Conecta: respectful messages with your family. Messages only, plus sharing photos, videos or files; no calls. No key is ever asked when you enter: the session is set up once in Settings. Minors need family permission.'],
+ conecta:['Conecta: mensajes con tu familia, con respeto. Solo mensajes y compartir fotos, vídeos o archivos; sin llamadas. Nunca se pide clave al ingresar: se prepara en 3 pasos: tu nombre, invitar y hablar. Los menores necesitan autorización de su familia.','Conecta: respectful messages with your family. Messages only, plus sharing photos, videos or files; no calls. No key is ever asked when you enter: it is set up in 3 steps: your name, invite and talk. Minors need family permission.'],
+ emociones:['Emociones sirve para decir cómo te sientes sin tener que explicarlo: feliz, triste, enfadado o calmado. Hoy: toca la cara que se parece a lo que sientes y suena en tu voz; si no es ninguna, en Mi voz tienes más frases.','Feelings is for saying how you feel without having to explain it: happy, sad, angry or calm. Today: tap the face that matches what you feel and it speaks in your voice; if none fits, My voice has more phrases.'],
+ manos:['Mis manos sirve para practicar con las manos en casa, paso a paso: abrir la botella, botones, apretar un cojín y empujar la pared. Hoy: elige una, toca cada paso y hazlo con el objeto de verdad, a tu ritmo y sin dolor.','My hands is for practising with your hands at home, step by step: open the bottle, buttons, squeeze a cushion and push the wall. Today: choose one, tap each step and do it with the real object, at your pace and without pain.'],
+ micuerpo:['Mi cuerpo sirve para pedir lo que tu cuerpo necesita ya: me duele, necesito baño, tengo frío o tengo calor. Hoy: toca lo que te pasa y suena en tu voz, también en silencio. Si duele fuerte o no pasa, enséñaselo a un adulto o a tu médico.','My body is for asking what your body needs right now: it hurts, I need the bathroom, I am cold or I am hot. Today: tap what is happening and it speaks in your voice, even when muted. If it hurts a lot or does not pass, show it to an adult or your doctor.'],
+ pedir:['Pedir y elegir sirve para decidir tú: quiero esto, no quiero, ayuda y gracias. Hoy: toca tu respuesta en el momento de elegir y suena en tu voz, sin que nadie responda por ti.','Ask and choose is for deciding yourself: I want this, I do not want, help and thank you. Today: tap your answer at the moment of choosing and it speaks in your voice, with nobody answering for you.'],
+ comoestoy:['Cómo estoy sirve para decir tu estado en una frase: estoy bien, estoy cansado, estoy nervioso o necesito calma. Hoy: tócalo cuando te pregunten o cuando lo necesites, y suena en tu voz. Si necesitas calma ya, Calma sigue arriba a un toque.','How I am is for saying your state in one phrase: I am well, I am tired, I am nervous or I need calm. Today: tap it when you are asked or when you need it, and it speaks in your voice. If you need calm now, Calm stays on top in one tap.'],
+ sensorial:['Sensorial sirve para bajar la activación con el cuerpo: auriculares, empujar la pared, apretar un cojín y mi rincón tranquilo, cada uno en tres pasos. Hoy: elige lo que te ayuda y hazlo antes de que el ruido o la gente te abrumen, sin esperar a la crisis.','Sensory is for lowering activation with the body: headphones, push the wall, squeeze a cushion and my quiet corner, each in three steps. Today: choose what helps you and do it before noise or crowds overwhelm you, without waiting for crisis.'],
+ hablar:['Hablar y socializar sirve para practicar qué decir en cada lugar antes de estar allí: elige el sitio, mira la escena y toca las frases. Hoy: practica en casa el lugar de esta semana; la foto real del sitio la pone el cuidador con su PIN.','Talk and socialize is for practising what to say in each place before you are there: choose the place, look at the scene and tap the phrases. Today: practise this week place at home; the caregiver adds the real photo of the place with their PIN.'],
+ mirate:['Mírate con calma sirve para reconocer tu cuerpo y tus gestos frente al espejo, sin prisa y sin que nadie te corrija: tocar, mirar y nombrar. Hoy: mírate un momento, toca una parte de tu cuerpo y escucha su nombre; si no quieres espejo hoy, está bien, se para.','Look at yourself calmly is for recognising your body and your gestures in the mirror, without hurry and with nobody correcting you: touch, look and name. Today: look at yourself for a moment, tap a part of your body and hear its name; if you do not want the mirror today, that is fine, you stop.'],
+ generica:['Esta pantalla no tiene contenido propio. Vuelve atrás con la flecha y elige una puerta: Esencial, Mi voz, Calma o Cuidador y SOS siguen arriba a un toque.','This screen has no content of its own. Go back with the arrow and choose a door: Essential, My voice, Calm or Caregiver and SOS stay on top in one tap.'],
  generico:['Toca una cartilla: si abre, entras; si es fija, suena. OKAPIZO acompaña. No sustituye el trabajo real ni a un profesional.','Tap a card: if it opens, you enter; if it is fixed, it speaks. OKAPIZO is here with you.']
 };
 /* Bloque E v4: contexto vivo para el modulo especialistas/En casa. */
@@ -772,14 +856,23 @@ function textoLeer(id){
  /* Bloque F v4: para que sirve especifico + que hago hoy (utilidad.js). */
  if(window.OKUtilidad&&OKUtilidad.paraque[id])return T(OKUtilidad.paraque[id][0],OKUtilidad.paraque[id][1]);
  if(id==='ingreso')return T('Bienvenida. Nuestra misión, nuestra visión y nuestros objetivos como familia TEA, juntos. Para ingresar a nuestra familia, acepta nuestros términos y condiciones: marca las cinco casillas. La política de privacidad va por separado, para leerla o escucharla con calma. OKAPIZO acompaña, no diagnostica ni sustituye profesionales.','Welcome. Our mission, our vision and our goals as an autism family, together. To join our family, accept our terms and conditions: tick the five boxes. The privacy policy is separate, to read or listen to calmly. OKAPIZO supports you; it does not diagnose or replace professionals.');
- if(id==='ingreso2')return T('¿Cómo entrar? Google, PIN o patrón, una sola vez; después entras directo, sin clave otra vez. Para utilizar OKAPIZO Conecta, marca Permitir avisos. Entra, tu familia te espera.','How to enter? Google, PIN or pattern, just once; after that you enter directly, with no key again. To use OKAPIZO Conecta, tap Allow notifications. Come in, your family is waiting for you.');
+ if(id==='ingreso2')return googleDisponible
+   ?T('¿Cómo entrar? Google, PIN o patrón, una sola vez; después entras directo, sin clave otra vez. Para utilizar OKAPIZO Conecta, marca Permitir avisos. Entra, tu familia te espera.','How to enter? Google, PIN or pattern, just once; after that you enter directly, with no key again. To use OKAPIZO Conecta, tap Allow notifications. Come in, your family is waiting for you.')
+   :T('¿Cómo entrar? PIN o patrón, una sola vez; después entras directo, sin clave otra vez. El patrón se dibuja deslizando el dedo sin levantarlo, como en tu teléfono, o tocando los puntos uno a uno. Para utilizar OKAPIZO Conecta, marca Permitir avisos. Entra, tu familia te espera.','How to enter? PIN or pattern, just once; after that you enter directly, with no key again. The pattern is drawn by sliding your finger without lifting it, like on your phone, or by tapping the dots one by one. To use OKAPIZO Conecta, tap Allow notifications. Come in, your family is waiting for you.');
  if(id==='ingreso3')return T('Tu voz primero: mujer u hombre, para toda la aplicación. Después, ¿cómo quieres ingresar? Niños, Jóvenes, Adultos o Familia.','Your voice first: woman or man, for the whole app. Then, how do you want to enter? Children, Youth, Adults or Family.');
  if(id.startsWith('conecta'))id='conecta';
  if(id.startsWith('perfilsec:'))id='perfil';
  if(id.startsWith('sentido:')){const sd=SENTIDOS[id.slice(8)];if(sd)return T(sd.guia[0],sd.guia[1])+' '+T('OKAPIZO acompaña. No sustituye el trabajo real ni a un profesional.','OKAPIZO supports you. It does not replace real work or a professional.');}
- if(id.startsWith('receta:'))return T('Tres pasos, a tu ritmo. Puedo parar. Está bien. Sin forzar.','Three steps, at your pace. I can stop. It is okay. Without forcing.');
+ if(id.startsWith('receta:')){const r={
+   desayuno:['Desayuno tranquilo en tres pasos: preparo el desayuno, como despacio y lo hice. Tu alimento seguro siempre presente; probar poquito solo si quieres. Puedo parar. Está bien. Sin forzar.','Calm breakfast in three steps: I make breakfast, I eat slowly and I did it. Your safe food always there; taste a little only if you want. I can stop. It is okay. Without forcing.'],
+   comida:['Comida en familia en tres pasos: nos sentamos juntos, comemos con calma y gracias. Tu plato y tu alimento seguro como los necesitas; puedes parar, está bien.','Family lunch in three steps: we sit together, we eat calmly and thank you. Your plate and your safe food as you need them; you can stop, it is okay.'],
+   merienda:['Merienda suave en tres pasos: elijo mi merienda, como despacio y lo hice. Elige entre dos opciones conocidas y bebe agua a tu ritmo. Puedo parar. Está bien.','Gentle snack in three steps: I choose my snack, I eat slowly and I did it. Choose between two familiar options and drink water at your pace. I can stop. It is okay.'],
+   cena:['Cena tranquila en tres pasos: cena tranquila, como despacio y a descansar. Cena conocida, sin forzar, y después baja el ritmo para dormir.','Calm dinner in three steps: calm dinner, I eat slowly and time to rest. A familiar dinner, without forcing, then slow down to sleep.']}[id.slice(7)];
+  if(r)return T(r[0],r[1]);}
  if(window.OKEspecialistas){const x=OKEspecialistas.texto(id,ESPCTX);if(x)return x;}
- const p=PARAQUE[id]||PARAQUE.generico;
+ const p=PARAQUE[id];
+ if(!p){(window.__okapizoParaqueSinTexto=window.__okapizoParaqueSinTexto||new Set()).add(id);
+  return T(PARAQUE.generico[0],PARAQUE.generico[1]);}
  return T(p[0],p[1]);
 }
 function clipEscuchar(id){
@@ -804,21 +897,17 @@ function clipEscuchar(id){
  return 'escuchar-'+id;
 }
 function clipParaque(id){
- /* Auditoria audios v17: paraque-conecta/-conecta-chat/-conecta-config y
-    paraque-perfilsec:* aun no estan grabados (silencio si se piden);
-    suena el clip aprobado ya existente de Conecta/perfil, misma voz,
-    mientras se graban los especificos con el guion de utilidad.js. */
- if(id.startsWith('conecta'))return'conecta';
- if(id.startsWith('perfilsec:'))return'paraque-perfil';
- if(window.OKEspecialistas){const x=OKEspecialistas.clipParaque(id);if(x)return x;} /* v17: bibterapias suena especialistas-paraque existente; paraque-bibterapias aun sin grabar */
- if(window.OKUtilidad&&OKUtilidad.paraque[id])return 'paraque-'+id;
- if(id==='ingreso')return'terminos-actualizado';
- if(id==='ingreso2'||id==='ingreso3')return'paraque-ingreso';
- if(id==='cuidadorimporta')return'paraque-cuidador';
- if(id.startsWith('cuid'))return ({cuidador:'paraque-cuidador',cuidrespiro:'cuidador-respiro-60',cuidpausa:'cuidador-pausa-segura',cuidrelevo:'cuidador-pedir-relevo',cuidcolapsa:'cuidador-cuando-colapsa'})[id];
+ /* Un solo guion: el texto de Leer (textoLeer) es el guion exacto del
+    clip paraque-* de ESA pantalla. Nunca se sustituye por el clip de
+    otra función (antes Conecta sonaba «conecta», el perfil sonaba
+    «paraque-perfil» y Cuidador sonaba el clip de la herramienta): si
+    el clip específico aún no está grabado, sonarGuion deja silencio
+    amable, el texto queda en pantalla y el clip queda registrado en
+    faltantes para grabarlo con este guion en las 4 voces. */
+ if(id==='bibterapias')return'paraque-bibterapias';
+ if(window.OKEspecialistas){const x=OKEspecialistas.clipParaque(id);if(x)return x;}
  if(id.startsWith('sentido:'))return'paraque-sentido-'+id.slice(8);
  if(id.startsWith('receta:'))return'paraque-receta:'+id.slice(7);
- if(id==='recetas'||id==='comer'||id.startsWith('comer-'))return'paraque-recetas-elite';
  if(id.startsWith('pasos:'))return 'paraque-pasos:'+id.slice(6);
  if(id.startsWith('juego:'))return 'paraque-juego:'+id.slice(6);
  return 'paraque-'+id;
@@ -863,7 +952,7 @@ function pasosCuidador(clave,lista){
  <p class="sos-nota" role="status">${cuidHechos[clave].size>=3?T('Tres pasos hechos. Estás cansado, no eres mal padre ni mala madre.','Three steps done. You are tired; that does not make you a bad parent.'):T('Toca cada paso al hacerlo. Sin prisa, sin culpa.','Tap each step as you do it. No hurry, no guilt.')}</p>`;
 }
 function mensajeRelevo(){return localStorage.getItem('okapizo-relevo-mensaje')||T('Hola, necesito relevo ahora, por favor. Estoy muy cansado y necesito que alguien se quede un rato. ¿Puedes venir o llamarme? Gracias.','Hi, I need relief now, please. I am very tired and need someone to stay for a while. Can you come or call me? Thank you.');}
-function telLimpio(t){return String(t||'').replace(/[^+\d]/g,'');}
+function telLimpio(t){return normalizarTelefono(t);}
 
 /* ===== Avisos e instalacion (v17, Darwin 2027-01-02) =====
    Causa del «activar permiso no me permite»: si Chrome ya bloqueo los
@@ -881,7 +970,7 @@ function estadoAvisos(){
  return Notification.permission; /* granted | denied | default */
 }
 function mensajeAvisos(estado){
- if(estado==='granted')return T('✓ Avisos permitidos en este teléfono. El aviso de Conecta fuera de la app llegará con el loguito de OKAPIZO.','✓ Notifications allowed on this phone. The Conecta notification outside the app will arrive with the OKAPIZO logo.');
+ if(estado==='granted')return T('✓ Avisos permitidos en este teléfono. El aviso de Conecta fuera de la app se está comprobando entre dos móviles; aún no se da por seguro.','✓ Notifications allowed on this phone. The Conecta notification outside the app is being checked between two phones; it is not guaranteed yet.');
  if(estado==='denied')return T('Avisos bloqueados por Chrome: puedes entrar igual. Al abrir la app instalada, toca «Activar avisos» otra vez.','Notifications blocked by Chrome: you can still enter. In the installed app, tap “Allow notifications” again.');
  if(estado==='iframe')return T('Estás viendo OKAPIZO dentro de otra página, y ahí el teléfono no deja pedir el permiso. Ábrela directa en Chrome, o instálala como app, y toca «Activar avisos» otra vez. Puedes seguir igual sin avisos.','You are seeing OKAPIZO inside another page, where the phone does not allow asking for permission. Open it directly in Chrome, or install it as an app, and tap “Allow notifications” again. You can continue without notifications too.');
  if(estado==='inseguro')return T('Esta dirección no es segura (no es https) y el teléfono no permite avisos aquí. Entra por la dirección oficial de OKAPIZO. Puedes seguir igual sin avisos.','This address is not secure (not https) and the phone does not allow notifications here. Use the official OKAPIZO address. You can continue without notifications too.');
@@ -899,8 +988,8 @@ async function pedirAvisos(){
  return r;
 }
 function mensajeInstalar(estado){
- if(estado==='instalada')return T('✓ OKAPIZO ya está instalada en este teléfono: ábrela desde su loguito, como cualquier app.','✓ OKAPIZO is already installed on this phone: open it from its logo, like any app.');
- if(estado==='aceptada')return T('✓ Instalando OKAPIZO. En unos segundos verás su loguito en tu pantalla, como cualquier app.','✓ Installing OKAPIZO. In a few seconds you will see its logo on your screen, like any app.');
+ if(estado==='instalada')return T('✓ OKAPIZO ya está instalada en este teléfono: ábrela desde su insignia, como cualquier app.','✓ OKAPIZO is already installed on this phone: open it from its logo, like any app.');
+ if(estado==='aceptada')return T('✓ Instalando OKAPIZO. En unos segundos verás su insignia en tu pantalla, como cualquier app.','✓ Installing OKAPIZO. In a few seconds you will see its logo on your screen, like any app.');
  if(estado==='rechazada')return T('No se instaló esta vez, sin problema. Cuando quieras, toca «Instalar» otra vez.','Not installed this time, no problem. Tap “Install” again whenever you like.');
  if(estado==='lista')return T('Toca «Instalar» y confirma. Queda en tu pantalla con su insignia.','Tap “Install” and confirm. It stays on your screen with its badge.');
  return T('Si «Instalar» todavía no abre nada: toca los tres puntos ⋮ arriba en Chrome y luego «Instalar aplicación». Es un solo toque más y queda como app en tu pantalla.','If “Install” does not open anything yet: tap the three dots ⋮ at the top of Chrome, then “Install app”. One more tap and it stays as an app on your screen.');
@@ -952,10 +1041,12 @@ function render(id){
      <button class="acepto" data-acepto>${T('Acepto y continúo','I accept and continue')}</button>`
     +pie();
   }else if(id==='ingreso2'){
+   comprobarGoogle();
    const metodo=localStorage.getItem('okapizo-metodo')||'';
+   const metodos=[...(googleDisponible?[['google','Google','Google']]:[]),['pin','PIN','PIN'],['patron','Patrón','Pattern']];
    h=cabeceraIngreso(T('Ya casi. Esto es solo una vez.','Almost there. This is just once.'),true)+progreso
     +`<div class="ingreso2-scroll"><div class="tarjeta-ingreso"><h2><b>1</b> ${T('¿Cómo entrar?','How to enter?')}</h2>
-      <div class="metodos">${[['google','Google','Google'],['pin','PIN','PIN'],['patron','Patrón','Pattern']].map(m=>`<button class="metodo ${metodo===m[0]?'on':''}" data-metodo="${m[0]}">${T(m[1],m[2])}${localStorage.getItem('okapizo-acceso-ok')===m[0]?' ✓':''}</button>`).join('')}</div>
+      <div class="metodos">${metodos.map(m=>`<button class="metodo ${metodo===m[0]?'on':''}" data-metodo="${m[0]}">${T(m[1],m[2])}${localStorage.getItem('okapizo-acceso-ok')===m[0]?' ✓':''}</button>`).join('')}</div>
       ${panelAcceso()}
       <p class="sos-nota" id="acceso-msg" role="status">${accesoMsg}</p></div>`
     +`<div class="tarjeta-ingreso"><h2><b>2</b> ${T('Permitir avisos','Allow notifications')}</h2>
@@ -980,7 +1071,7 @@ function render(id){
   const e=EDADES[edad];
   h=cabecera(T(e.es,e.en),T(e.sub[0],e.sub[1]),true)+essHTML(false)
    +`<div class="doors">${e.puertas.map((p,i)=>tarjeta([p[0],p[1],p[2],p[3],p[4],p[0]],i)).join('')}</div>`
-   +`<button class="card-ancha" data-ir="biblioteca" data-clip="nav-biblioteca"><span>${T('Biblioteca','Library')}<small>${T('Lugares, terapias, animales y mi día','Places, therapies, animals and my day')}</small></span>${BOC}</button>`
+   +`<div class="fila-ancha"><button class="card-ancha" data-ir="biblioteca" data-clip="nav-biblioteca"><span>${T('Biblioteca','Library')}</span>${BOC}</button><button class="card-ancha hazla-tuya" data-hazla-tuya aria-label="${T('Hazla tuya: foto real, nombre y tu voz, solo en este teléfono','Make it yours: real photo, name and your voice, only on this phone')}"><span><b class="hazla-inf">∞</b> ${T('Hazla tuya','Make it yours')}<small>${T('Foto · nombre · tu voz','Photo · name · your voice')}</small></span></button></div>`
    +(edad==='ninos'?'':`<button class="card-ancha" data-ir="conecta" data-clip="conecta"><span>Conecta<small>${T('Mensajes con tu familia','Messages with your family')}</small></span>${BOC}</button>`)
    +pie();
  }else if(id.startsWith('conecta')&&window.OKConectaUI){
@@ -1050,7 +1141,7 @@ const PANTALLAS={
  cuidrelevo:{t:['Pedir relevo','Ask for relief'],sub:['Pedir relevo es cuidar','Asking for relief is caring'],cuerpo:()=>{
    const tel=telConfianza(),msg=mensajeRelevo();
    return `<div class="cuid-wrap">
-     ${tel?`<a class="sos-accion principal cuid-grande" href="tel:${telLimpio(tel)}">${T('Pedir relevo ahora','Ask for relief now')} · ${esc(tel)}</a>`
+     ${tel?`<a class="sos-accion principal cuid-grande" href="tel:${tel}">${T('Pedir relevo ahora','Ask for relief now')} · ${esc(tel)}</a>`
           :`<p class="sos-nota cuid-aviso">${T('Guarda aquí el teléfono de tu relevo. Solo el número, solo en este teléfono.','Save your relief phone number here. Just the number, just on this phone.')}</p>`}
      <label class="cuid-label" for="cuid-tel">${T('Teléfono de mi relevo','My relief phone number')}</label>
      <input class="cuid-input" id="cuid-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+34 600 000 000" value="${esc(tel)}">
@@ -1058,7 +1149,7 @@ const PANTALLAS={
      <textarea class="cuid-input cuid-texto" id="cuid-texto" rows="4">${esc(msg)}</textarea>
      <div class="sos-acciones cuid-acciones">
        <button class="sos-accion" data-cuid-guardar>${T('Guardar en este teléfono','Save on this phone')}</button>
-       ${tel?`<a class="sos-accion" href="sms:${telLimpio(tel)}?&body=${encodeURIComponent(msg)}">${T('Enviar SMS','Send SMS')}</a>`:''}
+       ${tel?`<a class="sos-accion" href="sms:${tel}?&body=${encodeURIComponent(msg)}">${T('Enviar SMS','Send SMS')}</a>`:''}
      </div>
      <div class="sos-acciones cuid-acciones">
        <button class="sos-accion" data-cuid-compartir>${T('Compartir mensaje','Share message')}</button>
@@ -1075,7 +1166,7 @@ const PANTALLAS={
        ['2 · Seguridad primero','2 · Safety first','Si hay riesgo de daño, no sujetes ni encierres a nadie. Aleja lo peligroso solo si puedes sin riesgo.','If there is a risk of harm, do not hold or lock anyone in. Move dangerous things only if you can do so safely.'],
        ['3 · Pide ayuda ya','3 · Ask for help now','Relevo o emergencias. Pedir ayuda es cuidar, también de ti.','Relief or emergencies. Asking for help is caring, for you too.']])}
      <div class="sos-acciones cuid-acciones">
-       ${tel?`<a class="sos-accion principal" href="tel:${telLimpio(tel)}">${T('Llamar a mi relevo','Call my relief')}</a>`
+       ${tel?`<a class="sos-accion principal" href="tel:${tel}">${T('Llamar a mi relevo','Call my relief')}</a>`
             :`<button class="sos-accion principal" data-ir="cuidrelevo" data-clip="cuidador-pedir-relevo" data-esencial="1">${T('Guardar mi relevo','Save my relief')}</button>`}
        <button class="sos-accion peligro" data-ir="sosemergencias" data-esencial="1">${T('Emergencias','Emergencies')} ${esc(em)}</button>
      </div>
@@ -1097,7 +1188,7 @@ const PANTALLAS={
    +`<div class="grid2">`+tarjeta(['t2','Necesito calma','I need calm','calmaEscena','tarjeta-calma'],1,true)
    +tarjeta(['t3','Háblame suave','Speak softly','suaveEscena','tarjeta-suave'],2,true)
    +tarjetaPersona('confianza',3,true)+tarjetaPersona('familia',0,true)+`</div>`
-   +(tel?`<a class="sos-accion principal sos-llamar-grande" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar>${T('Llamar a mi familia','Call my family')} · ${esc(tel)}</a>`
+   +(tel?`<a class="sos-accion principal sos-llamar-grande" href="tel:${tel}" data-sos-llamar>${T('Llamar a mi familia','Call my family')} · ${esc(tel)}</a>`
         :`<button class="sos-accion principal sos-llamar-grande" data-ir="sosguardar">${T('Guardar el número de mi familia para llamar desde aquí','Save my family number to call from here')}</button>`);}},
  pasaporte:{t:['Mi pasaporte','My passport'],sub:['Esto soy yo','This is me'],cuerpo:()=>rejilla([
    ['pp1','Lo que me gusta','What I like','gustaEscena','pasaporte-gusta','perfilsec:gusta'],['pp2','Lo que me calma','What calms me','calmaEscena','pasaporte-calma','perfilsec:calma'],
@@ -1133,8 +1224,8 @@ const PANTALLAS={
  sos:{t:['SOS','SOS'],sub:['Ayuda ahora','Help now'],cuerpo:()=>{
    const tel=telConfianza();
    const conf=persona('confianza');const llamar=tel
-     ?`<a class="card" style="background:${FONDOS[1]}" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar data-clip="sos-llamar" data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${imgLinea('llamarFamilia')}<p>${conf.nombre?T('Llamar a ','Call ')+esc(conf.nombre):T('Llamar a mi familia','Call my family')}</p>${BOC}</a>`
-     :`<button class="card" style="background:${FONDOS[1]}" data-ir="sosguardar" data-clip="sos-llamar" data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${imgLinea('llamarFamilia')}<p>${T('Llamar a mi familia','Call my family')}</p>${BOC}</button>`;
+     ?`<a class="card" style="background:${FONDOS[1]}" href="tel:${tel}" data-sos-llamar data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${imgLinea('llamarFamilia')}<p>${conf.nombre?T('Llamar a ','Call ')+esc(conf.nombre):T('Llamar a mi familia','Call my family')}</p>${BOC}</a>`
+     :`<button class="card" style="background:${FONDOS[1]}" data-ir="sosguardar" data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${imgLinea('llamarFamilia')}<p>${T('Llamar a mi familia','Call my family')}</p>${BOC}</button>`;
    return `<div class="grid2 densa sos">
     <button class="card" style="background:${FONDOS[0]}" data-ir="sosayuda" data-clip="sos-ayuda" data-esencial="1" aria-label="${T('Necesito ayuda ahora','I need help now')}">${imgLinea('sosAyudaEscena')}<p>${T('Necesito ayuda ahora','I need help now')}</p>${BOC}</button>
     ${llamar}
@@ -1144,7 +1235,7 @@ const PANTALLAS={
     ${tarjeta(['tarjeta','Mi tarjeta','My card','tarjetaEscena','nav-mi-tarjeta','tarjeta'],1,true)}
    </div>
    ${sosMensaje?`<p class="sos-nota" role="status">${sosMensaje}</p>`:''}
-   ${tel?`<a class="sos-accion principal sos-llamar-grande" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar>${T('Llamar ahora a mi familia','Call my family now')} · ${esc(tel)}</a>
+   ${tel?`<a class="sos-accion principal sos-llamar-grande" href="tel:${tel}" data-sos-llamar>${T('Llamar ahora a mi familia','Call my family now')} · ${esc(tel)}</a>
    <button class="sos-mini" data-ir="sosguardar">${T('Cambiar mi número de confianza','Change my trusted number')}</button>`:''}`;}},
  sosayuda:{t:['SOS','SOS'],sub:['Para enseñar ya','To show right away'],cuerpo:()=>{
    const tel=telConfianza();
@@ -1152,7 +1243,7 @@ const PANTALLAS={
      ${imgLinea('sosAyudaEscena')}
      <span>${T('Necesito ayuda ahora','I need help now')}</span>${BOC}</button>
    <div class="sos-acciones">
-     ${tel?`<a class="sos-accion principal" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar>${T('Llamar a mi familia','Call my family')} · ${esc(tel)}</a>`
+     ${tel?`<a class="sos-accion principal" href="tel:${tel}" data-sos-llamar>${T('Llamar a mi familia','Call my family')} · ${esc(tel)}</a>`
           :`<button class="sos-accion" data-ir="sosguardar">${T('Guardar mi número','Save my number')}</button>`}
      <button class="sos-accion" data-ir="sosemergencias">${T('Emergencias','Emergencies')} ${numeroEmergencias()}</button>
    </div>`;}},
@@ -1163,7 +1254,7 @@ const PANTALLAS={
      <input id="sos-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+34 600 000 000" value="${telConfianza().replace(/"/g,'')}">
      <button class="sos-accion principal" data-sos-guardar>${T('Guardar en este teléfono','Save on this phone')}</button>
      ${telConfianza()?`<button class="sos-mini" data-sos-borrar>${T('Borrar el número guardado','Delete the saved number')}</button>`:''}
-     <p class="sos-nota">${T('Se guarda solo en este teléfono. No se sube a ningún sitio.','Saved only on this phone. It is not uploaded anywhere.')}</p>
+     <p class="sos-nota">${T('Si tu familia está en otro país, escribe + y su código de país: por ejemplo +34 600 000 000. Se guarda solo en este teléfono. No se sube a ningún sitio.','If your family is in another country, write + and their country code: for example +34 600 000 000. Saved only on this phone. It is not uploaded anywhere.')}</p>
      <p class="sos-nota" id="sos-msg" role="status">${sosMensaje}</p>
    </div>`},
  sosestoy:{t:['Estoy aquí','I am here'],sub:['Solo con tu permiso','Only with your permission'],cuerpo:()=>{
@@ -1183,7 +1274,7 @@ const PANTALLAS={
      ${imgLinea('sosEscena')}
      <p class="sos-coords">${numeroEmergencias()}</p>
      <p class="sos-nota">${T('¿Estás seguro? Llama solo si es una emergencia de verdad. Revisa que sea el número de emergencias de tu país: 112 es un ejemplo, cámbialo por el tuyo. OKAPIZO no llama por ti: al confirmar, tu teléfono marca.','Are you sure? Call only if it is a real emergency. Check this is your country emergency number: 112 is an example, change it to yours. OKAPIZO does not call for you: when you confirm, your phone dials.')}</p>
-     <a class="sos-accion principal peligro" href="tel:${numeroEmergencias().replace(/[^+\d]/g,'')}" data-sos-emergencia>${T('Sí, es una emergencia, llamar','Yes, it is an emergency, call')} ${numeroEmergencias()}</a>
+     <a class="sos-accion principal peligro" href="tel:${numeroEmergencias()}" data-sos-emergencia>${T('Sí, es una emergencia, llamar','Yes, it is an emergency, call')} ${numeroEmergencias()}</a>
      <button class="sos-accion" data-ir="sos">${T('No, volver sin llamar','No, go back without calling')}</button>
      <label for="sos-em">${T('Cambiar el número de emergencias','Change the emergency number')}</label>
      <input id="sos-em" type="tel" inputmode="tel" value="${numeroEmergencias()}">
@@ -1417,8 +1508,11 @@ function enlazar(id){
       sosayuda ya suena sos-ayuda al pintar; no se duplica. */
    ir(d);
    if(clip&&!(d==='sosayuda'&&clip==='sos-ayuda'))sonar(clip,esencial);});
- const llamarSos=$('[data-sos-llamar]');
- if(llamarSos)llamarSos.onclick=()=>sonar('sos-llamar',true);
+ /* Llamar marca directo (tel:): ningún clip antes que retrase o tape
+    la llamada. Solo se para el audio que estuviera sonando. Vale para
+    todos los botones de llamada y para Emergencias ya confirmado. */
+ document.querySelectorAll('[data-sos-llamar],[data-sos-emergencia]').forEach(a=>{
+  a.onclick=()=>{parar();detenerRespira();};});
  document.querySelectorAll('[data-fija]').forEach(b=>b.onclick=()=>sonar(b.dataset.fija,b.dataset.esencial==='1'||esEsencial(id,b.dataset.fija,null)));
  document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{localStorage.setItem('okapizo-avatar-'+edad,b.dataset.avatar);render(pantallaActual);});
  document.querySelectorAll('[data-zona]').forEach(z=>z.onclick=()=>{
@@ -1427,6 +1521,7 @@ function enlazar(id){
  const at=$('[data-atras]');if(at)at.onclick=atras;
  document.querySelectorAll('[data-ht-cuidador]').forEach(b=>b.onclick=()=>{
   if(window.OKHazlaTuya)OKHazlaTuya.pedirPin(()=>render(pantallaActual));});
+ document.querySelectorAll('[data-hazla-tuya]').forEach(b=>b.onclick=()=>abrirHazlaTuya());
  const imp=$('[data-ht-imprimir]');
  if(imp)imp.onclick=()=>{if(window.OKEspecialistas)
   OKEspecialistas.imprimir(perfilGuardado(),{nombre:persona('yo').nombre,ctx:ESPCTX});
@@ -1461,24 +1556,93 @@ function enlazar(id){
    localStorage.setItem('okapizo-acceso-pin',hashAcceso(pin));}
   else if(hashAcceso(pin)!==guardado){accesoMsg=T('PIN incorrecto. Inténtalo otra vez con calma.','Wrong PIN. Try again calmly.');render(pantallaActual);return;}
   localStorage.setItem('okapizo-acceso-ok','pin');accesoPanel='';accesoMsg=T('✓ PIN listo. Ya puedes continuar.','✓ PIN ready. You can continue now.');render(pantallaActual);};
- document.querySelectorAll('[data-punto]').forEach(b=>b.onclick=()=>{
-  const i=+b.dataset.punto;if(!patronActual.includes(i))patronActual.push(i);render(pantallaActual);});
- const patBorrar=$('[data-patron-borrar]');
- if(patBorrar)patBorrar.onclick=()=>{patronActual=[];render(pantallaActual);};
- const patOk=$('[data-patron-ok]');
- if(patOk)patOk.onclick=()=>{
-  if(patronActual.length<4){accesoMsg=T('Toca 4 puntos o más.','Tap 4 or more dots.');render(pantallaActual);return;}
+ /* Patrón de verdad: deslizar con el dedo (pointer events) dibuja la
+    línea en vivo y al soltar entra/guarda sin botón confuso. Tocar los
+    puntos uno a uno sigue valiendo como alternativa: entonces aparece
+    «Entrar/Guardar este patrón» al llegar a 4. Saltar por encima de un
+    punto lo incluye, como en el patrón del teléfono. */
+ const confirmarPatron=()=>{
+  if(patronActual.length<4){accesoMsg=T('Une 4 puntos o más, deslizando sin levantar el dedo o tocándolos uno a uno.','Join 4 or more dots, sliding without lifting your finger or tapping them one by one.');render(pantallaActual);return;}
   const clave=patronActual.join('-');const guardado=localStorage.getItem('okapizo-acceso-patron')||'';
-  if(!guardado&&!patronPrimero){patronPrimero=clave;patronActual=[];accesoMsg='';render(pantallaActual);return;}
+  if(!guardado&&!patronPrimero){patronPrimero=clave;patronActual=[];accesoMsg=T('Bien. Ahora repítelo igual para guardarlo.','Good. Now repeat it the same way to save it.');render(pantallaActual);return;}
   if(!guardado&&clave!==patronPrimero){patronPrimero='';patronActual=[];accesoMsg=T('No coincidió. Crea tu patrón otra vez con calma.','It did not match. Create your pattern again calmly.');render(pantallaActual);return;}
   if(guardado&&hashAcceso(clave)!==guardado){patronActual=[];accesoMsg=T('Patrón incorrecto. Inténtalo otra vez con calma.','Wrong pattern. Try again calmly.');render(pantallaActual);return;}
   if(!guardado)localStorage.setItem('okapizo-acceso-patron',hashAcceso(clave));
   localStorage.setItem('okapizo-acceso-ok','patron');accesoPanel='';patronActual=[];patronPrimero='';
   accesoMsg=T('✓ Patrón listo. Ya puedes continuar.','✓ Pattern ready. You can continue now.');render(pantallaActual);};
+ const zonaPatron=$('[data-patron-zona]');
+ if(zonaPatron){
+  const centros=[16.7,50,83.3];
+  const pintarPatron=(dedo)=>{
+   zonaPatron.querySelectorAll('[data-punto]').forEach(b=>{
+    const k=+b.dataset.punto,orden=patronActual.indexOf(k);
+    b.classList.toggle('on',orden>=0);b.setAttribute('aria-pressed',orden>=0);
+    b.textContent=orden>=0?orden+1:'';});
+   const trazo=zonaPatron.querySelector('[data-patron-trazo]');
+   if(trazo){let pts=patronActual.map(k=>centros[k%3]+','+centros[Math.floor(k/3)]);
+    if(dedo&&patronActual.length)pts.push(dedo);
+    trazo.setAttribute('points',pts.join(' '));}
+   const ok=$('[data-patron-ok]');if(ok)ok.hidden=patronActual.length<4;};
+  const anadirPunto=(k)=>{
+   if(patronActual.includes(k))return false;
+   const ultimo=patronActual[patronActual.length-1];
+   if(ultimo!==undefined){
+    const x1=ultimo%3,y1=Math.floor(ultimo/3),x2=k%3,y2=Math.floor(k/3);
+    if((x1+x2)%2===0&&(y1+y2)%2===0){
+     const medio=((y1+y2)/2)*3+(x1+x2)/2;
+     if(medio!==ultimo&&medio!==k&&!patronActual.includes(medio))patronActual.push(medio);}}
+   patronActual.push(k);return true;};
+  const puntoEn=(e)=>{
+   let mejor=-1,distancia=1e9;
+   zonaPatron.querySelectorAll('[data-punto]').forEach(b=>{
+    const r=b.getBoundingClientRect();
+    const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    const d=Math.hypot(dx,dy);
+    if(d<distancia){distancia=d;mejor=+b.dataset.punto;}
+    b.dataset.radio=Math.max(30,r.width*0.8);});
+   const b=zonaPatron.querySelector('[data-punto="'+mejor+'"]');
+   return distancia<=+(b&&b.dataset.radio||34)?mejor:-1;};
+  const dedoEn=(e)=>{const r=zonaPatron.getBoundingClientRect();
+   return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)).toFixed(1)+','
+    +Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100)).toFixed(1);};
+  let deslizando=false,nuevosEnTrazo=0;
+  zonaPatron.addEventListener('pointerdown',e=>{
+   e.preventDefault();deslizando=true;nuevosEnTrazo=0;
+   try{zonaPatron.setPointerCapture(e.pointerId);}catch(_){}
+   const k=puntoEn(e);
+   if(k>=0&&anadirPunto(k))nuevosEnTrazo++;
+   pintarPatron(dedoEn(e));});
+  zonaPatron.addEventListener('pointermove',e=>{
+   if(!deslizando)return;
+   e.preventDefault();
+   const k=puntoEn(e);
+   if(k>=0&&anadirPunto(k))nuevosEnTrazo++;
+   pintarPatron(dedoEn(e));});
+  const soltarPatron=(e)=>{
+   if(!deslizando)return;
+   deslizando=false;pintarPatron(null);
+   /* Deslizar uniendo varios puntos: al soltar se confirma solo.
+      Un toque suelto no confirma: se sigue tocando o se usa el botón. */
+   if(nuevosEnTrazo>=2&&patronActual.length>=4)confirmarPatron();
+   else if(nuevosEnTrazo>=2&&patronActual.length>0&&patronActual.length<4){
+    accesoMsg=T('Faltan puntos: une 4 o más. Puedes seguir tocándolos uno a uno o borrar y deslizar otra vez.','More dots needed: join 4 or more. You can keep tapping them one by one or clear and slide again.');
+    const m=$('#acceso-msg');if(m)m.textContent=accesoMsg;}};
+  zonaPatron.addEventListener('pointerup',soltarPatron);
+  zonaPatron.addEventListener('pointercancel',soltarPatron);
+  zonaPatron.querySelectorAll('[data-punto]').forEach(b=>b.onclick=e=>{
+   /* El click tras deslizar ya añadió el punto por pointer events;
+      aquí solo cuenta el toque suelto como alternativa. */
+   if(e.detail===0){const k=+b.dataset.punto;if(anadirPunto(k))pintarPatron(null);}});}
+ const patBorrar=$('[data-patron-borrar]');
+ if(patBorrar)patBorrar.onclick=()=>{patronActual=[];accesoMsg='';render(pantallaActual);};
+ const patOk=$('[data-patron-ok]');
+ if(patOk)patOk.onclick=confirmarPatron;
  const continuar=$('[data-continuar]');
  if(continuar)continuar.onclick=()=>{
   if(accesoOk()){ir('ingreso3');return;}
-  accesoMsg=T('Primero elige Google, PIN o patrón y complétalo. Después podrás continuar.','First choose Google, PIN or pattern and complete it. Then you can continue.');
+  accesoMsg=googleDisponible
+   ?T('Primero elige Google, PIN o patrón y complétalo. Después podrás continuar.','First choose Google, PIN or pattern and complete it. Then you can continue.')
+   :T('Primero elige PIN o patrón y complétalo. Después podrás continuar.','First choose PIN or pattern and complete it. Then you can continue.');
   render(pantallaActual);};
  const avisos=$('[data-avisos]');
  if(avisos)avisos.onclick=async()=>{const m=$('#avisos-msg');
@@ -1497,7 +1661,7 @@ function enlazar(id){
  const esc=$('[data-escuchar]');
  if(esc)esc.onclick=()=>{panel.classList.remove('abierto');const p=id.startsWith('principal')?'principal':id;sonar(clipEscuchar(p),esEsencial(p,null,null));};
  const pq=$('[data-paraque]');
- if(pq)pq.onclick=()=>{const p=id.startsWith('principal')?'principal':id;panel.textContent=textoLeer(p);panel.classList.add('abierto');sonar(clipParaque(p),esEsencial(p,null,null));};
+ if(pq)pq.onclick=()=>{const p=id.startsWith('principal')?'principal':id;panel.textContent=textoLeer(p);panel.classList.add('abierto');sonarGuion(clipParaque(p),esEsencial(p,null,null));};
   const resp=$('[data-respira]');
  if(resp)resp.onclick=()=>{if(respira.activo)detenerRespira();else iniciarRespira(respira.min);};
  document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{
@@ -1509,8 +1673,8 @@ function enlazar(id){
    sonarEsencial('sos-ayuda','mivoz-ayuda');}
  const guardar=$('[data-sos-guardar]');
  if(guardar)guardar.onclick=()=>{
-   const v=($('#sos-tel').value||'').trim();
-   if(v.replace(/\D/g,'').length<6){sosMensaje=T('Escribe un número completo, por favor.','Please write a full number.');
+   const v=normalizarTelefono($('#sos-tel').value||'');
+   if(!v){sosMensaje=mensajeTelefonoInvalido(false);
      const m=$('#sos-msg');if(m)m.textContent=sosMensaje;return;}
    localStorage.setItem(SOS_TEL,v);sosMensaje=T('✓ Número guardado en este teléfono. Ya puedes llamar a tu familia desde aquí o desde Mi tarjeta.','✓ Number saved on this phone. You can now call your family from here or from My card.');ir('sos');};
  const borrar=$('[data-sos-borrar]');
@@ -1538,8 +1702,8 @@ function enlazar(id){
    }catch(e){/* compartir cancelado por la persona: nada se envía */}};
  const emGuardar=$('[data-sos-em-guardar]');
  if(emGuardar)emGuardar.onclick=()=>{
-   const v=($('#sos-em').value||'').trim();
-   if(v.replace(/\D/g,'').length<3){sosMensaje=T('Escribe el número de emergencias de tu país.','Write your country emergency number.');
+   const v=normalizarTelefono($('#sos-em').value||'',true);
+   if(!v){sosMensaje=mensajeTelefonoInvalido(true);
      const m=$('#sos-msg');if(m)m.textContent=sosMensaje;return;}
    localStorage.setItem(SOS_EM,v);sosMensaje=T('Número guardado en este teléfono.','Number saved on this phone.');
    render(pantallaActual);};
@@ -1551,8 +1715,8 @@ function enlazar(id){
    render(pantallaActual);});
  const cuidGuardar=$('[data-cuid-guardar]');
  if(cuidGuardar)cuidGuardar.onclick=()=>{
-   const v=($('#cuid-tel').value||'').trim();
-   if(v.replace(/\D/g,'').length<6){cuidMensaje=T('Escribe un número completo, por favor.','Please write a full number.');
+   const v=normalizarTelefono($('#cuid-tel').value||'');
+   if(!v){cuidMensaje=mensajeTelefonoInvalido(false);
      const m=$('#cuid-msg');if(m)m.textContent=cuidMensaje;return;}
    localStorage.setItem(SOS_TEL,v);
    localStorage.setItem('okapizo-relevo-mensaje',($('#cuid-texto').value||'').trim()||mensajeRelevo());
@@ -1571,8 +1735,8 @@ function enlazar(id){
    }catch(e){/* compartir cancelado: nada se envia */}};
  const cuidEm=$('[data-cuid-em-guardar]');
  if(cuidEm)cuidEm.onclick=()=>{
-   const v=($('#cuid-em').value||'').trim();
-   if(v.replace(/\D/g,'').length<3){cuidMensaje=T('Escribe el número de emergencias de tu país.','Write your country emergency number.');
+   const v=normalizarTelefono($('#cuid-em').value||'',true);
+   if(!v){cuidMensaje=mensajeTelefonoInvalido(true);
      const m=$('#cuid-msg');if(m)m.textContent=cuidMensaje;return;}
    localStorage.setItem(SOS_EM,v);
    cuidMensaje=T('Número guardado en este teléfono.','Number saved on this phone.');

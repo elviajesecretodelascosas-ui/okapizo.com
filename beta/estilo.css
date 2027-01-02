@@ -777,3 +777,17 @@ body{background:linear-gradient(180deg,#d6e9f4,#f2f8fb)}
 .ingreso2-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none}
 .ingreso2-scroll::-webkit-scrollbar{display:none}
 #app:has(.ingreso2-scroll)>[data-continuar]{flex:0 0 auto}
+
+/* v21 borrador: patron deslizable, Hazla tuya en principal.
+   Misma fachada Azul Amanecer, sin colores nuevos. */
+.patron{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.patron-linea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.patron-linea polyline{fill:none;stroke:#c9a44a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.patron button{position:relative;z-index:1}
+.patron button[hidden],.acceso-fila button[hidden]{display:none}
+.fila-ancha{display:flex;gap:10px;margin-top:10px;flex:0 0 auto}
+.fila-ancha .card-ancha{flex:1 1 0;min-width:0;width:auto;margin-top:0;padding:6px 34px 6px 10px}
+.fila-ancha .card-ancha.hazla-tuya{padding:6px 10px}
+.card-ancha.hazla-tuya small{display:block;font-size:11.5px;color:#4d7d84;font-weight:700}
+.card-ancha.hazla-tuya .hazla-inf{color:#c9a44a;font-weight:800}
+@media (max-height:700px){#app:has(.doors) .fila-ancha{margin-top:8px}#app:has(.doors) .fila-ancha .card-ancha{flex-basis:46px}}

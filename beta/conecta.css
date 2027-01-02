@@ -46,3 +46,26 @@
 @media (max-width:380px){.cn-burbuja{max-width:88%;font-size:15.5px}.cn-icono{flex-basis:38px;width:38px;height:38px;font-size:18px}.cn-enviar{flex-basis:42px;width:42px;height:42px}}
 
 .cn-avatar{object-fit:contain;background:#e8f3f9}
+
+/* Camino unico 1 nombre, 2 invitar, 3 hablar: guia corta y recogida. */
+.cn-pasos{flex:0 0 auto;display:flex;gap:6px;list-style:none;margin:10px 0 2px;padding:0}
+.cn-paso{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:2px solid #bcd6e8;border-radius:999px;padding:6px 4px;font-family:'Plus Jakarta Sans';font-size:13.5px;font-weight:800;color:#7d93a8}
+.cn-paso-num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#e8f3f9;color:#4d7d84;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cn-paso.actual{border-color:#cfa64e;color:#17365d}
+.cn-paso.actual .cn-paso-num{background:#17365d;color:#fff6df}
+.cn-paso.hecho{color:#2e7d86}
+.cn-paso.hecho .cn-paso-num{background:#2e7d86;color:#fff}
+.cn-invita-txt{font-size:16.5px;line-height:1.5;color:#3d5a7a;text-align:center;max-width:330px;margin:0}
+.cn-nota{flex:0 0 auto;margin-top:8px;text-align:center;font-size:14.5px;font-weight:700;color:#2e7d86}
+.cn-acciones{gap:8px}
+.cn-acciones .sos-accion{flex:1}
+.cn-enlace-caja{flex:0 0 auto;margin-top:8px}
+.cn-opciones{width:100%;max-width:320px;border-top:2px solid #e8f3f9;padding-top:8px}
+.cn-opciones>*{margin-top:10px}
+.cn-opciones>summary{margin-top:0}
+.cn-opciones summary{font-family:'Plus Jakarta Sans';font-size:15px;font-weight:800;color:#4d7d84;cursor:pointer;text-align:center;padding:6px}
+.cn-opciones .sos-accion{flex:0 0 auto;width:100%}
+.cn-config .sos-accion:disabled,.cn-acciones .sos-accion:disabled{opacity:.55;cursor:default}
+.cn-enviar:disabled{opacity:.55;cursor:default}
+.cn-paso:focus-visible,.cn-opciones summary:focus-visible{outline:3px solid #cfa64e;outline-offset:2px}
+@media (max-width:380px){.cn-paso{font-size:12.5px;gap:4px}.cn-paso-num{flex-basis:20px;width:20px;height:20px}}

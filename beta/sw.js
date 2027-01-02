@@ -1,64 +1,273 @@
-/* OKAPIZO sin conexion (paso 11) - raiz candidata, NO beta ni oficial.
-   Precarga solo el cascaron. Al elegir voz/idioma, la app pide guardar
-   lo esencial (SOS/Mi voz/Calma/Esencial/Me duele/Plan/Tarjeta) SOLO en
-   esa voz: unos pocos MB, no 157 MB ni las 4 voces en un movil modesto.
-   Cada audio escuchado queda guardado para la proxima vez sin conexion.
+/* OKAPIZO sin conexion - v21 ligera, borrador antes de beta. NO subir aun.
+   Precarga minima (<5 MB, bytes reales medidos en el informe v21):
+   cascaron + entrada por edades + fila esencial + Me duele + SOS.
+   Todo lo demas (audio, juegos, pictogramas, portadas, supabase.js)
+   baja bajo demanda y queda en cache runtime para la proxima vez.
+   Al elegir voz/idioma, la app pide guardar lo esencial SOLO en esa
+   voz; si ya esta guardado no se vuelve a descargar.
    SOS nunca depende de la red: tel: y la frase grande viven en el
    telefono; OKAPIZO no llama por ti ni promete rescate. */
-const CACHE='okapizo-borrador-2027-01-02-v20-inicio-escaparate';
-/* Linea v5: modulos especialistas/utilidad, escenas v5 bloque A (64), portadas de
-   juegos y emergencias-112 en precarga + pictogramas remarcados + arriba +
-   avatares Me duele en la precarga; offline esencial intacto.
-   supabase.js fuera de la precarga (estudio miles): solo baja al abrir
-   Conecta y entonces queda guardado por la regla de red de abajo. */
-const CASCARON=["./", "index.html", "estilo.css", "conecta.css", "app.js", "conecta-config.js", "conecta-client.js", "conecta-ui.js", "logo-okapi.jpg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "manifest.webmanifest", "fonts/inter-400.woff2", "fonts/inter-700.woff2", "fonts/plus-jakarta-700.ttf", "fonts/plus-jakarta-800.ttf", "hazla-tuya.js", "utilidad.js", "hazla-tuya.css", "especialistas.js", "especialistas.css", "assets/arriba-esencial.png", "assets/arriba-calma.png", "assets/arriba-cuidador.png", "assets/arriba-sos.png", "assets/pictogramas-okapizo/adultos/abrazo.svg", "assets/pictogramas-okapizo/adultos/agua.svg", "assets/pictogramas-okapizo/adultos/ahora-luego-despues.svg", "assets/pictogramas-okapizo/adultos/animales.svg", "assets/pictogramas-okapizo/adultos/auriculares.svg", "assets/pictogramas-okapizo/adultos/avisar.svg", "assets/pictogramas-okapizo/adultos/ayuda.png", "assets/pictogramas-okapizo/adultos/bano.png", "assets/pictogramas-okapizo/adultos/biblioteca.svg", "assets/pictogramas-okapizo/adultos/botella.svg", "assets/pictogramas-okapizo/adultos/botones.svg", "assets/pictogramas-okapizo/adultos/caballo.png", "assets/pictogramas-okapizo/adultos/calma-globo.svg", "assets/pictogramas-okapizo/adultos/calmado.png", "assets/pictogramas-okapizo/adultos/calor.svg", "assets/pictogramas-okapizo/adultos/cambios.svg", "assets/pictogramas-okapizo/adultos/candado.svg", "assets/pictogramas-okapizo/adultos/cansado.png", "assets/pictogramas-okapizo/adultos/casa.png", "assets/pictogramas-okapizo/adultos/cena.png", "assets/pictogramas-okapizo/adultos/cepillo.png", "assets/pictogramas-okapizo/adultos/cocina.svg", "assets/pictogramas-okapizo/adultos/cojin.svg", "assets/pictogramas-okapizo/adultos/colegio.png", "assets/pictogramas-okapizo/adultos/comer-con-calma.png", "assets/pictogramas-okapizo/adultos/comida.png", "assets/pictogramas-okapizo/adultos/como-estoy.png", "assets/pictogramas-okapizo/adultos/comunicarme.png", "assets/pictogramas-okapizo/adultos/cuento.svg", "assets/pictogramas-okapizo/adultos/cuerpo.png", "assets/pictogramas-okapizo/adultos/cuesta.svg", "assets/pictogramas-okapizo/adultos/dentista.png", "assets/pictogramas-okapizo/adultos/desayuno.png", "assets/pictogramas-okapizo/adultos/descanso.svg", "assets/pictogramas-okapizo/adultos/edad-adultos.png", "assets/pictogramas-okapizo/adultos/edad-familia.png", "assets/pictogramas-okapizo/adultos/edad-jovenes.png", "assets/pictogramas-okapizo/adultos/edad-ninos.png", "assets/pictogramas-okapizo/adultos/emociones.svg", "assets/pictogramas-okapizo/adultos/enfadado.png", "assets/pictogramas-okapizo/adultos/equinoterapia.png", "assets/pictogramas-okapizo/adultos/esencial.svg", "assets/pictogramas-okapizo/adultos/espacio.svg", "assets/pictogramas-okapizo/adultos/especialistas.svg", "assets/pictogramas-okapizo/adultos/espejo.svg", "assets/pictogramas-okapizo/adultos/esperar.png", "assets/pictogramas-okapizo/adultos/familia.svg", "assets/pictogramas-okapizo/adultos/farmacia.png", "assets/pictogramas-okapizo/adultos/feliz.png", "assets/pictogramas-okapizo/adultos/frases.svg", "assets/pictogramas-okapizo/adultos/frio.svg", "assets/pictogramas-okapizo/adultos/gato.png", "assets/pictogramas-okapizo/adultos/gente.svg", "assets/pictogramas-okapizo/adultos/gracias.png", "assets/pictogramas-okapizo/adultos/hablar-colegio.svg", "assets/pictogramas-okapizo/adultos/hablar-fiesta.svg", "assets/pictogramas-okapizo/adultos/hablar-hospital.svg", "assets/pictogramas-okapizo/adultos/hablar-restaurante.svg", "assets/pictogramas-okapizo/adultos/hospital.png", "assets/pictogramas-okapizo/adultos/jugar.svg", "assets/pictogramas-okapizo/adultos/logopedia.png", "assets/pictogramas-okapizo/adultos/logro.svg", "assets/pictogramas-okapizo/adultos/luces.svg", "assets/pictogramas-okapizo/adultos/lugares.svg", "assets/pictogramas-okapizo/adultos/mama.svg", "assets/pictogramas-okapizo/adultos/manana.svg", "assets/pictogramas-okapizo/adultos/manos.svg", "assets/pictogramas-okapizo/adultos/me-duele.svg", "assets/pictogramas-okapizo/adultos/medico.svg", "assets/pictogramas-okapizo/adultos/merienda.svg", "assets/pictogramas-okapizo/adultos/meta.svg", "assets/pictogramas-okapizo/adultos/mi-calma.png", "assets/pictogramas-okapizo/adultos/mi-dia.svg", "assets/pictogramas-okapizo/adultos/mi-pasaporte.svg", "assets/pictogramas-okapizo/adultos/mi-semana.svg", "assets/pictogramas-okapizo/adultos/mi-tarjeta.svg", "assets/pictogramas-okapizo/adultos/miedo.png", "assets/pictogramas-okapizo/adultos/mochila.svg", "assets/pictogramas-okapizo/adultos/musica.svg", "assets/pictogramas-okapizo/adultos/necesidades.svg", "assets/pictogramas-okapizo/adultos/nervioso.svg", "assets/pictogramas-okapizo/adultos/no-entiendo.png", "assets/pictogramas-okapizo/adultos/no-quiero.svg", "assets/pictogramas-okapizo/adultos/no-toques.svg", "assets/pictogramas-okapizo/adultos/no.png", "assets/pictogramas-okapizo/adultos/noche.svg", "assets/pictogramas-okapizo/adultos/papa.svg", "assets/pictogramas-okapizo/adultos/pared.svg", "assets/pictogramas-okapizo/adultos/parque.png", "assets/pictogramas-okapizo/adultos/pausa.png", "assets/pictogramas-okapizo/adultos/pedir.svg", "assets/pictogramas-okapizo/adultos/peluqueria.png", "assets/pictogramas-okapizo/adultos/perro.png", "assets/pictogramas-okapizo/adultos/persona-confianza.svg", "assets/pictogramas-okapizo/adultos/personas.svg", "assets/pictogramas-okapizo/adultos/piscina.png", "assets/pictogramas-okapizo/adultos/plan-crisis.svg", "assets/pictogramas-okapizo/adultos/psicologia.png", "assets/pictogramas-okapizo/adultos/quiero.svg", "assets/pictogramas-okapizo/adultos/repetir.svg", "assets/pictogramas-okapizo/adultos/rincon.svg", "assets/pictogramas-okapizo/adultos/rutinas.svg", "assets/pictogramas-okapizo/adultos/salir.svg", "assets/pictogramas-okapizo/adultos/sentido-gusto.png", "assets/pictogramas-okapizo/adultos/sentido-interocepcion.png", "assets/pictogramas-okapizo/adultos/sentido-movimiento.png", "assets/pictogramas-okapizo/adultos/sentido-oido.png", "assets/pictogramas-okapizo/adultos/sentido-olfato.png", "assets/pictogramas-okapizo/adultos/sentido-propiocepcion.png", "assets/pictogramas-okapizo/adultos/sentido-tacto.png", "assets/pictogramas-okapizo/adultos/sentido-vista.png", "assets/pictogramas-okapizo/adultos/servir.svg", "assets/pictogramas-okapizo/adultos/si.png", "assets/pictogramas-okapizo/adultos/solo.svg", "assets/pictogramas-okapizo/adultos/sonido.svg", "assets/pictogramas-okapizo/adultos/supermercado.png", "assets/pictogramas-okapizo/adultos/telefono.svg", "assets/pictogramas-okapizo/adultos/terapia-ocupacional.png", "assets/pictogramas-okapizo/adultos/terapias.svg", "assets/pictogramas-okapizo/adultos/transporte.png", "assets/pictogramas-okapizo/adultos/triste.png", "assets/pictogramas-okapizo/adultos/ubicacion.svg", "assets/pictogramas-okapizo/adultos/vestirse.png", "assets/pictogramas-okapizo/adultos/yo.svg", "assets/pictogramas-okapizo/familia/abrazo.svg", "assets/pictogramas-okapizo/familia/agua.svg", "assets/pictogramas-okapizo/familia/ahora-luego-despues.svg", "assets/pictogramas-okapizo/familia/animales.svg", "assets/pictogramas-okapizo/familia/auriculares.svg", "assets/pictogramas-okapizo/familia/avisar.svg", "assets/pictogramas-okapizo/familia/ayuda.png", "assets/pictogramas-okapizo/familia/bano.png", "assets/pictogramas-okapizo/familia/biblioteca.svg", "assets/pictogramas-okapizo/familia/botella.svg", "assets/pictogramas-okapizo/familia/botones.svg", "assets/pictogramas-okapizo/familia/caballo.png", "assets/pictogramas-okapizo/familia/calma-globo.svg", "assets/pictogramas-okapizo/familia/calmado.png", "assets/pictogramas-okapizo/familia/calor.svg", "assets/pictogramas-okapizo/familia/cambios.svg", "assets/pictogramas-okapizo/familia/candado.svg", "assets/pictogramas-okapizo/familia/cansado.png", "assets/pictogramas-okapizo/familia/casa.png", "assets/pictogramas-okapizo/familia/cena.png", "assets/pictogramas-okapizo/familia/cepillo.png", "assets/pictogramas-okapizo/familia/cocina.svg", "assets/pictogramas-okapizo/familia/cojin.svg", "assets/pictogramas-okapizo/familia/colegio.png", "assets/pictogramas-okapizo/familia/comer-con-calma.png", "assets/pictogramas-okapizo/familia/comida.png", "assets/pictogramas-okapizo/familia/como-estoy.png", "assets/pictogramas-okapizo/familia/comunicarme.png", "assets/pictogramas-okapizo/familia/cuento.svg", "assets/pictogramas-okapizo/familia/cuerpo.png", "assets/pictogramas-okapizo/familia/cuesta.svg", "assets/pictogramas-okapizo/familia/dentista.png", "assets/pictogramas-okapizo/familia/desayuno.png", "assets/pictogramas-okapizo/familia/descanso.svg", "assets/pictogramas-okapizo/familia/edad-adultos.png", "assets/pictogramas-okapizo/familia/edad-familia.png", "assets/pictogramas-okapizo/familia/edad-jovenes.png", "assets/pictogramas-okapizo/familia/edad-ninos.png", "assets/pictogramas-okapizo/familia/emociones.svg", "assets/pictogramas-okapizo/familia/enfadado.png", "assets/pictogramas-okapizo/familia/equinoterapia.png", "assets/pictogramas-okapizo/familia/esencial.svg", "assets/pictogramas-okapizo/familia/espacio.svg", "assets/pictogramas-okapizo/familia/especialistas.svg", "assets/pictogramas-okapizo/familia/espejo.svg", "assets/pictogramas-okapizo/familia/esperar.png", "assets/pictogramas-okapizo/familia/familia.svg", "assets/pictogramas-okapizo/familia/farmacia.png", "assets/pictogramas-okapizo/familia/feliz.png", "assets/pictogramas-okapizo/familia/frases.svg", "assets/pictogramas-okapizo/familia/frio.svg", "assets/pictogramas-okapizo/familia/gato.png", "assets/pictogramas-okapizo/familia/gente.svg", "assets/pictogramas-okapizo/familia/gracias.png", "assets/pictogramas-okapizo/familia/hablar-colegio.svg", "assets/pictogramas-okapizo/familia/hablar-fiesta.svg", "assets/pictogramas-okapizo/familia/hablar-hospital.svg", "assets/pictogramas-okapizo/familia/hablar-restaurante.svg", "assets/pictogramas-okapizo/familia/hospital.png", "assets/pictogramas-okapizo/familia/jugar.svg", "assets/pictogramas-okapizo/familia/logopedia.png", "assets/pictogramas-okapizo/familia/logro.svg", "assets/pictogramas-okapizo/familia/luces.svg", "assets/pictogramas-okapizo/familia/lugares.svg", "assets/pictogramas-okapizo/familia/mama.svg", "assets/pictogramas-okapizo/familia/manana.svg", "assets/pictogramas-okapizo/familia/manos.svg", "assets/pictogramas-okapizo/familia/me-duele.svg", "assets/pictogramas-okapizo/familia/medico.svg", "assets/pictogramas-okapizo/familia/merienda.svg", "assets/pictogramas-okapizo/familia/meta.svg", "assets/pictogramas-okapizo/familia/mi-calma.png", "assets/pictogramas-okapizo/familia/mi-dia.svg", "assets/pictogramas-okapizo/familia/mi-pasaporte.svg", "assets/pictogramas-okapizo/familia/mi-semana.svg", "assets/pictogramas-okapizo/familia/mi-tarjeta.svg", "assets/pictogramas-okapizo/familia/miedo.png", "assets/pictogramas-okapizo/familia/mochila.svg", "assets/pictogramas-okapizo/familia/musica.svg", "assets/pictogramas-okapizo/familia/necesidades.svg", "assets/pictogramas-okapizo/familia/nervioso.svg", "assets/pictogramas-okapizo/familia/no-entiendo.png", "assets/pictogramas-okapizo/familia/no-quiero.svg", "assets/pictogramas-okapizo/familia/no-toques.svg", "assets/pictogramas-okapizo/familia/no.png", "assets/pictogramas-okapizo/familia/noche.svg", "assets/pictogramas-okapizo/familia/papa.svg", "assets/pictogramas-okapizo/familia/pared.svg", "assets/pictogramas-okapizo/familia/parque.png", "assets/pictogramas-okapizo/familia/pausa.png", "assets/pictogramas-okapizo/familia/pedir.svg", "assets/pictogramas-okapizo/familia/peluqueria.png", "assets/pictogramas-okapizo/familia/perro.png", "assets/pictogramas-okapizo/familia/persona-confianza.svg", "assets/pictogramas-okapizo/familia/personas.svg", "assets/pictogramas-okapizo/familia/piscina.png", "assets/pictogramas-okapizo/familia/plan-crisis.svg", "assets/pictogramas-okapizo/familia/psicologia.png", "assets/pictogramas-okapizo/familia/quiero.svg", "assets/pictogramas-okapizo/familia/repetir.svg", "assets/pictogramas-okapizo/familia/rincon.svg", "assets/pictogramas-okapizo/familia/rutinas.svg", "assets/pictogramas-okapizo/familia/salir.svg", "assets/pictogramas-okapizo/familia/sentido-gusto.png", "assets/pictogramas-okapizo/familia/sentido-interocepcion.png", "assets/pictogramas-okapizo/familia/sentido-movimiento.png", "assets/pictogramas-okapizo/familia/sentido-oido.png", "assets/pictogramas-okapizo/familia/sentido-olfato.png", "assets/pictogramas-okapizo/familia/sentido-propiocepcion.png", "assets/pictogramas-okapizo/familia/sentido-tacto.png", "assets/pictogramas-okapizo/familia/sentido-vista.png", "assets/pictogramas-okapizo/familia/servir.svg", "assets/pictogramas-okapizo/familia/si.png", "assets/pictogramas-okapizo/familia/solo.svg", "assets/pictogramas-okapizo/familia/sonido.svg", "assets/pictogramas-okapizo/familia/supermercado.png", "assets/pictogramas-okapizo/familia/telefono.svg", "assets/pictogramas-okapizo/familia/terapia-ocupacional.png", "assets/pictogramas-okapizo/familia/terapias.svg", "assets/pictogramas-okapizo/familia/transporte.png", "assets/pictogramas-okapizo/familia/triste.png", "assets/pictogramas-okapizo/familia/ubicacion.svg", "assets/pictogramas-okapizo/familia/vestirse.png", "assets/pictogramas-okapizo/familia/yo.svg", "assets/pictogramas-okapizo/jovenes/abrazo.svg", "assets/pictogramas-okapizo/jovenes/agua.svg", "assets/pictogramas-okapizo/jovenes/ahora-luego-despues.svg", "assets/pictogramas-okapizo/jovenes/animales.svg", "assets/pictogramas-okapizo/jovenes/auriculares.svg", "assets/pictogramas-okapizo/jovenes/avisar.svg", "assets/pictogramas-okapizo/jovenes/ayuda.png", "assets/pictogramas-okapizo/jovenes/bano.png", "assets/pictogramas-okapizo/jovenes/biblioteca.svg", "assets/pictogramas-okapizo/jovenes/botella.svg", "assets/pictogramas-okapizo/jovenes/botones.svg", "assets/pictogramas-okapizo/jovenes/caballo.png", "assets/pictogramas-okapizo/jovenes/calma-globo.svg", "assets/pictogramas-okapizo/jovenes/calmado.png", "assets/pictogramas-okapizo/jovenes/calor.svg", "assets/pictogramas-okapizo/jovenes/cambios.svg", "assets/pictogramas-okapizo/jovenes/candado.svg", "assets/pictogramas-okapizo/jovenes/cansado.png", "assets/pictogramas-okapizo/jovenes/casa.png", "assets/pictogramas-okapizo/jovenes/cena.png", "assets/pictogramas-okapizo/jovenes/cepillo.png", "assets/pictogramas-okapizo/jovenes/cocina.svg", "assets/pictogramas-okapizo/jovenes/cojin.svg", "assets/pictogramas-okapizo/jovenes/colegio.png", "assets/pictogramas-okapizo/jovenes/comer-con-calma.png", "assets/pictogramas-okapizo/jovenes/comida.png", "assets/pictogramas-okapizo/jovenes/como-estoy.png", "assets/pictogramas-okapizo/jovenes/comunicarme.png", "assets/pictogramas-okapizo/jovenes/cuento.svg", "assets/pictogramas-okapizo/jovenes/cuerpo.png", "assets/pictogramas-okapizo/jovenes/cuesta.svg", "assets/pictogramas-okapizo/jovenes/dentista.png", "assets/pictogramas-okapizo/jovenes/desayuno.png", "assets/pictogramas-okapizo/jovenes/descanso.svg", "assets/pictogramas-okapizo/jovenes/edad-adultos.png", "assets/pictogramas-okapizo/jovenes/edad-familia.png", "assets/pictogramas-okapizo/jovenes/edad-jovenes.png", "assets/pictogramas-okapizo/jovenes/edad-ninos.png", "assets/pictogramas-okapizo/jovenes/emociones.svg", "assets/pictogramas-okapizo/jovenes/enfadado.png", "assets/pictogramas-okapizo/jovenes/equinoterapia.png", "assets/pictogramas-okapizo/jovenes/esencial.svg", "assets/pictogramas-okapizo/jovenes/espacio.svg", "assets/pictogramas-okapizo/jovenes/especialistas.svg", "assets/pictogramas-okapizo/jovenes/espejo.svg", "assets/pictogramas-okapizo/jovenes/esperar.png", "assets/pictogramas-okapizo/jovenes/familia.svg", "assets/pictogramas-okapizo/jovenes/farmacia.png", "assets/pictogramas-okapizo/jovenes/feliz.png", "assets/pictogramas-okapizo/jovenes/frases.svg", "assets/pictogramas-okapizo/jovenes/frio.svg", "assets/pictogramas-okapizo/jovenes/gato.png", "assets/pictogramas-okapizo/jovenes/gente.svg", "assets/pictogramas-okapizo/jovenes/gracias.png", "assets/pictogramas-okapizo/jovenes/hablar-colegio.svg", "assets/pictogramas-okapizo/jovenes/hablar-fiesta.svg", "assets/pictogramas-okapizo/jovenes/hablar-hospital.svg", "assets/pictogramas-okapizo/jovenes/hablar-restaurante.svg", "assets/pictogramas-okapizo/jovenes/hospital.png", "assets/pictogramas-okapizo/jovenes/jugar.svg", "assets/pictogramas-okapizo/jovenes/logopedia.png", "assets/pictogramas-okapizo/jovenes/logro.svg", "assets/pictogramas-okapizo/jovenes/luces.svg", "assets/pictogramas-okapizo/jovenes/lugares.svg", "assets/pictogramas-okapizo/jovenes/mama.svg", "assets/pictogramas-okapizo/jovenes/manana.svg", "assets/pictogramas-okapizo/jovenes/manos.svg", "assets/pictogramas-okapizo/jovenes/me-duele.svg", "assets/pictogramas-okapizo/jovenes/medico.svg", "assets/pictogramas-okapizo/jovenes/merienda.svg", "assets/pictogramas-okapizo/jovenes/meta.svg", "assets/pictogramas-okapizo/jovenes/mi-calma.png", "assets/pictogramas-okapizo/jovenes/mi-dia.svg", "assets/pictogramas-okapizo/jovenes/mi-pasaporte.svg", "assets/pictogramas-okapizo/jovenes/mi-semana.svg", "assets/pictogramas-okapizo/jovenes/mi-tarjeta.svg", "assets/pictogramas-okapizo/jovenes/miedo.png", "assets/pictogramas-okapizo/jovenes/mochila.svg", "assets/pictogramas-okapizo/jovenes/musica.svg", "assets/pictogramas-okapizo/jovenes/necesidades.svg", "assets/pictogramas-okapizo/jovenes/nervioso.svg", "assets/pictogramas-okapizo/jovenes/no-entiendo.png", "assets/pictogramas-okapizo/jovenes/no-quiero.svg", "assets/pictogramas-okapizo/jovenes/no-toques.svg", "assets/pictogramas-okapizo/jovenes/no.png", "assets/pictogramas-okapizo/jovenes/noche.svg", "assets/pictogramas-okapizo/jovenes/papa.svg", "assets/pictogramas-okapizo/jovenes/pared.svg", "assets/pictogramas-okapizo/jovenes/parque.png", "assets/pictogramas-okapizo/jovenes/pausa.png", "assets/pictogramas-okapizo/jovenes/pedir.svg", "assets/pictogramas-okapizo/jovenes/peluqueria.png", "assets/pictogramas-okapizo/jovenes/perro.png", "assets/pictogramas-okapizo/jovenes/persona-confianza.svg", "assets/pictogramas-okapizo/jovenes/personas.svg", "assets/pictogramas-okapizo/jovenes/piscina.png", "assets/pictogramas-okapizo/jovenes/plan-crisis.svg", "assets/pictogramas-okapizo/jovenes/psicologia.png", "assets/pictogramas-okapizo/jovenes/quiero.svg", "assets/pictogramas-okapizo/jovenes/repetir.svg", "assets/pictogramas-okapizo/jovenes/rincon.svg", "assets/pictogramas-okapizo/jovenes/rutinas.svg", "assets/pictogramas-okapizo/jovenes/salir.svg", "assets/pictogramas-okapizo/jovenes/sentido-gusto.png", "assets/pictogramas-okapizo/jovenes/sentido-interocepcion.png", "assets/pictogramas-okapizo/jovenes/sentido-movimiento.png", "assets/pictogramas-okapizo/jovenes/sentido-oido.png", "assets/pictogramas-okapizo/jovenes/sentido-olfato.png", "assets/pictogramas-okapizo/jovenes/sentido-propiocepcion.png", "assets/pictogramas-okapizo/jovenes/sentido-tacto.png", "assets/pictogramas-okapizo/jovenes/sentido-vista.png", "assets/pictogramas-okapizo/jovenes/servir.svg", "assets/pictogramas-okapizo/jovenes/si.png", "assets/pictogramas-okapizo/jovenes/solo.svg", "assets/pictogramas-okapizo/jovenes/sonido.svg", "assets/pictogramas-okapizo/jovenes/supermercado.png", "assets/pictogramas-okapizo/jovenes/telefono.svg", "assets/pictogramas-okapizo/jovenes/terapia-ocupacional.png", "assets/pictogramas-okapizo/jovenes/terapias.svg", "assets/pictogramas-okapizo/jovenes/transporte.png", "assets/pictogramas-okapizo/jovenes/triste.png", "assets/pictogramas-okapizo/jovenes/ubicacion.svg", "assets/pictogramas-okapizo/jovenes/vestirse.png", "assets/pictogramas-okapizo/jovenes/yo.svg", "assets/pictogramas-okapizo/manifest.json", "assets/pictogramas-okapizo/ninos/abrazo.png", "assets/pictogramas-okapizo/ninos/agua.png", "assets/pictogramas-okapizo/ninos/ahora-luego-despues.svg", "assets/pictogramas-okapizo/ninos/animales.svg", "assets/pictogramas-okapizo/ninos/auriculares.png", "assets/pictogramas-okapizo/ninos/avisar.svg", "assets/pictogramas-okapizo/ninos/ayuda.png", "assets/pictogramas-okapizo/ninos/bano.png", "assets/pictogramas-okapizo/ninos/biblioteca.svg", "assets/pictogramas-okapizo/ninos/botella.svg", "assets/pictogramas-okapizo/ninos/botones.svg", "assets/pictogramas-okapizo/ninos/caballo.png", "assets/pictogramas-okapizo/ninos/calma-globo.svg", "assets/pictogramas-okapizo/ninos/calmado.png", "assets/pictogramas-okapizo/ninos/calor.png", "assets/pictogramas-okapizo/ninos/cambios.svg", "assets/pictogramas-okapizo/ninos/candado.svg", "assets/pictogramas-okapizo/ninos/cansado.png", "assets/pictogramas-okapizo/ninos/casa.png", "assets/pictogramas-okapizo/ninos/cena.png", "assets/pictogramas-okapizo/ninos/cepillo.png", "assets/pictogramas-okapizo/ninos/cocina.svg", "assets/pictogramas-okapizo/ninos/cojin.svg", "assets/pictogramas-okapizo/ninos/colegio.png", "assets/pictogramas-okapizo/ninos/comer-con-calma.png", "assets/pictogramas-okapizo/ninos/comida.png", "assets/pictogramas-okapizo/ninos/como-estoy.png", "assets/pictogramas-okapizo/ninos/comunicarme.png", "assets/pictogramas-okapizo/ninos/cuento.svg", "assets/pictogramas-okapizo/ninos/cuerpo.png", "assets/pictogramas-okapizo/ninos/cuesta.svg", "assets/pictogramas-okapizo/ninos/dentista.png", "assets/pictogramas-okapizo/ninos/desayuno.png", "assets/pictogramas-okapizo/ninos/descanso.png", "assets/pictogramas-okapizo/ninos/edad-adultos.png", "assets/pictogramas-okapizo/ninos/edad-familia.png", "assets/pictogramas-okapizo/ninos/edad-jovenes.png", "assets/pictogramas-okapizo/ninos/edad-ninos.png", "assets/pictogramas-okapizo/ninos/emociones.svg", "assets/pictogramas-okapizo/ninos/enfadado.png", "assets/pictogramas-okapizo/ninos/equinoterapia.png", "assets/pictogramas-okapizo/ninos/esencial.svg", "assets/pictogramas-okapizo/ninos/espacio.svg", "assets/pictogramas-okapizo/ninos/especialistas.svg", "assets/pictogramas-okapizo/ninos/espejo.svg", "assets/pictogramas-okapizo/ninos/esperar.png", "assets/pictogramas-okapizo/ninos/familia.png", "assets/pictogramas-okapizo/ninos/farmacia.png", "assets/pictogramas-okapizo/ninos/feliz.png", "assets/pictogramas-okapizo/ninos/frases.svg", "assets/pictogramas-okapizo/ninos/frio.png", "assets/pictogramas-okapizo/ninos/gato.png", "assets/pictogramas-okapizo/ninos/gente.svg", "assets/pictogramas-okapizo/ninos/gracias.png", "assets/pictogramas-okapizo/ninos/hablar-colegio.svg", "assets/pictogramas-okapizo/ninos/hablar-fiesta.svg", "assets/pictogramas-okapizo/ninos/hablar-hospital.svg", "assets/pictogramas-okapizo/ninos/hablar-restaurante.svg", "assets/pictogramas-okapizo/ninos/hospital.png", "assets/pictogramas-okapizo/ninos/jugar.png", "assets/pictogramas-okapizo/ninos/logopedia.png", "assets/pictogramas-okapizo/ninos/logro.svg", "assets/pictogramas-okapizo/ninos/luces.svg", "assets/pictogramas-okapizo/ninos/lugares.svg", "assets/pictogramas-okapizo/ninos/mama.png", "assets/pictogramas-okapizo/ninos/manana.svg", "assets/pictogramas-okapizo/ninos/manos.svg", "assets/pictogramas-okapizo/ninos/me-duele.png", "assets/pictogramas-okapizo/ninos/medico.svg", "assets/pictogramas-okapizo/ninos/merienda.svg", "assets/pictogramas-okapizo/ninos/meta.svg", "assets/pictogramas-okapizo/ninos/mi-calma.png", "assets/pictogramas-okapizo/ninos/mi-dia.svg", "assets/pictogramas-okapizo/ninos/mi-pasaporte.svg", "assets/pictogramas-okapizo/ninos/mi-semana.svg", "assets/pictogramas-okapizo/ninos/mi-tarjeta.svg", "assets/pictogramas-okapizo/ninos/miedo.png", "assets/pictogramas-okapizo/ninos/mochila.svg", "assets/pictogramas-okapizo/ninos/musica.svg", "assets/pictogramas-okapizo/ninos/necesidades.svg", "assets/pictogramas-okapizo/ninos/nervioso.svg", "assets/pictogramas-okapizo/ninos/no-entiendo.png", "assets/pictogramas-okapizo/ninos/no-quiero.svg", "assets/pictogramas-okapizo/ninos/no-toques.svg", "assets/pictogramas-okapizo/ninos/no.png", "assets/pictogramas-okapizo/ninos/noche.svg", "assets/pictogramas-okapizo/ninos/papa.png", "assets/pictogramas-okapizo/ninos/pared.svg", "assets/pictogramas-okapizo/ninos/parque.png", "assets/pictogramas-okapizo/ninos/pausa.png", "assets/pictogramas-okapizo/ninos/pedir.svg", "assets/pictogramas-okapizo/ninos/peluqueria.png", "assets/pictogramas-okapizo/ninos/perro.png", "assets/pictogramas-okapizo/ninos/persona-confianza.svg", "assets/pictogramas-okapizo/ninos/personas.svg", "assets/pictogramas-okapizo/ninos/piscina.png", "assets/pictogramas-okapizo/ninos/plan-crisis.svg", "assets/pictogramas-okapizo/ninos/psicologia.png", "assets/pictogramas-okapizo/ninos/quiero.svg", "assets/pictogramas-okapizo/ninos/repetir.svg", "assets/pictogramas-okapizo/ninos/rincon.svg", "assets/pictogramas-okapizo/ninos/rutinas.svg", "assets/pictogramas-okapizo/ninos/salir.svg", "assets/pictogramas-okapizo/ninos/sentido-gusto.png", "assets/pictogramas-okapizo/ninos/sentido-interocepcion.png", "assets/pictogramas-okapizo/ninos/sentido-movimiento.png", "assets/pictogramas-okapizo/ninos/sentido-oido.png", "assets/pictogramas-okapizo/ninos/sentido-olfato.png", "assets/pictogramas-okapizo/ninos/sentido-propiocepcion.png", "assets/pictogramas-okapizo/ninos/sentido-tacto.png", "assets/pictogramas-okapizo/ninos/sentido-vista.png", "assets/pictogramas-okapizo/ninos/servir.svg", "assets/pictogramas-okapizo/ninos/si.png", "assets/pictogramas-okapizo/ninos/solo.svg", "assets/pictogramas-okapizo/ninos/sonido.png", "assets/pictogramas-okapizo/ninos/supermercado.png", "assets/pictogramas-okapizo/ninos/telefono.svg", "assets/pictogramas-okapizo/ninos/terapia-ocupacional.png", "assets/pictogramas-okapizo/ninos/terapias.svg", "assets/pictogramas-okapizo/ninos/transporte.png", "assets/pictogramas-okapizo/ninos/triste.png", "assets/pictogramas-okapizo/ninos/ubicacion.svg", "assets/pictogramas-okapizo/ninos/vestirse.png", "assets/pictogramas-okapizo/ninos/yo.svg", "assets/avatar-familia-cuerpo.webp", "assets/avatar-hombre-cuerpo.webp", "assets/avatar-joven-hombre-cuerpo.webp", "assets/avatar-joven-mujer-cuerpo.webp", "assets/avatar-mujer-cuerpo.webp", "assets/avatar-nina-cuerpo.webp", "assets/avatar-nino-cuerpo.webp", "juegos-portadas.css", "assets/portadas-juegos/bloques-de-colores.jpg", "assets/portadas-juegos/bloques-infinito.jpg", "assets/portadas-juegos/cartas.svg", "assets/portadas-juegos/culebrita.jpg", "assets/portadas-juegos/domino.jpg", "assets/portadas-juegos/hablar-y-socializar.jpg", "assets/portadas-juegos/huevos-sorpresa.jpg", "assets/portadas-juegos/jugar-adultos.svg", "assets/portadas-juegos/jugar-familia.svg", "assets/portadas-juegos/jugar-jovenes.svg", "assets/portadas-juegos/jugar-ninos.svg", "assets/portadas-juegos/papa-divertida.svg", "assets/pictogramas-linea-v5/adultos-ayuda.png", "assets/pictogramas-linea-v5/adultos-calmado.png", "assets/pictogramas-linea-v5/adultos-cansado.png", "assets/pictogramas-linea-v5/adultos-como-estoy.png", "assets/pictogramas-linea-v5/adultos-comunicarme.png", "assets/pictogramas-linea-v5/adultos-emociones.png", "assets/pictogramas-linea-v5/adultos-enfadado.png", "assets/pictogramas-linea-v5/adultos-esperar.png", "assets/pictogramas-linea-v5/adultos-feliz.png", "assets/pictogramas-linea-v5/adultos-hablar.png", "assets/pictogramas-linea-v5/adultos-mi-calma.png", "assets/pictogramas-linea-v5/adultos-miedo.png", "assets/pictogramas-linea-v5/adultos-nervioso.png", "assets/pictogramas-linea-v5/adultos-no-entiendo.png", "assets/pictogramas-linea-v5/adultos-pausa.png", "assets/pictogramas-linea-v5/adultos-triste.png", "assets/pictogramas-linea-v5/familia-ayuda.png", "assets/pictogramas-linea-v5/familia-calmado.png", "assets/pictogramas-linea-v5/familia-cansado.png", "assets/pictogramas-linea-v5/familia-como-estoy.png", "assets/pictogramas-linea-v5/familia-comunicarme.png", "assets/pictogramas-linea-v5/familia-emociones.png", "assets/pictogramas-linea-v5/familia-enfadado.png", "assets/pictogramas-linea-v5/familia-esperar.png", "assets/pictogramas-linea-v5/familia-feliz.png", "assets/pictogramas-linea-v5/familia-hablar.png", "assets/pictogramas-linea-v5/familia-mi-calma.png", "assets/pictogramas-linea-v5/familia-miedo.png", "assets/pictogramas-linea-v5/familia-nervioso.png", "assets/pictogramas-linea-v5/familia-no-entiendo.png", "assets/pictogramas-linea-v5/familia-pausa.png", "assets/pictogramas-linea-v5/familia-triste.png", "assets/pictogramas-linea-v5/jovenes-ayuda.png", "assets/pictogramas-linea-v5/jovenes-calmado.png", "assets/pictogramas-linea-v5/jovenes-cansado.png", "assets/pictogramas-linea-v5/jovenes-como-estoy.png", "assets/pictogramas-linea-v5/jovenes-comunicarme.png", "assets/pictogramas-linea-v5/jovenes-emociones.png", "assets/pictogramas-linea-v5/jovenes-enfadado.png", "assets/pictogramas-linea-v5/jovenes-esperar.png", "assets/pictogramas-linea-v5/jovenes-feliz.png", "assets/pictogramas-linea-v5/jovenes-hablar.png", "assets/pictogramas-linea-v5/jovenes-mi-calma.png", "assets/pictogramas-linea-v5/jovenes-miedo.png", "assets/pictogramas-linea-v5/jovenes-nervioso.png", "assets/pictogramas-linea-v5/jovenes-no-entiendo.png", "assets/pictogramas-linea-v5/jovenes-pausa.png", "assets/pictogramas-linea-v5/jovenes-triste.png", "assets/pictogramas-linea-v5/ninos-ayuda.png", "assets/pictogramas-linea-v5/ninos-calmado.png", "assets/pictogramas-linea-v5/ninos-cansado.png", "assets/pictogramas-linea-v5/ninos-como-estoy.png", "assets/pictogramas-linea-v5/ninos-comunicarme.png", "assets/pictogramas-linea-v5/ninos-emociones.png", "assets/pictogramas-linea-v5/ninos-enfadado.png", "assets/pictogramas-linea-v5/ninos-esperar.png", "assets/pictogramas-linea-v5/ninos-feliz.png", "assets/pictogramas-linea-v5/ninos-hablar.png", "assets/pictogramas-linea-v5/ninos-mi-calma.png", "assets/pictogramas-linea-v5/ninos-miedo.png", "assets/pictogramas-linea-v5/ninos-nervioso.png", "assets/pictogramas-linea-v5/ninos-no-entiendo.png", "assets/pictogramas-linea-v5/ninos-pausa.png", "assets/pictogramas-linea-v5/ninos-triste.png", "assets/pictogramas-linea-v5/jovenes-compania.png", "assets/pictogramas-linea-v5/adultos-compania.png", "assets/pictogramas-linea-v5/familia-compania.png", "assets/pictogramas-linea-v5/ninos-me-duele.png", "assets/pictogramas-linea-v5/ninos-nina-me-duele.png", "assets/pictogramas-linea-v5/jovenes-me-duele.png", "assets/pictogramas-linea-v5/jovenes-mujer-me-duele.png", "assets/pictogramas-linea-v5/adultos-me-duele.png", "assets/pictogramas-linea-v5/adultos-mujer-me-duele.png", "assets/pictogramas-linea-v5/familia-me-duele.png", "assets/pictogramas-okapizo/ninos/emergencias-112.svg", "assets/pictogramas-okapizo/jovenes/emergencias-112.svg", "assets/pictogramas-okapizo/adultos/emergencias-112.svg", "assets/pictogramas-okapizo/familia/emergencias-112.svg", "assets/pictogramas-linea-v6/adultos-calmado.png", "assets/pictogramas-linea-v6/adultos-cansado.png", "assets/pictogramas-linea-v6/adultos-como-estoy.png", "assets/pictogramas-linea-v6/adultos-emociones.png", "assets/pictogramas-linea-v6/adultos-enfadado.png", "assets/pictogramas-linea-v6/adultos-feliz.png", "assets/pictogramas-linea-v6/adultos-miedo.png", "assets/pictogramas-linea-v6/adultos-nervioso.png", "assets/pictogramas-linea-v6/adultos-triste.png", "assets/pictogramas-linea-v6/familia-calmado.png", "assets/pictogramas-linea-v6/familia-cansado.png", "assets/pictogramas-linea-v6/familia-como-estoy.png", "assets/pictogramas-linea-v6/familia-emociones.png", "assets/pictogramas-linea-v6/familia-enfadado.png", "assets/pictogramas-linea-v6/familia-feliz.png", "assets/pictogramas-linea-v6/familia-miedo.png", "assets/pictogramas-linea-v6/familia-nervioso.png", "assets/pictogramas-linea-v6/familia-triste.png", "assets/pictogramas-linea-v6/jovenes-calmado.png", "assets/pictogramas-linea-v6/jovenes-cansado.png", "assets/pictogramas-linea-v6/jovenes-como-estoy.png", "assets/pictogramas-linea-v6/jovenes-emociones.png", "assets/pictogramas-linea-v6/jovenes-enfadado.png", "assets/pictogramas-linea-v6/jovenes-feliz.png", "assets/pictogramas-linea-v6/jovenes-miedo.png", "assets/pictogramas-linea-v6/jovenes-nervioso.png", "assets/pictogramas-linea-v6/jovenes-triste.png", "assets/pictogramas-linea-v6/ninos-calmado.png", "assets/pictogramas-linea-v6/ninos-cansado.png", "assets/pictogramas-linea-v6/ninos-como-estoy.png", "assets/pictogramas-linea-v6/ninos-emociones.png", "assets/pictogramas-linea-v6/ninos-enfadado.png", "assets/pictogramas-linea-v6/ninos-feliz.png", "assets/pictogramas-linea-v6/ninos-miedo.png", "assets/pictogramas-linea-v6/ninos-nervioso.png", "assets/pictogramas-linea-v6/ninos-triste.png","assets/pictogramas-linea-v7/feliz.svg","assets/pictogramas-linea-v7/triste.svg","assets/pictogramas-linea-v7/enfadado.svg","assets/pictogramas-linea-v7/calmado.svg","assets/pictogramas-linea-v7/nervioso.svg","assets/pictogramas-linea-v7/cansado.svg","assets/pictogramas-linea-v7/miedo.svg","assets/pictogramas-linea-v7/como-estoy.svg","assets/pictogramas-linea-v7/emociones.svg","assets/pictogramas-linea-v7/ayuda.svg","assets/pictogramas-linea-v7/jugar-ninos.svg","assets/pictogramas-linea-v8/feliz.svg","assets/pictogramas-linea-v8/triste.svg","assets/pictogramas-linea-v8/enfadado.svg","assets/pictogramas-linea-v8/calmado.svg","assets/pictogramas-linea-v8/nervioso.svg","assets/pictogramas-linea-v8/cansado.svg","assets/pictogramas-linea-v8/miedo.svg","assets/pictogramas-linea-v8/como-estoy.svg","assets/pictogramas-linea-v8/emociones.svg","assets/pictogramas-linea-v8/manos.svg","assets/pictogramas-linea-v8/pedir.svg","assets/pictogramas-linea-v8/cuento.svg","assets/pictogramas-linea-v9/agua.svg","assets/pictogramas-linea-v10/ruido-blanco.svg","assets/pictogramas-linea-v10/ruido-rosa.svg","assets/pictogramas-linea-v10/ruido-marron.svg","assets/pictogramas-linea-v10/juego-bloques.svg","assets/pictogramas-linea-v10/juego-culebrita.svg","assets/pictogramas-linea-v10/juego-domino.svg","assets/pictogramas-linea-v10/juego-hablar.svg","assets/pictogramas-linea-v10/juego-cartas.svg","assets/pictogramas-linea-v10/animales.svg","assets/pictogramas-linea-v10/ayuda.svg","assets/pictogramas-linea-v10/comer-con-calma.svg","assets/pictogramas-linea-v10/compania.svg","assets/pictogramas-linea-v10/comunicarme.svg","assets/pictogramas-linea-v10/cuento.svg","assets/pictogramas-linea-v10/familia.svg","assets/pictogramas-linea-v10/gato.svg","assets/pictogramas-linea-v10/gracias.svg","assets/pictogramas-linea-v10/manos.svg","assets/pictogramas-linea-v10/no-quiero.svg","assets/pictogramas-linea-v10/no.svg","assets/pictogramas-linea-v10/pedir.svg","assets/pictogramas-linea-v10/perro.svg","assets/pictogramas-linea-v10/personas.svg","assets/pictogramas-linea-v10/quiero.svg","assets/pictogramas-linea-v10/si.svg","assets/pictogramas-linea-v10/terapias.svg","assets/pictogramas-linea-v9/animales.svg","assets/pictogramas-linea-v9/ayuda.svg","assets/pictogramas-linea-v9/bano.svg","assets/pictogramas-linea-v9/biblioteca.svg","assets/pictogramas-linea-v9/casa.svg","assets/pictogramas-linea-v9/colegio.svg","assets/pictogramas-linea-v9/comida.svg","assets/pictogramas-linea-v9/comunicarme.svg","assets/pictogramas-linea-v9/dormir.svg","assets/pictogramas-linea-v9/familia.svg","assets/pictogramas-linea-v9/gato.svg","assets/pictogramas-linea-v9/globo.svg","assets/pictogramas-linea-v9/hospital.svg","assets/pictogramas-linea-v9/huevos.svg","assets/pictogramas-linea-v9/jugar-ninos.svg","assets/pictogramas-linea-v9/lugares.svg","assets/pictogramas-linea-v9/manos.svg","assets/pictogramas-linea-v9/mi-dia.svg","assets/pictogramas-linea-v9/mi-semana.svg","assets/pictogramas-linea-v9/mi-voz-propia.svg","assets/pictogramas-linea-v9/necesidades.svg","assets/pictogramas-linea-v9/no-quiero.svg","assets/pictogramas-linea-v9/no.svg","assets/pictogramas-linea-v9/parque.svg","assets/pictogramas-linea-v9/pedir.svg","assets/pictogramas-linea-v9/perro.svg","assets/pictogramas-linea-v9/personas.svg","assets/pictogramas-linea-v9/piscina.svg","assets/pictogramas-linea-v9/rutinas.svg","assets/pictogramas-linea-v9/si.svg","assets/pictogramas-linea-v9/terapias.svg","assets/pictogramas-linea-v11/ahora-luego-despues.svg","assets/pictogramas-linea-v11/avisar.svg","assets/pictogramas-linea-v11/botones.svg","assets/pictogramas-linea-v11/cambios.svg","assets/pictogramas-linea-v11/cocina.svg","assets/pictogramas-linea-v11/cojin.svg","assets/pictogramas-linea-v11/cuesta.svg","assets/pictogramas-linea-v11/espacio.svg","assets/pictogramas-linea-v11/especialistas.svg","assets/pictogramas-linea-v11/espejo.svg","assets/pictogramas-linea-v11/esperar.svg","assets/pictogramas-linea-v11/frases.svg","assets/pictogramas-linea-v11/hablar.svg","assets/pictogramas-linea-v11/hablar-colegio.svg","assets/pictogramas-linea-v11/hablar-fiesta.svg","assets/pictogramas-linea-v11/hablar-hospital.svg","assets/pictogramas-linea-v11/hablar-restaurante.svg","assets/pictogramas-linea-v11/hospital.svg","assets/pictogramas-linea-v11/logro.svg","assets/pictogramas-linea-v11/luces.svg","assets/pictogramas-linea-v11/manana.svg","assets/pictogramas-linea-v11/medico.svg","assets/pictogramas-linea-v11/merienda.svg","assets/pictogramas-linea-v11/meta.svg","assets/pictogramas-linea-v11/no.svg","assets/pictogramas-linea-v11/no-entiendo.svg","assets/pictogramas-linea-v11/no-toques.svg","assets/pictogramas-linea-v11/pared.svg","assets/pictogramas-linea-v11/parque.svg","assets/pictogramas-linea-v11/pausa.svg","assets/pictogramas-linea-v11/piscina.svg","assets/pictogramas-linea-v11/repetir.svg","assets/pictogramas-linea-v11/rincon.svg","assets/pictogramas-linea-v11/salir.svg","assets/pictogramas-linea-v11/servir.svg","assets/pictogramas-linea-v11/si.svg","assets/pictogramas-linea-v11/solo.svg","assets/pictogramas-linea-v11/sonido.svg","assets/pictogramas-linea-v11/telefono.svg","assets/pictogramas-linea-v11/ubicacion.svg","assets/pictogramas-linea-v14/abrazo.jpg","assets/pictogramas-linea-v14/adultos-me-duele.jpg","assets/pictogramas-linea-v14/adultos-mujer-me-duele.jpg","assets/pictogramas-linea-v14/arriba-calma.jpg","assets/pictogramas-linea-v14/auriculares.jpg","assets/pictogramas-linea-v14/avisar.jpg","assets/pictogramas-linea-v14/ayuda.jpg","assets/pictogramas-linea-v14/calor.jpg","assets/pictogramas-linea-v14/cambios.jpg","assets/pictogramas-linea-v14/cena.jpg","assets/pictogramas-linea-v14/cojin.jpg","assets/pictogramas-linea-v14/comer-con-calma.jpg","assets/pictogramas-linea-v14/comida.jpg","assets/pictogramas-linea-v14/como-estoy.jpg","assets/pictogramas-linea-v14/compania-abrazo.jpg","assets/pictogramas-linea-v14/compania-quedate.jpg","assets/pictogramas-linea-v14/cuerpo.jpg","assets/pictogramas-linea-v14/cuesta.jpg","assets/pictogramas-linea-v14/dentista.jpg","assets/pictogramas-linea-v14/desayuno.jpg","assets/pictogramas-linea-v14/descanso.jpg","assets/pictogramas-linea-v14/edad-adultos.jpg","assets/pictogramas-linea-v14/edad-familia.jpg","assets/pictogramas-linea-v14/edad-jovenes.jpg","assets/pictogramas-linea-v14/edad-ninos.jpg","assets/pictogramas-linea-v14/equinoterapia.jpg","assets/pictogramas-linea-v14/espacio.jpg","assets/pictogramas-linea-v14/especialistas.jpg","assets/pictogramas-linea-v14/espejo.jpg","assets/pictogramas-linea-v14/esperar.jpg","assets/pictogramas-linea-v14/familia-me-duele.jpg","assets/pictogramas-linea-v14/familia.jpg","assets/pictogramas-linea-v14/farmacia.jpg","assets/pictogramas-linea-v14/frases.jpg","assets/pictogramas-linea-v14/frio.jpg","assets/pictogramas-linea-v14/gente.jpg","assets/pictogramas-linea-v14/gracias.jpg","assets/pictogramas-linea-v14/hablar-hospital.jpg","assets/pictogramas-linea-v14/hablar-restaurante.jpg","assets/pictogramas-linea-v14/hablar.jpg","assets/pictogramas-linea-v14/jovenes-me-duele.jpg","assets/pictogramas-linea-v14/jovenes-mujer-me-duele.jpg","assets/pictogramas-linea-v14/juego-cartas.jpg","assets/pictogramas-linea-v14/jugar.jpg","assets/pictogramas-linea-v14/logopedia.jpg","assets/pictogramas-linea-v14/logro.jpg","assets/pictogramas-linea-v14/luces.jpg","assets/pictogramas-linea-v14/lugares.jpg","assets/pictogramas-linea-v14/mama.jpg","assets/pictogramas-linea-v14/manos.jpg","assets/pictogramas-linea-v14/medico.jpg","assets/pictogramas-linea-v14/merienda.jpg","assets/pictogramas-linea-v14/meta.jpg","assets/pictogramas-linea-v14/mi-calma.jpg","assets/pictogramas-linea-v14/mi-dia.jpg","assets/pictogramas-linea-v14/mi-pasaporte.jpg","assets/pictogramas-linea-v14/mi-semana.jpg","assets/pictogramas-linea-v14/mi-tarjeta.jpg","assets/pictogramas-linea-v14/mochila.jpg","assets/pictogramas-linea-v14/ninos-me-duele.jpg","assets/pictogramas-linea-v14/ninos-nina-me-duele.jpg","assets/pictogramas-linea-v14/no-entiendo.jpg","assets/pictogramas-linea-v14/no-quiero.jpg","assets/pictogramas-linea-v14/no-toques.jpg","assets/pictogramas-linea-v14/papa.jpg","assets/pictogramas-linea-v14/pedir.jpg","assets/pictogramas-linea-v14/peluqueria.jpg","assets/pictogramas-linea-v14/persona-confianza.jpg","assets/pictogramas-linea-v14/personas.jpg","assets/pictogramas-linea-v14/piscina.jpg","assets/pictogramas-linea-v14/psicologia.jpg","assets/pictogramas-linea-v14/quiero.jpg","assets/pictogramas-linea-v14/rincon.jpg","assets/pictogramas-linea-v14/sentido-gusto.jpg","assets/pictogramas-linea-v14/sentido-interocepcion.jpg","assets/pictogramas-linea-v14/sentido-movimiento.jpg","assets/pictogramas-linea-v14/sentido-oido.jpg","assets/pictogramas-linea-v14/sentido-olfato.jpg","assets/pictogramas-linea-v14/sentido-propiocepcion.jpg","assets/pictogramas-linea-v14/sentido-tacto.jpg","assets/pictogramas-linea-v14/sentido-vista.jpg","assets/pictogramas-linea-v14/solo.jpg","assets/pictogramas-linea-v14/sonido.jpg","assets/pictogramas-linea-v14/supermercado.jpg","assets/pictogramas-linea-v14/terapia-ocupacional.jpg","assets/pictogramas-linea-v14/terapias.jpg","assets/pictogramas-linea-v14/transporte.jpg","assets/pictogramas-linea-v14/yo.jpg","assets/pictogramas-linea-v15/peluqueria.jpg","assets/pictogramas-linea-v15/transporte.jpg","assets/pictogramas-linea-v15/supermercado.jpg","assets/pictogramas-linea-v15/farmacia.jpg","assets/pictogramas-linea-v15/dentista.jpg","assets/pictogramas-linea-v15/salir.jpg","assets/pictogramas-linea-v15/cocina.jpg","assets/pictogramas-linea-v15/servir.jpg","assets/pictogramas-linea-v15/plan-crisis.jpg","assets/pictogramas-linea-v15/gracias.jpg","assets/pictogramas-linea-v15/arriba-cuidador.jpg","assets/pictogramas-linea-v15/cuidador-importa.jpg","assets/pictogramas-linea-v15/arriba-esencial.jpg","assets/pictogramas-linea-v15/bano.jpg","assets/pictogramas-linea-v15/agua.jpg","assets/pictogramas-linea-v16/piscina.jpg"];
-const ESENCIAL=["nav-esencial", "nav-mi-voz", "nav-me-duele", "nav-sos", "sos-ayuda", "sos-llamar", "escuchar-sos", "paraque-sos", "paraque-sosayuda", "paraque-sosemergencias", "paraque-sosestoy", "paraque-sosguardar", "nav-estoy-aqui", "nav-emergencias", "mivoz-si", "mivoz-no", "mivoz-ayuda", "mivoz-escuchar", "escuchar-mivoz", "paraque-mivoz", "escuchar-esencial", "paraque-esencial", "escuchar-calma", "paraque-calma", "calma-respira", "plan-crisis", "plan-suave", "plan-espacio", "plan-calma", "plan-llama", "tarjeta-soy", "tarjeta-suave", "tarjeta-calma", "tarjeta-familia", "escuchar-tarjeta", "paraque-tarjeta", "escuchar-plan", "paraque-plan", "escuchar-meduele", "paraque-meduele", "jovenes-esencial", "jovenes-mivoz", "jovenes-meduele", "jovenes-sos", "jovenes-calma", "propia-no-quiero", "propia-para", "propia-ruido", "propia-quiero-salir", "propia-quiero-solo", "propia-espacio", "propia-no-me-toques", "propia-ayuda-con-esto", "meduele-cabeza", "meduele-barriga", "meduele-pecho", "meduele-brazo", "meduele-brazo2", "meduele-pierna", "meduele-pierna2"];
-/* Precarga tolerante (v17): addAll es todo-o-nada; un solo archivo ausente
-   en el servidor mataba el service worker entero y con el la instalacion
-   como app y los avisos push, en silencio. Ahora se guarda todo lo que
-   exista y el SW vive igual; el codigo siempre va de red primero. */
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CASCARON.map(u=>c.add(u)))).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener('message',e=>{
- const d=e.data||{};
- if(d.type!=='okapizo-esencial'||!/^-(es|en)-(mujer|hombre|woman|man)$/.test(d.sufijo||''))return;
- e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(ESENCIAL.map(k=>c.add('audio/'+k+d.sufijo+'.mp3')))));
-});
-self.addEventListener('fetch',e=>{
- const url=new URL(e.request.url);
- if(e.request.method!=='GET'||url.origin!==location.origin)return;
- /* Garantia beta identica: codigo y pantallas SIEMPRE de red primero
-    (nunca una version vieja de cache si hay conexion); audio e imagenes
-    de cache primero (pesan, no cambian sin cambiar el nombre de cache).
-    Sin conexion, todo cae a la cache de esta misma version. */
- const esCodigo=e.request.mode==='navigate'||/\.(html|js|css|webmanifest)$/.test(url.pathname);
- e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>{
-  const red=fetch(e.request).then(res=>{
-   if(res.ok){const copia=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copia));}
-   return res;
-  }).catch(()=>hit);
-  return esCodigo?red:(hit||red);
- }));
+const CACHE_PRECARGA = 'okapizo-precarga-v21-2027-01-02';
+const CACHE_RUNTIME = 'okapizo-runtime-v21-2027-01-02';
+/* El audio aprobado no cambia de nombre: su cache sobrevive a las
+   actualizaciones para no re-descargar lo esencial (unos 5 MB por voz)
+   en cada version. Si un mp3 cambia con el MISMO nombre, hay que
+   subir esta version (v2) o el telefono seguira oyendo el viejo. */
+const CACHE_AUDIO = 'okapizo-audio-v1';
+const CACHES_VIGENTES = [CACHE_PRECARGA, CACHE_RUNTIME, CACHE_AUDIO];
+const LIMITE_RUNTIME = 400; /* entradas: imagenes/codigo bajo demanda */
+const LIMITE_AUDIO = 320;   /* entradas: lo esencial nunca se recorta */
+
+const PRECARGA = [
+  './', 'index.html',
+  'estilo.css', 'conecta.css', 'hazla-tuya.css', 'especialistas.css',
+  'juegos-portadas.css',
+  'conecta-config.js', 'conecta-client.js', 'conecta-ui.js',
+  'hazla-tuya.js', 'especialistas.js', 'utilidad.js', 'app.js',
+  'manifest.webmanifest', 'logo-okapi.jpg', 'icon-192.png',
+  'fonts/inter-400.woff2', 'fonts/inter-700.woff2',
+  'fonts/plus-jakarta-700.ttf', 'fonts/plus-jakarta-800.ttf',
+  /* Entrada por edades y fila esencial (lo que se ve al abrir). */
+  'assets/pictogramas-linea-v18/edad-ninos.png',
+  'assets/pictogramas-linea-v18/edad-jovenes.png',
+  'assets/pictogramas-linea-v18/edad-adultos.png',
+  'assets/pictogramas-linea-v18/edad-familia.png',
+  'assets/pictogramas-linea-v18/arriba-esencial.png',
+  'assets/pictogramas-linea-v18/arriba-mivoz.png',
+  'assets/pictogramas-linea-v18/arriba-calma.png',
+  'assets/pictogramas-linea-v18/arriba-cuidador.png',
+  'assets/pictogramas-linea-v18/arriba-sos.png',
+  'assets/pictogramas-linea-v13/emergencias-112.jpg',
+  'assets/pictogramas-linea-v15/cuidador-importa.jpg',
+  'assets/pictogramas-linea-v9/mi-voz-propia.svg',
+  'assets/pictogramas-linea-v9/globo.svg',
+  /* Me duele: avatares de cuerpo, esenciales sin conexion. */
+  'assets/avatar-nino-cuerpo.webp', 'assets/avatar-nina-cuerpo.webp',
+  'assets/avatar-joven-hombre-cuerpo.webp',
+  'assets/avatar-joven-mujer-cuerpo.webp',
+  'assets/avatar-hombre-cuerpo.webp', 'assets/avatar-mujer-cuerpo.webp',
+  'assets/avatar-familia-cuerpo.webp'
+];
+
+/* Audio esencial por voz (SOS/Mi voz/Calma/Esencial/Me duele/Plan/
+   Tarjeta). No va en la precarga: la app lo pide al elegir voz. */
+const ESENCIAL = ["nav-esencial", "nav-mi-voz", "nav-me-duele", "nav-sos", "sos-ayuda", "sos-llamar", "escuchar-sos", "paraque-sos", "paraque-sosayuda", "paraque-sosemergencias", "paraque-sosestoy", "paraque-sosguardar", "nav-estoy-aqui", "nav-emergencias", "mivoz-si", "mivoz-no", "mivoz-ayuda", "mivoz-escuchar", "escuchar-mivoz", "paraque-mivoz", "escuchar-esencial", "paraque-esencial", "escuchar-calma", "paraque-calma", "calma-respira", "plan-crisis", "plan-suave", "plan-espacio", "plan-calma", "plan-llama", "tarjeta-soy", "tarjeta-suave", "tarjeta-calma", "tarjeta-familia", "escuchar-tarjeta", "paraque-tarjeta", "escuchar-plan", "paraque-plan", "escuchar-meduele", "paraque-meduele", "jovenes-esencial", "jovenes-mivoz", "jovenes-meduele", "jovenes-sos", "jovenes-calma", "propia-no-quiero", "propia-para", "propia-ruido", "propia-quiero-salir", "propia-quiero-solo", "propia-espacio", "propia-no-me-toques", "propia-ayuda-con-esto", "meduele-cabeza", "meduele-barriga", "meduele-pecho", "meduele-brazo", "meduele-brazo2", "meduele-pierna", "meduele-pierna2"];
+const ESENCIAL_SET = new Set(ESENCIAL);
+
+function esAudioEsencial(url) {
+  const base = url.pathname.split('/').pop()
+    .replace(/-(es|en)-(mujer|hombre|woman|man)\.mp3$/, '');
+  return ESENCIAL_SET.has(base);
+}
+
+/* Recorta lo mas viejo hasta el limite; nunca lo esencial. */
+async function recortar(nombre, limite) {
+  const cache = await caches.open(nombre);
+  const claves = await cache.keys();
+  let sobran = claves.length - limite;
+  for (const clave of claves) {
+    if (sobran <= 0) break;
+    if (nombre === CACHE_AUDIO && esAudioEsencial(new URL(clave.url))) continue;
+    if (await cache.delete(clave)) sobran--;
+  }
+}
+
+async function guardar(nombre, peticion, respuesta, limite) {
+  if (!respuesta || respuesta.status !== 200) return;
+  const cache = await caches.open(nombre);
+  await cache.put(peticion, respuesta);
+  await recortar(nombre, limite);
+}
+
+/* Busca solo en las caches vigentes, en orden: una cache vieja a
+   punto de borrarse nunca sirve una version anterior. */
+async function buscar(peticion, nombres) {
+  for (const nombre of nombres) {
+    const cache = await caches.open(nombre);
+    const hit = await cache.match(peticion, { ignoreSearch: true });
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+/* Precarga tolerante: un archivo ausente no mata el service worker
+   entero (instalacion y avisos push viven igual). cache:'reload'
+   evita que la precarga nueva se llene con copias viejas del
+   navegador. skipWaiting: la version nueva manda enseguida y la
+   pagina recarga una sola vez (guardia en index.html). */
+self.addEventListener('install', (e) => {
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE_PRECARGA);
+    await Promise.allSettled(PRECARGA.map(async (u) =>
+      cache.add(new Request(u, { cache: 'reload' }))));
+    await self.skipWaiting();
+  })());
 });
 
-/* Conecta (parte 3): aviso fuera de la app con el loguito de OKAPIZO.
-   El envio lo hace la Edge Function send-push (webhook messages INSERT);
-   aqui solo se muestra y al tocar se abre la app. Sin loguito no hay aviso:
-   icon y badge son logo-okapi.jpg, el mismo del manifest. */
-self.addEventListener('push',e=>{
- let d={};try{d=e.data?e.data.json():{};}catch(_){d={body:e.data?e.data.text():''};}
- const titulo=d.title||'OKAPIZO';
- e.waitUntil(self.registration.showNotification(titulo,{
-  body:d.body||'Mensaje nuevo en Conecta',
-  icon:'icon-192.png',badge:'icon-192.png',
-  tag:d.tag||'conecta',data:{url:d.url||'./'}
- }));
+/* Borra las caches viejas de OKAPIZO (incluida la gigante de v20);
+   conserva precarga/runtime de esta version y el audio ya guardado.
+   No toca caches de otras apps del mismo dominio. */
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const claves = await caches.keys();
+    await Promise.all(claves
+      .filter((k) => k.startsWith('okapizo-') && !CACHES_VIGENTES.includes(k))
+      .map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener('notificationclick',e=>{
- e.notification.close();
- const destino=(e.notification.data&&e.notification.data.url)||'./';
- e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
-  for(const c of cs){if('focus' in c)return c.focus();}
-  return clients.openWindow(destino);
- }));
+
+/* Lo esencial de la voz elegida: solo baja lo que falta. Antes se
+   re-descargaban los 60 audios en cada apertura; ahora, si ya estan,
+   no baja ni un byte. Mensajes repetidos comparten el mismo trabajo. */
+const esencialEnCurso = {};
+async function guardarEsencial(sufijo) {
+  const cache = await caches.open(CACHE_AUDIO);
+  await Promise.allSettled(ESENCIAL.map(async (k) => {
+    const u = 'audio/' + k + sufijo + '.mp3';
+    if (await cache.match(u)) return;
+    await cache.add(u);
+  }));
+  await recortar(CACHE_AUDIO, LIMITE_AUDIO);
+}
+self.addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.type !== 'okapizo-esencial' ||
+      !/^-(es|en)-(mujer|hombre|woman|man)$/.test(d.sufijo || '')) return;
+  if (!esencialEnCurso[d.sufijo]) {
+    esencialEnCurso[d.sufijo] = guardarEsencial(d.sufijo)
+      .finally(() => { delete esencialEnCurso[d.sufijo]; });
+  }
+  e.waitUntil(esencialEnCurso[d.sufijo]);
+});
+
+/* Codigo y pantallas: red primero (nunca una version vieja si hay
+   conexion; la beta se ve identica a lo subido), cache si no hay red.
+   Lo del cascaron actualiza la precarga; lo demas (juegos,
+   supabase.js al abrir Conecta) queda en runtime bajo demanda. */
+async function redPrimero(e, url) {
+  try {
+    const res = await fetch(e.request);
+    if (res.status === 200) {
+      const alcance = new URL(self.registration.scope).pathname;
+      let rel = url.pathname.startsWith(alcance)
+        ? url.pathname.slice(alcance.length) : url.pathname;
+      if (rel === '') rel = './';
+      const destino = PRECARGA.includes(rel) ? CACHE_PRECARGA : CACHE_RUNTIME;
+      e.waitUntil(guardar(destino, e.request, res.clone(), LIMITE_RUNTIME));
+    }
+    return res;
+  } catch (_) {
+    const hit = await buscar(e.request, [CACHE_PRECARGA, CACHE_RUNTIME]);
+    if (hit) return hit;
+    if (e.request.mode === 'navigate') {
+      const inicio = await buscar('index.html', [CACHE_PRECARGA]);
+      if (inicio) return inicio;
+    }
+    return new Response('', { status: 504, statusText: 'Sin conexion' });
+  }
+}
+
+/* Audio guardado con peticion por trozos (Range, lo que pide el
+   reproductor): se sirve el trozo exacto desde la copia completa,
+   tambien en navegadores estrictos con el audio sin conexion. */
+async function respuestaAudio(hit, peticion) {
+  const rango = peticion.headers.get('range');
+  const m = rango && /^bytes=(\d*)-(\d*)$/.exec(rango.trim());
+  if (!m || (m[1] === '' && m[2] === '')) return hit;
+  const blob = await hit.clone().blob();
+  const total = blob.size;
+  let inicio, fin;
+  if (m[1] === '') { /* ultimos N bytes */
+    inicio = Math.max(total - parseInt(m[2], 10), 0);
+    fin = total - 1;
+  } else {
+    inicio = parseInt(m[1], 10);
+    fin = m[2] === '' ? total - 1
+      : Math.min(parseInt(m[2], 10), total - 1);
+  }
+  if (inicio > fin || inicio >= total) {
+    return new Response('', {
+      status: 416,
+      headers: { 'Content-Range': 'bytes */' + total }
+    });
+  }
+  const tipo = hit.headers.get('Content-Type') || 'audio/mpeg';
+  return new Response(blob.slice(inicio, fin + 1, tipo), {
+    status: 206,
+    headers: {
+      'Content-Type': tipo,
+      'Content-Range': 'bytes ' + inicio + '-' + fin + '/' + total,
+      'Content-Length': String(fin - inicio + 1),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
+/* Audio, imagenes, fuentes y juegos: cache primero (pesan y no
+   cambian sin cambiar de version de cache); lo que falta baja una
+   vez y queda guardado. Un audio pedido por trozos y no guardado se
+   baja entero para poder guardarlo: un 206 parcial no se cachea. */
+async function cachePrimero(e, esAudio) {
+  const nombres = esAudio ? [CACHE_AUDIO] : [CACHE_RUNTIME, CACHE_PRECARGA];
+  const hit = await buscar(e.request, nombres);
+  if (hit) return esAudio ? respuestaAudio(hit, e.request) : hit;
+  try {
+    const peticion = (esAudio && e.request.headers.get('range'))
+      ? new Request(e.request.url) : e.request;
+    const res = await fetch(peticion);
+    if (res.status === 200) {
+      e.waitUntil(guardar(
+        esAudio ? CACHE_AUDIO : CACHE_RUNTIME,
+        peticion, res.clone(),
+        esAudio ? LIMITE_AUDIO : LIMITE_RUNTIME));
+    }
+    return res;
+  } catch (_) {
+    return new Response('', { status: 504, statusText: 'Sin conexion' });
+  }
+}
+
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  const esAudio = /\.(mp3|m4a|ogg|oga|wav)$/i.test(url.pathname);
+  const esCodigo = e.request.mode === 'navigate' ||
+    /\.(html|js|css|webmanifest|json)$/i.test(url.pathname);
+  e.respondWith(esAudio ? cachePrimero(e, true)
+    : esCodigo ? redPrimero(e, url)
+    : cachePrimero(e, false));
+});
+
+/* Conecta: aviso fuera de la app con el loguito de OKAPIZO.
+   El envio lo hace la Edge Function send-push (webhook messages
+   INSERT); aqui solo se muestra y al tocar se abre la app. */
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; }
+  catch (_) { d = { body: e.data ? e.data.text() : '' }; }
+  const titulo = d.title || 'OKAPIZO';
+  e.waitUntil(self.registration.showNotification(titulo, {
+    body: d.body || 'Mensaje nuevo en Conecta',
+    icon: 'icon-192.png', badge: 'icon-192.png',
+    tag: d.tag || 'conecta', data: { url: d.url || './' }
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const destino = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil((async () => {
+    const cs = await self.clients.matchAll({
+      type: 'window', includeUncontrolled: true
+    });
+    for (const c of cs) {
+      if ('focus' in c) {
+        if (destino !== './' && 'navigate' in c) {
+          try { await c.navigate(destino); } catch (_) { /* se enfoca igual */ }
+        }
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow(destino);
+  })());
 });

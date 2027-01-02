@@ -6,7 +6,20 @@
    Se guarda aqui, antes de app.js, y el boton lo usa con un toque. */
 window.__okInstalar=null;
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__okInstalar=e;dispatchEvent(new Event('okapizo-instalable'));});
-addEventListener('appinstalled',function(){window.__okInstalar=null;try{localStorage.setItem('okapizo-instalada','1');}catch(_){}dispatchEvent(new Event('okapizo-instalada'));});</script><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="conecta.css"><link rel="stylesheet" href="hazla-tuya.css"><link rel="stylesheet" href="especialistas.css"><link rel="stylesheet" href="juegos-portadas.css"></head>
+addEventListener('appinstalled',function(){window.__okInstalar=null;try{localStorage.setItem('okapizo-instalada','1');}catch(_){}dispatchEvent(new Event('okapizo-instalada'));});</script><script>/* Actualizacion (v21): cuando una version nueva toma el control,
+   recargar UNA sola vez para verla entera. Sin guardia: la primera
+   instalacion tambien dispara controllerchange y recargaria de balde;
+   y un servidor que alternara versiones podria entrar en bucle.
+   Solo recarga si ya habia controlador, una vez por carga, y nunca
+   dos veces en 15 segundos. */
+(function(){if(!('serviceWorker'in navigator))return;
+var habiaControlador=!!navigator.serviceWorker.controller,recargando=false;
+navigator.serviceWorker.addEventListener('controllerchange',function(){
+if(!habiaControlador||recargando)return;
+try{var ultimo=+sessionStorage.getItem('okapizo-sw-recarga')||0;
+if(Date.now()-ultimo<15000)return;
+sessionStorage.setItem('okapizo-sw-recarga',String(Date.now()));}catch(_){}
+recargando=true;location.reload();});})();</script><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="conecta.css"><link rel="stylesheet" href="hazla-tuya.css"><link rel="stylesheet" href="especialistas.css"><link rel="stylesheet" href="juegos-portadas.css"></head>
 <body><main id="app" aria-live="polite"></main>
 <div id="nota" role="status" aria-hidden="true">♪</div>
 <script src="conecta-config.js"></script><script src="conecta-client.js"></script><script src="conecta-ui.js"></script><script src="hazla-tuya.js"></script><script src="especialistas.js"></script><script src="utilidad.js"></script><script src="app.js"></script></body></html>
