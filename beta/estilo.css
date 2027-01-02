@@ -338,7 +338,7 @@ h1.okapizo{font-size:clamp(38px,11vw,48px);letter-spacing:-.02em}
 
 /* Calma globo protagonista: se infla y desinfla respirando. */
 .globo-wrap{flex:1;min-height:0;width:100%;margin-top:8px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Plus Jakarta Sans'}
-.globo{width:min(230px,62vw);aspect-ratio:.88;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;background:radial-gradient(circle at 35% 30%,#eaf6fc,#bfe0f2 55%,#8fc3e2);border:3px solid #37807A;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(55,128,122,.25);transform:scale(.82);transition:transform 4s ease-in-out}
+.globo{width:min(260px,72vw);aspect-ratio:1.25;object-fit:contain;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;background:radial-gradient(circle at 35% 30%,#eaf6fc,#bfe0f2 55%,#8fc3e2);border:3px solid #37807A;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(55,128,122,.25);transform:scale(.82);transition:transform 4s ease-in-out}
 .globo-inf{font-size:64px;color:#c9a44a;font-weight:800}
 .globo-wrap.respirando .globo{animation:globo-respira 8s ease-in-out infinite}
 @keyframes globo-respira{0%,100%{transform:scale(.82)}45%,55%{transform:scale(1.08)}}
@@ -354,3 +354,420 @@ h1.okapizo{font-size:clamp(38px,11vw,48px);letter-spacing:-.02em}
 .midia-campos{flex:1;display:flex;flex-direction:column;gap:7px}.midia-campos label{font-weight:800;color:#17365d}
 .midia-campos input[type=text],.midia-campos input:not([type=file]){font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #b9d2e4;border-radius:12px;background:#fff}
 .midia-subir{text-align:center;cursor:pointer}
+
+/* Bloque A funcional 2027-01-01: ingreso 2 con panel PIN/patron abierto
+   en movil real (412x915 y 360x640). #app es 100dvh con overflow hidden:
+   sin compactar, el patron quedaba cortado abajo entre bordes. Al abrir
+   el panel se encoge la marca y los metodos, NUNCA se mueve ni se quita
+   la barra Leer/Escuchar/Silenciar, y todo cabe sin scroll oculto. */
+#app:has(.acceso-panel) .logo-grande{width:64px;border-radius:16px}
+#app:has(.acceso-panel) h1.okapizo{font-size:30px}
+#app:has(.acceso-panel) .marca-ingreso .sub{margin:2px 0 4px;font-size:14px}
+#app:has(.acceso-panel) .progreso{margin:2px 0 0}
+#app:has(.acceso-panel) .tarjeta-ingreso{padding:9px 12px;margin-top:7px}
+#app:has(.acceso-panel) .tarjeta-ingreso .metodos{flex-direction:row;gap:8px;margin-top:8px}
+#app:has(.acceso-panel) .tarjeta-ingreso .metodo{padding:9px 4px;font-size:16px}
+#app:has(.acceso-panel) .acceso-panel{margin-top:8px;gap:8px}
+#app:has(.acceso-panel) .acceso-panel p{font-size:14px;line-height:1.3}
+#app:has(.acceso-panel) .patron{grid-template-columns:repeat(3,56px);gap:10px}
+#app:has(.acceso-panel) .patron button{width:56px;height:56px}
+#app:has(.acceso-panel) .avisos-fila{margin-top:7px}
+#app:has(.acceso-panel) .avisos-fila img{width:40px;height:40px;border-radius:11px}
+#app:has(.acceso-panel) .avisos-fila p{font-size:13.5px}
+#app:has(.acceso-panel) .permitir{padding:10px 14px;font-size:15px}
+#app:has(.acceso-panel) .acepto{margin-top:8px;padding:13px}
+#app:has(.acceso-panel) .entra-pequena{display:none}
+#app:has(.acceso-panel) .paraque{margin-top:7px;padding:6px}
+#app:has(.acceso-panel) .pills{flex-basis:46px;margin-top:6px}
+@media (max-height:700px){
+ #app:has(.acceso-panel) .logo-grande{width:44px;border-radius:12px}
+ #app:has(.acceso-panel) h1.okapizo{font-size:24px}
+ #app:has(.acceso-panel) .marca-ingreso .sub{display:none}
+ #app:has(.acceso-panel) .tarjeta-ingreso h2{font-size:17px}
+ #app:has(.acceso-panel) .tarjeta-ingreso h2 b{width:26px;height:26px;flex-basis:26px;font-size:15px}
+ #app:has(.acceso-panel) .tarjeta-ingreso .metodo{padding:7px 4px;font-size:15px}
+ #app:has(.acceso-panel) .patron{grid-template-columns:repeat(3,46px);gap:8px}
+ #app:has(.acceso-panel) .patron button{width:46px;height:46px;font-size:17px}
+ #app:has(.acceso-panel) .acceso-panel input{padding:8px;font-size:20px}
+ #app:has(.acceso-panel) .acceso-panel .acepto{padding:10px}
+ #app:has(.acceso-panel) .sos-nota{font-size:13px;line-height:1.3}
+ #app:has(.acceso-panel) .avisos-fila img{display:none}
+ #app:has(.acceso-panel) .acepto{padding:11px;font-size:16px}
+}
+/* SOS: llamada a la familia grande, a un toque, con el numero visible. */
+.sos-llamar-grande{flex:0 0 auto;margin-top:10px;width:100%;padding:15px 10px;font-size:17px}
+
+/* ===== BLOQUE-B (borrador 2027-01-01, solo añadido al final) =====
+   Barra única marina aprobada Leer·Escuchar·Silenciar: mismo sitio en
+   toda la app, sin cortes en 412 ni en 360, ES/EN sin banderas.
+   Cartillas Hazla tuya: banda clara fija abajo (ver hazla-tuya.css). */
+.pills{flex:0 0 auto;gap:0;background:linear-gradient(180deg,#14365c,#0f2d4d);
+  border:2px solid #c9a44a;border-radius:999px;overflow:hidden;
+  box-shadow:0 6px 16px rgba(15,45,77,.28);padding-bottom:env(safe-area-inset-bottom)}
+.pill{flex:1;min-width:0;background:none;border:0;border-radius:0;box-shadow:none;
+  color:#fff6df;font-size:16px;padding:11px 4px;white-space:nowrap}
+.pill+.pill{border-left:1.5px solid rgba(201,164,74,.45)}
+.pill svg{height:21px}
+.pill.activa{background:rgba(201,164,74,.28);color:#fff6df}
+@media (max-width:380px){.pill{font-size:14.5px}}
+@media (max-height:700px){
+ /* Ingreso 2 entero en 360x640, con o sin panel: nada cortado abajo. */
+ #app:has(.tarjeta-ingreso) .top{height:32px;flex-basis:32px}
+ #app:has(.tarjeta-ingreso) .atras{width:34px;height:34px}
+ #app:has(.tarjeta-ingreso) .logo-grande{width:56px;border-radius:14px}
+ #app:has(.tarjeta-ingreso) h1.okapizo{font-size:26px}
+ #app:has(.tarjeta-ingreso) .marca-ingreso .sub{margin:1px 0 2px;font-size:13px}
+ #app:has(.tarjeta-ingreso) .progreso{display:none}
+ #app:has(.tarjeta-ingreso) .tarjeta-ingreso{padding:8px 11px;margin-top:6px}
+ #app:has(.tarjeta-ingreso) .tarjeta-ingreso h2{font-size:17px}
+ #app:has(.tarjeta-ingreso) .tarjeta-ingreso h2 b{width:26px;height:26px;flex-basis:26px;font-size:15px}
+ #app:has(.tarjeta-ingreso) .tarjeta-ingreso .metodos{gap:7px;margin-top:7px}
+ #app:has(.tarjeta-ingreso) .tarjeta-ingreso .metodo{padding:8px;font-size:16px}
+ #app:has(.tarjeta-ingreso) .avisos-fila{margin-top:6px}
+ #app:has(.tarjeta-ingreso) .avisos-fila img{width:38px;height:38px;border-radius:11px}
+ #app:has(.tarjeta-ingreso) .avisos-fila p{font-size:13px}
+ #app:has(.tarjeta-ingreso) .permitir{padding:9px 13px;font-size:14.5px}
+ #app:has(.tarjeta-ingreso) .sos-nota{font-size:12.5px;line-height:1.3}
+ #app:has(.tarjeta-ingreso) .acepto{margin-top:7px;padding:11px;font-size:16px}
+ #app:has(.tarjeta-ingreso) .entra-pequena{display:none}
+ #app:has(.tarjeta-ingreso) .paraque{margin-top:6px;padding:5px;font-size:15px}
+ #app:has(.tarjeta-ingreso) .pills{flex-basis:44px;margin-top:5px}
+ #app:has(.acceso-panel) .logo-grande{width:38px;border-radius:10px}
+ #app:has(.acceso-panel) h1.okapizo{font-size:21px}
+ #app:has(.acceso-panel) .marca-ingreso .sub{display:none}
+ #app:has(.acceso-panel) .acceso-panel{gap:6px;margin-top:6px}
+ #app:has(.acceso-panel) .acceso-panel p{font-size:13px}
+ #app:has(.acceso-panel) .patron{grid-template-columns:repeat(3,42px);gap:7px}
+ #app:has(.acceso-panel) .patron button{width:42px;height:42px;font-size:16px}
+ #app:has(.acceso-panel) .acceso-fila .sos-accion{padding:8px;font-size:14.5px}
+ #app:has(.acceso-panel) .avisos-fila img{display:none}
+}
+@media (max-height:700px){
+ #app:has(.acceso-panel) .top{height:28px;flex-basis:28px}
+ #app:has(.acceso-panel) .logo-grande{width:32px}
+ #app:has(.acceso-panel) h1.okapizo{font-size:19px}
+ #app:has(.acceso-panel) .tarjeta-ingreso{padding:7px 10px;margin-top:5px}
+ #app:has(.acceso-panel) .tarjeta-ingreso .metodo{padding:6px 4px;font-size:14.5px}
+ #app:has(.acceso-panel) .acceso-panel p{font-size:12.5px;line-height:1.25}
+ #app:has(.acceso-panel) .patron{grid-template-columns:repeat(3,38px);gap:6px}
+ #app:has(.acceso-panel) .patron button{width:38px;height:38px}
+ #app:has(.acceso-panel) .avisos-fila p{font-size:12.5px}
+ #app:has(.acceso-panel) #avisos-msg{display:none}
+ #app:has(.acceso-panel) .acepto{padding:9px}
+ #app:has(.acceso-panel) .paraque{padding:4px;font-size:14px}
+ #app:has(.acceso-panel) .pills{flex-basis:40px}
+}
+
+/* Integración Hazla tuya 2027-01-01 (borrador): pictogramas V2 en cartilla
+   con el mismo sitio/tamaño que los SVG anteriores; zona editable que
+   encoge sin empujar la barra Leer·Escuchar·Silenciar. */
+.card>img.pic,.door>img.pic{width:100%;flex:1 1 0;min-height:0;object-fit:contain}
+.fijo>img.pic{height:66px;width:92px;object-fit:contain}
+.grid2.densa .card>img.pic{width:54%;height:98%;flex:0 0 54%;object-fit:contain}
+#ht-zona .ht-grid{min-height:0}
+#ht-hablar .ht-grid{min-height:0}
+@media (max-height:700px){.fijo>img.pic{height:54px;width:78px}}
+
+/* Corrección funcional imprescindible v3 2027-01-01 (bloque funcional):
+   en ingreso 2 la barra marina quedaba cortada abajo (412x915: bottom
+   949 tras «Patrón listo» y 917 con patrón abierto; 360x640: bottom
+   647 tras «Patrón listo»). Se compacta solo ingreso 2 por altura;
+   ingreso 1 conserva su logo grande y la barra no se mueve ni se quita. */
+@media (min-height:701px){
+ #app:has(.tarjeta-ingreso):not(:has(.acceso-panel)) .logo-grande{width:88px;border-radius:20px}
+ #app:has(.tarjeta-ingreso):not(:has(.acceso-panel)) h1.okapizo{font-size:38px}
+ #app:has(.tarjeta-ingreso):not(:has(.acceso-panel)) .tarjeta-ingreso{padding:10px 12px;margin-top:7px}
+ #app:has(.tarjeta-ingreso):not(:has(.acceso-panel)) .avisos-fila img{width:44px;height:44px}
+ #app:has(.acceso-panel) .logo-grande{width:58px}
+ #app:has(.acceso-panel) .tarjeta-ingreso{padding:8px 12px;margin-top:6px}
+}
+@media (max-height:700px){
+ #app:has(.tarjeta-ingreso):not(:has(.acceso-panel)) .logo-grande{width:48px}
+ #app:has(.tarjeta-ingreso):not(:has(.acceso-panel)) .tarjeta-ingreso{padding:7px 11px;margin-top:5px}
+}
+
+/* v3 linea: img pictograma en todos los interiores (pasos, recetas,
+   perfil, personas, SOS) con el mismo sitio/tamano que el SVG anterior */
+.paso>img.pic{width:97%;flex:1;min-height:0;object-fit:contain}
+.persona-main>img.pic{width:min(176px,97%);flex:1;min-height:0;object-fit:contain}
+.persona-card.ancha .persona-main>img.pic{width:96px;flex:0 0 96px}
+.sos-form>img.pic{width:96px;height:96px;flex:0 0 auto;object-fit:contain}
+.grid3 .card>img.pic{width:100%;flex:1;min-height:0;object-fit:contain}
+.grid2.sos .card>img.pic{width:min(168px,96%);flex:1;min-height:0;object-fit:contain}
+.midia-foto{object-fit:contain}
+img.pic-ancha{object-fit:contain}
+@media (max-height:700px){.sos-form>img.pic{width:64px;height:64px}}
+
+.ess>img.ess-img{height:48px;width:60px;object-fit:contain;border-radius:10px}
+.ess.mini>img.ess-img{height:30px;width:40px}
+@media (max-height:700px){.ess>img.ess-img{height:38px;width:50px}}
+
+/* ===== v4 Bloque A remarque (Darwin 2027-01-01 23:33 y 23:38) =====
+   Pictogramas que resaltan: figura protagonista sobre disco claro con halo
+   dorado fino (el disco va en el asset), trazo marino grueso, nombre en
+   marino negrita. Emergencia: simbolo blanco/crema grueso con contorno
+   azul marino sobre disco claro, maximo contraste sobre el color fuerte;
+   SOS triangulo invertido blanco que dice SOS sobre placa roja. Dorado
+   solo infinito/halo fino de acento, nunca figura principal. */
+img.pic,svg.pic,img.pic-ancha{filter:saturate(1.1) contrast(1.05) drop-shadow(0 3px 5px rgba(18,47,82,.20))}
+img.pic.foto-propia{filter:none}
+.door p,.card p{color:#122f52;font-weight:800}
+.doors .card,.grid2 .card,.grid3 .card{border-width:3px;
+  box-shadow:0 4px 12px rgba(18,47,82,.12),inset 0 0 0 2px rgba(255,255,255,.55)}
+.card,.door{padding-top:4px}
+.boc{color:#6d5310;width:28px;height:28px}
+.fijo>img.pic{height:74px;width:104px}
+.paso>img.pic{width:100%}
+.persona-main>img.pic{width:min(190px,98%)}
+.sos-form>img.pic{width:112px;height:112px}
+@media (max-height:700px){.fijo>img.pic{height:60px;width:88px}.sos-form>img.pic{width:76px;height:76px}}
+
+/* Los 4 de arriba: simbolo protagonista, disco claro, nombre legible */
+.ess4 .ess{padding:5px 2px 6px;gap:3px;
+  box-shadow:inset 0 0 0 2px rgba(255,246,223,.4),0 4px 10px rgba(18,47,82,.22)}
+.ess4 .ess p{font-size:13.5px;font-weight:800;letter-spacing:.01em;
+  text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ess4 .ess[data-ir="sos"] p{font-size:15px;letter-spacing:.06em}
+.ess>img.ess-img{width:min(84px,94%);height:60px;object-fit:contain;
+  background:radial-gradient(circle at 50% 42%,#fffdf6 0 62%,#f7ead0 100%);
+  border:2px solid rgba(201,164,74,.85);border-radius:16px;padding:3px;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.28))}
+/* Mi voz: burbuja blanca y figura marina tal cual, sin invertir a blanco */
+.ess4 .ess[data-ir="mivoz"] svg{width:min(84px,94%);height:60px;padding:4px;
+  background:radial-gradient(circle at 50% 42%,#fffdf6 0 62%,#f7ead0 100%);
+  border:2px solid rgba(201,164,74,.85);border-radius:16px;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.28))}
+/* SOS: triangulo blanco grande sobre rojo, de una vez */
+.ess4 .ess[data-ir="sos"]>img.ess-img{
+  background:radial-gradient(circle at 50% 40%,#c0392b 0 68%,#96281b 100%);
+  border:2px solid #fff6df;padding:2px}
+.ess.mini>img.ess-img{width:min(52px,94%);height:34px;border-radius:11px;padding:2px}
+.ess4 .ess.mini[data-ir="mivoz"] svg{width:min(52px,94%);height:34px;border-radius:11px;padding:2px}
+.ess.mini p{font-size:10.5px}
+.ess4 .ess.mini[data-ir="sos"] p{font-size:11.5px}
+@media (max-height:700px){
+  .ess>img.ess-img{height:46px}
+  .ess4 .ess[data-ir="mivoz"] svg{height:46px}
+  .ess4 .ess p{font-size:12.5px}
+  .ess.mini>img.ess-img{height:28px}
+  .ess4 .ess.mini[data-ir="mivoz"] svg{height:28px}
+}
+/* v4 Bloque A: franja mini interior tambien identificativa; en pantalla
+   baja se compacta el marco, nunca el pictograma ni la barra marina. */
+.ess.mini{height:58px}
+.ess.mini>img.ess-img{width:min(58px,94%);height:38px}
+.ess4 .ess.mini[data-ir="mivoz"] svg{width:min(58px,94%);height:38px}
+@media (max-height:700px){
+  .ess.mini{height:50px}
+  .ess.mini>img.ess-img{height:32px}
+  .ess4 .ess.mini[data-ir="mivoz"] svg{height:32px}
+  #app:has(.doors) .ess{height:74px}
+  #app:has(.doors) .ess>img.ess-img,#app:has(.doors) .ess4 .ess[data-ir="mivoz"] svg{height:44px}
+  #app:has(.doors) .sub{margin:2px 0 5px}
+  #app:has(.doors) .doors{margin-top:8px;gap:10px}
+  #app:has(.doors) .card-ancha{flex-basis:46px;margin-top:8px}
+}
+/* v4 Bloque A: filas iguales en rejilla 2xN, ningun pictograma enano
+   por culpa de la fila vecina (Esencial: Me duele primero y grande). */
+.grid2{grid-auto-rows:minmax(0,1fr)}
+.grid3{grid-auto-rows:minmax(0,1fr)}
+.doors{grid-auto-rows:minmax(0,1fr)}
+/* v4 Bloque A: dos rejillas seguidas reparten segun filas (2 filas = doble
+   alto que 1 fila), para que Me duele no quede enano frente a Mi calma. */
+.grid2:not(.sentidos):has(+.grid2:not(.sentidos)){flex:2}
+.grid2:not(.sentidos)+.grid2:not(.sentidos){flex:1}
+
+/* ===== v6 LIGERO (Darwin y Mariangel 2027-01-02: v5 sobrecargada) =====
+   Una idea por pantalla, un solo protagonista. Sin tintes compitiendo,
+   sin bordes dorados en todo, sin discos/halos secundarios, mas aire,
+   texto recogible (subtitulos y subtextos fuera de la vista; la
+   explicacion vive en Leer/Escuchar), bocina pequena y suave.
+   Se mantiene: Azul Amanecer, 4 fundamentales con su color, barra unica
+   Leer-Escuchar-Silenciar identica, ES-EN sin banderas, dorado solo
+   infinito. PROPUESTA sin aprobacion. */
+#app{padding:10px 20px 10px}
+.inf{font-size:15px;opacity:.75}
+h1{font-size:clamp(23px,6.4vw,29px)}
+h1:after{display:none}
+.sub{display:none}
+.card-sub{display:none}
+.doors,.grid2,.grid3,.grid1,.pasos{gap:16px;margin-top:14px}
+.door,.card,.fijo,.paso,.persona-card{
+  background:rgba(255,255,255,.42)!important;
+  border:1.5px solid rgba(23,54,93,.16)!important;
+  border-radius:24px;box-shadow:none!important}
+.door p,.card p,.persona-main p{font-size:16.5px;color:#17365d}
+img.pic,svg.pic,img.pic-ancha{filter:none}
+.boc{width:21px;height:21px;opacity:.5;right:10px;bottom:9px}
+.paraque{background:transparent;border:0;border-radius:0;padding:8px 4px 2px;
+  font-size:14.5px;font-weight:700;color:#3d5a7a;text-decoration:underline;
+  text-underline-offset:4px;text-decoration-color:rgba(201,164,74,.7)}
+.card-ancha{background:rgba(255,255,255,.42);border:1.5px solid rgba(23,54,93,.16);
+  box-shadow:none;flex-basis:56px}
+.card-ancha small{display:none}
+.frase{box-shadow:none;background:rgba(255,255,255,.5)}
+/* Fundamentales: su color se queda (reconocimiento), fuera disco/halo interior */
+.ess4 .ess{box-shadow:none;border:0}
+.ess>img.ess-img,.ess4 .ess[data-ir="mivoz"] svg{
+  background:rgba(255,253,246,.92);border:0;filter:none;border-radius:14px}
+.ess4 .ess[data-ir="sos"]>img.ess-img{background:transparent;border:0}
+.atras{border:1.5px solid rgba(23,54,93,.2)}
+.lang{border:1.5px solid rgba(23,54,93,.18)}
+.plan-protagonista,.sos-grande{background:rgba(255,255,255,.5);
+  border:1.5px solid rgba(23,54,93,.16);box-shadow:none}
+.expandibles details,.metodo,.resumen,.cuid-wrap,.sos-form{
+  border:1.5px solid rgba(23,54,93,.16);box-shadow:none}
+
+/* ===== v7 UNA SOLA PALETA (Darwin 2027-01-02: rechazo v6 jeroglificos,
+   tres gamas crema/azul/dorado compitiendo) =====
+   Azul Amanecer continuo, crema solo fondo suave de cartilla, azul
+   marino linea/texto, dorado SOLO infinito pequeno. Fundamentales con
+   su color identificativo atenuado a la misma familia, mismo sitio y
+   tamano. Casa y Compania quedan como referencia de claridad. */
+body{background:linear-gradient(180deg,#d6e9f4,#f2f8fb)}
+.door,.card,.fijo,.paso,.persona-card,.card-ancha,.frase,.plan-protagonista,.sos-grande{
+  background:rgba(255,253,246,.72)!important;border:1.5px solid rgba(23,54,93,.14)!important;box-shadow:none!important}
+.ess4 .ess:nth-child(1){background:#3d6288}
+.ess4 .ess:nth-child(2){background:#6d6fa3}
+.ess4 .ess:nth-child(3){background:#4d8a8f}
+.ess4 .ess:nth-child(4){background:#b05a5a}
+.ess4 .ess[data-ir="cuidadorimporta"]{background:#5d8a72}
+.ess4 .ess[data-ir="calma"]{background:#4d8a8f}
+.ess>img.ess-img,.ess4 .ess[data-ir="mivoz"] svg{background:rgba(255,253,246,.95);border:0}
+.inf{color:#c9a44a;opacity:.8}
+.paraque{text-decoration-color:rgba(23,54,93,.35)}
+.card.sonando,.card.elegida{border-color:rgba(23,54,93,.45)!important;box-shadow:0 0 0 3px rgba(23,54,93,.18)!important}
+
+/* v9: globo Respira limpio, sin ovalo de fondo */
+.globo{background:none;border:0;box-shadow:none;border-radius:0}
+
+/* v14 cartillas altas: menos aire arriba/abajo sin romper 360.
+   La imagen cuadrada crece un poco y la cartilla recorta solo fondo
+   pálido de los lados; etiqueta y bocina quedan dentro. */
+.card,.door{overflow:hidden;padding-top:4px}
+.card>img.pic,.door>img.pic{width:112%;max-width:none;flex:1 1 0;min-height:0;object-fit:contain;margin:-2% -6% 0}
+.grid2.densa .card>img.pic{width:58%;flex:0 0 58%;margin:0}
+.grid3 .card>img.pic{width:108%;margin:-2% -4% 0}
+.card p,.door p{margin-top:2px}
+@media (max-width:380px){
+ .card>img.pic,.door>img.pic{width:108%;margin:-1% -4% 0}
+ .grid2.densa .card>img.pic{width:56%;flex:0 0 56%;margin:0}
+}
+/* v14: portadas de juego en fila conservan su formato aprobado */
+.card.portada-juego>img.pic{width:auto;max-width:62%;height:100%;flex:0 0 auto;margin:0;object-fit:contain}
+
+/* v15 Darwin 2027-01-02: Cuidador tambien importa a un toque en las 4
+   edades sin romper 4+4: primera cartilla grande dentro de Calma
+   (Ninos/Jovenes/Adultos, mismo sitio siempre), en Familia arriba.
+   Verde cuidador aprobado, misma gama, sin sobrecargar. */
+.card-ancha.cuidador-en-calma{flex:0 0 92px;margin-top:10px;padding:6px 44px 6px 10px;justify-content:flex-start;gap:12px;background:rgba(93,138,114,.16)!important;border:2px solid rgba(71,120,90,.55)!important}
+.card-ancha.cuidador-en-calma .pic-ancha{width:92px;height:80px;flex:0 0 92px;object-fit:contain;border-radius:16px;background:rgba(255,253,246,.95)}
+.card-ancha.cuidador-en-calma span{align-items:flex-start;text-align:left;font-size:18px}
+.card-ancha.cuidador-en-calma small{display:block;font-size:13px;color:#3d6b52}
+@media (max-height:700px){.card-ancha.cuidador-en-calma{flex-basis:72px;margin-top:7px}.card-ancha.cuidador-en-calma .pic-ancha{width:72px;height:60px;flex-basis:72px}.card-ancha.cuidador-en-calma span{font-size:16px}.sonidos-fila{flex-basis:88px}}
+
+/* v15: pasaporte Esencial derecho, mas grande y visible */
+.ess4 .ess[data-ir="esencial"]>img.ess-img{object-fit:contain;transform:scale(1.18)}
+.ess4 .ess.mini[data-ir="esencial"]>img.ess-img{transform:scale(1.22)}
+/* v15: camarita/lapiz de persona pequeñitos y camuflados */
+.editar-btn svg{width:17px;height:17px;background:rgba(255,253,246,.82);border:1px solid rgba(201,164,74,.5);opacity:.88}
+
+/* v16 Calma: voz familiar sin romper 4+4 ni tapar Cuidador/sonidos */
+.calma-scroll{gap:8px}
+.calma-scroll .globo-wrap{flex:0 0 232px;margin-top:2px;gap:6px}
+.calma-scroll .globo{width:min(216px,58vw)}
+.calma-scroll .globo-texto{font-size:17px}
+#ht-calma-voz .ht-grid{margin-top:0}
+#ht-calma-voz .ht-card{height:118px}
+#ht-calma-voz .ht-visual img{object-fit:cover;object-position:center 30%}
+.calma-scroll .sonidos-fila{flex:0 0 96px;margin-top:2px}
+@media (max-height:700px){.calma-scroll .globo-wrap{flex-basis:150px}.calma-scroll .globo{width:min(150px,44vw)}#ht-calma-voz .ht-card{height:104px}.calma-scroll .esp-nota{display:none}}
+
+/* v17 Darwin 2027-01-02: ninguna imagen cortada. Titulo + imagen
+   completa siempre: se quita la ampliacion 112% que recortaba lados,
+   todo pictograma entero dentro de su cartilla, misma gama. */
+.card>img.pic,.door>img.pic{width:100%;max-width:100%;margin:0;padding:4px;box-sizing:border-box;object-fit:contain}
+.grid3 .card>img.pic{width:100%;margin:0}
+@media (max-width:380px){.card>img.pic,.door>img.pic{width:100%;margin:0}}
+.card .foto-propia{object-fit:contain;background:linear-gradient(180deg,#e8f3f9,#f7fbfd)}
+#ht-calma-voz .ht-visual img{object-fit:contain;object-position:center}
+#ht-calma-voz .ht-card{height:150px}
+@media (max-height:700px){#ht-calma-voz .ht-card{height:118px}}
+/* v17: cartilla extra y titulos nunca cortados */
+.ht-extra{min-height:0}
+.card p,.door p,.ht-banda b{overflow-wrap:break-word}
+.persona-main img.foto,.editar-form img.foto-grande,.alimentos-main img.foto-alimento,.midia-foto{object-fit:contain;background:#e8f3f9}
+
+/* v17 Darwin 2027-01-02 12:08: ingreso edades armonicas, misma gama
+   que interiores, sin englobar toda la cartilla; letras Niños/Jovenes/
+   Adultos/Padres mas visibles para verbales. */
+#app:has(.ingreso-voz) .grid2{gap:12px}
+#app:has(.ingreso-voz) .grid2 .card{background:linear-gradient(180deg,#fffdf4,#eef6fb);border:2.5px solid #2e7d86;border-radius:22px;padding:8px 8px 12px;justify-content:flex-start}
+#app:has(.ingreso-voz) .grid2 .card>img.pic{flex:1 1 0;min-height:0;width:100%;padding:2px}
+#app:has(.ingreso-voz) .grid2 .card p{flex:0 0 auto;font-size:23px;font-weight:800;color:#0f2d4d;line-height:1.1;margin-top:4px;padding:6px 10px;background:rgba(255,253,244,.95);border-top:2px solid #e3cf96;border-radius:0 0 14px 14px;width:100%;text-align:center}
+@media (max-height:700px){#app:has(.ingreso-voz) .grid2 .card p{font-size:20px;padding:4px 8px}}
+/* v17 360: Comer con calma imagen+titulo enteros, En casa filas compactas */
+@media (max-height:700px){
+ .grid2 .card{min-height:96px}
+ .card p{font-size:15px;line-height:1.15}
+}
+@media (max-height:700px){
+ .grid2 .card{min-height:0}
+ #ht-zona{flex-basis:96px!important}
+ .card-ancha.parar{flex-basis:48px}
+ .card>img.pic{min-height:34px}
+}
+@media (max-height:700px){
+ #app:has(#ht-zona){overflow-y:auto}
+ #app:has(#ht-zona) .grid2{flex:0 0 252px}
+ #app:has(#ht-zona) #ht-zona{flex-basis:132px!important}
+}
+
+/* ===== v18 (Darwin 2027-01-02 12:48-12:52) =====
+   Emergencia integrada en su color, edades con vida, Comer ordenado.
+   Todo centrado, imagen entera sin recorte de cabezas. */
+/* 4 emergencia: sin parche blanco, figura sobre el color fundamental */
+.ess>img.ess-img{background:none;border:0;padding:0;border-radius:0;
+  width:min(92px,98%);height:64px;object-fit:contain;
+  filter:saturate(1.18) drop-shadow(0 0 3px rgba(255,246,223,.85)) drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.ess4 .ess[data-ir="sos"]>img.ess-img{background:none;border:0;padding:0}
+.ess.mini>img.ess-img{width:min(62px,98%);height:40px}
+@media (max-height:700px){.ess>img.ess-img{height:50px}.ess.mini>img.ess-img{height:32px}}
+/* Ingreso edades: tinte vivo de la misma gama, letra visible, centrado */
+.card[data-ir^="principal:"]{border-width:2.5px;justify-content:center}
+.card[data-ir="principal:ninos"]{background:linear-gradient(170deg,#e3f2fb,#cfe9f7);border-color:#4d84ad}
+.card[data-ir="principal:jovenes"]{background:linear-gradient(170deg,#efe7f7,#e0d2f0);border-color:#75519E}
+.card[data-ir="principal:adultos"]{background:linear-gradient(170deg,#e2f1ec,#cde7dd);border-color:#37807A}
+.card[data-ir="principal:familia"]{background:linear-gradient(170deg,#fdf3da,#f7e3b4);border-color:#c9a44a}
+.card[data-ir^="principal:"]>img.pic{object-fit:contain;max-height:72%;margin:auto}
+.card[data-ir^="principal:"] p{font-size:23px;font-weight:800;color:#12365e;text-align:center}
+/* Comer con calma: pasos 1-2-3 + Puedo parar, 2x2 grande y centrado */
+.pasos-comer .paso{min-height:0}
+.pasos-comer .paso>img.pic{width:min(190px,96%);max-height:68%;object-fit:contain;margin:auto}
+.pasos-comer .paso p{text-align:center}
+.pasos-comer .paso.parar{background:#fff3d6;border-color:#c9a44a}
+/* Alimentos seguros: una cartilla grande, foto protagonista centrada */
+.card-ancha.alimentos-seguros.grande{flex:1;min-height:0;margin-top:10px}
+.alimentos-seguros.grande .alimentos-main{flex-direction:column;gap:10px;font-size:21px;padding:14px 44px}
+.alimentos-seguros.grande .alimentos-main img.foto-alimento{width:min(240px,80%);height:auto;max-height:62%;object-fit:contain;border-radius:20px}
+.alimentos-seguros.grande .alimentos-main .pic-ancha{width:min(240px,80%);height:auto;max-height:62%;object-fit:contain}
+/* v18b: emergencia protagonista e ingreso con tinte visible */
+.ess>img.ess-img{height:68px}
+.ess[data-ir="mivoz"]>img.ess-img,.ess[data-ir="sos"]>img.ess-img,.ess[data-ir="esencial"]>img.ess-img{transform:scale(1.22)}
+.ess.mini>img.ess-img{height:42px}
+.card[data-ir="principal:ninos"]{background:linear-gradient(170deg,#dff0fb,#bfe0f4)!important}
+.card[data-ir="principal:jovenes"]{background:linear-gradient(170deg,#ece1f8,#d9c6f0)!important}
+.card[data-ir="principal:adultos"]{background:linear-gradient(170deg,#ddf0e9,#bfe3d6)!important}
+.card[data-ir="principal:familia"]{background:linear-gradient(170deg,#fdeed0,#f6dd9e)!important}
+.card[data-ir^="principal:"]>img.pic{mix-blend-mode:multiply;filter:saturate(1.5) contrast(1.08)}
+.card.portada-juego>img.pic[src$="bloques-infinito-v18.svg"]{background:linear-gradient(180deg,#16365e,#0b2038)}
+
+/* v19 inicio escaparate: solo ingreso/primera entrada, borrador intacto */
+#app:has(.expandibles) .logo-grande{width:min(132px,34vw)}
+.promesa{display:block;margin:8px auto 2px;background:#0F2D4D;color:#fff6df;border:2px solid #cfa64e;border-radius:999px;padding:9px 18px;font-family:'Plus Jakarta Sans';font-size:16.5px;font-weight:800;cursor:pointer}
+.promesa:active{transform:scale(.98)}
+.promesa-suave{text-align:center;color:#33597F;font-family:'Plus Jakarta Sans';font-weight:800;font-size:15.5px;margin:8px 0 2px}
+.ht-pasos{text-align:left;margin:10px auto;max-width:320px;line-height:1.9;font-size:17px;color:#17365d;font-weight:700;list-style:none;padding:0}
+@media (max-height:700px){#app:has(.expandibles) .logo-grande{width:96px}.promesa{font-size:15px;padding:7px 14px}}
+#app .marca-ingreso .sub{display:block;color:#33597F;font-size:16px;margin:4px 12px 2px}
+.ht-bienvenida .ht-pasos{color:#fff6df}

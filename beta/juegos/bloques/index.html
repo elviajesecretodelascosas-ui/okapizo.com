@@ -25,7 +25,7 @@ main{padding:12px 16px 16px}h1{font-size:34px;margin:6px 0 2px}.sub{margin:0 0 1
 <h1>Bloques <span class="inf">∞</span></h1>
 <p class="sub">Un solo juego · elige tu modo</p>
 <a class="modo" href="../familia/index.html#bloques"><b>Modo Infinito ∞</b><span>Piezas que caen, líneas que brillan, sin final</span></a>
-<a class="modo" href="../jovenes-adultos/index.html#bloques"><b>Modo Colores</b><span>Junta gemas del mismo color, nivel a nivel</span></a>
+<a class="modo" href="../jovenes-adultos/index.html#bloques"><b>Modo Colores</b><span>Junta gemas del mismo color, infinito ∞ sin niveles</span></a>
 <a class="volver" href="../../index.html">← Juegos</a>
 <p class="nota" id="notaLeer" hidden>Bloques: un solo juego, dos modos. Infinito: piezas que caen y líneas que brillan. Colores: junta gemas del mismo color.</p>
 <div class="ok-linea" role="group" aria-label="Leer, escuchar o silenciar">
@@ -39,7 +39,7 @@ function selPinta(){var b=document.getElementById('selSil');b.textContent=selMut
 document.getElementById('selLeer').onclick=function(){var n=document.getElementById('notaLeer');n.hidden=!n.hidden;this.classList.toggle('on',!n.hidden)};
 document.getElementById('selEscuchar').onclick=function(){
  if(selMute){selMute=false;localStorage.setItem('okapizo-muted','0');selPinta()}
- var lang=localStorage.getItem('ok-lang')==='en'?'en':'es';
+ var lang=(localStorage.getItem('ok-lang')||localStorage.getItem('okapizo-lang'))==='en'?'en':'es';
  var voz=localStorage.getItem('okapizo-voz')==='hombre'?'padre':'madre';
  if(selAudio)selAudio.pause();
  selAudio=new Audio('../familia/audio/'+lang+'-'+voz+'-juego-bloques-reglas.mp3');
@@ -63,5 +63,14 @@ selPinta();
 <style>/* ajuste0046b */
 @media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
 .c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+
+<style>/* Bloque C 2027-01-01: barra unica marina Leer·Escuchar·Silenciar, mismo sitio, sin tapar ni cortar */
+.ok-linea,.lectura,#mainBtns,#renglon,.bar3,#d-lectura{background:linear-gradient(180deg,#16406f,#0d2c52)!important;border:2px solid #d9a92c!important;border-radius:999px!important;box-shadow:0 10px 26px rgba(7,28,54,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;padding:3px!important}
+.ok-linea button,.lectura button,#mainBtns button,#renglon button,.bar3 button,#d-lectura button{background:transparent!important;color:#fff!important;border:0!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-weight:800!important;min-height:48px!important}
+.ok-linea button+button,.lectura button+button,#mainBtns button+button,#renglon button+button,.bar3 button+button{border-left:1px solid rgba(217,169,44,.45)!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns button.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns button:active,#renglon button:active{background:#f2c14e!important;color:#0d2c52!important;border-radius:999px!important}
+.ok-linea svg,.lectura svg,#mainBtns svg,#renglon svg{stroke:#fff!important;color:#fff!important}
+.ok-linea button.on svg,#mainBtns button.on svg,#renglon button.on svg{stroke:#0d2c52!important;color:#0d2c52!important}
 </style>
 </body></html>

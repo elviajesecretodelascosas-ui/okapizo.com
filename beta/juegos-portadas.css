@@ -1,0 +1,18 @@
+/* Bloque D v4 (2027-01-01): presentacion de juegos. Solo portadas de
+   juego y puerta Jugar; no toca el estilo general de la app.
+   Portada protagonista: cada juego se presenta con su portada real
+   (elite aprobada tal cual, o ilustrada linea OKAPIZO en Papa/Cartas),
+   grande y reconocible en 3 segundos, nombre al lado en ES/EN. */
+.grid2:has(>.card.portada-juego){grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.card.portada-juego{flex-direction:row;justify-content:flex-start;align-items:center;
+ padding:10px 34px 10px 10px;gap:16px;text-align:left}
+.card.portada-juego>img.pic{flex:0 0 auto;height:100%;width:auto;aspect-ratio:386/594;
+ object-fit:cover;border-radius:16px;border:2px solid #c9a44a;min-height:0}
+.card.portada-juego p{font-size:23px;font-weight:800;color:#17365d;text-align:left;padding:0}
+@media (max-height:700px){
+ .card.portada-juego{padding:8px 30px 8px 8px;gap:12px}
+ .card.portada-juego p{font-size:19px}
+}
+
+/* v17: portada completa sin recorte, titulo al lado entero */
+.card.portada-juego>img.pic{object-fit:contain;aspect-ratio:auto;width:min(48%,220px);height:100%;background:linear-gradient(180deg,#fffdf4,#e8f3f9)}

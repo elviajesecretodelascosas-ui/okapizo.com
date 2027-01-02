@@ -305,7 +305,7 @@ let semilla=(window.__rr&&window.__rr.semilla)?window.__rr.semilla:20261231; /* 
 function rnd(){semilla=(semilla*1664525+1013904223)>>>0;return semilla/4294967296}
 function mezclar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let sonido=localStorage.getItem("okapizo-muted")!=="1",audioCtx=null,estadoActual="",volverLeer=null,token=0;
-let idioma=localStorage.getItem("ok-lang")||"es";
+let idioma=localStorage.getItem("ok-lang")||localStorage.getItem("okapizo-lang")||"es";
 let vozSel=localStorage.getItem("okapizo-voz")||"mujer";
 let clipActual=null,clipAudio=null;
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -315,7 +315,7 @@ function selVozHTML(){return `<div class="sel-voz" role="group" aria-label="Voz 
  <button class="${idioma==="es"?"on":""}" onclick="setIdiomaSel('es')" aria-label="Clips en español">ES</button>
  <button class="${idioma==="en"?"on":""}" onclick="setIdiomaSel('en')" aria-label="Clips en inglés">EN</button></div>`}
 function setVozSel(v){vozSel=v;localStorage.setItem("okapizo-voz",v);localStorage.setItem("ok-voice",v==="hombre"?"padre":"madre");repintarSelVoz()}
-function setIdiomaSel(l){idioma=l;localStorage.setItem("ok-lang",l);repintarSelVoz()}
+function setIdiomaSel(l){idioma=l;localStorage.setItem("ok-lang",l);localStorage.setItem("okapizo-lang",l);repintarSelVoz()} /* v17: idioma sincronizado con la app */
 function repintarSelVoz(){document.querySelectorAll(".sel-voz").forEach(el=>el.outerHTML=selVozHTML())}
 function vozPendiente(){let n=document.getElementById("vozPendiente");
  if(!n){n=document.createElement("div");n.id="vozPendiente";n.textContent="♪";n.setAttribute("role","status");
@@ -356,7 +356,8 @@ const GEMAS=[
  {nombre:"topacio amarillo",c1:"#fff176",c2:"#f9a825",c3:"#9c6500",forma:"M50 4 L92 88 L8 88 Z"},
  {nombre:"amatista morada",c1:"#ce93d8",c2:"#8e24aa",c3:"#4a1060",forma:"M50 4 L94 50 L50 96 L6 50 Z"},
  {nombre:"esmeralda verde",c1:"#81c784",c2:"#2e9e5b",c3:"#14532d",forma:"M22 14 L78 14 L92 50 L78 86 L22 86 L8 50 Z"},
- {nombre:"ámbar naranja",c1:"#ffb74d",c2:"#ef6c00",c3:"#8a3c00",forma:"M50 6 L86 26 L86 74 L50 94 L14 74 L14 26 Z"}
+ {nombre:"ámbar naranja",c1:"#ffb74d",c2:"#ef6c00",c3:"#8a3c00",forma:"M50 6 L86 26 L86 74 L50 94 L14 74 L14 26 Z"},
+ {nombre:"turquesa corazón",c1:"#80deea",c2:"#00acc1",c3:"#006064",forma:"M50 90 C20 64 10 44 18 28 C26 13 46 14 50 30 C54 14 74 13 82 28 C90 44 80 64 50 90 Z"}
 ];
 let gid=0;
 function gemaSVG(v,clase="gema"){const g=GEMAS[v],id="gg"+(gid++);
@@ -587,7 +588,7 @@ function modosCartas(){token++;volverLeer=()=>modosCartas();estadoActual="Elige 
  pantalla(`<div class="barra"><button class="atras" onclick="location.href='cartas-aprobadas/index.html'">←</button><h2>Elige tu juego</h2></div>
  <div class="modos">
   <button class="modo" onclick="uno()"><b>∞ Uno ∞</b><span>Color o número</span></button>
-  <button class="modo" onclick="brisca()"><b>🇪🇸 Brisca</b><span>40 cartas · triunfo</span></button>
+  <button class="modo" onclick="brisca()"><b>Brisca</b><span>40 cartas · triunfo</span></button>
  </div>`)}
 /* --- Uno ∞ --- */
 let U=null;
@@ -704,24 +705,22 @@ function portadaBloques(){token++;pararCulebrita();volverLeer=()=>portadaBloques
  const pf=perfilBloques(),niv=pf.nivelMax||1;
  pantalla(`<div class="portada"><div class="escena esc-bloques">
   <button class="atras volver" onclick="menu()" aria-label="Volver a juegos">←</button>
-  <h1>Bloques<br>de colores</h1><div class="sub">Gemas brillantes · sin reloj</div>
+  <h1>Bloques<br>de colores</h1><div class="sub">Gemas brillantes · infinito ∞ · sin reloj</div>
   ${escenaBloques()}
   <div class="zona-jugar">
-   <div class="perfil-b">${pf.recordPuntos?`Tu nivel ${niv} · Récord ${pf.recordPuntos} puntos`:"Tu progreso se guarda en este teléfono"}</div>
-   <div class="fila"><button class="jugar" onclick="bloques(${niv})">Jugar <span class="tri"></span></button></div>
+   <div class="perfil-b">${pf.recordPuntos?`Tu récord: ${pf.recordPuntos} puntos ∞`:"Tu récord se guarda en este teléfono"}</div>
+   <div class="fila"><button class="jugar" onclick="bloquesCalma()">Jugar ∞ <span class="tri"></span></button></div>
    <div class="fila"><button class="btn sec" onclick="bloquesCalma()">Modo calma ∞</button>
    ${niv>1?`<button class="btn sec" onclick="bloques(1)">Desde el nivel 1</button>`:""}</div>
    ${selVozHTML()}
   </div>
  </div></div>`)}
 const N=7;let BL=null;
-function bloques(nivel){clipActual="juego-bloques-reglas";
- BL={nivel,meta:40+(nivel-1)*20,calma:false,tablero:[],sel:null,puntos:0,juntadas:0,movimientos:0,ocupado:false,fin:false,racha:0,explosiones:0};
- hacerTablero();guardarPerfilBloques();verBloques(`Nivel ${nivel}: junta ${BL.meta} gemas`)}
+function bloques(){bloquesCalma()} /* sin niveles: infinito siempre */
 function bloquesCalma(){clipActual="juego-bloques-reglas";
- BL={nivel:0,meta:Infinity,calma:true,tablero:[],sel:null,puntos:0,juntadas:0,movimientos:0,ocupado:false,fin:false,racha:0,explosiones:0};
- hacerTablero();verBloques("Modo calma: junta gemas sin objetivo, a tu ritmo")}
-function aleaGema(){return Math.floor(rnd()*GEMAS.length)}
+ BL={nivel:0,meta:Infinity,calma:true,tablero:[],sel:null,puntos:0,juntadas:0,movimientos:0,ocupado:false,fin:false,racha:0,explosiones:0,hitos:[200,400,1000],hitoPendiente:0};
+ hacerTablero();verBloques("Infinito ∞: arrastra una gema hacia su vecina y junta tres o más. Sin final, a tu ritmo")}
+function aleaGema(){const max=(BL&&BL.juntadas>=120)?GEMAS.length:6;return Math.floor(rnd()*max)} /* dificultad suave: 7a gema tras 120 juntadas */
 function hacerTablero(){const b=BL.tablero=[];const idx=(r,c)=>r*N+c;
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){let v;
   do{v=aleaGema()}while((c>=2&&b[idx(r,c-1)]===v&&b[idx(r,c-2)]===v)||(r>=2&&b[idx(r-1,c)]===v&&b[idx(r-2,c)]===v));
@@ -752,21 +751,43 @@ function buscarJugada(){for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N;
 function verBloques(msg,pop=new Set(),lineas=[]){const mapaLinea=new Map(lineas.map(l=>[l.i,l.dir]));estadoActual="Bloques de colores. "+msg;volverLeer=()=>verBloques(msg);
  pantalla(`<div class="fondo-bloques" style="flex:1;display:flex;flex-direction:column">
  <div class="barra"><button class="atras" onclick="portadaBloques()">←</button><h2>Bloques de colores</h2></div>
- <div class="meta-b"><div class="linea"><span>${BL.calma?"Modo calma ∞":`Nivel ${BL.nivel}`} · ${BL.puntos} puntos</span><span>${BL.calma?BL.juntadas+" gemas":Math.min(BL.juntadas,BL.meta)+" / "+BL.meta+" gemas"}</span></div>
- ${BL.calma?"":`<div class="bar"><i style="width:${Math.min(100,BL.juntadas/BL.meta*100)}%"></i></div>`}</div>
+ <div class="meta-b"><div class="linea"><span>∞ ${BL.puntos} puntos</span><span>Récord ${Math.max(perfilBloques().recordPuntos||0,BL.puntos)} · ${BL.juntadas} gemas</span></div></div>
  <div id="tablero" aria-label="Tablero de gemas">${BL.tablero.map((v,i)=>
-  `<button class="celda ${BL.sel===i?'sel':''} ${pop.has(i)?'explota':''} ${mapaLinea.has(i)?'linea-'+mapaLinea.get(i):''}" onclick="tocarGema(${i})" aria-label="${GEMAS[v].nombre}">${gemaSVG(v,"gema"+(pop.has(i)?" pop":""))}</button>`).join("")}</div>
+  `<button class="celda ${BL.sel===i?'sel':''} ${pop.has(i)?'explota':''} ${mapaLinea.has(i)?'linea-'+mapaLinea.get(i):''}" data-i="${i}" onclick="tocarGema(${i})" aria-label="${GEMAS[v].nombre}">${gemaSVG(v,"gema"+(pop.has(i)?" pop":""))}</button>`).join("")}</div>
  <div class="estado" id="msgB">${msg}</div>
  <div class="acciones-bloques">
   <button class="btn sec" onclick="pistaBloques()">💡 Pista</button>
-  <button class="btn sec" onclick="${BL.calma?"bloquesCalma()":`bloques(${BL.nivel})`}">↺ ${BL.calma?"Tablero nuevo":"Reiniciar nivel"}</button>
+  <button class="btn sec" onclick="bloquesCalma()">↺ Tablero nuevo</button>
   <button class="btn sec" onclick="menu()">Juegos</button>
- </div></div>`)}
+ </div></div>`);gestosBloques()}
 const esperar=ms=>new Promise(r=>setTimeout(r,ms));
+function gestosBloques(){const tb=document.getElementById("tablero");if(!tb)return;tb.style.touchAction="none";
+ let ini=null;
+ tb.onpointerdown=e=>{const c=e.target.closest(".celda");if(!c)return;ini={i:+c.dataset.i,x:e.clientX,y:e.clientY,hecho:false}};
+ tb.onpointermove=e=>{if(!ini||ini.hecho||!BL||BL.ocupado)return;const dx=e.clientX-ini.x,dy=e.clientY-ini.y;
+  if(Math.hypot(dx,dy)<26)return;ini.hecho=true;
+  const r=Math.floor(ini.i/N),c=ini.i%N;let j=null;
+  if(Math.abs(dx)>Math.abs(dy)){if(c+(dx>0?1:-1)>=0&&c+(dx>0?1:-1)<N)j=ini.i+(dx>0?1:-1)}
+  else if(r+(dy>0?1:-1)>=0&&r+(dy>0?1:-1)<N)j=ini.i+(dy>0?N:-N);
+  if(j!==null){BL.sel=null;tocarGema(ini.i).then(()=>tocarGema(j))}};
+ tb.onpointerup=tb.onpointercancel=()=>{ini=null}}
+async function poderHito(hito){ /* celebracion sin cortar: explota el color mas repetido */
+ const cuenta={};BL.tablero.forEach(v=>cuenta[v]=(cuenta[v]||0)+1);
+ const color=+Object.keys(cuenta).sort((a,b)=>cuenta[b]-cuenta[a])[0];
+ const celdas=new Set(BL.tablero.map((v,i)=>v===color?i:-1).filter(i=>i>=0));
+ BL.puntos+=celdas.size*10;BL.juntadas+=celdas.size;BL.explosiones++;guardarPerfilBloques();
+ verBloques(`✦ ¡${hito} puntos! Poder infinito: explotan ${celdas.size} gemas ${GEMAS[color].nombre}. Sigue jugando ∞`,celdas);
+ tono(880);setTimeout(()=>tono(1174),160);await esperar(650);
+ celdas.forEach(i=>BL.tablero[i]=null);
+ for(let c=0;c<N;c++){const col=[];for(let r=N-1;r>=0;r--)if(BL.tablero[r*N+c]!==null)col.push(BL.tablero[r*N+c]);
+  for(let r=N-1,k=0;r>=0;r--,k++)BL.tablero[r*N+c]=k<col.length?col[k]:aleaGema()}
+ verBloques("Sigue juntando gemas ∞");await esperar(240)}
+
 async function resolverBloques(){const tk=token;let cadena=0;
  while(true){const ex=explosion(),m=ex.celdas;if(!m.size)break;cadena++;
   if(ex.hubo)BL.explosiones++;
   BL.puntos+=m.size*10*cadena+(ex.hubo?150*cadena:0);BL.juntadas+=m.size;guardarPerfilBloques();
+  (BL.hitosPendientes=BL.hitosPendientes||[]);while(BL.hitos&&BL.hitos.length&&BL.puntos>=BL.hitos[0])BL.hitosPendientes.push(BL.hitos.shift());
   verBloques(ex.hubo?`💥 ¡Línea de explosión! ${m.size} gemas de una vez`:cadena>1?`¡Combo x${cadena}! Las gemas caen y se juntan solas`:"¡Muy bien! Gemas juntadas",m,ex.lineas);
   tono(ex.hubo?880:520+cadena*130);await esperar(ex.hubo?520:300);if(tk!==token)return;
   m.forEach(i=>BL.tablero[i]=null);
@@ -774,26 +795,20 @@ async function resolverBloques(){const tk=token;let cadena=0;
    for(let r=N-1;r>=0;r--)if(BL.tablero[r*N+c]!==null)col.push(BL.tablero[r*N+c]);
    for(let r=N-1,k=0;r>=0;r--,k++)BL.tablero[r*N+c]=k<col.length?col[k]:aleaGema()}
   verBloques(cadena>1?`¡Combo x${cadena}!`:"Sigue juntando gemas");await esperar(240);if(tk!==token)return}
- if(!BL.calma&&BL.juntadas>=BL.meta){BL.fin=true;guardarPerfilBloques();
-  return finalJuego(`¡Nivel ${BL.nivel} completado!`,
-   `Juntaste ${BL.juntadas} gemas brillantes. Sin reloj, sin vidas: a tu ritmo, como debe ser.`,
-   `<b>Tu partida:</b> ${BL.puntos} puntos · ${BL.movimientos} movimientos · Meta ${BL.meta} gemas superada`,
-   [[`Nivel ${BL.nivel+1}: meta ${BL.meta+20}`,`bloques(${BL.nivel+1})`],
-    ["Seguir en este tablero ∞",`seguirBloques()`,true],
-    ["Repetir nivel",`bloques(${BL.nivel})`,true],["Juegos","menu()",true]])}
+ if(BL.hitosPendientes&&BL.hitosPendientes.length){const h=BL.hitosPendientes.shift();await poderHito(h);return resolverBloques()}
  if(!buscarJugada()){verBloques("No quedan jugadas: mezclando gemas…");await esperar(600);
-  hacerTablero();verBloques("Tablero nuevo. Toca dos gemas vecinas")}}
+  hacerTablero();verBloques("Tablero nuevo. Arrastra una gema hacia su vecina")}}
 function seguirBloques(){BL.meta+=40;BL.fin=false;verBloques(`Sigue jugando: nueva meta ${BL.meta} gemas`)}
 async function tocarGema(i){if(BL.ocupado||BL.fin)return;const tk=token;tono(440);
- if(BL.sel===null){BL.sel=i;verBloques("Ahora toca una gema vecina para cambiarlas");return}
- if(BL.sel===i){BL.sel=null;verBloques("Toca dos gemas vecinas");return}
+ if(BL.sel===null){BL.sel=i;verBloques("Ahora arrastra o toca una gema vecina");return}
+ if(BL.sel===i){BL.sel=null;verBloques("Arrastra una gema hacia su vecina");return}
  const a=BL.sel;BL.sel=null;
  const ra=Math.floor(a/N),ca=a%N,rb=Math.floor(i/N),cb=i%N;
  if(Math.abs(ra-rb)+Math.abs(ca-cb)!==1){BL.sel=i;verBloques("Deben estar una al lado de la otra");return}
  BL.ocupado=true;BL.movimientos++;intercambiar(a,i);verBloques("Cambiando gemas…");await esperar(190);if(tk!==token)return;
  if(!coincidencias().size){intercambiar(a,i);verBloques("Ese cambio no junta tres. Prueba otro");await esperar(190)}
  else await resolverBloques();
- BL.ocupado=false;if(!BL.fin)verBloques("Toca dos gemas vecinas")}
+ BL.ocupado=false;if(!BL.fin)verBloques("Arrastra una gema hacia su vecina")}
 function pistaBloques(){const m=buscarJugada();if(!m)return;
  verBloques("Mira las dos gemas que brillan: cámbialas");
  [...document.querySelectorAll(".celda")].forEach((el,i)=>{if(m.includes(i))el.classList.add("pista")});tono(760)}
@@ -805,9 +820,9 @@ const REGLAS={
   <p>Al terminar las conversaciones verás tu resultado y lo que hiciste muy bien.</p>`],
  cartas:["Cómo jugar · Cartas",`<p><b>Uno ∞:</b> juega una carta del mismo color o número que la del centro. ⊘ salta, ⇄ reversa, +2 y +4 hacen robar y perder turno; el comodín ∞ te deja elegir color. Gana quien se queda sin cartas.</p>
   <p><b>Brisca:</b> 40 cartas, hay un palo de triunfo. Gana la baza la carta más fuerte del palo que salió, o un triunfo. Puntos: as 11, tres 10, rey 4, caballo 3, sota 2. Total 120.</p>`],
- bloques:["Cómo jugar · Bloques de colores",`<p>Toca dos gemas vecinas para cambiarlas de sitio.</p>
+ bloques:["Cómo jugar · Bloques de colores",`<p>Arrastra una gema con el dedo hacia una vecina para cambiarlas de sitio (o toca las dos).</p>
   <p>Si juntas <b>tres o más gemas iguales</b> en fila o columna, desaparecen, caen nuevas y pueden encadenarse <b>combos</b> que multiplican puntos.</p>
-  <p>Cada gema tiene color y forma propios, para reconocerla de dos maneras. Llega a la meta del nivel sin reloj y sin vidas. Si te atascas, usa la <b>Pista</b>. Tu nivel y tu récord se guardan en este teléfono, y el <b>Modo calma</b> no tiene objetivo numérico: solo juntar gemas a tu ritmo.</p><p><b>Línea de explosión:</b> junta <b>4 gemas</b> y explota toda la fila o columna; junta <b>5</b> y explota en cruz. Al completar la meta puedes seguir en el mismo tablero.</p>`]
+  <p>Cada gema tiene color y forma propios, para reconocerla de dos maneras. Es <b>infinito</b>: sin niveles, sin reloj y sin vidas; los puntos no tienen límite. <b>Arrastra</b> una gema con el dedo hacia su vecina. Al llegar a <b>200, 400 y 1000 puntos</b> se celebra con un poder que explota un color entero, sin cortar la partida. Tu récord se guarda en este teléfono.</p><p><b>Línea de explosión:</b> junta <b>4 gemas</b> y explota toda la fila o columna; junta <b>5</b> y explota en cruz. Tras muchas gemas aparece una séptima gema, muy suave.</p>`]
 };
 REGLAS.culebrita=["Cómo jugar · Culebrita infinita",`<p>Guía la culebrita azul <b>deslizando el dedo</b> por la pantalla, hacia donde quieras que gire. Sin mando: solo tu dedo.</p>
  <p>Cada <b>∞ dorado</b> que comes te hace crecer <b>exactamente un redondito</b>. Sin niveles: 200 infinitos comidos son 200 redonditos más.</p>
@@ -815,11 +830,11 @@ REGLAS.culebrita=["Cómo jugar · Culebrita infinita",`<p>Guía la culebrita azu
  <p>La velocidad sube muy suave cada 5 infinitos, con tope de calma: nunca se vuelve frenética.</p>`];
 /* envolver Leer según juego actual */
 const _leer=leer;
-leer=function(){const h=document.querySelector(".barra h2")?.textContent||"";
+leer=function(){const h=(document.querySelector(".barra h2")||document.querySelector(".portada h1"))?.textContent||""; /* v17: Leer también en portada (h1), no solo en juego (h2) */
  if(h.includes("socializar")||h==="Escuela"||h==="Casa"||h==="Lugares públicos"||h.includes("practicamos"))
   return paginaLeer(REGLAS.social[0],REGLAS.social[1],()=>{if(S)verSocial();else temasSocial()});
  if(h.includes("Culebrita"))return paginaLeer(REGLAS.culebrita[0],REGLAS.culebrita[1],()=>{if(CU&&CU.running){verCulebrita();reanudarCulebrita()}else portadaCulebrita()});
- if(h.includes("Bloques"))return paginaLeer(REGLAS.bloques[0],REGLAS.bloques[1],()=>BL?verBloques("Toca dos gemas vecinas"):portadaBloques());
+ if(h.includes("Bloques")){window.__leerBloquesTablero=!!document.getElementById("tablero");return paginaLeer(REGLAS.bloques[0],REGLAS.bloques[1],()=>window.__leerBloquesTablero&&BL?verBloques('Arrastra una gema hacia su vecina'):portadaBloques());}
  if(h.includes("Cartas")||h.includes("Uno")||h.includes("Brisca")||h.includes("Elige"))
   return paginaLeer(REGLAS.cartas[0],REGLAS.cartas[1],()=>modosCartas());
  _leer()};
@@ -874,7 +889,7 @@ function portadaCulebrita(){token++;pararCulebrita();volverLeer=()=>portadaCuleb
   </div>
  </div></div>`);
  dibujarCulebritaPortada(document.getElementById("portada-c-cv"),true)}
-const CNX=22,CNY=43,CC=30;
+const CNX=20,CNY=32,CC=30;
 function velocidadCulebrita(comidos,base){ /* muy suave: -3ms cada 5 ∞, tope calma */
  return Math.max(base-45,120,base-Math.floor(comidos/5)*3)}
 function culebrita(){token++;clipActual="juego-culebrita-reglas";
@@ -888,7 +903,7 @@ function verCulebrita(){volverLeer=()=>{verCulebrita();reanudarCulebrita()};
  pantalla(`<div class="fondo-culebrita">
   <div class="barra"><button class="atras" onclick="portadaCulebrita()" aria-label="Salir">←</button><h2>Culebrita ∞</h2>
   <button class="atras" id="c-pause" onclick="pausaCulebrita()" aria-label="Pausa o seguir">${CU&&CU.paused?"▶":"❚❚"}</button></div>
-  <div id="c-arenaWrap"><div id="c-arena"><canvas id="c-cv" width="660" height="1290" aria-label="Arena de la Culebrita"></canvas></div></div>
+  <div id="c-arenaWrap"><div id="c-arena"><canvas id="c-cv" width="600" height="960" aria-label="Arena de la Culebrita"></canvas></div></div>
   <div id="c-msg" aria-live="polite">${CU?CU.msg:""}</div>
   <nav class="c-strip" aria-label="Culebrita: indicadores, Leer, Escuchar y Silenciar">
    <button onclick="infoCulebrita('comidos')" aria-label="Infinitos comidos"><small>Comidos ∞</small><strong class="gold" id="c-score">${CU?CU.comidos:0}</strong></button>
@@ -901,8 +916,8 @@ function verCulebrita(){volverLeer=()=>{verCulebrita();reanudarCulebrita()};
  ajustarArenaCulebrita();dibujarCulebrita(1);gestosCulebrita()}
 function ajustarArenaCulebrita(){const wrap=document.getElementById("c-arenaWrap"),cv=document.getElementById("c-cv");
  if(!wrap||!cv)return;
- const w=Math.max(240,Math.min(wrap.clientWidth-8,(wrap.clientHeight-8)*660/1290,460));
- cv.style.width=w+"px";cv.style.height=(w*1290/660)+"px"}
+ const w=Math.max(240,Math.min(wrap.clientWidth-8,(wrap.clientHeight-8)*600/960,460));
+ cv.style.width=w+"px";cv.style.height=(w*960/600)+"px"}
 function colocarInfinito(){do{CU.food={x:Math.floor(Math.random()*CNX),y:Math.floor(Math.random()*CNY)}}
  while(CU.snake.some(s=>s.x===CU.food.x&&s.y===CU.food.y))}
 function arrancarTimerCulebrita(){if(!CU)return;clearInterval(CU.timer);
@@ -953,9 +968,9 @@ function loopCulebrita(){if(!CU||!CU.running)return;
  dibujarCulebrita(t);requestAnimationFrame(loopCulebrita)}
 function dibujarCulebrita(t){const cv=document.getElementById("c-cv");if(!cv||!CU)return;
  const ctx=cv.getContext("2d");
- const g=ctx.createRadialGradient(330,560,80,330,645,820);
+ const g=ctx.createRadialGradient(300,430,80,300,480,640);
  g.addColorStop(0,"#16406f");g.addColorStop(1,"#071c36");
- ctx.fillStyle=g;ctx.fillRect(0,0,660,1290);
+ ctx.fillStyle=g;ctx.fillRect(0,0,600,960);
  ctx.fillStyle="rgba(255,255,255,.10)";
  for(let i=0;i<CNX;i++)for(let j=0;j<CNY;j++){ctx.beginPath();ctx.arc(i*CC+CC/2,j*CC+CC/2,1.8,0,7);ctx.fill()}
  /* ∞ comida: grande, halo fuerte y contorno oscuro = contraste visión baja */
@@ -1101,5 +1116,22 @@ if(location.search.includes("autotest")){(async()=>{await new Promise(r=>setTime
 .c-strip button:nth-child(n+4){min-height:48px!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-size:16px!important;font-weight:800!important}
 .c-strip button:nth-child(2),.c-strip button:nth-child(3),.c-strip button:nth-child(5),.c-strip button:nth-child(6){border-left:1px solid #e7d9ae!important;border-radius:0!important}
 #c-arena{width:100%!important;height:100%!important}#c-cv{width:100%!important;height:100%!important;display:block!important}
+</style>
+
+<style>/* Bloque C 2027-01-01: barra unica marina Leer·Escuchar·Silenciar, mismo sitio, sin tapar ni cortar */
+.ok-linea,.lectura,#mainBtns,#renglon,.bar3,#d-lectura{background:linear-gradient(180deg,#16406f,#0d2c52)!important;border:2px solid #d9a92c!important;border-radius:999px!important;box-shadow:0 10px 26px rgba(7,28,54,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;padding:3px!important}
+.ok-linea button,.lectura button,#mainBtns button,#renglon button,.bar3 button,#d-lectura button{background:transparent!important;color:#fff!important;border:0!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-weight:800!important;min-height:48px!important}
+.ok-linea button+button,.lectura button+button,#mainBtns button+button,#renglon button+button,.bar3 button+button{border-left:1px solid rgba(217,169,44,.45)!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns button.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns button:active,#renglon button:active{background:#f2c14e!important;color:#0d2c52!important;border-radius:999px!important}
+.ok-linea svg,.lectura svg,#mainBtns svg,#renglon svg{stroke:#fff!important;color:#fff!important}
+.ok-linea button.on svg,#mainBtns button.on svg,#renglon button.on svg{stroke:#0d2c52!important;color:#0d2c52!important}
+#tablero{touch-action:none}.celda{touch-action:none}
+.c-strip{background:linear-gradient(180deg,#16406f,#0d2c52)!important;border:2px solid #d9a92c!important;color:#fff!important}
+.c-strip button{color:#fff!important;background:transparent!important}
+.c-strip small{color:#bcd6f2!important}.c-strip strong{color:#fff!important}.c-strip strong.gold{color:#f2c14e!important}
+</style>
+<style>/* v17: sin óvalo huérfano en Leer de la franja Culebrita (borde de capa vieja) */
+.c-strip button:nth-child(n+4){border:0!important;border-radius:0!important;box-shadow:none!important}
+.c-strip button:nth-child(5),.c-strip button:nth-child(6){border-left:1px solid rgba(217,169,44,.45)!important}
 </style>
 </body></html>

@@ -236,7 +236,7 @@ const FRASES_DIA=['Necesito ayuda, por favor.','Necesito un momento para pensarl
 const fraseDia=FRASES_DIA[Math.floor(Date.now()/864e5)%FRASES_DIA.length];
 let S=JSON.parse(localStorage.getItem('socializar-progress')||'{"done":{},"frases":[],"fav":[]}');if(!S.fav)S.fav=[];let soloFav=false;
 let muted=localStorage.getItem('okapizo-muted')==='1';
-let voz=localStorage.getItem('okapizo-voz')||'mujer';let idioma=localStorage.getItem('ok-lang')||'es';
+let voz=localStorage.getItem('okapizo-voz')||'mujer';let idioma=localStorage.getItem('ok-lang')||localStorage.getItem('okapizo-lang')||'es';
 let cur=null,level=0,chosen=null,view='home',pageEnsayar=0,pageFrases=0;
 const app=document.getElementById('app');
 function save(){localStorage.setItem('socializar-progress',JSON.stringify(S))}
@@ -282,7 +282,7 @@ function panelVoz(){return `<div class="row">
 <button class="chip ${voz==='hombre'?'on':''}" onclick="setVoz('hombre')">${L('Voz hombre',"Man's voice")}</button>
 <button class="chip ${idioma==='es'?'on':''}" onclick="setIdioma('es')" aria-label="Clips en español">ES</button>
 <button class="chip ${idioma==='en'?'on':''}" onclick="setIdioma('en')" aria-label="Clips en inglés">EN</button></div>`}
-function setIdioma(l){idioma=l;localStorage.setItem('ok-lang',l);render();aviso(l==='en'?'Listen and phrases play in English with the chosen voice.':'Escuchar sonará en español con la voz elegida')}
+function setIdioma(l){idioma=l;localStorage.setItem('ok-lang',l);localStorage.setItem('okapizo-lang',l);render();aviso(l==='en'?'Listen and phrases play in English with the chosen voice.':'Escuchar sonará en español con la voz elegida')}
 function esFav(f){return S.fav.includes(f)}
 function toggleFav(f){if(esFav(f))S.fav=S.fav.filter(x=>x!==f);else{S.fav.push(f);if(!S.frases.includes(f))S.frases.push(f)}save();render();aviso(esFav(f)?L('Frase favorita guardada','Favourite phrase saved'):L('Favorita quitada','Favourite removed'))}
 function estrellaFav(f,clase){return `<button class="fav ${clase||''} ${esFav(f)?'on':''}" aria-pressed="${esFav(f)}" aria-label="${esFav(f)?'Quitar de favoritas':'Guardar en favoritas'}" onclick="event.stopPropagation();toggleFav(${q(f)})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>`}
@@ -598,7 +598,7 @@ function render(){document.body.classList.remove('leer-open');document.body.clas
   const c=CATS[cur],sit=c.sit[level];
   h=hero(tr(c.n)+' · '+L('Nivel','Level')+' '+(level+1),true,c.img,'scene-'+cur,true)
   +`<main class="sheet">
-  <div class="card qcard" onclick="speak(${q(sit[0])},'Elige una respuesta tocándola: suena tu frase y escuchas qué pasa después.')"><p class="q">${tr(sit[0])}</p><p class="sub">${L('¿Qué puedes decir? Tócame para oír la situación y elige a tu ritmo, sin perder.','What can you say? Tap me to hear the situation and choose at your pace, without losing.')}</p></div>`
+  <div class="card qcard" onclick="speak(${q(sit[0])},'Elige una respuesta tocándola: suena tu frase y escuchas qué pasa después.')"><p class="q">${tr(sit[0])}</p><p class="sub">${L('¿Qué puedes decir? Elige una respuesta a tu ritmo, sin perder: tu frase suena al tocarla.','What can you say? Choose an answer at your pace, without losing: your phrase sounds when you tap it.')}</p></div>`
   +sit[1].map((o,i)=>`<button class="opt" onclick="choose(${i})"><span>${tr(o[0])}</span></button>`).join('')
   +panelVoz()
   +leerEscuchar('Te doy la bienvenida a '+c.n+', nivel '+(level+1)+'. '+sit[0]+' Puedes decir: '+sit[1].map(o=>o[0]).join(' O también: ')+' Toca una respuesta y mira qué pasa después. Ninguna respuesta castiga.')
@@ -966,5 +966,8 @@ if(typeof setIdioma==='function'){
 <style>/* ajuste0046b */
 @media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
 .c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+<style>/* v17: escena sin caras cortadas en pantallas bajas (encuadre hacia las personas) */
+.scene:not(.scene-home):not(.scene-mini){object-position:center 58%!important}
 </style>
 </body></html>

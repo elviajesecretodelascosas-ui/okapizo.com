@@ -336,6 +336,7 @@ button{min-width:0;overflow-wrap:break-word}
   </div>
 
   <section id="home">
+    <div id="perfilesHome" aria-label="Tu mesa: toca una foto para poner nombre y foto de tu familia"></div>
     <div class="decks" id="gameOpts"></div>
     <div id="diffHome" role="group" aria-label="Nivel del rival"><span class="dh-lab">Rival</span>
       <button class="pill" data-diffhome="basico">Calma</button>
@@ -385,7 +386,7 @@ let S={level:+(localStorage.getItem('cartas-nivel')||1),unlocked:+(localStorage.
  rounds:+(localStorage.getItem('cartas-rondas')||0),
  game:['brisca','uno'].includes(localStorage.getItem('cartas-juego'))?localStorage.getItem('cartas-juego'):'brisca',
  diff:localStorage.getItem('cartas-dificultad')||'medio'};
-let idioma=localStorage.getItem('ok-lang')||'es';
+let idioma=localStorage.getItem('ok-lang')||localStorage.getItem('okapizo-lang')||'es';
 let voice=localStorage.getItem('okapizo-voz');if(voice==='f')voice='mujer';if(voice==='m')voice='hombre';if(!voice)voice='mujer';
 let muted=localStorage.getItem('okapizo-muted')==='1';
 let G=null,gameSeq=0,audioCtx=null,musicTimer=null;
@@ -518,7 +519,8 @@ async function shareVictory(){
  }catch(e){if(e&&e.name==='AbortError'){done('');return}
   try{await navigator.clipboard.writeText(text);done('Texto copiado: pégalo donde quieras compartirlo ')}
   catch(_){done(text)}}}
-const pname=p=>p===0?'Tú':RIVALS[p-1].name;
+const YO={name:localStorage.getItem('cartas-yo')||'Tú',photo:localStorage.getItem('cartas-yo-foto')||null};
+const pname=p=>p===0?YO.name:RIVALS[p-1].name;
 const winnerPhrase=(p,what='')=>p===0?`¡Ganaste tú${what?' '+what:''}!`:`¡Ganó ${pname(p)}${what?' '+what:''}!`;
 window.__announcements=[];
 function announceWinner(title,detail='',clipKey=null){
@@ -692,16 +694,18 @@ function paintLeer(){
  document.querySelectorAll('#leer p').forEach(p=>p.onclick=()=>speak(p.textContent));
  $('vMujer').onclick=()=>{voice='mujer';localStorage.setItem('okapizo-voz',voice);localStorage.setItem('ok-voice','madre');paintLeer();speakKey('bienvenida',WELCOME)};
  $('vHombre').onclick=()=>{voice='hombre';localStorage.setItem('okapizo-voz',voice);localStorage.setItem('ok-voice','padre');paintLeer();speakKey('bienvenida',WELCOME)};
- $('vES').onclick=()=>{idioma='es';localStorage.setItem('ok-lang',idioma);paintLeer();speakKey('bienvenida',WELCOME)};
- $('vEN').onclick=()=>{idioma='en';localStorage.setItem('ok-lang',idioma);paintLeer();speakKey('bienvenida',WELCOME)};
+ $('vES').onclick=()=>{idioma='es';localStorage.setItem('ok-lang',idioma);localStorage.setItem('okapizo-lang',idioma);paintLeer();speakKey('bienvenida',WELCOME)};
+ $('vEN').onclick=()=>{idioma='en';localStorage.setItem('ok-lang',idioma);localStorage.setItem('okapizo-lang',idioma);paintLeer();speakKey('bienvenida',WELCOME)};
  wireSettings() }
 /* ===== Escena común: rivales separados, mesa como el borrador ===== */
 function paintRivals(info,turn=-1,folded=[]){
- $('rivals').innerHTML=RIVALS.map((r,i)=>`<div class="rival ${turn===i+1?'turn':''} ${folded.includes(i+1)?'folded':''}">
+ $('rivals').innerHTML=RIVALS.map((r,i)=>`<div class="rival ${turn===i+1?'turn':''} ${folded.includes(i+1)?'folded':''}" data-rival="${i}" title="Toca para poner su nombre y foto">
   ${r.photo?`<img src="${r.photo}" alt="">`:r.avatar&&r.avatar!=='🤖'?`<div class="rivalAvatar">${r.avatar}</div>`:`<img src="${r.img}" alt="">`}
-  <span class="tag">${r.name}<small>${info?info(i+1):'listo'}</small></span></div>`).join('')}
+  <span class="tag">${r.name}<small>${info?info(i+1):'listo'}</small></span><span class="pf-cam rival-cam">📷</span></div>`).join('');
+ document.querySelectorAll('#rivals [data-rival]').forEach(el=>el.onclick=()=>editarPerfil(+el.dataset.rival+1));}
+let datosAbiertos=false;
 function paintPath(){
- $('chipLevel').innerHTML=ICO.escudo+`Nivel ${S.level} · ${S.rounds}/3`;
+ $('chipLevel').innerHTML=ICO.escudo+`Nivel ${S.level} · ${S.rounds}/3 ${datosAbiertos?'▴':'▾'}`;document.body.classList.toggle('datos-recogidos',!datosAbiertos);$('chipLevel').onclick=()=>{datosAbiertos=!datosAbiertos;paintPath()};
  $('path').innerHTML=[1,2,3,4,5].map(n=>`${n>1?'<div class="line"></div>':''}
   <div class="node ${n<S.unlocked?'done':n===S.level?'on':''}" data-level="${n}">${n}${n>S.unlocked?'<small></small>':''}</div>`).join('');
  document.querySelectorAll('#path .node').forEach(el=>el.onclick=()=>{const n=+el.dataset.level;
@@ -715,6 +719,45 @@ function preview(){
  else{$('tinfo').textContent='Uno · 108 cartas';
   $('center').innerHTML=`<div>${backCard('','Robar')}<div class="slotlab">Mazo</div></div>
    <div>${unoCard({w:0,n:7},'land')}<div class="slotlab">Centro</div></div>`}}
+
+function paintPerfiles(){
+ const el=document.getElementById('perfilesHome');if(!el)return;
+ const todos=[{name:YO.name,photo:YO.photo,img:null,yo:true},...RIVALS];
+ el.innerHTML='<div class="pf-titulo">Tu mesa · toca una foto y pon a tu familia</div><div class="pf-fila">'+
+  todos.map((r,i)=>`<button class="pf" data-pf="${i}" aria-label="Editar perfil de ${r.name}">
+   <span class="pf-foto">${r.photo?`<img src="${r.photo}" alt="">`:r.img?`<img src="${r.img}" alt="">`:'<span class="pf-ini">∞</span>'}<span class="pf-cam">📷</span></span>
+   <span class="pf-nombre">${r.name}</span></button>`).join('')+'</div>';
+ el.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>editarPerfil(+b.dataset.pf));
+}
+function editarPerfil(i){
+ const esYo=i===0, r=esYo?YO:RIVALS[i-1];
+ let ov=document.getElementById('pfEditor');
+ if(!ov){ov=document.createElement('div');ov.id='pfEditor';document.body.appendChild(ov);}
+ ov.innerHTML=`<div class="pf-caja"><h3>${esYo?'Tu perfil':'Perfil de tu mesa'}</h3>
+  <p>Nombre y foto se guardan solo en este teléfono. Juega como con mamá, papá o tu tía.</p>
+  <input id="pfNombre" maxlength="12" value="${r.name.replace(/"/g,'&quot;')}" placeholder="Mamá, Papá, Tía…" aria-label="Nombre">
+  <label class="pf-fotoBtn">📷 Poner foto<input type="file" id="pfFoto" accept="image/*" hidden></label>
+  <div class="pf-botones"><button id="pfGuardar">Guardar</button><button id="pfCerrar">Cerrar</button></div></div>`;
+ ov.classList.add('on');
+ const guardarFoto=dataUrl=>{
+   if(esYo){YO.photo=dataUrl;try{localStorage.setItem('cartas-yo-foto',dataUrl)}catch(e){}}
+   else{RIVALS[i-1].photo=dataUrl;try{localStorage.setItem('cartas-rival-foto'+(i-1),dataUrl)}catch(e){}}
+   paintPerfiles();paintRivals();};
+ ov.querySelector('#pfFoto').onchange=e=>{
+   const file=e.target.files&&e.target.files[0];if(!file)return;
+   const url=URL.createObjectURL(file),im=new Image();
+   im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;
+     const lado=Math.min(im.width,im.height);
+     c.getContext('2d').drawImage(im,(im.width-lado)/2,Math.max(0,(im.height-lado)*.18),lado,lado,0,0,256,256);
+     URL.revokeObjectURL(url);guardarFoto(c.toDataURL('image/jpeg',.85));};
+   im.src=url;};
+ ov.querySelector('#pfGuardar').onclick=()=>{
+   const n=ov.querySelector('#pfNombre').value.trim().slice(0,12);
+   if(n){if(esYo){YO.name=n;localStorage.setItem('cartas-yo',n)}
+         else{RIVALS[i-1].name=n;localStorage.setItem('cartas-rival'+(i-1),n)}}
+   ov.classList.remove('on');paintPerfiles();paintRivals();paintLeer();};
+ ov.querySelector('#pfCerrar').onclick=()=>ov.classList.remove('on');
+}
 function paintHome(){
  document.body.classList.add('home');
  paintPath();
@@ -724,7 +767,7 @@ function paintHome(){
   .map(([g,t,sub,fan])=>`<button class="deckopt" data-game="${g}" aria-label="Jugar a ${t}"><span class="deckfan">${fan}</span><span class="deckname">${t}<small>${sub}</small></span></button>`).join('');
  document.querySelectorAll('#gameOpts .deckopt').forEach(b=>b.onclick=()=>{
   S.game=b.dataset.game;save();document.body.classList.remove('home');paintLeer();startGame()});
- paintDiffHome();paintStats()}
+ paintDiffHome();paintStats();paintPerfiles()}
 function paintDiffHome(){document.querySelectorAll('[data-diffhome]').forEach(b=>{
  b.classList.toggle('sel',b.dataset.diffhome===S.diff);
  b.onclick=()=>{S.diff=b.dataset.diffhome;save();paintDiffHome();paintLeer();
@@ -1171,5 +1214,56 @@ if(btn)btn.onclick=function(){
 <style>/* ajuste0046b */
 @media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
 .c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+
+<style>/* Bloque C 2027-01-01: barra unica marina Leer·Escuchar·Silenciar, mismo sitio, sin tapar ni cortar */
+.ok-linea,.lectura,#mainBtns,#renglon,.bar3,#d-lectura{background:linear-gradient(180deg,#16406f,#0d2c52)!important;border:2px solid #d9a92c!important;border-radius:999px!important;box-shadow:0 10px 26px rgba(7,28,54,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;padding:3px!important}
+.ok-linea button,.lectura button,#mainBtns button,#renglon button,.bar3 button,#d-lectura button{background:transparent!important;color:#fff!important;border:0!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-weight:800!important;min-height:48px!important}
+.ok-linea button+button,.lectura button+button,#mainBtns button+button,#renglon button+button,.bar3 button+button{border-left:1px solid rgba(217,169,44,.45)!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns button.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns button:active,#renglon button:active{background:#f2c14e!important;color:#0d2c52!important;border-radius:999px!important}
+.ok-linea svg,.lectura svg,#mainBtns svg,#renglon svg{stroke:#fff!important;color:#fff!important}
+.ok-linea button.on svg,#mainBtns button.on svg,#renglon button.on svg{stroke:#0d2c52!important;color:#0d2c52!important}
+</style>
+
+<style>/* Bloque C Cartas: mesa protagonista, perfiles, datos recogibles */
+body.datos-recogidos #path,body.datos-recogidos #chipMission{display:none!important}
+#chipLevel{cursor:pointer}
+.scene{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+.rivals{gap:8px!important;padding:2px 10px!important}
+.rival{position:relative!important;cursor:pointer}
+.rival img{height:64px!important;border-radius:50%!important;width:64px!important;margin:0 auto!important;object-position:center 22%}
+.rivalAvatar{height:64px!important}
+.rival .tag{font-size:14px!important}
+.rival-cam{position:absolute;top:44px;right:calc(50% - 38px)}
+.table{flex:1 1 auto!important;min-height:220px!important;margin:4px 8px!important;border-radius:30px!important;
+ background:radial-gradient(115% 100% at 50% 36%,#1d5a8f 0%,#123f6e 58%,#0a2a4d 100%)!important;
+ border:3px solid rgba(217,169,44,.65)!important;box-shadow:inset 0 18px 44px rgba(0,0,0,.5),0 16px 38px rgba(0,0,0,.4)!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important}
+.center{transform:scale(1.12)}
+.hand{gap:6px!important;padding:4px 6px!important}
+.msg{font-size:16px!important;font-weight:800!important;min-height:22px!important;text-align:center}
+#perfilesHome{padding:4px 10px 2px;text-align:center}
+.pf-titulo{color:#cfe0ff;font-weight:800;font-size:13.5px;margin-bottom:6px}
+.pf-fila{display:flex;justify-content:center;gap:14px}
+.pf{background:none;border:0;color:#fff;cursor:pointer;font-family:inherit;padding:0}
+.pf-foto{position:relative;display:block;width:62px;height:62px;border-radius:50%;overflow:visible;border:2.5px solid #d9a92c;background:#123f6e}
+.pf-foto img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 22%;display:block}
+.pf-ini{display:flex;align-items:center;justify-content:center;height:100%;font-size:30px;color:#f2c14e}
+.pf-cam{position:absolute;right:-4px;bottom:-4px;font-size:11px;background:#fff;border:1.5px solid #d9a92c;border-radius:999px;padding:2.5px;line-height:1;z-index:2}
+.pf-nombre{display:block;margin-top:4px;font-weight:900;font-size:14px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pfEditor{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(7,28,54,.6);padding:22px}
+#pfEditor.on{display:flex}
+.pf-caja{background:linear-gradient(180deg,#fff,#eef6fd);border:3px solid #d9a92c;border-radius:26px;padding:22px;text-align:center;max-width:360px;width:100%;color:#0d2c52}
+.pf-caja h3{margin:0 0 6px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:22px}
+.pf-caja p{margin:0 0 14px;color:#33506f;font-weight:600;font-size:14.5px;line-height:1.45}
+.pf-caja input[type=text],.pf-caja #pfNombre{width:100%;box-sizing:border-box;padding:13px;border:2px solid #b9d2e6;border-radius:14px;font-size:17px;font-weight:700;text-align:center;margin-bottom:10px}
+.pf-fotoBtn{display:block;background:#123f6e;color:#fff;border-radius:999px;padding:13px;font-weight:900;cursor:pointer;margin-bottom:12px}
+.pf-botones{display:flex;gap:10px}.pf-botones button{flex:1;border:0;border-radius:999px;padding:14px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
+#pfGuardar{background:linear-gradient(180deg,#ffd968,#f2c14e);color:#0d2c52}
+#pfCerrar{background:#e3edf7;color:#0d2c52}
+#mainBtns{position:sticky!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;z-index:40!important;margin:6px 10px calc(8px + env(safe-area-inset-bottom))!important}
+.winner.show{font-size:24px!important}
+@media(max-height:700px){.rival img{height:50px!important;width:50px!important}.table{min-height:170px!important}.pf-foto{width:50px;height:50px}}
+#mainBtns .btn,#mainBtns button{color:#fff!important}#mainBtns .btn svg{stroke:#fff!important;color:#fff!important}.rival img{width:72px!important;height:72px!important}
 </style>
 </body></html>

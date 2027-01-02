@@ -130,15 +130,25 @@ function htmlConfig(){
   +'<div class="cn-config">'
   +(estado.sesion
     ?'<p class="cn-ok">✓ '+T('Conecta está activo en este teléfono. Al ingresar no se pide clave.','Conecta is active on this phone. No key is asked when you enter.')+'</p>'
-    :'<label for="cn-nombre">'+T('Tu nombre para tu familia','Your name for your family')+'</label>'
-     +'<input id="cn-nombre" type="text" maxlength="80" value="'+esc(nombre)+'" autocomplete="name">'
-     +'<button class="sos-accion principal" data-cn-activar>'+T('Activar Conecta en este teléfono','Turn on Conecta on this phone')+'</button>'
-     +'<p class="sos-nota">'+T('Sin clave y sin código: la sesión queda guardada en este teléfono.','No key and no code: the session stays saved on this phone.')+'</p>')
+    :'')
+  /* El nombre SIEMPRE se puede registrar o corregir aqui: una sesion
+     creada sola (avisos/Conecta) sin nombre dejaba a la persona como
+     "Contacto" y sin forma de registrarse. */
+  +'<label for="cn-nombre">'+T('Tu nombre para tu familia','Your name for your family')+'</label>'
+  +'<input id="cn-nombre" type="text" maxlength="80" value="'+esc(nombre)+'" autocomplete="name">'
+  +'<button class="sos-accion principal" data-cn-activar>'+(estado.sesion
+    ?T('Guardar mi nombre','Save my name')
+    :T('Activar Conecta en este teléfono','Turn on Conecta on this phone'))+'</button>'
+  +'<p class="sos-nota">'+T('Sin clave y sin código: la sesión queda guardada en este teléfono.','No key and no code: the session stays saved on this phone.')+'</p>'
   +'<button class="sos-accion" data-cn-invitar '+(estado.sesion?'':'disabled')+'>'+T('Invitar a mi familia','Invite my family')+'</button>'
   +(estado.invitando?'<p class="sos-nota">'+esc(estado.invitando)+'</p>':'')
-  +'<button class="sos-accion" data-cn-avisos>'+T('Permitir avisos','Allow notifications')+'</button>'
+  +'<button class="sos-accion" data-cn-avisos>'+T('Activar avisos','Allow notifications')+'</button>'
   +'<p class="sos-nota">'+T('El aviso fuera de la app llega con el loguito de OKAPIZO.','The notification outside the app arrives with the OKAPIZO logo.')+'</p>'
-  +pushTxt+avisoTxt
+  +pushTxt
+  +'<button class="sos-accion principal" data-cn-instalar>'+T('Instalar OKAPIZO en tu teléfono','Install OKAPIZO on your phone')+'</button>'
+  +'<p class="sos-nota" id="cn-instalar-msg" role="status">'
+  +esc(window.OKAvisos?OKAvisos.mensajeInstalar(OKAvisos.instalada()?'instalada':(window.__okInstalar?'lista':'sin-prompt')):'')+'</p>'
+  +avisoTxt
   +'<button class="sos-accion" data-ir="conecta" data-clip="conecta">'+T('Volver a Conecta','Back to Conecta')+'</button>'
   +'</div>'+pie();
 }
@@ -162,7 +172,20 @@ async function cargarContactos(){
  const t=++tokenVista;estado.cargando=true;estado.error='';
  try{
   estado.sesion=await window.OKConecta.session();
+  /* Sesion desde la configuracion, nunca clave al ingresar: si ya hay
+     nombre guardado y la sesion se perdio, se recrea sola una vez. */
+  if(!estado.sesion&&nombreGuardado()){
+   try{estado.sesion=await window.OKConecta.ensureSession();}catch(e){}
+  }
+  if(estado.sesion&&nombreGuardado()){
+   try{await window.OKConecta.ensureProfile(nombreGuardado(),espacio(),'familia');}catch(e){}
+  }
   if(estado.sesion){
+   let invPend='';try{invPend=localStorage.getItem('okapizo-conecta-invite')||'';}catch(e){}
+   if(invPend&&!nombreGuardado()){
+    estado.aviso=T('Escribe tu nombre para entrar con tu familia. Sin clave, solo tu nombre.','Write your name to join your family. No key, just your name.');
+    estado.cargando=false;ir('conecta-config');return;
+   }
    try{await canjearPendiente();}catch(e){/* enlace caducado o ya usado: se sigue */}
    estado.contactos=await window.OKConecta.listContacts();
    /* Estudio miles: una rafaga de mensajes = una sola recarga, no una por mensaje. */
@@ -170,6 +193,13 @@ async function cargarContactos(){
    /* Aviso fuera: si ya dio permiso y hay sesion, suscribir sin molestar. */
    if('Notification' in window&&Notification.permission==='granted')
     window.OKConecta.subscribePush().catch(()=>{});
+  }
+  if(!estado.sesion){
+   let invPend2='';try{invPend2=localStorage.getItem('okapizo-conecta-invite')||'';}catch(e){}
+   if(invPend2&&!nombreGuardado()){
+    estado.aviso=T('Escribe tu nombre para entrar con tu familia. Sin clave, solo tu nombre.','Write your name to join your family. No key, just your name.');
+    estado.cargando=false;ir('conecta-config');return;
+   }
   }
  }catch(e){estado.error=T('No se pudo abrir Conecta. Revisa tu conexión e inténtalo otra vez.','Conecta could not open. Check your connection and try again.');}
  estado.cargando=false;
@@ -282,7 +312,8 @@ function enlazar(id){
     if('Notification' in window&&Notification.permission==='granted')
      window.OKConecta.subscribePush().catch(()=>{});
     ir('conecta');
-   }catch(e){estado.aviso=T('No se pudo activar. Revisa tu conexión e inténtalo otra vez.','It could not turn on. Check your connection and try again.');
+   }catch(e){estado.aviso=T('No se pudo activar. Revisa tu conexión e inténtalo otra vez.','It could not turn on. Check your connection and try again.')
+     +((e&&e.message)?' ('+e.message+')':'');
     render('conecta-config');}};
   const inv=document.querySelector('[data-cn-invitar]');
   if(inv)inv.onclick=async()=>{
@@ -300,16 +331,15 @@ function enlazar(id){
    render('conecta-config');};
   const avi=document.querySelector('[data-cn-avisos]');
   if(avi)avi.onclick=async()=>{
-   try{
-    if(!('Notification' in window)){estado.push=T('Este teléfono no permite avisos aquí.','This phone does not allow notifications here.');render('conecta-config');return;}
-    const r=await Notification.requestPermission();
-    if(r!=='granted'){estado.push=T('Sin avisos también puedes usar Conecta. Puedes permitirlos después.','You can use Conecta without notifications too. You can allow them later.');render('conecta-config');return;}
-    if(!estado.sesion){estado.push=T('Avisos permitidos. Al activar Conecta, el aviso llegará con el loguito de OKAPIZO.','Notifications allowed. When Conecta is on, the notification will arrive with the OKAPIZO logo.');render('conecta-config');return;}
-    const ok=await window.OKConecta.subscribePush();
-    estado.push=ok?T('✓ Avisos activos: fuera de la app llegarán con el loguito de OKAPIZO.','✓ Notifications on: outside the app they will arrive with the OKAPIZO logo.')
-     :T('Avisos permitidos, pero la suscripción no quedó confirmada en este teléfono.','Notifications allowed, but the subscription was not confirmed on this phone.');
-   }catch(e){estado.push=T('No se pudieron activar los avisos aquí.','Notifications could not turn on here.');}
+   /* Mismo ayudante que ingreso2: estado real, sin mandar a ajustes,
+      reintento de un toque. Si Chrome ya bloqueo, lo dice tal cual. */
+   if(window.OKAvisos){const r=await OKAvisos.pedir();estado.push=OKAvisos.mensaje(r);}
+   else estado.push=T('No se pudieron activar los avisos aquí.','Notifications could not turn on here.');
    render('conecta-config');};
+  const ins=document.querySelector('[data-cn-instalar]');
+  if(ins)ins.onclick=async()=>{
+   const m=document.getElementById('cn-instalar-msg');
+   if(window.OKAvisos&&m)m.textContent=OKAvisos.mensajeInstalar(await OKAvisos.instalar());};
  }
 }
 

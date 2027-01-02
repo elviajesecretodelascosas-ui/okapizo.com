@@ -75,11 +75,39 @@
     return true;
   }
 
+  /* Pre-chequeo real antes de navegar: si el proveedor Google no esta
+     activado en el proyecto, signInWithOAuth bota a una pagina blanca
+     con JSON (validation_failed, visto en movil real 2027-01-01).
+     Nunca navegar a ciegas: primero se pregunta a /auth/v1/settings. */
+  async function googleEnabled() {
+    if (!configured) return false;
+    try {
+      var r = await fetch(cfg.supabaseUrl + '/auth/v1/settings', {
+        headers: { apikey: cfg.supabaseAnonKey }
+      });
+      if (!r.ok) return null;
+      var d = await r.json();
+      return !!(d && d.external && d.external.google);
+    } catch (e) { return null; } /* null = no se pudo comprobar */
+  }
+
   async function signInWithGoogle() {
+    var activado = await googleEnabled();
+    if (!activado) {
+      var err = new Error(activado === null ? 'Google sin conexion' : 'Google no activado');
+      err.code = activado === null ? 'google-sin-conexion' : 'google-no-activado';
+      throw err;
+    }
     var sb = need(await loadClient());
     var r = await sb.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.href.split('#')[0].split('?')[0] }
+      options: {
+        /* Vuelve a ESTA misma direccion (…/app/ o …/beta/): esa URL exacta
+           debe estar en Supabase > Authentication > URL Configuration >
+           Redirect URLs, o Supabase manda al Site URL y se pierde el ingreso. */
+        redirectTo: window.location.href.split('#')[0].split('?')[0],
+        queryParams: { prompt: 'select_account' }
+      }
     });
     if (r.error) throw r.error;
     return true;
@@ -495,6 +523,7 @@
     ensureSession: ensureSession,
     signInWithEmail: signInWithEmail,
     signInWithGoogle: signInWithGoogle,
+    googleEnabled: googleEnabled,
     signInAnonymous: signInAnonymous,
     ensureProfile: ensureProfile,
     signOut: signOut,

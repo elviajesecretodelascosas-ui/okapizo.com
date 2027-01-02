@@ -588,10 +588,10 @@ function applyLang(){
   });
   document.querySelectorAll(".prefbar [data-lang]").forEach(function(b){
     b.addEventListener("click",function(){OKS.lang=b.dataset.lang;
-      try{localStorage.setItem("okapizo-lang",OKS.lang);}catch(e){}applyLang();});});
+      try{localStorage.setItem("okapizo-lang",OKS.lang);localStorage.setItem("ok-lang",OKS.lang);}catch(e){} /* v17: idioma sincronizado */applyLang();});});
   document.querySelectorAll(".prefbar [data-voice]").forEach(function(b){
     b.addEventListener("click",function(){OKS.voice=b.dataset.voice;
-      try{localStorage.setItem("okapizo-voz",OKS.voice);}catch(e){}applyLang();
+      try{localStorage.setItem("okapizo-voz",OKS.voice);localStorage.setItem("ok-voice",OKS.voice==="hombre"?"padre":"madre");}catch(e){}applyLang();
       playClip("sigue");});});
 })();
 
@@ -601,12 +601,12 @@ var REGLAS={
   "<li>También tienes botones: ◀ girar ⟳ bajar ▼ ▶, y teclado con flechas y espacio.</li>"+
   "<li>Completa una <b>fila entera</b> y desaparece. Cuatro filas a la vez es la jugada grande.</li>"+
   "<li>Abajo ves la siguiente pieza. Sin sombra de destino: la pieza cae donde tú la guías.</li>"+
-  "<li>La velocidad la eliges tú y no acelera sola. Tu récord se guarda en este teléfono.</li></ul>",
+  "<li>La velocidad sube muy suave cada 10 filas, con tope de calma. Tu récord se guarda en este teléfono.</li></ul>",
   escuchar:"Mueve y gira las piezas. Completa la fila y desaparece.",msg:"b-cover-msg"},
  domino:{title:"Dominó ∞ — cómo se juega",back:"d-cover",
   body:"<ul><li><b>Tu turno:</b> toca una ficha dorada que case con un extremo. Si ninguna casa, pasas.</li><li><b>Parejas:</b> tú juegas con Mamá, frente a ti. Papá y Hermano son la otra pareja.</li>"+
-  "<li><b>Fichas:</b> doble seis, 28 fichas blancas. Se baten y se reparten <b>6 a cada uno</b>, una a una por turnos y a la vista. Quedan 4 fichas fuera de la mano.</li>"+
-  "<li><b>Salida:</b> en la primera mano sale quien tenga el <b>doble seis</b> y lo pone. Si el doble seis queda entre las 4 de fuera, se rebaraja y se reparte otra vez hasta que un jugador lo tenga. En la siguiente mano sale quien hizo dominó/ganó la mano anterior.</li><li><b>Turnos:</b> siempre en dirección de las agujas del reloj.</li>"+
+  "<li><b>Fichas:</b> doble seis, 28 fichas blancas. Se baten y se reparten <b>7 a cada uno</b>, una a una por turnos y a la vista. Las 28 fichas quedan en la mesa.</li>"+
+  "<li><b>Salida:</b> en la primera mano sale quien tenga el <b>doble seis</b> y lo pone. En la siguiente mano sale quien hizo dominó/ganó la mano anterior.</li><li><b>Turnos:</b> siempre en dirección de las agujas del reloj.</li>"+
   "<li><b>Turno:</b> pon una ficha que case con uno de los dos extremos, marcados en dorado. Los dobles van atravesados. Si una ficha casa por los dos lados, eliges lado.</li>"+
   "<li><b>Pasar:</b> solo si ninguna ficha tuya casa. Quien pasa avisa qué números no tiene: la pareja rival lo aprovecha.</li>"+
   "<li><b>Dominó:</b> quien se queda sin fichas gana la mano, su pareja suma los puntos que queden en las manos rivales y esa persona sale en la siguiente mano.</li>"+
@@ -619,10 +619,10 @@ var REGLAS={
 
 var REGLAS_EN={
  bloques:{title:"Blocks ∞ — how to play",back:"b-cover",
-  body:"<ul><li>Coloured pieces fall. <b>Slide</b> to move, <b>tap</b> to rotate, slide down to lower and flick down to drop.</li><li>Buttons work too: ◀ rotate ⟳ down ▼ ▶, plus arrow keys and space.</li><li>Complete a <b>full row</b> and it disappears. Four rows at once is the big play.</li><li>The next piece is shown below. No destination shadow.</li><li>You choose the speed; it never speeds up. Your family record stays on this phone, and a paused game can be resumed.</li></ul>",
+  body:"<ul><li>Coloured pieces fall. <b>Slide</b> to move, <b>tap</b> to rotate, slide down to lower and flick down to drop.</li><li>Buttons work too: ◀ rotate ⟳ down ▼ ▶, plus arrow keys and space.</li><li>Complete a <b>full row</b> and it disappears. Four rows at once is the big play.</li><li>The next piece is shown below. No destination shadow.</li><li>The speed rises very gently every 10 rows, with a calm cap. Your family record stays on this phone, and a paused game can be resumed.</li></ul>",
   escuchar:"Move and rotate the pieces. Complete the row and it disappears.",msg:"b-cover-msg"},
  domino:{title:"Dominoes ∞ — how to play",back:"d-cover",
-  body:"<ul><li><b>Pairs:</b> you play with Mum, across from you. Dad and Brother are the other pair.</li><li><b>Tiles:</b> double-six set, 28 white tiles, shuffled and dealt <b>6 each</b> in turns, in plain sight. 4 tiles stay out.</li><li><b>Opening:</b> first hand, whoever holds the <b>double six</b> opens with it; if it stays out, reshuffle and deal again. Next hand opens whoever won the last hand.</li><li><b>Turns</b> go clockwise. Match a tile to either golden end; doubles go across. If a tile fits both ends, you choose the side.</li><li><b>Pass</b> only with no matching tile.</li><li><b>Domino:</b> emptying your hand wins the hand; your pair scores the rivals' remaining pips.</li><li><b>Blocked (tranque):</b> four passes in a row — the pair with fewer pips wins the difference. A tie scores nothing.</li><li><b>Match:</b> first pair to <b>100 points</b>.</li><li><b>Names and photos:</b> tap an avatar to set its name; press and hold to change its photo. They stay only on this phone.</li></ul>",
+  body:"<ul><li><b>Pairs:</b> you play with Mum, across from you. Dad and Brother are the other pair.</li><li><b>Tiles:</b> double-six set, 28 white tiles, shuffled and dealt <b>7 each</b> in turns, in plain sight. All 28 tiles are on the table.</li><li><b>Opening:</b> first hand, whoever holds the <b>double six</b> opens with it; Next hand opens whoever won the last hand.</li><li><b>Turns</b> go clockwise. Match a tile to either golden end; doubles go across. If a tile fits both ends, you choose the side.</li><li><b>Pass</b> only with no matching tile.</li><li><b>Domino:</b> emptying your hand wins the hand; your pair scores the rivals' remaining pips.</li><li><b>Blocked (tranque):</b> four passes in a row — the pair with fewer pips wins the difference. A tie scores nothing.</li><li><b>Match:</b> first pair to <b>100 points</b>.</li><li><b>Names and photos:</b> tap an avatar to set its name; press and hold to change its photo. They stay only on this phone.</li></ul>",
   escuchar:"Real pairs, first to one hundred points. Match your tiles to the golden ends.",msg:"d-cover-msg"}
 };
 var leerBack="hub";
@@ -760,7 +760,7 @@ var board=$("b-board"),ctx=board.getContext("2d");
 var nextCv=$("b-next"),nctx=nextCv.getContext("2d");
 var cell=24,dpr=Math.min(window.devicePixelRatio||1,2);
 var grid,piece,nextType,bag,score,lines,combo,record=+(localStorage.getItem("okapizo-bloques-record")||0);
-var gravityMs=550,acc=0,lastT=0,playing=false,paused=false,clearing=null,clearT=0,particles=[];
+var gravityMs=550,baseGravity=550,acc=0,lastT=0,playing=false,paused=false,clearing=null,clearT=0,particles=[];
 var groundedAt=0,lockResets=0,renderY=0;
 $("b-record").textContent=record;
 function fit(){
@@ -776,7 +776,7 @@ function snd(name){
   if(name==="rotate")tone(240,.07,.03);
   else if(name==="lock")tone(150,.1,.05);
   else if(name==="clear"){tone(523,.16);setTimeout(function(){tone(659,.16);},70);setTimeout(function(){tone(784,.22);},140);}
-  else if(name==="tetris"){tone(523,.16);setTimeout(function(){tone(659,.16);},70);
+  else if(name==="cuatro"){tone(523,.16);setTimeout(function(){tone(659,.16);},70);
     setTimeout(function(){tone(784,.16);},140);setTimeout(function(){tone(1046,.3,.08);},210);}
   else if(name==="over"){tone(392,.25);setTimeout(function(){tone(330,.25);},180);setTimeout(function(){tone(262,.4);},360);}
 }
@@ -885,9 +885,9 @@ function lock(){
   if(rows.length){
     clearing=rows;clearT=0;combo++;
     var pts=[0,100,300,500,800][rows.length]+(combo>1?50*(combo-1):0);
-    score+=pts;lines+=rows.length;hud();
+    score+=pts;lines+=rows.length;gravityMs=Math.max(190,baseGravity-Math.floor(lines/10)*22);hud(); /* dificultad suave: -22ms cada 10 filas */
     status(rows.length===4?(OKS.lang==="en"?"Four rows! ∞":"¡Cuatro filas! ∞"):combo>1?"¡Combo ×"+combo+"!":"");
-    snd(rows.length===4?"tetris":"clear");
+    snd(rows.length===4?"cuatro":"clear");
     rows.forEach(function(y){for(var x=0;x<COLS;x++)for(var i=0;i<3;i++)
       particles.push({x:(x+Math.random())*cell,y:(y+.5)*cell,
         vx:(Math.random()-.5)*.14,vy:-Math.random()*.16-.03,
@@ -977,7 +977,7 @@ stoppers.bloques=stop;
 document.querySelectorAll(".b-speed").forEach(function(b){
   b.addEventListener("click",function(){
     document.querySelectorAll(".b-speed").forEach(function(o){o.classList.remove("on");});
-    b.classList.add("on");gravityMs=+b.dataset.speed;
+    b.classList.add("on");baseGravity=+b.dataset.speed;gravityMs=baseGravity;
   });
 });
 $("b-play").addEventListener("click",function(){var has=false;try{has=!!localStorage.getItem(SAVE_KEY);}catch(e){}if(has)resumeGame();else startGame();});
@@ -1049,7 +1049,7 @@ window.__bloques={start:startGame,stop:stop,SHAPES:SHAPES,emptyGrid:emptyGrid,co
 </script>
 <script>
 // Dominó ∞ OKAPIZO élite — lógica pura (sin DOM), testeable en Node.
-// Mesa de 4 puestos, 6 fichas cada uno (4 quedan fuera). Pictogramas 0..6.
+// Mesa de 4 puestos, 7 fichas cada uno (las 28 en mesa). Pictogramas 0..6.
 // Primera mano: sale quien tenga el doble seis; si queda fuera, se rebaraja/reparte.
 (function (global) {
   'use strict';
@@ -1072,7 +1072,7 @@ window.__bloques={start:startGame,stop:stop,SHAPES:SHAPES,emptyGrid:emptyGrid,co
     var hands, guard = 0;
     do {
       var d = shuffle(deck(), rnd); hands = [[], [], [], []];
-      for (var i = 0; i < 24; i++) hands[i % 4].push(d[i]); // 6 cada uno, por turnos
+      for (var i = 0; i < 28; i++) hands[i % 4].push(d[i]); // 7 cada uno, las 28 en mesa
       guard++;
     } while (requireDoubleSix && starter(hands) < 0 && guard < 1000);
     return hands;
@@ -1253,8 +1253,8 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){
   return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function knock(f){tone(f||210,.09,.14);}
 function renderScore(){
-  $("d-score").innerHTML=t("pareja")+" 1 · "+esc(names[0])+"+"+esc(names[2])+" <b>"+score[0]+"</b> — <i>"+score[1]+"</i> "+
-    esc(names[1])+"+"+esc(names[3])+" · "+t("pareja")+" 2";
+  $("d-score").innerHTML=esc(names[0])+"+"+esc(names[2])+" <b>"+score[0]+"</b> — <i>"+score[1]+"</i> "+
+    esc(names[1])+"+"+esc(names[3])+" · meta 100";
 }
 function render(){
   /* si el editor de nombre está abierto, se guarda y se retira antes de
@@ -1289,7 +1289,7 @@ function render(){
     $("d-chain").innerHTML='<div id="d-backs">'+
       Array.from({length:quedan},function(){return '<div class="d-back">∞</div>';}).join("")+"</div>";
   }else{
-  var cw=chain.length<=10?62:chain.length<=16?54:chain.length<=22?46:40; /* fichas protagonistas */
+  var cw=chain.length<=8?74:chain.length<=14?64:chain.length<=20?55:chain.length<=25?48:42; /* fichas protagonistas */
   var chainEl=$("d-chain");
   chainEl.style.setProperty("--cw",cw+"px");
   chainEl.innerHTML=chain.map(function(t,i){
@@ -1307,12 +1307,27 @@ function render(){
   var moves=state==="play"&&turn===0?D.legalMoves(hands[0],chain):[];
   if(openingDoubleSix&&!chain.length)moves=moves.filter(function(m){var t=hands[0][m.i];return t[0]===6&&t[1]===6;});
   var ok=new Set(moves.map(function(m){return m.i;}));
-  $("d-hand").innerHTML=hands[0].slice(0,state==="deal"?dealCounts[0]:6).map(function(t,i){
+  $("d-hand").innerHTML=hands[0].slice(0,state==="deal"?dealCounts[0]:7).map(function(t,i){
     return '<div data-i="'+i+'"'+(state==="deal"?' style="animation:ddeal .45s ease '+(i*0.13)+'s both"':"")+'>'+tileHTML(t,"d-htile "+
       (state==="play"&&turn===0?(ok.has(i)?"ok":"no"):""))+"</div>";
   }).join("");
   document.querySelectorAll("#d-hand [data-i]").forEach(function(el){
-    el.onclick=function(){playTile(+el.dataset.i);};});
+    el.onclick=function(){if(el._dragged){el._dragged=false;return;}playTile(+el.dataset.i);};
+    el.onpointerdown=function(ev){ /* arrastrar la ficha hasta la punta de la mesa */
+      if(state!=="play"||turn!==0||busy)return;
+      var x0=ev.clientX,y0=ev.clientY,clon=null;
+      var move=function(e2){var dx=e2.clientX-x0,dy=e2.clientY-y0;
+        if(!clon&&Math.hypot(dx,dy)>14){clon=el.cloneNode(true);
+          clon.style.cssText="position:fixed;z-index:90;pointer-events:none;width:"+el.offsetWidth+"px;opacity:.92;transform:rotate(-4deg) scale(1.06);filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))";
+          document.body.appendChild(clon);el._dragged=true;}
+        if(clon){clon.style.left=(e2.clientX-el.offsetWidth/2)+"px";clon.style.top=(e2.clientY-el.offsetHeight/2)+"px";}};
+      var up=function(e2){document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);
+        if(clon){clon.remove();var tb=$("d-table").getBoundingClientRect();
+          if(e2.clientX>tb.left&&e2.clientX<tb.right&&e2.clientY>tb.top-30&&e2.clientY<tb.bottom+30)
+            playTile(+el.dataset.i,e2.clientX<tb.left+tb.width/2?"L":"R");
+          setTimeout(function(){el._dragged=false;},60);}};
+      document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);};
+  });
   $("d-pasar").disabled=!(state==="play"&&turn===0&&moves.length===0&&!busy);
 }
 function editPhoto(p){
@@ -1347,11 +1362,14 @@ function editName(p,btn){
   inp.onkeydown=function(ev){if(ev.key==="Enter")inp.blur();};
 }
 function status(s){$("d-status").textContent=s;}
-function playTile(i){
+function playTile(i,sideOpt){
   if(state!=="play"||turn!==0||busy)return;
   var moves=D.legalMoves(hands[0],chain).filter(function(m){return m.i===i;});
   if(openingDoubleSix&&!chain.length){var tt=hands[0][i];if(!(tt[0]===6&&tt[1]===6)){knock(120);status("Sales con el doble seis");return;}}
   if(!moves.length){knock(120);return;}
+  if(sideOpt){var mv=moves.filter(function(m){return m.side===sideOpt;})[0];
+    if(mv){doPlay(0,i,sideOpt);return;}knock(120);
+    status(OKS.lang==="en"?"That end does not match":"Esa punta no casa");return;}
   if(moves.length>1){
     pending=i;$("d-btns").style.display="none";$("d-side").style.display="flex";
     status("¿A qué lado la pones?");return;
@@ -1386,7 +1404,11 @@ function endBlocked(){
     announce(OKS.lang==="en"?("Blocked hand, tied "+s[0]+" to "+s[1]+". Nobody scores; reshuffle, double six opens.")
       :("Tranque empatado "+s[0]+" a "+s[1]+". Nadie suma; se rebaraja y sale el doble seis."),"sigue");
     playClip("sigue");
-    afterHand();return;
+    afterHand();
+    celebraDomino(OKS.lang==="en"?"Blocked, tied!":"¡Tranque empatado!",
+      OKS.lang==="en"?"Nobody scores. Double six opens the next hand.":"Nadie suma. Sale el doble seis en la siguiente mano.",
+      OKS.lang==="en"?"Another round ▶":"Otra ronda ▶");
+    return;
   }
   var w=s[0]<s[1]?0:1, pair=[w,w+2];
   var who=D.sum(hands[pair[0]])<=D.sum(hands[pair[1]])?pair[0]:pair[1];
@@ -1409,6 +1431,23 @@ function endHand(w,who,blocked,sums){
     w===0?"gana":"pierde");
   playClip(w===0?"gana":"pierde");
   render();afterHand();
+  if(score[w]<100)celebraDomino(
+    OKS.lang==="en"?("Hand for "+pairName+"!"):("¡Mano para "+pairName+"!"),
+    (blocked?(OKS.lang==="en"?"Blocked hand: fewer pips win. ":"Tranque: gana quien tiene menos pintas. "):"")
+      +"+"+pts+(OKS.lang==="en"?" points · Score ":" puntos · Marcador ")+score[0]+"–"+score[1]
+      +(OKS.lang==="en"?" · First to 100":" · Meta 100"),
+    OKS.lang==="en"?"Another round ▶":"Otra ronda ▶");
+}
+function celebraDomino(titulo,detalle,btn){
+  var ov=document.getElementById("d-celebra");
+  if(!ov){ov=document.createElement("div");ov.id="d-celebra";
+    ov.innerHTML='<div class="caja"><div class="inf">∞</div><h2></h2><p></p><button type="button"></button></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("button").onclick=function(){ov.classList.remove("on");repartir();};}
+  ov.querySelector("h2").textContent=titulo;
+  ov.querySelector("p").textContent=detalle;
+  ov.querySelector("button").textContent=btn;
+  setTimeout(function(){ov.classList.add("on");},650);
 }
 function afterHand(){
   var champ=score[0]>=100?0:score[1]>=100?1:-1;
@@ -1419,7 +1458,8 @@ function afterHand(){
       (champ===0?names[0]+" y "+names[2]:names[1]+" y "+names[3]);
     $("d-final-score").textContent=score[0]+" · "+score[1];
     setTimeout(function(){if(matchOver)show("d-final");},1600);
-  }else $("d-repartir").textContent=OKS.lang==="en"?"Next hand":"Siguiente mano";
+  }else{$("d-repartir").textContent=OKS.lang==="en"?"Another round ▶":"Otra ronda ▶";
+    $("d-repartir").classList.add("otra");}
 }
 function next(){
   if(state!=="play")return;
@@ -1459,16 +1499,16 @@ function repartir(){
   var primera=(nextStarter===null);hands=D.deal(null,primera);openingDoubleSix=primera;chain=[];passedSuits=[[],[],[],[]];
   passBadge=[false,false,false,false];consecPasses=0;lastIdx=-1;handNo++;
   state="deal";turn=nextStarter!==null?nextStarter:D.starter(hands);
-  $("d-repartir").textContent="Repartir";
+  $("d-repartir").textContent="Repartir";$("d-repartir").classList.remove("otra");
   dealCounts=[0,0,0,0];busy=true;
   status("Repartiendo a los cuatro… Mano "+handNo);render();knock(200);
   var starter=turn,orden=[0,1,2,3],paso=0;
   var dealTimer=setInterval(function(){ /* una ficha a cada uno, en ronda: se ve el reparto */
     if(state!=="deal"){clearInterval(dealTimer);return;}
     var p=orden[paso%4];dealCounts[p]++;paso++;knock(170+paso*3);
-    status("Repartiendo por turnos… "+names[p]+" recibe su ficha "+dealCounts[p]+" de 6");
+    status("Repartiendo por turnos… "+names[p]+" recibe su ficha "+dealCounts[p]+" de 7");
     render();
-    if(paso>=24){clearInterval(dealTimer);terminarReparto();}
+    if(paso>=28){clearInterval(dealTimer);terminarReparto();}
   },REDUCED?8:70);
   function terminarReparto(){busy=false;
     if(state!=="deal")return;
@@ -1486,13 +1526,13 @@ function repartir(){
 }
 function enter(){
   show("d-game");
-  if(state==="idle"){status("Bate las fichas y reparte");render();}
+  if(state==="idle"||state==="shuffled"){batir();setTimeout(function(){if(state==="shuffled")repartir();},REDUCED?120:780);}
 }
 $("d-play").addEventListener("click",enter);
 $("d-again").addEventListener("click",function(){ /* revancha a 100: nombres/fotos quedan en el teléfono */
   matchOver=false;score=[0,0];nextStarter=null;handNo=0;history=[];saveHistory();renderHistory();
   window.__dominoAnuncio="";
-  state="idle";hands=null;chain=[];$("d-repartir").textContent="Repartir";
+  state="idle";hands=null;chain=[];$("d-repartir").textContent="Repartir";$("d-repartir").classList.remove("otra");
   show("d-game");status("Bate las fichas y reparte");render();
 });
 $("d-exit").addEventListener("click",goHub);
@@ -1671,7 +1711,7 @@ function botChoose(snap,noise){
   return best;
 }
 await (async function simBloques(){
-  var t0=performance.now(),done=0,incomplete=0,pieces=0,linesT=0,scoreT=0,scoreMax=0,tetris=0;
+  var t0=performance.now(),done=0,incomplete=0,pieces=0,linesT=0,scoreT=0,scoreMax=0,cuatroFilas=0;
   var minP=1e9,maxP=0,porNivel={},skills=[6,10,14,20,28,38,52,70,95,1e9]; /* ruido: élite..aleatorio */
   for(var game=0;game<SIMN;game++){
     try{
@@ -1705,7 +1745,7 @@ await (async function simBloques(){
         }
         p++;
         var after=B.snapshot();
-        if(after.lines-linesBefore===4)tetris++;
+        if(after.lines-linesBefore===4)cuatroFilas++;
         if(after.grid.length!==20||after.grid.some(function(row){return row.length!==10;}))
           throw new Error("rejilla corrupta partida "+game);
       }
@@ -1725,7 +1765,7 @@ await (async function simBloques(){
   }
   R.bloques={partidas:SIMN,completas:done,incompletas:incomplete,
     piezasTotales:pieces,piezasMedia:+(pieces/SIMN).toFixed(1),piezasMin:minP,piezasMax:maxP,
-    filasTotales:linesT,filasMedia:+(linesT/SIMN).toFixed(1),tetris4Filas:tetris,
+    filasTotales:linesT,filasMedia:+(linesT/SIMN).toFixed(1),cuatroFilas:cuatroFilas,
     puntosMedia:+(scoreT/SIMN).toFixed(0),puntosMax:scoreMax,porNivel:porNivel,
     ms:Math.round(performance.now()-t0)};
 })();
@@ -2026,6 +2066,59 @@ try{if(document.getElementById('b-game').classList.contains('on')&&typeof fit===
 <style>/* ajuste0046b */
 @media(max-width:380px){.ok-linea button,.lectura button,#mainBtns .btn,.renglon .btn,#renglon button{gap:3px!important;padding:8px 0!important;letter-spacing:-.3px!important}}
 .c-strip{flex-wrap:nowrap!important}.c-strip button{min-width:0!important;padding:6px 1px!important}.c-strip button:nth-child(-n+3){flex:1 1 0!important}.c-strip button:nth-child(n+4){flex:1.15 1 0!important}
+</style>
+
+<style>/* Bloque C 2027-01-01: barra unica marina Leer·Escuchar·Silenciar, mismo sitio, sin tapar ni cortar */
+.ok-linea,.lectura,#mainBtns,#renglon,.bar3,#d-lectura{background:linear-gradient(180deg,#16406f,#0d2c52)!important;border:2px solid #d9a92c!important;border-radius:999px!important;box-shadow:0 10px 26px rgba(7,28,54,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;padding:3px!important}
+.ok-linea button,.lectura button,#mainBtns button,#renglon button,.bar3 button,#d-lectura button{background:transparent!important;color:#fff!important;border:0!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-weight:800!important;min-height:48px!important}
+.ok-linea button+button,.lectura button+button,#mainBtns button+button,#renglon button+button,.bar3 button+button{border-left:1px solid rgba(217,169,44,.45)!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns button.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns button:active,#renglon button:active{background:#f2c14e!important;color:#0d2c52!important;border-radius:999px!important}
+.ok-linea svg,.lectura svg,#mainBtns svg,#renglon svg{stroke:#fff!important;color:#fff!important}
+.ok-linea button.on svg,#mainBtns button.on svg,#renglon button.on svg{stroke:#0d2c52!important;color:#0d2c52!important}
+</style>
+
+<style>/* Bloque C Dominó: mesa protagonista pantalla completa */
+#d-app{max-width:560px!important;padding:2px 6px calc(4px + env(safe-area-inset-bottom))!important}
+#d-app header{padding:2px 0!important}#d-app header h1{font-size:17px!important}
+#d-scoreLine{padding:1px 0!important}#d-score{font-size:12.5px!important;opacity:.92}
+#d-arena{flex:1 1 auto!important;min-height:0!important;display:grid!important;grid-template-columns:52px 1fr 52px!important;align-items:stretch!important;gap:2px!important}
+#d-table{width:100%!important;height:100%!important;min-height:280px!important;aspect-ratio:auto!important;border-radius:26px!important;
+ background:radial-gradient(120% 100% at 50% 38%,#1d5a8f 0%,#123f6e 55%,#0a2a4d 100%)!important;
+ border:7px solid #6b4423!important;box-shadow:inset 0 0 0 3px rgba(217,169,44,.55),inset 0 18px 44px rgba(0,0,0,.5),0 16px 38px rgba(7,28,54,.4)!important}
+#d-chain{align-content:center!important;justify-content:center!important;padding:8px 4px!important}
+.d-seat img{width:44px!important;height:44px!important}
+.d-seat .nm{font-size:13px!important;font-weight:900!important}
+#d-seat-top,#d-you{padding:0!important}
+.d-photo{position:relative!important}
+.d-photo::after{content:"📷";position:absolute;right:-3px;bottom:-3px;font-size:11px;line-height:1;background:#fff;border:1.5px solid #d9a92c;border-radius:999px;padding:2.5px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.turn .d-photo img,.d-seat.turn img{box-shadow:0 0 0 4px #f2c14e,0 0 22px rgba(242,193,78,.85)!important}
+#d-hand{min-height:0!important;padding:3px 0 0!important;gap:4px!important}
+.d-htile{width:min(52px,calc((100vw - 44px)/7))!important;height:min(92px,calc((100vw - 44px)/3.9))!important;touch-action:none!important;cursor:grab}
+#d-status{min-height:20px!important;font-size:14.5px!important;font-weight:800!important;padding:2px 6px!important;text-align:center}
+#d-ends{font-size:12px!important;opacity:.85;text-align:center}
+#d-btns{margin-top:2px!important}
+#d-repartir.otra{background:linear-gradient(180deg,#ffd968,#f2c14e)!important;color:#0d2c52!important;font-weight:900!important;animation:dpulse 1.1s ease-in-out infinite}
+@keyframes dpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+#d-celebra{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(7,28,54,.55);padding:22px}
+#d-celebra.on{display:flex}
+#d-celebra .caja{background:linear-gradient(180deg,#ffffff,#eef6fd);border:3px solid #d9a92c;border-radius:28px;padding:26px 22px;text-align:center;max-width:380px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#d-celebra .inf{font-size:44px;color:#d9a92c;line-height:1}
+#d-celebra h2{margin:6px 0 4px;color:#0d2c52;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:27px}
+#d-celebra p{margin:4px 0 16px;color:#33506f;font-weight:700;font-size:16px;line-height:1.45}
+#d-celebra button{background:linear-gradient(180deg,#ffd968,#f2c14e);color:#0d2c52;border:0;border-radius:999px;padding:15px 30px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(217,169,44,.45)}
+
+#d-app{justify-content:flex-start!important;gap:1px!important}
+#d-status{color:#0d2c52!important}
+#d-ends{color:#33506f!important}
+.d-seat .nm{font-size:12px!important;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#d-you .nm{margin-bottom:2px}
+#d-hand{margin-top:2px!important}
+@media(max-height:700px){#d-table{min-height:210px!important}.d-htile{height:min(76px,calc((100vw - 44px)/4.6))!important}#d-app header h1{font-size:15px!important}}
+#d-arena{grid-template-rows:auto 1fr!important}
+#d-table{align-self:stretch!important;height:100%!important}
+#d-status{position:static!important}
+#d-ends{position:static!important}
+#d-status,#d-ends{text-align:center!important;white-space:normal!important;width:100%!important}
 </style>
 </body>
 </html>

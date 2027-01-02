@@ -22,8 +22,12 @@ const T=(es,en)=>lang==='es'?es:en;
    paso-cena-tranquila, esp-to, esp-logopedia, mirate-cuerpo,
    mivoz-personas-familia, mivoz-necesidades-auriculares y jovenes-* en
    Jóvenes). Nunca escuchar-* en una cartilla: eso explica la pantalla. */
-const CLIPS=new Set(['avance-celebrar','avance-costo','avance-logre','avance-manana','calma-10min','calma-1min','calma-5min','calma-blanco','calma-marron','calma-respira','calma-rosa','comer-agua','comer-bien','comer-gracias','comer-nomas','comer-parar','comer-poquito','como-bien','como-calma','como-cansado','como-nervioso','compania-abrazo','compania-cuento','compania-gracias','compania-quedate','cuerpo-bano','cuerpo-calor','cuerpo-duele','cuerpo-frio','entrar','escuchar-ahora','escuchar-avance','escuchar-calma','escuchar-comer','escuchar-comoestoy','escuchar-compania','escuchar-comunicarme','escuchar-emociones','escuchar-encasa','escuchar-esencial','escuchar-especialistas','escuchar-fono','escuchar-frases','escuchar-juego:0','escuchar-juego:1','escuchar-jugar','escuchar-lugares','escuchar-manos','escuchar-meduele','escuchar-micuerpo','escuchar-midia','escuchar-mirate','escuchar-misemana','escuchar-mivoz','escuchar-necesidades','escuchar-pasaporte','escuchar-pasos:auriculares','escuchar-pasos:bano','escuchar-pasos:botella','escuchar-pasos:botones','escuchar-pasos:cena','escuchar-pasos:cocina','escuchar-pasos:cojin','escuchar-pasos:comida','escuchar-pasos:desayuno','escuchar-pasos:manana','escuchar-pasos:merienda','escuchar-pasos:mochila','escuchar-pasos:noche','escuchar-pasos:pared','escuchar-pasos:probar','escuchar-pasos:rincon','escuchar-pedir','escuchar-perfil','escuchar-personas','escuchar-plan','escuchar-principal','escuchar-recetas','escuchar-rutinas','escuchar-sensorial','escuchar-sos','escuchar-tarjeta','escuchar-to','esp-logopedia','esp-medico','esp-psicologia','esp-to','fono-conversar','fono-dia','fono-pausa','fono-repite','frase-dia','frases-ayuda','frases-descanso','frases-noentiendo','frases-repetir','ingreso-adultos','ingreso-escuchar','ingreso-familias','ingreso-jovenes','ingreso-ninos','inicio-escuchar','jovenes-calma','jovenes-comunicarme','jovenes-encasa','jovenes-escuchar','jovenes-esencial','jovenes-frase','jovenes-jugar','jovenes-meduele','jovenes-misemana','jovenes-mivoz','jovenes-sos','meduele-barriga','meduele-brazo','meduele-brazo2','meduele-cabeza','meduele-pecho','meduele-pierna','meduele-pierna2','mirate-ayuda','mirate-comunico','mirate-cuerpo','mirate-paso','mivoz-ayuda','mivoz-cat-emociones','mivoz-cat-lugares','mivoz-cat-necesidades','mivoz-cat-personas','mivoz-emociones-calmado','mivoz-emociones-enfadado','mivoz-emociones-feliz','mivoz-emociones-triste','mivoz-escuchar','mivoz-lugares-bano','mivoz-lugares-casa','mivoz-lugares-colegio','mivoz-lugares-parque','mivoz-necesidades-agua','mivoz-necesidades-auriculares','mivoz-necesidades-comida','mivoz-necesidades-descanso','mivoz-no','mivoz-personas-amigo','mivoz-personas-familia','mivoz-personas-medico','mivoz-personas-profesor','mivoz-si','nav-abrir-botella','nav-ahora-luego-despues','nav-apretar-cojin','nav-bano','nav-botones','nav-botones-cremallera','nav-cocina-sencilla','nav-comer-calma','nav-comida-familia','nav-como-estoy','nav-compania','nav-desayuno-tranquilo','nav-emergencias','nav-empujar-pared','nav-en-casa','nav-esencial','nav-especialistas','nav-estoy-aqui','nav-frases-rapidas','nav-juego-bloques-colores','nav-juego-bloques-infinito','nav-juego-cartas','nav-juego-culebrita','nav-juego-domino','nav-juego-hablar-socializar','nav-juego-huevos-sorpresa','nav-juego-papa-divertida','nav-jugar','nav-manana','nav-me-duele','nav-merienda-suave','nav-mi-avance','nav-mi-dia','nav-mi-mochila','nav-mi-pasaporte','nav-mi-semana','nav-mi-tarjeta','nav-mi-voz','nav-mirate','nav-mis-manos','nav-noche','nav-pedir-elegir','nav-perfil-sensorial','nav-recetas','nav-rincon-tranquilo','nav-rutinas','nav-sensorial','nav-sos','paraque-ahora','paraque-avance','paraque-calma','paraque-comer','paraque-comoestoy','paraque-compania','paraque-comunicarme','paraque-emociones','paraque-encasa','paraque-esencial','paraque-especialistas','paraque-fono','paraque-frases','paraque-ingreso','paraque-juego:0','paraque-juego:1','paraque-jugar','paraque-lugares','paraque-manos','paraque-meduele','paraque-micuerpo','paraque-midia','paraque-mirate','paraque-misemana','paraque-mivoz','paraque-necesidades','paraque-pasaporte','paraque-pasos:auriculares','paraque-pasos:bano','paraque-pasos:botella','paraque-pasos:botones','paraque-pasos:cena','paraque-pasos:cocina','paraque-pasos:cojin','paraque-pasos:comida','paraque-pasos:desayuno','paraque-pasos:manana','paraque-pasos:merienda','paraque-pasos:mochila','paraque-pasos:noche','paraque-pasos:pared','paraque-pasos:probar','paraque-pasos:rincon','paraque-pedir','paraque-perfil','paraque-personas','paraque-plan','paraque-principal','paraque-rutinas','paraque-sensorial','paraque-sos','paraque-sosayuda','paraque-sosemergencias','paraque-sosestoy','paraque-sosguardar','paraque-tarjeta','paraque-to','pasaporte-ayuda','pasaporte-calma','pasaporte-gusta','pasaporte-molesta','paso-a-descansar','paso-a-dormir','paso-abro-la-mochila','paso-ahora','paso-botella-cerrada','paso-busco-mi-cojín','paso-busco-mis-auriculares','paso-cena-tranquila','paso-cocino-con-calma','paso-comemos-con-calma','paso-como-despacio','paso-desayuno','paso-después','paso-elijo-mi-merienda','paso-empujo-fuerte','paso-está-bien','paso-estoy-en-calma','paso-gira-la-tapa-despacio','paso-gracias','paso-guardo-mis-cosas','paso-la-cierro','paso-lo-aprieto','paso-lo-hice','paso-lo-hice-a-beber','paso-lo-paso-despacio','paso-luego','paso-manos-en-la-pared','paso-me-cepillo-los-dientes','paso-me-despierto','paso-me-lavo','paso-me-los-pongo','paso-me-pongo-el-pijama','paso-me-siento','paso-me-visto','paso-mira','paso-miro-el-botón','paso-miro-la-comida','paso-nos-sentamos-juntos','paso-preparo-el-desayuno','paso-preparo-todo','paso-pruebo-poquito','paso-suelto-despacio','paso-suelto-y-respiro','paso-toca-y-juega','paso-voy-a-mi-rincón','paso-ya-estoy-mejor','pedir-esto','pedir-gracias','pedir-no','perfil-ayuda','perfil-calma','perfil-consejo','perfil-molesta','plan-calma','plan-crisis','plan-espacio','plan-llama','plan-suave','semana-hoy','semana-meta','sos-ayuda','sos-llamar','tarjeta-calma','tarjeta-familia','tarjeta-soy','tarjeta-suave','terminos-escuchar','voz-hombre','voz-mujer','propia-no-quiero','propia-para','propia-ruido','propia-quiero-salir','propia-quiero-solo','propia-espacio','propia-no-me-toques','propia-ayuda-con-esto','persona-mama','persona-papa','persona-confianza','persona-esta','esp-esta','perfilopt-gente','perfilopt-luces','perfilopt-esperar','perfilopt-cambios','perfilopt-avisar','perfilopt-tiempo','perfilopt-no-forzar','perfilopt-preguntame','perfilopt-musica','receta-lava-manos','receta-elige-desayuno','receta-sirve-poquito','receta-a-tu-ritmo','receta-bebe-agua','escuchar-propia','paraque-propia','escuchar-meta','paraque-meta','escuchar-hoy','paraque-hoy','escuchar-cuidador','paraque-cuidador','escuchar-editar','paraque-editar','nav-mi-voz-propia','perfil-sentido-vista','paraque-sentido-vista','perfil-sentido-oido','paraque-sentido-oido','perfil-sentido-tacto','paraque-sentido-tacto','perfil-sentido-olfato','paraque-sentido-olfato','perfil-sentido-gusto','paraque-sentido-gusto','perfil-sentido-movimiento','paraque-sentido-movimiento','perfil-sentido-propiocepcion','paraque-sentido-propiocepcion','perfil-sentido-interocepcion','paraque-sentido-interocepcion','perfil-opcion-bien','perfil-opcion-me-abruma','perfil-opcion-busco-mas','receta-alimentos-seguros','paraque-recetas-elite','paraque-receta:desayuno','paraque-receta:comida','paraque-receta:merienda','paraque-receta:cena','ingreso2-como-entrar','ingreso3-tu-voz-espacio','cuidador-intro','cuidador-respiro-60','cuidador-pausa-segura','cuidador-pedir-relevo','cuidador-cuando-colapsa','bienvenida-corregida','terminos-actualizado','privacidad-actualizada','conecta']);
+const CLIPS=new Set(['avance-celebrar','avance-costo','avance-logre','avance-manana','calma-10min','calma-1min','calma-5min','calma-blanco','calma-marron','calma-respira','calma-rosa','comer-agua','comer-bien','comer-gracias','comer-nomas','comer-parar','comer-poquito','como-bien','como-calma','como-cansado','como-nervioso','compania-abrazo','compania-cuento','compania-gracias','compania-quedate','cuerpo-bano','cuerpo-calor','cuerpo-duele','cuerpo-frio','entrar','escuchar-ahora','escuchar-avance','escuchar-calma','escuchar-comer','escuchar-comoestoy','escuchar-compania','escuchar-comunicarme','escuchar-emociones','escuchar-encasa','escuchar-esencial','escuchar-especialistas','escuchar-fono','escuchar-frases','escuchar-juego:0','escuchar-juego:1','escuchar-jugar','escuchar-lugares','escuchar-manos','escuchar-meduele','escuchar-micuerpo','escuchar-midia','escuchar-mirate','escuchar-misemana','escuchar-mivoz','escuchar-necesidades','escuchar-pasaporte','escuchar-pasos:auriculares','escuchar-pasos:bano','escuchar-pasos:botella','escuchar-pasos:botones','escuchar-pasos:cena','escuchar-pasos:cocina','escuchar-pasos:cojin','escuchar-pasos:comida','escuchar-pasos:desayuno','escuchar-pasos:manana','escuchar-pasos:merienda','escuchar-pasos:mochila','escuchar-pasos:noche','escuchar-pasos:pared','escuchar-pasos:probar','escuchar-pasos:rincon','escuchar-pedir','escuchar-perfil','escuchar-personas','escuchar-plan','escuchar-principal','escuchar-recetas','escuchar-rutinas','escuchar-sensorial','escuchar-sos','escuchar-tarjeta','escuchar-to','esp-logopedia','esp-medico','esp-psicologia','esp-to','fono-conversar','fono-dia','fono-pausa','fono-repite','frase-dia','frases-ayuda','frases-descanso','frases-noentiendo','frases-repetir','ingreso-adultos','ingreso-escuchar','ingreso-familias','ingreso-jovenes','ingreso-ninos','inicio-escuchar','jovenes-calma','jovenes-comunicarme','jovenes-encasa','jovenes-escuchar','jovenes-esencial','jovenes-frase','jovenes-jugar','jovenes-meduele','jovenes-misemana','jovenes-mivoz','jovenes-sos','meduele-barriga','meduele-brazo','meduele-brazo2','meduele-cabeza','meduele-pecho','meduele-pierna','meduele-pierna2','mirate-ayuda','mirate-comunico','mirate-cuerpo','mirate-paso','mivoz-ayuda','mivoz-cat-emociones','mivoz-cat-lugares','mivoz-cat-necesidades','mivoz-cat-personas','mivoz-emociones-calmado','mivoz-emociones-enfadado','mivoz-emociones-feliz','mivoz-emociones-triste','mivoz-escuchar','mivoz-lugares-bano','mivoz-lugares-casa','mivoz-lugares-colegio','mivoz-lugares-parque','mivoz-necesidades-agua','mivoz-necesidades-auriculares','mivoz-necesidades-comida','mivoz-necesidades-descanso','mivoz-no','mivoz-personas-amigo','mivoz-personas-familia','mivoz-personas-medico','mivoz-personas-profesor','mivoz-si','nav-abrir-botella','nav-ahora-luego-despues','nav-apretar-cojin','nav-bano','nav-botones','nav-botones-cremallera','nav-cocina-sencilla','nav-comer-calma','nav-comida-familia','nav-como-estoy','nav-compania','nav-desayuno-tranquilo','nav-emergencias','nav-empujar-pared','nav-en-casa','nav-esencial','nav-especialistas','nav-estoy-aqui','nav-frases-rapidas','nav-juego-bloques-colores','nav-juego-bloques-infinito','nav-juego-cartas','nav-juego-culebrita','nav-juego-domino','nav-juego-hablar-socializar','nav-juego-huevos-sorpresa','nav-juego-papa-divertida','nav-jugar','nav-manana','nav-me-duele','nav-merienda-suave','nav-mi-avance','nav-mi-dia','nav-mi-mochila','nav-mi-pasaporte','nav-mi-semana','nav-mi-tarjeta','nav-mi-voz','nav-mirate','nav-mis-manos','nav-noche','nav-pedir-elegir','nav-perfil-sensorial','nav-recetas','nav-rincon-tranquilo','nav-rutinas','nav-sensorial','nav-sos','paraque-ahora','paraque-avance','paraque-calma','paraque-comer','paraque-comoestoy','paraque-compania','paraque-comunicarme','paraque-emociones','paraque-encasa','paraque-esencial','paraque-especialistas','paraque-fono','paraque-frases','paraque-ingreso','paraque-juego:0','paraque-juego:1','paraque-jugar','paraque-lugares','paraque-manos','paraque-meduele','paraque-micuerpo','paraque-midia','paraque-mirate','paraque-misemana','paraque-mivoz','paraque-necesidades','paraque-pasaporte','paraque-pasos:auriculares','paraque-pasos:bano','paraque-pasos:botella','paraque-pasos:botones','paraque-pasos:cena','paraque-pasos:cocina','paraque-pasos:cojin','paraque-pasos:comida','paraque-pasos:desayuno','paraque-pasos:manana','paraque-pasos:merienda','paraque-pasos:mochila','paraque-pasos:noche','paraque-pasos:pared','paraque-pasos:probar','paraque-pasos:rincon','paraque-pedir','paraque-perfil','paraque-personas','paraque-plan','paraque-principal','paraque-rutinas','paraque-sensorial','paraque-sos','paraque-sosayuda','paraque-sosemergencias','paraque-sosestoy','paraque-sosguardar','paraque-tarjeta','paraque-to','pasaporte-ayuda','pasaporte-calma','pasaporte-gusta','pasaporte-molesta','paso-a-descansar','paso-a-dormir','paso-abro-la-mochila','paso-ahora','paso-botella-cerrada','paso-busco-mi-cojín','paso-busco-mis-auriculares','paso-cena-tranquila','paso-cocino-con-calma','paso-comemos-con-calma','paso-como-despacio','paso-desayuno','paso-después','paso-elijo-mi-merienda','paso-empujo-fuerte','paso-está-bien','paso-estoy-en-calma','paso-gira-la-tapa-despacio','paso-gracias','paso-guardo-mis-cosas','paso-la-cierro','paso-lo-aprieto','paso-lo-hice','paso-lo-hice-a-beber','paso-lo-paso-despacio','paso-luego','paso-manos-en-la-pared','paso-me-cepillo-los-dientes','paso-me-despierto','paso-me-lavo','paso-me-los-pongo','paso-me-pongo-el-pijama','paso-me-siento','paso-me-visto','paso-mira','paso-miro-el-botón','paso-miro-la-comida','paso-nos-sentamos-juntos','paso-preparo-el-desayuno','paso-preparo-todo','paso-pruebo-poquito','paso-suelto-despacio','paso-suelto-y-respiro','paso-toca-y-juega','paso-voy-a-mi-rincón','paso-ya-estoy-mejor','pedir-esto','pedir-gracias','pedir-no','perfil-ayuda','perfil-calma','perfil-consejo','perfil-molesta','plan-calma','plan-crisis','plan-espacio','plan-llama','plan-suave','semana-hoy','semana-meta','sos-ayuda','sos-llamar','tarjeta-calma','tarjeta-familia','tarjeta-soy','tarjeta-suave','terminos-escuchar','voz-hombre','voz-mujer','propia-no-quiero','propia-para','propia-ruido','propia-quiero-salir','propia-quiero-solo','propia-espacio','propia-no-me-toques','propia-ayuda-con-esto','persona-mama','persona-papa','persona-confianza','persona-esta','esp-esta','perfilopt-gente','perfilopt-luces','perfilopt-esperar','perfilopt-cambios','perfilopt-avisar','perfilopt-tiempo','perfilopt-no-forzar','perfilopt-preguntame','perfilopt-musica','receta-lava-manos','receta-elige-desayuno','receta-sirve-poquito','receta-a-tu-ritmo','receta-bebe-agua','escuchar-propia','paraque-propia','escuchar-meta','paraque-meta','escuchar-hoy','paraque-hoy','escuchar-cuidador','paraque-cuidador','escuchar-editar','paraque-editar','nav-mi-voz-propia','perfil-sentido-vista','paraque-sentido-vista','perfil-sentido-oido','paraque-sentido-oido','perfil-sentido-tacto','paraque-sentido-tacto','perfil-sentido-olfato','paraque-sentido-olfato','perfil-sentido-gusto','paraque-sentido-gusto','perfil-sentido-movimiento','paraque-sentido-movimiento','perfil-sentido-propiocepcion','paraque-sentido-propiocepcion','perfil-sentido-interocepcion','paraque-sentido-interocepcion','perfil-opcion-bien','perfil-opcion-me-abruma','perfil-opcion-busco-mas','receta-alimentos-seguros','paraque-recetas-elite','paraque-receta:desayuno','paraque-receta:comida','paraque-receta:merienda','paraque-receta:cena','ingreso2-como-entrar','ingreso3-tu-voz-espacio','cuidador-intro','cuidador-respiro-60','cuidador-pausa-segura','cuidador-pedir-relevo','cuidador-cuando-colapsa','bienvenida-corregida','terminos-actualizado','privacidad-actualizada','conecta','calma-voz-familia']); /* auditoria audios v17: archivo x4 existente, faltaba en CLIPS y caia a silencio */
 const faltantes=new Set();
+/* Bloque F v4: clips paraque-* del modulo de utilidad (guiones en utilidad.js). */
+if(window.OKUtilidad)OKUtilidad.clips.forEach(c=>CLIPS.add(c));
+/* Bloque E v4: clips especificos de especialistas/En casa (voces aprobadas). */
+if(window.OKEspecialistas)OKEspecialistas.CLIPS.forEach(c=>CLIPS.add(c));
 function nota(){const n=$('#nota');n.classList.add('ver');setTimeout(()=>n.classList.remove('ver'),900);}
 function sonar(clip,esencial){
   /* Solo se detiene Respira si este clip va a sonar de verdad: tocar una
@@ -97,7 +101,7 @@ function pintarRespira(){
   const card=$('[data-respira]');
   if(card){card.classList.toggle('sonando',respira.activo);
     const p=card.querySelector('p');
-    const gt=card.querySelector('.globo-texto')||p;if(gt)gt.textContent=respira.activo?T('Respirando contigo… toca para parar','Breathing with you… tap to stop'):T('Toca el globo y respira conmigo','Tap the balloon and breathe with me');card.classList.toggle('respirando',respira.activo);}
+    const gt=card.querySelector('.globo-texto')||p;if(gt)gt.textContent=respira.activo?T('Respirando contigo… toca para parar','Breathing with you… tap to stop'):T('Toca y respira conmigo','Tap and breathe with me');card.classList.toggle('respirando',respira.activo);}
   document.querySelectorAll('[data-min]').forEach(b=>b.classList.toggle('on',+b.dataset.min===respira.min));
  const sil=$('[data-silenciar]');if(sil)sil.classList.toggle('activa',silenciado);
 }
@@ -161,11 +165,12 @@ const PERSONAS_DEF={
  mama:{es:'Mamá',en:'Mom',clip:'persona-mama',icono:'mamaEscena'},
  papa:{es:'Papá',en:'Dad',clip:'persona-papa',icono:'papaEscena'},
  familia:{es:'Mi familia',en:'My family',clip:'mivoz-personas-familia',icono:'familiaEscena'},
- confianza:{es:'Persona de confianza',en:'Trusted person',clip:'persona-confianza',icono:'abrazoEscena'},
+ confianza:{es:'Persona de confianza',en:'Trusted person',clip:'persona-confianza',icono:'confianzaEscena'},
  to:{es:'Terapia ocupacional',en:'Occupational therapy',clip:'esp-to',icono:'toEscena',esp:true},
  psicologia:{es:'Psicología',en:'Psychology',clip:'esp-psicologia',icono:'suaveEscena',esp:true},
  logopedia:{es:'Logopedia',en:'Speech therapy',clip:'esp-logopedia',icono:'hablar',esp:true},
- medico:{es:'Médico',en:'Doctor',clip:'esp-medico',icono:'persona',esp:true}};
+ medico:{es:'Médico',en:'Doctor',clip:'esp-medico',icono:'persona',esp:true},
+ equinoterapia:{es:'Equinoterapia',en:'Horse therapy',clip:'esp-paraque-equinoterapia',icono:'persona',esp:true}};
 function personasGuardadas(){try{return JSON.parse(localStorage.getItem('okapizo-personas-v1'))||{};}catch(e){return{};}}
 function guardarPersona(id,datos){const p=personasGuardadas();p[id]={...(p[id]||{}),...datos};localStorage.setItem('okapizo-personas-v1',JSON.stringify(p));}
 function persona(id){const d=PERSONAS_DEF[id],g=personasGuardadas()[id]||{};
@@ -175,7 +180,7 @@ const SVG_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const SVG_LAPIZ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>';
 function tarjetaPersona(id,i,esencial,ancha){
  const p=persona(id);
- const visual=p.foto?`<img class="foto" src="${p.foto}" alt="">`:P[p.icono].replace('<svg','<svg class="pic"');
+ const visual=p.foto?`<img class="foto" src="${p.foto}" alt="">`:imgLinea(p.icono);
  const sub=p.detalle||(p.nombre?p.defecto:'');
  return `<div class="card persona-card${ancha?' ancha':''}" style="background:${FONDOS[i%4]}">
   <button class="persona-main" data-persona="${id}"${esencial?' data-esencial="1"':''} aria-label="${esc(p.nombre||p.defecto)}">${visual}<p>${esc(p.nombre||p.defecto)}</p>${sub?`<small class="card-sub">${esc(sub)}</small>`:''}${BOC}</button>
@@ -201,6 +206,10 @@ function pedirCuidador(destino){trasCuidador=destino;cuidadorMsg='';ir('cuidador
 function irEditar(id,foto,empujar=true){editando=id;abrirFoto=!!foto;ir('editar',empujar);}
 /* Perfil sensorial: una sola casa de datos, se lee en Pasaporte. */
 const PERFIL_SECCIONES={
+ gusta:{t:['Lo que me gusta','What I like'],tf:['Lo que le gusta','What they like'],clip:'pasaporte-gusta',icono:'gustaEscena',opciones:[
+  ['jugar','Jugar','Playing','jugar','nav-jugar'],['musica','Música suave','Soft music','musicaEscena','perfilopt-musica'],
+  ['cuento','Un cuento','A story','cuentoEscena','compania-cuento'],['parque','El parque','The park','parqueEscena','mivoz-lugares-parque'],
+  ['piscina','La piscina','The pool','piscinaEscena','bib-piscina'],['abrazo','Un abrazo','A hug','abrazoEscena','compania-abrazo']]},
  calma:{t:['Qué me calma','What calms me'],tf:['Qué le calma','What calms them'],clip:'perfil-calma',icono:'calmaEscena',opciones:[
   ['auriculares','Auriculares','Headphones','auricularesEscena','mivoz-necesidades-auriculares'],['rincon','Mi rincón','My corner','rinconEscena','nav-rincon-tranquilo'],
   ['cojin','Apretar un cojín','Squeeze a cushion','cojinEscena','nav-apretar-cojin'],['respirar','Respirar','Breathe','respira','calma-respira'],
@@ -224,7 +233,7 @@ function perfilGuardado(){try{const p=JSON.parse(localStorage.getItem('okapizo-p
    sentidos.gusto/olfato. Sin etiquetas visibles, una idea por cartilla. */
 const SENTIDOS={
  vista:{t:['Vista','Sight'],sub:['Luz y lo que veo','Light and what I see'],icono:'lucesEscena',
-  guia:['Vista. Qué ayuda: bajar la luz o luz cálida, gafas de sol o gorra fuera, rincón con pocos objetos y avisar antes de entrar a un sitio muy luminoso. Evitar luces parpadeantes y forzar el contacto visual.','Sight. What helps: lower or warm light, sunglasses or a cap outside, a corner with few objects, and warning before entering a very bright place. Avoid flickering lights and forcing eye contact.'],
+  guia:['Vista. Qué ayuda: bajar la luz o luz cálida, lentes de sol o gorra fuera, rincón con pocos objetos y avisar antes de entrar a un sitio muy luminoso. Evitar luces parpadeantes y forzar el contacto visual.','Sight. What helps: lower or warm light, sunglasses or a cap outside, a corner with few objects, and warning before entering a very bright place. Avoid flickering lights and forcing eye contact.'],
   ayuda:[['luz-baja','Bajar la luz','Lower the light','lucesEscena','perfilopt-luces'],['rincon','Mi rincón','My corner','rinconEscena','nav-rincon-tranquilo'],['avisar','Avísame antes','Tell me before','avisameEscena','perfilopt-avisar']]},
  oido:{t:['Oído','Hearing'],sub:['Sonidos y ruido','Sounds and noise'],icono:'ruidoEscena',
   guia:['Oído. Qué ayuda: auriculares que reducen el ruido, avisar antes de un ruido fuerte, bajar la tele al hablar, una voz cada vez y salir unos minutos a un sitio silencioso. Evitar gritar para que escuche y música impuesta.','Hearing. What helps: noise-reducing headphones, warning before a loud noise, lowering the TV when speaking, one voice at a time and a few minutes somewhere quiet. Avoid shouting and imposed music.'],
@@ -258,13 +267,13 @@ function semanaGuardada(){try{const s=JSON.parse(localStorage.getItem('okapizo-s
 function guardarSemana(s){localStorage.setItem('okapizo-semana-v1',JSON.stringify(s));}
 function hoyClave(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 const RECETAS={
- desayuno:{t:['Desayuno tranquilo','Calm breakfast'],pasos:[['Lávate las manos','Wash your hands','lavarManos','receta-lava-manos'],['Elige tu desayuno','Choose your breakfast','midia','receta-elige-desayuno'],['Come despacio','Eat slowly','comer','paso-como-despacio']]},
- comida:{t:['Comida en familia','Family lunch'],pasos:[['Nos sentamos juntos','We sit together','compania','paso-nos-sentamos-juntos'],['Sirve poquito','Serve a little','servirEscena','receta-sirve-poquito'],['Come a tu ritmo','Eat at your own pace','comer','receta-a-tu-ritmo']]},
- merienda:{t:['Merienda suave','Gentle snack'],pasos:[['Elige tu merienda','Choose your snack','comer','paso-elijo-mi-merienda'],['Bebe agua despacio','Drink water slowly','aguaEscena','receta-bebe-agua'],['Lo hice','I did it','avance','paso-lo-hice']]},
- cena:{t:['Cena tranquila','Calm dinner'],pasos:[['Cena tranquila','Calm dinner','calma','paso-cena-tranquila'],['Come despacio','Eat slowly','comer','paso-como-despacio'],['A descansar','Time to rest','casa','paso-a-descansar']]}};
+ desayuno:{t:['Desayuno','Breakfast'],pasos:[['Lávate las manos','Wash your hands','lavarManos','receta-lava-manos'],['Elige tu desayuno','Choose your breakfast','midia','receta-elige-desayuno'],['Come despacio','Eat slowly','comer','paso-como-despacio']]},
+ comida:{t:['Comida','Lunch'],pasos:[['Nos sentamos juntos','We sit together','compania','paso-nos-sentamos-juntos'],['Sirve poquito','Serve a little','servirEscena','receta-sirve-poquito'],['Come a tu ritmo','Eat at your own pace','comer','receta-a-tu-ritmo']]},
+ merienda:{t:['Merienda','Snack'],pasos:[['Elige tu merienda','Choose your snack','comer','paso-elijo-mi-merienda'],['Bebe agua despacio','Drink water slowly','aguaEscena','receta-bebe-agua'],['Lo hice','I did it','avance','paso-lo-hice']]},
+ cena:{t:['Cena','Dinner'],pasos:[['Cena tranquila','Calm dinner','calma','paso-cena-tranquila'],['Come despacio','Eat slowly','comer','paso-como-despacio'],['A descansar','Time to rest','casa','paso-a-descansar']]}};
 function pasosReceta(lista){
- return `<div class="pasos">${lista.map((p,i)=>`<button class="paso" data-fija="${p[3]}"><b>${i+1}</b>${P[p[2]].replace('<svg','<svg class="pic"')}<p>${T(p[0],p[1])}</p>${BOC}</button>`).join('')}</div>`
- +`<button class="card-ancha parar" data-fija="comer-parar"><span>${T('Puedo parar. Está bien.','I can stop. It is okay.')}</span>${BOC}</button>`;
+ return `<div class="grid2 pasos-comer">${lista.map((p,i)=>`<button class="paso" data-fija="${p[3]}"><b>${i+1}</b>${imgLinea(p[2])}<p>${T(p[0],p[1])}</p>${BOC}</button>`).join('')}`
+ +`<button class="paso parar" data-fija="comer-parar">${imgLinea('pausaEscena')}<p>${T('Puedo parar','I can stop')}</p>${BOC}</button></div>`;
 }
 /* Recetas élite (Darwin 2027-01-01): comer con calma, sin forzar, con
    alimentos seguros. No es recetario ni dieta. La foto del alimento/plato
@@ -281,23 +290,21 @@ function gustoOlfatoAbruma(){
   return sen.gusto==='me-abruma'||sen.olfato==='me-abruma';}catch(e){return false;}}
 let abrirFotoAlimento=false;
 function tarjetaAlimentosSeguros(clave){
- const foto=alimentosGuardados()[clave]||'';
- const sub=gustoOlfatoAbruma()
-  ?T('Plato separado · lejos de la cocina','Separate plate · away from the kitchen')
-  :T('Tu comida conocida, siempre presente','Your familiar food, always there');
- return `<div class="card-ancha alimentos-seguros">
+ const guardados=alimentosGuardados();
+ const foto=guardados[clave]||Object.values(guardados)[0]||'';
+ return `<div class="card-ancha alimentos-seguros grande">
   <button class="alimentos-main" data-fija="receta-alimentos-seguros" aria-label="${T('Mis alimentos seguros','My safe foods')}">
-   ${foto?`<img class="foto-alimento" src="${foto}" alt="">`:P.comerEscena.replace('<svg','<svg class="pic-ancha"')}
-   <span>${T('Mis alimentos seguros','My safe foods')}<small>${sub}</small></span>${BOC}</button>
+   ${foto?`<img class="foto-alimento" src="${foto}" alt="">`:imgLinea('comerEscena','pic-ancha')}
+   <span>${T('Mis alimentos seguros','My safe foods')}</span>${BOC}</button>
   <button class="editar-btn cam" data-foto-alimento="${clave}" aria-label="${T('Cambiar foto de mis alimentos seguros','Change photo of my safe foods')}">${SVG_CAM}</button>
   ${foto&&esCuidador()?`<button class="editar-btn lapiz" data-borrar-alimento="${clave}" aria-label="${T('Borrar foto de mis alimentos seguros','Delete photo of my safe foods')}">${SVG_LAPIZ}</button>`:''}
-  <input id="alimento-input" type="file" accept="image/*" class="oculto-input">
+  <input id="alimento-input" data-clave="${clave}" type="file" accept="image/*" class="oculto-input">
   <p class="sos-nota" id="alimento-msg" role="status"></p></div>`;
 }
 
 /* Pictogramas línea azul/dorado con infinito fino (estilo aprobado). */
 const P={
-esencial:'<svg viewBox="0 0 48 50"><rect x="9" y="2" width="30" height="44" rx="5" fill="#1d4066" stroke="#c9a44a" stroke-width="2.4"/><circle cx="24" cy="20" r="9.5" fill="none" stroke="#c9a44a" stroke-width="2"/><text x="24" y="26" text-anchor="middle" font-size="16" fill="#c9a44a" font-weight="800">∞</text><path d="M17 38h14" stroke="#c9a44a" stroke-width="2.2" stroke-linecap="round"/></svg>',
+esencial:'<svg viewBox="0 0 64 56"><rect x="17" y="3" width="30" height="50" rx="6" fill="#17365d" stroke="#c9a44a" stroke-width="2.6"/><circle cx="32" cy="22" r="10" fill="none" stroke="#e8c877" stroke-width="2.2"/><path d="M32 22 c-4-5-12-5-12 0 c0 5 8 5 12 0 c4-5 12-5 12 0 c0 5-8 5-12 0" fill="none" stroke="#e8c877" stroke-width="2.2" stroke-linecap="round"/><path d="M24 40h16M27 46h10" stroke="#fff6df" stroke-width="2.2" stroke-linecap="round"/></svg>',
 voz:'<svg viewBox="0 0 64 56"><path d="M13 6h38a6 6 0 016 6v24a6 6 0 01-6 6H28L15 52V42h-2a6 6 0 01-6-6V12a6 6 0 016-6z" fill="#fff" stroke="#17365d" stroke-width="3.4"/><text x="32" y="31" text-anchor="middle" font-size="22" fill="#c9a44a" font-weight="800">∞</text></svg>',
 duele:'<svg viewBox="0 0 64 56"><g transform="rotate(-28 32 28)"><rect x="4" y="16" width="56" height="24" rx="12" fill="#f6c9b8" stroke="#c0392b" stroke-width="3.2"/><rect x="24" y="16" width="16" height="24" fill="#fff6df" stroke="#c0392b" stroke-width="2.4"/><path d="M32 34c-5-4-8-6-8-10a4.5 4.5 0 018-2.6A4.5 4.5 0 0140 24c0 4-3 6-8 10z" fill="#d94f3d"/></g></svg>',
 calma:'<svg viewBox="0 0 64 56"><path d="M18 38a12 12 0 01-2-24 16 16 0 0130-4 13 13 0 014 26z" fill="#dceef7" stroke="#2e7d86" stroke-width="3.2"/><path d="M22 28q4 4 8 0M38 28q4 4 8 0" fill="none" stroke="#17365d" stroke-width="2.8" stroke-linecap="round"/><path d="M12 48q10-5 20 0t20 0" fill="none" stroke="#2e7d86" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -334,7 +341,7 @@ ayudaEsto:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" strok
 paraEscena:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><path d="M8 34h18M4 50h20M10 66h16" stroke="#bcd6e8" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="27" r="12" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M40 39v24M40 63l-16 23M40 63l17 12 3 11M40 46l-18 10M40 46l17 8" fill="none" stroke="#17365d" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 20l14-12h24l14 12v24l-14 12H86L72 44z" fill="#d94f3d" stroke="#8f2f24" stroke-width="3.6" stroke-linejoin="round"/><rect x="82" y="27" width="32" height="11" rx="5.5" fill="#fff"/><path d="M98 56v34" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><path d="M84 90h28" stroke="#17365d" stroke-width="5" stroke-linecap="round"/></svg>',
 pausaEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><rect x="18" y="52" width="52" height="10" rx="5" fill="#bcd6e8" stroke="#17365d" stroke-width="3.2"/><path d="M26 62v24M62 62v24M20 52V30" stroke="#17365d" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="24" r="11" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M46 35v17M46 52l18 6 2 24M46 42l14 12" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><circle cx="108" cy="36" r="20" fill="#fff" stroke="#17365d" stroke-width="3.6"/><path d="M108 36V24M108 36l9 6" stroke="#2e7d86" stroke-width="4" stroke-linecap="round"/><path d="M92 82q16-8 32 0" fill="none" stroke="#c9a44a" stroke-width="3.4" stroke-linecap="round"/><text x="108" y="86" text-anchor="middle" font-size="13" fill="#c9a44a" font-weight="800">∞</text></svg>',
 ayudaEscena:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="30" r="12" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><circle cx="104" cy="30" r="12" fill="#fff6df" stroke="#17365d" stroke-width="3.6"/><path d="M36 42v22M36 64l-10 22M36 64l10 22M36 48l24 10M104 42v22M104 64l-10 22M104 64l10 22M104 48l-24 10" fill="none" stroke="#17365d" stroke-width="7.4" stroke-linecap="round"/><path d="M52 58h36l-4 28H56z" fill="#fdf3d7" stroke="#a87b1f" stroke-width="3.6" stroke-linejoin="round"/><path d="M60 58q10-12 20 0" fill="none" stroke="#a87b1f" stroke-width="4" stroke-linecap="round"/></svg>',
-sosEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="28" r="12" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M40 40v24M40 64l-10 22M40 64l10 22M40 46l16-14M40 46l-14 14" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><rect x="54" y="18" width="16" height="28" rx="5" fill="#17365d" stroke="#c9a44a" stroke-width="2.6"/><path d="M92 62a18 18 0 0136 0z" fill="#d94f3d" stroke="#a85b2a" stroke-width="3.4"/><rect x="88" y="62" width="44" height="9" rx="4" fill="#a85b2a"/><path d="M110 30v-10M92 36l-8-8M128 36l8-8" stroke="#d94f3d" stroke-width="4.4" stroke-linecap="round"/><text x="110" y="88" text-anchor="middle" font-size="13" fill="#a85b2a" font-weight="800">SOS</text></svg>',
+sosEscena:'<svg viewBox="0 0 64 56"><path d="M32 3l21 7v18c0 15-9 24-21 29C20 52 11 43 11 28V10z" fill="#fff3d6" stroke="#a85b2a" stroke-width="3"/><path d="M32 36S19 28 19 19a7.5 7.5 0 0113-3.4A7.5 7.5 0 0145 19c0 9-13 17-13 17z" fill="#fff" stroke="#c0392b" stroke-width="2.8" stroke-linejoin="round"/><path d="M25 48h14" stroke="#c9a44a" stroke-width="2.6" stroke-linecap="round"/></svg>',
 espacioEscena:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="26" r="14" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M70 40v24M70 64l-11 22M70 64l11 22M70 47l-22 6M70 47l22 6" fill="none" stroke="#17365d" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="70" cy="88" rx="42" ry="6" fill="none" stroke="#c9a44a" stroke-width="3.2" stroke-dasharray="6 5"/><circle cx="10" cy="44" r="6" fill="#fff6df" stroke="#7d93a8" stroke-width="3.6"/><path d="M10 50v14M10 64l-6 16M10 64l6 16" fill="none" stroke="#7d93a8" stroke-width="4.4" stroke-linecap="round"/><circle cx="130" cy="44" r="6" fill="#fff6df" stroke="#7d93a8" stroke-width="3.6"/><path d="M130 50v14M130 64l6 16M130 64l-6 16" fill="none" stroke="#7d93a8" stroke-width="4.4" stroke-linecap="round"/></svg>',
 noForzar:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><path d="M8 66h48M16 66v20M48 66v20" stroke="#17365d" stroke-width="5.6" stroke-linecap="round"/><circle cx="34" cy="32" r="12" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M24 34q4 4 8 0M25 44q6-4 12 0" fill="none" stroke="#17365d" stroke-width="3.2" stroke-linecap="round"/><path d="M34 44v22M34 66l24 6 2 14M26 50l24 14M50 50L26 64" fill="none" stroke="#17365d" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="82" cy="50" rx="17" ry="11" fill="#fff" stroke="#17365d" stroke-width="3.6"/><ellipse cx="82" cy="50" rx="9" ry="5.5" fill="none" stroke="#2e7d86" stroke-width="3"/><circle cx="122" cy="29" r="11" fill="#fff6df" stroke="#17365d" stroke-width="3.6"/><path d="M122 40v24M122 64l13 22M122 64l-7 22M122 47L99 50M122 47l13 14" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 82h18M116 76l8 6-8 6" fill="none" stroke="#2e7d86" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 comoAyudarme:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><path d="M18 84q-8-34 24-42 28-6 34 22 4 20-18 24H30q-9 0-12-4z" fill="#dceef7" stroke="#2e7d86" stroke-width="3.6" stroke-linejoin="round"/><circle cx="48" cy="31" r="12" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M40 33q4 4 8 0M52 33q4 4 8 0M43 43q6 5 12 0" fill="none" stroke="#17365d" stroke-width="3" stroke-linecap="round"/><path d="M48 43v20M48 63l24 7 3 16M48 50l24 12" fill="none" stroke="#17365d" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 52q18 12 38 4l-4 18q-20 4-34-6z" fill="#fdf3d7" stroke="#c9a44a" stroke-width="3.2" stroke-linejoin="round"/><circle cx="112" cy="32" r="11" fill="#fff6df" stroke="#17365d" stroke-width="3.6"/><path d="M112 43q-2 18-14 28M98 71l24 5 8 10M104 86H86M112 50L84 62M112 50l15 13" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="63" r="5" fill="#fff6df" stroke="#17365d" stroke-width="3"/></svg>',
@@ -357,7 +364,7 @@ telefonoEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" 
 estoyAqui:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><path d="M10 82q28-14 52 0t52 0" fill="none" stroke="#bcd6e8" stroke-width="5" stroke-linecap="round"/><path d="M96 8a30 30 0 0130 30c0 22-30 48-30 48S66 60 66 38A30 30 0 0196 8z" fill="#fbe9e4" stroke="#c0392b" stroke-width="3.8" stroke-linejoin="round"/><circle cx="96" cy="38" r="13" fill="#fff" stroke="#c0392b" stroke-width="3.6"/><text x="96" y="44" text-anchor="middle" font-size="15" fill="#c9a44a" font-weight="800">∞</text><circle cx="38" cy="32" r="13" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M38 45v22M38 67l-11 19M38 67l12 19M38 52l22-20M38 52l-18 12" fill="none" stroke="#17365d" stroke-width="7.4" stroke-linecap="round"/><path d="M62 24q7 6 4 15M70 18q10 9 6 22" fill="none" stroke="#c9a44a" stroke-width="3.8" stroke-linecap="round"/></svg>',
 planEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="44" r="11" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M34 55v13M34 68l20 6 2 12M34 60l16 8" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><rect x="14" y="66" width="46" height="9" rx="4" fill="#bcd6e8" stroke="#17365d" stroke-width="3"/><rect x="66" y="16" width="42" height="58" rx="8" fill="#fff3d6" stroke="#c9a44a" stroke-width="3.6"/><path d="M76 32l5 5 9-10M76 50l5 5 9-10" fill="none" stroke="#2e7d86" stroke-width="3.6" stroke-linecap="round"/><path d="M94 32h8M94 50h8M76 66h26" stroke="#17365d" stroke-width="3.6" stroke-linecap="round"/><circle cx="124" cy="40" r="9" fill="#fff6df" stroke="#17365d" stroke-width="3.4"/><path d="M124 49v17M124 66l-7 20M124 66l7 20M124 54l-14 6" fill="none" stroke="#17365d" stroke-width="6" stroke-linecap="round"/></svg>',
 suaveEscena:'<svg viewBox="0 0 140 100"><circle cx="34" cy="42" r="23" fill="#fff6df" stroke="#17365d" stroke-width="3.8"/><circle cx="108" cy="42" r="23" fill="#fff6df" stroke="#2e7d86" stroke-width="3.8"/><circle cx="27" cy="38" r="3" fill="#17365d"/><circle cx="42" cy="38" r="3" fill="#17365d"/><ellipse cx="48" cy="54" rx="5" ry="7" fill="#fff" stroke="#17365d" stroke-width="3"/><path d="M94 40q5 5 10 0M110 40q5 5 10 0" fill="none" stroke="#17365d" stroke-width="3.4" stroke-linecap="round"/><path d="M96 56q12 10 24 0" fill="none" stroke="#17365d" stroke-width="3.8" stroke-linecap="round"/><path d="M59 42a10 10 0 010 14M67 37a17 17 0 010 24M75 32a24 24 0 010 34" fill="none" stroke="#2e7d86" stroke-width="3.8" stroke-linecap="round"/><path d="M10 92q24-18 48 0M84 92q24-18 48 0" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/></svg>',
-calmaEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="26" r="13" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M60 28q4 4 8 0M74 28q4 4 8 0" fill="none" stroke="#17365d" stroke-width="3" stroke-linecap="round"/><path d="M70 39v22M70 61l-26 18M70 61l26 18M44 79h52M70 46l-22 14M70 46l22 14" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><path d="M28 30q-8 10 0 20M112 30q8 10 0 20" fill="none" stroke="#2e7d86" stroke-width="4" stroke-linecap="round"/><text x="116" y="34" text-anchor="middle" font-size="15" fill="#c9a44a" font-weight="800">∞</text></svg>',
+calmaEscena:'<svg viewBox="0 0 64 56"><circle cx="32" cy="24" r="17" fill="#dcebf7" stroke="#1d4066" stroke-width="2.8"/><path d="M23 23q3 3 6 0M35 23q3 3 6 0M27 31q5 4 10 0" fill="none" stroke="#1d4066" stroke-width="2.4" stroke-linecap="round"/><path d="M32 41l-3 5h6z" fill="#fff" stroke="#c9a44a" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 51q11-5 22 0t22 0" fill="none" stroke="#c9a44a" stroke-width="2.6" stroke-linecap="round"/></svg>',
 vozEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="30" r="13" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M40 43v21M40 64l-10 22M40 64l10 22M40 50l18-6" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><path d="M66 18h52a10 10 0 0110 10v26a10 10 0 01-10 10H88L70 80V64h-4a10 10 0 01-10-10V28a10 10 0 0110-10z" fill="#fff" stroke="#17365d" stroke-width="3.6"/><path d="M72 34q6-6 12 0M72 48q6-6 12 0M96 34q6-6 12 0" fill="none" stroke="#c9a44a" stroke-width="3.6" stroke-linecap="round"/><text x="92" y="52" text-anchor="middle" font-size="14" fill="#c9a44a" font-weight="800">∞</text></svg>',
 felizEscena:'<svg viewBox="0 0 140 100"><circle cx="70" cy="48" r="36" fill="#fff6df" stroke="#c9a44a" stroke-width="3.8"/><circle cx="56" cy="40" r="4" fill="#17365d"/><circle cx="84" cy="40" r="4" fill="#17365d"/><path d="M52 58q18 18 36 0" fill="none" stroke="#17365d" stroke-width="4.4" stroke-linecap="round"/><circle cx="44" cy="54" r="7" fill="#f6c9b8"/><circle cx="96" cy="54" r="7" fill="#f6c9b8"/><path d="M70 4v8M28 14l6 6M112 14l-6 6" stroke="#c9a44a" stroke-width="4" stroke-linecap="round"/></svg>',
 tristeEscena:'<svg viewBox="0 0 140 100"><circle cx="70" cy="48" r="36" fill="#e3ecf7" stroke="#17365d" stroke-width="3.8"/><path d="M48 36q8-6 16 0M76 36q8-6 16 0" fill="none" stroke="#17365d" stroke-width="3.6" stroke-linecap="round"/><circle cx="56" cy="44" r="3.6" fill="#17365d"/><circle cx="84" cy="44" r="3.6" fill="#17365d"/><path d="M54 70q16-14 32 0" fill="none" stroke="#17365d" stroke-width="4.2" stroke-linecap="round"/><path d="M48 52q6 10 0 16-6-6 0-16zM92 52q6 10 0 16-6-6 0-16z" fill="#bcd6e8" stroke="#2e7d86" stroke-width="2.6"/></svg>',
@@ -393,7 +400,7 @@ calmadoCara:'<svg viewBox="0 0 140 100"><circle cx="70" cy="48" r="36" fill="#ee
 comidaEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="56" r="34" fill="#fff" stroke="#17365d" stroke-width="3.8"/><circle cx="58" cy="48" r="13" fill="#f6c9b8" stroke="#c0392b" stroke-width="3.2"/><path d="M58 35q2-9 11-10" fill="none" stroke="#3d8b5f" stroke-width="4" stroke-linecap="round"/><ellipse cx="84" cy="64" rx="15" ry="9" fill="#fdf3d7" stroke="#a87b1f" stroke-width="3.2"/><path d="M76 60l5 5M86 58l5 5" stroke="#a87b1f" stroke-width="2.8" stroke-linecap="round"/><path d="M88 38l14 16-8 4z" fill="#f0a35e" stroke="#c96a2b" stroke-width="3" stroke-linejoin="round"/><path d="M102 38q8-8 14-6M100 44q10-4 14 2" fill="none" stroke="#3d8b5f" stroke-width="3.6" stroke-linecap="round"/></svg>',
 mamaEscena:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="28" r="13" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M33 28a13 13 0 0126 0v18h-7V30H40v16h-7z" fill="#17365d"/><path d="M46 41l-14 34h28z" fill="#2e7d86" stroke="#17365d" stroke-width="3.2" stroke-linejoin="round"/><path d="M40 75l-6 12M52 75l6 12M46 48l26 12M46 48l-16 12" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><circle cx="94" cy="48" r="10" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M94 58v14M94 72l-8 14M94 72l8 14M94 62L74 58" fill="none" stroke="#17365d" stroke-width="6" stroke-linecap="round"/></svg>',
 papaEscena:'<svg viewBox="0 0 140 100"><path d="M4 90h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="28" r="13" fill="#fff6df" stroke="#17365d" stroke-width="3.6"/><path d="M33 26a13 13 0 0126 0z" fill="#17365d"/><rect x="34" y="41" width="24" height="24" rx="6" fill="#17365d"/><path d="M40 65l-4 22M52 65l4 22M46 48l26 12M46 48l-16 12" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><circle cx="94" cy="48" r="10" fill="#fff6df" stroke="#2e7d86" stroke-width="3.6"/><path d="M94 58v14M94 72l-8 14M94 72l8 14M94 62L74 58" fill="none" stroke="#17365d" stroke-width="6" stroke-linecap="round"/></svg>',
-familiaEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="30" r="12" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><circle cx="104" cy="30" r="12" fill="#fff6df" stroke="#17365d" stroke-width="3.4"/><circle cx="70" cy="52" r="10" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M36 42v24M36 66l-9 20M36 66l9 20M104 42v24M104 66l-9 20M104 66l9 20M70 62v12M70 74l-8 12M70 74l8 12M44 50l18 8M96 50l-18 8" fill="none" stroke="#17365d" stroke-width="6.6" stroke-linecap="round"/></svg>',
+familiaEscena:'<svg viewBox="0 0 64 56"><circle cx="20" cy="20" r="10" fill="#fff" stroke="#1d4066" stroke-width="2.6"/><circle cx="44" cy="20" r="10" fill="#fff" stroke="#1d4066" stroke-width="2.6"/><path d="M17 19q3 3 6 0M41 19q3 3 6 0M6 48q2-14 14-14t14 14M30 48q2-14 14-14t14 14" fill="none" stroke="#1d4066" stroke-width="2.6" stroke-linecap="round"/><path d="M32 42c-6-5-9-7-9-11a5 5 0 019-3a5 5 0 019 3c0 4-3 6-9 11z" fill="#f7ead0" stroke="#c9a44a" stroke-width="2.4"/></svg>',
 tarjetaEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="34" r="11" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M30 45v21M30 66l-9 20M30 66l9 20M30 50l26-8" fill="none" stroke="#17365d" stroke-width="7" stroke-linecap="round"/><rect x="56" y="24" width="52" height="38" rx="8" fill="#fff" stroke="#17365d" stroke-width="3.6"/><circle cx="72" cy="40" r="8" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M86 34h16M86 46h16M64 56h36" stroke="#c9a44a" stroke-width="3.6" stroke-linecap="round"/><circle cx="124" cy="38" r="9" fill="#fff6df" stroke="#17365d" stroke-width="3.4"/><path d="M124 47v19M124 66l-7 20M124 66l7 20" fill="none" stroke="#17365d" stroke-width="6" stroke-linecap="round"/></svg>',
 pasaporteEscena:'<svg viewBox="0 0 140 100"><path d="M6 90h128" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><path d="M70 24C60 14 46 12 32 14v68c14-2 28 0 38 10 10-10 24-12 38-10V14c-14-2-28 0-38 10zM70 24v68" fill="#fff" stroke="#17365d" stroke-width="3.6" stroke-linejoin="round"/><circle cx="52" cy="42" r="11" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M38 68q4-14 14-14t14 14" fill="none" stroke="#17365d" stroke-width="5" stroke-linecap="round"/><path d="M82 38h18M82 52h18M82 66h12" stroke="#c9a44a" stroke-width="3.8" stroke-linecap="round"/></svg>',
 ahoraEscena:'<svg viewBox="0 0 140 72"><path d="M4 68h132" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="17" r="9" fill="#fdf3d7" stroke="#c9a44a" stroke-width="3.2"/><path d="M20 2v5M5 17h5M9 6l4 4M31 6l-4 4" stroke="#c9a44a" stroke-width="3" stroke-linecap="round"/><ellipse cx="22" cy="50" rx="18" ry="13" fill="#fff" stroke="#17365d" stroke-width="3.8"/><ellipse cx="22" cy="50" rx="9.5" ry="6.5" fill="none" stroke="#2e7d86" stroke-width="3.2"/><path d="M43 40h11M48 32l8 8-8 8" fill="none" stroke="#c9a44a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="14" width="28" height="50" rx="12" fill="#bcd6e8" stroke="#17365d" stroke-width="3.8"/><path d="M67 14a7 7 0 0114 0M60 35h28" fill="none" stroke="#17365d" stroke-width="3.6"/><rect x="66" y="42" width="16" height="15" rx="5" fill="#fff" stroke="#2e7d86" stroke-width="3.2"/><path d="M91 40h11M96 32l8 8-8 8" fill="none" stroke="#c9a44a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 5a12 12 0 102 22 15 15 0 01-2-22z" fill="#fdf3d7" stroke="#c9a44a" stroke-width="3.2"/><rect x="104" y="52" width="34" height="14" rx="7" fill="#bcd6e8" stroke="#17365d" stroke-width="3.6"/><path d="M104 52V36" stroke="#17365d" stroke-width="6" stroke-linecap="round"/><circle cx="113" cy="45" r="8" fill="#fff6df" stroke="#2e7d86" stroke-width="3.4"/><path d="M119 52q8-7 19 0" fill="none" stroke="#2e7d86" stroke-width="4.2" stroke-linecap="round"/></svg>',
@@ -409,7 +416,7 @@ propiaEscena:'<svg viewBox="0 0 140 100"><circle cx="28" cy="38" r="17" fill="#f
 avance:'<svg viewBox="0 0 110 92"><path d="M55 12l9 20 22 3-16 15 4 22-19-11-19 11 4-22L24 35l22-3z" fill="#fdf3d7" stroke="#c9a44a" stroke-width="3.4" stroke-linejoin="round"/><path d="M55 58c-6-5-9-8-9-12a5 5 0 019-3 5 5 0 019 3c0 4-3 7-9 12z" fill="#d94f3d"/></svg>'
 };
 const BOC='<svg class="boc" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8a5 5 0 010 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const FONDOS=['#e6f0ec','#f7ece6','#e3ecf7','#fdf3d7'];
+const FONDOS=['rgba(255,255,255,.42)','rgba(255,255,255,.42)','rgba(255,255,255,.42)','rgba(255,255,255,.42)']; /* v6 ligero: un solo fondo claro, sin tintes compitiendo */
 
 const EDADES={
  ninos:{es:'Niños',en:'Kids',sub:['Jugar, comunicar y calmar','Play, communicate and calm'],puertas:[
@@ -459,7 +466,7 @@ function cabecera(titulo,sub,atras,logo){
  <div class="inf">∞</div><h1>${titulo}</h1>${sub?`<div class="sub">${sub}</div>`:''}`;
 }
 function essHTML(mini){
- return `<div class="ess5 ess4">${essLista().map(e=>`<button class="ess ${mini?'mini':''} ${e[0]==='esencial'&&!mini?'dark':''}" data-ir="${e[0]}" data-clip="${({esencial:'nav-esencial',mivoz:'nav-mi-voz',calma:'calma-respira',sos:'nav-sos',cuidadorimporta:'cuidador-intro'})[e[0]]||''}" data-esencial="1" aria-label="${T(e[1],e[2])}">${P[e[3]]}<p>${T(e[1],e[2])}</p></button>`).join('')}</div>`;
+ return `<div class="ess5 ess4">${essLista().map(e=>`<button class="ess ${mini?'mini':''} ${e[0]==='esencial'&&!mini?'dark':''}" data-ir="${e[0]}" data-clip="${({esencial:'nav-esencial',mivoz:'nav-mi-voz',calma:'calma-respira',sos:'nav-sos',cuidadorimporta:'cuidador-intro'})[e[0]]||''}" data-esencial="1" aria-label="${T(e[1],e[2])}">${`<img class="ess-img" src="assets/pictogramas-linea-v18/arriba-${({esencial:'esencial',mivoz:'mivoz',calma:'calma',sos:'sos',cuidadorimporta:'cuidador'})[e[0]]||e[0]}.png" alt="">`}<p>${T(e[1],e[2])}</p></button>`).join('')}</div>`;
 }
 function pie(paraque){
  return `<div id="leer" role="region"></div>
@@ -470,10 +477,28 @@ function pie(paraque){
   <button class="pill ${silenciado?'activa':''}" data-silenciar><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l6 6M22 9l-6 6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/></svg><span>${T('Silenciar','Mute')}</span></button>
  </div>`;
 }
+/* Bloque D v4 (2027-01-01, ajuste Darwin 23:35/23:37): portadas de
+   juegos representativas de lo que hay dentro y puerta Jugar por edad
+   (Ninos formas de juego; Jovenes mando de consola generico sin marca;
+   Adultos mando sobrio; Familia mando calido con formas). Nada de nino
+   pateando un balon: eso prometia futbol. Portadas elite aprobadas
+   2026-12-31 tal cual en Huevos/Hablar/Bloques colores/Culebrita/
+   Bloques infinito/Domino; Papa y Cartas ilustradas linea OKAPIZO
+   porque la elite de Papa no muestra profesiones y la de Cartas era
+   mesa de cartas (dentro hay Brisca/Uno). */
+const PORTADA_JUEGO={ninos:['papa-divertida.svg','../pictogramas-linea-v9/huevos.svg'],
+ jovenes:['../pictogramas-linea-v13/juego-hablar.jpg','../pictogramas-linea-v14/juego-cartas.jpg'],
+ adultos:['../pictogramas-linea-v13/juego-bloques.jpg','../pictogramas-linea-v13/juego-culebrita.jpg'],
+ familia:['bloques-infinito-v18.svg','../pictogramas-linea-v13/juego-domino.jpg']};
 function tarjeta(c,i,esencial){
  const [id,es,en,icono,clip]=c;
  const destino=c[5];
- return `<button class="card" style="background:${FONDOS[i%4]}" ${destino?`data-ir="${destino}" data-clip="${clip||''}"`:`data-fija="${clip||''}" data-nombre="${es}"`}${esencial?' data-esencial="1"':''} aria-label="${T(es,en)}">${c[7]?`<img class="pic foto-propia" src="${c[7]}" alt="">`:P[icono].replace('<svg','<svg class="pic"')}<p>${T(es,en)}</p>${c[6]?`<small class="card-sub">${c[6]}</small>`:''}${BOC}</button>`;
+ const portada=(id==='juego0'||id==='juego1')&&PORTADA_JUEGO[edad]
+  ?`assets/portadas-juegos/${PORTADA_JUEGO[edad][+id.slice(5)]}`:null;
+ const puertaJugar=id==='jugar'&&EDADES[edad]
+  ?`assets/pictogramas-linea-v13/jugar-${edad}.jpg`:null;
+ const v2=c[7]?null:(portada||puertaJugar||picLineaId(id)||picLineaIcono(icono));
+ return `<button class="card${portada?' portada-juego':''}" style="background:${({blanco:'#ffffff',rosa:'#fdeef2',marron:'#f3e4d3'})[id]||FONDOS[i%4]}" ${destino?`data-ir="${destino}" data-clip="${clip||''}"`:`data-fija="${clip||''}" data-nombre="${es}"`}${esencial?' data-esencial="1"':''} aria-label="${T(es,en)}">${c[7]?`<img class="pic foto-propia" src="${c[7]}" alt="">`:(v2?`<img class="pic" src="${v2}" alt="">`:P[icono].replace('<svg','<svg class="pic"'))}<p>${T(es,en)}</p>${c[6]?`<small class="card-sub">${c[6]}</small>`:''}${BOC}</button>`;
 }
 /* Mi dia editable por usuario: foto real + texto propio por tarjeta,
    SOLO en este telefono, edicion protegida por modo cuidador. */
@@ -481,11 +506,220 @@ const MIDIA_BASE=[['ma','Mañana','Morning','midia','nav-manana','pasos:manana']
 function midiaEdit(){try{return JSON.parse(localStorage.getItem('okapizo-midia-edit-v1'))||{};}catch(e){return{};}}
 function midiaCards(){const e=midiaEdit();return MIDIA_BASE.map(c=>{const x=e[c[0]]||{};return [c[0],x.texto||c[1],x.texto||c[2],c[3],c[4],c[5],null,x.foto||null];});}
 function rejilla(cards,esencial){return `<div class="grid2${cards.length>4?' densa':''}">${cards.map((c,i)=>tarjeta(c,i,esencial)).join('')}</div>`;}
+/* ===== Integracion Hazla tuya + pictogramas LINEA v3 (2027-01-01) =====
+   V2 munequitos rechazado por Darwin: fuera. Misma linea aprobada de
+   principio a fin en Ninos/Jovenes/Adultos/Familia: recorte real de la
+   lamina aprobada donde el concepto coincide (objetos en las 4 edades;
+   persona infantil solo en Ninos; Jovenes claro, Adultos sobrio, Familia cuidador, sin infantilizar) y SVG propio
+   linea azul finita + infinito dorado en el resto (propuesta a veredicto
+   de Darwin y Mariangel; la etiqueta propuesta vive aqui y en el informe,
+   nunca en la UI infantil). Carita generica ambos sexos por edad.
+   Intocables: Mi voz arriba tal cual, logo, Me duele variantes, juegos.
+   Arriba Esencial/SOS/Cuidador/Calma: mismo concepto/posicion/color
+   fuerte, redibujo linea armonizado (ajuste Darwin 23:18, propuesta). */
+const PIC_PNG_TODAS=new Set(['casa','colegio','bano','si','no','comer-con-calma','comida','gracias','edad-ninos','edad-jovenes','edad-adultos','edad-familia','hospital','piscina','parque','dentista','peluqueria','transporte','supermercado','farmacia','equinoterapia','logopedia','terapia-ocupacional','psicologia','perro','gato','caballo','vestirse','cepillo','cena','desayuno','sentido-movimiento','sentido-propiocepcion','sentido-gusto','cuerpo','sentido-oido','sentido-olfato','sentido-interocepcion','sentido-tacto','sentido-vista','ayuda','mi-calma','cansado','enfadado','esperar','como-estoy','feliz','comunicarme','miedo','no-entiendo','pausa','triste','calmado']);
+const PIC_PNG_INFANTIL=new Set(['agua','abrazo','auriculares','calor','frio','descanso','me-duele','familia','jugar','mama','papa','sonido']);
+/* Bloque A v5 (2027-01-02, PROPUESTA hasta el si de Darwin; la etiqueta
+   vive en el informe/la lamina, nunca en la UI): Darwin rechazo las
+   emociones genericas v4 (muneco que asusto a Jeremias, triste payaso).
+   Escenas suaves linea aprobada: pareja ambos generos de edad-{edad}.png
+   pequena abajo + simbolo grande claro arriba (sol/corazon, lluvia,
+   mano para, peluche, bocadillos, ?, manos ayuda, olas, respiracion,
+   luna, reloj, pausa, pulgar, auriculares, corazones). Cero cara grande
+   inventada ni muneco generico. Disco crema, halo dorado fino, infinito
+   dorado, trazo azul marino remarcado. Mismo concepto y sitio en las
+   4 edades; solo cambia la pareja aprobada. */
+const PIC_EMOCIONES_V6=new Set(['feliz','triste','enfadado','calmado','nervioso','cansado','miedo','como-estoy','emociones']);
+const PIC_ESCENAS_V5=new Set(['feliz','triste','enfadado','miedo','hablar','comunicarme','no-entiendo','ayuda','calmado','mi-calma','cansado','esperar','pausa','como-estoy','nervioso','emociones']);
+function picRuta(concepto){
+ if(!concepto)return null;
+ /* Selector de edad: aun no hay edad elegida; cada tarjeta usa su recorte. */
+ const e=EDADES[edad]?edad:(concepto.startsWith('edad-')?concepto.slice(5):'ninos');
+ if(concepto.startsWith('edad-'))return `assets/pictogramas-linea-v18/${concepto}.png`; /* v18: edades con color/vida, sin fondo muerto */
+ if(concepto==='me-duele'){const av=localStorage.getItem('okapizo-avatar-'+e);const f={nino:'ninos-me-duele',nina:'ninos-nina-me-duele','joven-hombre':'jovenes-me-duele','joven-mujer':'jovenes-mujer-me-duele',hombre:'adultos-me-duele',mujer:'adultos-mujer-me-duele'}[av]||(e+'-me-duele');return `assets/pictogramas-linea-v14/${f}.jpg`;} /* v14 sin anillo ni marca fija */
+ /* v9 (Darwin 2027-01-02): pictogramas universales de fundacion redibujados
+    propios en linea OKAPIZO, sin circulo/disco dorado; caritas v8 se quedan;
+    Respira es GLOBO; Mi voz propia bocadillo infinito/ondas, sin dedo grosero. */
+ /* v11 (Darwin 2027-01-02 10:19): el 40% que faltaba, figura casi real
+    llevada a dibujo OKAPIZO en todo concepto abstracto/palito/mano rara;
+    Si pulgar arriba y No mano real dibujadas, nada Picasso. */
+ const PIC_V13=new Set(["abrazo", "ahora-luego-despues", "animales", "arriba-calma", "arriba-cuidador", "arriba-esencial", "arriba-mivoz", "arriba-sos", "avisar", "ayuda", "biblioteca", "botones", "cambios", "casa", "cocina", "cojin", "colegio", "comer-con-calma", "comunicarme", "cuento", "cuesta", "emergencias-112", "espacio", "especialistas", "espejo", "esperar", "familia", "frases", "gato", "gracias", "hablar", "hablar-colegio", "hablar-fiesta", "hablar-hospital", "hablar-restaurante", "hospital", "juego-bloques", "juego-cartas", "juego-culebrita", "juego-domino", "juego-hablar", "jugar-adultos", "jugar-familia", "jugar-jovenes", "jugar-ninos", "logro", "luces", "lugares", "manana", "manos", "medico", "merienda", "meta", "mi-calma", "mi-dia", "mi-pasaporte", "mi-semana", "mi-tarjeta", "necesidades", "no", "no-entiendo", "no-quiero", "no-toques", "pared", "parque", "pausa", "pedir", "perro", "persona-confianza", "personas", "piscina", "plan-crisis", "quiero", "repetir", "rincon", "ruido-blanco", "ruido-marron", "ruido-rosa", "rutinas", "salir", "servir", "si", "solo", "sonido", "telefono", "terapias", "ubicacion"]);
+ const PIC_V14=new Set(['abrazo', 'arriba-calma', 'auriculares', 'avisar', 'ayuda', 'calor', 'cambios', 'cena', 'cojin', 'comer-con-calma', 'comida', 'como-estoy', 'compania-abrazo', 'compania-quedate', 'cuerpo', 'cuesta', 'dentista', 'desayuno', 'descanso', 'edad-adultos', 'edad-familia', 'edad-jovenes', 'edad-ninos', 'equinoterapia', 'espacio', 'especialistas', 'espejo', 'esperar', 'familia', 'farmacia', 'frases', 'frio', 'gente', 'gracias', 'hablar', 'hablar-hospital', 'hablar-restaurante', 'juego-cartas', 'jugar', 'logopedia', 'logro', 'luces', 'lugares', 'mama', 'manos', 'medico', 'merienda', 'meta', 'mi-calma', 'mi-dia', 'mi-pasaporte', 'mi-semana', 'mi-tarjeta', 'mochila', 'no-entiendo', 'no-quiero', 'no-toques', 'papa', 'pedir', 'peluqueria', 'persona-confianza', 'personas', 'piscina', 'psicologia', 'quiero', 'rincon', 'sentido-gusto', 'sentido-interocepcion', 'sentido-movimiento', 'sentido-oido', 'sentido-olfato', 'sentido-propiocepcion', 'sentido-tacto', 'sentido-vista', 'solo', 'sonido', 'supermercado', 'terapia-ocupacional', 'terapias', 'transporte', 'yo']);
+ const PIC_V16=new Set(['piscina','peluqueria']); if(PIC_V16.has(concepto))return `assets/pictogramas-linea-v16/${concepto}.jpg`; /* v16: piscina sin arcoiris, peluqueria ambos generos, misma gama */
+ const PIC_V15=new Set(['peluqueria','transporte','supermercado','farmacia','dentista','salir','cocina','servir','plan-crisis','gracias','arriba-cuidador','cuidador-importa','arriba-esencial','bano','agua']);
+ if(PIC_V15.has(concepto))return `assets/pictogramas-linea-v15/${concepto}.jpg`; /* v15: interiores misma gama v14, ambos generos, sin boceto recortado */
+ if(PIC_V14.has(concepto))return `assets/pictogramas-linea-v14/${concepto}.jpg`; /* v14 correcciones B: ilustrativo, pareja niño+niña, sin anillo */
+ if(PIC_V13.has(concepto))return `assets/pictogramas-linea-v13/${concepto}.jpg`; /* v13 linea OKAPIZO menos anime, Darwin 2027-01-02 */
+ const PIC_V11=new Set(["ahora-luego-despues", "avisar", "botones", "cambios", "cocina", "cojin", "cuesta", "espacio", "especialistas", "espejo", "esperar", "frases", "hablar", "hablar-colegio", "hablar-fiesta", "hablar-hospital", "hablar-restaurante", "hospital", "logro", "luces", "manana", "medico", "merienda", "meta", "no", "no-entiendo", "no-toques", "pared", "parque", "pausa", "piscina", "repetir", "rincon", "salir", "servir", "si", "solo", "sonido", "telefono", "ubicacion"]);
+ if(PIC_V11.has(concepto))return `assets/pictogramas-linea-v11/${concepto}.svg`;
+ const PIC_V10={manos:'manos',pedir:'pedir',quiero:'quiero','comer-con-calma':'comer-con-calma',cuento:'cuento',si:'si',no:'no',ayuda:'ayuda','no-quiero':'no-quiero','no-toques':'no-quiero',gracias:'gracias',personas:'personas','persona-confianza':'personas',gente:'personas',yo:'personas',comunicarme:'comunicarme',familia:'familia',animales:'animales',perro:'perro',gato:'gato',terapias:'terapias','ruido-blanco':'ruido-blanco','ruido-rosa':'ruido-rosa','ruido-marron':'ruido-marron'};
+ if(PIC_V10[concepto])return `assets/pictogramas-linea-v10/${PIC_V10[concepto]}.svg`; /* v10 estudio universal */
+ const PIC_V9={casa:'casa','mi-dia':'mi-dia',manos:'manos',pedir:'pedir','mi-calma':'globo',personas:'personas',lugares:'lugares',necesidades:'necesidades',terapias:'terapias',animales:'animales',colegio:'colegio',bano:'bano',agua:'agua',comida:'comida','comer-con-calma':'comida',descanso:'dormir',noche:'dormir',si:'si',no:'no','no-quiero':'no-quiero',ayuda:'ayuda',comunicarme:'comunicarme',familia:'familia',parque:'parque',hospital:'hospital',piscina:'piscina',perro:'perro',gato:'gato',biblioteca:'biblioteca',rutinas:'rutinas','mi-semana':'mi-semana',jugar:'jugar-ninos','no-toques':'no-quiero','persona-confianza':'personas',gente:'personas',yo:'personas'};
+ if(PIC_V9[concepto]&&(concepto!=='jugar'||e==='ninos'))return `assets/pictogramas-linea-v9/${PIC_V9[concepto]}.svg`;
+ if(PIC_EMOCIONES_V6.has(concepto)||concepto==='cuento')return `assets/pictogramas-linea-v8/${concepto}.svg`; /* v8 caritas aceptadas por Darwin */
+ if(PIC_ESCENAS_V5.has(concepto))return `assets/pictogramas-linea-v5/${e}-${concepto}.png`;
+ const png=PIC_PNG_TODAS.has(concepto)||(PIC_PNG_INFANTIL.has(concepto)&&e==='ninos');
+ return `assets/pictogramas-okapizo/${e}/${concepto}.${png?'png':'svg'}`;}
+/* id de tarjeta -> concepto linea (mismo concepto aprobado, sin sueltos) */
+const PIC_LINEA={meduele:'me-duele',plan:'plan-crisis',tarjeta:'mi-tarjeta',pasaporte:'mi-pasaporte',
+ ahora:'ahora-luego-despues',micalma:'mi-calma',emociones:'emociones',lugares:'lugares',
+ personas:'personas',necesidades:'necesidades',familia:'familia',frases:'frases',
+ comoestoy:'como-estoy',especialistas:'especialistas',si:'si',no:'no',ayuda:'ayuda',
+ pd1:'quiero',pd2:'no-quiero',pd3:'ayuda',pd4:'gracias',
+ v1:'no-quiero',v2:'pausa',v3:'sonido',v4:'salir',v5:'solo',v6:'espacio',v7:'no-toques',v8:'ayuda',
+ e1:'feliz',e2:'triste',e3:'enfadado',e4:'calmado',
+ ce1:'feliz',ce2:'cansado',ce3:'nervioso',ce4:'mi-calma',fr1:'ayuda',fr2:'pausa',fr3:'no-entiendo',fr4:'repetir',
+ c1:'mi-calma',c2:'pausa',c3:'telefono',c4:'emergencias-112', /* v15: Respiro/Pausa/Relevo/Colapsa ilustrativos, no Comer */
+ comer:'comer-con-calma',comerseguros:'comer-con-calma',comermesa:'comida',comermomento:'rutinas',comerparar:'pausa',midia:'mi-dia',misemana:'mi-semana',rutinas:'rutinas',
+ comunicarme:'comunicarme',esencial:'esencial',encasa:'casa',compania:'abrazo',jugar:'jugar',
+ juego0:'jugar',juego1:'jugar',manos:'manos',cuerpo2:'cuerpo',pedir:'pedir',
+ ma1:'botella',ma2:'botones',ma3:'cojin',ma4:'pared',
+ to1:'botella',to2:'botones',to3:'mochila',to4:'cocina',
+ to:'terapia-ocupacional',fono:'logopedia',mirate:'espejo',sensorial:'sentido-vista',
+ mc1:'me-duele',mc2:'bano',mc3:'frio',mc4:'calor',
+ f1:'pausa',f2:'no-entiendo',f3:'mi-dia',f4:'comunicarme',
+ mi1:'cuerpo',mi2:'comunicarme',mi3:'ayuda',mi4:'logro',
+ se1:'auriculares',se2:'pared',se3:'cojin',se4:'rincon',
+ r1:'desayuno',r2:'comida',r3:'merienda',r4:'cena',
+ meta:'meta',hoy:'mi-dia',a1:'logro',a2:'cuesta',a3:'manana',a4:'logro',
+ pp1:'quiero',pp2:'mi-calma',pp3:'sonido',pp4:'ayuda',
+ q:'compania-quedate',c:'cuento',a:'compania-abrazo',g:'gracias',
+ blanco:'ruido-blanco',rosa:'ruido-rosa',marron:'ruido-marron',
+ 'edad-ninos':'edad-ninos','edad-jovenes':'edad-jovenes','edad-adultos':'edad-adultos','edad-familia':'edad-familia',
+ vista:'sentido-vista',oido:'sentido-oido',tacto:'sentido-tacto',olfato:'sentido-olfato',
+ gusto:'sentido-gusto',movimiento:'sentido-movimiento',
+ propiocepcion:'sentido-propiocepcion',interocepcion:'sentido-interocepcion',
+ biblioteca:'biblioteca',biblugares:'lugares',bibterapias:'terapias',bibanimales:'animales',bibmidia:'mi-dia',
+ 'bib-hospital':'hospital','bib-piscina':'piscina','bib-parque':'parque','bib-parque2':'parque',
+ 'bib-dentista':'dentista','bib-peluqueria':'peluqueria','bib-transporte':'transporte',
+ 'bib-supermercado':'supermercado','bib-farmacia':'farmacia',
+ 'bib-logopedia':'logopedia','bib-to':'terapia-ocupacional','bib-psicologia':'psicologia',
+ 'bib-perro':'perro','bib-gato':'gato','bib-casa':'casa'};
+/* icono P antiguo (escena/palito) -> mismo concepto en linea aprobada.
+   Cubre interiores: pasos, recetas, perfil sensorial, sentidos, personas. */
+const ICONO_LINEA={esencial:'esencial',voz:'comunicarme',duele:'me-duele',calma:'mi-calma',sos:'plan-crisis',
+ rutinas:'rutinas',casa:'casa',compania:'abrazo',jugar:'jugar',comunicarme:'comunicarme',midia:'mi-dia',
+ comer:'comer-con-calma',perfil:'sentido-vista',semana:'mi-semana',hablar:'comunicarme',espejo:'espejo',
+ sensorial:'sentido-vista',si:'si',no:'no',ayuda:'ayuda',cara:'feliz',pin:'ubicacion',persona:'yo',
+ respira:'mi-calma',sonido:'sonido',reloj:'esperar',tarjeta:'mi-tarjeta',pasaporte:'mi-pasaporte',
+ ahora:'ahora-luego-despues',corazon:'abrazo',libro:'cuento',meta:'meta',noToques:'no-toques',
+ ayudaEsto:'ayuda',paraEscena:'pausa',pausaEscena:'pausa',ayudaEscena:'ayuda',sosEscena:'emergencias-112',
+ espacioEscena:'espacio',noForzar:'no-quiero',comoAyudarme:'ayuda',quieroEsto:'quiero',noQuiero:'no-quiero',
+ ruidoEscena:'sonido',salirEscena:'salir',soloEscena:'solo',lavarManos:'manos',botellaEscena:'botella',
+ botonesEscena:'botones',mochilaEscena:'mochila',cocinaEscena:'cocina',paredEscena:'pared',
+ cojinEscena:'cojin',comerEscena:'comer-con-calma',aguaEscena:'agua',servirEscena:'servir',
+ telefonoEscena:'telefono',piscinaEscena:'piscina',estoyAqui:'ubicacion',planEscena:'plan-crisis',suaveEscena:'hablar',
+ calmaEscena:'mi-calma',vozEscena:'comunicarme',felizEscena:'feliz',tristeEscena:'triste',
+ enfadadoEscena:'enfadado',colegioEscena:'colegio',parqueEscena:'parque',banoEscena:'bano',
+ descansoEscena:'descanso',auricularesEscena:'auriculares',abrazoEscena:'abrazo',confianzaEscena:'persona-confianza',graciasEscena:'gracias',
+ gustaEscena:'quiero',frioEscena:'frio',calorEscena:'calor',cansadoEscena:'cansado',
+ nerviosoEscena:'nervioso',esperarEscena:'esperar',genteEscena:'gente',lucesEscena:'luces',
+ rinconEscena:'rincon',musicaEscena:'musica',cuentoEscena:'cuento',toEscena:'terapia-ocupacional',
+ lockEscena:'candado',sosAyudaEscena:'ayuda',siEscena:'si',noEscena:'no',emocionesCat:'emociones',
+ lugaresCat:'lugares',personasCat:'personas',necesidadesCat:'necesidades',calmadoCara:'calmado',
+ comidaEscena:'comida',mamaEscena:'mama',papaEscena:'papa',familiaEscena:'familia',
+ tarjetaEscena:'mi-tarjeta',pasaporteEscena:'mi-pasaporte',ahoraEscena:'ahora-luego-despues',
+ dameEspacio:'espacio',molestaCat:'sonido',llamarFamilia:'telefono',tiempoEscena:'esperar',
+ cambiosEscena:'cambios',avisameEscena:'avisar',preguntameEscena:'no-entiendo',propiaEscena:'no-quiero',
+ avance:'logro',cojinPerfil:'cojin'};
+function picLineaId(id){return picRuta(PIC_LINEA[id]);}
+function picLineaIcono(icono){return picRuta(ICONO_LINEA[icono]);}
+function imgLinea(icono,clase){
+ const src=picLineaIcono(icono);
+ return src?`<img class="${clase||'pic'}" src="${src}" alt="">`
+   :(P[icono]?P[icono].replace('<svg',`<svg class="${clase||'pic'}"`):'');}
+let htEdadPrev=null;
+function htSonar(clip,esencial){
+ /* Sin clip grabado todavía: silencio amable (sin ♪ y sin robot). */
+ if(!clip||!CLIPS.has(clip))return false;
+ return sonar(clip,esencial);}
+function htInit(){if(!window.OKHazlaTuya)return;
+ htEdadPrev=edad;
+ OKHazlaTuya.init({lang,voz,edad:EDADES[edad]?edad:'jovenes',base:'',
+  sonar:(clip,esencial)=>htSonar(clip,esencial),
+  esCuidador:()=>esCuidador(),silenciado:()=>silenciado});}
+function htBotonCuidador(){
+ return `<button class="sos-mini" data-ht-cuidador>${T('Modo cuidador · editar fotos, nombres y voces','Caregiver mode · edit photos, names and voices')}</button>`;}
+const HT_ZONA='<div id="ht-zona" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>';
+function htDefs(nombre){
+ const defs=OKHazlaTuya.preset(nombre);
+ const nav={'midia-manana':'pasos:manana','midia-comer':'comer','midia-bano':'pasos:bano',
+  'midia-noche':'pasos:noche','rutina-midia':'midia','rutina-misemana':'misemana',
+  'rutina-comer':'comer'};
+ defs.forEach(d=>{
+  if(nombre==='lugares'||nombre==='necesidades')d.esencial=true;
+  if(nav[d.id])d.alTocar=()=>{ir(nav[d.id]);htSonar(d.clip,false);return false;};});
+ if(nombre==='rutinas'){
+  const perfil={id:'rutina-perfil',es:'Mi perfil sensorial',en:'My sensory profile',
+   concepto:'sentido-vista',clip:'nav-perfil-sensorial',rutina:true,fijoNombre:true,
+   alTocar:()=>{ir('perfil');htSonar('nav-perfil-sensorial',false);return false;}};
+  /* Mismo orden aprobado por edad que la rejilla anterior:
+     Jóvenes Mi día/Mi semana/Comer/Perfil; resto Mi día/Comer/Perfil/Mi semana. */
+  if(edad==='jovenes')defs.push(perfil);
+  else{const sem=defs.splice(1,1)[0];defs.push(perfil,sem);}}
+ return defs;}
+function htMontar(nombre,defs,extra){
+ const zona=document.getElementById('ht-zona');
+ if(!zona||!window.OKHazlaTuya)return;
+ OKHazlaTuya.montar(zona,defs||htDefs(nombre),
+  {grupo:nombre,alGuardar:()=>render(pantallaActual),...(extra||{})});}
+/* Foto inicial de escena Hablar: la webp real ya existente, solo si la
+   familia no ha puesto la suya (nunca se pisa una foto familiar). */
+function htSembrarHablar(){
+ const fotos={'hablar-escena-colegio':'juegos/jovenes-adultos/socializar-aprobado/assets/colegio.webp',
+  'hablar-escena-restaurante':'juegos/jovenes-adultos/socializar-aprobado/assets/restaurante.webp'};
+ return new Promise(res=>{
+  if(!window.indexedDB)return res();
+  const rq=indexedDB.open('okapizo-hazla-tuya',1);
+  rq.onupgradeneeded=()=>{rq.result.createObjectStore('cartillas',{keyPath:'id'});};
+  rq.onerror=()=>res();
+  rq.onsuccess=()=>{const db=rq.result;let quedan=Object.keys(fotos).length;
+   const fin=()=>{if(--quedan<=0)res();};
+   Object.entries(fotos).forEach(([id,foto])=>{
+    try{const tx=db.transaction('cartillas','readwrite'),st=tx.objectStore('cartillas');
+     const g=st.get(id);
+     g.onsuccess=()=>{const c=g.result||{id};
+      if(!c.foto){c.foto=foto;st.put(c);}fin();};
+     g.onerror=fin;
+    }catch(e){fin();}});};});}
+function htBienvenidaFamilia(){
+ if(edad!=='familia'||!window.OKHazlaTuya)return;
+ try{if(localStorage.getItem('okapizo-hazla-tuya-vista'))return;}catch(e){return;}
+ const v=document.createElement('div');v.className='ht-velo';v.id='ht-bienvenida-velo';
+ v.innerHTML=`<div class="ht-hoja" role="dialog" aria-modal="true">${OKHazlaTuya.bienvenidaHTML()}
+  <div class="ht-fila"><button class="ht-btn principal" data-ht-entendido>${T('Entendido','Got it')}</button></div></div>`;
+ document.body.appendChild(v);
+ v.querySelector('[data-ht-entendido]').onclick=()=>{
+  try{localStorage.setItem('okapizo-hazla-tuya-vista','1');}catch(e){}
+  v.remove();};}
+function htTrasRender(id){
+ if(!window.OKHazlaTuya)return;
+ if(id==='principal'||id.startsWith('principal:')){
+  if(edad!==htEdadPrev)htInit();
+  htBienvenidaFamilia();return;}
+ if(['midia','ahora','lugares','necesidades','rutinas'].includes(id))htMontar(id);
+ else if(id==='comer-mesa'){
+  htMontar('comer',htDefs('comer').filter(d=>d.id!=='comer-seguros'),{grupo:''});}
+ else if(id==='misemana'){const z=document.getElementById('ht-semana');
+  if(z)OKHazlaTuya.montarSemana(z,()=>{});}
+ else if(id==='hablar'){const z=document.getElementById('ht-hablar');
+  if(z)htSembrarHablar().then(()=>OKHazlaTuya.init({lang,voz,edad}))
+   .then(()=>{const z2=document.getElementById('ht-hablar');
+    if(z2&&pantallaActual==='hablar')OKHazlaTuya.montarHablar(z2);});}
+ else if(id==='piscina'){const z=document.getElementById('ht-zona');
+  if(z)OKHazlaTuya.montar(z,OKHazlaTuya.preset('piscina'),
+   {unaColumna:true,alGuardar:()=>render(pantallaActual)});}
+ else if(id==='calma'){const z=document.getElementById('ht-calma-voz');
+  if(z)OKHazlaTuya.montar(z,OKHazlaTuya.preset('calmavoz'),{unaColumna:true,alGuardar:()=>render(pantallaActual)});}
+ else if(id==='meduele'){const z=document.getElementById('ht-meduele');
+  if(z)OKHazlaTuya.montarMeDuele(z,{edad});}
+}
+
 
 let pantallaActual=null;
 function ir(id,empujar=true){
  if(empujar&&pantallaActual&&pantallaActual!==id)pila.push(pantallaActual);
- pantallaActual=id;parar();detenerRespira();detenerRespiro60();render(id);
+ pantallaActual=id;parar();detenerRespira();detenerRespiro60();if(window.OKHazlaTuya)OKHazlaTuya.parar();document.querySelectorAll('.ht-velo').forEach(v=>v.remove());render(id);
  window.scrollTo(0,0);
 }
 function atras(){if(pantallaActual==='ingreso2'){ir('ingreso',false);return;}if(pantallaActual==='ingreso3'){ir('ingreso2',false);return;}if(pantallaActual==='principal'||(pantallaActual||'').startsWith('principal:')){pila.length=0;ir('ingreso3',false);return;}const p=pila.pop();if(p)ir(p,false);else ir('ingreso',false);}
@@ -494,7 +728,7 @@ const PARAQUE={
  principal:['Aquí empieza todo: Esencial, Mi voz, Calma o Cuidador y SOS a un toque, y cuatro puertas para el día a día. Me duele está primero dentro de Esencial.','Everything starts here: Essential, My voice, Calm or Caregiver and SOS in one tap, and four doors for everyday life. It hurts is first inside Essential.'],
  cuidrespiro:['Un minuto real de cuenta atrás tranquila. Empieza, pausa o para sin sobresalto. Quédate cerca si te necesita: salir un momento no es abandonar.','A real one-minute calm countdown. Start, pause or stop gently. Stay nearby if they need you: stepping away for a moment is not abandoning.'],
  cuidpausa:['Pausa segura en tres pasos que puedes marcar: asegura, aléjate un paso sin abandonar, respira y decide. Nunca encerrar ni dejar solo a quien no puede estar solo.','A safe pause in three steps you can tick off: make it safe, step away without abandoning, breathe and decide. Never lock in or leave alone someone who cannot be alone.'],
- cuidrelevo:['Pedir relevo a un toque: guarda solo un teléfono en este móvil y un mensaje ya escrito. OKAPIZO no envía nada por ti; tu teléfono abre la llamada o el mensaje y tú confirmas.','Ask for relief in one tap: save just one phone number on this phone and a ready-written message. OKAPIZO sends nothing for you; your phone opens the call or message and you confirm.'],
+ cuidrelevo:['Pedir relevo a un toque: guarda solo un teléfono en este teléfono y un mensaje ya escrito. OKAPIZO no envía nada por ti; tu teléfono abre la llamada o el mensaje y tú confirmas.','Ask for relief in one tap: save just one phone number on this phone and a ready-written message. OKAPIZO sends nothing for you; your phone opens the call or message and you confirm.'],
  cuidcolapsa:['Cuando todo colapsa: distancia segura, seguridad primero y pedir ayuda ya. El número de emergencias es editable. OKAPIZO no llama por ti ni promete rescate.','When everything collapses: safe distance, safety first and ask for help now. The emergency number is editable. OKAPIZO does not call for you or promise rescue.'],
  cuidadorimporta:['Respiro de un minuto, pausa segura paso a paso, pedir relevo a un toque y qué hacer cuando todo colapsa. Sin culpa: pedir relevo es cuidar.','A one-minute breather, a step-by-step safe pause, asking for relief in one tap, and what to do when everything collapses. No guilt: asking for relief is caring.'],
  esencial:['Tu Plan de crisis se ve primero, sin buscar. Debajo, Mi tarjeta para enseñar ya, Mi pasaporte y Ahora, Luego, Después.','Your crisis plan shows first. Below: My card, My passport and Now, Next, Later.'],
@@ -507,7 +741,7 @@ const PARAQUE={
  personas:['Mamá, papá, mi familia y mi persona de confianza, con su foto y su nombre reales si el cuidador los pone. Toca una cartilla y suena; la cámara y el lápiz solo editan en modo cuidador.','Mom, dad, my family and my trusted person, with their real photo and name. Tap a card and it speaks.'],
  especialistas:['Terapia ocupacional, psicología, logopedia y médico, con foto, nombre y especialidad reales si el cuidador los pone.','Occupational therapy, psychology, speech therapy and doctor, with real photo, name and specialty.'],
  meduele:['Toca donde duele y suena el nombre de esa parte. Sin puntos que confundan.','Tap where it hurts and it says that part.'],
- calma:['Elige 1, 5 o 10 minutos y toca Respira conmigo: una voz respira contigo y al final te dice que ya estás en calma. Silenciar lo detiene al instante.','Choose 1, 5 or 10 minutes and tap Breathe with me: a voice breathes with you. Mute stops it right away.'],
+ calma:['La voz de tu familia está aquí: mamá, papá o quien te cuida la graba en modo cuidador y suena cuando no estén, para sentir que no estás solo. Primero, Cuidador también importa: respiro de un minuto, pausa segura y pedir relevo antes de explotar. Después, elige 1, 5 o 10 minutos y toca Respira conmigo: una voz respira contigo. Silenciar lo detiene al instante.','First, Caregiver, you matter too: a one-minute breather, a safe pause and asking for relief before you explode. Then choose 1, 5 or 10 minutes and tap Breathe with me. Mute stops it right away.'],
  sos:['Necesito ayuda ahora, llamar a mi familia, Estoy aquí con tu ubicación solo si das permiso, Emergencias con confirmación, tu plan y tu tarjeta. OKAPIZO no llama por ti ni avisa a nadie.','I need help now, call my family, I am here with your location only if you allow it, Emergencies with confirmation, your plan and your card. OKAPIZO does not call for you.'],
  sosayuda:['Frase grande para enseñar ya. Tócala y suena otra vez, en tu voz elegida.','Big phrase to show right away. Tap it and it speaks again.'],
  sosguardar:['El número se guarda solo en este teléfono. No se sube a ningún sitio.','The number is saved only on this phone. It is not uploaded anywhere.'],
@@ -515,13 +749,12 @@ const PARAQUE={
  sosemergencias:['Revisa que el número sea el de tu país. OKAPIZO no marca por ti: tú confirmas y tu teléfono llama.','Check the number is right for your country. You confirm and your phone calls.'],
  rutinas:['Mi día, comer con calma, mi perfil sensorial y mi semana, en la misma casa en cada edad.','My day, eating calmly, my sensory profile and my week.'],
  perfil:['Tus ocho sentidos: vista, oído, tacto, olfato, gusto, movimiento, presión de tu cuerpo y señales de dentro. Toca uno, escucha qué ayuda y escoge bien, me abruma o busco más. Se guarda solo en este teléfono. OKAPIZO acompaña. No sustituye el trabajo real ni a un profesional.','Your eight senses: sight, hearing, touch, smell, taste, movement, body pressure and signals from inside. Tap one, hear what helps and choose fine, it overwhelms me or I seek more. Saved only on this phone. OKAPIZO supports you. It does not replace real work or a professional.'],
- 'receta-desayuno':['Desayuno tranquilo y conocido, en tres pasos, sin forzar, con tu alimento seguro presente. Puedo parar. Está bien. Si algo quema o corta, pide ayuda a un adulto. Seguridad: alergias conocidas, trozos seguros y nunca comer solo si hay riesgo de atragantamiento. Si come muy pocos alimentos, pierde peso o tiene arcadas frecuentes, pide ayuda a pediatría o logopedia. Sin dietas ni promesas.','A calm, familiar breakfast, in three steps, without forcing, with your safe food there. I can stop. It is okay. If something is hot or sharp, ask an adult for help. Safety: known allergies, safe pieces, and never eat alone if there is a choking risk. If they eat very few foods, lose weight or gag often, ask a paediatrician or speech therapist for help. No diets, no promises.'],
- 'receta-comida':['Comida en familia, a tu ritmo, sin forzar, con tu alimento seguro y tu plato separado si lo necesitas. Puedo parar. Está bien. Si algo quema o corta, pide ayuda a un adulto. Seguridad: alergias conocidas, trozos seguros y nunca comer solo si hay riesgo de atragantamiento. Si come muy pocos alimentos, pierde peso o tiene arcadas frecuentes, pide ayuda a pediatría o logopedia. Sin dietas ni promesas.','A family meal, at your pace, without forcing, with your safe food and your plate separate if you need it. I can stop. It is okay. If something is hot or sharp, ask an adult for help. Safety: known allergies, safe pieces, and never eat alone if there is a choking risk. If they eat very few foods, lose weight or gag often, ask a paediatrician or speech therapist for help. No diets, no promises.'],
- 'receta-merienda':['Merienda suave, elegida con calma, sin forzar, con tu alimento seguro presente. Puedo parar. Está bien. Seguridad: alergias conocidas, trozos seguros y nunca comer solo si hay riesgo de atragantamiento. Si come muy pocos alimentos, pierde peso o tiene arcadas frecuentes, pide ayuda a pediatría o logopedia. Sin dietas ni promesas.','A gentle snack, chosen calmly, without forcing, with your safe food there. I can stop. It is okay. Safety: known allergies, safe pieces, and never eat alone if there is a choking risk. If they eat very few foods, lose weight or gag often, ask a paediatrician or speech therapist for help. No diets, no promises.'],
- 'receta-cena':['Cena tranquila para cerrar el día, sin forzar, con tu alimento seguro presente. Puedo parar. Está bien. Si algo quema o corta, pide ayuda a un adulto. Seguridad: alergias conocidas, trozos seguros y nunca comer solo si hay riesgo de atragantamiento. Si come muy pocos alimentos, pierde peso o tiene arcadas frecuentes, pide ayuda a pediatría o logopedia. Sin dietas ni promesas.','A calm dinner to end the day, without forcing, with your safe food there. I can stop. It is okay. If something is hot or sharp, ask an adult for help. Safety: known allergies, safe pieces, and never eat alone if there is a choking risk. If they eat very few foods, lose weight or gag often, ask a paediatrician or speech therapist for help. No diets, no promises.'],
- recetas:['Comer con calma, sin forzar, a tu ritmo, con tus alimentos seguros siempre presentes. No es una dieta: es tu herramienta para comer tranquilo. Puedo parar. Está bien. Si algo quema o corta, pide ayuda a un adulto. Seguridad: alergias conocidas, trozos seguros y nunca comer solo si hay riesgo de atragantamiento. Si come muy pocos alimentos, pierde peso o tiene arcadas frecuentes, pide ayuda a pediatría o logopedia. Sin dietas ni promesas.','Eating calmly, without forcing, at your pace, with your safe foods always there. It is not a diet: it is your tool for eating calmly. I can stop. It is okay. If something is hot or sharp, ask an adult for help. Safety: known allergies, safe pieces, and never eat alone if there is a choking risk. If they eat very few foods, lose weight or gag often, ask a paediatrician or speech therapist for help. No diets, no promises.'],
+ recetas:['Elige tu momento: desayuno, comida, merienda o cena. Tres pasos y Puedo parar. Sin forzar.','Choose your mealtime: breakfast, lunch, snack or dinner. Three steps and I can stop. Without forcing.'],
  plan:['Háblame suave, dame espacio, mi calma y llama a mi persona. Para enseñar a quien esté contigo.','Speak softly, give me space, my calm and call my person.'],
- comer:['Comer con calma, sin forzar, a tu ritmo, con tus alimentos seguros siempre presentes. Puedo parar. Está bien. Seguridad: alergias conocidas, trozos seguros y nunca comer solo si hay riesgo de atragantamiento. Si come muy pocos alimentos, pierde peso o tiene arcadas frecuentes, pide ayuda a pediatría o logopedia. Sin dietas ni promesas.','Eating calmly, without forcing, at your pace, with your safe foods always there. I can stop. It is okay. Safety: known allergies, safe pieces, and never eat alone if there is a choking risk. If they eat very few foods, lose weight or gag often, ask a paediatrician or speech therapist for help. No diets, no promises.'],
+ comer:['Cuatro cartillas: Mis alimentos seguros, En la mesa, Mi momento y Puedo parar. Sin forzar, sin dieta y sin recetas. Seguridad: alergias conocidas, trozos seguros y nunca comer solo si hay riesgo de atragantamiento. Si come muy pocos alimentos, pierde peso o tiene arcadas frecuentes, pide ayuda a pediatría o logopedia.','Four cards: My safe foods, At the table, My mealtime and I can stop. Without forcing, no diet, no recipes. Safety: known allergies, safe pieces, and never eat alone if there is a choking risk. If they eat very few foods, lose weight or gag often, ask a paediatrician or speech therapist.'],
+ 'comer-mesa':['Toca y suena: Quiero agua, Un poquito, Ya no quiero, Gracias.','Tap and it speaks: I want water, A little bit, No more, Thank you.'],
+ 'comer-momento':['Elige tu momento: desayuno, comida, merienda o cena. Tres pasos y Puedo parar. Sin forzar.','Choose your mealtime: breakfast, lunch, snack or dinner. Three steps and I can stop. Without forcing.'],
+ 'comer-seguros':['Tu comida conocida, siempre presente, con tu foto. La pone el cuidador con PIN y queda solo en este teléfono.','Your familiar food, always there, with your photo. The caregiver adds it with the PIN and it stays only on this phone.'],
  encasa:['Ejemplos prácticos en casa, sin comprar nada y sin promesas terapéuticas.','Practical examples at home, without buying anything.'],
  jugar:['Juegos con calma, sin vidas ni reloj. Así se juega, paso a paso.','Calm games, no lives or timers.'],
  compania:['Frases de compañía de un toque: quédate conmigo, un cuento, un abrazo, gracias.','One-tap company phrases.'],
@@ -531,23 +764,34 @@ const PARAQUE={
  conecta:['Conecta: mensajes con tu familia, con respeto. Solo mensajes y compartir fotos, vídeos o archivos; sin llamadas. Nunca se pide clave al ingresar: la sesión se activa una sola vez desde Configuración. Los menores necesitan autorización de su familia.','Conecta: respectful messages with your family. Messages only, plus sharing photos, videos or files; no calls. No key is ever asked when you enter: the session is set up once in Settings. Minors need family permission.'],
  generico:['Toca una cartilla: si abre, entras; si es fija, suena. OKAPIZO acompaña. No sustituye el trabajo real ni a un profesional.','Tap a card: if it opens, you enter; if it is fixed, it speaks. OKAPIZO is here with you.']
 };
+/* Bloque E v4: contexto vivo para el modulo especialistas/En casa. */
+const ESPCTX={T,esc,tarjeta,rejilla,fijas,persona,imgLinea,BOC,botonCuidador,
+ SVG_CAM,SVG_LAPIZ,get edad(){return edad;},get lang(){return lang;},
+ get SENTIDOS(){return SENTIDOS;}};
 function textoLeer(id){
+ /* Bloque F v4: para que sirve especifico + que hago hoy (utilidad.js). */
+ if(window.OKUtilidad&&OKUtilidad.paraque[id])return T(OKUtilidad.paraque[id][0],OKUtilidad.paraque[id][1]);
  if(id==='ingreso')return T('Bienvenida. Nuestra misión, nuestra visión y nuestros objetivos como familia TEA, juntos. Para ingresar a nuestra familia, acepta nuestros términos y condiciones: marca las cinco casillas. La política de privacidad va por separado, para leerla o escucharla con calma. OKAPIZO acompaña, no diagnostica ni sustituye profesionales.','Welcome. Our mission, our vision and our goals as an autism family, together. To join our family, accept our terms and conditions: tick the five boxes. The privacy policy is separate, to read or listen to calmly. OKAPIZO supports you; it does not diagnose or replace professionals.');
  if(id==='ingreso2')return T('¿Cómo entrar? Google, PIN o patrón, una sola vez; después entras directo, sin clave otra vez. Para utilizar OKAPIZO Conecta, marca Permitir avisos. Entra, tu familia te espera.','How to enter? Google, PIN or pattern, just once; after that you enter directly, with no key again. To use OKAPIZO Conecta, tap Allow notifications. Come in, your family is waiting for you.');
  if(id==='ingreso3')return T('Tu voz primero: mujer u hombre, para toda la aplicación. Después, ¿cómo quieres ingresar? Niños, Jóvenes, Adultos o Familia.','Your voice first: woman or man, for the whole app. Then, how do you want to enter? Children, Youth, Adults or Family.');
  if(id.startsWith('conecta'))id='conecta';
  if(id.startsWith('perfilsec:'))id='perfil';
  if(id.startsWith('sentido:')){const sd=SENTIDOS[id.slice(8)];if(sd)return T(sd.guia[0],sd.guia[1])+' '+T('OKAPIZO acompaña. No sustituye el trabajo real ni a un profesional.','OKAPIZO supports you. It does not replace real work or a professional.');}
- if(id.startsWith('receta:'))id='receta-'+id.slice(7);
+ if(id.startsWith('receta:'))return T('Tres pasos, a tu ritmo. Puedo parar. Está bien. Sin forzar.','Three steps, at your pace. I can stop. It is okay. Without forcing.');
+ if(window.OKEspecialistas){const x=OKEspecialistas.texto(id,ESPCTX);if(x)return x;}
  const p=PARAQUE[id]||PARAQUE.generico;
  return T(p[0],p[1]);
 }
 function clipEscuchar(id){
+ if(window.OKEspecialistas){const x=OKEspecialistas.clipEscuchar(id);if(x)return x;}
  if(id.startsWith('conecta'))return'conecta';
  if(id==='principal'&&edad==='jovenes')return'jovenes-escuchar';
  if(id==='mivoz')return'mivoz-escuchar';
+ if(id==='hablar')return'nav-juego-hablar-socializar';
+ if(id.startsWith('comer-'))return'escuchar-comer';
  if(id==='cuidadorimporta')return'cuidador-intro';
- if(id.startsWith('cuid'))return ({cuidrespiro:'cuidador-respiro-60',cuidpausa:'cuidador-pausa-segura',cuidrelevo:'cuidador-pedir-relevo',cuidcolapsa:'cuidador-cuando-colapsa'})[id];
+ if(id==='hablar')return'nav-juego-hablar-socializar';
+ if(id.startsWith('cuid'))return ({cuidador:'escuchar-cuidador',cuidrespiro:'cuidador-respiro-60',cuidpausa:'cuidador-pausa-segura',cuidrelevo:'cuidador-pedir-relevo',cuidcolapsa:'cuidador-cuando-colapsa'})[id];
  if(id==='ingreso2')return'ingreso2-como-entrar';
  if(id==='ingreso3')return'ingreso3-tu-voz-espacio';
  if(id==='ingreso')return'bienvenida-corregida';
@@ -560,15 +804,21 @@ function clipEscuchar(id){
  return 'escuchar-'+id;
 }
 function clipParaque(id){
+ /* Auditoria audios v17: paraque-conecta/-conecta-chat/-conecta-config y
+    paraque-perfilsec:* aun no estan grabados (silencio si se piden);
+    suena el clip aprobado ya existente de Conecta/perfil, misma voz,
+    mientras se graban los especificos con el guion de utilidad.js. */
  if(id.startsWith('conecta'))return'conecta';
+ if(id.startsWith('perfilsec:'))return'paraque-perfil';
+ if(window.OKEspecialistas){const x=OKEspecialistas.clipParaque(id);if(x)return x;} /* v17: bibterapias suena especialistas-paraque existente; paraque-bibterapias aun sin grabar */
+ if(window.OKUtilidad&&OKUtilidad.paraque[id])return 'paraque-'+id;
  if(id==='ingreso')return'terminos-actualizado';
  if(id==='ingreso2'||id==='ingreso3')return'paraque-ingreso';
  if(id==='cuidadorimporta')return'paraque-cuidador';
- if(id.startsWith('cuid'))return ({cuidrespiro:'cuidador-respiro-60',cuidpausa:'cuidador-pausa-segura',cuidrelevo:'cuidador-pedir-relevo',cuidcolapsa:'cuidador-cuando-colapsa'})[id];
+ if(id.startsWith('cuid'))return ({cuidador:'paraque-cuidador',cuidrespiro:'cuidador-respiro-60',cuidpausa:'cuidador-pausa-segura',cuidrelevo:'cuidador-pedir-relevo',cuidcolapsa:'cuidador-cuando-colapsa'})[id];
  if(id.startsWith('sentido:'))return'paraque-sentido-'+id.slice(8);
- if(id.startsWith('perfilsec:'))return'paraque-perfil';
  if(id.startsWith('receta:'))return'paraque-receta:'+id.slice(7);
- if(id==='recetas'||id==='comer')return'paraque-recetas-elite';
+ if(id==='recetas'||id==='comer'||id.startsWith('comer-'))return'paraque-recetas-elite';
  if(id.startsWith('pasos:'))return 'paraque-pasos:'+id.slice(6);
  if(id.startsWith('juego:'))return 'paraque-juego:'+id.slice(6);
  return 'paraque-'+id;
@@ -615,6 +865,64 @@ function pasosCuidador(clave,lista){
 function mensajeRelevo(){return localStorage.getItem('okapizo-relevo-mensaje')||T('Hola, necesito relevo ahora, por favor. Estoy muy cansado y necesito que alguien se quede un rato. ¿Puedes venir o llamarme? Gracias.','Hi, I need relief now, please. I am very tired and need someone to stay for a while. Can you come or call me? Thank you.');}
 function telLimpio(t){return String(t||'').replace(/[^+\d]/g,'');}
 
+/* ===== Avisos e instalacion (v17, Darwin 2027-01-02) =====
+   Causa del «activar permiso no me permite»: si Chrome ya bloqueo los
+   avisos de este sitio (permiso denegado una vez o aviso cerrado varias
+   veces), Notification.requestPermission() NO vuelve a preguntar: se
+   resuelve 'denied' en silencio y tocar el boton parece no hacer nada.
+   Por eso aqui el estado se nombra tal cual, sin mandar a ajustes, y
+   siempre queda reintento de un toque. Instalar OKAPIZO como app da un
+   permiso propio del telefono: ahi puede volver a preguntar. */
+function esInstalada(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}}
+function estadoAvisos(){
+ if(!window.isSecureContext)return 'inseguro';
+ if(window.top!==window.self)return 'iframe';
+ if(!('Notification' in window))return 'unsupported';
+ return Notification.permission; /* granted | denied | default */
+}
+function mensajeAvisos(estado){
+ if(estado==='granted')return T('✓ Avisos permitidos en este teléfono. El aviso de Conecta fuera de la app llegará con el loguito de OKAPIZO.','✓ Notifications allowed on this phone. The Conecta notification outside the app will arrive with the OKAPIZO logo.');
+ if(estado==='denied')return T('Chrome ya bloqueó los avisos de OKAPIZO y desde aquí no me deja volver a preguntarte: por eso tocar el botón no abre nada. No es culpa tuya. Puedes entrar y usar todo igual; solo falta el aviso de Conecta fuera de la app. Si instalas OKAPIZO como app y la abres desde su loguito, toca «Activar avisos» otra vez: ahí el teléfono puede volver a preguntar.','Chrome already blocked OKAPIZO notifications and will not let me ask again from here: that is why tapping the button opens nothing. It is not your fault. You can enter and use everything; only the Conecta notification outside the app is missing. If you install OKAPIZO as an app and open it from its logo, tap “Allow notifications” again: there the phone may ask again.');
+ if(estado==='iframe')return T('Estás viendo OKAPIZO dentro de otra página, y ahí el teléfono no deja pedir el permiso. Ábrela directa en Chrome, o instálala como app, y toca «Activar avisos» otra vez. Puedes seguir igual sin avisos.','You are seeing OKAPIZO inside another page, where the phone does not allow asking for permission. Open it directly in Chrome, or install it as an app, and tap “Allow notifications” again. You can continue without notifications too.');
+ if(estado==='inseguro')return T('Esta dirección no es segura (no es https) y el teléfono no permite avisos aquí. Entra por la dirección oficial de OKAPIZO. Puedes seguir igual sin avisos.','This address is not secure (not https) and the phone does not allow notifications here. Use the official OKAPIZO address. You can continue without notifications too.');
+ if(estado==='unsupported')return T('Este navegador no permite avisos aquí. Abre OKAPIZO en Chrome o instálala como app y toca «Activar avisos» otra vez. Puedes seguir igual sin avisos.','This browser does not allow notifications here. Open OKAPIZO in Chrome or install it as an app and tap “Allow notifications” again. You can continue without notifications too.');
+ return T('Todavía no se activó. Cuando quieras, toca «Activar avisos» otra vez y elige «Permitir» en el aviso del teléfono. Sin avisos también puedes entrar: solo hacen falta para el aviso de Conecta fuera de la app.','Not turned on yet. Whenever you like, tap “Allow notifications” again and choose “Allow” in the phone prompt. You can also enter without notifications: they are only needed for the Conecta notification outside the app.');
+}
+async function pedirAvisos(){
+ const antes=estadoAvisos();
+ if(antes!=='default')return antes; /* denied: Chrome no repregunta; granted: ya esta */
+ let r;
+ try{r=await Notification.requestPermission();}catch(e){return estadoAvisos();}
+ if('serviceWorker' in navigator)await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+ if(r==='granted'){try{localStorage.setItem('okapizo-avisos','1');}catch(e){}
+  try{if(window.OKConecta&&await window.OKConecta.session())await window.OKConecta.subscribePush();}catch(e){}}
+ return r;
+}
+function mensajeInstalar(estado){
+ if(estado==='instalada')return T('✓ OKAPIZO ya está instalada en este teléfono: ábrela desde su loguito, como cualquier app.','✓ OKAPIZO is already installed on this phone: open it from its logo, like any app.');
+ if(estado==='aceptada')return T('✓ Instalando OKAPIZO. En unos segundos verás su loguito en tu pantalla, como cualquier app.','✓ Installing OKAPIZO. In a few seconds you will see its logo on your screen, like any app.');
+ if(estado==='rechazada')return T('No se instaló esta vez, sin problema. Cuando quieras, toca «Instalar» otra vez.','Not installed this time, no problem. Tap “Install” again whenever you like.');
+ if(estado==='lista')return T('Toca «Instalar» y confirma en el aviso del teléfono. Queda como app en tu pantalla, con su loguito.','Tap “Install” and confirm in the phone prompt. It stays as an app on your screen, with its logo.');
+ return T('Si «Instalar» todavía no abre nada: toca los tres puntos ⋮ arriba en Chrome y luego «Instalar aplicación». Es un solo toque más y queda como app en tu pantalla.','If “Install” does not open anything yet: tap the three dots ⋮ at the top of Chrome, then “Install app”. One more tap and it stays as an app on your screen.');
+}
+async function instalarOKAPIZO(){
+ if(esInstalada())return 'instalada';
+ const ev=window.__okInstalar;
+ if(!ev)return 'sin-prompt';
+ window.__okInstalar=null;
+ try{ev.prompt();const c=await ev.userChoice;return c&&c.outcome==='accepted'?'aceptada':'rechazada';}
+ catch(e){return 'sin-prompt';}
+}
+window.OKAvisos={pedir:pedirAvisos,mensaje:mensajeAvisos,estado:estadoAvisos,
+ instalar:instalarOKAPIZO,mensajeInstalar:mensajeInstalar,instalada:esInstalada};
+addEventListener('okapizo-instalable',()=>{const m=document.getElementById('instalar-msg')||document.getElementById('cn-instalar-msg');
+ if(m&&!esInstalada())m.textContent=mensajeInstalar('lista');});
+addEventListener('okapizo-instalada',()=>{const m=document.getElementById('instalar-msg')||document.getElementById('cn-instalar-msg');
+ if(m)m.textContent=mensajeInstalar('instalada');});
+try{if(navigator.permissions&&navigator.permissions.query)
+ navigator.permissions.query({name:'notifications'}).then(p=>{p.onchange=()=>{
+  const m=document.getElementById('avisos-msg');if(m)m.textContent=mensajeAvisos(estadoAvisos());};}).catch(()=>{});}catch(e){}
+
 function render(id){
  const app=$('#app');let h='';
  const E=EDADES[edad];
@@ -628,7 +936,7 @@ function render(id){
     T('Mis datos y fotos quedan en mi teléfono','My data and photos stay on my phone'),
     T('Conecta: mensajes con respeto; menores con autorización de su familia','Conecta: respectful messages; minors with family permission'),
     T('Acepto los términos y condiciones de OKAPIZO','I accept the OKAPIZO terms and conditions')];
-   h=cabeceraIngreso(T('Cada corazón tiene su voz.','Every heart has a voice.'),false)+progreso
+   h=cabeceraIngreso(T('Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla.','Every heart has a voice. OKAPIZO helps you hear it.'),false)+`<button class="promesa" data-fija="bienvenida-corregida">∞ ${T('Tu voz en 1 toque · sin etiquetas','Your voice in 1 tap · no labels')}</button>`+progreso
     +`<div class="expandibles">
       <details><summary>${T('Bienvenida · Misión · Visión · Objetivo','Welcome · Mission · Vision · Goal')} <span>›</span></summary>
        <p>${T('Esta es nuestra principal misión: que cada corazón sea escuchado. Nuestra visión como equipo es una familia grande donde nadie se queda fuera. Nuestros objetivos como familia TEA son acompañar cada día, con calma y sin etiquetas.','This is our main mission: that every heart is heard. Our vision as a team is one big family where no one is left out. Our goals as an autism family are to support you every day, calmly and without labels.')}</p>
@@ -651,16 +959,20 @@ function render(id){
       ${panelAcceso()}
       <p class="sos-nota" id="acceso-msg" role="status">${accesoMsg}</p></div>`
     +`<div class="tarjeta-ingreso"><h2><b>2</b> ${T('Permitir avisos','Allow notifications')}</h2>
-      <div class="avisos-fila"><img src="logo-okapi.jpg" alt=""><p>${T('Para utilizar OKAPIZO Conecta, marca Permitir avisos.','To use OKAPIZO Conecta, tap Allow notifications.')}</p>
-      <button class="permitir" data-avisos>${T('Permitir','Allow')}</button></div>
-      <p class="sos-nota" id="avisos-msg" role="status">${localStorage.getItem('okapizo-avisos')==='1'?T('✓ Avisos permitidos en este teléfono.','✓ Notifications allowed on this phone.'):''}</p></div>
+      <div class="avisos-fila"><img src="icon-192.png" alt=""><p>${T('Para utilizar OKAPIZO Conecta, marca Activar avisos.','To use OKAPIZO Conecta, tap Allow notifications.')}</p>
+      <button class="permitir" data-avisos>${T('Activar avisos','Allow notifications')}</button></div>
+      <p class="sos-nota" id="avisos-msg" role="status">${estadoAvisos()==='granted'?mensajeAvisos('granted'):estadoAvisos()==='denied'?mensajeAvisos('denied'):T('Opcional para entrar. Solo hace falta para el aviso de Conecta fuera de la app.','Optional to enter. Only needed for the Conecta notification outside the app.')}</p></div>`
+    +`<div class="tarjeta-ingreso"><h2><b>3</b> ${T('Instalar OKAPIZO en tu teléfono','Install OKAPIZO on your phone')}</h2>
+      <div class="avisos-fila"><img src="icon-192.png" alt=""><p>${T('Queda como app en tu pantalla, con su loguito. No es solo verla en Chrome.','It stays as an app on your screen, with its logo. Not just viewing it in Chrome.')}</p>
+      <button class="permitir" data-instalar>${T('Instalar','Install')}</button></div>
+      <p class="sos-nota" id="instalar-msg" role="status">${mensajeInstalar(esInstalada()?'instalada':(window.__okInstalar?'lista':'sin-prompt'))}</p></div>
       <button class="acepto ${accesoOk()?'activo':''}" data-continuar>${T('Continuar','Continue')}</button>
       <div class="entra-pequena">${T('Entra, tu familia te espera','Come in, your family is waiting for you')}</div>`
     +pie();
   }else{
    h=cabeceraIngreso(T('¿Cómo quieres ingresar?','How do you want to enter?'),true)+progreso+`<div class="sub" style="margin:2px 0 0">${T('Tu voz','Your voice')}</div>`
     +`<div class="ingreso-voz"><button data-voz="mujer" class="${voz==='mujer'?'on':''}">${T('Voz de mujer','Woman voice')}</button><button data-voz="hombre" class="${voz==='hombre'?'on':''}">${T('Voz de hombre','Man voice')}</button></div>`
-    +rejilla(Object.keys(EDADES).map(k=>[k,EDADES[k].es,EDADES[k].en,'persona','ingreso-'+(k==='familia'?'familias':k),'principal:'+k]))
+    +`<div class="promesa-suave">${T('Toca tu espacio: suena y entras','Tap your space: it speaks and you enter')}</div>`+rejilla(Object.keys(EDADES).map(k=>['edad-'+k,EDADES[k].es,EDADES[k].en,'persona','ingreso-'+(k==='familia'?'familias':k),'principal:'+k]))
     +pie();
   }
  }else if(id==='principal'||id.startsWith('principal:')){
@@ -668,6 +980,7 @@ function render(id){
   const e=EDADES[edad];
   h=cabecera(T(e.es,e.en),T(e.sub[0],e.sub[1]),true)+essHTML(false)
    +`<div class="doors">${e.puertas.map((p,i)=>tarjeta([p[0],p[1],p[2],p[3],p[4],p[0]],i)).join('')}</div>`
+   +`<button class="card-ancha" data-ir="biblioteca" data-clip="nav-biblioteca"><span>${T('Biblioteca','Library')}<small>${T('Lugares, terapias, animales y mi día','Places, therapies, animals and my day')}</small></span>${BOC}</button>`
    +(edad==='ninos'?'':`<button class="card-ancha" data-ir="conecta" data-clip="conecta"><span>Conecta<small>${T('Mensajes con tu familia','Messages with your family')}</small></span>${BOC}</button>`)
    +pie();
  }else if(id.startsWith('conecta')&&window.OKConectaUI){
@@ -687,13 +1000,14 @@ function render(id){
  }
  app.innerHTML=h;
  enlazar(id);
+ htTrasRender(id);
 }
 function fijas(lista,esencial){return `<div class="grid2${lista.length>4?' densa':''}">${lista.map((c,i)=>tarjeta(c,i,esencial)).join('')}</div>`;}
 function pasos(lista){
- return `<div class="pasos">${lista.map((p,i)=>`<button class="paso" data-fija="paso-${p[0].toLowerCase().replace(/[^a-záéíóúñ]+/g,'-')}"><b>${i+1}</b>${P[p[2]].replace('<svg','<svg class="pic"')}<p>${T(p[0],p[1])}</p>${BOC}</button>`).join('')}</div>`;
+ return `<div class="pasos">${lista.map((p,i)=>`<button class="paso" data-fija="paso-${p[0].toLowerCase().replace(/[^a-záéíóúñ]+/g,'-')}"><b>${i+1}</b>${imgLinea(p[2])}<p>${T(p[0],p[1])}</p>${BOC}</button>`).join('')}</div>`;
 }
-const COMPANIA=[['q','Quédate conmigo','Stay with me','compania','compania-quedate'],['c','Cuéntame un cuento','Tell me a story','cuentoEscena','compania-cuento'],['a','Necesito un abrazo','I need a hug','abrazoEscena','compania-abrazo'],['g','Gracias','Thank you','graciasEscena','compania-gracias']];
-const EN_CASA=[['to','Terapia ocupacional','Occupational therapy','toEscena','esp-to','to'],['fono','Fonoaudiología/Logopedia','Speech therapy','hablar','esp-logopedia','fono'],['mirate','Mírate con calma','Look at yourself calmly','espejo','nav-mirate','mirate'],['sensorial','Sensorial','Sensory','sensorial','nav-sensorial','sensorial']];
+const COMPANIA=[['q','Quédate conmigo','Stay with me','compania','compania-quedate'],['c','Pide un cuento','Ask for a story','cuentoEscena','compania-cuento'],['a','Necesito un abrazo','I need a hug','abrazoEscena','compania-abrazo'],['g','Gracias','Thank you','graciasEscena','compania-gracias']];
+const EN_CASA=[['to','Terapia ocupacional','Occupational therapy','toEscena','esp-to','to'],['fono','Fonoaudiología/Logopedia','Speech therapy','hablar','esp-logopedia','fono'],['mirate','Mírate con calma','Look at yourself calmly','espejo','nav-mirate','mirate'],['sensorial','Sensorial','Sensory','sensorial','nav-sensorial','sensorial'],['comer','Comer con calma','Eat calmly','comer','nav-comer-calma','comer']];
 const PANTALLAS={
  esencial:{t:['Esencial','Essential'],sub:['Me duele primero, sin buscar','It hurts first, no searching'],cuerpo:()=>
    rejilla([['meduele','Me duele','It hurts','duele','nav-me-duele','meduele'],
@@ -763,7 +1077,7 @@ const PANTALLAS={
      <div class="sos-acciones cuid-acciones">
        ${tel?`<a class="sos-accion principal" href="tel:${telLimpio(tel)}">${T('Llamar a mi relevo','Call my relief')}</a>`
             :`<button class="sos-accion principal" data-ir="cuidrelevo" data-clip="cuidador-pedir-relevo" data-esencial="1">${T('Guardar mi relevo','Save my relief')}</button>`}
-       <a class="sos-accion peligro" href="tel:${telLimpio(em)}">${T('Emergencias','Emergencies')} ${esc(em)}</a>
+       <button class="sos-accion peligro" data-ir="sosemergencias" data-esencial="1">${T('Emergencias','Emergencies')} ${esc(em)}</button>
      </div>
      <label class="cuid-label" for="cuid-em">${T('Número de emergencias de tu país (editable)','Your country emergency number (editable)')}</label>
      <div class="sos-acciones cuid-acciones">
@@ -776,77 +1090,75 @@ const PANTALLAS={
  plan:{t:['Plan de crisis','Crisis plan'],sub:['Para enseñar ya','To show right away'],cuerpo:()=>`<div class="grid2">`
    +tarjeta(['p1','Háblame suave','Speak softly to me','suaveEscena','plan-suave'],0,true)
    +tarjeta(['p2','Dame espacio','Give me space','dameEspacio','plan-espacio'],1,true)
-   +tarjeta(['p3','Mi calma','My calm','calmaEscena','plan-calma'],2,true)
+   +tarjeta(['p3','Mi calma','My calm','calmaEscena','plan-calma','calma'],2,true)
    +tarjetaPersona('confianza',3,true)+`</div>`},
- tarjeta:{t:['Mi tarjeta','My card'],sub:['Para enseñar ya','To show right away'],cuerpo:()=>tarjetaPersona('yo',0,true,true)
+ tarjeta:{t:['Mi tarjeta','My card'],sub:['Para enseñar ya','To show right away'],cuerpo:()=>{const tel=telConfianza();
+   return tarjetaPersona('yo',0,true,true)
    +`<div class="grid2">`+tarjeta(['t2','Necesito calma','I need calm','calmaEscena','tarjeta-calma'],1,true)
    +tarjeta(['t3','Háblame suave','Speak softly','suaveEscena','tarjeta-suave'],2,true)
-   +tarjetaPersona('confianza',3,true)+tarjetaPersona('familia',0,true)+`</div>`},
+   +tarjetaPersona('confianza',3,true)+tarjetaPersona('familia',0,true)+`</div>`
+   +(tel?`<a class="sos-accion principal sos-llamar-grande" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar>${T('Llamar a mi familia','Call my family')} · ${esc(tel)}</a>`
+        :`<button class="sos-accion principal sos-llamar-grande" data-ir="sosguardar">${T('Guardar el número de mi familia para llamar desde aquí','Save my family number to call from here')}</button>`);}},
  pasaporte:{t:['Mi pasaporte','My passport'],sub:['Esto soy yo','This is me'],cuerpo:()=>rejilla([
-   ['pp1','Lo que me gusta','What I like','gustaEscena','pasaporte-gusta'],['pp2','Lo que me calma','What calms me','calmaEscena','pasaporte-calma','perfilsec:calma'],
+   ['pp1','Lo que me gusta','What I like','gustaEscena','pasaporte-gusta','perfilsec:gusta'],['pp2','Lo que me calma','What calms me','calmaEscena','pasaporte-calma','perfilsec:calma'],
    ['pp3','Lo que me molesta','What bothers me','molestaCat','pasaporte-molesta','perfilsec:molesta'],['pp4','Cómo ayudarme','How to help me','comoAyudarme','pasaporte-ayuda','perfilsec:ayuda']],true)},
- ahora:{t:['Ahora · Luego · Después','Now · Next · Later'],cuerpo:()=>pasos([['Ahora','Now','midia'],['Luego','Next','rutinas'],['Después','Later','avance']])},
+ ahora:{t:['Ahora · Luego · Después','Now · Next · Later'],cuerpo:()=>HT_ZONA+htBotonCuidador()},
  mivoz:{t:['Mi voz','My voice'],sub:['Toca y suena','Tap and it speaks'],cuerpo:()=>`
-   <div class="fijos">${[['si','Sí','Yes','siEscena','mivoz-si'],['no','No','No','noEscena','mivoz-no'],['ayuda','Ayuda','Help','ayudaEscena','mivoz-ayuda']].map(c=>`<button class="fijo" data-fija="${c[4]}" data-esencial="1">${P[c[3]]}<p>${T(c[1],c[2])}</p></button>`).join('')}</div>`
+   <div class="fijos">${[['si','Sí','Yes','siEscena','mivoz-si'],['no','No','No','noEscena','mivoz-no'],['ayuda','Ayuda','Help','ayudaEscena','mivoz-ayuda']].map(c=>`<button class="fijo" data-fija="${c[4]}" data-esencial="1">${picLineaId(c[0])?`<img class="pic" src="${picLineaId(c[0])}" alt="">`:imgLinea(c[3])}<p>${T(c[1],c[2])}</p></button>`).join('')}</div>`
    +rejilla([['emociones','Emociones','Feelings','emocionesCat','mivoz-cat-emociones','emociones'],['lugares','Lugares','Places','lugaresCat','mivoz-cat-lugares','lugares'],
      ['personas','Personas','People','personasCat','mivoz-cat-personas','personas'],['necesidades','Necesidades','Needs','necesidadesCat','mivoz-cat-necesidades','necesidades']],true)
-   +`<button class="card-ancha" data-ir="propia" data-clip="nav-mi-voz-propia" data-esencial="1">${P.propiaEscena.replace('<svg','<svg class="pic-ancha"')}<span>${T('Mi voz propia','My own voice')}<small>${T('No quiero · Para · Quiero salir','I do not want to · Stop · I want to go out')}</small></span>${BOC}</button>`},
+   +`<button class="card-ancha" data-ir="propia" data-clip="nav-mi-voz-propia" data-esencial="1"><img class="pic-ancha" src="assets/pictogramas-linea-v9/mi-voz-propia.svg" alt="" style="width:118px;height:118px;object-fit:contain"><span>${T('Mi voz propia','My own voice')}<small>${T('No quiero · Para · Quiero salir','I do not want to · Stop · I want to go out')}</small></span>${BOC}</button>`},
  propia:{t:['Mi voz propia','My own voice'],sub:['Toca y suena','Tap and it speaks'],cuerpo:()=>fijas([
    ['v1','No quiero','I do not want to','noQuiero','propia-no-quiero'],['v2','Para','Stop','paraEscena','propia-para'],
    ['v3','Hay ruido','There is noise','ruidoEscena','propia-ruido'],['v4','Quiero salir','I want to go out','salirEscena','propia-quiero-salir'],
    ['v5','Quiero estar solo','I want to be alone','soloEscena','propia-quiero-solo'],['v6','Necesito espacio','I need space','espacioEscena','propia-espacio'],
    ['v7','No me toques','Do not touch me','noToques','propia-no-me-toques'],['v8','Ayuda con esto','Help me with this','ayudaEsto','propia-ayuda-con-esto']],true)},
  emociones:{t:['Emociones','Feelings'],cuerpo:()=>fijas([['e1','Feliz','Happy','felizEscena','mivoz-emociones-feliz'],['e2','Triste','Sad','tristeEscena','mivoz-emociones-triste'],['e3','Enfadado','Angry','enfadadoEscena','mivoz-emociones-enfadado'],['e4','Calmado','Calm','calmadoCara','mivoz-emociones-calmado']],true)},
- lugares:{t:['Lugares','Places'],cuerpo:()=>fijas([['l1','Casa','Home','casa','mivoz-lugares-casa'],['l2','Colegio','School','colegioEscena','mivoz-lugares-colegio'],['l3','Parque','Park','parqueEscena','mivoz-lugares-parque'],['l4','Baño','Bathroom','banoEscena','mivoz-lugares-bano']],true)},
+ lugares:{t:['Lugares','Places'],cuerpo:()=>HT_ZONA+htBotonCuidador()},
  personas:{t:['Personas','People'],sub:['Mi gente, con su foto','My people, with their photo'],cuerpo:()=>`<div class="grid2">`
    +tarjetaPersona('mama',0,true)+tarjetaPersona('papa',1,true)+tarjetaPersona('familia',2,true)+tarjetaPersona('confianza',3,true)
    +`</div>`+botonCuidador()},
- necesidades:{t:['Necesidades','Needs'],cuerpo:()=>fijas([['n1','Agua','Water','aguaEscena','mivoz-necesidades-agua'],['n2','Comida','Food','comidaEscena','mivoz-necesidades-comida'],['n3','Descanso','Rest','descansoEscena','mivoz-necesidades-descanso'],['n4','Auriculares','Headphones','auricularesEscena','mivoz-necesidades-auriculares']],true)},
- meduele:{t:['Me duele','It hurts'],cuerpo:()=>{
-  const variantes={ninos:[['nino','Niño','Boy'],['nina','Niña','Girl']],
-   jovenes:[['joven-hombre','Joven','Young man'],['joven-mujer','Joven','Young woman']],
-   adultos:[['hombre','Papá','Dad'],['mujer','Mamá','Mom']],
-   familia:[['mujer','Mamá','Mom'],['hombre','Papá','Dad'],['nino','Niño','Boy'],['nina','Niña','Girl']]};
-  const lista=variantes[edad]||variantes.ninos;
-  const elegido=localStorage.getItem('okapizo-avatar-'+edad)||lista[0][0];
-  const zonas=[['cabeza',50,25],['pecho',50,43],['barriga',50,55],['brazo',31,51],['brazo2',69,51],['pierna',43,77],['pierna2',57,77]];
-  return `<div class="avatar-fila">${lista.map(v=>`<button class="${v[0]===elegido?'on':''}" data-avatar="${v[0]}">${T(v[1],v[2])}</button>`).join('')}</div>
-  <div class="cuerpo-avatar"><img src="assets/avatar-${elegido}-cuerpo.webp" alt="${T('Mi cuerpo','My body')}">
-  ${zonas.map(z=>`<button class="zona-btn" data-zona="${z[0]}" style="left:${z[1]}%;top:${z[2]}%" aria-label="${z[0]}"></button>`).join('')}</div>`;}},
- calma:{t:['Calma','Calm'],cuerpo:()=>`
+ necesidades:{t:['Necesidades','Needs'],cuerpo:()=>HT_ZONA+htBotonCuidador()},
+ meduele:{t:['Me duele','It hurts'],cuerpo:()=>'<div id="ht-meduele" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>'},
+ calma:{t:['Calma','Calm'],cuerpo:()=>`<div class="esp-scroll calma-scroll">
+   ${edad!=='familia'?`<button class="card-ancha cuidador-en-calma" data-ir="cuidadorimporta" data-clip="cuidador-intro" data-esencial="1" aria-label="${T('Cuidador también importa','Caregiver, you matter too')}"><img class="pic-ancha" src="assets/pictogramas-linea-v15/cuidador-importa.jpg" alt=""><span>${T('Cuidador también importa','Caregiver, you matter too')}<small>${T('Respiro · Pausa segura · Pedir relevo','Breather · Safe pause · Ask for relief')}</small></span>${BOC}</button>`:''}
    <button class="globo-wrap ${respira.activo?'respirando':''}" data-respira aria-label="${T('Respira conmigo','Breathe with me')}">
-    <span class="globo"><span class="globo-inf">∞</span></span>
-    <span class="globo-texto">${respira.activo?T('Respirando contigo… toca para parar','Breathing with you… tap to stop'):T('Toca el globo y respira conmigo','Tap the balloon and breathe with me')}</span>
+    <img class="globo" src="assets/pictogramas-linea-v9/globo.svg" alt="">
+    <span class="globo-texto">${respira.activo?T('Respirando contigo… toca para parar','Breathing with you… tap to stop'):T('Toca y respira conmigo','Tap and breathe with me')}</span>
    </button>
    <div class="ingreso-voz">${[1,5,10].map(m=>`<button data-min="${m}" class="${respira.min===m?'on':''}" aria-label="${m} min">${m} min</button>`).join('')}</div>
-   <div class="sonidos-fila">${[['blanco','Ruido blanco','White noise','sonido','calma-blanco'],['rosa','Ruido rosa','Pink noise','sonido','calma-rosa'],['marron','Ruido marrón','Brown noise','sonido','calma-marron']].map((c,i)=>tarjeta(c,i+1,true)).join('')}</div>`},
+   <div id="ht-calma-voz"></div>
+   <p class="esp-nota">${T('Grabada por tu familia para cuando no estén. Modo cuidador: micrófono graba, camarita pone su foto.','Recorded by your family for when they are not there. Caregiver mode: microphone records, camera adds their photo.')}</p>
+   <div class="sonidos-fila">${[['blanco','Ruido blanco','White noise','sonido','calma-blanco'],['rosa','Ruido rosa','Pink noise','sonido','calma-rosa'],['marron','Ruido marrón','Brown noise','sonido','calma-marron']].map((c,i)=>tarjeta(c,i+1,true)).join('')}</div></div>`},
  sos:{t:['SOS','SOS'],sub:['Ayuda ahora','Help now'],cuerpo:()=>{
    const tel=telConfianza();
    const conf=persona('confianza');const llamar=tel
-     ?`<a class="card" style="background:${FONDOS[1]}" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar data-clip="sos-llamar" data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${P.llamarFamilia.replace('<svg','<svg class="pic"')}<p>${conf.nombre?T('Llamar a ','Call ')+esc(conf.nombre):T('Llamar a mi familia','Call my family')}</p>${BOC}</a>`
-     :`<button class="card" style="background:${FONDOS[1]}" data-ir="sosguardar" data-clip="sos-llamar" data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${P.llamarFamilia.replace('<svg','<svg class="pic"')}<p>${T('Llamar a mi familia','Call my family')}</p>${BOC}</button>`;
+     ?`<a class="card" style="background:${FONDOS[1]}" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar data-clip="sos-llamar" data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${imgLinea('llamarFamilia')}<p>${conf.nombre?T('Llamar a ','Call ')+esc(conf.nombre):T('Llamar a mi familia','Call my family')}</p>${BOC}</a>`
+     :`<button class="card" style="background:${FONDOS[1]}" data-ir="sosguardar" data-clip="sos-llamar" data-esencial="1" aria-label="${T('Llamar a mi familia','Call my family')}">${imgLinea('llamarFamilia')}<p>${T('Llamar a mi familia','Call my family')}</p>${BOC}</button>`;
    return `<div class="grid2 densa sos">
-    <button class="card" style="background:${FONDOS[0]}" data-ir="sosayuda" data-clip="sos-ayuda" data-esencial="1" aria-label="${T('Necesito ayuda ahora','I need help now')}">${P.sosAyudaEscena.replace('<svg','<svg class="pic"')}<p>${T('Necesito ayuda ahora','I need help now')}</p>${BOC}</button>
+    <button class="card" style="background:${FONDOS[0]}" data-ir="sosayuda" data-clip="sos-ayuda" data-esencial="1" aria-label="${T('Necesito ayuda ahora','I need help now')}">${imgLinea('sosAyudaEscena')}<p>${T('Necesito ayuda ahora','I need help now')}</p>${BOC}</button>
     ${llamar}
-    <button class="card" style="background:${FONDOS[2]}" data-ir="sosestoy" data-clip="nav-estoy-aqui" data-esencial="1" aria-label="${T('Estoy aquí','I am here')}">${P.estoyAqui.replace('<svg','<svg class="pic"')}<p>${T('Estoy aquí','I am here')}</p>${BOC}</button>
-    <button class="card" style="background:${FONDOS[3]}" data-ir="sosemergencias" data-clip="nav-emergencias" data-esencial="1" aria-label="${T('Emergencias','Emergencies')}">${P.sosEscena.replace('<svg','<svg class="pic"')}<p>${T('Emergencias','Emergencies')} ${numeroEmergencias()}</p>${BOC}</button>
+    <button class="card" style="background:${FONDOS[2]}" data-ir="sosestoy" data-clip="nav-estoy-aqui" data-esencial="1" aria-label="${T('Estoy aquí','I am here')}">${imgLinea('estoyAqui')}<p>${T('Estoy aquí','I am here')}</p>${BOC}</button>
+    <button class="card" style="background:${FONDOS[3]}" data-ir="sosemergencias" data-clip="nav-emergencias" data-esencial="1" aria-label="${T('Emergencias','Emergencies')}">${imgLinea('sosEscena')}<p>${T('Emergencias','Emergencies')} ${numeroEmergencias()}</p>${BOC}</button>
     ${tarjeta(['plan','Plan de crisis','Crisis plan','planEscena','plan-crisis','plan'],0,true)}
     ${tarjeta(['tarjeta','Mi tarjeta','My card','tarjetaEscena','nav-mi-tarjeta','tarjeta'],1,true)}
    </div>
-   ${tel?`<button class="sos-mini" data-ir="sosguardar">${T('Cambiar mi número de confianza','Change my trusted number')}</button>`:''}`;}},
+   ${sosMensaje?`<p class="sos-nota" role="status">${sosMensaje}</p>`:''}
+   ${tel?`<a class="sos-accion principal sos-llamar-grande" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar>${T('Llamar ahora a mi familia','Call my family now')} · ${esc(tel)}</a>
+   <button class="sos-mini" data-ir="sosguardar">${T('Cambiar mi número de confianza','Change my trusted number')}</button>`:''}`;}},
  sosayuda:{t:['SOS','SOS'],sub:['Para enseñar ya','To show right away'],cuerpo:()=>{
    const tel=telConfianza();
    return `<button class="sos-grande" data-sos-ayuda aria-label="${T('Necesito ayuda ahora','I need help now')}">
-     ${P.sosAyudaEscena.replace('<svg','<svg class="pic"')}
+     ${imgLinea('sosAyudaEscena')}
      <span>${T('Necesito ayuda ahora','I need help now')}</span>${BOC}</button>
    <div class="sos-acciones">
-     ${tel?`<a class="sos-accion" href="tel:${tel.replace(/[^+\d]/g,'')}">${T('Llamar a mi familia','Call my family')}</a>`
+     ${tel?`<a class="sos-accion principal" href="tel:${tel.replace(/[^+\d]/g,'')}" data-sos-llamar>${T('Llamar a mi familia','Call my family')} · ${esc(tel)}</a>`
           :`<button class="sos-accion" data-ir="sosguardar">${T('Guardar mi número','Save my number')}</button>`}
      <button class="sos-accion" data-ir="sosemergencias">${T('Emergencias','Emergencies')} ${numeroEmergencias()}</button>
    </div>`;}},
  sosguardar:{t:['Mi persona de confianza','My trusted person'],sub:['Solo en este teléfono','Only on this phone'],cuerpo:()=>`
    <div class="sos-form">
-     ${P.compania.replace('<svg','<svg class="pic"')}
+     ${imgLinea('compania')}
      <label for="sos-tel">${T('Número de mi familia o persona de confianza','My family or trusted person number')}</label>
      <input id="sos-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+34 600 000 000" value="${telConfianza().replace(/"/g,'')}">
      <button class="sos-accion principal" data-sos-guardar>${T('Guardar en este teléfono','Save on this phone')}</button>
@@ -857,7 +1169,7 @@ const PANTALLAS={
  sosestoy:{t:['Estoy aquí','I am here'],sub:['Solo con tu permiso','Only with your permission'],cuerpo:()=>{
    const u=sosUbicacion;
    return `<div class="sos-form">
-     ${P.pin.replace('<svg','<svg class="pic"')}
+     ${imgLinea('pin')}
      ${u?`<p class="sos-coords">${u.lat.toFixed(6)}, ${u.lon.toFixed(6)}</p>
           <p class="sos-nota">${T('Precisión aproximada','Approximate accuracy')}: ${Math.round(u.acc)} m</p>
           <button class="sos-accion principal" data-sos-compartir>${T('Compartir mi ubicación','Share my location')}</button>
@@ -866,55 +1178,54 @@ const PANTALLAS={
      <p class="sos-nota">${T('Solo se muestra aquí. OKAPIZO no lo envía a ningún servidor; compartir lo decides tú.','It only shows here. OKAPIZO does not send it to any server; sharing is your choice.')}</p>
      <p class="sos-nota" id="sos-msg" role="status">${sosMensaje}</p>
    </div>`;}},
- sosemergencias:{t:['Emergencias','Emergencies'],sub:['Confirma antes de llamar','Confirm before calling'],cuerpo:()=>`
+ sosemergencias:{t:['Emergencias','Emergencies'],sub:['¿Estás seguro? Solo si es una emergencia','Are you sure? Only if it is an emergency'],cuerpo:()=>`
    <div class="sos-form">
-     ${P.sosEscena.replace('<svg','<svg class="pic"')}
+     ${imgLinea('sosEscena')}
      <p class="sos-coords">${numeroEmergencias()}</p>
-     <p class="sos-nota">${T('Revisa que sea el número de emergencias de tu país. OKAPIZO no llama por ti ni avisa a nadie: al confirmar, tu teléfono marca.','Check this is your country emergency number. OKAPIZO does not call for you: when you confirm, your phone dials.')}</p>
-     <a class="sos-accion principal peligro" href="tel:${numeroEmergencias().replace(/[^+\d]/g,'')}" data-sos-emergencia>${T('Sí, llamar ahora','Yes, call now')} ${numeroEmergencias()}</a>
+     <p class="sos-nota">${T('¿Estás seguro? Llama solo si es una emergencia de verdad. Revisa que sea el número de emergencias de tu país: 112 es un ejemplo, cámbialo por el tuyo. OKAPIZO no llama por ti: al confirmar, tu teléfono marca.','Are you sure? Call only if it is a real emergency. Check this is your country emergency number: 112 is an example, change it to yours. OKAPIZO does not call for you: when you confirm, your phone dials.')}</p>
+     <a class="sos-accion principal peligro" href="tel:${numeroEmergencias().replace(/[^+\d]/g,'')}" data-sos-emergencia>${T('Sí, es una emergencia, llamar','Yes, it is an emergency, call')} ${numeroEmergencias()}</a>
+     <button class="sos-accion" data-ir="sos">${T('No, volver sin llamar','No, go back without calling')}</button>
      <label for="sos-em">${T('Cambiar el número de emergencias','Change the emergency number')}</label>
      <input id="sos-em" type="tel" inputmode="tel" value="${numeroEmergencias()}">
      <button class="sos-accion" data-sos-em-guardar>${T('Guardar número','Save number')}</button>
      <p class="sos-nota" id="sos-msg" role="status">${sosMensaje}</p>
    </div>`},
  compania:{t:['Compañía','Company'],cuerpo:()=>fijas(COMPANIA)},
- encasa:{t:['En casa','At home'],cuerpo:()=>edad==='ninos'?rejilla([
+ encasa:{t:['En casa','At home'],sub:['Especialistas y trabajar en casa hoy','Specialists and working at home today'],cuerpo:()=>edad==='ninos'?rejilla([
    ['manos','Mis manos','My hands','lavarManos','nav-mis-manos','manos'],['cuerpo2','Mi cuerpo','My body','persona','mirate-cuerpo','micuerpo'],
-   ['pedir','Pedir y elegir','Ask and choose','hablar','nav-pedir-elegir','pedir'],['comer','Comer con calma','Eat calmly','comer','nav-comer-calma','comer']]):rejilla(EN_CASA)},
+   ['pedir','Pedir y elegir','Ask and choose','hablar','nav-pedir-elegir','pedir'],['comer','Comer con calma','Eat calmly','comer','nav-comer-calma','comer']])
+   :(window.OKEspecialistas?OKEspecialistas.hubEncasa(ESPCTX):rejilla(EN_CASA))},
  manos:{t:['Mis manos','My hands'],cuerpo:()=>rejilla([['ma1','Abrir la botella','Open the bottle','botellaEscena','nav-abrir-botella','pasos:botella'],['ma2','Botones','Buttons','botonesEscena','nav-botones','pasos:botones'],['ma3','Apretar un cojín','Squeeze a cushion','cojinEscena','nav-apretar-cojin','pasos:cojin'],['ma4','Empujar la pared','Push the wall','paredEscena','nav-empujar-pared','pasos:pared']])},
  micuerpo:{t:['Mi cuerpo','My body'],cuerpo:()=>fijas([['mc1','Me duele','It hurts','duele','cuerpo-duele'],['mc2','Necesito baño','I need the bathroom','banoEscena','cuerpo-bano'],['mc3','Tengo frío','I am cold','frioEscena','cuerpo-frio'],['mc4','Tengo calor','I am hot','calorEscena','cuerpo-calor']])},
  pedir:{t:['Pedir y elegir','Ask and choose'],cuerpo:()=>fijas([['pd1','Quiero esto','I want this','quieroEsto','pedir-esto'],['pd2','No quiero','I do not want','noQuiero','pedir-no'],['pd3','Ayuda','Help','ayudaEscena','mivoz-ayuda'],['pd4','Gracias','Thank you','graciasEscena','pedir-gracias']])},
- to:{t:['Terapia ocupacional','Occupational therapy'],cuerpo:()=>rejilla([
-   ['to1','Abrir la botella','Open the bottle','botellaEscena','nav-abrir-botella','pasos:botella'],['to2','Botones y cremallera','Buttons and zipper','botonesEscena','nav-botones-cremallera','pasos:botones'],
-   ['to3','Mi mochila','My backpack','mochilaEscena','nav-mi-mochila','pasos:mochila'],['to4','Cocina sencilla','Simple cooking','cocinaEscena','nav-cocina-sencilla','pasos:cocina']])},
- fono:{t:['Fonoaudiología/Logopedia','Speech therapy'],cuerpo:()=>fijas([
-   ['f1','Pedir una pausa','Ask for a pause','pausaEscena','fono-pausa'],['f2','No entiendo, repite','I do not understand, repeat','hablar','fono-repite'],
-   ['f3','Contar mi día','Tell my day','midia','fono-dia'],['f4','Conversar sin prisa','Talk without hurry','comunicarme','fono-conversar']])},
- mirate:{t:['Mírate con calma','Look at yourself calmly'],cuerpo:()=>fijas([
-   ['mi1','Mi cuerpo','My body','persona','mirate-cuerpo'],['mi2','Cómo comunico','How I communicate','vozEscena','mirate-comunico'],
-   ['mi3','Lo que me ayuda','What helps me','comoAyudarme','mirate-ayuda'],['mi4','Mi paso de mañana','My step tomorrow','avance','mirate-paso']])},
+ to:{t:['Terapia ocupacional','Occupational therapy'],sub:['Vida diaria, manos y sentidos','Daily life, hands and senses'],cuerpo:()=>OKEspecialistas.pantallaEsp('to',ESPCTX).cuerpo()},
+ fono:{t:['Fonoaudiología / Logopedia','Speech and language therapy'],sub:['Comunicación, lenguaje y comer seguro','Communication, language and safe eating'],cuerpo:()=>OKEspecialistas.pantallaEsp('logopedia',ESPCTX).cuerpo()},
+ mirate:{t:['Mírate con calma','Look at yourself calmly'],cuerpo:()=>OKEspecialistas.mirate(ESPCTX)},
  sensorial:{t:['Sensorial','Sensory'],cuerpo:()=>rejilla([
    ['se1','Auriculares','Headphones','auricularesEscena','mivoz-necesidades-auriculares','pasos:auriculares'],['se2','Empujar la pared','Push the wall','paredEscena','nav-empujar-pared','pasos:pared'],
    ['se3','Apretar un cojín','Squeeze a cushion','cojinEscena','nav-apretar-cojin','pasos:cojin'],['se4','Mi rincón tranquilo','My quiet corner','rinconEscena','nav-rincon-tranquilo','pasos:rincon']])},
- rutinas:{t:['Rutinas','Routines'],cuerpo:()=>rejilla(edad==='jovenes'
-   ?[['midia','Mi día','My day','midia','nav-mi-dia','midia'],['misemana','Mi semana','My week','semana','jovenes-misemana','misemana'],['comer','Comer con calma','Eat calmly','comer','nav-comer-calma','comer'],['perfil','Mi perfil sensorial','My sensory profile','perfil','nav-perfil-sensorial','perfil']]
-   :[['midia','Mi día','My day','midia','nav-mi-dia','midia'],['comer','Comer con calma','Eat calmly','comer','nav-comer-calma','comer'],['perfil','Mi perfil sensorial','My sensory profile','perfil','nav-perfil-sensorial','perfil'],['misemana','Mi semana','My week','semana','nav-mi-semana','misemana']])},
- midia:{t:['Mi día','My day'],cuerpo:()=>rejilla(midiaCards())+`<button class="sos-mini" data-midia-editar>${T('✎ Editar mis tarjetas de Mi día','✎ Edit my My day cards')}</button>`},
+ rutinas:{t:['Rutinas','Routines'],cuerpo:()=>HT_ZONA+htBotonCuidador()},
+ midia:{t:['Mi día','My day'],cuerpo:()=>HT_ZONA+htBotonCuidador()},
  midiaeditar:{t:['Editar Mi día','Edit My day'],cuerpo:()=>{const e=midiaEdit();
   return `<div class="midia-editor">${MIDIA_BASE.map(c=>{const x=e[c[0]]||{};return `<div class="midia-fila">
-   ${x.foto?`<img class="midia-foto" src="${x.foto}" alt="">`:P[c[3]]}
+   ${x.foto?`<img class="midia-foto" src="${x.foto}" alt="">`:imgLinea(c[3],'midia-foto')}
    <div class="midia-campos"><label>${T(c[1],c[2])}</label>
    <input data-midia-texto="${c[0]}" maxlength="28" value="${esc(x.texto||'')}" placeholder="${T(c[1],c[2])}">
    <label class="sos-mini midia-subir">${T('Foto propia','Own photo')}<input type="file" accept="image/*" data-midia-foto="${c[0]}" hidden></label>
    ${x.foto||x.texto?`<button class="sos-mini" data-midia-quitar="${c[0]}">${T('Quitar lo mío','Remove mine')}</button>`:''}
    </div></div>`;}).join('')}
-   <p class="sos-nota">${T('Tu foto y tu texto quedan solo en este teléfono. La voz sigue diciendo la tarjeta original.','Your photo and text stay only on this phone. The voice still says the original card.')}</p>
+   <p class="sos-nota">${T('La foto real de tu casa anticipa el momento mejor que un dibujo y se toca para seguir el paso, no es un álbum. Tu foto y tu texto quedan solo en este teléfono.','A real photo of your home anticipates the moment better than a drawing and is tapped to follow the step; it is not an album. Your photo and text stay only on this phone.')}</p>
    <button class="acepto activo" data-midia-guardar>${T('Guardar y volver a Mi día','Save and back to My day')}</button></div>`;}},
- comer:{t:['Comer con calma','Eat calmly'],sub:['Puedo parar. Está bien.','I can stop. It is okay.'],cuerpo:()=>edad==='ninos'
-   ?fijas([['c1','Quiero agua','I want water','aguaEscena','comer-agua'],['c2','Un poquito','A little bit','comer','comer-poquito'],['c3','Ya no quiero','No more','noQuiero','comer-nomas'],['c4','Gracias','Thank you','graciasEscena','comer-gracias']])
-   :rejilla([['r1','Desayuno tranquilo','Calm breakfast','midia','nav-desayuno-tranquilo','receta:desayuno'],['r2','Comida en familia','Family lunch','compania','nav-comida-familia','receta:comida'],
-   ['r3','Merienda suave','Gentle snack','comer','nav-merienda-suave','receta:merienda'],['r4','Cena tranquila','Calm dinner','calma','paso-cena-tranquila','receta:cena']])
-   +`<button class="card-ancha parar" data-fija="comer-parar"><span>${T('Puedo parar. Está bien.','I can stop. It is okay.')}</span>${BOC}</button>`},
+ comer:{t:['Comer con calma','Eat calmly'],cuerpo:()=>rejilla([
+   ['comerseguros','Mis alimentos seguros','My safe foods','comer','receta-alimentos-seguros','comer-seguros'],
+   ['comermesa','En la mesa','At the table','hablar','nav-comer-calma','comer-mesa'],
+   ['comermomento','Mi momento','My mealtime','rutinas','nav-comer-calma','comer-momento'],
+   ['comerparar','Puedo parar','I can stop','pausaEscena','comer-parar']])},
+ 'comer-mesa':{t:['En la mesa','At the table'],cuerpo:()=>HT_ZONA+htBotonCuidador()},
+ 'comer-momento':{t:['Mi momento','My mealtime'],cuerpo:()=>rejilla([
+   ['r1','Desayuno','Breakfast','midia','nav-desayuno-tranquilo','receta:desayuno'],['r2','Comida','Lunch','compania','nav-comida-familia','receta:comida'],
+   ['r3','Merienda','Snack','comer','nav-merienda-suave','receta:merienda'],['r4','Cena','Dinner','calma','paso-cena-tranquila','receta:cena']])},
+ 'comer-seguros':{t:['Mis alimentos seguros','My safe foods'],cuerpo:()=>tarjetaAlimentosSeguros('seguros')+htBotonCuidador()},
  recetas:{t:['Recetas con calma','Calm recipes'],sub:['Puedo parar. Está bien.','I can stop. It is okay.'],cuerpo:()=>rejilla([
    ['r1','Desayuno tranquilo','Calm breakfast','midia','nav-desayuno-tranquilo','receta:desayuno'],['r2','Comida en familia','Family lunch','compania','nav-comida-familia','receta:comida'],
    ['r3','Merienda suave','Gentle snack','comer','nav-merienda-suave','receta:merienda'],['r4','Cena tranquila','Calm dinner','calma','paso-cena-tranquila','receta:cena']])},
@@ -923,19 +1234,21 @@ const PANTALLAS={
    const marca={bien:T('Bien ✓','Fine ✓'),'me-abruma':T('Me abruma ✓','Overwhelms me ✓'),'busco-mas':T('Busco más ✓','I seek more ✓')};
    return `<div class="grid2 sentidos">${Object.keys(SENTIDOS).map((k,i)=>{const sd=SENTIDOS[k];
      return tarjeta([k,sd.t[0],sd.t[1],sd.icono,'perfil-sentido-'+k,'sentido:'+k,g.sentidos[k]?marca[g.sentidos[k]]:T(sd.sub[0],sd.sub[1])],i);}).join('')}</div>`
+    +`<button class="sos-mini" data-ht-imprimir>${T('Imprimir / guardar PDF de mi perfil','Print / save my profile as PDF')}</button>`
     +botonCuidador();}},
  misemana:{t:['Mi semana','My week'],cuerpo:()=>{const s=semanaGuardada();const m=METAS.find(x=>x[0]===s.meta);
    return rejilla([
    ['meta','Meta de la semana','Goal of the week','meta','semana-meta','meta',m?T(m[1],m[2]):T('Elige tu meta','Choose your goal')],
    ['hoy','Hoy','Today','midia','semana-hoy','hoy',s.dias[hoyClave()]?T('Marcado hoy ✓','Marked today ✓'):T('Sin marcar','Not marked yet')],
-   ['avance','Mi avance','My progress','avance','nav-mi-avance','avance'],['calma2','Necesito calma','I need calm','calmaEscena','como-calma','calma']]);}},
+   ['avance','Mi avance','My progress','avance','nav-mi-avance','avance'],['calma2','Necesito calma','I need calm','calmaEscena','como-calma','calma']])
+   +'<div id="ht-semana"></div>'+htBotonCuidador();}},
  meta:{t:['Meta de la semana','Goal of the week'],sub:['Pequeña y con calma','Small and calm'],cuerpo:()=>{const s=semanaGuardada();
-   return `<div class="grid2">${METAS.map((m,i)=>`<button class="card${s.meta===m[0]?' elegida':''}" style="background:${FONDOS[i%4]}" data-meta="${m[0]}" data-clip="${m[4]}" aria-label="${T(m[1],m[2])}">${P[m[3]].replace('<svg','<svg class="pic"')}<p>${T(m[1],m[2])}</p>${s.meta===m[0]?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;}},
+   return `<div class="grid2">${METAS.map((m,i)=>`<button class="card${s.meta===m[0]?' elegida':''}" style="background:${FONDOS[i%4]}" data-meta="${m[0]}" data-clip="${m[4]}" aria-label="${T(m[1],m[2])}">${imgLinea(m[3])}<p>${T(m[1],m[2])}</p>${s.meta===m[0]?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;}},
  hoy:{t:['Hoy','Today'],sub:['Sin castigos','Without punishment'],cuerpo:()=>{const s=semanaGuardada();const m=METAS.find(x=>x[0]===s.meta);const estado=s.dias[hoyClave()];
    return `<div class="resumen"><p class="resumen-meta">${m?T('Mi meta: ','My goal: ')+T(m[1],m[2]):T('Aún sin meta: elígela en Meta de la semana.','No goal yet: choose it in Goal of the week.')}</p>
    <p class="sos-nota">${estado==='logre'?T('Hoy marcaste: lo logré ✓','Today you marked: I did it ✓'):estado==='costo'?T('Hoy marcaste: me costó. Está bien.','Today you marked: it was hard. That is okay.'):T('¿Cómo fue hoy?','How was today?')}</p></div>
-   <div class="grid2"><button class="card${estado==='logre'?' elegida':''}" style="background:${FONDOS[0]}" data-hoy="logre" aria-label="${T('Lo logré hoy','I did it today')}">${P.avance.replace('<svg','<svg class="pic"')}<p>${T('Lo logré hoy','I did it today')}</p>${BOC}</button>
-   <button class="card${estado==='costo'?' elegida':''}" style="background:${FONDOS[1]}" data-hoy="costo" aria-label="${T('Me costó hoy','It was hard today')}">${P.cansadoEscena.replace('<svg','<svg class="pic"')}<p>${T('Me costó hoy','It was hard today')}</p>${BOC}</button></div>`;}},
+   <div class="grid2"><button class="card${estado==='logre'?' elegida':''}" style="background:${FONDOS[0]}" data-hoy="logre" aria-label="${T('Lo logré hoy','I did it today')}">${imgLinea('avance')}<p>${T('Lo logré hoy','I did it today')}</p>${BOC}</button>
+   <button class="card${estado==='costo'?' elegida':''}" style="background:${FONDOS[1]}" data-hoy="costo" aria-label="${T('Me costó hoy','It was hard today')}">${imgLinea('cansadoEscena')}<p>${T('Me costó hoy','It was hard today')}</p>${BOC}</button></div>`;}},
  avance:{t:['Mi avance','My progress'],cuerpo:()=>{const s=semanaGuardada();const vals=Object.values(s.dias);
    const logrados=vals.filter(v=>v==='logre').length,costaron=vals.filter(v=>v==='costo').length;
    const m=METAS.find(x=>x[0]===s.meta);
@@ -953,12 +1266,10 @@ const PANTALLAS={
  comoestoy:{t:['Cómo estoy','How I am'],cuerpo:()=>fijas([
    ['ce1','Estoy bien','I am well','felizEscena','como-bien'],['ce2','Estoy cansado','I am tired','cansadoEscena','como-cansado'],
    ['ce3','Estoy nervioso','I am nervous','nerviosoEscena','como-nervioso'],['ce4','Necesito calma','I need calm','calmaEscena','como-calma']])},
- especialistas:{t:['Especialistas','Specialists'],sub:['Quién me ayuda','Who helps me'],cuerpo:()=>`<div class="grid2">`
-   +tarjetaPersona('to',0,false)+tarjetaPersona('psicologia',1,false)+tarjetaPersona('logopedia',2,false)+tarjetaPersona('medico',3,false)
-   +`</div>`+botonCuidador()},
+ especialistas:{t:['Especialistas','Specialists'],sub:['Quién me ayuda','Who helps me'],cuerpo:()=>OKEspecialistas.hubEspecialistas(ESPCTX)},
  cuidador:{t:['Modo cuidador','Caregiver mode'],sub:['Solo en este teléfono','Only on this phone'],cuerpo:()=>{
    const hay=!!pinGuardado();
-   return `<div class="sos-form">${P.lockEscena.replace('<svg','<svg class="pic"')}
+   return `<div class="sos-form">${imgLinea('lockEscena')}
    <p class="sos-nota">${hay?T('Escribe tu PIN de 4 dígitos para editar fotos, nombres y el perfil.','Enter your 4-digit PIN to edit photos, names and the profile.')
      :T('Crea un PIN de 4 dígitos para proteger la edición. Guárdalo bien: si se olvida, habrá que borrar los datos de la app en el navegador.','Create a 4-digit PIN to protect editing. Keep it safe.')}</p>
    <label for="pin">${T('PIN de 4 dígitos','4-digit PIN')}</label>
@@ -970,7 +1281,7 @@ const PANTALLAS={
  editar:{t:['Editar persona','Edit person'],sub:['Solo en este teléfono','Only on this phone'],cuerpo:()=>{
    const p=persona(editando||'mama');
    return `<div class="sos-form editar-form">
-   ${p.foto?`<img class="foto-grande" src="${p.foto}" alt="">`:P[p.icono].replace('<svg','<svg class="pic"')}
+   ${p.foto?`<img class="foto-grande" src="${p.foto}" alt="">`:imgLinea(p.icono)}
    <p class="resumen-meta">${esc(p.defecto)}</p>
    <label class="sos-accion" for="foto-input">${T('Cambiar foto','Change photo')}</label>
    <input id="foto-input" type="file" accept="image/*" class="oculto-input">
@@ -980,9 +1291,40 @@ const PANTALLAS={
    <label for="detalle-input">${p.esp?T('Especialidad','Specialty'):T('Detalle (opcional)','Detail (optional)')}</label>
    <input id="detalle-input" type="text" maxlength="60" autocomplete="off" value="${esc(p.detalle)}" placeholder="${p.esp?esc(p.defecto):''}">
    <button class="sos-accion principal" data-guardar-persona>${T('Guardar en este teléfono','Save on this phone')}</button>
-   <p class="sos-nota">${T('Nada se sube a ningún sitio. El nombre se ve en pantalla; la voz dice la frase genérica cálida, sin voz robot.','Nothing is uploaded. The name shows on screen; the voice says the warm generic phrase, with no robot voice.')}</p>
+   <p class="sos-nota">${T('La foto real sirve para reconocer y anticipar quién viene, no es un álbum: se toca para comunicar. Nada se sube; el nombre se ve en pantalla y la voz dice la frase genérica cálida, sin voz robot.','The real photo is for recognising and anticipating who is coming, it is not an album: it is tapped to communicate. Nothing is uploaded; the name shows on screen and the voice says the warm generic phrase, with no robot voice.')}</p>
    <p class="sos-nota" id="editar-msg" role="status"></p></div>`;}},
- jugar:{t:['Jugar','Play'],cuerpo:()=>rejilla(EDADES[edad].juegos.map((j,i)=>['juego'+i,j[0],j[1],'jugar',j[2],'juego:'+i]))},
+ hablar:{t:['Hablar y socializar','Talk and socialize'],sub:['Elige un lugar','Choose a place'],cuerpo:()=>'<div id="ht-hablar" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>'+htBotonCuidador()},
+ jugar:{t:['Jugar','Play'],cuerpo:()=>rejilla(EDADES[edad].juegos.map((j,i)=>['juego'+i,j[0],j[1],'jugar',j[2],(edad==='jovenes'&&i===0)?'hablar':'juego:'+i]))},
+ biblioteca:{t:['Biblioteca','Library'],sub:['Toca y suena','Tap and it speaks'],cuerpo:()=>rejilla([
+   ['biblugares','Lugares','Places','lugaresCat','bib-lugares','biblugares'],
+   ['bibterapias','Terapias','Therapies','persona','bib-terapias','bibterapias'],
+   ['bibanimales','Animales','Animals','jugar','bib-animales','bibanimales'],
+   ['bibmidia','Mi día','My day','midia','nav-mi-dia','midia']])},
+ biblugares:{t:['Lugares','Places'],sub:['Toca y suena','Tap and it speaks'],cuerpo:()=>rejilla([
+   ['bib-hospital','Hospital','Hospital','persona','bib-hospital'],['bib-piscina','Piscina','Pool','jugar','bib-piscina','piscina'],
+   ['bib-parque','Parque','Park','parqueEscena','mivoz-lugares-parque'],['bib-dentista','Dentista','Dentist','persona','bib-dentista']])
+   +`<button class="card-ancha" data-ir="biblugares2" data-clip="bib-lugares"><span>${T('Más lugares','More places')}</span>${BOC}</button>`},
+ biblugares2:{t:['Más lugares','More places'],sub:['Toca y suena','Tap and it speaks'],cuerpo:()=>rejilla([
+   ['bib-peluqueria','Peluquería','Hairdresser','persona','bib-peluqueria'],
+   ['bib-transporte','Transporte','Transport','persona','bib-transporte'],
+   ['bib-supermercado','Supermercado','Supermarket','persona','bib-supermercado'],
+   ['bib-farmacia','Farmacia','Pharmacy','persona','bib-farmacia']])},
+ piscina:{t:['Piscina','Pool'],sub:['Anticipar, entrar en calma y salir bien','Anticipate, enter calmly and leave well'],cuerpo:()=>`
+   <div class="esp-scroll">
+   <div id="ht-zona" style="display:flex;flex-direction:column;flex:0 0 205px;min-height:205px"></div>
+   <p class="esp-nota">${T('Hazla tuya: foto real de tu piscina y voz de casa. Toca para oírla; cámara, lápiz y micrófono editan en modo cuidador.','Make it yours: a real photo of your pool and the family voice. Tap to hear it; camera, pencil and microphone edit in caregiver mode.')}</p>
+   <section class="esp-sec"><h3><span class="esp-inf">∞</span>${T('En qué puede ayudar','How it can help')}</h3><p>${T('El agua abraza el cuerpo y ayuda a sentirlo; flotar permite moverse sin cargar todo el peso. La evidencia acuática es prometedora, no una promesa: no sustituye terapias ni a tu médico.','Water hugs the body and helps feel it; floating lets you move without bearing all the weight. Aquatic evidence is promising, not a promise: it does not replace therapies or your doctor.')}</p></section>
+   <section class="esp-sec"><h3><span class="esp-inf">∞</span>${T('Ir a la piscina, paso 1 · 2 · 3','Going to the pool, steps 1 · 2 · 3')}</h3>
+    <div class="esp-paso"><b>1</b><p>${T('En casa: mira la foto, escucha la voz de casa y prepara la mochila en el mismo orden.','At home: look at the photo, listen to the family voice and pack the bag in the same order.')}</p></div>
+    <div class="esp-paso"><b>2</b><p>${T('Al llegar: vestuario, ducha y pies en el agua, sin prisa. Mirar también está bien.','On arrival: changing room, shower and feet in the water, no hurry. Watching is okay too.')}</p></div>
+    <div class="esp-paso"><b>3</b><p>${T('Entra despacio con un adulto, juega a tu ritmo y sal con la señal acordada: ducha, ropa seca y merienda.','Enter slowly with an adult, play at your pace and leave with the agreed signal: shower, dry clothes and a snack.')}</p></div></section>
+   <section class="esp-sec"><h3><span class="esp-inf">∞</span>${T('Qué llevar','What to bring')}</h3><p>${T('Bañador, toalla, chanclas, ropa seca, agua y merienda. Lo mismo, en el mismo orden, cada vez.','Swimsuit, towel, flip-flops, dry clothes, water and a snack. The same, in the same order, every time.')}</p></section>
+   <section class="esp-sec alerta"><h3><span class="esp-inf">∞</span>${T('Seguridad, siempre','Safety, always')}</h3><p>${T('Nunca solo, ni en el borde ni con flotador: un adulto mirando todo el tiempo. El ahogamiento puede ser silencioso. Sal si hay frío, miedo o cansancio; si hay epilepsia o problemas de corazón, oídos o piel, pregunta antes a tu médico.','Never alone, not on the edge and not with a float: an adult watching the whole time. Drowning can be silent. Leave if there is cold, fear or tiredness; with epilepsy or heart, ear or skin problems, ask your doctor first.')}</p></section>
+   </div>`+htBotonCuidador()},
+ bibterapias:{t:['Terapias','Therapies'],sub:['Toca y entra','Tap and enter'],cuerpo:()=>OKEspecialistas.bibTerapias(ESPCTX)},
+ bibanimales:{t:['Animales','Animals'],sub:['Toca y suena','Tap and it speaks'],cuerpo:()=>rejilla([
+   ['bib-perro','Perro','Dog','jugar','bib-perro'],['bib-gato','Gato','Cat','jugar','bib-gato'],
+   ['bib-casa','Casa','Home','casa','mivoz-lugares-casa'],['bib-parque2','Parque','Park','parqueEscena','mivoz-lugares-parque']])},
  generica:{t:['OKAPIZO','OKAPIZO'],cuerpo:()=>fijas(COMPANIA)}
 };
 const PASOS={
@@ -1012,7 +1354,7 @@ function pantallaPerfil(clave){
  const titulo=edad==='familia'?s.tf:s.t;
  return {t:titulo,sub:['Toca y suena','Tap and it speaks'],cuerpo:()=>{
   const g=perfilGuardado();const sel=g.sel[clave]||[];const texto=g.texto[clave]||'';
-  const opciones=`<div class="grid3">${s.opciones.map((o,i)=>`<button class="card opcion${sel.includes(o[0])?' elegida':''}" style="background:${FONDOS[i%4]}" data-perfil-opcion="${o[0]}" data-clip="${o[4]}" aria-pressed="${sel.includes(o[0])}" aria-label="${T(o[1],o[2])}">${P[o[3]].replace('<svg','<svg class="pic"')}<p>${T(o[1],o[2])}</p>${sel.includes(o[0])?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;
+  const opciones=`<div class="grid3">${s.opciones.map((o,i)=>`<button class="card opcion${sel.includes(o[0])?' elegida':''}" style="background:${FONDOS[i%4]}" data-perfil-opcion="${o[0]}" data-clip="${o[4]}" aria-pressed="${sel.includes(o[0])}" aria-label="${T(o[1],o[2])}">${imgLinea(o[3])}<p>${T(o[1],o[2])}</p>${sel.includes(o[0])?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;
   const caja=esCuidador()
    ?`<div class="perfil-texto"><label for="perfil-texto">${T('Texto del cuidador (opcional)','Caregiver text (optional)')}</label>
      <textarea id="perfil-texto" maxlength="280" rows="2" placeholder="${T('Escribe aquí con calma…','Write here calmly…')}">${esc(texto)}</textarea>
@@ -1025,13 +1367,13 @@ function pantallaSentido(clave){
  const sd=SENTIDOS[clave]||SENTIDOS.vista;
  return {t:sd.t,sub:sd.sub,cuerpo:()=>{
   const g=perfilGuardado();const elegido=g.sentidos[clave]||'';const ayudas=g.ayudaSentidos[clave]||[];
-  const opciones=`<div class="grid3 sentido-opciones">${SENTIDO_OPCIONES.map((o,i)=>`<button class="card opcion${elegido===o[0]?' elegida':''}" style="background:${FONDOS[i%4]}" data-sentido-opcion="${o[0]}" data-clip="${o[4]}" aria-pressed="${elegido===o[0]}" aria-label="${T(o[1],o[2])}">${P[o[3]].replace('<svg','<svg class="pic"')}<p>${T(o[1],o[2])}</p>${elegido===o[0]?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;
-  const queAyuda=`<p class="sentido-ayuda-titulo">${T('Qué me ayuda','What helps me')}</p><div class="grid3 sentido-ayudas">${sd.ayuda.map((o,i)=>`<button class="card opcion${ayudas.includes(o[0])?' elegida':''}" style="background:${FONDOS[(i+1)%4]}" data-sentido-ayuda="${o[0]}" data-clip="${o[4]}" aria-pressed="${ayudas.includes(o[0])}" aria-label="${T(o[1],o[2])}">${P[o[3]].replace('<svg','<svg class="pic"')}<p>${T(o[1],o[2])}</p>${ayudas.includes(o[0])?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;
+  const opciones=`<div class="grid3 sentido-opciones">${SENTIDO_OPCIONES.map((o,i)=>`<button class="card opcion${elegido===o[0]?' elegida':''}" style="background:${FONDOS[i%4]}" data-sentido-opcion="${o[0]}" data-clip="${o[4]}" aria-pressed="${elegido===o[0]}" aria-label="${T(o[1],o[2])}">${imgLinea(o[3])}<p>${T(o[1],o[2])}</p>${elegido===o[0]?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;
+  const queAyuda=`<p class="sentido-ayuda-titulo">${T('Qué me ayuda','What helps me')}</p><div class="grid3 sentido-ayudas">${sd.ayuda.map((o,i)=>`<button class="card opcion${ayudas.includes(o[0])?' elegida':''}" style="background:${FONDOS[(i+1)%4]}" data-sentido-ayuda="${o[0]}" data-clip="${o[4]}" aria-pressed="${ayudas.includes(o[0])}" aria-label="${T(o[1],o[2])}">${imgLinea(o[3])}<p>${T(o[1],o[2])}</p>${ayudas.includes(o[0])?'<span class="marca">✓</span>':''}${BOC}</button>`).join('')}</div>`;
   return opciones+queAyuda+`<p class="sos-nota">${T('Guardado solo en este teléfono.','Saved only on this phone.')}</p>`;}};
 }
 function pantallaReceta(clave){
  const r=RECETAS[clave]||RECETAS.desayuno;
- return {t:r.t,sub:['Comer con calma, sin forzar','Eating calmly, without forcing'],cuerpo:()=>pasosReceta(r.pasos)+tarjetaAlimentosSeguros(clave)};
+ return {t:r.t,cuerpo:()=>pasosReceta(r.pasos)};
 }
 function pantallaJuego(i){
  const j=EDADES[edad].juegos[+i]||EDADES[edad].juegos[0];
@@ -1083,6 +1425,13 @@ function enlazar(id){
    document.querySelectorAll('[data-zona]').forEach(x=>x.classList.remove('tocada'));z.classList.add('tocada');
    sonar('meduele-'+z.dataset.zona,true);});
  const at=$('[data-atras]');if(at)at.onclick=atras;
+ document.querySelectorAll('[data-ht-cuidador]').forEach(b=>b.onclick=()=>{
+  if(window.OKHazlaTuya)OKHazlaTuya.pedirPin(()=>render(pantallaActual));});
+ const imp=$('[data-ht-imprimir]');
+ if(imp)imp.onclick=()=>{if(window.OKEspecialistas)
+  OKEspecialistas.imprimir(perfilGuardado(),{nombre:persona('yo').nombre,ctx:ESPCTX});
+  else if(window.OKHazlaTuya)
+  OKHazlaTuya.imprimirInforme(perfilGuardado(),{nombre:persona('yo').nombre});};
  const acepto=$('[data-acepto]');
  if(acepto){const cajas=[...document.querySelectorAll('[data-casilla]')];
   const pintar=()=>acepto.classList.toggle('activo',cajas.every(c=>c.checked));
@@ -1097,7 +1446,10 @@ function enlazar(id){
    try{
     if(!window.OKConecta||!window.OKConecta.signInWithGoogle)throw new Error('sin-google');
     await window.OKConecta.signInWithGoogle();
-   }catch(e){accesoMsg=T('Google no se pudo abrir aquí. Prueba PIN o patrón, o inténtalo otra vez con internet.','Google could not open here. Try PIN or pattern, or try again with internet.');render(pantallaActual);}
+   }catch(e){accesoMsg=(e&&e.code==='google-no-activado')
+     ?T('Google todavía no está activado en OKAPIZO. Entra con PIN o patrón: queda guardado solo en este teléfono y no se te pedirá otra vez.','Google is not turned on in OKAPIZO yet. Enter with PIN or pattern: it stays only on this phone and will not be asked again.')
+     :T('Google no se pudo abrir aquí. Prueba PIN o patrón, o inténtalo otra vez con internet.','Google could not open here. Try PIN or pattern, or try again with internet.');
+    render(pantallaActual);}
    return;}
   accesoPanel=m;render(pantallaActual);});
  const pinBtn=$('[data-acceso-pin]');
@@ -1130,18 +1482,16 @@ function enlazar(id){
   render(pantallaActual);};
  const avisos=$('[data-avisos]');
  if(avisos)avisos.onclick=async()=>{const m=$('#avisos-msg');
-  if(!('Notification' in window)){if(m)m.textContent=T('Este teléfono no permite avisos aquí. Puedes seguir igual.','This phone does not allow notifications here. You can continue anyway.');return;}
-  try{
-   if('serviceWorker' in navigator)await navigator.serviceWorker.register('sw.js');
-   const r=await Notification.requestPermission();
-   if(r==='granted'){localStorage.setItem('okapizo-avisos','1');
-    let extra='';
-    try{if(window.OKConecta&&await window.OKConecta.session())extra=await window.OKConecta.subscribePush()?'':' '+T('El aviso fuera se confirma al activar Conecta.','Outside notification is confirmed when Conecta is on.');}catch(e){}
-    if(m)m.textContent=T('✓ Avisos permitidos en este teléfono.','✓ Notifications allowed on this phone.')+extra;}
-   else if(m)m.textContent=r==='denied'?T('Avisos bloqueados en el teléfono. Puedes permitirlos en los ajustes del navegador y seguir igual.','Notifications are blocked on the phone. You can allow them in browser settings and continue anyway.'):T('Sin avisos también puedes entrar. Puedes permitirlos después.','You can enter without notifications too. You can allow them later.');
-  }catch(e){if(m)m.textContent=T('No se pudieron activar los avisos aquí. Puedes seguir igual.','Notifications could not turn on here. You can continue anyway.');}};
- const lg=$('[data-lang]');if(lg)lg.onclick=()=>{lang=lang==='es'?'en':'es';localStorage.setItem('okapizo-lang',lang);render(pantallaActual);if(window.__okapizoPedirEsencial)window.__okapizoPedirEsencial();};
- document.querySelectorAll('[data-voz]').forEach(b=>b.onclick=()=>{voz=b.dataset.voz;localStorage.setItem('okapizo-voz',voz);sonar('voz-'+voz,true);render(pantallaActual);if(window.__okapizoPedirEsencial)window.__okapizoPedirEsencial();});
+  /* Un toque, gesto fresco: pedirAvisos nombra el estado real. Si Chrome
+     ya bloqueo, no repregunta y el mensaje lo dice sin mandar a ajustes. */
+  const r=await pedirAvisos();
+  if(m)m.textContent=mensajeAvisos(r);};
+ const instalar=$('[data-instalar]');
+ if(instalar)instalar.onclick=async()=>{const m=$('#instalar-msg');
+  const r=await instalarOKAPIZO();
+  if(m)m.textContent=mensajeInstalar(r);};
+ const lg=$('[data-lang]');if(lg)lg.onclick=()=>{lang=lang==='es'?'en':'es';localStorage.setItem('okapizo-lang',lang);htInit();render(pantallaActual);if(window.__okapizoPedirEsencial)window.__okapizoPedirEsencial();};
+ document.querySelectorAll('[data-voz]').forEach(b=>b.onclick=()=>{voz=b.dataset.voz;localStorage.setItem('okapizo-voz',voz);htInit();sonar('voz-'+voz,true);render(pantallaActual);if(window.__okapizoPedirEsencial)window.__okapizoPedirEsencial();});
  const leer=$('[data-leer]'),panel=$('#leer');
  if(leer)leer.onclick=()=>{panel.textContent=textoLeer(id.startsWith('principal')?'principal':id);panel.classList.toggle('abierto');};
  const esc=$('[data-escuchar]');
@@ -1162,7 +1512,7 @@ function enlazar(id){
    const v=($('#sos-tel').value||'').trim();
    if(v.replace(/\D/g,'').length<6){sosMensaje=T('Escribe un número completo, por favor.','Please write a full number.');
      const m=$('#sos-msg');if(m)m.textContent=sosMensaje;return;}
-   localStorage.setItem(SOS_TEL,v);sosMensaje='';ir('sos');};
+   localStorage.setItem(SOS_TEL,v);sosMensaje=T('✓ Número guardado en este teléfono. Ya puedes llamar a tu familia desde aquí o desde Mi tarjeta.','✓ Number saved on this phone. You can now call your family from here or from My card.');ir('sos');};
  const borrar=$('[data-sos-borrar]');
  if(borrar)borrar.onclick=()=>{localStorage.removeItem(SOS_TEL);sosMensaje='';render(pantallaActual);};
  const ubicar=$('[data-sos-ubicar]');
@@ -1244,7 +1594,7 @@ function enlazar(id){
    if(abrirFotoAlimento){abrirFotoAlimento=false;setTimeout(()=>alimentoInput.click(),60);}
    alimentoInput.onchange=()=>{
      const f=alimentoInput.files&&alimentoInput.files[0];if(!f)return;
-     const clave=pantallaActual.split(':')[1];
+     const clave=alimentoInput.dataset.clave||pantallaActual.split(':')[1]||'seguros';
      const url=URL.createObjectURL(f);const img=new Image();
      img.onload=()=>{URL.revokeObjectURL(url);
        const max=384,escala=Math.min(1,max/Math.max(img.width,img.height));
@@ -1340,12 +1690,13 @@ function enlazar(id){
  if(sil)sil.onclick=()=>{silenciado=!silenciado;
    /* Al activar Silenciar se para todo al instante (incluido Respira);
       al desactivarlo no se mata lo esencial que este sonando. */
-   if(silenciado){parar();detenerRespira();}
+   if(silenciado){parar();detenerRespira();if(window.OKHazlaTuya)OKHazlaTuya.parar();}
    render(pantallaActual);};
 }
 /* Rutas dinámicas pasos:/juego: */
 const _render=render;
 render=function(id){
+ if(id.startsWith('esp:')&&window.OKEspecialistas)PANTALLAS[id]=OKEspecialistas.pantallaEsp(id.slice(4),ESPCTX);
  if(id.startsWith('pasos:'))PANTALLAS[id]=pantallaPasos(id.slice(6));
  if(id.startsWith('perfilsec:'))PANTALLAS[id]=pantallaPerfil(id.slice(10));
  if(id.startsWith('sentido:'))PANTALLAS[id]=pantallaSentido(id.slice(8));
@@ -1359,7 +1710,19 @@ render=function(id){
 if(!EDADES[edad]){edad='';try{localStorage.removeItem('okapizo-edad');localStorage.removeItem('okapizo-configurado');}catch(e){}}
 if(lang!=='es'&&lang!=='en')lang='es';
 if(voz!=='mujer'&&voz!=='hombre')voz='mujer';
-ir(localStorage.getItem('okapizo-configurado')&&edad?'principal':'ingreso',false);
+/* Retorno de Google con error: nunca pagina blanca ni JSON; mensaje
+   claro en ingreso 2 y URL limpia. */
+let retornoError=false;
+try{
+ const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,''));
+ if(q.get('error')||h.get('error')||q.get('error_description')||h.get('error_description')){
+  retornoError=true;
+  accesoMsg=T('Google no se pudo completar. Entra con PIN o patrón: queda guardado solo en este teléfono.','Google could not be completed. Enter with PIN or pattern: it stays only on this phone.');
+  history.replaceState(null,'',location.pathname);
+ }
+}catch(e){}
+htInit();
+ir(retornoError?'ingreso2':(localStorage.getItem('okapizo-configurado')&&edad?'principal':'ingreso'),false);
 if(localStorage.getItem('okapizo-metodo')==='google'&&window.OKConecta&&window.OKConecta.session){
  window.OKConecta.session().then(s=>{if(s){localStorage.setItem('okapizo-acceso-ok','google');
   if(pantallaActual==='ingreso'||pantallaActual==='ingreso2'){accesoMsg=T('✓ Google listo. Ya puedes continuar.','✓ Google ready. You can continue now.');ir('ingreso2',false);}}}).catch(()=>{});}
@@ -1369,6 +1732,6 @@ if(localStorage.getItem('okapizo-metodo')==='google'&&window.OKConecta&&window.O
    modesto eso sería un castigo; lo esencial va primero, siempre. */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  const pedirEsencial=()=>{if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:'okapizo-esencial',sufijo:sufijoVoz()});};
- window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>{pedirEsencial();navigator.serviceWorker.addEventListener('controllerchange',pedirEsencial);}).catch(()=>{});});
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{if(reg.update)reg.update().catch(()=>{});pedirEsencial();navigator.serviceWorker.addEventListener('controllerchange',pedirEsencial);}).catch(()=>{});});
  window.__okapizoPedirEsencial=pedirEsencial;
 }

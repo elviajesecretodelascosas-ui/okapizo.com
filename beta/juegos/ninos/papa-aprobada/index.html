@@ -333,7 +333,7 @@ document.addEventListener('click',function(e){
  var id=b.dataset.prof28;
  setTimeout(function(){
   var f=document.getElementById('fondoProf');
-  if(f){f.style.backgroundImage="url(assets/fondos/fondo-"+id+"-bien-lejos.svg)";f.classList.add('on')}
+  if(f){f.style.backgroundImage="url(assets/fondos/fondo-"+id+"-bien-lejos."+(['militar','abogado'].includes(id)?'svg':'webp')+")";f.classList.add('on')}
   var msg=document.getElementById('msg');
   if(msg&&msg.textContent.indexOf('Ponle')>-1)msg.textContent='Hola, soy '+(id==='abogado'?'abogado':'militar')+'. Trabajo aquí, ¿me ayudas a vestirme? '+msg.textContent;
  },60);
@@ -361,7 +361,9 @@ const PROFS=[
 ["Médico","medico","🩺","Es un médico. Cura y ayuda cuando estamos enfermos. Por eso lleva su bata."],
 ["Bombero","bombero","🚒","Es un bombero. Apaga el fuego y rescata. Por eso lleva casco rojo y chaqueta."],
 ["Policía","policia","⭐","Es un policía. Cuida y ayuda a las personas. Por eso lleva gorra y una estrella."],
-["Profesor","profesor","🎓","Es un profesor. Enseña y ayuda a aprender. Por eso lleva gafas."]];
+["Profesor","profesor","🎓","Es un profesor. Enseña y ayuda a aprender. Por eso lleva gafas."],
+ ["Militar","militar","⭐","Es un militar. Cuida y protege a las personas con valentía. Por eso lleva su uniforme verde y su gorra."],
+ ["Abogado","abogado","⚖️","Es un abogado. Defiende y ayuda a las personas con la verdad. Por eso lleva traje, gafas y su carpeta."]];
 const DIFFS=['1 Con guías','2 Sin guías','3 Mezcladas','4 Sin guías, mezcladas','5 Con calma'];
 const PIECES=[["ojos","Ojos",148,56,3,0],["oreja-izq","Oreja izquierda",54,97,1,-104],["oreja-der","Oreja derecha",54,97,1,104],["nariz","Nariz",50,166,4,0],["boca","Boca",96,228,4,0],["bigote","Bigote",150,196,5,0],["mano-izq","Brazo izquierdo",86,238,6,-122],["mano-der","Brazo derecho",86,238,6,122],["pie-izq","Pierna izquierda",84,318,1,-31],["pie-der","Pierna derecha",84,318,1,31]];
 const ICO={"silenciar": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 5 6 9H3v6h3l5 4z\"/><path d=\"m16 9 6 6M22 9l-6 6\"/></svg>", "estrella": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z\"/></svg>", "papa": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"13\" rx=\"7\" ry=\"9\"/><circle cx=\"9.5\" cy=\"11\" r=\".6\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"11\" r=\".6\" fill=\"currentColor\"/><path d=\"M9.5 16c1.6 1.2 3.4 1.2 5 0\"/></svg>", "sombrero": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 17h16M6 17v-3a6 6 0 0 1 12 0v3\"/><path d=\"M6 14h12\"/></svg>", "otra": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-2.6-6.4\"/><path d=\"M21 3v6h-6\"/></svg>", "familia": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.4\"/><path d=\"M2.5 20c0-3.4 3-5.5 6.5-5.5s6.5 2.1 6.5 5.5\"/><circle cx=\"17.5\" cy=\"9\" r=\"2.7\"/><path d=\"M16 14.7c3 .2 5.5 2.2 5.5 5.3\"/></svg>", "persona": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5\"/></svg>", "lapiz": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z\"/></svg>"};
@@ -372,7 +374,7 @@ const VOICE_KEY={ojos:'ojos',nariz:'nariz',bigote:'bigote',boca:'boca',gorro:'so
 function namePiece(id){const n=PIECE_NAMES[id];if(!n)return '';namedPieces.push(n);contextoVoz='pieza-'+VOICE_KEY[id];if(!restoring)playVoice(contextoVoz);return n}
 function save(){try{localStorage.setItem('okapizo-papa',JSON.stringify({level,diff,stars,placed:[...placed],costumeStep,doneProfs,fase,profElegida}))}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem('okapizo-papa')||'null')}catch(e){return null}}
-function fondoProfesion(){const f=document.getElementById('fondoProf'),st=document.getElementById('stage');const on=(fase==='disfraz'||fase==='fin')&&profElegida;f.style.backgroundImage=on?"url(assets/fondos/fondo-"+PROFS[level][1]+"-bien-lejos.webp)":'';f.classList.toggle('on',on);f.dataset.prof=on?PROFS[level][1]:'';st.classList.toggle('enProfesion',on);st.dataset.prof=on?PROFS[level][1]:'';return on}
+function fondoProfesion(){const f=document.getElementById('fondoProf'),st=document.getElementById('stage');const on=(fase==='disfraz'||fase==='fin')&&profElegida;f.style.backgroundImage=on?"url(assets/fondos/fondo-"+PROFS[level][1]+"-bien-lejos."+(['militar','abogado'].includes(PROFS[level][1])?'svg':'webp')+")":'';f.classList.toggle('on',on);f.dataset.prof=on?PROFS[level][1]:'';st.classList.toggle('enProfesion',on);st.dataset.prof=on?PROFS[level][1]:'';return on}
 function profCard(){fondoProfesion();document.getElementById('stage').dataset.fase=fase;const f=document.getElementById('fraseProf');
  if(fase==='fin'){f.innerHTML='<b>'+FRASE_MAGICA[level]+'</b><span>'+ENSENANZA[level]+'</span>';return}
  if(fase==='armar'||fase==='inicio'){f.innerHTML=placed.size<need?'<b>¡Arma la papa a tu manera!</b><span>'+(placed.size===0?'Elige la pieza que quieras':'Ya van '+placed.size+' de '+need+' · Elige otra pieza')+'</span>':'<b>¡La papa está armada!</b><span>Ahora viene la sorpresa…</span>';return}
@@ -381,7 +383,7 @@ function profCard(){fondoProfesion();document.getElementById('stage').dataset.fa
 function refreshGuide(){document.querySelectorAll('.guide').forEach(g=>g.style.opacity='0');if(diff!==1)return;const id=selected&&queue.some(q=>q[0]===selected)?selected:(fase==='disfraz'&&queue[0]?queue[0][0]:null);const g=id&&document.getElementById('guide-'+id);if(g)g.style.opacity='.5'}
 function renderTray(){tray.innerHTML='';document.getElementById('stage').classList.toggle('libre',fase==='armar');const n=fase==='armar'?(innerWidth<=360?4:5):queue.length;queue.slice(0,n).forEach(q=>trayPiece(q[0],q[1],q[2],null));if(queue.length>n){const b=document.createElement('button');b.className='masPiezas';b.textContent='›';b.setAttribute('aria-label','Ver más piezas');b.onclick=()=>{queue.push(...queue.splice(0,n));renderTray()};tray.appendChild(b)}refreshGuide()}
 function nextPiece(){return queue[0]||null}
-const PANTALON={chef:[196,322,103],medico:[188,250,99],bombero:[196,274,103],policia:[196,284,103],profesor:[192,304,101]};
+const PANTALON={chef:[196,322,103],medico:[188,250,99],bombero:[196,274,103],policia:[196,284,103],profesor:[192,304,101],militar:[196,284,103],abogado:[192,304,101]};
 const pos={ojos:[150,112],orejas:[318,118],nariz:[52,182],boca:[158,208],manos:[300,252],pies:[214,392],gorro:[190,0],uniforme:[205,238]};
 function say(t){msg.textContent=t}
 let AC=null,master=null,muted=localStorage.getItem('okapizo-muted')==='1',musicTimer=null,step=0;
@@ -402,10 +404,10 @@ function sparks(x,y){for(let i=0;i<5;i++){const s=document.createElement('div');
 function layer(id,src,w,top,z,x=0){const i=document.createElement('img');i.id='layer-'+id;i.className='layer placed';i.src=src;i.style.width=w+'px';i.style.top=top+'px';i.style.zIndex=z;i.style.left='calc(50% + '+x+'px)';papa.appendChild(i);return i}
 function slot(id,w,top,x=0){const s=document.createElement('div');s.className='slot';s.id='slot-'+id;s.style.left='calc(50% + '+x+'px)';s.style.width=Math.min(w,150)+'px';s.style.height='70px';s.style.top=top+'px';s.onclick=()=>{if(selected)tryPlace(selected,id)};papa.appendChild(s);return s}
 function menuLabel(){const b=document.getElementById('menuBtn');b.innerHTML=fase==='armar'||fase==='inicio'?ICO.papa+' Armamos la papa':fase==='sorpresa'?ICO.sombrero+' A disfrazarla':PROFS[level][0]}
-const PROF_LUGAR=['Trabaja en la cocina','Trabaja en la consulta del médico','Trabaja en la estación de bomberos','Trabaja en la comisaría','Trabaja en el aula del colegio'];
-const PROF_DESC=['Cocina comida rica.','Cura y ayuda si estamos enfermos.','Apaga el fuego y rescata.','Cuida y ayuda a las personas.','Enseña y ayuda a aprender.'];
-const PROF_COLOR=['#f4a259','#2ec4b6','#e63946','#3a6fd8','#9b5de5'];
-let fondosPrecargados=false;function precargarFondos(){if(fondosPrecargados)return;fondosPrecargados=true;PROFS.forEach(p=>{const i=new Image();i.src='assets/fondos/fondo-'+p[1]+'-bien-lejos.webp'})}
+const PROF_LUGAR=['Trabaja en la cocina','Trabaja en la consulta del médico','Trabaja en la estación de bomberos','Trabaja en la comisaría','Trabaja en el aula del colegio','Trabaja cuidando y protegiendo a las personas','Trabaja en su oficina ayudando con la verdad'];
+const PROF_DESC=['Cocina comida rica.','Cura y ayuda si estamos enfermos.','Apaga el fuego y rescata.','Cuida y ayuda a las personas.','Enseña y ayuda a aprender.','Cuida y protege con valentía.','Defiende y ayuda con la verdad.'];
+const PROF_COLOR=['#f4a259','#2ec4b6','#e63946','#3a6fd8','#9b5de5','#556b2f','#37474f'];
+let fondosPrecargados=false;function precargarFondos(){if(fondosPrecargados)return;fondosPrecargados=true;PROFS.forEach(p=>{const i=new Image();i.src='assets/fondos/fondo-'+p[1]+'-bien-lejos.'+(['militar','abogado'].includes(p[1])?'svg':'webp')})}
 function buildLevels(){precargarFondos();const L=document.getElementById('levels');L.innerHTML='';PROFS.forEach((p,i)=>{const b=document.createElement('button');b.style.setProperty('--c',PROF_COLOR[i]);b.innerHTML='<img class="pfoto" src="assets/sprites/'+p[1]+'-vestida-pantalon.webp" alt=""><span><span class="pname">'+p[2]+' '+p[0]+'</span><span class="pdesc">'+PROF_DESC[i]+'</span><span class="ptraje">🎩 Sombrero · 👕 Camisa · 👖 Pantalón</span></span>';if(profElegida&&i===level)b.className='on';b.setAttribute('aria-label',p[0]+'. '+PROF_DESC[i]);b.onclick=()=>chooseProf(i);L.appendChild(b)});menuLabel()}
 function trayPiece(id,label,src,orden){const d=document.createElement('div');d.className='piece';d.dataset.id=id;d.innerHTML=`<img src="${src}"><b>${label}</b>`;
  d.addEventListener('pointerdown',e=>{selected=id;contextoVoz='pieza-'+VOICE_KEY[id];playVoice(contextoVoz);refreshGuide();document.querySelectorAll('.piece').forEach(x=>x.classList.toggle('sel',x===d));showSlot(id);
@@ -446,7 +448,7 @@ function sorpresa(){fase='sorpresa';contextoVoz='sorpresa';document.getElementBy
  document.getElementById('disfrazBtn').onclick=()=>openPanel('sorpresa');save();if(!restoring)playVoice('sorpresa');return true}
 function chooseProf(i){if(placed.size<need&&fase!=='sorpresa'&&fase!=='disfraz'&&fase!=='fin')return false;level=i;profElegida=true;fase='disfraz';costumeStep=0;contextoVoz='prof-'+PROFS[level][1];undress();closePanel();buildLevels();profCard();menuLabel();costume();save();if(!restoring)playVoice(contextoVoz);return true}
 function costume(){fase='disfraz';queue=[];tray.innerHTML='';const prof=PROFS[level][1];
- if(costumeStep===0){say((diff===4?'Orden: ':'¡Completa! ')+'1º el sombrero');slot('gorro',170,6);queue=[['gorro','1º Sombrero',`assets/sprites/${prof}-gorro.webp`]];renderTray()}
+ if(costumeStep===0){const _p1=prof==='abogado'?'las gafas':prof==='militar'?'la gorra':'el sombrero';say((diff===4?'Orden: ':'¡Completa! ')+'1º '+_p1);slot('gorro',170,6);queue=[['gorro','1º '+_p1.replace(/^(el|la|las) /,'').replace(/^./,c=>c.toUpperCase()),`assets/sprites/${prof}-gorro.webp`]];renderTray()}
  else if(costumeStep===1){say(diff===4?'Orden: 2º la camisa':'¡Precioso! Ahora la camisa');slot('uniforme',190,250);queue=[['uniforme','2º Camisa',`assets/sprites/${prof}-vestida.webp`]];renderTray()}
  else if(costumeStep===2){say(diff===4?'Orden: 3º el pantalón':'¡Precioso! Ahora el pantalón');const [pw,pt,ph]=PANTALON[prof];
   const g=document.createElement('div');g.className='guide';g.id='guide-pantalon';g.style.width=pw+'px';g.style.height=ph+'px';g.style.top=pt+'px';g.style.opacity='0';
@@ -461,8 +463,8 @@ function placeCostume(id){const prof=PROFS[level][1];pop();
  queue=[];tray.innerHTML='';const s=document.getElementById('slot-'+id);if(s)s.remove();const gd=document.getElementById('guide-'+id);if(gd)gd.remove();const nm=namePiece(id);say(nm);
  stars+=2;document.getElementById('stars').innerHTML='<span style="color:#c9930a">'+ICO.estrella+'</span> '+stars;save();const r=papa.getBoundingClientRect();sparks(r.left+r.width/2,r.top+170);setTimeout(costume,900);return true}
 const _try=tryPlace;tryPlace=function(id,t){if(id.startsWith('dist')){say('Esa pieza no va en la papa, prueba otra');return false}if(id==='gorro'||id==='uniforme'||id==='pantalon')return placeCostume(id);return _try(id,t)};
-const FRASE_MAGICA=['Cocinar con amor alimenta corazones.','Cuidar también es curar.','Ser valiente es ayudar.','Cuidar a todos nos hace familia.','Aprender es una aventura.'];
-const ENSENANZA=['El chef cuida a los demás con comida rica.','El médico ayuda a sentirnos mejor.','El bombero rescata y protege.','La policía protege y ayuda a las personas.','El profesor comparte lo que sabe.'];
+const FRASE_MAGICA=['Cocinar con amor alimenta corazones.','Cuidar también es curar.','Ser valiente es ayudar.','Cuidar a todos nos hace familia.','Aprender es una aventura.','Proteger con corazón nos hace familia.','La verdad y la justicia ayudan a todos.'];
+const ENSENANZA=['El chef cuida a los demás con comida rica.','El médico ayuda a sentirnos mejor.','El bombero rescata y protege.','La policía protege y ayuda a las personas.','El profesor comparte lo que sabe.','El militar cuida y protege a las personas.','El abogado defiende y ayuda con la verdad.'];
 const FRASE_FINAL=FRASE_MAGICA.map((f,i)=>f+' '+ENSENANZA[i]);
 function celebrate(){fase='fin';contextoVoz='final-'+PROFS[level][1];clearInterval(timerInt);if(!doneProfs.includes(level))doneProfs.push(level);save();fanfare();profCard();say(FRASE_FINAL[level]);papa.classList.add('celebrate');const r=papa.getBoundingClientRect();sparks(r.left+r.width/2,r.top+180);setTimeout(()=>sparks(r.left+r.width/2,r.top+120),500);setTimeout(()=>sparks(r.left+40,r.top+90),900);setTimeout(()=>sparks(r.right-40,r.top+90),1250);if(!muted)setTimeout(()=>playVoice(contextoVoz),650);
  tray.innerHTML=`<button onclick="startArmar()" style="flex:1 1 42%;border:3px solid #fff;background:linear-gradient(#57b6ff,#1976d2);color:#fff;border-radius:999px;padding:14px 8px;font-size:clamp(16px,4.6vw,19px);line-height:1.15;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #0003;overflow-wrap:break-word"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Armar otra vez</button><button onclick="undress();sorpresa()" style="flex:1 1 42%;border:0;background:#ffd84d;border-radius:999px;padding:14px 8px;font-size:clamp(15px,4.4vw,18px);line-height:1.15;font-weight:900;cursor:pointer;overflow-wrap:break-word"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17v-3a6 6 0 0 1 12 0v3"/><path d="M6 14h12"/></svg> Otro disfraz</button>`;
@@ -482,7 +484,13 @@ document.getElementById('escucharBtn').onclick=()=>{if(muted){muted=false;aplica
 
 let voz=localStorage.getItem('okapizo-voz')||'mujer',lastVoice='inicio-divertida';const voiceAudio=new Audio();let voiceToken=0;
 function stopVoice(){voiceToken++;try{voiceAudio.pause();voiceAudio.currentTime=0;voiceAudio.removeAttribute('src');voiceAudio.load()}catch(e){}if(master&&!muted)master.gain.value=.9}
-function playVoice(k){lastVoice=k;if(muted)return;stopVoice();const tk=voiceToken;const badge=document.getElementById('vozPendiente');try{if(master)master.gain.value=.12;voiceAudio.src='assets/voz/'+voz+'-'+k+'.mp3';voiceAudio.onended=()=>{if(tk===voiceToken&&master&&!muted)master.gain.value=.9};const fail=()=>{if(tk!==voiceToken)return;if(master&&!muted)master.gain.value=.9;if(badge){badge.classList.add('show');clearTimeout(badge._t);badge._t=setTimeout(()=>badge.classList.remove('show'),2200)}};voiceAudio.onerror=fail;const pr=voiceAudio.play();if(pr)pr.then(()=>{if(badge)badge.classList.remove('show')}).catch(fail)}catch(e){}}
+function playVoice(k){lastVoice=k;if(muted)return;stopVoice();const tk=voiceToken;const badge=document.getElementById('vozPendiente');try{if(master)master.gain.value=.12;const _pm=k.match(/^(prof|final)-(.+)$/);
+const _mapa={chef:'chef',medico:'doctor',bombero:'bombero',policia:'policia',profesor:'maestro',militar:'militar',abogado:'abogado',artista:'artista'};
+/* Auditoria audios v17: en EN solo profesiones tienen clip EN; piezas/inicio
+   solo existen en ES (assets/voz). En EN, silencio amable con aviso, nunca
+   espanol ni robot: faltan en-{mujer,hombre}-* de piezas/inicio. */
+if(localStorage.getItem('ok-lang')==='en'&&!(_pm&&_mapa[_pm[2]])){if(master&&!muted)master.gain.value=.9;if(badge){badge.classList.add('show');clearTimeout(badge._t);badge._t=setTimeout(()=>badge.classList.remove('show'),2200)}return}
+voiceAudio.src=(_pm&&_mapa[_pm[2]])?'../audio/'+(localStorage.getItem('ok-lang')==='en'?'en':'es')+'-'+(voz==='hombre'?'padre':'madre')+'-papa-prof-'+_mapa[_pm[2]]+'-'+(_pm[1]==='prof'?'inicio':'final')+'.mp3':'assets/voz/'+voz+'-'+k+'.mp3';voiceAudio.onended=()=>{if(tk===voiceToken&&master&&!muted)master.gain.value=.9};const fail=()=>{if(tk!==voiceToken)return;if(master&&!muted)master.gain.value=.9;if(badge){badge.classList.add('show');clearTimeout(badge._t);badge._t=setTimeout(()=>badge.classList.remove('show'),2200)}};voiceAudio.onerror=fail;const pr=voiceAudio.play();if(pr)pr.then(()=>{if(badge)badge.classList.remove('show')}).catch(fail)}catch(e){}}
 function paintVoz(){document.querySelectorAll('[data-voz]').forEach(b=>b.classList.toggle('on',b.dataset.voz===voz))}
 document.querySelectorAll('[data-voz]').forEach(b=>b.onclick=e=>{e.stopPropagation();voz=b.dataset.voz;localStorage.setItem('okapizo-voz',voz);paintVoz();playVoice(lastVoice)});paintVoz();
 window.__test=async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -712,7 +720,7 @@ var CATS={
   ['Sombrero vaquero','🤠','#b5651d'],['Gorra azul','🧢','#1976d2'],['Corona dorada','👑','#f0a818'],
   ['Sombrero de fiesta','🥳','#e7549c'],['Casco de bombero','⛑️','#e63946'],['Gorro de chef','👨‍🍳','#ffffff'],
   ['Sombrero de paja','👒','#e8c872'],['Gorro de invierno','🧶','#7b4bb5'],['Diadema de flores','🌸','#ff9ecb'],
-  ['Sombrero pirata','🏴‍☠️','#263238'],['Casco espacial','🚀','#90caf9'],['Birrete','🎓','#00275c']]},
+  ['Sombrero pirata','⚓','#263238'],['Casco espacial','🚀','#90caf9'],['Birrete','🎓','#00275c']]},
  camisas:{label:'👕 Camisas',slot:'camisa',items:[
   ['Camisa roja','👕','#e63946'],['Camisa azul','👕','#1976d2'],['Camisa verde','👕','#2a9d5c'],
   ['Camisa amarilla','👕','#ffd23f'],['Camisa rosa','👚','#ff9ecb'],['Camisa morada','👕','#7b4bb5'],
@@ -1000,7 +1008,7 @@ function disfrazNuevo(p){
  }
  pintar();
 }
-function agregarProfesiones(){
+function agregarProfesiones(){return; /* Bloque C: militar/abogado reales en PROFS, sin emoji duplicado */
  var L=document.getElementById('levels');if(!L||L.querySelector('[data-prof28]'))return;
  NUEVAS.forEach(function(p){
   var b=document.createElement('button');b.dataset.prof28=p.id;
@@ -1109,7 +1117,7 @@ etiquetar();window.__papaCompacta=true;
 var orig=window.__papa28&&window.__papa28.disfrazNuevo;
 if(orig){window.__papa28.disfrazNuevo=function(p){
  var f=document.getElementById('fondoProf');
- if(f){f.style.backgroundImage="url(assets/fondos/fondo-"+p.id+"-bien-lejos.svg)";f.classList.add('on')}
+ if(f){f.style.backgroundImage="url(assets/fondos/fondo-"+p.id+"-bien-lejos."+(['militar','abogado'].includes(p.id)?'svg':'webp')+")";f.classList.add('on')}
  orig(p);
  var msg=document.getElementById('msg');
  if(msg)msg.textContent='Hola, soy '+(p.id==='abogado'?'abogado':'militar')+'. Trabajo aquí, ¿me ayudas a vestirme?';
@@ -1395,7 +1403,7 @@ window.__papa28.disfrazNuevo=function(p){
  var stage=document.getElementById('stage'),tray=document.getElementById('tray'),
      msg=document.getElementById('msg'),frase=document.getElementById('fraseProf'),
      fondo=document.getElementById('fondoProf');
- if(fondo){fondo.style.backgroundImage="url(assets/fondos/fondo-"+p.id+"-bien-lejos.svg)";
+ if(fondo){fondo.style.backgroundImage="url(assets/fondos/fondo-"+p.id+"-bien-lejos."+(['militar','abogado'].includes(p.id)?'svg':'webp')+")";
   fondo.classList.add('on')}
  if(stage){stage.classList.remove('libre');stage.classList.add('profNueva');stage.dataset.prof=p.id;
   delete stage.dataset.fase}
@@ -1504,7 +1512,7 @@ document.querySelectorAll('#levels button[data-prof28]').forEach(function(b){
 </style>
 <script>
 (function(){
-var idiomaPapa=(localStorage.getItem('ok-lang')==='en')?'en':'es';
+var idiomaPapa=((localStorage.getItem('ok-lang')||localStorage.getItem('okapizo-lang'))==='en')?'en':'es';
 function filaIdioma(){
  var d=document.createElement('div');d.className='idiomaRow';
  d.setAttribute('role','group');d.setAttribute('aria-label','Idioma / Language');
@@ -1524,7 +1532,7 @@ function pintarIdioma(){
   b.setAttribute('aria-pressed',b.dataset.idioma===idiomaPapa?'true':'false')})}
 document.querySelectorAll('[data-idioma]').forEach(function(b){
  b.onclick=function(e){e.stopPropagation();idiomaPapa=b.dataset.idioma;
-  try{localStorage.setItem('ok-lang',idiomaPapa)}catch(err){}
+  try{localStorage.setItem('ok-lang',idiomaPapa);localStorage.setItem('okapizo-lang',idiomaPapa)}catch(err){}
   pintarIdioma();
   /* si hay profesion en curso, se oye de nuevo en el idioma elegido */
   try{if(typeof contextoVoz!=='undefined'&&/^(prof|final)-/.test(contextoVoz))playVoice(contextoVoz)}catch(err){}}});
@@ -1583,5 +1591,28 @@ if(typeof playVoice==='function'){
 #stage.profNueva #wear-accesorio.lado svg{width:122px!important;height:98px!important}
 @media(min-height:701px){#stage.profNueva #papa{top:204px!important;--ps:.66!important}}
 @media(max-width:380px){#stage.profNueva #papa{top:188px!important;--ps:.52!important}}
+</style>
+
+<style>/* Bloque C 2027-01-01: barra unica marina Leer·Escuchar·Silenciar, mismo sitio, sin tapar ni cortar */
+.ok-linea,.lectura,#mainBtns,#renglon,.bar3,#d-lectura{background:linear-gradient(180deg,#16406f,#0d2c52)!important;border:2px solid #d9a92c!important;border-radius:999px!important;box-shadow:0 10px 26px rgba(7,28,54,.45),inset 0 1px 0 rgba(255,255,255,.25)!important;padding:3px!important}
+.ok-linea button,.lectura button,#mainBtns button,#renglon button,.bar3 button,#d-lectura button{background:transparent!important;color:#fff!important;border:0!important;font-family:"Plus Jakarta Sans",Inter,sans-serif!important;font-weight:800!important;min-height:48px!important}
+.ok-linea button+button,.lectura button+button,#mainBtns button+button,#renglon button+button,.bar3 button+button{border-left:1px solid rgba(217,169,44,.45)!important;border-radius:0!important}
+.ok-linea button.on,.lectura button.on,#mainBtns button.on,#renglon button.on,.ok-linea button:active,.lectura button:active,#mainBtns button:active,#renglon button:active{background:#f2c14e!important;color:#0d2c52!important;border-radius:999px!important}
+.ok-linea svg,.lectura svg,#mainBtns svg,#renglon svg{stroke:#fff!important;color:#fff!important}
+.ok-linea button.on svg,#mainBtns button.on svg,#renglon button.on svg{stroke:#0d2c52!important;color:#0d2c52!important}
+</style>
+
+<style>/* Bloque C Papa: escenario protagonista, menos ruido */
+#stage.enProfesion #fondoProf{opacity:1!important;filter:none!important;background-size:cover!important;background-position:center bottom!important}
+#stage.enProfesion::before{background:linear-gradient(rgba(255,255,255,.10),transparent 40%,rgba(10,40,80,.10))!important}
+#stage.enProfesion h1,#stage.enProfesion .subtitulo,#stage.enProfesion #stars{display:none!important}
+#stage.enProfesion #papa{top:185px!important}
+@keyframes breathePC{0%,100%{transform:translateX(-50%) scale(.66)}50%{transform:translateX(-50%) translateY(-3px) scale(.66)}}
+#stage.enProfesion #papa{animation:breathePC 4.8s ease-in-out infinite!important}
+#stage.enProfesion #fraseProf{max-width:88%!important;font-size:15px!important}
+@media(max-height:700px){#stage.enProfesion #papa{top:104px!important}
+@keyframes breathePCs{0%,100%{transform:translateX(-50%) scale(.5)}50%{transform:translateX(-50%) translateY(-2px) scale(.5)}}
+#stage.enProfesion #papa{animation:breathePCs 4.8s ease-in-out infinite!important}}
+#renglon{position:sticky!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;z-index:60!important}
 </style>
 </body></html>

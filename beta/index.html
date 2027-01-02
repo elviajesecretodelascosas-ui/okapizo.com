@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OKAPIZO</title><meta name="theme-color" content="#0F2D4D"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo-okapi.jpg"><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="conecta.css"></head>
+<title>OKAPIZO</title><meta name="description" content="Cada corazón tiene su voz. OKAPIZO te ayuda a escucharla."><meta name="theme-color" content="#0F2D4D"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="OKAPIZO"><script>/* Instalable (v17): Chrome ofrece instalar una sola vez y pronto;
+   si nadie guarda el evento, el boton Instalar no puede abrir nada.
+   Se guarda aqui, antes de app.js, y el boton lo usa con un toque. */
+window.__okInstalar=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__okInstalar=e;dispatchEvent(new Event('okapizo-instalable'));});
+addEventListener('appinstalled',function(){window.__okInstalar=null;try{localStorage.setItem('okapizo-instalada','1');}catch(_){}dispatchEvent(new Event('okapizo-instalada'));});</script><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="conecta.css"><link rel="stylesheet" href="hazla-tuya.css"><link rel="stylesheet" href="especialistas.css"><link rel="stylesheet" href="juegos-portadas.css"></head>
 <body><main id="app" aria-live="polite"></main>
 <div id="nota" role="status" aria-hidden="true">♪</div>
-<script src="conecta-config.js"></script><script src="conecta-client.js"></script><script src="conecta-ui.js"></script><script src="app.js"></script></body></html>
+<script src="conecta-config.js"></script><script src="conecta-client.js"></script><script src="conecta-ui.js"></script><script src="hazla-tuya.js"></script><script src="especialistas.js"></script><script src="utilidad.js"></script><script src="app.js"></script></body></html>
